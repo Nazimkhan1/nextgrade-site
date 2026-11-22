@@ -208,6 +208,42 @@
         row(S('category', 'Category'), cat) +
         '<p class="calc-note">' + S('healthy', 'A BMI of 18.5–24.9 is usually considered healthy for adults.') + '</p>'
       );
+    },
+    gratuity: function () {
+      var sal = num('sal'), yrs = num('yrs');
+      if (isNaN(sal) || isNaN(yrs) || sal <= 0 || yrs <= 0) return err(S('fill', 'Please fill last salary and years of service.'));
+      var y = Math.floor(yrs); if (yrs - y >= 0.5) y += 1;
+      var g = sal * 15 / 26 * y, capped = Math.min(g, 2000000);
+      var html = row(S('gratuity', 'Gratuity amount'), '₹ ' + fmt(capped), true) + row(S('yearsUsed', 'Years counted'), y + '');
+      if (g > 2000000) html += '<p class="calc-note">' + S('capNote', 'Gratuity is tax-free up to ₹20,00,000; the amount shown is capped at that limit.') + '</p>';
+      if (yrs < 5) html += '<p class="calc-note">' + S('fiveNote', 'Gratuity usually needs 5+ years of continuous service (except on death or disability).') + '</p>';
+      show(html);
+    },
+    hra: function () {
+      var basic = num('basic'), hra = num('hra'), rent = num('rent'), metro = val('metro') || 'no';
+      if (isNaN(basic) || isNaN(hra) || isNaN(rent) || basic <= 0) return err(S('fill', 'Please fill basic salary, HRA received and rent paid.'));
+      var pct = metro === 'yes' ? 0.5 : 0.4;
+      var exempt = Math.max(0, Math.min(hra, rent - 0.10 * basic, pct * basic));
+      var taxable = Math.max(0, hra - exempt);
+      show(
+        row(S('exempt', 'HRA exempt (tax-free)'), '₹ ' + fmt(exempt), true) +
+        row(S('taxable', 'Taxable HRA'), '₹ ' + fmt(taxable)) +
+        '<p class="calc-note">' + S('note', 'Exemption = least of: HRA received, rent − 10% of basic, and 50% (metro) / 40% (non-metro) of basic. Applies under the old tax regime.') + '</p>'
+      );
+    },
+    takehome: function () {
+      var ctc = num('ctc');
+      if (isNaN(ctc) || ctc <= 0) return err(S('fill', 'Please enter your annual CTC.'));
+      var basic = 0.5 * ctc, epfEmployer = 0.12 * basic, grat = 0.0481 * basic;
+      var gross = ctc - epfEmployer - grat, epfEmp = 0.12 * basic, pt = 2400;
+      var inHandY = gross - epfEmp - pt, inHandM = inHandY / 12;
+      show(
+        row(S('monthly', 'Approx in-hand / month'), '₹ ' + fmt(inHandM), true) +
+        row(S('yearly', 'In-hand / year'), '₹ ' + fmt(inHandY)) +
+        row(S('gross', 'Gross salary / year'), '₹ ' + fmt(gross)) +
+        row(S('deductions', 'PF + prof. tax / year'), '₹ ' + fmt(epfEmp + pt)) +
+        '<p class="calc-note">' + S('note', 'Estimate using common assumptions: Basic = 50% of CTC, PF = 12% of basic, gratuity = 4.81%, professional tax ≈ ₹200/month. Income tax (TDS) is NOT deducted here; your actual payslip may differ.') + '</p>'
+      );
     }
   };
 

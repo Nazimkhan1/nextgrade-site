@@ -84,6 +84,11 @@ const LINES = [
   { prefix: 'tool', start: TOOLS_START, gap: [3, 6], seed: 13, slugs: [
     'bg-remover', 'hair-tryon',
   ] },
+  // Job-holder / money calculators (/calculator/<slug>/) — user 22 Nov 2026: interactive tools people
+  // Google for (AI chat can't replace a ranked tool) → real traffic. One every 2–3 days, most-searched first.
+  { prefix: 'calc', start: '2026-11-25', gap: [2, 3], seed: 41, slugs: [
+    'gratuity',
+  ] },
 ];
 
 const build = () => {
