@@ -208,6 +208,15 @@
         row(S('category', 'Category'), cat) +
         '<p class="calc-note">' + S('healthy', 'A BMI of 18.5–24.9 is usually considered healthy for adults.') + '</p>'
       );
+    },
+    tip: function () {
+      var bill = num('bill'), pct = num('pct'), people = num('people');
+      if (isNaN(bill) || isNaN(pct) || bill < 0) return err(S('fill', 'Please enter the bill amount and tip %.'));
+      if (isNaN(people) || people < 1) people = 1;
+      var tip = bill * pct / 100, total = bill + tip;
+      var html = row(S('tip', 'Tip amount'), '<b>' + fmt(tip, 2) + '</b>', true) + row(S('total', 'Total to pay'), '<b>' + fmt(total, 2) + '</b>', true);
+      if (people > 1) html += row(S('perPerson', 'Each person pays'), fmt(total / people, 2), true) + row(S('tipPerPerson', 'Tip per person'), fmt(tip / people, 2));
+      show(html);
     }
   };
 
