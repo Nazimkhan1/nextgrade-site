@@ -17,7 +17,7 @@ const C = {
     law: 'राष्ट्रीय ध्वज, संविधान या राष्ट्रगान का सार्वजनिक रूप से अपमान "राष्ट्रीय सम्मान अपमान निवारण अधिनियम, 1971" के तहत अपराध है, जिसमें तीन साल तक की जेल या जुर्माना या दोनों हो सकते हैं।',
     faq: [['क्या रात में घर पर तिरंगा लगा रह सकता है?', 'हाँ। जुलाई 2022 के बदलाव के बाद खुले में या घर पर लगा झंडा दिन-रात फहराया जा सकता है।'], ['क्या पॉलिएस्टर का झंडा लगा सकते हैं?', 'हाँ। दिसंबर 2021 से मशीन से बने और पॉलिएस्टर के झंडे की भी अनुमति है।'], ['तिरंगे का अनुपात क्या है?', 'लंबाई और चौड़ाई का अनुपात 3:2।'], ['अशोक चक्र में कितनी तीलियाँ होती हैं?', '24 तीलियाँ; रंग नेवी ब्लू।'], ['पुराना झंडा कैसे हटाएँ?', 'अकेले में, सम्मान के साथ — जैसे आदर से जलाकर; कूड़े में न फेंकें।']],
     src: 'आधार: भारत की ध्वज संहिता, 2002 (गृह मंत्रालय) और उसके 2021 व 2022 के संशोधन। नियम बदल सकते हैं — सरकारी कार्यक्रम के लिए गृह मंत्रालय के निर्देश देखें।',
-    rel: ['राष्ट्रगान अर्थ सहित', '26 जनवरी भाषण', 'मंच संचालन स्क्रिप्ट'],
+    rel: ['राष्ट्रगान अर्थ सहित', '26 जनवरी भाषण', 'मंच संचालन स्क्रिप्ट', '26 जनवरी क्विज़'],
   },
   en: {
     t: 'Indian Flag Rules — Hoisting the Tiranga at Home, School, on Vehicles (Flag Code 2002) | NextGrade', d: 'Rules for hoisting India’s national flag in simple words: Flag Code 2002 and the 2021–22 changes, flying the flag at night at home, the right way, what not to do, disposing of a damaged flag, school flag hoisting — with FAQ.',
@@ -32,7 +32,7 @@ const C = {
     law: 'Insulting the national flag, the Constitution or the national anthem in public is an offence under the Prevention of Insults to National Honour Act, 1971, punishable with up to three years in prison, a fine, or both.',
     faq: [['Can the flag stay up at home at night?', 'Yes. Since July 2022 a flag hoisted in the open or on a house may fly day and night.'], ['Is a polyester flag allowed?', 'Yes. Since December 2021, machine-made and polyester flags are allowed.'], ['What is the ratio of the Indian flag?', 'Length to height 3:2.'], ['How many spokes does the Ashoka Chakra have?', '24 spokes, in navy blue.'], ['How do I dispose of an old flag?', 'In private and with dignity — for example by burning it respectfully; never in the bin.']],
     src: 'Based on: Flag Code of India, 2002 (Ministry of Home Affairs) with its 2021 and 2022 amendments. Rules can change — for official events follow MHA instructions.',
-    rel: ['Jana Gana Mana with meaning', 'Republic Day speech', 'Anchoring script'],
+    rel: ['Jana Gana Mana with meaning', 'Republic Day speech', 'Anchoring script', 'Republic Day quiz'],
   },
   bn: {
     t: 'জাতীয় পতাকা তোলার নিয়ম — বাড়ি, স্কুল, অনুষ্ঠানে তেরঙা (পতাকা বিধি ২০০২) | NextGrade', d: 'ভারতের জাতীয় পতাকা তোলার নিয়ম সহজ ভাষায়: পতাকা বিধি ২০০২ ও ২০২১–২২-এর বদল, রাতে বাড়িতে পতাকা, সঠিক পদ্ধতি, কী করবেন না, ছেঁড়া পতাকা কীভাবে সরাবেন, স্কুলে পতাকা উত্তোলন — প্রশ্নোত্তরসহ।',
@@ -47,7 +47,7 @@ const C = {
     law: 'জনসমক্ষে জাতীয় পতাকা, সংবিধান বা জাতীয় সংগীতের অবমাননা "জাতীয় সম্মান অবমাননা প্রতিরোধ আইন, ১৯৭১" অনুযায়ী অপরাধ; তিন বছর পর্যন্ত জেল, জরিমানা বা দুটোই হতে পারে।',
     faq: [['রাতে বাড়িতে পতাকা থাকতে পারে?', 'হ্যাঁ। জুলাই ২০২২ থেকে খোলা জায়গায় বা বাড়িতে তোলা পতাকা দিনরাত উড়তে পারে।'], ['পলিয়েস্টারের পতাকা চলে?', 'হ্যাঁ। ডিসেম্বর ২০২১ থেকে যন্ত্রে তৈরি ও পলিয়েস্টারের পতাকাও চলে।'], ['পতাকার অনুপাত কত?', 'দৈর্ঘ্য আর প্রস্থ ৩:২।'], ['অশোকচক্রে কয়টি দণ্ড?', '২৪টি, নেভি ব্লু রঙের।'], ['পুরনো পতাকা কীভাবে সরাব?', 'একান্তে, সম্মানের সঙ্গে — যেমন সম্মানের সঙ্গে পুড়িয়ে; ডাস্টবিনে নয়।']],
     src: 'ভিত্তি: ভারতের পতাকা বিধি, ২০০২ (স্বরাষ্ট্র মন্ত্রক) ও তার ২০২১ ও ২০২২-এর সংশোধন। নিয়ম বদলাতে পারে — সরকারি অনুষ্ঠানে স্বরাষ্ট্র মন্ত্রকের নির্দেশ মানুন।',
-    rel: ['জনগণমন অর্থসহ', '২৬ জানুয়ারির ভাষণ', 'অনুষ্ঠান সঞ্চালনা'],
+    rel: ['জনগণমন অর্থসহ', '২৬ জানুয়ারির ভাষণ', 'অনুষ্ঠান সঞ্চালনা', 'প্রজাতন্ত্র দিবস কুইজ'],
   },
 };
 
@@ -55,7 +55,7 @@ export function buildTiranga(L, { page, write, P, esc, T, breadcrumbLd, LANGS })
   const code = L.code, U = C[code]; if (!U) return;
   const langs = LANGS.filter((l) => C[l.code]), path = '/tiranga-niyam/';
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: U.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
-  const relPaths = ['/rashtragan/jana-gana-mana/', '/speech/republic-day/', '/manch-sanchalan/26-january/'];
+  const relPaths = ['/rashtragan/jana-gana-mana/', '/speech/republic-day/', '/manch-sanchalan/26-january/', '/26-january-quiz/'];
   const rel = U.rel.map((n, i) => (code === 'bn' && i === 2) ? '' : `<a class="tag" href="${P(code === 'bn' && i === 2 ? LANGS[0] : L, relPaths[i])}">${esc(n)}</a>`).join(' ');
   write(L, path, page(L, {
     path, title: U.t, description: U.d, langs, jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [U.h1.replace(/^\S+\s/, ''), path]]), faqLd],
