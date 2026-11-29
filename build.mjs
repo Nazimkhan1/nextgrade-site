@@ -595,9 +595,12 @@ const paragraphs = (list) => list.map((p) => `<p>${esc(p)}</p>`).join('\n');
 const faqBlock = (faq) => `<div class="faq">${faq.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join('')}</div>`;
 
 /** Festivals from the current month on, wrapping round the year. */
+// By the real next date (user 29 Nov: a festival that has passed must drop off by itself, the nearest one comes first).
+// The site is rebuilt every day (daily release), so this list moves on its own. Festivals without a date table fall back to month order, after the dated ones.
 const upcoming = () => {
-  const m = new Date().getMonth() + 1;
-  return [...festivals].sort((a, b) => ((a.month - m + 12) % 12) - ((b.month - m + 12) % 12));
+  const t = todayIST(), m = +t.slice(5, 7);
+  const key = (f) => { const e = (DATES[f.slug] || []).find((x) => x.d >= t); return e ? e.d : `9999-${String(((f.month - m + 12) % 12) + 1).padStart(2, '0')}`; };
+  return [...festivals].map((f) => [key(f), f]).sort((a, b) => a[0].localeCompare(b[0])).map(([, f]) => f);
 };
 
 // ---- Every page, once per language
