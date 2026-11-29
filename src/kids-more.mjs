@@ -171,10 +171,32 @@ const URDU = {
   items: UR.map(([letter, nameHi, emoji, word, wordHi]) => ({ letter, emoji, word: word ? `${word} · ${wordHi}` : nameHi, speak: word ? `${nameHi} से ${wordHi}` : nameHi })),
 };
 
+const NATIONAL = {
+  slug: 'rashtriya-prateek', emoji: '🇮🇳',
+  name: { hi: 'भारत के राष्ट्रीय प्रतीक', en: 'National Symbols of India', hinglish: 'Bharat ke Rashtriya Prateek', bn: 'ভারতের জাতীয় প্রতীক' },
+  items: [
+    ['🇮🇳', 'National Flag — Tiranga', 'राष्ट्रीय ध्वज — तिरंगा', 'জাতীয় পতাকা — তেরঙা'],
+    ['🦁', 'National Emblem — Ashoka Lion Capital', 'राष्ट्रीय प्रतीक — अशोक स्तंभ', 'জাতীয় প্রতীক — অশোকস্তম্ভ'],
+    ['🎵', 'National Anthem — Jana Gana Mana', 'राष्ट्रगान — जन गण मन', 'জাতীয় সংগীত — জনগণমন'],
+    ['🎶', 'National Song — Vande Mataram', 'राष्ट्रगीत — वंदे मातरम्', 'জাতীয় গান — বন্দে মাতরম্'],
+    ['🐅', 'National Animal — Tiger', 'राष्ट्रीय पशु — बाघ', 'জাতীয় পশু — বাঘ'],
+    ['🦚', 'National Bird — Peacock', 'राष्ट्रीय पक्षी — मोर', 'জাতীয় পাখি — ময়ূর'],
+    ['🪷', 'National Flower — Lotus', 'राष्ट्रीय फूल — कमल', 'জাতীয় ফুল — পদ্ম'],
+    ['🌳', 'National Tree — Banyan', 'राष्ट्रीय वृक्ष — बरगद', 'জাতীয় গাছ — বট'],
+    ['🥭', 'National Fruit — Mango', 'राष्ट्रीय फल — आम', 'জাতীয় ফল — আম'],
+    ['🌊', 'National River — Ganga', 'राष्ट्रीय नदी — गंगा', 'জাতীয় নদী — গঙ্গা'],
+    ['🐬', 'National Aquatic Animal — Ganges River Dolphin', 'राष्ट्रीय जलीय जीव — गंगा डॉल्फ़िन', 'জাতীয় জলজ প্রাণী — গাঙ্গেয় শুশুক'],
+    ['🐘', 'National Heritage Animal — Elephant', 'राष्ट्रीय धरोहर पशु — हाथी', 'জাতীয় ঐতিহ্য প্রাণী — হাতি'],
+    ['₹', 'National Currency — Indian Rupee', 'राष्ट्रीय मुद्रा — रुपया', 'জাতীয় মুদ্রা — ভারতীয় রুপি'],
+    ['📅', 'National Calendar — Saka Calendar', 'राष्ट्रीय पंचांग — शक संवत', 'জাতীয় পঞ্জিকা — শকাব্দ'],
+    ['📜', 'National Motto — Satyameva Jayate', 'राष्ट्रीय आदर्श वाक्य — सत्यमेव जयते', 'জাতীয় নীতিবাক্য — সত্যমেব জয়তে'],
+  ].map(([emoji, en, hi, bn]) => ({ emoji, en, hi, bn })),
+};
+
 // Order on the hub and in the menu (sets from kids.mjs are slotted in by slug)
 const KIDS_ORDER = ['ginti', 'pahade', 'abc', 'hindi-varnamala', 'barakhadi', 'matra', 'bangla-bornomala', 'urdu-haroof', 'fruits', 'animals', 'vegetables', 'birds', 'flowers',
-  'colours', 'shapes', 'body-parts', 'vehicles', 'week-days', 'months', 'hindi-mahine'];
+  'colours', 'shapes', 'body-parts', 'vehicles', 'week-days', 'months', 'hindi-mahine', 'rashtriya-prateek'];
 
-const KIDS_MORE = [GINTI, PAHADE, BARAKHADI, MATRA, URDU, VEGETABLES, BIRDS, FLOWERS, COLOURS, SHAPES, BODY, VEHICLES, DAYS, MONTHS, HINDU_MONTHS];
+const KIDS_MORE = [GINTI, PAHADE, BARAKHADI, MATRA, URDU, VEGETABLES, BIRDS, FLOWERS, COLOURS, SHAPES, BODY, VEHICLES, DAYS, MONTHS, HINDU_MONTHS, NATIONAL];
 
 export { KIDS_MORE, KIDS_ORDER };

@@ -89,6 +89,12 @@ const KIDS_SEO = {
     hinglish: ['Colours Name Hindi aur English mein — Rangon ke Naam', 'Rangon ke naam Hindi aur English mein, awaaz ke saath — laal, neela, hara, peela aur 14 rang.'],
     bn: ['রঙের নাম বাংলা ও ইংরেজিতে — শব্দ সহ', 'রঙের নাম বাংলা ও ইংরেজিতে শব্দ সহ — লাল, নীল, সবুজ, হলুদ আর ১৪টি রং।'],
   },
+  'rashtriya-prateek': {
+    hi: ['भारत के राष्ट्रीय प्रतीक हिंदी और अंग्रेज़ी में — चित्र और आवाज़ के साथ', 'भारत के 15 राष्ट्रीय प्रतीक बच्चों के लिए: तिरंगा, अशोक स्तंभ, जन गण मन, बाघ, मोर, कमल, बरगद, आम, गंगा — हिंदी और English नाम, आवाज़ के साथ।'],
+    en: ['National Symbols of India for Kids — with Pictures, Sound and Hindi Names', '15 national symbols of India for children — flag, emblem, anthem, tiger, peacock, lotus, banyan, mango, Ganga, dolphin — with Hindi names and audio.'],
+    hinglish: ['Bharat ke Rashtriya Prateek — National Symbols Hindi aur English mein', 'Bachchon ke liye Bharat ke 15 rashtriya prateek: tiranga, Ashok stambh, Jana Gana Mana, baagh, mor, kamal, bargad, aam, Ganga — awaaz ke saath.'],
+    bn: ['ভারতের জাতীয় প্রতীক বাংলা ও ইংরেজিতে — ছবি ও শব্দ সহ', 'ছোটদের জন্য ভারতের ১৫টি জাতীয় প্রতীক: তেরঙা, অশোকস্তম্ভ, জনগণমন, বাঘ, ময়ূর, পদ্ম, বট, আম, গঙ্গা — শব্দ সহ।'],
+  },
   shapes: {
     hi: ['आकृतियों के नाम हिंदी और अंग्रेज़ी में (Shapes Name) — आवाज़ के साथ', 'आकृतियों के नाम हिंदी और English में — वृत्त (Circle), वर्ग (Square), त्रिभुज (Triangle), आयत (Rectangle), आवाज़ के साथ।'],
     en: ['Shapes Names in English and Hindi with Sound — Shapes for Kids', 'Learn shape names with sound — Circle (वृत्त), Square (वर्ग), Triangle (त्रिभुज), Rectangle (आयत) and more.'],
