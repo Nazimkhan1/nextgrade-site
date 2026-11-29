@@ -2051,18 +2051,21 @@ apply();new MutationObserver(apply).observe(document.documentElement,{attributes
 document.querySelectorAll('.ngc .lang-menu a[hreflang]').forEach(function(a){var code={hi:'hi',en:'en','hi-Latn':'hinglish',bn:'bn'}[a.getAttribute('hreflang')];if(!code)return;a.addEventListener('click',function(e){e.preventDefault();var u=new URL(location.href);u.searchParams.set('lang',G[code]||code);location.href=u.toString();});});
 document.querySelectorAll('.ngc .menu-btn').forEach(function(b){var box=b.closest('.ngc');b.addEventListener('click',function(e){e.stopPropagation();var o=!box.classList.contains('menu-open');box.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',String(o));b.textContent=o?'✕':'☰';});});
 document.addEventListener('click',function(e){document.querySelectorAll('.ngc details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});document.querySelectorAll('.ngc.menu-open').forEach(function(box){if(!e.target.closest('.nav')){box.classList.remove('menu-open');var b=box.querySelector('.menu-btn');if(b){b.textContent='☰';b.setAttribute('aria-expanded','false');}}});});})();</script>`;
-  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).forEach((d) => {
+  // tools: the site header already has the logo + language menu, so hide each tool's own small "NextGrade / Free tools" bar
+  // (user 29 Nov: double header). Only the brand+language bar is hidden; tool headers with other content stay.
+  const toolCss = '<style id="ngc-tool">header:not(.site-head):has(> a.brand):has(> select.langsel){display:none!important}</style>';
+  const walk = (dir, isTool) => readdirSync(dir, { withFileTypes: true }).forEach((d) => {
     const f = join(dir, d.name);
-    if (d.isDirectory()) { if (d.name !== 'icons' && d.name !== 'media') walk(f); return; }
+    if (d.isDirectory()) { if (d.name !== 'icons' && d.name !== 'media') walk(f, isTool); return; }
     if (d.name !== 'index.html') return;
     let html = readFileSync(f, 'utf8');
     if (html.includes('ngc-top') || html.includes('<header class="site-head">') || !/<body[^>]*>/.test(html)) return; // site pages (e.g. /tools/, /games/) already have it
     const url = f.slice(OUT.length).replace(/index\.html$/, '').replace(/\\/g, '/');
     const fix = (x) => x.replace(/"\/(en|hinglish|bn)\/__app__\/"/g, (_, l) => `"${url}?lang=${GAME[l]}"`).replace(/"\/__app__\/"/g, `"${url}?lang=${GAME.hi}"`); // language links point at this page
-    html = html.replace('</head>', `${css}\n</head>`).replace(/<body([^>]*)>/, `<body$1>\n${fix(top)}`).replace(/<\/body>(?![\s\S]*<\/body>)/, `${fix(bottom)}\n${js}\n</body>`);
+    html = html.replace('</head>', `${css}${isTool ? toolCss : ''}\n</head>`).replace(/<body([^>]*)>/, `<body$1>\n${fix(top)}`).replace(/<\/body>(?![\s\S]*<\/body>)/, `${fix(bottom)}\n${js}\n</body>`);
     writeFileSync(f, html);
   });
-  ['tools', 'games', 'celebrate'].forEach((d) => { if (existsSync(join(OUT, d))) walk(join(OUT, d)); });
+  ['tools', 'games', 'celebrate'].forEach((d) => { if (existsSync(join(OUT, d))) walk(join(OUT, d), d === 'tools'); });
 }
 
 // Old language-prefixed URLs of single-URL apps (e.g. /en/games/patang/ — 404 in Search Console, 25 Nov):
