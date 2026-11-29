@@ -218,6 +218,7 @@ All text is written by NextGrade or is public domain (old folk tales retold in o
 - [Gilli-Danda](https://nextgrade.in/games/gilli-danda/?lang=en)
 - [Pitthu (Lagori / Seven Stones)](https://nextgrade.in/games/pitthu/?lang=en)
 - [Aam Todo (Slingshot Mangoes)](https://nextgrade.in/games/aam-todo/?lang=en)
+- [Carrom](https://nextgrade.in/games/carrom/?lang=en)
 - [Bagh-Bakri (Tigers and Goats)](https://nextgrade.in/games/bagh-bakri/?lang=en)
 - [Kattam-Katti (Tic Tac Toe)](https://nextgrade.in/games/kattam-katti/?lang=en)
 - [Pallanguzhi (Ali Guli Mane)](https://nextgrade.in/games/pallanguzhi/?lang=en)
