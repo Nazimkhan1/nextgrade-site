@@ -1355,6 +1355,7 @@ ${hubExtraHtml('speech', L.code, esc)}
 <h1>${esc(x.h1)}</h1>
 <p class="lead">${esc(x.lead)}</p>
 <p class="no-print"><button class="btn btn-ghost sp-print" type="button">${esc(U.print)}</button>${sp.festival ? ` <a class="btn btn-ghost" href="${P(L, `/festivals/${sp.festival}/`)}">${esc(U.festLink)}</a>` : ''}</p>
+<p class="chips no-print sp-jump">${x.blocks.map((b, k) => `<a class="tag" href="#sp-${k}">${esc(b.h.split(' — ')[0])}</a>`).join(' ')}</p>
 ${block('sp-open', x.openH, paragraphs(x.open))}
 ${x.blocks.map((b, k) => block(`sp-${k}`, b.h, paragraphs(b.p))).join('\n')}
 <div class="ad no-print" aria-hidden="true"></div>
@@ -1364,6 +1365,7 @@ ${block('sp-slogans', x.slogansH, `<ul>${x.slogans.map((l) => `<li>${esc(l)}</li
 <ul>${x.tips.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
 <h2>${esc(x.faqH)}</h2>
 ${faqBlock(faq)}
+${sp.rel ? `<p class="chips no-print">${sp.rel.filter(([, n]) => n[L.code]).map(([rp, n]) => `<a class="tag" href="${L.code === 'hinglish' ? rp : P(L, rp)}">${esc(n[L.code])}</a>`).join(' ')}</p>` : ''}
 </article>`,
       }));
     });
