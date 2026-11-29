@@ -1,3 +1,4 @@
+import { nwMore } from './numwords-more.mjs';
 /**
  * Number in words (26 Nov 2026, high-traffic plan): Indian (lakh/crore) and international English, Hindi and Bengali,
  * cheque wording. The converter source is shared: evaluated here for the static pages and written to
@@ -100,7 +101,8 @@ ${conv}
   }));
   NUMBERS.forEach((n, k) => {
     const f = NW.indianFmt(n), w = NW.hiNum(n), e = NW.enIndian(n), intl = NW.enIntl(n), b = NW.bnNum(n), bd = NW.bnDigits(f), path = `${hub}${n}/`;
-    const faq = X.faq(f, w, e, b);
+    const more = nwMore(code, n, NW, esc);
+    const faq = [...X.faq(f, w, e, b), ...more.faq];
     const near = NUMBERS.slice(Math.max(0, k - 5), k + 6).filter((x) => x !== n);
     write(L, path, page(L, {
       path, title: X.title(f, w, e, intl, b, bd), description: X.desc(f, w, e, intl, b),
@@ -111,6 +113,7 @@ ${conv}
 <p class="lead"><b>${esc(code === 'bn' ? b : code === 'en' ? e : w)}</b>${code === 'en' ? '' : ` · ${esc(e)}`}</p>
 ${table(n)}
 <h2>${esc(X.chequeH)}</h2><p>${esc(X.chequeP)}</p><p class="nw-chq">${esc(NW.cheque(n, 0))}</p><p>${esc(X.chequeA)}</p><p class="nw-chq">₹${esc(f)}/-</p>
+${more.html}
 <div class="ad" aria-hidden="true"></div>
 <h2>${esc(X.convH)}</h2>${conv}
 <h2>${esc(X.near)}</h2><p class="nw-list">${near.map(link).join(' ')} <a class="tag" href="${P(L, hub)}">${esc(X.nav)} →</a>${n <= 100 ? ` <a class="tag" href="${P(L, '/kids/ginti/')}">🔢 1–100</a>` : ''}</p>

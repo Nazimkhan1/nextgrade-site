@@ -1633,7 +1633,7 @@ ${ffLetterNav()}
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/full-form/')}">${esc(U.hub)}</a> › ${esc(l)}</p>
 <h1>${esc(U.letterH1T(l))}</h1>
 <p class="lead">${esc(U.letterLeadT(l))} · ${esc(U.countT(sub.length))}</p>
-<ul class="ff-list">${sub.map(ffRow).join('')}</ul>
+<ul class="ff-list">${sub.map((x) => ffRow(x).replace('</li>', `<small class="ff-d" style="display:block;color:var(--muted);font-size:14px">${esc(note(x))}</small></li>`)).join('')}</ul>
 <div class="ad no-print" aria-hidden="true"></div>
 <h2 class="no-print">${esc(U.otherLetters)}</h2>
 ${ffLetterNav(l)}
