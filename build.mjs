@@ -1530,6 +1530,9 @@ ${others.length ? `<h2 class="no-print">${esc(U.more)}</h2>\n<div class="grid no
     const slugOf = (g) => (g === 'b' ? 'boy' : 'girl');
     const titleOf = (g) => (g === 'b' ? U.boy : U.girl);
     const leadOf = (g) => (g === 'b' ? U.boyLead : U.girlLead);
+    // meta description = lead + count + real examples, kept to ~155 characters (Bing/Google: not too short)
+    const richDesc = (lead, count, ex) => { const base = `${lead.replace(/[।.]\s*$/, '')} — ${count}: `; let out = base; for (const e of ex) { const nx = out === base ? out + e : `${out}, ${e}`; if (nx.length > 150) break; out = nx; } return `${out}…`; };
+    const exName = (x) => (L.code === 'hi' ? x.n : x.r);
     const letterNav = (g, active) => `<nav class="naam-letters" aria-label="${esc(U.byLetter)}">${lettersOf(g === 'b' ? boys : girls).map((l) => `<a class="naam-letter${l === active ? ' is-active' : ''}" href="${P(L, `/naam/${slugOf(g)}/${l.toLowerCase()}/`)}">${l}</a>`).join('')}</nav>`;
     const naamStyle = `<style>.naam-letters{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}.naam-letter{display:inline-flex;align-items:center;justify-content:center;min-width:2.3rem;height:2.3rem;padding:0 .4rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface);color:var(--text);font-weight:700;text-decoration:none}.naam-letter.is-active,.naam-letter:hover{background:var(--brand);color:#fff;border-color:var(--brand)}.naam-list{list-style:none;padding:0;margin:1rem 0;display:grid;gap:0}.naam-row{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:.6rem .2rem;border-bottom:1px dashed var(--line)}.naam-n b{font-size:1.15rem}.naam-r{color:var(--muted);font-weight:600;margin-left:.35rem}.naam-m{color:var(--muted);text-align:right;flex-shrink:0;max-width:55%}</style>`;
     // hub
@@ -1557,7 +1560,7 @@ ${faqBlock(hubFaq)}
       const list = g === 'b' ? boys : girls;
       const hubPath = `/naam/${slugOf(g)}/`;
       write(L, hubPath, page(L, {
-        path: hubPath, title: `${titleOf(g)} — ${U.hub} | ${NAME}`, description: leadOf(g),
+        path: hubPath, title: `${titleOf(g)} — ${U.hub} | ${NAME}`, description: richDesc(leadOf(g), U.countT(list.length), list.slice(0, 12).map(exName)),
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [U.hub, '/naam/'], [titleOf(g), hubPath]])],
         body: `<article class="wrap narrow article">${naamStyle}
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/naam/')}">${esc(U.hub)}</a> › ${esc(titleOf(g))}</p>
@@ -1576,7 +1579,7 @@ ${letterNav(g)}
         const lead = U.letterLeadT(l, g === 'b' ? U.boyKind : U.girlKind);
         const more = naamLetterMore(L.code, g, l, sub, esc, mean);
         write(L, path, page(L, {
-          path, title, description: lead,
+          path, title, description: richDesc(lead, U.countT(sub.length), list.filter((x) => x.r[0].toUpperCase() === l).slice(0, 12).map(exName)),
           jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [U.hub, '/naam/'], [titleOf(g), hubPath], [l, path]]), articleLd(L, h1, path), faqLd(more.faq)],
           body: `<article class="wrap narrow article">${naamStyle}
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/naam/')}">${esc(U.hub)}</a> › <a href="${P(L, hubPath)}">${esc(titleOf(g))}</a> › ${esc(l)}</p>
@@ -1624,7 +1627,7 @@ ${ffLetterNav()}
       const sub = FULLFORMS.filter((x) => x.a[0].toUpperCase() === l).sort(byAbbr);
       const path = `/full-form/letter/${l.toLowerCase()}/`;
       write(L, path, page(L, {
-        path, title: U.letterTitleT(l), description: U.letterLeadT(l),
+        path, title: U.letterTitleT(l), description: ((lead, ex) => { let out = `${lead.replace(/[।.]\s*$/, '')} — ${U.countT(sub.length)}: `; const b = out; for (const e of ex) { const nx = out === b ? out + e : `${out}, ${e}`; if (nx.length > 150) break; out = nx; } return `${out}…`; })(U.letterLeadT(l), sub.slice(0, 10).map((x, k) => (k < 2 ? `${x.a} (${x.f})` : x.a))),
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [U.hub, '/full-form/'], [l, path]]), articleLd(L, U.letterH1T(l), path)],
         body: `<article class="wrap narrow article">${ffStyle}
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/full-form/')}">${esc(U.hub)}</a> › ${esc(l)}</p>
@@ -1644,7 +1647,7 @@ ${ffLetterNav(l)}
       const related = FULLFORMS.filter((o) => o.a[0].toUpperCase() === l && o.a !== x.a).slice(0, 8);
       const faq = U.faqT(x.a, x.f).map(([q, a]) => ({ q, a }));
       write(L, path, page(L, {
-        path, title: U.termTitleT(x.a), description: U.termLeadT(x.a, x.f) + ' ' + note(x),
+        path, title: U.termTitleT(x.a), description: ((d) => (d.length >= 90 ? d : `${d} ${{ hi: 'आसान मतलब, कहाँ इस्तेमाल होता है और मिलते-जुलते फुल फॉर्म।', en: 'Simple meaning, where it is used, and related full forms.', hinglish: 'Aasaan matlab, kahan use hota hai aur milte-julte full form.', bn: 'সহজ অর্থ, কোথায় ব্যবহার হয় আর সম্পর্কিত ফুল ফর্ম।' }[L.code]}`))(U.termLeadT(x.a, x.f) + ' ' + note(x)),
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [U.hub, '/full-form/'], [`${x.a}`, path]]), articleLd(L, U.termH1T(x.a), path), faqLd(faq)],
         body: `<article class="wrap narrow article">${ffStyle}
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/full-form/')}">${esc(U.hub)}</a> › <a href="${P(L, `/full-form/letter/${l.toLowerCase()}/`)}">${esc(l)}</a> › ${esc(x.a)}</p>
