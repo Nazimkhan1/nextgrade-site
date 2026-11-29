@@ -172,7 +172,7 @@ const URDU = {
 };
 
 const NATIONAL = {
-  slug: 'rashtriya-prateek', emoji: '🇮🇳',
+  slug: 'rashtriya-prateek', emoji: '🇮🇳', noCorner: true,
   name: { hi: 'भारत के राष्ट्रीय प्रतीक', en: 'National Symbols of India', hinglish: 'Bharat ke Rashtriya Prateek', bn: 'ভারতের জাতীয় প্রতীক' },
   items: [
     ['🇮🇳', 'National Flag — Tiranga', 'राष्ट्रीय ध्वज — तिरंगा', 'জাতীয় পতাকা — তেরঙা'],
