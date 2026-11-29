@@ -2100,11 +2100,10 @@ if (CF_BEACON) {
 // Names in share links (?from=, ?to=, ?with=, ?d=, ?m=, ?score=) are dropped by GA's own "Redact data → URL query
 // parameters" setting on the NextGrade site web stream (GA ignores page_location overrides for this tag).
 if (GA_ID) {
-  // Not on the Nanhe Taare kids app (child-directed: no ads, no Google tags — plan kids-app §rules)
   const tag = `<!-- Google Analytics: counts visitors only --><script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script><script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${GA_ID}');</script>`;
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).forEach((d) => {
     const f = join(dir, d.name);
-    if (d.isDirectory()) { if (f !== join(OUT, 'nanhe-taare')) walk(f); return; }
+    if (d.isDirectory()) { walk(f); return; }
     if (!d.name.endsWith('.html')) return;
     const html = readFileSync(f, 'utf8');
     if (!html.includes(`gtag/js?id=${GA_ID}`) && !html.includes('http-equiv="refresh"') && /<head[^>]*>/.test(html)) writeFileSync(f, html.replace(/<head[^>]*>/, (h) => `${h}\n${tag}`));

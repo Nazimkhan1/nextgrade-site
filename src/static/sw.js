@@ -23,7 +23,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;                          // ads, analytics, fonts CDN: browser handles
-  if (/^\/(games|tools|nanhe-taare)\//.test(url.pathname)) return;    // they have their own workers
+  if (/^\/(games|tools)\//.test(url.pathname)) return;                // they have their own workers
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req).then((res) => {
