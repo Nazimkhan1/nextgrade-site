@@ -251,6 +251,11 @@ All text is written by NextGrade or is public domain (old folk tales retold in o
 - [Signature Maker](https://nextgrade.in/tools/signature-maker/): Sign on the screen or clean up a photo of a signature on paper — transparent PNG or white JPG, at form size and KB.
 - [Hindi & English Typing Test](https://nextgrade.in/tools/typing-test/): 1 to 15 minute typing test: WPM, accuracy and wrong words. Practise for SSC-style tests, backspace on/off.
 - [Land Unit Converter — Bigha, Katha, Acre](https://nextgrade.in/tools/land-converter/): Bigha, katha, biswa, kanal, acre, hectare, gaj and sq ft — by state.
+- [Card Print Studio — any ID card, ready to laminate](https://nextgrade.in/tools/card-print/): Aadhaar, PAN, voter ID, DL, Ayushman, e-Shram — from PDF or photos, front & back on A4 at real size, 4 cards a page, print directly.
+- [PAN Card Print — from e-PAN at card size](https://nextgrade.in/tools/pan-card-print/): e-PAN PDF (password = date of birth DDMMYYYY) or photo → real card size on A4 — PDF/print.
+- [Voter ID Print — front & back from e-EPIC](https://nextgrade.in/tools/voter-id-print/): e-EPIC PDF or card photos → voter ID front and back at real card size on A4 — PDF/print.
+- [Ayushman Card Print — at card size](https://nextgrade.in/tools/ayushman-card-print/): Downloaded Ayushman (PM-JAY) card PDF or photo → real card size on A4 — PDF/print.
+- [Aadhaar Card Print — front & back on one page](https://nextgrade.in/tools/aadhaar-print/): From your e-Aadhaar PDF (with password) or photos: front and back on A4 at real card size (85.6×54 mm) — PDF/print. PAN, voter ID too.
 - [Magic Slate — writing tablet for kids](https://nextgrade.in/tools/jaadui-slate/): Like an LCD writing tablet: write with a finger, glowing lines, 🗑️ clears in one tap, on/off switch, trace letters to practise.
 - [QR Code Maker — UPI, Link, WhatsApp](https://nextgrade.in/tools/qr-maker/): UPI payment QR (with amount), link, text, phone, WhatsApp and Wi-Fi QR codes — download PNG or SVG.
 - [Sticker Maker](https://nextgrade.in/tools/sticker-maker/): Turn a photo into a sticker: background removed, white outline, top/bottom text — 512×512 WebP. Text stickers too.
