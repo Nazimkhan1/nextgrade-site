@@ -182,6 +182,13 @@ const HOME_NEW = [
   ['/tools/krutidev/', '🔤', { hi: 'Krutidev ↔ Unicode', en: 'Krutidev ↔ Unicode', hinglish: 'Krutidev ↔ Unicode', bn: 'Krutidev ↔ Unicode' }, false],
 ];
 // Home quick tiles (design refresh 25 Nov 2026): the most used things, app-launcher style
+// Home is kept short (ChatGPT + our audit 29 Nov: home showed everything at once, ~15 phone screens): a few of each, then "see all"
+const HOME_ALL = {
+  hi: { fest: 'सभी त्योहार और तारीख़ें', games: (n) => `सभी ${n} गेम्स`, wishes: 'सभी शुभकामनाएँ', apps: 'सभी ऐप्स' },
+  en: { fest: 'All festivals and dates', games: (n) => `All ${n} games`, wishes: 'All wishes', apps: 'All apps' },
+  hinglish: { fest: 'Saare tyohaar aur tareekh', games: (n) => `Saare ${n} games`, wishes: 'Saari shubhkamnayein', apps: 'Saare apps' },
+  bn: { fest: 'সব উৎসব আর তারিখ', games: (n) => `সব ${n}টি গেম`, wishes: 'সব শুভেচ্ছা', apps: 'সব অ্যাপ' },
+};
 const HOME_TILES = [
   ['/mausam/', 'cloud-sun', 'b', { hi: 'मौसम', en: 'Weather', hinglish: 'Mausam', bn: 'আবহাওয়া' }, true],
   ['/tools/image-compress/', 'image-down', 'o', { hi: 'फ़ोटो KB कम', en: 'Photo to KB', hinglish: 'Photo KB kam', bn: 'ছবি KB কম' }, false],
@@ -615,12 +622,12 @@ LANGS.forEach((L) => {
 <nav class="tiles" aria-label="Quick links">${HOME_TILES.map(([h, ic, c, n, perLang]) => `<a class="tile" href="${perLang ? P(L, h) : `${h}?lang=${L.game}`}"><i class="c-${c}">${icon(ic, 26)}</i>${esc(n[L.code])}</a>`).join('')}</nav>
 </section></div>
 <section><h2>${esc(UT[L.code].homeH)}</h2><div class="pills">${TOOL_CATS.filter((c) => toolsIn(c).length).map((c) => `<a href="${P(L, `/tools/#${c.id}`)}">${c.emoji} ${esc(c.name[L.code])}</a>`).join('')}${CALCS.length ? `<a href="${P(L, '/calculator/')}">${esc(UT[L.code].calcH)}</a>` : ''}</div><p><a class="see-all" href="${P(L, '/tools/')}">${esc(UT[L.code].all)}</a></p></section>
-<section><h2>${esc(HOME_NEW_H[L.code])}</h2><div class="pills">${HOME_NEW.filter(([h]) => h !== '/shaadi-card/' || SHAADI_LIVE).map(([h, e, n, perLang]) => `<a href="${perLang ? P(L, h) : `${h}?lang=${L.game}`}">${e} ${esc(n[L.code])}</a>`).join('')}</div></section>
+<section><h2>${esc(HOME_NEW_H[L.code])}</h2>${((items) => `<div class="pills">${items.slice(0, 12).join('')}</div>${items.length > 12 ? `<details class="more-pills"><summary class="see-all">${esc({ hi: 'और देखें', en: 'Show more', hinglish: 'Aur dekhein', bn: 'আরও দেখুন' }[L.code])} (${items.length - 12})</summary><div class="pills" style="margin-top:10px">${items.slice(12).join('')}</div></details>` : ''}`)(HOME_NEW.filter(([h]) => h !== '/shaadi-card/' || SHAADI_LIVE).map(([h, e, n, perLang]) => `<a href="${perLang ? P(L, h) : `${h}?lang=${L.game}`}">${e} ${esc(n[L.code])}</a>`))}</section>
+<section><h2>${esc(T.home.secUpcoming)}</h2><div class="grid">${upcoming().slice(0, 4).map(festivalCard(L)).join('')}</div><p><a class="see-all" href="${P(L, '/festivals/')}">${esc(HOME_ALL[L.code].fest)} →</a></p></section>
 <section><h2>${esc(T.stories.h1)}</h2><div class="grid">${stories.slice(0, 3).map(storyCard(L)).join('')}</div><p><a class="see-all" href="${P(L, '/kahani/')}">${esc(T.stories.all)} →</a></p></section>
-<section><h2>${esc(T.home.secWishes)}</h2><div class="grid">${celebrateCards(L)}${wishes.map(wishCard(L)).join('')}${islamicCard(L)}</div></section>
-<section><h2>${esc(T.home.secUpcoming)}</h2><div class="grid">${upcoming().slice(0, 6).map(festivalCard(L)).join('')}</div></section>
-<section><h2>${esc(T.home.secGames)}</h2><div class="grid">${games.map(gameCard(L)).join('')}</div></section>
-<section><h2>${esc(T.home.secApps)}</h2><div class="grid">${apps.map(appCard(L)).join('')}</div></section>
+<section><h2>${esc(T.home.secGames)}</h2><div class="grid">${games.slice(0, 6).map(gameCard(L)).join('')}</div><p><a class="see-all" href="${P(L, '/games/')}">${esc(HOME_ALL[L.code].games(games.length))} →</a></p></section>
+<section><h2>${esc(T.home.secWishes)}</h2><div class="grid">${(celebrateCards(L) + wishes.map(wishCard(L)).join('') + islamicCard(L)).split('</a>').filter((x) => x.trim()).slice(0, 6).map((x) => `${x}</a>`).join('')}</div><p><a class="see-all" href="${P(L, '/wishes/')}">${esc(HOME_ALL[L.code].wishes)} →</a></p></section>
+<section><h2>${esc(T.home.secApps)}</h2><div class="grid">${apps.slice(0, 3).map(appCard(L)).join('')}</div><p><a class="see-all" href="${P(L, '/apps/')}">${esc(HOME_ALL[L.code].apps)} →</a></p></section>
 <section class="narrow"><h2>${esc(T.home.aboutH)}</h2><p>${esc(T.home.aboutP)}</p></section>
 </div>`,
     }),
