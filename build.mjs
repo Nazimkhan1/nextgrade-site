@@ -2065,6 +2065,12 @@ document.addEventListener('click',function(e){document.querySelectorAll('.ngc de
     if (html.includes('ngc-top') || html.includes('<header class="site-head">') || !/<body[^>]*>/.test(html)) return; // site pages (e.g. /tools/, /games/) already have it
     const url = f.slice(OUT.length).replace(/index\.html$/, '').replace(/\\/g, '/');
     const fix = (x) => x.replace(/"\/(en|hinglish|bn)\/__app__\/"/g, (_, l) => `"${url}?lang=${GAME[l]}"`).replace(/"\/__app__\/"/g, `"${url}?lang=${GAME.hi}"`); // language links point at this page
+    // share preview (WhatsApp/Facebook) for app pages that were written without og: tags — taken from the page's own title/description/canonical
+    if (!/property="og:title"/.test(html)) {
+      const g = (re) => ((html.match(re) || [])[1] || '');
+      const ttl = g(/<title>([^<]*)<\/title>/i), dsc = g(/<meta\s+name="description"\s+content="([^"]*)"/i), can = g(/<link\s+rel="canonical"\s+href="([^"]*)"/i) || `${SITE}${url}`;
+      if (ttl) html = html.replace('</head>', `<meta property="og:type" content="website">\n<meta property="og:site_name" content="${NAME}">\n<meta property="og:title" content="${ttl}">\n${dsc ? `<meta property="og:description" content="${dsc}">\n` : ''}<meta property="og:url" content="${can}">\n<meta property="og:image" content="https://nextgrade.in/og-image.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n</head>`);
+    }
     html = html.replace('</head>', `${css}${isTool ? toolCss : ''}\n</head>`).replace(/<body([^>]*)>/, `<body$1>\n${fix(top)}`).replace(/<\/body>(?![\s\S]*<\/body>)/, `${fix(bottom)}\n${js}\n</body>`);
     writeFileSync(f, html);
   });
