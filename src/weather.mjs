@@ -154,6 +154,9 @@ const BIG = ['delhi', 'mumbai', 'kolkata', 'bengaluru', 'chennai', 'hyderabad', 
 export function buildWeather(L, { page, write, P, esc, T, breadcrumbLd, V, LANGS }) {
   const W = WT[L.code], code = L.code;
   const name = (c) => cityName(code, c);
+  // two cities with the same name in this language (Aurangabad MH/Bihar, अमरावती MH/AP…): add the state to title + description so each page is unique
+  const dupNames = new Set(CITIES.map(name).filter((x, i, a) => a.indexOf(x) !== i));
+  const tName = (c) => (dupNames.has(name(c)) ? `${name(c)} (${stateName(code, c.state)})` : name(c));
   const byPop = [...CITIES].sort((a, b) => b.pop - a.pop);
   const big = BIG.map((s) => CITIES.find((c) => c.slug === s)).filter(Boolean);
   const css = `<style>.wx-now{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:16px;border-radius:18px;background:linear-gradient(135deg,rgba(51,154,240,.16),rgba(245,159,0,.12));margin:12px 0}.wx-big{font-size:3rem;font-weight:800;line-height:1}.wx-ico{font-size:3.2rem}.wx-sub{opacity:.85}.wx-tips{list-style:none;padding:0;margin:10px 0}.wx-tips li{padding:8px 12px;border-radius:12px;background:rgba(128,128,128,.1);margin:6px 0;font-weight:600}.wx-hours{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px}.wx-hours div{min-width:64px;text-align:center;padding:8px 4px;border:1px solid rgba(128,128,128,.25);border-radius:12px;font-size:.85rem}.wx-hours b{display:block;font-size:1.05rem}.wx-days td,.wx-days th,.wx-clim td,.wx-clim th{padding:6px 8px;text-align:center}.wx-days td:first-child,.wx-clim td:first-child{text-align:start}.wx-days,.wx-clim{width:100%;border-collapse:collapse}.wx-days tr,.wx-clim tr{border-bottom:1px solid rgba(128,128,128,.2)}.wx-clim tr.cur{background:rgba(245,159,0,.16);font-weight:700}.wx-list{columns:2 150px;padding-left:18px}.wx-find{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.wx-find input{flex:1 1 220px;padding:12px;border-radius:12px;border:1px solid rgba(128,128,128,.4);font:inherit;background:transparent;color:inherit}.wx-src{font-size:.8rem;opacity:.75}.wx-state h3{margin:18px 0 4px}</style>`;
@@ -209,7 +212,7 @@ ${states.map((s) => `<div class="wx-state"><h3>${esc(stateName(code, s))}</h3><u
       faqList = W.faq(n, M(hot), M(cold), wet);
     }
     write(L, path, page(L, {
-      path, title: W.title(n, c.en), description: W.desc(n),
+      path, title: W.title(tName(c), c.en), description: W.desc(tName(c)),
       noindex: !indexLangs(c).includes(code), altLangs: LANGS.filter((l) => indexLangs(c).includes(l.code)),
       jsonLd: [
         breadcrumbLd(L, [[T.nav.home, '/'], [W.nav, hub], [n, path]]),
