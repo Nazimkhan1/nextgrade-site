@@ -32,7 +32,7 @@ const ui = {
       btnCard: '💌 Wish Card बनाएं', btnFestivals: 'सभी त्योहार देखें',
       secWishes: 'रोज़ की शुभकामनाएँ', secUpcoming: 'आने वाले त्योहार', secGames: 'गेम्स', secApps: 'मुफ़्त ऐप्स और टूल्स',
       aboutH: 'NextGrade क्या है?',
-      aboutP: 'NextGrade एक छोटी, स्वतंत्र वेबसाइट है जहाँ हम भारत के त्योहारों के बारे में भरोसेमंद, सरल जानकारी और रोज़मर्रा के काम आने वाले छोटे-छोटे मुफ़्त ऐप्स बनाते हैं। हमारी कोशिश है कि हर पेज पढ़ने में आसान हो, मोबाइल पर जल्दी खुले और सच में काम आए।',
+      aboutP: 'NextGrade भारत में बनी एक छोटी, स्वतंत्र वेबसाइट है: PDF और फ़ोटो के मुफ़्त टूल्स, EMI-सैलरी-टैक्स कैलकुलेटर, निबंध और बच्चों की पढ़ाई, कहानियाँ, त्योहारों की तारीख़ें, शुभकामनाएँ और देसी खेल — सब एक जगह। आपकी फ़ाइलें आपके ही फ़ोन में प्रोसेस होती हैं, ज़्यादातर चीज़ें बिना लॉग-इन चलती हैं, और हर पेज मोबाइल पर जल्दी खुलने और सच में काम आने के लिए बना है।',
     },
     festivals: {
       title: 'भारत के त्योहार — कहानी, महत्व और शुभकामनाएँ | NextGrade',
@@ -107,17 +107,19 @@ const ui = {
       title: 'हमारे बारे में', desc: 'NextGrade के बारे में — हम कौन हैं, यह साइट क्यों बनाई और हमारी जानकारी कहाँ से आती है।',
       html: (contact) => `<p class="lead">NextGrade (nextgrade.in) भारत में बनी एक छोटी, स्वतंत्र वेबसाइट है।</p>
 <h2>हम क्या करते हैं</h2>
-<p>हम तीन तरह की चीज़ें बनाते हैं: <b>त्योहारों की सरल और भरोसेमंद जानकारी</b> — कहानी, महत्व, परंपराएँ, पकवान और शुभकामनाएँ; <b>त्योहारों के छोटे गेम्स</b>; और <b>मुफ़्त वेब ऐप्स</b>, जैसे खर्च और उधार का हिसाब रखने वाला Hisab Kitab और Wish Card Maker। साइट हिंदी, English, Hinglish और বাংলা में है।</p>
+<p>हम रोज़ के काम आने वाली चीज़ें बनाते हैं — <b>मुफ़्त ऑनलाइन टूल्स</b> (PDF और फ़ोटो छोटा करना, पासपोर्ट फ़ोटो, आधार/PAN कार्ड प्रिंट, हिंदी-बांग्ला टाइपिंग), <b>कैलकुलेटर</b> (EMI, सैलरी, इनकम टैक्स, GST, 8वाँ वेतन आयोग, उम्र, प्रतिशत), <b>पढ़ाई</b> (निबंध, भाषण, पहाड़े, बच्चों के लिए आवाज़ वाले फ़्लैशकार्ड), <b>कहानियाँ</b>, <b>त्योहारों की तारीख़ और गाइड</b>, <b>शुभकामनाएँ</b> और <b>देसी खेल</b>। साइट हिंदी, English, Hinglish और বাংলা में है।</p>
 <h2>हमारी जानकारी</h2>
-<p>त्योहारों के पेज आम तौर पर मानी जाने वाली परंपराओं, धार्मिक ग्रंथों की लोकप्रिय कथाओं और सार्वजनिक स्रोतों पर आधारित हैं। जिन त्योहारों की तारीख तिथि से तय होती है, उनके लिए हम महीना और तिथि लिखते हैं, क्योंकि अंग्रेज़ी तारीख हर साल बदलती है। कोई गलती दिखे तो <a href="${contact}">हमें बताएं</a> — हम जल्द सुधारेंगे।</p>
+<p>कैलकुलेटर और सरकारी गाइड सरकारी नियमों और आधिकारिक वेबसाइटों (जैसे आयकर विभाग, UIDAI, RBI) पर आधारित हैं, और हर पेज पर लिखा होता है कि जानकारी किस साल/नियम की है। त्योहारों के पेज आम तौर पर मानी जाने वाली परंपराओं और सार्वजनिक स्रोतों पर आधारित हैं; तिथि से तय होने वाले त्योहारों के लिए हम महीना और तिथि भी लिखते हैं। पैसे, टैक्स या सरकारी काम से जुड़ा बड़ा फ़ैसला लेने से पहले आधिकारिक स्रोत से ज़रूर पुष्टि करें। कोई गलती दिखे तो <a href="${contact}">हमें बताएं</a> — हम जल्द सुधारेंगे।</p>
 <h2>हमारे ऐप्स और आपका डेटा</h2>
-<p>हम कोई सर्वर या डेटाबेस में आपकी जानकारी नहीं रखते। ऐप्स आपका डेटा आपके ही डिवाइस पर रखते हैं, और Wish Card Maker आपका नाम या संदेश कहीं नहीं भेजता — कार्ड आपके ब्राउज़र में ही बनता है।</p>
+<p>हमारे टूल्स आपकी फ़ाइल (PDF, फ़ोटो, आधार/PAN कार्ड) <b>आपके ही फ़ोन या कंप्यूटर के ब्राउज़र में</b> प्रोसेस करते हैं — फ़ाइल हमारे पास नहीं आती और कहीं सेव नहीं होती। ज़्यादातर ऐप्स बिना लॉग-इन चलते हैं और आपका डेटा आपके ही डिवाइस पर रहता है। कुछ ऐप्स (जैसे Desi Games और बच्चों का ऐप Nanhe Taare) में <b>Google लॉग-इन पूरी तरह वैकल्पिक</b> है — लॉग-इन करने पर ही आपकी प्रगति Google Firebase पर सेव होती है, और आप उसे कभी भी मिटा सकते हैं। Wish Card Maker आपका नाम या संदेश कहीं नहीं भेजता। ज़्यादा जानकारी <a href="/privacy-policy/">Privacy Policy</a> में है।</p>
 <h2>यहाँ आपको क्या मिलेगा</h2>
 <ul>
-<li><a href="${contact.replace('contact/', '')}festivals/">त्योहारों की गाइड</a> — क्रिसमस से दिवाली तक हर बड़े त्योहार की कहानी, महत्व, रीति-रिवाज़, पकवान और अक्सर पूछे जाने वाले सवाल।</li>
-<li><a href="${contact.replace('contact/', '')}wishes/">शुभकामनाएँ</a> — गुड मॉर्निंग, जन्मदिन, सालगिरह, जुम्मा मुबारक जैसे रोज़ के मौक़ों के लिए हमारे अपने लिखे संदेश, कॉपी और WhatsApp बटन के साथ।</li>
-<li><a href="${contact.replace('contact/', '')}kahani/">कहानियाँ</a> — पंचतंत्र, अकबर-बीरबल, तेनाली राम जैसी पुरानी कहानियाँ, हमारे अपने शब्दों में, आवाज़ में सुनने और नाइट मोड के साथ।</li>
-<li><a href="${contact.replace('contact/', '')}islamic-calendar/">इस्लामी कैलेंडर</a>, <a href="${contact.replace('contact/', '')}games/">त्योहारों के गेम्स</a>, नाम वाले एनिमेटेड विश और <a href="${contact.replace('contact/', '')}wish-card/">Wish Card Maker</a>।</li>
+<li><a href="${contact.replace('contact/', '')}tools/">मुफ़्त टूल्स</a> — PDF/फ़ोटो कंप्रेस और रीसाइज़, पासपोर्ट फ़ोटो, आधार-PAN-वोटर कार्ड प्रिंट, सिग्नेचर, QR कोड, भूमि नाप कन्वर्टर, कृतिदेव ↔ यूनिकोड।</li>
+<li><a href="${contact.replace('contact/', '')}calculator/">कैलकुलेटर</a> — EMI, SIP, FD, सैलरी, इनकम टैक्स, GST, 8वाँ वेतन आयोग, उम्र, प्रतिशत; साथ में <a href="${contact.replace('contact/', '')}sarkari-guide/">सरकारी काम की आसान गाइड</a>।</li>
+<li><a href="${contact.replace('contact/', '')}nibandh/">निबंध</a>, <a href="${contact.replace('contact/', '')}speech/">भाषण</a>, <a href="${contact.replace('contact/', '')}application/">आवेदन पत्र</a>, <a href="${contact.replace('contact/', '')}full-form/">फुल फॉर्म</a> और <a href="${contact.replace('contact/', '')}kids/">बच्चों की पढ़ाई</a> (ABC, अ आ, गिनती, पहाड़े — आवाज़ के साथ)।</li>
+<li><a href="${contact.replace('contact/', '')}kahani/">कहानियाँ</a> — पंचतंत्र, अकबर-बीरबल, तेनाली राम, हमारे अपने शब्दों में, सुनने के विकल्प के साथ।</li>
+<li><a href="${contact.replace('contact/', '')}festivals/">त्योहारों की गाइड और तारीख़ें</a>, <a href="${contact.replace('contact/', '')}wishes/">शुभकामनाएँ</a>, <a href="${contact.replace('contact/', '')}islamic-calendar/">इस्लामी कैलेंडर</a>, <a href="${contact.replace('contact/', '')}mausam/">आज का मौसम</a>।</li>
+<li><a href="${contact.replace('contact/', '')}games/">देसी और त्योहारों के खेल</a>, और <a href="${contact.replace('contact/', '')}wish-card/">Wish Card Maker</a>।</li>
 </ul>
 <h2>हम कैसे लिखते हैं</h2>
 <p>हर पेज हम ख़ुद लिखते हैं — किसी दूसरी वेबसाइट या किताब से कॉपी नहीं करते। लिखने से पहले हम कई सार्वजनिक स्रोत, पंचांग और धार्मिक परंपराओं की जानी-मानी बातें मिलाकर देखते हैं। जहाँ अलग-अलग इलाक़ों में अलग मान्यताएँ हैं, वहाँ हम यह साफ़ लिखते हैं। धार्मिक विषयों पर हम सम्मान के साथ और बिना किसी पक्षपात के लिखते हैं, और तारीख़ों के लिए हमेशा स्थानीय पंचांग, गुरुद्वारा, मस्जिद या चर्च से पुष्टि करने की सलाह देते हैं।</p>
@@ -172,7 +174,7 @@ const ui = {
       btnCard: '💌 Make a Wish Card', btnFestivals: 'See all festivals',
       secWishes: 'Everyday wishes', secUpcoming: 'Upcoming festivals', secGames: 'Games', secApps: 'Free apps and tools',
       aboutH: 'What is NextGrade?',
-      aboutP: 'NextGrade is a small independent website from India. We write reliable, simple guides to Indian festivals and build small free apps for everyday life. Every page is meant to be easy to read, quick on a phone and genuinely useful.',
+      aboutP: 'NextGrade is a small independent website from India: free PDF and photo tools, EMI, salary and tax calculators, essays and kids learning, stories, festival dates, wishes and desi games — all in one place. Your files are processed on your own phone, most things work without a login, and every page is made to open fast on mobile and be genuinely useful.',
     },
     festivals: {
       title: 'Indian Festivals — Stories, Meaning and Wishes | NextGrade',
@@ -246,17 +248,19 @@ const ui = {
       title: 'About NextGrade', desc: 'About NextGrade — who we are, why we made this site and where our information comes from.',
       html: (contact) => `<p class="lead">NextGrade (nextgrade.in) is a small independent website made in India.</p>
 <h2>What we do</h2>
-<p>We make three kinds of things: <b>simple, reliable guides to Indian festivals</b> — their story, meaning, traditions, food and wishes; <b>small festival games</b>; and <b>free web apps</b> such as Hisab Kitab (an expense and lend/borrow tracker) and the Wish Card Maker. The site is available in Hindi, English, Hinglish and Bengali.</p>
+<p>We build things people use every day — <b>free online tools</b> (compress PDFs and photos, passport photos, Aadhaar/PAN card print, Hindi and Bengali typing), <b>calculators</b> (EMI, salary, income tax, GST, 8th Pay Commission, age, percentage), <b>study help</b> (essays, speeches, times tables, picture flashcards with a voice for children), <b>stories</b>, <b>festival dates and guides</b>, <b>wishes</b> and <b>desi games</b>. The site is in Hindi, English, Hinglish and Bengali.</p>
 <h2>Where our information comes from</h2>
-<p>Festival pages are based on widely followed traditions, well-known stories from religious texts and public sources. For festivals that follow the lunar calendar we give the month and tithi, because the calendar date changes every year. If you spot a mistake, please <a href="${contact}">tell us</a> and we will fix it.</p>
+<p>Calculators and government guides follow official rules and websites (such as the Income Tax Department, UIDAI and RBI), and each page says which year or rule it uses. Festival pages are based on widely followed traditions and public sources; for festivals fixed by the lunar calendar we also give the month and tithi. Before a big decision about money, tax or a government process, please check the official source. If you spot a mistake, <a href="${contact}">tell us</a> and we will fix it quickly.</p>
 <h2>Our apps and your data</h2>
-<p>We don't keep your information on any server or database. Our apps keep your data on your own device, and the Wish Card Maker never sends your names or message anywhere — the card is made in your browser.</p>
+<p>Our tools process your file (PDF, photo, Aadhaar/PAN card) <b>inside your own browser</b> — the file never reaches us and is not stored anywhere. Most apps work without a login and keep your data on your device. A few apps (such as Desi Games and the children's app Nanhe Taare) offer a <b>completely optional Google login</b>; only if you log in is your progress saved on Google Firebase, and you can delete it any time. Wish Card Maker never sends your name or message anywhere. See the <a href="/privacy-policy/">Privacy Policy</a> for details.</p>
 <h2>What you'll find here</h2>
 <ul>
-<li><a href="${contact.replace('contact/', '')}festivals/">Festival guides</a> — the story, meaning, customs, food and common questions for every major festival, from Christmas to Diwali.</li>
-<li><a href="${contact.replace('contact/', '')}wishes/">Wishes</a> — messages we write ourselves for everyday moments like Good Morning, birthdays, anniversaries and Jumma Mubarak, with copy and WhatsApp buttons.</li>
-<li><a href="${contact.replace('contact/', '')}kahani/">Stories</a> — classic tales from the Panchatantra, Akbar-Birbal, Tenali Raman and more, retold in our own words, with read-aloud and night mode.</li>
-<li>An <a href="${contact.replace('contact/', '')}islamic-calendar/">Islamic calendar</a>, <a href="${contact.replace('contact/', '')}games/">festival games</a>, animated wishes with a name and the <a href="${contact.replace('contact/', '')}wish-card/">Wish Card Maker</a>.</li>
+<li><a href="${contact.replace('contact/', '')}tools/">Free tools</a> — compress and resize PDFs/photos, passport photo, Aadhaar-PAN-Voter card print, signature, QR code, land unit converter, Krutidev ↔ Unicode.</li>
+<li><a href="${contact.replace('contact/', '')}calculator/">Calculators</a> — EMI, SIP, FD, salary, income tax, GST, 8th Pay Commission, age, percentage; plus <a href="${contact.replace('contact/', '')}sarkari-guide/">simple guides to government services</a>.</li>
+<li><a href="${contact.replace('contact/', '')}nibandh/">Essays</a>, <a href="${contact.replace('contact/', '')}speech/">speeches</a>, <a href="${contact.replace('contact/', '')}application/">application letters</a>, <a href="${contact.replace('contact/', '')}full-form/">full forms</a> and <a href="${contact.replace('contact/', '')}kids/">kids learning</a> (ABC, Hindi letters, counting, tables — with a voice).</li>
+<li><a href="${contact.replace('contact/', '')}kahani/">Stories</a> — Panchatantra, Akbar-Birbal, Tenali Raman, retold in our own words, with read-aloud.</li>
+<li><a href="${contact.replace('contact/', '')}festivals/">Festival guides and dates</a>, <a href="${contact.replace('contact/', '')}wishes/">wishes</a>, <a href="${contact.replace('contact/', '')}islamic-calendar/">Islamic calendar</a>, <a href="${contact.replace('contact/', '')}mausam/">today's weather</a>.</li>
+<li><a href="${contact.replace('contact/', '')}games/">Desi and festival games</a>, and <a href="${contact.replace('contact/', '')}wish-card/">Wish Card Maker</a>.</li>
 </ul>
 <h2>How we write</h2>
 <p>We write every page ourselves — nothing is copied from other websites or books. Before writing, we cross-check several public sources, almanacs (panchang) and well-known religious traditions. Where customs differ between regions, we say so. We write about faith with respect and without taking sides, and for dates we always suggest confirming with your local panchang, gurdwara, mosque or church.</p>
@@ -311,7 +315,7 @@ const ui = {
       btnCard: '💌 Wish Card banao', btnFestivals: 'Saare tyohar dekho',
       secWishes: 'Roz ki wishes', secUpcoming: 'Aane wale tyohar', secGames: 'Games', secApps: 'Free apps aur tools',
       aboutH: 'NextGrade kya hai?',
-      aboutP: 'NextGrade ek chhoti, independent website hai jahan hum Bharat ke tyoharon ke baare mein bharosemand, simple jaankari aur roz kaam aane wale chhote free apps banate hain. Koshish yahi hai ki har page padhne mein aasaan ho, phone pe jaldi khule aur sach mein kaam aaye.',
+      aboutP: 'NextGrade Bharat mein bani ek chhoti, independent website hai: PDF aur photo ke free tools, EMI-salary-tax calculator, nibandh aur bachchon ki padhai, kahaniyan, tyoharon ki tareekh, shubhkamnayein aur desi khel — sab ek jagah. Aapki files aapke hi phone mein process hoti hain, zyaadatar cheezein bina login chalti hain, aur har page mobile par jaldi khulne aur sach mein kaam aane ke liye bana hai.',
     },
     festivals: {
       title: 'Bharat ke Tyohar — Kahani, Mahatva aur Wishes | NextGrade',
@@ -385,17 +389,19 @@ const ui = {
       title: 'NextGrade ke baare mein', desc: 'NextGrade ke baare mein — hum kaun hain, ye site kyun banayi aur hamari jaankari kahan se aati hai.',
       html: (contact) => `<p class="lead">NextGrade (nextgrade.in) Bharat mein bani ek chhoti, independent website hai.</p>
 <h2>Hum kya karte hain</h2>
-<p>Hum teen tarah ki cheezein banate hain: <b>tyoharon ki simple aur bharosemand jaankari</b> — kahani, mahatva, parampara, pakwan aur wishes; <b>tyoharon ke chhote games</b>; aur <b>free web apps</b>, jaise kharche aur udhaar ka hisaab rakhne wala Hisab Kitab aur Wish Card Maker. Site Hindi, English, Hinglish aur Bangla mein hai.</p>
+<p>Hum roz ke kaam aane wali cheezein banate hain — <b>free online tools</b> (PDF aur photo chhota karna, passport photo, Aadhaar/PAN card print, Hindi-Bangla typing), <b>calculator</b> (EMI, salary, income tax, GST, 8th Pay Commission, umar, percentage), <b>padhai</b> (nibandh, bhashan, pahade, bachchon ke liye awaaz wale flashcard), <b>kahaniyan</b>, <b>tyoharon ki tareekh aur guide</b>, <b>shubhkamnayein</b> aur <b>desi khel</b>. Site Hindi, English, Hinglish aur বাংলা mein hai.</p>
 <h2>Hamari jaankari</h2>
-<p>Tyoharon ke pages aam taur pe maani jaane wali paramparaon, dharmik granthon ki mashhoor kathaon aur public sources pe based hain. Jin tyoharon ki tareekh tithi se tay hoti hai, unke liye hum mahina aur tithi likhte hain, kyunki English tareekh har saal badalti hai. Koi galti dikhe to <a href="${contact}">hamein batao</a> — hum jaldi theek karenge.</p>
+<p>Calculator aur sarkari guide sarkari niyamon aur official websites (jaise Income Tax Department, UIDAI, RBI) par based hain, aur har page par likha hota hai ki jaankari kis saal/niyam ki hai. Tyoharon ke page aam taur par maani jaane wali paramparaon aur public sources par based hain; tithi se tay hone wale tyoharon ke liye hum mahina aur tithi bhi likhte hain. Paise, tax ya sarkari kaam ka bada faisla lene se pehle official source se zaroor confirm karein. Koi galti dikhe to <a href="${contact}">humein batayein</a> — hum jaldi sudhaarenge.</p>
 <h2>Hamare apps aur aapka data</h2>
-<p>Hum kisi server ya database mein aapki jaankari nahi rakhte. Apps aapka data aapke hi device pe rakhte hain, aur Wish Card Maker aapka naam ya message kahin nahi bhejta — card aapke browser mein hi banta hai.</p>
+<p>Hamare tools aapki file (PDF, photo, Aadhaar/PAN card) <b>aapke hi phone ya computer ke browser mein</b> process karte hain — file hamare paas nahi aati aur kahin save nahi hoti. Zyaadatar apps bina login chalte hain aur aapka data aapke hi device par rehta hai. Kuch apps (jaise Desi Games aur bachchon ka app Nanhe Taare) mein <b>Google login poori tarah optional</b> hai — login karne par hi aapki pragati Google Firebase par save hoti hai, aur aap use kabhi bhi mita sakte hain. Wish Card Maker aapka naam ya sandesh kahin nahi bhejta. Zyada jaankari <a href="/privacy-policy/">Privacy Policy</a> mein hai.</p>
 <h2>Yahan aapko kya milega</h2>
 <ul>
-<li><a href="${contact.replace('contact/', '')}festivals/">Tyoharon ki guide</a> — Christmas se Diwali tak har bade tyohar ki kahani, mahatva, reeti-riwaaz, pakwan aur aksar puchhe jaane wale sawaal.</li>
-<li><a href="${contact.replace('contact/', '')}wishes/">Wishes</a> — Good Morning, birthday, anniversary, Jumma Mubarak jaise roz ke mauko ke liye hamare apne likhe message, copy aur WhatsApp button ke saath.</li>
-<li><a href="${contact.replace('contact/', '')}kahani/">Kahaniyan</a> — Panchatantra, Akbar-Birbal, Tenali Raman jaisi purani kahaniyan, hamare apne shabdon mein, awaaz mein sunne aur night mode ke saath.</li>
-<li><a href="${contact.replace('contact/', '')}islamic-calendar/">Islamic calendar</a>, <a href="${contact.replace('contact/', '')}games/">tyoharon ke games</a>, naam wale animated wish aur <a href="${contact.replace('contact/', '')}wish-card/">Wish Card Maker</a>.</li>
+<li><a href="${contact.replace('contact/', '')}tools/">Free tools</a> — PDF/photo compress aur resize, passport photo, Aadhaar-PAN-Voter card print, signature, QR code, zameen naap converter, Krutidev ↔ Unicode.</li>
+<li><a href="${contact.replace('contact/', '')}calculator/">Calculator</a> — EMI, SIP, FD, salary, income tax, GST, 8th Pay Commission, umar, percentage; saath mein <a href="${contact.replace('contact/', '')}sarkari-guide/">sarkari kaam ki aasaan guide</a>.</li>
+<li><a href="${contact.replace('contact/', '')}nibandh/">Nibandh</a>, <a href="${contact.replace('contact/', '')}speech/">bhashan</a>, <a href="${contact.replace('contact/', '')}full-form/">full form</a> aur <a href="${contact.replace('contact/', '')}kids/">bachchon ki padhai</a> (ABC, अ आ, ginti, pahade — awaaz ke saath).</li>
+<li><a href="${contact.replace('contact/', '')}kahani/">Kahaniyan</a> — Panchatantra, Akbar-Birbal, Tenali Raman, hamare apne shabdon mein, sunne ke option ke saath.</li>
+<li><a href="${contact.replace('contact/', '')}festivals/">Tyoharon ki guide aur tareekh</a>, <a href="${contact.replace('contact/', '')}wishes/">shubhkamnayein</a>, <a href="${contact.replace('contact/', '')}islamic-calendar/">Islamic calendar</a>, <a href="${contact.replace('contact/', '')}mausam/">aaj ka mausam</a>.</li>
+<li><a href="${contact.replace('contact/', '')}games/">Desi aur tyoharon ke khel</a>, aur <a href="${contact.replace('contact/', '')}wish-card/">Wish Card Maker</a>.</li>
 </ul>
 <h2>Hum kaise likhte hain</h2>
 <p>Har page hum khud likhte hain — kisi doosri website ya kitaab se copy nahi karte. Likhne se pehle hum kai public sources, panchang aur dharmik paramparaon ki jaani-maani baatein mila kar dekhte hain. Jahan alag-alag ilaakon mein alag maanyataayein hain, wahan hum ye saaf likhte hain. Dharmik vishayon pe hum izzat ke saath aur bina kisi paksh ke likhte hain, aur tareekhon ke liye hamesha local panchang, Gurdwara, masjid ya church se confirm karne ki salaah dete hain.</p>
@@ -450,7 +456,7 @@ const ui = {
       btnCard: '💌 উইশ কার্ড বানাও', btnFestivals: 'সব উৎসব দেখো',
       secWishes: 'রোজকার শুভেচ্ছা', secUpcoming: 'আসন্ন উৎসব', secGames: 'গেম', secApps: 'ফ্রি অ্যাপ ও টুল',
       aboutH: 'NextGrade কী?',
-      aboutP: 'NextGrade ভারতে তৈরি একটি ছোট, স্বাধীন ওয়েবসাইট। এখানে আমরা ভারতের উৎসব নিয়ে নির্ভরযোগ্য, সহজ লেখা আর রোজকার কাজে লাগে এমন ছোট ফ্রি অ্যাপ বানাই। চেষ্টা একটাই — প্রতিটি পাতা যেন পড়তে সহজ হয়, ফোনে তাড়াতাড়ি খোলে আর সত্যিই কাজে আসে।',
+      aboutP: 'NextGrade ভারতে তৈরি একটি ছোট, স্বাধীন ওয়েবসাইট: PDF আর ছবির ফ্রি টুল, EMI-বেতন-কর ক্যালকুলেটর, রচনা আর শিশুদের পড়া, গল্প, উৎসবের তারিখ, শুভেচ্ছা আর দেশি খেলা — সব এক জায়গায়। তোমার ফাইল তোমার ফোনেই প্রসেস হয়, বেশিরভাগ জিনিস লগইন ছাড়াই চলে, আর প্রতিটি পাতা মোবাইলে দ্রুত খুলতে আর সত্যিই কাজে লাগতে বানানো।',
     },
     festivals: {
       title: 'ভারতের উৎসব — গল্প, তাৎপর্য আর শুভেচ্ছা | NextGrade',
@@ -524,17 +530,19 @@ const ui = {
       title: 'আমাদের কথা', desc: 'NextGrade সম্পর্কে — আমরা কারা, কেন এই সাইট বানিয়েছি আর আমাদের তথ্য কোথা থেকে আসে।',
       html: (contact) => `<p class="lead">NextGrade (nextgrade.in) ভারতে তৈরি একটি ছোট, স্বাধীন ওয়েবসাইট।</p>
 <h2>আমরা কী করি</h2>
-<p>আমরা তিন রকমের জিনিস বানাই: <b>উৎসব নিয়ে সহজ ও নির্ভরযোগ্য লেখা</b> — গল্প, তাৎপর্য, রীতিনীতি, খাবার আর শুভেচ্ছা; <b>উৎসবের ছোট গেম</b>; আর <b>ফ্রি ওয়েব অ্যাপ</b>, যেমন খরচ আর ধার-দেনার হিসাব রাখার হিসাব কিতাব আর উইশ কার্ড মেকার। সাইটটি হিন্দি, ইংরেজি, হিংলিশ আর বাংলায় পাওয়া যায়।</p>
+<p>আমরা রোজকার কাজের জিনিস বানাই — <b>ফ্রি অনলাইন টুল</b> (PDF আর ছবি ছোট করা, পাসপোর্ট ছবি, আধার/PAN কার্ড প্রিন্ট, হিন্দি-বাংলা টাইপিং), <b>ক্যালকুলেটর</b> (EMI, বেতন, আয়কর, GST, অষ্টম বেতন কমিশন, বয়স, শতাংশ), <b>পড়াশোনা</b> (রচনা, বক্তৃতা, নামতা, শিশুদের জন্য আওয়াজসহ ফ্ল্যাশকার্ড), <b>গল্প</b>, <b>উৎসবের তারিখ ও গাইড</b>, <b>শুভেচ্ছা</b> আর <b>দেশি খেলা</b>। সাইটটি হিন্দি, English, Hinglish আর বাংলায়।</p>
 <h2>আমাদের তথ্য</h2>
-<p>উৎসবের পাতাগুলো প্রচলিত রীতিনীতি, ধর্মগ্রন্থের জনপ্রিয় কাহিনি আর সর্বজনীন সূত্রের ওপর ভিত্তি করে লেখা। যে উৎসবের তারিখ তিথি অনুযায়ী ঠিক হয়, সেখানে আমরা মাস আর তিথি লিখি, কারণ ইংরেজি তারিখ প্রতি বছর বদলায়। কোনো ভুল চোখে পড়লে <a href="${contact}">আমাদের জানাও</a> — আমরা তাড়াতাড়ি ঠিক করে দেব।</p>
+<p>ক্যালকুলেটর আর সরকারি গাইড সরকারি নিয়ম ও অফিসিয়াল ওয়েবসাইট (যেমন আয়কর দপ্তর, UIDAI, RBI) অনুযায়ী, আর প্রতিটি পাতায় লেখা থাকে তথ্যটি কোন বছর/নিয়মের। উৎসবের পাতা প্রচলিত রীতি আর সর্বজনীন সূত্রের ওপর ভিত্তি করে; তিথি দিয়ে ঠিক হওয়া উৎসবের জন্য মাস আর তিথিও লিখি। টাকা, কর বা সরকারি কাজের বড় সিদ্ধান্তের আগে অফিসিয়াল সূত্রে যাচাই করে নিয়ো। কোনো ভুল চোখে পড়লে <a href="${contact}">আমাদের জানাও</a> — দ্রুত ঠিক করব।</p>
 <h2>আমাদের অ্যাপ আর তোমার ডেটা</h2>
-<p>আমরা কোনো সার্ভার বা ডেটাবেসে তোমার তথ্য রাখি না। অ্যাপগুলো তোমার ডেটা তোমার নিজের ডিভাইসেই রাখে, আর উইশ কার্ড মেকার তোমার নাম বা বার্তা কোথাও পাঠায় না — কার্ড তোমার ব্রাউজারেই তৈরি হয়।</p>
+<p>আমাদের টুল তোমার ফাইল (PDF, ছবি, আধার/PAN কার্ড) <b>তোমার নিজের ফোন বা কম্পিউটারের ব্রাউজারেই</b> প্রসেস করে — ফাইল আমাদের কাছে আসে না, কোথাও সেভ হয় না। বেশিরভাগ অ্যাপ লগইন ছাড়াই চলে আর ডেটা তোমার ডিভাইসেই থাকে। কয়েকটি অ্যাপে (যেমন Desi Games আর শিশুদের অ্যাপ Nanhe Taare) <b>Google লগইন সম্পূর্ণ ঐচ্ছিক</b> — লগইন করলে তবেই তোমার অগ্রগতি Google Firebase-এ সেভ হয়, আর যখন খুশি মুছে দিতে পারো। Wish Card Maker তোমার নাম বা বার্তা কোথাও পাঠায় না। বিস্তারিত <a href="/privacy-policy/">Privacy Policy</a>-তে।</p>
 <h2>এখানে কী পাবে</h2>
 <ul>
-<li><a href="${contact.replace('contact/', '')}festivals/">উৎসবের গাইড</a> — বড়দিন থেকে দীপাবলি পর্যন্ত প্রতিটি বড় উৎসবের গল্প, তাৎপর্য, রীতিনীতি, খাবার আর সাধারণ প্রশ্নের উত্তর।</li>
-<li><a href="${contact.replace('contact/', '')}wishes/">শুভেচ্ছা</a> — সুপ্রভাত, জন্মদিন, বিবাহবার্ষিকী, জুম্মা মুবারকের মতো রোজকার মুহূর্তের জন্য আমাদের নিজেদের লেখা বার্তা, কপি আর WhatsApp বোতাম সহ।</li>
-<li><a href="${contact.replace('contact/', '')}kahani/">গল্প</a> — পঞ্চতন্ত্র, আকবর-বীরবল, তেনালি রামের মতো পুরোনো গল্প, আমাদের নিজের ভাষায়, পড়ে শোনানো আর নাইট মোড সহ।</li>
-<li><a href="${contact.replace('contact/', '')}islamic-calendar/">ইসলামি ক্যালেন্ডার</a>, <a href="${contact.replace('contact/', '')}games/">উৎসবের গেম</a>, নামের অ্যানিমেটেড উইশ আর <a href="${contact.replace('contact/', '')}wish-card/">উইশ কার্ড মেকার</a>।</li>
+<li><a href="${contact.replace('contact/', '')}tools/">ফ্রি টুল</a> — PDF/ছবি কম্প্রেস ও রিসাইজ, পাসপোর্ট ছবি, আধার-PAN-ভোটার কার্ড প্রিন্ট, সই, QR কোড, জমির মাপ কনভার্টার, বিজয় ↔ ইউনিকোড।</li>
+<li><a href="${contact.replace('contact/', '')}calculator/">ক্যালকুলেটর</a> — EMI, SIP, FD, বেতন, আয়কর, GST, অষ্টম বেতন কমিশন, বয়স, শতাংশ; সঙ্গে <a href="${contact.replace('contact/', '')}sarkari-guide/">সরকারি কাজের সহজ গাইড</a>।</li>
+<li><a href="${contact.replace('contact/', '')}nibandh/">রচনা</a>, <a href="${contact.replace('contact/', '')}speech/">বক্তৃতা</a>, <a href="${contact.replace('contact/', '')}full-form/">ফুল ফর্ম</a> আর <a href="${contact.replace('contact/', '')}kids/">শিশুদের পড়া</a> (ABC, অ আ, গোনা, নামতা — আওয়াজসহ)।</li>
+<li><a href="${contact.replace('contact/', '')}kahani/">গল্প</a> — পঞ্চতন্ত্র, আকবর-বীরবল, তেনালি রামন, আমাদের নিজের ভাষায়, শোনার সুবিধাসহ।</li>
+<li><a href="${contact.replace('contact/', '')}festivals/">উৎসবের গাইড ও তারিখ</a>, <a href="${contact.replace('contact/', '')}wishes/">শুভেচ্ছা</a>, <a href="${contact.replace('contact/', '')}islamic-calendar/">ইসলামি ক্যালেন্ডার</a>, <a href="${contact.replace('contact/', '')}mausam/">আজকের আবহাওয়া</a>।</li>
+<li><a href="${contact.replace('contact/', '')}games/">দেশি আর উৎসবের খেলা</a>, আর <a href="${contact.replace('contact/', '')}wish-card/">Wish Card Maker</a>।</li>
 </ul>
 <h2>আমরা কীভাবে লিখি</h2>
 <p>প্রতিটি পাতা আমরা নিজেরা লিখি — অন্য কোনো ওয়েবসাইট বা বই থেকে কপি করি না। লেখার আগে আমরা একাধিক সর্বজনীন সূত্র, পঞ্জিকা আর ধর্মীয় ঐতিহ্যের সুপরিচিত কথা মিলিয়ে দেখি। যেখানে অঞ্চলভেদে রীতি আলাদা, সেখানে তা স্পষ্ট করে লিখি। ধর্মীয় বিষয়ে আমরা শ্রদ্ধার সঙ্গে ও নিরপেক্ষভাবে লিখি, আর তারিখের জন্য সবসময় স্থানীয় পঞ্জিকা, গুরুদ্বার, মসজিদ বা গির্জা থেকে মিলিয়ে নিতে বলি।</p>
