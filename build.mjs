@@ -661,6 +661,16 @@ LANGS.forEach((L) => {
     const DT = DATE_TEXT[L.code], path = `/festivals/${LIST_YEAR}/`;
     const rows = festivalsInYear(LIST_YEAR).filter((e) => festivals.some((z) => z.slug === e.slug)).map((e) => { const f = festivals.find((z) => z.slug === e.slug); const x = lf(f, L); return { e, f, x }; });
     const notes = [...new Set(rows.filter((r) => r.e.note).map((r) => `${r.x.name}: ${DT.notes[r.e.note]}`))];
+    // month by month, each with its own H2 (Search Console 30 Nov: "january festival 2027", "festivals in january 2027") and a link to that month's calendar
+    const MT = {
+      hi: { h: (m, y) => `${m} ${y} के त्योहार`, p: (m, y, n, ns) => `${m} ${y} में ${n} बड़े त्योहार: ${ns.join(', ')}।`, cal: (m, y) => `${m} ${y} का कैलेंडर (छुट्टियों के साथ)` },
+      hinglish: { h: (m, y) => `${m} ${y} ke tyohar`, p: (m, y, n, ns) => `${m} ${y} mein ${n} bade tyohar: ${ns.join(', ')}.`, cal: (m, y) => `${m} ${y} ka calendar (chhuttiyon ke saath)` },
+      en: { h: (m, y) => `Festivals in ${m} ${y}`, p: (m, y, n, ns) => `${n} major festival${n > 1 ? 's' : ''} in ${m} ${y}: ${ns.join(', ')}.`, cal: (m, y) => `${m} ${y} calendar with holidays` },
+      bn: { h: (m, y) => `${m} ${y}-এর উৎসব`, p: (m, y, n, ns) => `${m} ${y}-এ ${n}টি বড় উৎসব: ${ns.join(', ')}।`, cal: (m, y) => `${m} ${y}-এর ক্যালেন্ডার (ছুটিসহ)` },
+    }[L.code];
+    const byMonth = [];
+    rows.forEach((r) => { const mi = +r.e.d.slice(5, 7) - 1; let g = byMonth.find((z) => z.mi === mi); if (!g) byMonth.push((g = { mi, slug: SLUG_M[mi], name: fmt(L.code, `${LIST_YEAR}-${r.e.d.slice(5, 7)}-01`).split(' ').slice(1, -1).join(' '), rows: [] })); g.rows.push(r); });
+    byMonth.sort((a, b) => a.mi - b.mi);
     write(
       L,
       path,
@@ -673,9 +683,12 @@ LANGS.forEach((L) => {
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/festivals/')}">${esc(T.nav.festivals)}</a> › ${LIST_YEAR}</p>
 <h1>${esc(DT.listH1(LIST_YEAR))}</h1>
 <p class="lead">${esc(DT.listLead(LIST_YEAR))}</p>
+<p class="chips">${byMonth.map((g) => `<a class="tag" href="#m-${g.slug}">${esc(g.name)}</a>`).join(' ')}</p>
+${byMonth.map((g) => `<h2 id="m-${g.slug}">${esc(MT.h(g.name, LIST_YEAR))}</h2>
+<p>${esc(MT.p(g.name, LIST_YEAR, g.rows.length, g.rows.map((r) => r.x.name)))}${LIST_YEAR === CAL_YEAR ? ` <a href="${P(L, `/calendar/${CAL_YEAR}/${g.slug}/`)}">📅 ${esc(MT.cal(g.name, LIST_YEAR))}</a>` : ''}</p>
 <div class="tblwrap"><table class="dates"><tr><th>${esc(DT.th[0])}</th><th>${esc(DT.th[1])}</th><th>${esc(DT.th[2])}</th></tr>
-${rows.map((r) => `<tr><td>${r.f.emoji} <a href="${P(L, `/festivals/${r.f.slug}/`)}">${esc(r.x.name)}</a></td><td>${esc(fmt(L.code, r.e.d))}${r.e.approx ? ` (${esc(DT.approx)})` : ''}</td><td>${esc(weekday(L.code, r.e.d))}</td></tr>`).join('\n')}
-</table></div>
+${g.rows.map((r) => `<tr><td>${r.f.emoji} <a href="${P(L, `/festivals/${r.f.slug}/`)}">${esc(r.x.name)}</a></td><td>${esc(fmt(L.code, r.e.d))}${r.e.approx ? ` (${esc(DT.approx)})` : ''}</td><td>${esc(weekday(L.code, r.e.d))}</td></tr>`).join('\n')}
+</table></div>`).join('\n')}
 ${notes.length ? `<ul class="note">${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
 <p class="note">${esc(DT.local)}</p>
 <p class="note">✅ ${esc(DT.checked)}</p>
