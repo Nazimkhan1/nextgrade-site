@@ -168,7 +168,7 @@ All text is written by NextGrade or is public domain (old folk tales retold in o
 - [Income Tax Calculator (FY 2026-27)](https://nextgrade.in/en/calculator/income-tax/): Enter your yearly income and see how much tax you pay under the new and the old regime — and which one is cheaper for you.
 - [In-hand Salary Calculator](https://nextgrade.in/en/calculator/salary/): Enter your yearly CTC (cost to company) and see what reaches your bank account every month after PF, professional tax and income tax.
 - [Age Calculator](https://nextgrade.in/en/calculator/age/): Enter your date of birth to find how many years, months and days old you are — and how many days are left until your next birthday.
-- [Percentage Calculator](https://nextgrade.in/en/calculator/percentage/): Quickly find a percentage of any number — for example, "10% of 500 = 50".
+- [Percentage Calculator](https://nextgrade.in/en/calculator/percentage/): Three percentage calculations in one place: X% of a number (10% of 500 = 50), what percent one number is of another, and the percentage increase or decrease.
 - [EMI Calculator](https://nextgrade.in/en/calculator/emi/): Enter the loan amount, interest rate and tenure to find your monthly instalment (EMI), total interest and total payment.
 - [BMI Calculator](https://nextgrade.in/en/calculator/bmi/): Enter your weight and height to find your Body Mass Index (BMI) and whether it is in the healthy range.
 - [SIP Calculator](https://nextgrade.in/en/calculator/sip/): Enter how much you invest each month, for how many years and the expected return, and see how much your money can grow.

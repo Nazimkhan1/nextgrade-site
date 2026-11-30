@@ -70,6 +70,18 @@
 
   var S = function (k, d) { return strings[k] != null ? strings[k] : d; };
 
+  // forms with a "mode" select: show only the fields for the chosen mode (label[data-mode])
+  var modeSel = form.elements.mode;
+  if (modeSel && modeSel.tagName === 'SELECT') {
+    var syncMode = function () {
+      var m = modeSel.value, ls = form.querySelectorAll('label[data-mode]');
+      for (var i = 0; i < ls.length; i++) ls[i].hidden = ls[i].getAttribute('data-mode') !== m;
+      if (out) out.hidden = true;
+    };
+    modeSel.addEventListener('change', syncMode);
+    syncMode();
+  }
+
   var calc = {
     age: function () {
       var from = val('dob'), to = val('on') || new Date().toISOString().slice(0, 10);
@@ -111,7 +123,8 @@
         var a = num('a'), b = num('b');
         if (isNaN(a) || isNaN(b) || a === 0) return err(S('fill', 'Please fill the numbers.'));
         var ch = (b - a) / a * 100;
-        show(row(S('change', 'Change'), (ch >= 0 ? '+' : '') + fmt(ch) + '%', true));
+        show(row(S('change', 'Change'), '<b>' + (ch >= 0 ? '+' : '') + fmt(ch) + '%</b> ' + (ch >= 0 ? S('up', 'increase') : S('down', 'decrease')), true) +
+          row(S('diff', 'Difference'), (b - a >= 0 ? '+' : '') + fmt(b - a)));
       }
     },
     emi: function () {
