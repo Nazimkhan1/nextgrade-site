@@ -147,6 +147,8 @@ await Promise.all(
   ),
 );
 const LANGS = ALL_LANGS.filter((l) => content[l.code]);
+// every game needs its name/description in each language, or the English page shows Hindi (user 30 Nov: Akshar Daud)
+LANGS.filter((l) => l.code !== 'hi').forEach((l) => { const miss = allGames.filter((g) => !(content[l.code].games || {})[g.slug]).map((g) => g.slug); if (miss.length) console.warn(`⚠️  games without ${l.code} text: ${miss.join(', ')}`); });
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, 'assets'), { recursive: true });

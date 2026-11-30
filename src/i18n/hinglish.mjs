@@ -908,6 +908,7 @@ const games = {
   'gotiyan': { name: 'Gotiyan', desc: 'Brainvita wali purani paheli: goti ke upar se koodo, aakhir mein sirf ek goti bachao — poore 32 goti wale board tak. Wapas aur hint.' },
   'jaadui-varg': { name: 'Jaadui Varg', desc: 'Khaane bharo taaki har line, column aur tirchhi line ka jod barabar ho — 3×3 se Khajuraho mandir ke 1000 saal purane 4×4 varg tak.' },
   'khiskao': { name: 'Khiskao Tasveer', desc: 'Tukde khaali jagah mein khiskaao aur dhalte suraj wale mahal ki tasveer poori karo — 3×3 aur 4×4. Hint aur star.' },
+  'akshar-daud': { name: 'Akshar Daud', desc: 'Chhote bachchon ka daud wala game: apna naam likho, daudo aur saamne se aate 1 2 3, A B C, क ख ग ya অ আ ই pakdo — har akshar awaaz mein bola jaata hai (क se kabootar). Chhoota akshar phir aata hai.' },
   'nadi-paar': { name: 'Nadi Paar', desc: 'Purani dimaagi paheli ab game mein: kisan, sher, bakri aur ghaas ko bina kuch khaaye-piye paar karao — phir Papa aur do bachche, aur 3 sipahi-3 chor. Hint, kam chaal par zyada star, WhatsApp challenge.' },
   quiz: { name: 'Bharat Quiz', desc: 'Roz 10 sawaal, har ek ke liye 10 second: rajya-rajdhani, rashtriya prateek, itihas, bhugol, vigyan, khel aur sanskriti. Har jawab ke baad ek rochak tathya, vishay-wise practice aur WhatsApp par score challenge.' },
   shabd: { name: 'Aaj ka Shabd', desc: 'Roz ek naya 5 akshar ka shabd — 6 koshish mein pehchano. Hindi shabd (Roman mein, matlab ke saath) ya English words. Rang batate hain kaunsa akshar sahi hai; result WhatsApp par bhejo aur streak banao.' },
