@@ -827,7 +827,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
         body: `<article class="wrap narrow article">
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/festivals/')}">${esc(T.nav.festivals)}</a> › ${esc(x.name)}</p>
 ${fromBanner(L, F.greet(x.name), f.emoji)}
-<h1>${f.emoji} ${esc(x.name)} <span style="color:var(--muted);font-weight:600">· ${esc(x.alt)}</span></h1>
+<h1>${f.emoji} ${esc(x.name)}${nd ? ` ${esc(String(nd.year))}` : ''} <span style="color:var(--muted);font-weight:600">· ${esc(x.alt)}</span></h1>
 ${nd ? `<div class="when-box"><p class="when-q">📅 ${esc(nd.q)}</p><p class="when-a"><b>${esc(nd.date)}</b>, ${esc(nd.weekday)}${nd.approx ? ` (${esc(DT.approx)})` : ''} · <span class="when-left">${esc(nd.left)}</span></p><p class="when-note">${esc(nd.a)} <a href="${P(L, `/festivals/${LIST_YEAR}/`)}">${esc(DT.listLink(LIST_YEAR))}</a></p></div>` : ''}
 <p class="lead">${esc(x.intro)}</p>
 ${celebrateButton(L, 'festival', f.slug)}
@@ -889,18 +889,20 @@ ${faqBlock(faq)}
     const x = lw(w, L);
     const W = T.wish;
     const more = wishes.filter((o) => o.slug !== w.slug);
+    // custom keyword title (Search Console queries); its part before ' — ' is also the H1
+    const wishTitle = w.slug === 'birthday' ? BDAY_TITLE[L.code] : WISH_TITLES[w.slug] ? WISH_TITLES[w.slug][L.code] : null;
     write(
       L,
       path,
       page(L, {
         path,
-        title: w.slug === 'birthday' ? BDAY_TITLE[L.code] : WISH_TITLES[w.slug] ? WISH_TITLES[w.slug][L.code] : W.title(x.name, x.alt),
+        title: wishTitle || W.title(x.name, x.alt),
         description: w.slug === 'birthday' ? BDAY_DESC[L.code] : W.desc(x.name),
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [T.nav.wishes, '/wishes/'], [x.name, path]]), articleLd(L, `${x.name} (${x.alt})`, path), faqLd(x.faq)],
         body: `<article class="wrap narrow article">
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/wishes/')}">${esc(T.nav.wishes)}</a> › ${esc(x.name)}</p>
 ${fromBanner(L, x.greet, w.emoji)}
-<h1>${w.emoji} ${esc(x.name)} <span style="color:var(--muted);font-weight:600">· ${esc(x.alt)}</span></h1>
+<h1>${w.emoji} ${wishTitle ? esc(wishTitle.split(' — ')[0]) : `${esc(x.name)} <span style="color:var(--muted);font-weight:600">· ${esc(x.alt)}</span>`}</h1>
 <p class="lead">${esc(x.intro)}</p>
 ${celebrateButton(L, 'wish', w.slug)}
 <h2>${esc(W.wishesH(x.name))}</h2>
