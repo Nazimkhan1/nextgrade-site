@@ -1,3 +1,4 @@
+import { HL } from './story-more-hinglish.mjs';
 /**
  * Per-story text under the story (27 Nov 2026, after Search Console listed ~40 story pages as "crawled / discovered —
  * not indexed": every page had the same source note + template FAQ). Own words, written for each story:
@@ -122,9 +123,12 @@ const H = {
   hi: ['बच्चों से पूछें', 'जवाब देखें', 'कहानी के कुछ शब्द', 'आज के जीवन में'],
   en: ['Questions to ask your child', 'See the answers', 'Words from the story', 'In everyday life'],
   bn: ['বাচ্চাকে জিজ্ঞেস করুন', 'উত্তর দেখুন', 'গল্পের কয়েকটি শব্দ', 'আজকের জীবনে'],
+  hinglish: ['Bachchon se poochhein', 'Jawab dekhein', 'Kahani ke kuch shabd', 'Aaj ke jeevan mein'],
 };
 export function storyMore(slug, code, esc) {
-  const L = code === 'hinglish' ? 'hi' : code, raw = S[slug]?.[L];
+  // Hinglish pages use the Roman-Hindi text (story-more-hinglish.mjs); Hindi only if a story has none yet
+  const hl = code === 'hinglish' && HL[slug];
+  const L = hl ? 'hinglish' : code === 'hinglish' ? 'hi' : code, raw = hl || S[slug]?.[L];
   if (!raw) return '';
   const [qs, ws, life] = raw.split(' ## '), U = H[L];
   const Q = qs.split(' ;; ').map((x) => x.split('|')), W = ws.split(' ;; ').map((x) => x.split('='));
