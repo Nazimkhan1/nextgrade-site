@@ -1505,10 +1505,20 @@ ${others.length ? `<h2>${esc(U.more)}</h2>\n<div class="grid">${others.map(card)
     const card = (c) => `<a class="card" href="${P(L, `/calculator/${c.slug}/`)}"><span class="emoji" aria-hidden="true">${c.emoji}</span><h3>${esc(name(c))}</h3><p>${esc(c[L.code].lead)}</p></a>`;
     const field = (c, f) => {
       const x = c[L.code], lab = esc((x.label && x.label[f.name]) || f.name);
-      if (f.kind === 'date') return `<label class="calc-field"><span>${lab}</span><input type="date" name="${f.name}"></label>`;
-      if (f.kind === 'select') return `<label class="calc-field"><span>${lab}</span><select name="${f.name}">${f.options.map((o) => `<option value="${o}">${esc((x.opt && x.opt[o]) || o)}</option>`).join('')}</select></label>`;
-      return `<label class="calc-field"><span>${lab}</span><input type="number" inputmode="decimal" step="${f.step || 'any'}" name="${f.name}"></label>`;
+      // fields with `mode` show only when the form's mode select has that value (calc.js switches them)
+      const firstMode = (c.fields.find((g) => g.name === 'mode') || { options: [] }).options[0];
+      const attr = f.mode ? ` data-mode="${f.mode}"${f.mode !== firstMode ? ' hidden' : ''}` : '';
+      if (f.kind === 'date') return `<label class="calc-field"${attr}><span>${lab}</span><input type="date" name="${f.name}"></label>`;
+      if (f.kind === 'select') return `<label class="calc-field"${attr}><span>${lab}</span><select name="${f.name}">${f.options.map((o) => `<option value="${o}">${esc((x.opt && x.opt[o]) || o)}</option>`).join('')}</select></label>`;
+      return `<label class="calc-field"${attr}><span>${lab}</span><input type="number" inputmode="decimal" step="${f.step || 'any'}" name="${f.name}"></label>`;
     };
+    // percentage page: ready table (percent × common numbers) and links to the related calculators
+    const pctTable = (x) => {
+      const nums = [100, 200, 500, 1000, 2000, 5000, 10000], pcts = [1, 2, 3, 5, 10, 12, 15, 18, 20, 25, 30, 40, 50, 75];
+      const f = (n) => Number(+n.toFixed(2)).toLocaleString('en-IN');
+      return `<h2>${esc(x.tableH)}</h2>\n<p>${esc(x.tableNote)}</p>\n<div class="table-wrap"><table class="months"><thead><tr><th>%</th>${nums.map((n) => `<th>${f(n)}</th>`).join('')}</tr></thead><tbody>${pcts.map((p) => `<tr><th>${p}%</th>${nums.map((n) => `<td>${f(p * n / 100)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    };
+    const related = (slugs) => { const r = slugs.map((s) => CALCS.find((o) => o.slug === s)).filter(Boolean); return r.length ? `<p class="chips no-print">${r.map((o) => `<a class="tag" href="${P(L, `/calculator/${o.slug}/`)}">${o.emoji} ${esc(name(o))}</a>`).join(' ')}</p>` : ''; };
     const calcStyle = `<style>.calc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:.6rem 0}.calc-col{border:1px solid var(--line);border-radius:14px;padding:.6rem .8rem}.calc-col.best{border:2px solid #2f9e44}.calc-col h3{margin:.2rem 0 .4rem;font-size:1.05rem}.calc-verdict{font-size:1.1rem;margin:.4rem 0}.calc-form{display:grid;gap:.9rem;margin:1.1rem 0}.calc-field{display:grid;gap:.3rem}.calc-field span{font-weight:600}.calc-field input::placeholder{color:var(--muted)}.calc-field input,.calc-field select{padding:.6rem .7rem;font-size:1.05rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface);color:var(--text);width:100%}.calc-result{margin-top:1rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--surface);color:var(--text)}.calc-row{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dashed var(--line)}.calc-row:last-child{border-bottom:0}.calc-strong{font-size:1.15rem}.calc-strong b{color:var(--brand)}.calc-note{margin:.6rem 0 0;font-size:.9rem;opacity:.8}.calc-err{color:#c0392b;margin:0}</style>`;
     write(L, '/calculator/', page(L, {
       path: '/calculator/', title: U.hubTitle, description: U.hubLead,
@@ -1545,6 +1555,9 @@ ${paragraphs(x.intro)}
 ${paragraphs(x.formula)}
 <h2>${esc(x.exampleH)}</h2>
 ${paragraphs(x.example)}
+${(x.more || []).map((m) => `<h2>${esc(m.h)}</h2>\n${m.list ? `<ul>${m.list.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}${m.p ? paragraphs(m.p) : ''}`).join('\n')}
+${x.tableH ? pctTable(x) : ''}
+${c.slug === 'percentage' ? related(['marks-percentage', 'discount', 'gst', 'cgpa-to-percentage', 'simple-interest']) : ''}
 <h2>${esc(U.faqH)}</h2>
 ${faqBlock(faq)}
 ${others.length ? `<h2 class="no-print">${esc(U.more)}</h2>\n<div class="grid no-print">${others.map(card).join('')}</div>` : ''}
@@ -1971,6 +1984,7 @@ const lastmodBase = (url) => {
   { const ks = path.match(/^\/kahani\/([^/]+)\/$/); if (ks && STORY_MORE_SLUGS.includes(ks[1])) return '2026-11-27'; }
   if (['/aaj/', '/purnima/', '/amavasya/', '/ekadashi/'].includes(path)) return todayIST();
   if (path.startsWith('/currency/')) return todayIST(); // rates change daily
+  { const cu = path.match(/^\/calculator\/([^/]+)\/$/); const cc = cu && allCalculators.find((c) => c.slug === cu[1]); if (cc && cc.updated) return cc.updated; }
   const sec = { '/mausam/': '2026-11-25', '/ghoomne-ki-jagah/': '2026-11-25', '/nuskhe/': '2026-11-25', '/surya-namaskar/': '2026-11-25', '/creator-guide/': '2026-11-25', '/calculator/youtube-earning/': '2026-11-25', '/sarkari-guide/': '2026-11-26', '/pranayam/': '2026-11-26', '/tools/photo-frame/': '2026-11-25' };
   for (const [pre, d] of Object.entries(sec)) if (path.startsWith(pre)) return d;
   if (/^\/wishes\/(marathi|gujarati|tamil|telugu|kannada|malayalam|punjabi|odia)\//.test(path)) return '2026-11-25';
