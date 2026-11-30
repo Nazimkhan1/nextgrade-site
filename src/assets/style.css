@@ -363,3 +363,5 @@ main > .wrap > section > h2:first-child { margin-top: 22px; }
 .ng-x { position: absolute; top: -4px; right: -4px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 1rem; cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) { .ng-sheet { animation: ng-up .25s ease-out; } @keyframes ng-up { from { transform: translateY(100%); } to { transform: none; } } }
 @media print { .ng-sheet { display: none !important; } }
+.card .days-left { font-size: 13px; color: #c2410c; background: #fff1e6; }
+@media (prefers-color-scheme: dark) { .card .days-left { color: #ffb37a; background: rgba(255,140,60,.15); } }

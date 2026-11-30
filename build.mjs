@@ -429,11 +429,13 @@ const articleLd = (L, headline, path) => ({
 const faqLd = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a } })) });
 
 // ---- Building blocks
+// days left on the card (user 30 Nov): written at build time and refreshed in the browser by site.js from data-d, so it is right every day
 const festivalCard = (L) => (f) => {
-  const x = lf(f, L);
+  const x = lf(f, L), nd = nextFestivalDate(f.slug, L.code, x.name, todayIST()), D = DATE_TEXT[L.code];
+  const days = nd && nd.days <= 400 ? `<span class="tag days-left" data-d="${nd.ymd}" data-t0="${esc(D.today)}" data-t1="${esc(D.tomorrow)}" data-tn="${esc(D.left('{n}'))}">⏳ ${esc(nd.left)}</span>` : '';
   return `<a class="card" href="${P(L, `/festivals/${f.slug}/`)}">
 <span class="emoji" aria-hidden="true">${f.emoji}</span>
-<h3>${esc(x.name)} · ${esc(x.alt)}</h3>
+${days}<h3>${esc(x.name)} · ${esc(x.alt)}</h3>
 <p>${esc(x.when)}</p>
 </a>`;
 };

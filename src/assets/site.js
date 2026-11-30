@@ -209,3 +209,15 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openMenus(
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {}));
 }
+
+// Festival cards: days left, counted on this device every day (the page is built once a day)
+(() => {
+  const els = document.querySelectorAll('.days-left[data-d]');
+  if (!els.length) return;
+  const now = new Date(), t = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  els.forEach((el) => {
+    const [y, m, d] = el.dataset.d.split('-').map(Number), n = Math.round((Date.UTC(y, m - 1, d) - t) / 864e5);
+    if (n < 0) { el.remove(); return; }
+    el.textContent = `⏳ ${n === 0 ? el.dataset.t0 : n === 1 ? el.dataset.t1 : el.dataset.tn.replace('{n}', n)}`;
+  });
+})();
