@@ -32,6 +32,14 @@ import { NAAM_EXTRA, NAAM_BN, naamLetterMore } from './src/naam-more.mjs';
 const babyNames = [...babyNamesBase.map((x) => ({ ...x, mBn: x.mBn || NAAM_BN[x.r] })), ...NAAM_EXTRA];
 import { FULLFORMS, FF_UI, ffSlug } from './src/fullforms.mjs';
 import { FF_MORE, FF_MORE_H, ffMoreDate } from './src/fullforms-more.mjs';
+import { FF_HINDI } from './src/fullforms-hindi.mjs';
+// "<ABBR> full form in Hindi": label for the definition box + one FAQ (Search Console 30 Nov: "uae full form in hindi", "यूएई का फुल फॉर्म हिंदी में")
+const FF_HI_UI = {
+  hi: { l: (a) => `${a} का हिंदी में फुल फॉर्म`, q: (a) => `${a} का हिंदी में फुल फॉर्म क्या है?`, a: (a, f, h) => `हिंदी में ${a} का फुल फॉर्म "${h}" है (अंग्रेज़ी में: ${f})।` },
+  hinglish: { l: (a) => `Hindi mein ${a} ka full form`, q: (a) => `${a} ka full form Hindi mein kya hai?`, a: (a, f, h) => `Hindi mein ${a} ka full form "${h}" hai (English mein: ${f}).` },
+  en: { l: (a) => `${a} full form in Hindi`, q: (a) => `What is the full form of ${a} in Hindi?`, a: (a, f, h) => `In Hindi, the full form of ${a} is "${h}" (in English: ${f}).` },
+  bn: { l: (a) => `হিন্দিতে ${a}-এর ফুল ফর্ম`, q: (a) => `হিন্দিতে ${a}-এর ফুল ফর্ম কী?`, a: (a, f, h) => `হিন্দিতে ${a}-এর ফুল ফর্ম "${h}" (ইংরেজিতে: ${f})।` },
+};
 import { whyFaq } from './src/festival-why.mjs';
 import { rules as allRules, KHEL_UI } from './src/khel.mjs';
 import { LIST_YEAR, DATES, nextFestivalDate, festivalsInYear, fmt, weekday, DATE_TEXT, DATE_FIXED } from './src/festival-dates.mjs';
@@ -1670,7 +1678,9 @@ ${ffLetterNav(l)}
       const path = `/full-form/${ffSlug(x)}/`;
       const l = x.a[0].toUpperCase();
       const related = FULLFORMS.filter((o) => o.a[0].toUpperCase() === l && o.a !== x.a).slice(0, 8);
+      const hn = FF_HINDI[ffSlug(x)], HU = FF_HI_UI[L.code];
       const faq = U.faqT(x.a, x.f).map(([q, a]) => ({ q, a }));
+      if (hn) faq.splice(1, 0, { q: HU.q(x.a), a: HU.a(x.a, x.f, hn) });
       write(L, path, page(L, {
         path, title: U.termTitleT(x.a), description: ((d) => (d.length >= 90 ? d : `${d} ${{ hi: 'आसान मतलब, कहाँ इस्तेमाल होता है और मिलते-जुलते फुल फॉर्म।', en: 'Simple meaning, where it is used, and related full forms.', hinglish: 'Aasaan matlab, kahan use hota hai aur milte-julte full form.', bn: 'সহজ অর্থ, কোথায় ব্যবহার হয় আর সম্পর্কিত ফুল ফর্ম।' }[L.code]}`))(U.termLeadT(x.a, x.f) + ' ' + note(x)),
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [U.hub, '/full-form/'], [`${x.a}`, path]]), articleLd(L, U.termH1T(x.a), path), faqLd(faq)],
@@ -1678,7 +1688,7 @@ ${ffLetterNav(l)}
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/full-form/')}">${esc(U.hub)}</a> › <a href="${P(L, `/full-form/letter/${l.toLowerCase()}/`)}">${esc(l)}</a> › ${esc(x.a)}</p>
 <h1>${esc(U.termH1T(x.a))}</h1>
 <p class="lead">${esc(U.termLeadT(x.a, x.f))}</p>
-<div class="ff-def"><b>${esc(x.a)}</b> ${esc(U.stands)} <b>${esc(x.f)}</b>.<br>${esc(note(x))}</div>
+<div class="ff-def"><b>${esc(x.a)}</b> ${esc(U.stands)} <b>${esc(x.f)}</b>.<br>${hn ? `${esc(HU.l(x.a))}: <b lang="hi">${esc(hn)}</b><br>` : ''}${esc(note(x))}</div>
 ${FF_MORE[ffSlug(x)] ? `<h2>${esc(FF_MORE_H[L.code])}</h2>\n${FF_MORE[ffSlug(x)][L.code].map((t) => `<p>${esc(t)}</p>`).join('\n')}\n` : ''}<div class="ad no-print" aria-hidden="true"></div>
 <h2>${esc(U.faqH)}</h2>
 ${faqBlock(faq)}
@@ -1948,7 +1958,7 @@ const lastmodBase = (url) => {
   if (['/', '/games/', '/kahani/'].includes(path)) return [CONTENT_DATE, lastRelease].sort().pop();
   // sections added later: the date they first went live (25–26 Nov 2026); daily pages change every day
   // pages that got hand-written content after Search Console's "crawled, not indexed" list (plan Q, 26 Nov 2026)
-  { const ff = path.match(/^\/full-form\/([^/]+)\/$/); if (ff && FF_MORE[ff[1]]) return ffMoreDate(ff[1]); }
+  { const ff = path.match(/^\/full-form\/([^/]+)\/$/); if (ff && FF_HINDI[ff[1]]) return '2026-11-30'; if (ff && FF_MORE[ff[1]]) return ffMoreDate(ff[1]); } // 30 Nov: full form in Hindi on every term page
   if (/^\/calendar\/\d{4}\/[a-z]+\/$/.test(path)) return '2026-11-26';
   if (/^\/naam\/(boy|girl)\/[a-z]\/$/.test(path)) return '2026-11-28'; // more names + per-letter block (src/naam-more.mjs)
   if (['/speech/', '/wish-card/', '/nuskhe/'].includes(path) || /^\/naam\/(boy|girl)\//.test(path)) return '2026-11-26';
