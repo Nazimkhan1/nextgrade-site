@@ -2098,10 +2098,12 @@ tools.forEach((t) => {
 // site's header/footer CSS copied and scoped under .ngc so each app keeps its own design. The language menu switches ?lang=.
 {
   const scope = (css) => {
-    const KEEP = /(site-head|\.logo|\.nav\b|nav-group|head-right|lang-menu|menu-btn|site-foot|foot-|\.wrap\b|menu-open)/;
+    const KEEP = /(site-head|\.logo|\.nav\b|nav-group|head-right|lang-menu|menu-btn|site-foot|foot-|\.wrap\b|menu-open|theme-btn)/;
     const out = [];
     const rule = (sel, body) => {
       if (sel.trim() === ':root') return `.ngc{${body}}`;
+      const th = sel.trim().match(/^(:root(?:\[data-theme="(?:light|dark)"\]|:not\(\[data-theme="(?:light|dark)"\]\)))(.*)$/);
+      if (th) return th[2].trim() ? (KEEP.test(th[2]) ? `${th[1]} .ngc ${th[2].trim()}{${body}}` : '') : `${th[1]} .ngc{${body}}`;
       if (!KEEP.test(sel)) return '';
       return `${sel.split(',').map((x) => { x = x.trim(); return x.startsWith('body.menu-open') ? x.replace('body.menu-open', '.ngc.menu-open') : `.ngc ${x}`; }).join(',')}{${body}}`;
     };
@@ -2120,7 +2122,7 @@ tools.forEach((t) => {
     return out.join('\n');
   };
   const scoped = scope(readFileSync('src/assets/style.css', 'utf8'));
-  const css = `<style id="ngc-css">.ngc{font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.7;color:var(--text);-webkit-text-size-adjust:100%}.ngc *{box-sizing:border-box}.ngc a{color:var(--brand)}.ngc[hidden]{display:none!important}.ngc-top{position:sticky;top:0;z-index:1000}.ngc{width:100%;align-self:stretch;flex:0 0 auto;text-align:left}.ngc .site-head,.ngc .site-foot{display:block;margin:0;justify-content:initial;align-items:initial}.ngc .site-head{position:relative;background:var(--bg);padding:0}.ngc details{background:none;border:0;padding:0;margin:0;border-radius:0;box-shadow:none}.ngc summary{background:none;border:0;margin:0}.ngc ul,.ngc li{margin:0}.ngc h4{font-family:inherit;line-height:1.3}.ngc nav{background:none;border:0;padding:0}.ngc .site-foot{text-align:left}.ngc .theme-btn{display:none}\n${scoped}</style>`;
+  const css = `<script>(function(){try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script><style id="ngc-css">.ngc{font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.7;color:var(--text);-webkit-text-size-adjust:100%}.ngc *{box-sizing:border-box}.ngc a{color:var(--brand)}.ngc[hidden]{display:none!important}.ngc-top{position:sticky;top:0;z-index:1000}.ngc{width:100%;align-self:stretch;flex:0 0 auto;text-align:left}.ngc .site-head,.ngc .site-foot{display:block;margin:0;justify-content:initial;align-items:initial}.ngc .site-head{position:relative;background:var(--bg);padding:0}.ngc details{background:none;border:0;padding:0;margin:0;border-radius:0;box-shadow:none}.ngc summary{background:none;border:0;margin:0}.ngc ul,.ngc li{margin:0}.ngc h4{font-family:inherit;line-height:1.3}.ngc nav{background:none;border:0;padding:0}.ngc .site-foot{text-align:left}.ngc .theme-btn{display:none}\n${scoped}</style>`;
   const parts = Object.fromEntries(LANGS.map((L) => {
     const html = page(L, { path: '/__app__/', title: '', description: '', body: '' });
     return [L.code, { head: html.match(/<header class="site-head">[\s\S]*?<\/header>/)[0], foot: html.match(/<footer class="site-foot">[\s\S]*?<\/footer>/)[0] }];
@@ -2130,7 +2132,7 @@ tools.forEach((t) => {
   const GAME = Object.fromEntries(LANGS.map((L) => [L.code, L.game]));
   const js = `<script>(function(){var G=${JSON.stringify(GAME)};function cur(){var q=new URLSearchParams(location.search).get('lang'),h=(document.documentElement.lang||'hi').toLowerCase();if(h==='hi-latn'||q==='hinglish')return 'hinglish';if(h.indexOf('bn')===0)return 'bn';if(h.indexOf('en')===0)return 'en';if(h.indexOf('hi')===0)return 'hi';return G[q]?q:'hi';}
 function apply(){var L=cur();document.querySelectorAll('[data-ngc]').forEach(function(d){d.hidden=d.getAttribute('data-ngc')!==L;});}
-apply();document.addEventListener('DOMContentLoaded',apply);new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});var sec=location.pathname.split('/')[1];document.querySelectorAll('.ngc .nav-group').forEach(function(g){if(g.querySelector('a[href$="/'+sec+'/"]'))g.querySelector('summary').setAttribute('aria-current','page');});
+apply();document.addEventListener('DOMContentLoaded',apply);document.querySelectorAll('.ngc .theme-btn').forEach(function(b){b.addEventListener('click',function(){var r=document.documentElement,t=r.getAttribute('data-theme'),d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=d?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('ng-theme',n)}catch(e){}});});new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});var sec=location.pathname.split('/')[1];document.querySelectorAll('.ngc .nav-group').forEach(function(g){if(g.querySelector('a[href$="/'+sec+'/"]'))g.querySelector('summary').setAttribute('aria-current','page');});
 document.querySelectorAll('.ngc .lang-menu a[hreflang]').forEach(function(a){var code={hi:'hi',en:'en','hi-Latn':'hinglish',bn:'bn'}[a.getAttribute('hreflang')];if(!code)return;a.addEventListener('click',function(e){e.preventDefault();var u=new URL(location.href);u.searchParams.set('lang',G[code]||code);location.href=u.toString();});});
 document.querySelectorAll('.ngc .menu-btn').forEach(function(b){var box=b.closest('.ngc');b.addEventListener('click',function(e){e.stopPropagation();var o=!box.classList.contains('menu-open');box.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',String(o));b.textContent=o?'✕':'☰';});});
 document.addEventListener('click',function(e){document.querySelectorAll('.ngc details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});document.querySelectorAll('.ngc.menu-open').forEach(function(box){if(!e.target.closest('.nav')){box.classList.remove('menu-open');var b=box.querySelector('.menu-btn');if(b){b.textContent='☰';b.setAttribute('aria-expanded','false');}}});});})();</script>`;
@@ -2141,20 +2143,26 @@ document.addEventListener('click',function(e){document.querySelectorAll('.ngc de
   // button is hidden here because tool pages follow the phone's dark mode on their own.
   const toolCss = '<style id="ngc-tool">header:not(.site-head):has(> a.brand):has(> select.langsel){display:none!important}'
     + 'footer:not(.site-foot){display:none!important}'
-    + '.ngc .theme-btn{display:none!important}header:not(.site-head)>a.brand,header:not(.site-head) select.langsel{display:none!important}'
+    + 'header:not(.site-head)>a.brand,header:not(.site-head) select.langsel{display:none!important}'
     + ':where(h1,h2,h3):not(.ngc *){font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif!important;letter-spacing:-.01em}'
     + ':where(h1):not(.ngc *){font-weight:800}</style>';
   // One colour scheme for every tool (user 1 Dec: "orange karo"): each tool keeps its layout but its colour variables
   // (--bg, --brand, --line…) take the site's values. Tools drawn on a dark background (--gold: Bijoy, Krutidev, Photo
   // frame, Stylish name) get the light site palette too, so their text stays readable. Phone dark mode is left alone.
   const SITE_COLORS = '--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important';
+  // dark mode: the site's warm dark palette (same as the home page in dark mode)
+  const SITE_DARK = '--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important';
+  // follows the device, and the header's ☀️/🌙 choice (data-theme on <html>) wins over it — like the home page
+  const themed = (light, dark) => `@media (prefers-color-scheme: light){:root:root:not([data-theme=dark]){${light}}html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#fffaf3!important}}`
+    + `@media (prefers-color-scheme: dark){:root:root:not([data-theme=light]){${dark}}html:not([data-theme=light]),html:not([data-theme=light]) body{background:#17120e!important}}`
+    + `:root:root[data-theme=light]{${light}}html[data-theme=light],html[data-theme=light] body{background:#fffaf3!important}`
+    + `:root:root[data-theme=dark]{${dark}}html[data-theme=dark],html[data-theme=dark] body{background:#17120e!important}`;
   const darkTool = (html) => /--gold\s*:/.test(html);
-  const toolColors = (html) => (darkTool(html) ? `<style id="ngc-colors">:root:root{${SITE_COLORS}}html,body{background:#fffaf3!important}</style>`
-    : /--brand\s*:/.test(html) ? `<style id="ngc-colors">@media (prefers-color-scheme: light){:root:root{${SITE_COLORS}}html,body{background:#fffaf3!important}}</style>` : '');
+  const toolColors = (html) => (/--(brand|gold)\s*:/.test(html) ? `<style id="ngc-colors">${themed(SITE_COLORS, SITE_DARK)}:where(button,select,input,textarea):not(.ngc *){color:var(--ink,inherit)}</style>` : '');
   // colours written straight into a tool's CSS (not through its variables): accent purples/blues/pinks/teals → site orange
   // shades; on the dark-design tools also their see-through dark boxes → white, light-green text → dark green.
-  const ACCENT = { '#1098ad': '#e8590c', '#3bc9db': '#f76707', '#7950f2': '#e8590c', '#b197fc': '#ffc078', '#d0bfff': '#ffc078', '#bac8ff': '#ffc078', '#91a7ff': '#ffc078', '#a5d8ff': '#ffc078', '#fcc2d7': '#ffc078', '#f1a7c0': '#ffc078', '#a68cf5': '#ffc078', '#ece6ff': '#fff0e3', '#efe9ff': '#fff0e3', '#efeaff': '#fff0e3', '#e9e2ff': '#fff0e3', '#dbe4ff': '#fff0e3', '#ffe3ee': '#fff0e3', '#fff0f5': '#fff0e3', '#ffe3ec': '#fff0e3', '#fff8fa': '#fff8f0', '#63c7c0': '#ffc078', '#d3f9f3': '#fff0e3' };
-  const DARKFIX = { 'rgba(0,0,0,0.3)': '#ffffff', 'rgba(0,0,0,0.42)': '#fff8f0', 'rgba(255,255,255,0.07)': '#ffffff', 'rgba(255,255,255,0.08)': '#ffffff', 'rgba(255,255,255,0.15)': '#eadfce', 'rgba(255,255,255,0.16)': '#eadfce', '#b2f2bb': '#1b5e20' };
+  const ACCENT = { '#1098ad': '#e8590c', '#3bc9db': '#f76707', '#7950f2': '#e8590c', '#b197fc': '#ffc078', '#d0bfff': '#ffc078', '#bac8ff': '#ffc078', '#91a7ff': '#ffc078', '#a5d8ff': '#ffc078', '#fcc2d7': '#ffc078', '#f1a7c0': '#ffc078', '#a68cf5': '#ffc078', '#ece6ff': '#fff0e3', '#efe9ff': '#fff0e3', '#efeaff': '#fff0e3', '#e9e2ff': '#fff0e3', '#dbe4ff': '#fff0e3', '#ffe3ee': '#fff0e3', '#fff0f5': '#fff0e3', '#ffe3ec': '#fff0e3', '#fff8fa': '#fff8f0', '#63c7c0': '#ffc078', '#d3f9f3': '#fff0e3', '#12262a': '#211a14', '#0c1a1d': '#17120e', '#0f2125': '#17120e', '#1b3036': '#2b2017', '#22404a': '#3a2f25', '#142030': '#211a14', '#0d1520': '#17120e' };
+  const DARKFIX = { 'rgba(0,0,0,0.3)': 'var(--card)', 'rgba(0,0,0,0.42)': 'var(--soft)', 'rgba(255,255,255,0.07)': 'var(--card)', 'rgba(255,255,255,0.08)': 'var(--card)', 'rgba(255,255,255,0.15)': 'var(--line)', 'rgba(255,255,255,0.16)': 'var(--line)', '#b2f2bb': '#2b8a3e' };
   const GOLD = { '#ffd43b': '#d9480f', '#fab005': '#e8590c', '#fcc419': '#e8590c', '#ffe066': '#f76707', '#ffec99': '#ffd8a8', '#f4b740': '#e8590c', '#f2c94c': '#e8590c' };
   const lightenDark = (b) => b
     .replace(/rgba\(\s*255\s*,\s*255\s*,\s*255\s*,\s*(0?\.\d+)\s*\)/g, (m, a) => (+a >= 0.7 ? m : `rgba(120,72,30,${Math.min(0.35, +a * 0.7).toFixed(2)})`))
@@ -2166,12 +2174,29 @@ document.addEventListener('click',function(e){document.querySelectorAll('.ngc de
   // as designed. The game's own small brand bar, language box and footer are hidden (the site header/footer have them).
   const gameColors = (html) => {
     const root = (html.match(/:root\s*\{([^}]*)\}/) || [])[1] || '';
-    const bg = (root.match(/--bg\s*:\s*([^;]+);/) || [])[1];
-    const area = /id="(stage|board|scene)"|class="screen/.test(html) ? '#stage,#board,#scene,.screen' : '.box'; // Quiz: its question boxes
+    const bg = (root.match(/--(?:bg|green)\s*:\s*([^;]+);/) || [])[1];
+    // the whole game (its .wrap: title, controls, board, pop-ups) is one card in the game's own colours on the site's page
+    const area = /class="wrap"/.test(html) ? 'body>.wrap' : /id="(stage|board|scene)"|class="screen/.test(html) ? '#stage,#board,#scene,.screen' : '.box';
     const dflt = bg ? '--ink:#f8f9fa;--muted:#dee2e6;--card:rgba(255,255,255,0.08);--line:rgba(255,255,255,0.16);--gold:#ffd43b;' : '';
-    return `<style id="ngc-game">@media (prefers-color-scheme: light){:root:root{${SITE_COLORS}}html,body{background:#fffaf3!important}}${area}{${dflt}${root}${bg ? `background-color:${bg};` : ''}color:var(--ink)}:is(${area}) :is(#stage,#board,#scene){background-color:transparent}</style>`;
+    return `<style id="ngc-game">${themed(SITE_COLORS, SITE_DARK)}${area}{${dflt}${root}${bg ? `background-color:${bg};` : ''}color:var(--ink)}:is(${area}) :is(#stage,#board,#scene){background-color:transparent}body>.wrap{border-radius:22px;margin-top:14px;margin-bottom:14px;padding-top:6px;padding-bottom:18px;box-shadow:0 6px 24px rgba(80,40,0,.10)}.levels button[aria-pressed="true"]{background:var(--brand)!important;border-color:var(--brand)!important;color:#fff!important}:where(h1,.sub):not(.ngc *):not(:is(${area}) *){color:var(--ink)}</style>`;
   };
-  const recolor = (html) => { const dark = darkTool(html); return html.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/g, (m, a, body, z) => { let b = body.replace(/#[0-9a-fA-F]{6}\b/g, (h) => ACCENT[h.toLowerCase()] || h); if (dark) { for (const [k, v] of Object.entries(DARKFIX)) b = b.split(k).join(v); b = lightenDark(b); } return a + b + z; }); };
+  // A tool's own dark-mode CSS (@media (prefers-color-scheme: dark){…}) follows the header's ☀️/🌙 choice too:
+  // inside the media block every selector gets :root:not([data-theme=light]) in front, and a copy of the block is
+  // added for :root[data-theme=dark] (dark chosen on a light device). (user 1 Dec: chips black, text invisible)
+  const themeDarkMedia = (css) => css.replace(/@media\s*\(prefers-color-scheme:\s*dark\)\s*\{/g, '\u0000').split('\u0000').map((part, i) => {
+    if (!i) return part;
+    let depth = 1, j = 0; while (j < part.length && depth) { if (part[j] === '{') depth++; else if (part[j] === '}') depth--; j++; }
+    const inner = part.slice(0, j - 1), rest = part.slice(j);
+    const pre = (prefix) => inner.replace(/([^{}]+)\{/g, (m, sel) => `${sel.split(',').map((x) => { x = x.trim(); if (!x || x.startsWith('@') || /^(from|to|\d+%)$/.test(x)) return x; return x.startsWith(':root') ? x.replace(':root', `:root${prefix}`) : x.startsWith('html') ? x.replace(/^html/, `html${prefix}`) : `:root${prefix} ${x}`; }).join(',')}{`);
+    return `@media (prefers-color-scheme: dark){${pre(':not([data-theme=light])')}}${pre('[data-theme=dark]')}${rest}`;
+  }).join('');
+  const recolor = (html) => { const dark = darkTool(html); return html.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/g, (m, a, body, z) => { let b = themeDarkMedia(body).replace(/#[0-9a-fA-F]{6}\b/g, (h) => ACCENT[h.toLowerCase()] || h)
+      // white surfaces written as #fff follow the theme (white in light, dark card in dark) so text on them stays readable
+      // white / very light backgrounds written as hex follow the theme (card / soft surface), so text on them stays
+      // readable in dark mode — but not where the same rule also fixes its own text colour (green privacy note, tips)
+      .replace(/\{[^{}]*\}/g, (blk) => (/(^|[;{\s])color\s*:\s*#/.test(blk) ? blk : blk
+        .replace(/(background(?:-color)?\s*:\s*)(#fff|#ffffff|white)(\s*[;}!])/gi, '$1var(--card)$3')
+        .replace(/(background(?:-color)?\s*:\s*)(#[0-9a-fA-F]{6})(\s*[;}!])/g, (m, a1, h, z) => { const n = parseInt(h.slice(1), 16), l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; return l > 0.9 ? `${a1}var(--soft)${z}` : m; }))); if (dark) { for (const [k, v] of Object.entries(DARKFIX)) b = b.split(k).join(v); b = lightenDark(b); } return a + b + z; }); };
   const walk = (dir, kind) => readdirSync(dir, { withFileTypes: true }).forEach((d) => {
     const f = join(dir, d.name);
     if (d.isDirectory()) { if (d.name !== 'icons' && d.name !== 'media') walk(f, kind); return; }
@@ -2183,6 +2208,9 @@ document.addEventListener('click',function(e){document.querySelectorAll('.ngc de
     const isGame = kind === 'games';
     if (isTool && !html.includes('ngc-top')) html = recolor(html);
     if (html.includes('ngc-top') || html.includes('<header class="site-head">') || !/<body[^>]*>/.test(html)) return; // site pages (e.g. /tools/, /games/) already have it
+    // browser-tab icon: the NextGrade icon on every tool / game / celebrate page, like the rest of the site (user 1 Dec);
+    // the app's own icons stay in its manifest for "Add to home screen"
+    html = html.replace(/<link\s+rel="(?:shortcut )?icon"[^>]*>\s*/gi, '').replace('</head>', '<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n</head>');
     const url = f.slice(OUT.length).replace(/index\.html$/, '').replace(/\\/g, '/');
     const fix = (x) => x.replace(/"\/(en|hinglish|bn)\/__app__\/"/g, (_, l) => `"${url}?lang=${GAME[l]}"`).replace(/"\/__app__\/"/g, `"${url}?lang=${GAME.hi}"`); // language links point at this page
     // share preview (WhatsApp/Facebook) for app pages that were written without og: tags — taken from the page's own title/description/canonical
