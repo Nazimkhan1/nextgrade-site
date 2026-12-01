@@ -2140,16 +2140,28 @@ document.addEventListener('click',function(e){document.querySelectorAll('.ngc de
   // second small footer): the site's cream background, Inter headings, one footer (the site's). The header's dark-mode
   // button is hidden here because tool pages follow the phone's dark mode on their own.
   const toolCss = '<style id="ngc-tool">header:not(.site-head):has(> a.brand):has(> select.langsel){display:none!important}'
-    + '@media (prefers-color-scheme: light){html,body{background:#fffaf3!important}}'
     + 'footer:not(.site-foot){display:none!important}'
     + '.ngc .theme-btn{display:none!important}'
     + ':where(h1,h2,h3):not(.ngc *){font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif!important;letter-spacing:-.01em}'
     + ':where(h1):not(.ngc *){font-weight:800}</style>';
+  // One colour scheme for every tool (user 1 Dec: "orange karo"): each tool keeps its layout but its colour variables
+  // (--bg, --brand, --line…) take the site's values. Tools drawn on a dark background (--gold: Bijoy, Krutidev, Photo
+  // frame, Stylish name) get the light site palette too, so their text stays readable. Phone dark mode is left alone.
+  const SITE_COLORS = '--bg:#fffaf3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important';
+  const darkTool = (html) => /--gold\s*:/.test(html);
+  const toolColors = (html) => (darkTool(html) ? `<style id="ngc-colors">:root:root{${SITE_COLORS}}html,body{background:#fffaf3!important}</style>`
+    : /--brand\s*:/.test(html) ? `<style id="ngc-colors">@media (prefers-color-scheme: light){:root:root{${SITE_COLORS}}html,body{background:#fffaf3!important}}</style>` : '');
+  // colours written straight into a tool's CSS (not through its variables): accent purples/blues/pinks/teals → site orange
+  // shades; on the dark-design tools also their see-through dark boxes → white, light-green text → dark green.
+  const ACCENT = { '#1098ad': '#e8590c', '#3bc9db': '#f76707', '#7950f2': '#e8590c', '#b197fc': '#ffc078', '#d0bfff': '#ffc078', '#bac8ff': '#ffc078', '#91a7ff': '#ffc078', '#a5d8ff': '#ffc078', '#fcc2d7': '#ffc078', '#f1a7c0': '#ffc078', '#a68cf5': '#ffc078', '#ece6ff': '#fff0e3', '#efe9ff': '#fff0e3', '#efeaff': '#fff0e3', '#e9e2ff': '#fff0e3', '#dbe4ff': '#fff0e3', '#ffe3ee': '#fff0e3', '#fff0f5': '#fff0e3', '#ffe3ec': '#fff0e3', '#fff8fa': '#fff8f0', '#63c7c0': '#ffc078', '#d3f9f3': '#fff0e3' };
+  const DARKFIX = { 'rgba(0,0,0,0.3)': '#ffffff', 'rgba(0,0,0,0.42)': '#fff8f0', 'rgba(255,255,255,0.07)': '#ffffff', 'rgba(255,255,255,0.08)': '#ffffff', 'rgba(255,255,255,0.15)': '#eadfce', 'rgba(255,255,255,0.16)': '#eadfce', '#b2f2bb': '#1b5e20' };
+  const recolor = (html) => { const dark = darkTool(html); return html.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/g, (m, a, body, z) => { let b = body.replace(/#[0-9a-fA-F]{6}\b/g, (h) => ACCENT[h.toLowerCase()] || h); if (dark) for (const [k, v] of Object.entries(DARKFIX)) b = b.split(k).join(v); return a + b + z; }); };
   const walk = (dir, isTool) => readdirSync(dir, { withFileTypes: true }).forEach((d) => {
     const f = join(dir, d.name);
     if (d.isDirectory()) { if (d.name !== 'icons' && d.name !== 'media') walk(f, isTool); return; }
     if (d.name !== 'index.html') return;
     let html = readFileSync(f, 'utf8');
+    if (isTool && !html.includes('ngc-top')) html = recolor(html);
     if (html.includes('ngc-top') || html.includes('<header class="site-head">') || !/<body[^>]*>/.test(html)) return; // site pages (e.g. /tools/, /games/) already have it
     const url = f.slice(OUT.length).replace(/index\.html$/, '').replace(/\\/g, '/');
     const fix = (x) => x.replace(/"\/(en|hinglish|bn)\/__app__\/"/g, (_, l) => `"${url}?lang=${GAME[l]}"`).replace(/"\/__app__\/"/g, `"${url}?lang=${GAME.hi}"`); // language links point at this page
@@ -2159,7 +2171,7 @@ document.addEventListener('click',function(e){document.querySelectorAll('.ngc de
       const ttl = g(/<title>([^<]*)<\/title>/i), dsc = g(/<meta\s+name="description"\s+content="([^"]*)"/i), can = g(/<link\s+rel="canonical"\s+href="([^"]*)"/i) || `${SITE}${url}`;
       if (ttl) html = html.replace('</head>', `<meta property="og:type" content="website">\n<meta property="og:site_name" content="${NAME}">\n<meta property="og:title" content="${ttl}">\n${dsc ? `<meta property="og:description" content="${dsc}">\n` : ''}<meta property="og:url" content="${can}">\n<meta property="og:image" content="https://nextgrade.in/og-image.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n</head>`);
     }
-    html = html.replace('</head>', `${css}${isTool ? toolCss : ''}\n</head>`).replace(/<body([^>]*)>/, `<body$1>\n${fix(top)}`).replace(/<\/body>(?![\s\S]*<\/body>)/, `${fix(bottom)}\n${js}\n</body>`);
+    html = html.replace('</head>', `${css}${isTool ? toolCss + toolColors(html) : ''}\n</head>`).replace(/<body([^>]*)>/, `<body$1>\n${fix(top)}`).replace(/<\/body>(?![\s\S]*<\/body>)/, `${fix(bottom)}\n${js}\n</body>`);
     writeFileSync(f, html);
   });
   ['tools', 'games', 'celebrate'].forEach((d) => { if (existsSync(join(OUT, d))) walk(join(OUT, d), d === 'tools'); });
