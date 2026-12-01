@@ -43,7 +43,7 @@ const FF_HI_UI = {
 import { whyFaq } from './src/festival-why.mjs';
 import { festSeo, FEST_SEO } from './src/festival-seo.mjs';
 import { rules as allRules, KHEL_UI } from './src/khel.mjs';
-import { LIST_YEAR, DATES, nextFestivalDate, festivalsInYear, fmt, weekday, DATE_TEXT, DATE_FIXED } from './src/festival-dates.mjs';
+import { LIST_YEAR, DATES, nextFestivalDate, festivalsInYear, datesRunningOut, fmt, weekday, DATE_TEXT, DATE_FIXED } from './src/festival-dates.mjs';
 import { buildWeather, WT } from './src/weather.mjs';
 import { buildTaxPages, SALARIES } from './src/tax-pages.mjs';
 import { buildMoneyPages } from './src/money-pages.mjs';
@@ -842,6 +842,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
   buildCountdown(L, { page, write, P, esc, T, breadcrumbLd, LANGS, today: todayIST(), fmtDate: fmt, wdName: weekday, events: festivals.map((f) => { const x = lf(f, L), nd = nextFestivalDate(f.slug, L.code, x.name, todayIST()); return nd && { name: x.name, emoji: f.emoji, ymd: nd.ymd, approx: nd.approx, path: `/festivals/${f.slug}/`, date: nd.date, weekday: nd.weekday }; }).filter(Boolean) });
 
   // Festival pages
+  if (L.code === 'hi') { const ro = datesRunningOut(todayIST()); if (ro.length) console.warn(`⚠️  Festival dates running out within 90 days — add next year's date in src/festival-dates.mjs: ${ro.join(', ')}`); }
   festivals.forEach((f, i) => {
     const path = `/festivals/${f.slug}/`;
     const x = lf(f, L);
@@ -875,6 +876,7 @@ ${NAAM_LIVE && NAAM_OCCASIONS.some((o) => o.slug === f.slug) ? `<div class="btns
 <div class="fact"><b>${esc(F.where)}</b>${esc(x.where)}</div>
 </div>
 ${[...(seo ? seo.sections : []), ...x.sections].map((s) => `<h2>${esc(s.h)}</h2>\n${paragraphs(s.p)}`).join('\n')}
+${seo && seo.links ? `<h2>${esc(seo.links.h)}</h2>\n<p class="chips">${seo.links.items.map(([href, label]) => `<a class="tag" href="${href.startsWith('=') ? href.slice(1) : P(L, href)}">${esc(label)}</a>`).join(' ')}</p>` : ''}
 <div class="ad" aria-hidden="true"></div>
 <h2>${esc(F.wishesH(x.name))}</h2>
 <ul class="wish-list">${wishItems(L, x.wishes)}</ul>

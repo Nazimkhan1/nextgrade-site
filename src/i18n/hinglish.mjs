@@ -247,7 +247,7 @@ const festivals = {
   },
   'chhath-puja': {
     name: 'Chhath Puja',
-    when: 'Kartik Shukla Chaturthi se Saptami tak, Diwali ke chhah din baad (2026 mein 13–16 November)',
+    when: 'Kartik Shukla Chaturthi se Saptami tak, Diwali ke chhah din baad',
     where: 'Bihar, Jharkhand, poorvi UP aur Nepal ke Terai mein sabse bada; Delhi, Mumbai, Kolkata aur videsh mein bhi',
     intro: 'Chhath Puja Surya Dev aur Chhathi Maiya ki upasana ka chaar din ka mahaparv hai. Isme vrati lagbhag 36 ghante ka nirjala vrat rakh ke nadi ya taalaab mein khade ho kar doobte aur phir ugte suraj ko arghya dete hain. Ye prakriti, saaf-safaai aur anushaasan ka tyohar maana jaata hai — isme na koi murti zaroori hai, na purohit.',
     sections: [
@@ -262,7 +262,6 @@ const festivals = {
       'Surya Dev aapko achhi sehat aur lambi umar dein. Aapka vrat safal ho — Chhath Puja mubarak!',
     ],
     faq: [
-      { q: 'Chhath Puja 2026 mein kab hai?', a: 'Nahay-Khay 13 November, Kharna 14 November, Sandhya Arghya 15 November (Raviwar) aur Usha Arghya 16 November (Somwar) ko hai. Arghya ka samay apne shehar ke sooryast-sooryoday ke hisaab se local panchang se dekhein.' },
       { q: 'Kharna kya hota hai?', a: 'Chhath ka doosra din, jab vrati din bhar upvaas ke baad shaam ko gud ki kheer aur roti ka prasad khaate hain. Iske baad se nirjala vrat shuru hota hai.' },
       { q: 'Thekua kaise banta hai?', a: 'Gehun ka aata, gud ka ghol, ghee aur thodi saunf/nariyal mila ke sakht aata goondhte hain, saanche pe daba ke aakaar dete hain aur dheemi aanch pe ghee ya tel mein sunehra hone tak talte hain.' },
     ],

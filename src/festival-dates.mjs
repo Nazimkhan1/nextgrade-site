@@ -7,11 +7,8 @@
 const LIST_YEAR = '2027'; // the year shown on /festivals/<year>/
 
 const DATES = {
-  christmas: [{ d: '2026-12-25' }, { d: '2027-12-25' }],
-  'new-year': [{ d: '2027-01-01' }, { d: '2028-01-01' }],
   lohri: [{ d: '2027-01-13' }], // 13 Jan: Drik Panchang (eve of the Sankranti transit day 14 Jan); fixed 28 Nov 2026
   'makar-sankranti': [{ d: '2027-01-15', note: 'msk' }],
-  'republic-day': [{ d: '2027-01-26' }],
   'vasant-panchami': [{ d: '2027-02-11' }],
   'maha-shivratri': [{ d: '2027-03-06' }],
   'eid-ul-fitr': [{ d: '2027-03-10', approx: true, note: 'moon' }],
@@ -30,6 +27,18 @@ const DATES = {
   onam: [{ d: '2027-09-12', note: 'onam' }],
   navratri: [{ d: '2027-09-30', note: 'navr' }],
   dussehra: [{ d: '2027-10-09' }],
+};
+
+// Fixed-date festivals: dates made for last year … three years ahead, so they never run out (1 Dec 2026).
+const FIXED_MD = { christmas: '12-25', 'new-year': '01-01', 'republic-day': '01-26' };
+{
+  const y0 = new Date().getUTCFullYear();
+  for (const [slug, md] of Object.entries(FIXED_MD)) DATES[slug] = [y0 - 1, y0, y0 + 1, y0 + 2, y0 + 3].map((y) => ({ d: `${y}-${md}` }));
+}
+/** Lunar festivals whose last listed date is within `days` of today: add next year's date to DATES (the build warns). */
+const datesRunningOut = (today, days = 90) => {
+  const lim = new Date(Date.parse(`${today}T00:00:00Z`) + days * 864e5).toISOString().slice(0, 10);
+  return Object.entries(DATES).filter(([slug, l]) => !FIXED_MD[slug] && l.map((x) => x.d).sort().pop() < lim).map(([slug, l]) => `${slug} (last ${l.map((x) => x.d).sort().pop()})`);
 };
 
 const WD = {
@@ -114,7 +123,7 @@ const nextFestivalDate = (slug, code, name, today) => {
 /** All festival dates in one calendar year, sorted. */
 const festivalsInYear = (year) => Object.entries(DATES).flatMap(([slug, list]) => list.filter((x) => x.d.startsWith(`${year}-`)).map((x) => ({ slug, ...x }))).sort((a, b) => a.d.localeCompare(b.d));
 
-export { LIST_YEAR, DATES, nextFestivalDate, festivalsInYear, fmt, weekday, S as DATE_TEXT };
+export { LIST_YEAR, DATES, FIXED_MD, nextFestivalDate, festivalsInYear, datesRunningOut, fmt, weekday, S as DATE_TEXT };
 
 // Dates corrected after a page went live: slug → day of the fix (sitemap lastmod of the festival page and the
 // year/month lists that show the date, so Google re-reads them).

@@ -172,7 +172,7 @@ const festivals = {
   },
   'chhath-puja': {
     name: 'Chhath Puja',
-    when: 'Kartik Shukla Chaturthi to Saptami, six days after Diwali (13–16 November in 2026)',
+    when: 'Kartik Shukla Chaturthi to Saptami, six days after Diwali',
     where: 'Biggest in Bihar, Jharkhand, eastern Uttar Pradesh and the Terai of Nepal; also in Delhi, Mumbai, Kolkata and abroad',
     intro: 'Chhath Puja is a four-day festival of worship of Surya Dev (the Sun) and Chhathi Maiya. Devotees (vratis) keep a waterless fast of about 36 hours and, standing in a river or pond, offer arghya first to the setting and then to the rising sun. It is seen as a festival of nature, cleanliness and discipline — no idol and no priest are needed.',
     sections: [
@@ -181,7 +181,6 @@ const festivals = {
       { h: 'Why Chhath is special', p: ['In Chhath even the setting sun is worshipped — a reminder to respect every stage of life. Whole neighbourhoods clean the ghats together, and rich and poor stand at the same ghat making the same offering.', 'The fast is very demanding, so elderly people, those who are unwell and pregnant women should fast only with the advice of a doctor and the family elders. Keep children away from deep water at the ghat.'] },
     ],
     faq: [
-      { q: 'When is Chhath Puja in 2026?', a: 'Nahay-Khay on 13 November, Kharna on 14 November, Sandhya Arghya on Sunday 15 November and Usha Arghya on Monday 16 November. Check arghya times for your city in a local panchang, as they follow sunset and sunrise.' },
       { q: 'What is Kharna?', a: 'The second day of Chhath, when the vratis fast all day and eat a prasad of jaggery kheer and roti in the evening. The waterless fast begins after this.' },
       { q: 'How is thekua made?', a: 'Wheat flour, jaggery syrup, ghee and a little fennel or coconut are kneaded into a stiff dough, pressed on a mould and fried slowly in ghee or oil until golden.' },
     ],

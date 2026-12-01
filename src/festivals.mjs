@@ -664,8 +664,8 @@ const festivals = [
     nameHi: 'छठ पूजा',
     nameEn: 'Chhath Puja',
     month: 11,
-    whenHi: 'कार्तिक शुक्ल चतुर्थी से सप्तमी तक, दिवाली के छह दिन बाद (2026 में 13–16 नवंबर)',
-    whenEn: 'Kartik Shukla Chaturthi to Saptami, six days after Diwali (13–16 November in 2026)',
+    whenHi: 'कार्तिक शुक्ल चतुर्थी से सप्तमी तक, दिवाली के छह दिन बाद',
+    whenEn: 'Kartik Shukla Chaturthi to Saptami, six days after Diwali',
     whereHi: 'बिहार, झारखंड, पूर्वी उत्तर प्रदेश और नेपाल के तराई में सबसे बड़ा; दिल्ली, मुंबई, कोलकाता और विदेशों में भी',
     colors: ['#e8590c', '#ffd43b'],
     introHi:
@@ -696,7 +696,7 @@ const festivals = [
       },
     ],
     enSummary: [
-      'Chhath Puja is a four-day festival of worship of Surya Dev (the Sun) and Chhathi Maiya, held six days after Diwali (13–16 November in 2026). Day 1 Nahay-Khay (holy bath and a simple meal), Day 2 Kharna (jaggery kheer and roti in the evening, after which a ~36-hour waterless fast begins), Day 3 Sandhya Arghya to the setting sun and Day 4 Usha Arghya to the rising sun, followed by parana (breaking the fast). Thekua, fruits and sugarcane are offered in bamboo soops while standing in a river or pond. It is the biggest festival of Bihar, Jharkhand and eastern Uttar Pradesh.',
+      'Chhath Puja is a four-day festival of worship of Surya Dev (the Sun) and Chhathi Maiya, held six days after Diwali. Day 1 Nahay-Khay (holy bath and a simple meal), Day 2 Kharna (jaggery kheer and roti in the evening, after which a ~36-hour waterless fast begins), Day 3 Sandhya Arghya to the setting sun and Day 4 Usha Arghya to the rising sun, followed by parana (breaking the fast). Thekua, fruits and sugarcane are offered in bamboo soops while standing in a river or pond. It is the biggest festival of Bihar, Jharkhand and eastern Uttar Pradesh.',
     ],
     wishesHi: [
       'छठी मइया आपके घर-आँगन को सुख, समृद्धि और ख़ुशियों से भर दें। छठ पूजा की हार्दिक शुभकामनाएँ!',
@@ -710,7 +710,6 @@ const festivals = [
       'Thekua, sugarcane and the glow of the ghats — wishing you a blessed Chhath!',
     ],
     faq: [
-      { q: 'छठ पूजा 2026 में कब है?', a: 'नहाय-खाय 13 नवंबर, खरना 14 नवंबर, संध्या अर्घ्य 15 नवंबर (रविवार) और उषा अर्घ्य 16 नवंबर (सोमवार) को है। अर्घ्य का समय अपने शहर के सूर्यास्त-सूर्योदय के अनुसार स्थानीय पंचांग से देखें।' },
       { q: 'खरना क्या होता है?', a: 'छठ का दूसरा दिन, जब व्रती दिन भर उपवास के बाद शाम को गुड़ की खीर और रोटी का प्रसाद खाते हैं। इसके बाद से निर्जला व्रत शुरू होता है।' },
       { q: 'ठेकुआ कैसे बनता है?', a: 'गेहूँ का आटा, गुड़ का घोल, घी और थोड़ी सौंफ/नारियल मिलाकर सख़्त आटा गूँधते हैं, साँचे पर दबाकर आकार देते हैं और धीमी आँच पर घी या तेल में सुनहरा होने तक तलते हैं।' },
     ],
