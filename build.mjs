@@ -2141,13 +2141,13 @@ document.addEventListener('click',function(e){document.querySelectorAll('.ngc de
   // button is hidden here because tool pages follow the phone's dark mode on their own.
   const toolCss = '<style id="ngc-tool">header:not(.site-head):has(> a.brand):has(> select.langsel){display:none!important}'
     + 'footer:not(.site-foot){display:none!important}'
-    + '.ngc .theme-btn{display:none!important}'
+    + '.ngc .theme-btn{display:none!important}header:not(.site-head)>a.brand,header:not(.site-head) select.langsel{display:none!important}'
     + ':where(h1,h2,h3):not(.ngc *){font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif!important;letter-spacing:-.01em}'
     + ':where(h1):not(.ngc *){font-weight:800}</style>';
   // One colour scheme for every tool (user 1 Dec: "orange karo"): each tool keeps its layout but its colour variables
   // (--bg, --brand, --line…) take the site's values. Tools drawn on a dark background (--gold: Bijoy, Krutidev, Photo
   // frame, Stylish name) get the light site palette too, so their text stays readable. Phone dark mode is left alone.
-  const SITE_COLORS = '--bg:#fffaf3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important';
+  const SITE_COLORS = '--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important';
   const darkTool = (html) => /--gold\s*:/.test(html);
   const toolColors = (html) => (darkTool(html) ? `<style id="ngc-colors">:root:root{${SITE_COLORS}}html,body{background:#fffaf3!important}</style>`
     : /--brand\s*:/.test(html) ? `<style id="ngc-colors">@media (prefers-color-scheme: light){:root:root{${SITE_COLORS}}html,body{background:#fffaf3!important}}</style>` : '');
@@ -2155,12 +2155,32 @@ document.addEventListener('click',function(e){document.querySelectorAll('.ngc de
   // shades; on the dark-design tools also their see-through dark boxes → white, light-green text → dark green.
   const ACCENT = { '#1098ad': '#e8590c', '#3bc9db': '#f76707', '#7950f2': '#e8590c', '#b197fc': '#ffc078', '#d0bfff': '#ffc078', '#bac8ff': '#ffc078', '#91a7ff': '#ffc078', '#a5d8ff': '#ffc078', '#fcc2d7': '#ffc078', '#f1a7c0': '#ffc078', '#a68cf5': '#ffc078', '#ece6ff': '#fff0e3', '#efe9ff': '#fff0e3', '#efeaff': '#fff0e3', '#e9e2ff': '#fff0e3', '#dbe4ff': '#fff0e3', '#ffe3ee': '#fff0e3', '#fff0f5': '#fff0e3', '#ffe3ec': '#fff0e3', '#fff8fa': '#fff8f0', '#63c7c0': '#ffc078', '#d3f9f3': '#fff0e3' };
   const DARKFIX = { 'rgba(0,0,0,0.3)': '#ffffff', 'rgba(0,0,0,0.42)': '#fff8f0', 'rgba(255,255,255,0.07)': '#ffffff', 'rgba(255,255,255,0.08)': '#ffffff', 'rgba(255,255,255,0.15)': '#eadfce', 'rgba(255,255,255,0.16)': '#eadfce', '#b2f2bb': '#1b5e20' };
-  const recolor = (html) => { const dark = darkTool(html); return html.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/g, (m, a, body, z) => { let b = body.replace(/#[0-9a-fA-F]{6}\b/g, (h) => ACCENT[h.toLowerCase()] || h); if (dark) for (const [k, v] of Object.entries(DARKFIX)) b = b.split(k).join(v); return a + b + z; }); };
-  const walk = (dir, isTool) => readdirSync(dir, { withFileTypes: true }).forEach((d) => {
+  const GOLD = { '#ffd43b': '#d9480f', '#fab005': '#e8590c', '#fcc419': '#e8590c', '#ffe066': '#f76707', '#ffec99': '#ffd8a8', '#f4b740': '#e8590c', '#f2c94c': '#e8590c' };
+  const lightenDark = (b) => b
+    .replace(/rgba\(\s*255\s*,\s*255\s*,\s*255\s*,\s*(0?\.\d+)\s*\)/g, (m, a) => (+a >= 0.7 ? m : `rgba(120,72,30,${Math.min(0.35, +a * 0.7).toFixed(2)})`))
+    .replace(/rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*(0?\.\d+)\s*\)/g, (m, a) => `rgba(217,72,15,${Math.min(0.12, +a * 0.25).toFixed(2)})`)
+    .replace(/rgba\(\s*255\s*,\s*212\s*,\s*59\s*,/g, 'rgba(217,72,15,')
+    .replace(/#[0-9a-fA-F]{6}\b/g, (h) => GOLD[h.toLowerCase()] || h);
+  // Games (user 1 Dec: "games bhi home page jaisa"): the page around the game takes the site colours, but the play area
+  // (#stage / #board / #scene / .screen) gets the game's own colour variables back, so boards, night skies and pop-ups look
+  // as designed. The game's own small brand bar, language box and footer are hidden (the site header/footer have them).
+  const gameColors = (html) => {
+    const root = (html.match(/:root\s*\{([^}]*)\}/) || [])[1] || '';
+    const bg = (root.match(/--bg\s*:\s*([^;]+);/) || [])[1];
+    const area = /id="(stage|board|scene)"|class="screen/.test(html) ? '#stage,#board,#scene,.screen' : '.box'; // Quiz: its question boxes
+    const dflt = bg ? '--ink:#f8f9fa;--muted:#dee2e6;--card:rgba(255,255,255,0.08);--line:rgba(255,255,255,0.16);--gold:#ffd43b;' : '';
+    return `<style id="ngc-game">@media (prefers-color-scheme: light){:root:root{${SITE_COLORS}}html,body{background:#fffaf3!important}}${area}{${dflt}${root}${bg ? `background-color:${bg};` : ''}color:var(--ink)}:is(${area}) :is(#stage,#board,#scene){background-color:transparent}</style>`;
+  };
+  const recolor = (html) => { const dark = darkTool(html); return html.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/g, (m, a, body, z) => { let b = body.replace(/#[0-9a-fA-F]{6}\b/g, (h) => ACCENT[h.toLowerCase()] || h); if (dark) { for (const [k, v] of Object.entries(DARKFIX)) b = b.split(k).join(v); b = lightenDark(b); } return a + b + z; }); };
+  const walk = (dir, kind) => readdirSync(dir, { withFileTypes: true }).forEach((d) => {
     const f = join(dir, d.name);
-    if (d.isDirectory()) { if (d.name !== 'icons' && d.name !== 'media') walk(f, isTool); return; }
+    if (d.isDirectory()) { if (d.name !== 'icons' && d.name !== 'media') walk(f, kind); return; }
     if (d.name !== 'index.html') return;
     let html = readFileSync(f, 'utf8');
+    // tools, and the games drawn on a light page (no dark --bg, e.g. Akshar Daud), take the site look; the night-sky
+    // games keep their own dark design for now
+    const isTool = kind === 'tools';
+    const isGame = kind === 'games';
     if (isTool && !html.includes('ngc-top')) html = recolor(html);
     if (html.includes('ngc-top') || html.includes('<header class="site-head">') || !/<body[^>]*>/.test(html)) return; // site pages (e.g. /tools/, /games/) already have it
     const url = f.slice(OUT.length).replace(/index\.html$/, '').replace(/\\/g, '/');
@@ -2171,10 +2191,10 @@ document.addEventListener('click',function(e){document.querySelectorAll('.ngc de
       const ttl = g(/<title>([^<]*)<\/title>/i), dsc = g(/<meta\s+name="description"\s+content="([^"]*)"/i), can = g(/<link\s+rel="canonical"\s+href="([^"]*)"/i) || `${SITE}${url}`;
       if (ttl) html = html.replace('</head>', `<meta property="og:type" content="website">\n<meta property="og:site_name" content="${NAME}">\n<meta property="og:title" content="${ttl}">\n${dsc ? `<meta property="og:description" content="${dsc}">\n` : ''}<meta property="og:url" content="${can}">\n<meta property="og:image" content="https://nextgrade.in/og-image.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n</head>`);
     }
-    html = html.replace('</head>', `${css}${isTool ? toolCss + toolColors(html) : ''}\n</head>`).replace(/<body([^>]*)>/, `<body$1>\n${fix(top)}`).replace(/<\/body>(?![\s\S]*<\/body>)/, `${fix(bottom)}\n${js}\n</body>`);
+    html = html.replace('</head>', `${css}${isTool ? toolCss + toolColors(html) : isGame ? toolCss + gameColors(html) : ''}\n</head>`).replace(/<body([^>]*)>/, `<body$1>\n${fix(top)}`).replace(/<\/body>(?![\s\S]*<\/body>)/, `${fix(bottom)}\n${js}\n</body>`);
     writeFileSync(f, html);
   });
-  ['tools', 'games', 'celebrate'].forEach((d) => { if (existsSync(join(OUT, d))) walk(join(OUT, d), d === 'tools'); });
+  ['tools', 'games', 'celebrate'].forEach((d) => { if (existsSync(join(OUT, d))) walk(join(OUT, d), d); });
 }
 
 // Old language-prefixed URLs of single-URL apps (e.g. /en/games/patang/ — 404 in Search Console, 25 Nov):
