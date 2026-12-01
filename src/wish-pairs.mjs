@@ -94,6 +94,39 @@ export const PAIRS = {
       ['भगवान आपको लंबी उम्र और ढेर सारी ख़ुशियाँ दे। हैप्पी एनिवर्सरी!', 'May God give you a long life and lots of happiness. Happy anniversary!'],
       ['आपकी जोड़ी हमारे घर की नींव है।', 'Your partnership is the foundation of our home.'],
     ]],
+    // GSC 23–28 Nov 2026: "anniversary wishes for beti damad in hindi english", "bua and fufa ji wishes in english hindi"
+    ['beti-damad', H('👰 बेटी-दामाद के लिए', '👰 For daughter and son-in-law', '👰 Beti-damad ke liye', '👰 মেয়ে-জামাইয়ের জন্য'), [
+      ['बेटी-दामाद जी, आपकी जोड़ी सदा सलामत रहे। शादी की सालगिरह मुबारक!', 'Dear daughter and son-in-law, may your pair stay blessed forever. Happy anniversary!'],
+      ['हमारी बिटिया को इतना प्यार देने के लिए धन्यवाद, दामाद जी। हैप्पी एनिवर्सरी!', 'Thank you for giving our daughter so much love, dear son-in-law. Happy anniversary!'],
+      ['तुम दोनों को देखकर हमारा दिल ख़ुश हो जाता है। ढेर सारा आशीर्वाद!', 'Seeing you two together fills our hearts with joy. Lots of blessings!'],
+      ['भगवान तुम्हारे घर को हमेशा ख़ुशियों और बरकत से भरा रखे।', 'May God always fill your home with happiness and blessings.'],
+      ['एक-दूसरे का हाथ ऐसे ही थामे रहना। सालगिरह की बहुत-बहुत बधाई!', 'Keep holding each other\'s hand just like this. Many congratulations on your anniversary!'],
+    ]],
+    ['bhai-bhabhi', H('👫 भैया-भाभी के लिए', '👫 For brother and sister-in-law', '👫 Bhaiya-bhabhi ke liye', '👫 দাদা-বৌদির জন্য'), [
+      ['भैया-भाभी, आपकी जोड़ी सबसे प्यारी है। शादी की सालगिरह मुबारक!', 'Bhaiya and Bhabhi, you are the sweetest couple. Happy anniversary!'],
+      ['भाभी, हमारे घर को और ख़ूबसूरत बनाने के लिए शुक्रिया। हैप्पी एनिवर्सरी!', 'Bhabhi, thank you for making our home even more beautiful. Happy anniversary!'],
+      ['आप दोनों का प्यार और भरोसा हर साल बढ़ता रहे।', 'May your love and trust keep growing every year.'],
+      ['भैया-भाभी, ऐसे ही हँसते-मुस्कुराते रहो। सालगिरह की ढेर सारी बधाई!', 'Bhaiya and Bhabhi, keep laughing and smiling like this. Warm anniversary wishes!'],
+    ]],
+    ['didi-jiju', H('💞 दीदी-जीजू के लिए', '💞 For sister and brother-in-law', '💞 Didi-jiju ke liye', '💞 দিদি-জামাইবাবুর জন্য'), [
+      ['दीदी-जीजू, आपकी जोड़ी हमेशा ऐसे ही बनी रहे। हैप्पी एनिवर्सरी!', 'Didi and Jiju, may your pair always stay like this. Happy anniversary!'],
+      ['जीजू, मेरी दीदी को इतना ख़ुश रखने के लिए थैंक यू। सालगिरह मुबारक!', 'Jiju, thank you for keeping my sister so happy. Happy anniversary!'],
+      ['आप दोनों की नोक-झोंक और प्यार दोनों सलामत रहें।', 'May both your sweet squabbles and your love last forever.'],
+      ['दीदी-जीजू, आपको शादी की सालगिरह की बहुत-बहुत शुभकामनाएँ!', 'Didi and Jiju, many, many happy returns of your wedding anniversary!'],
+    ]],
+    ['elders', H('🙏 बुआ-फूफा, मामा-मामी, चाचा-चाची के लिए', '🙏 For aunts and uncles (Bua-Fufa, Mama-Mami, Chacha-Chachi)', '🙏 Bua-fufa, mama-mami, chacha-chachi ke liye', '🙏 পিসি-পিসেমশাই, মামা-মামি, কাকা-কাকিমার জন্য'), [
+      ['बुआ जी और फूफा जी, आपकी जोड़ी सदा सलामत रहे। शादी की सालगिरह की हार्दिक शुभकामनाएँ!', 'Bua ji and Fufa ji, may your pair stay blessed forever. Heartfelt anniversary wishes!'],
+      ['मामा जी और मामी जी, आपके प्यार भरे साथ को सालगिरह की बधाई!', 'Mama ji and Mami ji, congratulations on your loving partnership. Happy anniversary!'],
+      ['चाचा जी और चाची जी, आप दोनों हमेशा ऐसे ही साथ रहें। हैप्पी एनिवर्सरी!', 'Chacha ji and Chachi ji, may you two always stay together like this. Happy anniversary!'],
+      ['आप दोनों ने हमें सिखाया कि रिश्ते प्यार और धीरज से चलते हैं। सालगिरह मुबारक!', 'You two taught us that relationships run on love and patience. Happy anniversary!'],
+      ['भगवान आपको अच्छी सेहत और साथ में ढेर सारे साल दे।', 'May God give you good health and many more years together.'],
+    ]],
+    ['milestones', H('🎉 पहली, 25वीं और 50वीं सालगिरह', '🎉 1st, 25th and 50th anniversary', '🎉 Pehli, 25vi aur 50vi saalgirah', '🎉 প্রথম, ২৫তম আর ৫০তম বিবাহবার্ষিকী'), [
+      ['शादी की पहली सालगिरह मुबारक! यह तो बस शुरुआत है — आगे और भी ख़ूबसूरत साल आएँ।', 'Happy first anniversary! This is just the beginning — may even more beautiful years follow.'],
+      ['पहला साल, पहली यादें — आप दोनों को पहली सालगिरह की ढेर सारी बधाई!', 'First year, first memories — warm wishes on your first anniversary!'],
+      ['शादी की 25वीं सालगिरह (सिल्वर जुबली) मुबारक! 25 साल का प्यार, भरोसा और साथ।', 'Happy 25th (silver jubilee) anniversary! 25 years of love, trust and togetherness.'],
+      ['शादी की 50वीं सालगिरह (गोल्डन जुबली) मुबारक! आपकी जोड़ी पूरे परिवार की प्रेरणा है।', 'Happy 50th (golden jubilee) anniversary! Your partnership inspires the whole family.'],
+    ]],
     ['friends', H('🤝 दोस्त/रिश्तेदारों के लिए', '🤝 For friends and relatives', '🤝 Dost/rishtedaaron ke liye', '🤝 বন্ধু/আত্মীয়দের জন্য'), [
       ['आप दोनों की जोड़ी सदा बनी रहे। शादी की सालगिरह की बधाई!', 'May you two always stay together. Congratulations on your anniversary!'],
       ['प्यार और भरोसे का एक और साल मुबारक हो।', 'Congratulations on another year of love and trust.'],
@@ -159,7 +192,7 @@ export const PAIR_UI = {
 export const pairCount = COUNT;
 // new titles for wish pages (birthday title stays in build.mjs)
 export const WISH_TITLES = {
-  anniversary: { hi: 'शादी की सालगिरह की शुभकामनाएँ हिंदी और English में — पति, पत्नी, माँ-पापा के लिए 25+ | NextGrade', en: 'Happy Anniversary Wishes in Hindi and English — 25+ for Husband, Wife and Parents | NextGrade', hinglish: 'Anniversary Wishes in Hindi English — 25+ Pati, Patni, Maa-Papa ke liye | NextGrade', bn: 'বিবাহবার্ষিকীর শুভেচ্ছা — হিন্দি, English আর বাংলায় ২৫+ | NextGrade' },
+  anniversary: { hi: 'शादी की सालगिरह की शुभकामनाएँ हिंदी और English में — पति-पत्नी, माँ-पापा, बेटी-दामाद के लिए 40+ | NextGrade', en: 'Marriage Anniversary Wishes in Hindi and English — 40+ for Husband, Wife, Parents and Family | NextGrade', hinglish: 'Marriage Anniversary Wishes in Hindi English — 40+ Pati-Patni, Maa-Papa, Beti-Damad ke liye | NextGrade', bn: 'বিবাহবার্ষিকীর শুভেচ্ছা — হিন্দি, English আর বাংলায় ৪০+ | NextGrade' },
   'good-morning': { hi: 'गुड मॉर्निंग / सुप्रभात शुभकामनाएँ हिंदी और English में — 25+ पॉज़िटिव और भक्ति संदेश | NextGrade', en: 'Good Morning Wishes in Hindi and English — 25+ Positive and Devotional Messages | NextGrade', hinglish: 'Good Morning Wishes in Hindi English — 25+ Positive aur Bhakti Messages | NextGrade', bn: 'শুভ সকালের শুভেচ্ছা — হিন্দি, English আর বাংলায় ২৫+ | NextGrade' },
   'good-night': { hi: 'गुड नाइट / शुभ रात्रि शुभकामनाएँ हिंदी और English में — 20+ प्यारे संदेश | NextGrade', en: 'Good Night Wishes in Hindi and English — 20+ Sweet Messages | NextGrade', hinglish: 'Good Night Wishes in Hindi English — 20+ Pyaare Messages | NextGrade', bn: 'শুভ রাত্রির শুভেচ্ছা — হিন্দি, English আর বাংলায় ২০+ | NextGrade' },
 };

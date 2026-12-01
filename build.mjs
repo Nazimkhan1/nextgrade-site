@@ -41,6 +41,7 @@ const FF_HI_UI = {
   bn: { l: (a) => `হিন্দিতে ${a}-এর ফুল ফর্ম`, q: (a) => `হিন্দিতে ${a}-এর ফুল ফর্ম কী?`, a: (a, f, h) => `হিন্দিতে ${a}-এর ফুল ফর্ম "${h}" (ইংরেজিতে: ${f})।` },
 };
 import { whyFaq } from './src/festival-why.mjs';
+import { festSeo, FEST_SEO } from './src/festival-seo.mjs';
 import { rules as allRules, KHEL_UI } from './src/khel.mjs';
 import { LIST_YEAR, DATES, nextFestivalDate, festivalsInYear, fmt, weekday, DATE_TEXT, DATE_FIXED } from './src/festival-dates.mjs';
 import { buildWeather, WT } from './src/weather.mjs';
@@ -758,13 +759,22 @@ ${notes.length ? `<ul class="note">${notes.map((n) => `<li>${esc(n)}</li>`).join
 <p class="note">${esc(C.panchang)} ${esc(C.hijriNote)}</p>
 </div>`,
     }));
+    // meta description: festivals first, then fixed national/international days, each with its date ("Eid ul-Adha (17 May)"),
+    // as many as fit in ~160 characters (1 Dec 2026: month pages at pos ~5 with 0 clicks; the old text named 1–2 festivals, no dates)
+    const monthDescFor = (name, m, fs) => {
+      const dm = (ymdStr) => fmt(L.code, ymdStr).replace(/ \d{4}$/, '');
+      const items = [...fs.filter((x) => !x.hijri).map((x) => [x.d, `${x.name.replace(/\s*\([^)]*\)/g, '')} (${dm(x.d)})`]), ...MONTH_MORE[m].days.map(([d, t]) => [ymd(m, d), `${t[L.code].split(/[;,(]/)[0].trim()} (${dm(ymd(m, d))})`])];
+      const list = [], txt = (l) => [...l].sort((a, b) => a[0].localeCompare(b[0])).map((x) => x[1]).join(', ');
+      for (const it of items) { if (C.monthDesc(name, Y, txt([...list, it])).length > 160) break; list.push(it); } // festivals get the space first, shown in date order
+      return C.monthDesc(name, Y, txt(list));
+    };
     SLUG_M.forEach((s, m) => {
       const path = `${ypath}${s}/`, name = MN(m), fs = fest(m), sun = [...Array(days(m))].filter((_, d) => (first(m) + d) % 7 === 0).length, sat = [...Array(days(m))].filter((_, d) => (first(m) + d) % 7 === 6).length;
       const hol = fs.filter((x) => x.holiday).map((x) => `${x.name} (${fmt(L.code, x.d)})`).join(', ');
       const faq = C.faq(name, Y, days(m), sun, hol);
       const prev = m > 0 ? `${ypath}${SLUG_M[m - 1]}/` : '', next = m < 11 ? `${ypath}${SLUG_M[m + 1]}/` : '';
       write(L, path, page(L, {
-        path, title: C.monthTitle(name, Y), description: C.monthDesc(name, Y, fs.filter((x) => !x.hijri).map((x) => x.name).slice(0, 4).join(', ')),
+        path, title: C.monthTitle(name, Y), description: monthDescFor(name, m, fs),
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [C.nav, ypath], [name, path]]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
         body: `${css}<div class="wrap narrow article">
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, ypath)}">${esc(C.nav)}</a> › ${esc(name)}</p>
@@ -840,14 +850,15 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
     const DT = DATE_TEXT[L.code];
     const nd = nextFestivalDate(f.slug, L.code, x.name, todayIST());
     const why = whyFaq(f.slug, L.code);
-    const faq = [...(nd ? [{ q: nd.q, a: nd.a }] : []), ...(why ? [why] : []), ...x.faq];
+    const seo = festSeo(f.slug, L.code, nd); // keyword title/desc + extra sections/FAQs from GSC queries (src/festival-seo.mjs)
+    const faq = [...(nd ? [{ q: nd.q, a: nd.a }] : []), ...(seo ? seo.faq : []), ...(why ? [why] : []), ...x.faq];
     write(
       L,
       path,
       page(L, {
         path,
-        title: nd ? DT.titleY(x.name, nd.year) : F.title(x.name, x.alt),
-        description: nd ? `${nd.a} ${F.desc(x.name, x.when)}` : F.desc(x.name, x.when),
+        title: seo ? seo.title : nd ? DT.titleY(x.name, nd.year) : F.title(x.name, x.alt),
+        description: seo ? seo.desc : nd ? `${nd.a} ${F.desc(x.name, x.when)}` : F.desc(x.name, x.when),
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [T.nav.festivals, '/festivals/'], [x.name, path]]), articleLd(L, `${x.name} (${x.alt})`, path), faqLd(faq)],
         body: `<article class="wrap narrow article">
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/festivals/')}">${esc(T.nav.festivals)}</a> › ${esc(x.name)}</p>
@@ -863,7 +874,7 @@ ${NAAM_LIVE && NAAM_OCCASIONS.some((o) => o.slug === f.slug) ? `<div class="btns
 <div class="fact"><b>${esc(F.when)}</b>${esc(x.when)}</div>
 <div class="fact"><b>${esc(F.where)}</b>${esc(x.where)}</div>
 </div>
-${x.sections.map((s) => `<h2>${esc(s.h)}</h2>\n${paragraphs(s.p)}`).join('\n')}
+${[...(seo ? seo.sections : []), ...x.sections].map((s) => `<h2>${esc(s.h)}</h2>\n${paragraphs(s.p)}`).join('\n')}
 <div class="ad" aria-hidden="true"></div>
 <h2>${esc(F.wishesH(x.name))}</h2>
 <ul class="wish-list">${wishItems(L, x.wishes)}</ul>
@@ -907,6 +918,8 @@ ${faqBlock(faq)}
   // Birthday: 50+ Hindi–English pairs by relation (Search Console 26 Nov: "birthday wishes in hindi english", pos ~9)
   const bdayPairs = (LL) => { const B = BDAY_UI[LL.code]; return `<h2>${esc(B.h)}</h2><p>${esc(B.p)}</p><p class="chips">${BDAY.map(([k, h]) => `<a class="tag" href="#bd-${k}">${esc(h[LL.code])}</a>`).join(' ')}</p>${BDAY.map(([k, h, list]) => `<h3 id="bd-${k}">${esc(h[LL.code])}</h3><ul class="wish-list">${list.map(([a, b]) => `<li><span>${esc(a)}<br><i style="color:var(--muted)">${esc(b)}</i></span><button class="copy" type="button" data-copy="${esc(`${a}\n${b}`)}" data-done="${esc(ui[LL.code].copied)}">${esc(B.both)}</button></li>`).join('')}</ul>`).join('')}`; };
   const BDAY_TITLE = { hi: 'जन्मदिन की शुभकामनाएँ हिंदी और English में — 50+ दिल छू लेने वाले बर्थडे विश | NextGrade', en: 'Happy Birthday Wishes in Hindi and English — 50+ Heart Touching Messages | NextGrade', hinglish: 'Birthday Wishes in Hindi English — 50+ Heart Touching Janamdin ki Shubhkamnayein | NextGrade', bn: 'জন্মদিনের শুভেচ্ছা — হিন্দি, English আর বাংলায় ৫০+ বার্তা | NextGrade' };
+  // GSC 23–28 Nov 2026: "marriage anniversary wishes in hindi and english" 113 impr pos 9.3, "... beti damad", "... bua and fufa ji"
+  const ANNIV_DESC = { hi: 'पति, पत्नी, माँ-पापा, बेटी-दामाद, भैया-भाभी, दीदी-जीजू, बुआ-फूफा और दोस्तों के लिए शादी की सालगिरह की 40+ शुभकामनाएँ — हर एक हिंदी और English में।', en: '40+ marriage anniversary wishes in Hindi and English for husband, wife, parents, daughter and son-in-law, bhaiya-bhabhi, didi-jiju, bua-fufa ji and friends.', hinglish: 'Pati, patni, maa-papa, beti-damad, bhaiya-bhabhi, didi-jiju, bua-fufa aur doston ke liye 40+ marriage anniversary wishes — har ek Hindi aur English mein.', bn: 'স্বামী, স্ত্রী, বাবা-মা, মেয়ে-জামাই, দাদা-বৌদি, দিদি-জামাইবাবু আর বন্ধুদের জন্য ৪০+ বিবাহবার্ষিকীর শুভেচ্ছা — হিন্দি আর English দুটোতে।' };
   const BDAY_DESC = { hi: 'माँ, पापा, भाई, बहन, दोस्त, पति/पत्नी और बच्चों के लिए जन्मदिन की 50+ शुभकामनाएँ — हर एक हिंदी और English दोनों में। कॉपी करें या नाम के साथ WhatsApp पर भेजें।', en: '50+ birthday wishes in Hindi and English for mother, father, brother, sister, friend, husband/wife and kids — every wish in both languages. Copy, or send on WhatsApp with your name.', hinglish: 'Maa, papa, bhai, behen, dost, pati/patni aur bachchon ke liye 50+ birthday wishes — har ek Hindi aur English dono mein. Copy karein ya naam ke saath WhatsApp par bhejein.', bn: 'মা, বাবা, ভাই, বোন, বন্ধু, স্বামী/স্ত্রী আর ছোটদের জন্য ৫০+ জন্মদিনের শুভেচ্ছা — হিন্দি আর English দুটোতে, সঙ্গে বাংলা। কপি করুন বা নামসহ WhatsApp-এ পাঠান।' };
   // Wish pages
   wishes.forEach((w) => {
@@ -922,7 +935,7 @@ ${faqBlock(faq)}
       page(L, {
         path,
         title: wishTitle || W.title(x.name, x.alt),
-        description: w.slug === 'birthday' ? BDAY_DESC[L.code] : W.desc(x.name),
+        description: w.slug === 'birthday' ? BDAY_DESC[L.code] : w.slug === 'anniversary' ? ANNIV_DESC[L.code] : W.desc(x.name),
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [T.nav.wishes, '/wishes/'], [x.name, path]]), articleLd(L, `${x.name} (${x.alt})`, path), faqLd(x.faq)],
         body: `<article class="wrap narrow article">
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/wishes/')}">${esc(T.nav.wishes)}</a> › ${esc(x.name)}</p>
@@ -1965,7 +1978,9 @@ const lastmodBase = (url) => {
   const path = url.replace(/^\/(en|hinglish|bn)(?=\/)/, '');
   const m = path.match(/^\/(games|kahani|celebrate|tools|festivals)\/([^/]+)\/$/);
   const rel = m && releases[`${{ games: 'game', kahani: 'story', celebrate: 'celebrate', tools: 'tool', festivals: 'festival' }[m[1]]}:${m[2]}`];
-  if (rel) return rel;
+  const fsu = m && m[1] === 'festivals' && FEST_SEO[m[2]] && FEST_SEO[m[2]].updated; // festival pages with search extras (src/festival-seo.mjs)
+  if (rel) return fsu && fsu > rel ? fsu : rel;
+  if (fsu) return [CONTENT_DATE, fsu].sort().pop();
   const mk = path.match(/^\/khel\/([^/]+)\/$/);
   if (mk && releases[`game:${mk[1]}`]) return releases[`game:${mk[1]}`];
   const m2 = path.match(/^\/(speech|nibandh)\/([^/]+)\/$/);
@@ -1982,6 +1997,8 @@ const lastmodBase = (url) => {
   if (/^\/naam\/(boy|girl)\/[a-z]\/$/.test(path)) return '2026-11-28'; // more names + per-letter block (src/naam-more.mjs)
   if (['/speech/', '/wish-card/', '/nuskhe/'].includes(path) || /^\/naam\/(boy|girl)\//.test(path)) return '2026-11-26';
   { const kd = path.match(/^\/kids\/([^/]+)\/$/); if (kd && KIDS_EXTRA[kd[1]]) return '2026-11-26'; }
+  if (path === '/wishes/anniversary/') return '2026-12-01'; // 5 more relation groups (beti-damad, bua-fufa…), keyword title
+  if (/^\/kids\/matra\/[^/]+\/$/.test(path)) return '2026-12-01'; // 10 sentences + keyword titles
   if (/^\/kids\/(barakhadi|matra|pahade)\/[^/]+\/$/.test(path)) return '2026-11-27';
   if (/^\/namaz-time\//.test(path)) return todayIST(); // tables move with the date
   if (/^\/kitne-din-baaki\//.test(path)) return todayIST(); // day counts change daily

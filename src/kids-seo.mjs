@@ -154,14 +154,18 @@ const KIDS_SEO_CHILD = {
       bn: [`${c.emoji}-এর হিন্দি বারাখড়ি — শব্দ সহ`, `${c.emoji}-এর সম্পূর্ণ হিন্দি বারাখড়ি: ${row}।`],
     }[L];
   },
+  // GSC 30 Nov 2026: /kids/matra/e/ 278 impr pos 8.8, ai 223 pos 9.5 — queries in Roman ("e ki matra wale shabd",
+  // "ai matra words in hindi with pictures", "u ki matra ke vakya"), so titles carry the Roman name + "sentences".
   matra: (c, L) => {
     const words = c.items.map((i) => i.letter).join(', ');
     const nm = c.name[L] || c.name.en;
+    const R = c.slug === 'anusvar' ? 'Anusvar' : `${c.slug.charAt(0).toUpperCase()}${c.slug.slice(1)} ki Matra`;
+    const nmS = nm.replace(/ वाले शब्द$/, '').replace(/ wale shabd$/, '').replace(/ words$/, '').replace(/ শব্দ$/, '');
     return {
-      hi: [`${nm} — चित्र और आवाज़ के साथ`, `${nm}: ${words}। हर शब्द पर टैप करें और सुनें।`],
-      en: [`Hindi ${nm} with Pictures and Sound`, `Hindi ${nm}: ${words}. Tap a word to hear it.`],
-      hinglish: [`${nm} — Picture aur Awaaz ke saath`, `${nm}: ${words}. Har shabd par tap karo aur suno.`],
-      bn: [`${nm} — ছবি ও শব্দ সহ`, `${nm}: ${words}।`],
+      hi: [`${nm} और वाक्य — ${R} Words, चित्र और आवाज़ के साथ`, `${nm}: ${words}। लिखने का नियम, और शब्द, आम ग़लती और 10 आसान वाक्य। हर शब्द पर टैप करें और सुनें।`],
+      en: [`Hindi ${nmS} Words and Sentences with Pictures (${R})`, `Hindi ${nm}: ${words}. The writing rule, more words, a common mistake and 10 easy sentences. Tap a word to hear it.`],
+      hinglish: [`${nmS} wale Shabd aur Vakya — Picture aur Awaaz ke saath`, `${nm}: ${words}. Likhne ka niyam, aur shabd, aam galti aur 10 aasaan vakya. Har shabd par tap karo aur suno.`],
+      bn: [`${nmS} শব্দ ও বাক্য — ছবি ও শব্দ সহ`, `${nm}: ${words}। লেখার নিয়ম, আরও শব্দ, সাধারণ ভুল আর ১০টি সহজ বাক্য।`],
     }[L];
   },
 };
