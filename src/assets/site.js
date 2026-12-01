@@ -122,6 +122,15 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openMenus(
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
   };
   const LANG_KEY = 'ng-lang';
+  // A returning visitor who chose a language and opens the home page directly (typed nextgrade.in, a bookmark, the
+  // installed app — not a link inside the site) goes to the home page in that language. Only the home page, only after
+  // the visitor's own choice; search engines (no stored choice) always get the page they asked for. (user 1 Dec)
+  {
+    const want = ls.get(LANG_KEY), cur = { hi: 'hi', en: 'en', 'hi-Latn': 'hi-Latn', bn: 'bn' }[document.documentElement.lang] || 'hi';
+    const HOME = { hi: '/', en: '/en/', 'hi-Latn': '/hinglish/', bn: '/bn/' };
+    const fromSite = document.referrer && new URL(document.referrer).host === location.host;
+    if (want && want !== 'blocked' && want !== cur && HOME[want] && location.pathname === HOME[cur] && !fromSite) { location.replace(HOME[want] + location.search + location.hash); return; }
+  }
   document.querySelectorAll('.lang-menu a[hreflang]').forEach((a) => a.addEventListener('click', () => ls.set(LANG_KEY, a.getAttribute('hreflang'))));
   // Not during our own prerender (headless Chrome), so the card never ends up inside saved HTML.
   if (navigator.webdriver || /HeadlessChrome|Lighthouse/i.test(navigator.userAgent)) return;
