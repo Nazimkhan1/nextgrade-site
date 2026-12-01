@@ -1670,14 +1670,16 @@ ${ffLetterNav()}
 <h2>${esc(U.popular)}</h2>
 <ul class="ff-list">${FULLFORMS.slice(0, 16).map(ffRow).join('')}</ul>
 <div class="ad no-print" aria-hidden="true"></div>
+<h2>${esc({ hi: 'सभी फुल फॉर्म A से Z', en: 'All full forms, A to Z', hinglish: 'Saare full form A se Z', bn: 'সব ফুল ফর্ম A থেকে Z' }[L.code])} (${FULLFORMS.length})</h2>
+${lettersFF.map((l) => `<h3 id="ff-${l.toLowerCase()}">${l}</h3><ul class="ff-list">${FULLFORMS.filter((x) => x.a[0].toUpperCase() === l).sort(byAbbr).map((x) => ffRow(x).replace('</li>', `<small class="ff-d" style="display:block;color:var(--muted);font-size:14px">${esc(note(x))}</small></li>`)).join('')}</ul>`).join('\n')}
 </article>`,
     }));
-    // per-letter pages
+    // per-letter pages (SEO audit 1 Dec: letters with only 1–7 full forms are thin → noindex, follow; the hub lists every full form A–Z)
     lettersFF.forEach((l) => {
       const sub = FULLFORMS.filter((x) => x.a[0].toUpperCase() === l).sort(byAbbr);
       const path = `/full-form/letter/${l.toLowerCase()}/`;
       write(L, path, page(L, {
-        path, title: U.letterTitleT(l), description: ((lead, ex) => { let out = `${lead.replace(/[।.]\s*$/, '')} — ${U.countT(sub.length)}: `; const b = out; for (const e of ex) { const nx = out === b ? out + e : `${out}, ${e}`; if (nx.length > 150) break; out = nx; } return `${out}…`; })(U.letterLeadT(l), sub.slice(0, 10).map((x, k) => (k < 2 ? `${x.a} (${x.f})` : x.a))),
+        path, noindex: sub.length < 8, title: U.letterTitleT(l), description: ((lead, ex) => { let out = `${lead.replace(/[।.]\s*$/, '')} — ${U.countT(sub.length)}: `; const b = out; for (const e of ex) { const nx = out === b ? out + e : `${out}, ${e}`; if (nx.length > 150) break; out = nx; } return `${out}…`; })(U.letterLeadT(l), sub.slice(0, 10).map((x, k) => (k < 2 ? `${x.a} (${x.f})` : x.a))),
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [U.hub, '/full-form/'], [l, path]]), articleLd(L, U.letterH1T(l), path)],
         body: `<article class="wrap narrow article">${ffStyle}
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/full-form/')}">${esc(U.hub)}</a> › ${esc(l)}</p>
