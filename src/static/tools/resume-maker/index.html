@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resume Maker — फ़्री रिज़्यूमे / CV बनाएं, PDF डाउनलोड (Fresher, हिंदी/English) | NextGrade</title>
+<meta name="description" content="फ़ोन पर फ़्री रिज़्यूमे बनाएं: फ़्रेशर, अनुभवी या ड्राइवर/हेल्पर के लिए — पढ़ाई, अनुभव, स्किल भरें, डिज़ाइन चुनें और PDF डाउनलोड करें। हिंदी या English, कुछ अपलोड नहीं।">
+<meta name="theme-color" content="#1f4e79">
+<link rel="canonical" href="https://nextgrade.in/tools/resume-maker/">
+<meta property="og:title" content="Resume Maker — फ़्री रिज़्यूमे / CV PDF | NextGrade">
+<meta property="og:description" content="फ़्रेशर, अनुभवी या ड्राइवर/हेल्पर — जानकारी भरें, डिज़ाइन चुनें, PDF डाउनलोड करें। हिंदी या English। सब फ़ोन में, कुछ अपलोड नहीं।">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #eef3f9; --card: #fff; --ink: #142235; --muted: #50627a; --brand: #1f4e79; --brand2: #2b6cb0; --line: #cfdbea; --soft: #f5f8fc; --warn: #b34700; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input, textarea { font: inherit; }
+.langsel, .inp { padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); width: 100%; }
+.langsel { width: auto; }
+textarea.inp { min-height: 70px; resize: vertical; }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: clamp(24px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.lead { color: var(--muted); margin: 0 0 8px; }
+.trust { display: inline-block; background: #e6fcf5; color: #087f5b; border: 1px solid #96f2d7; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
+.card h2 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: 21px; margin: 0 0 8px; }
+.g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.g .w { grid-column: 1 / -1; }
+@media (max-width: 520px) { .g { grid-template-columns: 1fr; } }
+label.f { display: flex; flex-direction: column; gap: 3px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 14px; font-weight: 700; cursor: pointer; color: var(--ink); }
+.tab.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.sw { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line); cursor: pointer; padding: 0; }
+.sw.on { box-shadow: 0 0 0 3px var(--ink); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.btn { border: 0; background: var(--brand); color: #fff; border-radius: 12px; padding: 11px 16px; font-weight: 700; cursor: pointer; }
+.btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.btn.sm { padding: 7px 12px; font-size: 14px; }
+.file { display: inline-flex; align-items: center; gap: 8px; border: 2px dashed var(--brand2); border-radius: 14px; padding: 10px 14px; cursor: pointer; background: var(--soft); font-weight: 700; }
+.file input { display: none; }
+.item { border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin: 8px 0; background: var(--soft); }
+.item .rm { float: right; border: 0; background: none; color: #c92a2a; font-weight: 700; cursor: pointer; }
+.note { font-size: 14px; color: var(--muted); }
+.pages canvas { width: 100%; max-width: 460px; border: 1px solid var(--line); background: #fff; display: block; margin: 10px auto; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+details { border-top: 1px solid var(--line); padding: 10px 0; } details:first-of-type { border-top: 0; }
+summary { font-weight: 700; cursor: pointer; }
+footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px 0 40px; } footer a { color: var(--muted); }
+.more { display: flex; flex-wrap: wrap; gap: 8px; } .more a { text-decoration: none; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 7px 13px; font-weight: 600; font-size: 14px; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0d1520; --card: #142030; --ink: #e2eaf5; --muted: #9fb0c6; --line: #263850; --soft: #111c2a; } .langsel, .inp, .tab, .btn.ghost, .more a { background: #142030; color: var(--ink); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://nextgrade.in/">NextGrade<small data-t="brandSub"></small></a>
+    <select class="langsel" id="langSel" aria-label="Language"><option value="hi">हिंदी</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="bn">বাংলা</option></select>
+  </header>
+  <h1 data-t="title"></h1>
+  <p class="lead" data-t="sub"></p>
+  <span class="trust" data-t="trust"></span>
+
+  <section class="card">
+    <h2 data-t="s1"></h2>
+    <p class="note" data-t="sampleL"></p>
+    <div class="tabs" id="samples"></div>
+    <p class="note" data-t="designL" style="margin-top:12px"></p>
+    <div class="tabs" id="designs"></div>
+    <div class="row" id="colors"></div>
+    <div class="g"><label class="f"><span data-t="rlang"></span><select class="inp" id="rlang"><option value="en">English</option><option value="hi">हिंदी</option></select></label></div>
+  </section>
+
+  <section class="card">
+    <h2 data-t="s2"></h2>
+    <div class="row"><label class="file"><span data-t="photo"></span><input type="file" id="photoFile" accept="image/*"></label><button type="button" class="btn ghost sm" id="photoClear" data-t="photoClear" hidden></button></div>
+    <div class="g">
+      <label class="f"><span data-t="name"></span><input class="inp" id="name" autocomplete="name"></label>
+      <label class="f"><span data-t="post"></span><input class="inp" id="post"></label>
+      <label class="f"><span data-t="phone"></span><input class="inp" id="phone" type="tel" autocomplete="tel"></label>
+      <label class="f"><span data-t="email"></span><input class="inp" id="email" type="email" autocomplete="email"></label>
+      <label class="f w"><span data-t="addr"></span><input class="inp" id="addr"></label>
+      <label class="f w"><span data-t="objective"></span><textarea class="inp" id="objective"></textarea></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-t="s3"></h2>
+    <div id="eduList"></div>
+    <button type="button" class="btn ghost sm" id="addEdu" data-t="addEdu"></button>
+  </section>
+
+  <section class="card">
+    <h2 data-t="s4"></h2>
+    <p class="note" data-t="expNote"></p>
+    <div id="expList"></div>
+    <button type="button" class="btn ghost sm" id="addExp" data-t="addExp"></button>
+  </section>
+
+  <section class="card">
+    <h2 data-t="s5"></h2>
+    <div class="g">
+      <label class="f w"><span data-t="skills"></span><textarea class="inp" id="skills"></textarea></label>
+      <label class="f w"><span data-t="certs"></span><textarea class="inp" id="certs"></textarea></label>
+      <label class="f"><span data-t="langs"></span><input class="inp" id="langs"></label>
+      <label class="f"><span data-t="hobbies"></span><input class="inp" id="hobbies"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-t="s6"></h2>
+    <p class="note" data-t="persNote"></p>
+    <div class="g">
+      <label class="f"><span data-t="father"></span><input class="inp" id="father"></label>
+      <label class="f"><span data-t="dob"></span><input class="inp" id="dob" type="date"></label>
+      <label class="f"><span data-t="gender"></span><input class="inp" id="gender"></label>
+      <label class="f"><span data-t="marital"></span><input class="inp" id="marital"></label>
+      <label class="f"><span data-t="nation"></span><input class="inp" id="nation"></label>
+      <label class="f"><span data-t="place"></span><input class="inp" id="place"></label>
+    </div>
+    <label class="f" style="margin-top:10px;flex-direction:row;gap:8px;align-items:center"><input type="checkbox" id="decl" checked> <span data-t="declL"></span></label>
+  </section>
+
+  <section class="card">
+    <h2 data-t="s7"></h2>
+    <p class="note" id="count"></p>
+    <div class="row"><button type="button" class="btn" id="dlPdf" data-t="dl"></button><button type="button" class="btn ghost" id="dlJpg" data-t="dlJpg"></button><button type="button" class="btn ghost" id="printBtn" data-t="print"></button><button type="button" class="btn ghost" id="clearAll" data-t="clear"></button></div>
+    <p class="note" id="msg" aria-live="polite"></p>
+    <div class="pages" id="pages"></div>
+  </section>
+
+  <section class="card"><h2 data-t="howH"></h2><ol id="how"></ol></section>
+  <section class="card"><h2 data-t="faqH"></h2><div id="faq"></div></section>
+  <section class="card"><h2 data-t="moreH"></h2><div class="more" id="more"></div></section>
+  <footer>© 2026 NextGrade · <span data-t="privacy"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a></footer>
+</div>
+<script type="application/ld+json" id="faq-ld">{}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Resume Maker — NextGrade","url":"https://nextgrade.in/tools/resume-maker/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script>
+const I18N = {
+  hi: { brandSub: 'फ़्री टूल्स', title: '📄 रिज़्यूमे मेकर — फ़्री Resume / CV PDF', sub: 'फ़्रेशर हों, अनुभवी हों या ड्राइवर/हेल्पर/डिलीवरी की नौकरी ढूँढ रहे हों — जानकारी भरें, डिज़ाइन चुनें और साफ़-सुथरा रिज़्यूमे PDF में डाउनलोड करें। English या हिंदी में।', trust: '🔒 सब कुछ आपके फ़ोन में — कुछ भी अपलोड नहीं होता',
+    s1: '1. शुरुआत', sampleL: 'नमूना भरकर देखें (बाद में अपनी जानकारी डालें):', samples: ['🎓 फ़्रेशर (B.Com)', '💼 अनुभवी (सेल्स)', '🚚 ड्राइवर / हेल्पर'], designL: 'डिज़ाइन और रंग:', designs: ['क्लासिक', 'मॉडर्न', 'सादा (B/W)'], rlang: 'रिज़्यूमे की भाषा',
+    s2: '2. आपकी जानकारी', photo: '📷 फ़ोटो (चाहें तो)', photoClear: '✖ फ़ोटो हटाएँ', name: 'पूरा नाम', post: 'किस नौकरी/पद के लिए', phone: 'मोबाइल नंबर', email: 'ईमेल', addr: 'पता / शहर', objective: 'उद्देश्य (Career objective) — 2-3 लाइन',
+    s3: '3. पढ़ाई', addEdu: '➕ पढ़ाई जोड़ें', course: 'कोर्स / कक्षा (जैसे B.Com, 12th)', board: 'बोर्ड / यूनिवर्सिटी / स्कूल', year: 'साल', marks: 'अंक (% या CGPA)',
+    s4: '4. काम का अनुभव', expNote: 'फ़्रेशर हैं तो यह खाली छोड़ दें — इंटर्नशिप या पार्ट-टाइम काम भी लिख सकते हैं।', addExp: '➕ नौकरी जोड़ें', role: 'पद', company: 'कंपनी / मालिक', period: 'कब से कब तक (जैसे Jun 2022 – अब तक)', details: 'क्या काम किया — हर लाइन एक पॉइंट',
+    s5: '5. स्किल और बाक़ी', skills: 'स्किल (कॉमा लगाकर: MS Excel, Tally, ग्राहक से बात…)', certs: 'सर्टिफ़िकेट / कोर्स (हर लाइन एक)', langs: 'भाषाएँ (Hindi, English…)', hobbies: 'शौक़',
+    s6: '6. व्यक्तिगत जानकारी और घोषणा', persNote: 'भारत में कई नौकरियों में ये माँगी जाती हैं; न देनी हों तो खाली छोड़ें।', father: 'पिता का नाम', dob: 'जन्म तिथि', gender: 'लिंग', marital: 'वैवाहिक स्थिति', nation: 'राष्ट्रीयता', place: 'स्थान (घोषणा के नीचे)', declL: 'नीचे घोषणा (Declaration) और साइन की जगह दिखाएँ',
+    remove: '✖ हटाएँ', s7: '7. रिज़्यूमे तैयार — PDF या फ़ोटो', count: '{p} पेज (A4)', dl: '⬇️ PDF डाउनलोड करें', dlJpg: '🖼️ फ़ोटो (JPG)', print: '🖨️ प्रिंट', clear: '🗑️ सब मिटाएँ', needAll: 'ऊपर कम से कम नाम और मोबाइल नंबर भरें — रिज़्यूमे नीचे दिखने लगेगा।', making: 'बन रहा है…', done: '✅ डाउनलोड हो गया।', clearQ: 'सारी भरी हुई जानकारी मिटा दें?', sampleQ: 'नमूना भरने से आपकी अभी की भरी जानकारी हट जाएगी। ठीक है?',
+    howH: 'रिज़्यूमे कैसे बनाएँ', how: ['चाहें तो पहले कोई नमूना भरकर देखें कि रिज़्यूमे कैसा दिखेगा।', 'अपना नाम, मोबाइल, ईमेल, पता और किस नौकरी के लिए — यह भरें। 2-3 लाइन का उद्देश्य लिखें।', 'पढ़ाई (सबसे नई पहले) और काम का अनुभव जोड़ें। फ़्रेशर हैं तो अनुभव छोड़ दें।', 'स्किल, भाषाएँ और ज़रूरत हो तो व्यक्तिगत जानकारी भरें।', 'डिज़ाइन और रंग चुनें, फिर PDF डाउनलोड करें — ईमेल, WhatsApp या नौकरी की वेबसाइट पर भेजें।'],
+    faqH: 'अक्सर पूछे जाने वाले सवाल', faq: [
+      ['फ़्रेशर रिज़्यूमे में क्या लिखें?', 'नाम और संपर्क, 2-3 लाइन का उद्देश्य, पढ़ाई (अंकों के साथ), कोई इंटर्नशिप/प्रोजेक्ट/पार्ट-टाइम काम, स्किल (कंप्यूटर, भाषा, टाइपिंग), सर्टिफ़िकेट और भाषाएँ। एक पेज काफ़ी है।'],
+      ['रिज़्यूमे, CV और बायोडाटा में क्या फ़र्क है?', 'भारत में तीनों शब्द अक्सर एक ही काम के लिए बोले जाते हैं। रिज़्यूमे छोटा (1-2 पेज) होता है, CV में पूरा करियर विस्तार से होता है, और "बायोडाटा" में व्यक्तिगत जानकारी ज़्यादा होती है। शादी वाला बायोडाटा अलग चीज़ है — उसके लिए हमारा Marriage Biodata Maker है।'],
+      ['रिज़्यूमे कितने पेज का होना चाहिए?', 'फ़्रेशर के लिए 1 पेज, अनुभवी के लिए 1-2 पेज। सबसे ज़रूरी बातें पहले पेज पर रखें।'],
+      ['क्या रिज़्यूमे पर फ़ोटो लगानी चाहिए?', 'भारत में सरकारी और लोकल नौकरियों में फ़ोटो वाला रिज़्यूमे आम है। कई बड़ी कंपनियाँ और विदेश की नौकरियाँ बिना फ़ोटो पसंद करती हैं। फ़ोटो लगाना आपकी मर्ज़ी — न लगाएँ तो वह जगह अपने-आप हट जाती है।'],
+      ['क्या हिंदी में रिज़्यूमे चलेगा?', 'लोकल दुकानों, फ़ैक्टरी, ड्राइवर और कई सरकारी कामों के लिए हिंदी रिज़्यूमे ठीक है। प्राइवेट कंपनियों और ऑनलाइन जॉब पोर्टल के लिए English बेहतर है। यहाँ एक क्लिक में भाषा बदल सकते हैं।'],
+      ['क्या मेरी जानकारी कहीं जाती है?', 'नहीं। रिज़्यूमे आपके फ़ोन/कंप्यूटर के ब्राउज़र में ही बनता है। भरी हुई जानकारी सिर्फ़ इसी डिवाइस में रहती है ताकि बाद में बदल सकें — "सब मिटाएँ" से हटा सकते हैं।']],
+    moreH: 'और भी काम के', privacy: 'आपकी जानकारी आपके फ़ोन में ही रहती है' },
+  en: { brandSub: 'Free tools', title: '📄 Resume Maker — Free Resume / CV PDF', sub: 'Fresher, experienced, or looking for a driver/helper/delivery job — fill your details, pick a design and download a clean resume as a PDF. In English or Hindi.', trust: '🔒 Everything stays on your phone — nothing is uploaded',
+    s1: '1. Start', sampleL: 'Try a sample (then put in your own details):', samples: ['🎓 Fresher (B.Com)', '💼 Experienced (sales)', '🚚 Driver / helper'], designL: 'Design and colour:', designs: ['Classic', 'Modern', 'Simple (B/W)'], rlang: 'Resume language',
+    s2: '2. About you', photo: '📷 Photo (optional)', photoClear: '✖ Remove photo', name: 'Full name', post: 'Job / post you want', phone: 'Mobile number', email: 'Email', addr: 'Address / city', objective: 'Career objective — 2–3 lines',
+    s3: '3. Education', addEdu: '➕ Add education', course: 'Course / class (e.g. B.Com, 12th)', board: 'Board / university / school', year: 'Year', marks: 'Marks (% or CGPA)',
+    s4: '4. Work experience', expNote: 'Fresher? Leave this empty — or add an internship or part-time work.', addExp: '➕ Add a job', role: 'Job title', company: 'Company / employer', period: 'From – to (e.g. Jun 2022 – Present)', details: 'What you did — one point per line',
+    s5: '5. Skills and more', skills: 'Skills (comma separated: MS Excel, Tally, customer handling…)', certs: 'Certificates / courses (one per line)', langs: 'Languages (Hindi, English…)', hobbies: 'Hobbies',
+    s6: '6. Personal details and declaration', persNote: 'Many jobs in India ask for these; leave blank what you don’t want to share.', father: 'Father’s name', dob: 'Date of birth', gender: 'Gender', marital: 'Marital status', nation: 'Nationality', place: 'Place (under the declaration)', declL: 'Show the declaration and signature line at the end',
+    remove: '✖ Remove', s7: '7. Resume ready — PDF or image', count: '{p} page(s) (A4)', dl: '⬇️ Download PDF', dlJpg: '🖼️ Image (JPG)', print: '🖨️ Print', clear: '🗑️ Clear all', needAll: 'Fill at least your name and mobile number above — the resume will appear below.', making: 'Making…', done: '✅ Downloaded.', clearQ: 'Clear everything you filled in?', sampleQ: 'Loading a sample replaces what you have filled in. OK?',
+    howH: 'How to make a resume', how: ['If you like, load a sample first to see how the resume looks.', 'Fill your name, mobile, email, address and the job you want. Write a 2–3 line objective.', 'Add education (latest first) and work experience. Freshers can skip experience.', 'Fill skills, languages and, if needed, personal details.', 'Pick a design and colour, then download the PDF — send it by email, WhatsApp or a job site.'],
+    faqH: 'Frequently asked questions', faq: [
+      ['What should a fresher write in a resume?', 'Name and contact, a 2–3 line objective, education (with marks), any internship/project/part-time work, skills (computer, languages, typing), certificates and languages. One page is enough.'],
+      ['What is the difference between a resume, CV and biodata?', 'In India the three words are often used for the same thing. A resume is short (1–2 pages), a CV covers the whole career in detail, and a "biodata" has more personal details. A marriage biodata is different — use our Marriage Biodata Maker for that.'],
+      ['How many pages should a resume be?', 'One page for a fresher, 1–2 pages if experienced. Keep the most important points on page one.'],
+      ['Should I put a photo on my resume?', 'In India a photo is common for government and local jobs. Many large companies and jobs abroad prefer no photo. It is your choice — without a photo that space is removed automatically.'],
+      ['Is a resume in Hindi OK?', 'For local shops, factories, driver jobs and many government jobs a Hindi resume is fine. For private companies and online job portals English is better. You can switch the language here in one tap.'],
+      ['Is my data sent anywhere?', 'No. The resume is made inside your phone or computer browser. What you type stays only on this device so you can edit it later — "Clear all" removes it.']],
+    moreH: 'More useful tools', privacy: 'Your details stay on your phone' },
+  hinglish: { brandSub: 'Free tools', title: '📄 Resume Maker — Free Resume / CV PDF', sub: 'Fresher ho, experienced ho ya driver/helper/delivery ki naukri dhoondh rahe ho — jaankari bharo, design chuno aur saaf-suthra resume PDF mein download karo. English ya Hindi mein.', trust: '🔒 Sab kuchh aapke phone mein — kuchh upload nahi hota',
+    s1: '1. Shuruaat', sampleL: 'Namoona bhar kar dekho (baad mein apni jaankari daalo):', samples: ['🎓 Fresher (B.Com)', '💼 Experienced (sales)', '🚚 Driver / helper'], designL: 'Design aur rang:', designs: ['Classic', 'Modern', 'Saada (B/W)'], rlang: 'Resume ki bhasha',
+    s2: '2. Aapki jaankari', photo: '📷 Photo (chaho to)', photoClear: '✖ Photo hatao', name: 'Poora naam', post: 'Kis naukri/post ke liye', phone: 'Mobile number', email: 'Email', addr: 'Pata / shehar', objective: 'Career objective — 2-3 line',
+    s3: '3. Padhai', addEdu: '➕ Padhai jodo', course: 'Course / class (jaise B.Com, 12th)', board: 'Board / university / school', year: 'Saal', marks: 'Marks (% ya CGPA)',
+    s4: '4. Kaam ka anubhav', expNote: 'Fresher ho to yeh khaali chhod do — internship ya part-time kaam bhi likh sakte ho.', addExp: '➕ Naukri jodo', role: 'Post', company: 'Company / maalik', period: 'Kab se kab tak (jaise Jun 2022 – Present)', details: 'Kya kaam kiya — har line ek point',
+    s5: '5. Skills aur baaki', skills: 'Skills (comma laga kar: MS Excel, Tally, customer se baat…)', certs: 'Certificate / course (har line ek)', langs: 'Bhashayein (Hindi, English…)', hobbies: 'Shauk',
+    s6: '6. Personal details aur declaration', persNote: 'India mein kai naukriyon mein yeh maangi jaati hain; na deni ho to khaali chhodo.', father: 'Pita ka naam', dob: 'Janm tithi', gender: 'Gender', marital: 'Marital status', nation: 'Nationality', place: 'Jagah (declaration ke neeche)', declL: 'Neeche declaration aur sign ki jagah dikhao',
+    remove: '✖ Hatao', s7: '7. Resume taiyaar — PDF ya photo', count: '{p} page (A4)', dl: '⬇️ PDF download karo', dlJpg: '🖼️ Photo (JPG)', print: '🖨️ Print', clear: '🗑️ Sab mitao', needAll: 'Upar kam se kam naam aur mobile number bharo — resume neeche dikhne lagega.', making: 'Ban raha hai…', done: '✅ Download ho gaya.', clearQ: 'Saari bhari hui jaankari mita dein?', sampleQ: 'Namoona bharne se aapki abhi ki bhari jaankari hat jaayegi. Theek hai?',
+    howH: 'Resume kaise banayein', how: ['Chaho to pehle koi namoona bhar kar dekho ki resume kaisa dikhega.', 'Apna naam, mobile, email, pata aur kis naukri ke liye — yeh bharo. 2-3 line ka objective likho.', 'Padhai (sabse nayi pehle) aur kaam ka anubhav jodo. Fresher ho to anubhav chhod do.', 'Skills, bhashayein aur zaroorat ho to personal details bharo.', 'Design aur rang chuno, phir PDF download karo — email, WhatsApp ya job site par bhejo.'],
+    faqH: 'Aksar poochhe jaane wale sawaal', faq: [
+      ['Fresher resume mein kya likhein?', 'Naam aur contact, 2-3 line ka objective, padhai (marks ke saath), koi internship/project/part-time kaam, skills (computer, bhasha, typing), certificate aur bhashayein. Ek page kaafi hai.'],
+      ['Resume, CV aur biodata mein kya farak hai?', 'India mein teeno shabd aksar ek hi kaam ke liye bole jaate hain. Resume chhota (1-2 page) hota hai, CV mein poora career vistaar se hota hai, aur "biodata" mein personal jaankari zyada hoti hai. Shaadi wala biodata alag cheez hai — uske liye hamara Marriage Biodata Maker hai.'],
+      ['Resume kitne page ka hona chahiye?', 'Fresher ke liye 1 page, experienced ke liye 1-2 page. Sabse zaroori baatein pehle page par rakho.'],
+      ['Kya resume par photo lagani chahiye?', 'India mein sarkari aur local naukriyon mein photo wala resume aam hai. Kai badi companies aur videsh ki naukriyan bina photo pasand karti hain. Photo lagana aapki marzi — na lagao to woh jagah apne aap hat jaati hai.'],
+      ['Kya Hindi mein resume chalega?', 'Local dukaan, factory, driver aur kai sarkari kaamon ke liye Hindi resume theek hai. Private companies aur online job portal ke liye English behtar hai. Yahan ek click mein bhasha badal sakte ho.'],
+      ['Kya meri jaankari kahin jaati hai?', 'Nahi. Resume aapke phone/computer ke browser mein hi banta hai. Bhari hui jaankari sirf isi device mein rehti hai taaki baad mein badal sako — "Sab mitao" se hata sakte ho.']],
+    moreH: 'Aur bhi kaam ke', privacy: 'Aapki jaankari aapke phone mein hi rehti hai' },
+  bn: { brandSub: 'ফ্রি টুলস', title: '📄 রেজিউমে মেকার — ফ্রি Resume / CV PDF', sub: 'ফ্রেশার, অভিজ্ঞ, বা ড্রাইভার/হেল্পার/ডেলিভারির কাজ খুঁজছেন — তথ্য লিখুন, ডিজাইন বাছুন আর পরিষ্কার রেজিউমে PDF-এ ডাউনলোড করুন। English বা হিন্দিতে।', trust: '🔒 সব কিছু আপনার ফোনেই — কিছুই আপলোড হয় না',
+    s1: '১. শুরু', sampleL: 'নমুনা দিয়ে দেখুন (পরে নিজের তথ্য দিন):', samples: ['🎓 ফ্রেশার (B.Com)', '💼 অভিজ্ঞ (সেলস)', '🚚 ড্রাইভার / হেল্পার'], designL: 'ডিজাইন আর রং:', designs: ['ক্লাসিক', 'মডার্ন', 'সাদামাটা (B/W)'], rlang: 'রেজিউমের ভাষা',
+    s2: '২. আপনার তথ্য', photo: '📷 ছবি (চাইলে)', photoClear: '✖ ছবি সরান', name: 'পুরো নাম', post: 'কোন চাকরি/পদের জন্য', phone: 'মোবাইল নম্বর', email: 'ইমেল', addr: 'ঠিকানা / শহর', objective: 'উদ্দেশ্য (Career objective) — ২-৩ লাইন',
+    s3: '৩. পড়াশোনা', addEdu: '➕ পড়াশোনা যোগ করুন', course: 'কোর্স / ক্লাস (যেমন B.Com, 12th)', board: 'বোর্ড / বিশ্ববিদ্যালয় / স্কুল', year: 'সাল', marks: 'নম্বর (% বা CGPA)',
+    s4: '৪. কাজের অভিজ্ঞতা', expNote: 'ফ্রেশার হলে এটা ফাঁকা রাখুন — ইন্টার্নশিপ বা পার্ট-টাইম কাজও লিখতে পারেন।', addExp: '➕ চাকরি যোগ করুন', role: 'পদ', company: 'কোম্পানি / মালিক', period: 'কবে থেকে কবে (যেমন Jun 2022 – Present)', details: 'কী কাজ করেছেন — প্রতি লাইনে একটা পয়েন্ট',
+    s5: '৫. দক্ষতা আর বাকি', skills: 'দক্ষতা (কমা দিয়ে: MS Excel, Tally, গ্রাহকের সঙ্গে কথা…)', certs: 'সার্টিফিকেট / কোর্স (প্রতি লাইনে একটা)', langs: 'ভাষা (Bengali, Hindi, English…)', hobbies: 'শখ',
+    s6: '৬. ব্যক্তিগত তথ্য আর ঘোষণা', persNote: 'ভারতে অনেক চাকরিতে এগুলো চাওয়া হয়; দিতে না চাইলে ফাঁকা রাখুন।', father: 'বাবার নাম', dob: 'জন্ম তারিখ', gender: 'লিঙ্গ', marital: 'বৈবাহিক অবস্থা', nation: 'জাতীয়তা', place: 'স্থান (ঘোষণার নিচে)', declL: 'শেষে ঘোষণা আর সইয়ের জায়গা দেখান',
+    remove: '✖ সরান', s7: '৭. রেজিউমে তৈরি — PDF বা ছবি', count: '{p} পাতা (A4)', dl: '⬇️ PDF ডাউনলোড', dlJpg: '🖼️ ছবি (JPG)', print: '🖨️ প্রিন্ট', clear: '🗑️ সব মুছুন', needAll: 'ওপরে অন্তত নাম আর মোবাইল নম্বর লিখুন — নিচে রেজিউমে দেখা যাবে।', making: 'তৈরি হচ্ছে…', done: '✅ ডাউনলোড হয়েছে।', clearQ: 'লেখা সব তথ্য মুছে দেবেন?', sampleQ: 'নমুনা দিলে এখন লেখা তথ্য মুছে যাবে। ঠিক আছে?',
+    howH: 'রেজিউমে কীভাবে বানাবেন', how: ['চাইলে আগে একটা নমুনা দিয়ে দেখুন রেজিউমে কেমন দেখাবে।', 'নিজের নাম, মোবাইল, ইমেল, ঠিকানা আর কোন চাকরির জন্য — লিখুন। ২-৩ লাইনের উদ্দেশ্য লিখুন।', 'পড়াশোনা (সবচেয়ে নতুনটা আগে) আর কাজের অভিজ্ঞতা যোগ করুন। ফ্রেশার হলে অভিজ্ঞতা বাদ দিন।', 'দক্ষতা, ভাষা আর দরকার হলে ব্যক্তিগত তথ্য লিখুন।', 'ডিজাইন আর রং বেছে PDF ডাউনলোড করুন — ইমেল, WhatsApp বা চাকরির সাইটে পাঠান।'],
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন', faq: [
+      ['ফ্রেশারের রেজিউমেতে কী লিখব?', 'নাম আর যোগাযোগ, ২-৩ লাইনের উদ্দেশ্য, পড়াশোনা (নম্বর সহ), কোনো ইন্টার্নশিপ/প্রজেক্ট/পার্ট-টাইম কাজ, দক্ষতা (কম্পিউটার, ভাষা, টাইপিং), সার্টিফিকেট আর ভাষা। এক পাতাই যথেষ্ট।'],
+      ['রেজিউমে, CV আর বায়োডাটার তফাত কী?', 'ভারতে তিনটে শব্দই প্রায়ই একই জিনিস বোঝাতে বলা হয়। রেজিউমে ছোট (১-২ পাতা), CV-তে পুরো কেরিয়ার বিস্তারে, আর "বায়োডাটা"-য় ব্যক্তিগত তথ্য বেশি থাকে। বিয়ের বায়োডাটা আলাদা — তার জন্য আমাদের Marriage Biodata Maker আছে।'],
+      ['রেজিউমে কত পাতার হওয়া উচিত?', 'ফ্রেশারের জন্য ১ পাতা, অভিজ্ঞদের ১-২ পাতা। সবচেয়ে জরুরি কথা প্রথম পাতায় রাখুন।'],
+      ['রেজিউমেতে ছবি দেওয়া উচিত?', 'ভারতে সরকারি আর স্থানীয় চাকরিতে ছবিওয়ালা রেজিউমে চলে। অনেক বড় কোম্পানি আর বিদেশের চাকরি ছবি ছাড়া পছন্দ করে। ছবি দেওয়া আপনার ইচ্ছে — না দিলে জায়গাটা নিজেই সরে যায়।'],
+      ['হিন্দিতে রেজিউমে চলবে?', 'স্থানীয় দোকান, কারখানা, ড্রাইভার আর অনেক সরকারি কাজে হিন্দি রেজিউমে চলে। প্রাইভেট কোম্পানি আর অনলাইন জব পোর্টালে English ভালো। এখানে এক ট্যাপে ভাষা বদলাতে পারেন।'],
+      ['আমার তথ্য কি কোথাও যায়?', 'না। রেজিউমে আপনার ফোন/কম্পিউটারের ব্রাউজারেই তৈরি হয়। লেখা তথ্য শুধু এই ডিভাইসে থাকে যাতে পরে বদলাতে পারেন — "সব মুছুন" দিয়ে মুছতে পারেন।']],
+    moreH: 'আরও কাজের টুলস', privacy: 'আপনার তথ্য আপনার ফোনেই থাকে' },
+};
+// headings and labels printed on the resume (English or Hindi)
+const RL = {
+  en: { obj: 'Career Objective', edu: 'Education', exp: 'Work Experience', skills: 'Skills', certs: 'Certificates / Courses', langs: 'Languages Known', hobbies: 'Hobbies', pers: 'Personal Details', father: 'Father’s Name', dob: 'Date of Birth', gender: 'Gender', marital: 'Marital Status', nation: 'Nationality', decl: 'Declaration', declText: 'I hereby declare that the information given above is true to the best of my knowledge and belief.', place: 'Place', date: 'Date', sign: 'Signature', eduCols: ['Course / Class', 'Board / University', 'Year', 'Marks'] },
+  hi: { obj: 'उद्देश्य', edu: 'शैक्षणिक योग्यता', exp: 'कार्य अनुभव', skills: 'कौशल (स्किल)', certs: 'प्रमाणपत्र / कोर्स', langs: 'भाषाएँ', hobbies: 'शौक़', pers: 'व्यक्तिगत जानकारी', father: 'पिता का नाम', dob: 'जन्म तिथि', gender: 'लिंग', marital: 'वैवाहिक स्थिति', nation: 'राष्ट्रीयता', decl: 'घोषणा', declText: 'मैं घोषणा करता/करती हूँ कि ऊपर दी गई सारी जानकारी मेरी जानकारी और विश्वास के अनुसार सही है।', place: 'स्थान', date: 'दिनांक', sign: 'हस्ताक्षर', eduCols: ['कोर्स / कक्षा', 'बोर्ड / यूनिवर्सिटी', 'साल', 'अंक'] },
+};
+const DESIGNS = ['classic', 'modern', 'simple'];
+const COLORS = ['#1f4e79', '#2f7d55', '#7a1f3d', '#5b3a8c', '#b45309', '#222222'];
+const SAMPLES = [
+  { name: 'Neha Gupta', post: 'Accounts Assistant', phone: '98xxxxxx21', email: 'neha.gupta@example.com', addr: 'Rajendra Nagar, Patna, Bihar', objective: 'Commerce graduate looking for an accounts assistant role where I can use my knowledge of Tally, GST and MS Excel and grow with the company.',
+    edu: [{ course: 'B.Com', board: 'Patna University', year: '2026', marks: '68%' }, { course: '12th (Commerce)', board: 'BSEB', year: '2023', marks: '74%' }, { course: '10th', board: 'BSEB', year: '2021', marks: '81%' }],
+    exp: [{ role: 'Accounts Intern (3 months)', company: 'Sinha & Associates, Patna', period: 'Jan 2026 – Mar 2026', details: 'Entered sales and purchase bills in Tally Prime\nPrepared monthly GST summary in Excel\nMatched bank statements with ledger' }],
+    skills: 'Tally Prime, GST basics, MS Excel, MS Word, Hindi & English typing (30 wpm)', certs: 'Tally Prime with GST — 3-month course\nCCC (Course on Computer Concepts)', langs: 'Hindi, English', hobbies: 'Reading, music', father: 'Ramesh Gupta', dob: '2004-08-15', gender: 'Female', marital: 'Unmarried', nation: 'Indian', place: 'Patna' },
+  { name: 'Rohit Verma', post: 'Senior Sales Executive', phone: '97xxxxxx45', email: 'rohit.verma@example.com', addr: 'Gomti Nagar, Lucknow, Uttar Pradesh', objective: 'Sales executive with 5 years in FMCG and consumer durables, used to meeting monthly targets and building dealer networks. Looking for a senior sales role.',
+    edu: [{ course: 'BBA', board: 'University of Lucknow', year: '2019', marks: '65%' }, { course: '12th', board: 'UP Board', year: '2016', marks: '70%' }],
+    exp: [{ role: 'Sales Executive', company: 'Bright Home Appliances Pvt. Ltd.', period: 'Jul 2022 – Present', details: 'Handle 40+ dealers across Lucknow and Barabanki\nAchieved 110% of yearly target in 2025\nTrained 3 new team members' }, { role: 'Sales Representative', company: 'FreshMart Foods', period: 'Aug 2019 – Jun 2022', details: 'Opened 60 new retail counters\nDaily order collection and payment follow-up' }],
+    skills: 'Dealer management, negotiation, MS Excel, CRM, two-wheeler with licence', certs: '', langs: 'Hindi, English', hobbies: 'Cricket', father: '', dob: '', gender: '', marital: '', nation: '', place: 'Lucknow' },
+  { name: 'Sanjay Kumar', post: 'Driver (LMV)', phone: '99xxxxxx87', email: '', addr: 'Sector 22, Gurugram, Haryana', objective: 'Experienced and safe driver with a valid LMV licence and good knowledge of Delhi-NCR roads. Looking for a company or family driver job.',
+    edu: [{ course: '10th', board: 'HBSE', year: '2012', marks: '' }],
+    exp: [{ role: 'Car Driver', company: 'Private family, Gurugram', period: '2019 – Present', details: 'Daily office and school drops\nVehicle cleaning and service on time\nNo accident or challan record' }, { role: 'Delivery Driver', company: 'City Courier Services', period: '2015 – 2019', details: 'Tempo deliveries across Delhi-NCR' }],
+    skills: 'Driving licence: LMV (valid till 2034), knows Delhi-NCR routes, basic car repair, Google Maps', certs: '', langs: 'Hindi, Haryanvi, a little English', hobbies: '', father: 'Mahesh Kumar', dob: '1994-03-10', gender: 'Male', marital: 'Married', nation: 'Indian', place: 'Gurugram' },
+];
+
+// ---------- helpers ----------
+const $ = (id) => document.getElementById(id);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private */ } }, del: (k) => { try { localStorage.removeItem(k); } catch (e) { /* private */ } } };
+const LANGS = ['hi', 'en', 'hinglish', 'bn'];
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const n = (navigator.language || 'hi').toLowerCase(); return n.startsWith('bn') ? 'bn' : n.startsWith('en') ? 'en' : 'hi'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('rm-lang')) ? store.get('rm-lang') : deviceLang();
+const t = (k) => (I18N[lang] || I18N.hi)[k];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const loadJs = (src) => new Promise((ok, bad) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); });
+let libP = null;
+const pdflib = () => libP || (libP = loadJs('/tools/pdf-merge/lib/pdf-lib.min.js').then(() => window.PDFLib));
+
+// ---------- state ----------
+const TEXT = ['name', 'post', 'phone', 'email', 'addr', 'objective', 'skills', 'certs', 'langs', 'hobbies', 'father', 'dob', 'gender', 'marital', 'nation', 'place', 'rlang'];
+const KEY = 'ng-resume-v1';
+let st = { design: 'classic', color: COLORS[0], edu: [{}], exp: [], decl: true, photo: '' };
+let photo = null;
+const save = () => { TEXT.forEach((k) => { st[k] = $(k).value; }); st.decl = $('decl').checked; st.photo = photo ? photo.src : ''; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { const s2 = { ...st, photo: '' }; store.set(KEY, JSON.stringify(s2)); } };
+
+const EDU_F = ['course', 'board', 'year', 'marks'], EXP_F = ['role', 'company', 'period', 'details'];
+const listHtml = (arr, fields, kind) => arr.map((it, i) => `<div class="item" data-kind="${kind}" data-i="${i}"><button type="button" class="rm" data-rm="${kind}:${i}">${esc(t('remove'))}</button><div class="g">${fields.map((f) => f === 'details'
+  ? `<label class="f w"><span>${esc(t(f))}</span><textarea class="inp" data-f="${f}">${esc(it[f] || '')}</textarea></label>`
+  : `<label class="f${f === 'board' || f === 'company' ? ' w' : ''}"><span>${esc(t(f))}</span><input class="inp" data-f="${f}" value="${esc(it[f] || '')}"></label>`).join('')}</div></div>`).join('');
+const drawLists = () => { $('eduList').innerHTML = listHtml(st.edu, EDU_F, 'edu'); $('expList').innerHTML = listHtml(st.exp, EXP_F, 'exp'); };
+['eduList', 'expList'].forEach((id) => {
+  $(id).addEventListener('input', (e) => { const box = e.target.closest('.item'); if (!box || !e.target.dataset.f) return; st[box.dataset.kind][+box.dataset.i][e.target.dataset.f] = e.target.value; rebuild(); });
+  $(id).addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (!b) return; const [k, i] = b.dataset.rm.split(':'); st[k].splice(+i, 1); drawLists(); rebuild(); });
+});
+$('addEdu').addEventListener('click', () => { st.edu.push({}); drawLists(); });
+$('addExp').addEventListener('click', () => { st.exp.push({}); drawLists(); });
+
+// ---------- layout + drawing (A4 at 150 dpi, pages added as text flows) ----------
+const W = 1240, H = 1754, M = 80, BOTTOM = H - 80, FONT = '"Inter", "Noto Sans Devanagari", system-ui, sans-serif';
+const wrap = (g, text, maxW) => { const out = []; String(text).split('\n').forEach((para) => { let line = ''; para.split(' ').forEach((w) => { const tryL = line ? `${line} ${w}` : w; if (g.measureText(tryL).width > maxW && line) { out.push(line); line = w; } else line = tryL; }); out.push(line); }); return out; };
+const fmtDob = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : s; };
+
+function renderPages(d) {
+  const R = RL[d.rlang] || RL.en, acc = d.design === 'simple' ? '#111111' : d.color, pages = [];
+  let c, g, y;
+  const newPage = () => { c = document.createElement('canvas'); c.width = W; c.height = H; g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.textBaseline = 'alphabetic'; pages.push(c); y = M; if (d.design === 'modern') { g.fillStyle = acc; g.fillRect(0, 0, 14, H); } };
+  const need = (h) => { if (y + h > BOTTOM) newPage(); };
+  const font = (w, s) => { g.font = `${w} ${s}px ${FONT}`; };
+  const text = (s, x, yy, color = '#1b1f24', align = 'left') => { g.fillStyle = color; g.textAlign = align; g.fillText(s, x, yy); };
+  const para = (s, x, maxW, size = 23, color = '#2a2f36', weight = 400, lh = 1.5) => { font(weight, size); wrap(g, s, maxW).forEach((ln) => { need(size * lh); text(ln, x, y + size, color); y += size * lh; }); };
+  const heading = (s) => {
+    need(110); y += 22; font(800, 27);
+    if (d.design === 'modern') { g.fillStyle = acc; g.fillRect(M, y + 4, 8, 32); text(s, M + 22, y + 30, acc); }
+    else { text(d.design === 'classic' ? s.toUpperCase() : s, M, y + 30, acc); }
+    y += 46; g.fillStyle = d.design === 'modern' ? '#e3e8ef' : acc; g.fillRect(M, y - 4, W - 2 * M, d.design === 'classic' ? 3 : 2); y += 12;
+  };
+  newPage();
+  // ---- header
+  const contact = [d.phone && `📞 ${d.phone}`, d.email && `✉ ${d.email}`, d.addr && `📍 ${d.addr}`].filter(Boolean).join('    ');
+  const pw = 170, ph = 215;
+  if (d.design === 'modern') {
+    const bandH = photo ? 290 : 240; g.fillStyle = acc; g.fillRect(0, 0, W, bandH);
+    const tx = M + 10, maxW = W - 2 * M - (photo ? pw + 30 : 0);
+    font(800, 54); text(d.name, tx, 105, '#fff'); if (d.post) { font(600, 28); text(d.post, tx, 150, 'rgba(255,255,255,.9)'); }
+    font(400, 22); g.fillStyle = '#fff'; wrap(g, contact, maxW).forEach((ln, i) => text(ln, tx, 200 + i * 32, '#fff'));
+    if (photo) drawPhoto(g, W - M - pw, 38, pw, ph, '#fff');
+    y = bandH + 20;
+  } else {
+    const center = d.design === 'classic' && !photo, tx = center ? W / 2 : M, al = center ? 'center' : 'left', maxW = W - 2 * M - (photo ? pw + 30 : 0);
+    font(800, d.design === 'simple' ? 48 : 52); text(d.name, tx, y + 50, d.design === 'simple' ? '#111' : acc, al);
+    y += 64; if (d.post) { font(600, 27); text(d.post, tx, y + 26, '#444b55', al); y += 42; }
+    font(400, 22); wrap(g, contact, maxW).forEach((ln) => { text(ln, tx, y + 26, '#333a44', al); y += 34; });
+    if (photo) { drawPhoto(g, W - M - pw, M - 10, pw, ph, acc); y = Math.max(y, M - 10 + ph); }
+    y += 14; g.fillStyle = acc; g.fillRect(M, y, W - 2 * M, d.design === 'simple' ? 2 : 4); y += 10;
+  }
+  // ---- sections
+  if (d.objective) { heading(R.obj); para(d.objective, M, W - 2 * M); }
+  const edu = d.edu.filter((e) => e.course || e.board);
+  if (edu.length) {
+    heading(R.edu);
+    const cols = [M, M + 330, M + 780, M + 930], cw = [320, 440, 140, 150];
+    need(44); font(700, 21); R.eduCols.forEach((h, i) => text(h, cols[i] + 8, y + 26, '#555d68')); y += 40;
+    edu.forEach((e) => {
+      font(400, 22);
+      const cells = [e.course, e.board, e.year, e.marks].map((v, i) => wrap(g, v || '', cw[i] - 12));
+      const rows = Math.max(...cells.map((x) => x.length)), h = rows * 32 + 16;
+      need(h); g.fillStyle = '#f3f5f8'; g.fillRect(M, y, W - 2 * M, h - 6);
+      cells.forEach((lines, i) => { font(i === 0 ? 700 : 400, 22); lines.forEach((ln, k) => text(ln, cols[i] + 8, y + 30 + k * 32, '#1b1f24')); });
+      y += h;
+    });
+  }
+  const exp = d.exp.filter((e) => e.role || e.company);
+  if (exp.length) {
+    heading(R.exp);
+    exp.forEach((e) => {
+      need(90); font(700, 24); text(e.role || '', M, y + 26, '#1b1f24');
+      if (e.period) { font(600, 21); text(e.period, W - M, y + 26, '#555d68', 'right'); }
+      y += 36; if (e.company) { font(600, 22); text(e.company, M, y + 24, acc === '#222222' || d.design === 'simple' ? '#444' : acc); y += 34; }
+      (e.details || '').split('\n').map((s) => s.trim()).filter(Boolean).forEach((pt) => { font(400, 22); const lines = wrap(g, pt, W - 2 * M - 40); lines.forEach((ln, k) => { need(33); if (!k) text('•', M + 8, y + 23, acc); text(ln, M + 36, y + 23, '#2a2f36'); y += 33; }); });
+      y += 12;
+    });
+  }
+  const skills = (d.skills || '').split(/[,\n]/).map((s) => s.trim()).filter(Boolean);
+  if (skills.length) {
+    heading(R.skills); font(400, 22);
+    let x = M; need(46);
+    skills.forEach((s) => { const w = g.measureText(s).width + 32; if (x + w > W - M) { x = M; y += 48; need(46); } g.fillStyle = d.design === 'simple' ? '#f0f0f0' : '#eef2f7'; g.beginPath(); g.roundRect(x, y, w, 38, 19); g.fill(); text(s, x + 16, y + 27, '#1b1f24'); x += w + 10; });
+    y += 52;
+  }
+  const certs = (d.certs || '').split('\n').map((s) => s.trim()).filter(Boolean);
+  if (certs.length) { heading(R.certs); certs.forEach((cc) => { font(400, 22); wrap(g, cc, W - 2 * M - 40).forEach((ln, k) => { need(33); if (!k) text('•', M + 8, y + 23, acc); text(ln, M + 36, y + 23, '#2a2f36'); y += 33; }); }); }
+  const pers = [[R.father, d.father], [R.dob, fmtDob(d.dob)], [R.gender, d.gender], [R.marital, d.marital], [R.nation, d.nation], [R.langs, d.langs], [R.hobbies, d.hobbies]].filter(([, v]) => v);
+  if (pers.length) {
+    heading(R.pers);
+    pers.forEach(([k, v]) => { font(400, 22); const lines = wrap(g, v, W - 2 * M - 320); need(lines.length * 33); font(600, 22); text(k, M, y + 23, '#555d68'); text(':', M + 280, y + 23, '#555d68'); font(400, 22); lines.forEach((ln, i) => text(ln, M + 300, y + 23 + i * 33, '#1b1f24')); y += lines.length * 33 + 4; });
+  }
+  if (d.decl) {
+    heading(R.decl); para(R.declText, M, W - 2 * M);
+    need(110); y += 30; font(600, 22);
+    text(`${R.place}: ${d.place || ''}`, M, y + 23, '#1b1f24'); text(`${R.date}: ____________`, M, y + 58, '#1b1f24');
+    g.fillStyle = '#1b1f24'; g.fillRect(W - M - 300, y + 30, 300, 2); text(d.name ? `(${d.name})` : R.sign, W - M - 150, y + 62, '#1b1f24', 'center'); text(R.sign, W - M - 150, y + 22, '#555d68', 'center');
+    y += 80;
+  }
+  return pages;
+}
+function drawPhoto(g, x, y, w, h, border) {
+  const iw = photo.naturalWidth, ih = photo.naturalHeight, r = Math.max(w / iw, h / ih), sw = w / r, sh = h / r;
+  g.save(); g.beginPath(); g.roundRect(x, y, w, h, 10); g.clip(); g.drawImage(photo, (iw - sw) / 2, Math.max(0, (ih - sh) / 3), sw, sh, x, y, w, h); g.restore();
+  g.strokeStyle = border; g.lineWidth = 4; g.beginPath(); g.roundRect(x, y, w, h, 10); g.stroke();
+}
+
+let pagesNow = [];
+const data = () => { const d = { design: st.design, color: st.color, edu: st.edu, exp: st.exp, decl: $('decl').checked }; TEXT.forEach((k) => { d[k] = $(k).value.trim(); }); return d; };
+const build = () => {
+  const d = data(), box = $('pages'); box.innerHTML = ''; $('msg').textContent = '';
+  if (!d.name || !d.phone) { pagesNow = []; $('count').textContent = t('needAll'); return; }
+  pagesNow = renderPages(d); pagesNow.forEach((c) => box.appendChild(c));
+  $('count').textContent = t('count').replace('{p}', pagesNow.length);
+};
+let timer = 0;
+const rebuild = () => { clearTimeout(timer); timer = setTimeout(() => { (document.fonts ? document.fonts.ready : Promise.resolve()).then(build); save(); }, 200); };
+const fileBase = () => `resume-${($('name').value.trim() || 'my').replace(/[^\wऀ-ॿ]+/g, '-').toLowerCase()}`;
+const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+async function makePdf() {
+  const { PDFDocument } = await pdflib(), pdf = await PDFDocument.create(), MM = 72 / 25.4;
+  for (const c of renderPages(data())) {
+    const jpg = await pdf.embedJpg(await (await fetch(c.toDataURL('image/jpeg', 0.93))).arrayBuffer());
+    pdf.addPage([210 * MM, 297 * MM]).drawImage(jpg, { x: 0, y: 0, width: 210 * MM, height: 297 * MM });
+  }
+  return new Blob([await pdf.save()], { type: 'application/pdf' });
+}
+$('dlPdf').addEventListener('click', async () => { if (!pagesNow.length) { $('msg').textContent = t('needAll'); return; } $('msg').textContent = t('making'); download(await makePdf(), `${fileBase()}.pdf`); $('msg').textContent = t('done'); });
+$('dlJpg').addEventListener('click', () => { if (!pagesNow.length) { $('msg').textContent = t('needAll'); return; } pagesNow[0].toBlob((b) => { download(b, `${fileBase()}.jpg`); $('msg').textContent = t('done'); }, 'image/jpeg', 0.93); });
+$('printBtn').addEventListener('click', async () => { if (!pagesNow.length) { $('msg').textContent = t('needAll'); return; } const w = window.open('', '_blank'); const u = URL.createObjectURL(await makePdf()); if (w) w.location.href = u; else location.href = u; });
+const loadState = (s) => {
+  st = { design: s.design || 'classic', color: s.color || COLORS[0], edu: (s.edu && s.edu.length ? s.edu : [{}]).map((x) => ({ ...x })), exp: (s.exp || []).map((x) => ({ ...x })), decl: s.decl !== false, photo: s.photo || '' };
+  TEXT.forEach((k) => { $(k).value = s[k] || (k === 'rlang' ? (lang === 'hi' ? 'hi' : 'en') : ''); }); $('decl').checked = st.decl;
+  drawLists(); drawChoices();
+};
+$('clearAll').addEventListener('click', () => { if (!confirm(t('clearQ'))) return; store.del(KEY); photo = null; $('photoClear').hidden = true; $('photoFile').value = ''; loadState({}); build(); });
+$('samples').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; if ($('name').value.trim() && !confirm(t('sampleQ'))) return; loadState({ ...SAMPLES[+b.dataset.s], design: st.design, color: st.color, rlang: $('rlang').value }); rebuild(); });
+const drawChoices = () => {
+  $('designs').innerHTML = DESIGNS.map((k, i) => `<button type="button" class="tab${st.design === k ? ' on' : ''}" data-d="${k}">${esc(t('designs')[i])}</button>`).join('');
+  $('colors').innerHTML = st.design === 'simple' ? '' : COLORS.map((c) => `<button type="button" class="sw${st.color === c ? ' on' : ''}" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('');
+};
+$('designs').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (!b) return; st.design = b.dataset.d; drawChoices(); rebuild(); });
+$('colors').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b) return; st.color = b.dataset.c; drawChoices(); rebuild(); });
+$('photoFile').addEventListener('change', (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image(); img.onload = () => {
+    const r = Math.min(1, 500 / img.naturalWidth), c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * r); c.height = Math.round(img.naturalHeight * r);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src);
+    const s = new Image(); s.onload = () => { photo = s; $('photoClear').hidden = false; rebuild(); }; s.src = c.toDataURL('image/jpeg', 0.85);
+  };
+  img.src = URL.createObjectURL(f);
+});
+$('photoClear').addEventListener('click', () => { photo = null; $('photoFile').value = ''; $('photoClear').hidden = true; rebuild(); });
+TEXT.forEach((k) => $(k).addEventListener($(k).tagName === 'SELECT' || $(k).type === 'date' ? 'change' : 'input', rebuild));
+$('decl').addEventListener('change', rebuild);
+
+// ---------- language ----------
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'hi-Latn' : lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('langSel').value = lang;
+  $('samples').innerHTML = t('samples').map((n, i) => `<button type="button" class="tab" data-s="${i}">${esc(n)}</button>`).join('');
+  drawChoices(); drawLists();
+  $('how').innerHTML = t('how').map((x) => `<li>${esc(x)}</li>`).join('');
+  $('faq').innerHTML = t('faq').map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  $('faq-ld').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  const L = lang === 'hi' ? '' : `/${lang}`;
+  const more = [['/tools/passport-photo/?lang=' + lang, '🪪 Passport photo'], ['/tools/form-helper/?lang=' + lang, '📝 Form photo & sign'], [`${L}/application/`, '✉️ Application'], ['/tools/typing-test/?lang=' + lang, '⌨️ Typing test'], ['/tools/salary-slip/?lang=' + lang, '💼 Salary slip'], ['/tools/marriage-biodata/?lang=' + lang, '💍 Marriage biodata']];
+  $('more').innerHTML = more.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('');
+  build();
+};
+$('langSel').addEventListener('change', () => { lang = $('langSel').value; store.set('rm-lang', lang); applyLang(); });
+
+(() => {
+  let sv = null; try { sv = JSON.parse(store.get(KEY) || 'null'); } catch (e) { sv = null; }
+  loadState(sv || {});
+  applyLang();
+  if (sv && sv.photo) { const s = new Image(); s.onload = () => { photo = s; $('photoClear').hidden = false; build(); }; s.src = sv.photo; }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(build);
+})();
+</script>
+</body>
+</html>
