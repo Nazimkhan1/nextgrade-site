@@ -1971,10 +1971,11 @@ const dateFixFor = (path) => {
   const days = Object.entries(DATE_FIXED).filter(([slug, f]) => path === `/festivals/${slug}/` || ['/festivals/', '/festivals/2027/', '/calendar/2027/'].includes(path) || f.months.some((m) => path === `/calendar/${m}/`)).map(([, f]) => f.day);
   return days.sort().pop();
 };
+// one-off content fixes on pages whose date otherwise comes from elsewhere (releases, festival date fixes)
+const CONTENT_FIX = { '/festivals/chhath-puja/': '2026-12-01', '/festivals/': '2026-12-01' }; // stale "13–16 Nov 2026" text + 2026 FAQ removed
 const lastmodFor = (url) => {
-  const base = lastmodBase(url);
-  const fix = dateFixFor(url.replace(/^\/(en|hinglish|bn)(?=\/)/, ''));
-  return fix && fix > base ? fix : base;
+  const path = url.replace(/^\/(en|hinglish|bn)(?=\/)/, '');
+  return [lastmodBase(url), dateFixFor(path), CONTENT_FIX[path]].filter(Boolean).sort().pop();
 };
 const lastmodBase = (url) => {
   const path = url.replace(/^\/(en|hinglish|bn)(?=\/)/, '');
