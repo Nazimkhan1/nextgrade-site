@@ -1768,8 +1768,6 @@ ${['easy', 'fun', 'brain'].map((c) => `<h2>${esc(Q.cats[c])}</h2>\n${list.filter
 <p class="lead">${esc(T.games.lead)}</p>
 <div class="grid">${games.map(gameCard(L)).join('')}</div>
 ${KHEL.length ? `<p><a class="btn btn-ghost" href="${P(L, '/khel/')}">${esc(KHEL_UI[L.code].rulesBtn)}</a></p>` : ''}
-<h2>${esc(T.games.soonH)}</h2>
-<p>${esc(T.games.soonP)}</p>
 ${T.games.more || ''}
 </div>`,
     }),
@@ -1972,7 +1970,7 @@ const dateFixFor = (path) => {
   return days.sort().pop();
 };
 // one-off content fixes on pages whose date otherwise comes from elsewhere (releases, festival date fixes)
-const CONTENT_FIX = { '/festivals/chhath-puja/': '2026-12-01', '/festivals/': '2026-12-01' }; // stale "13–16 Nov 2026" text + 2026 FAQ removed
+const CONTENT_FIX = { '/festivals/chhath-puja/': '2026-12-01', '/festivals/': '2026-12-01', '/games/': '2026-12-01' }; // Chhath: stale 2026 dates removed; games: hub text for all 37 games, stale "coming soon" removed
 const lastmodFor = (url) => {
   const path = url.replace(/^\/(en|hinglish|bn)(?=\/)/, '');
   return [lastmodBase(url), dateFixFor(path), CONTENT_FIX[path]].filter(Boolean).sort().pop();

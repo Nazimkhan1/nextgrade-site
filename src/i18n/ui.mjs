@@ -9,7 +9,7 @@ const ui = {
     nav: { home: 'होम', stories: 'कहानियाँ', wishes: 'शुभकामनाएँ', festivals: 'त्योहार', games: 'गेम्स', card: 'बधाई कार्ड', apps: 'ऐप्स', about: 'हमारे बारे में', tools: 'टूल्स', calc: 'कैलकुलेटर', naam: 'बच्चों के नाम', ff: 'फुल फॉर्म' },
     tools: { title: "फ़्री ऑनलाइन टूल्स — PDF, फ़ोटो, कैलकुलेटर, हिंदी टाइपिंग | NextGrade", desc: "फ़ोटो और PDF को KB में छोटा करना, JPG से PDF, PDF जोड़ना, फ़ॉर्म फ़ोटो-सिग्नेचर, टाइपिंग टेस्ट, QR कोड और ज़मीन नाप — मुफ़्त, और आपकी फ़ोटो/डॉक्यूमेंट आपके फ़ोन से बाहर नहीं जाते।", h1: "🧰 मुफ़्त टूल्स", lead: "फ़ॉर्म, प्रिंट और रोज़ के काम के छोटे टूल्स। सब आपके फ़ोन के ब्राउज़र में ही चलते हैं — फ़ोटो या डॉक्यूमेंट किसी सर्वर पर अपलोड नहीं होते।", more: "<h2>आपकी फ़ाइलें, आपके पास</h2><p>ये टूल्स पूरी तरह आपके फ़ोन/ब्राउज़र में ही चलते हैं (कुछ टूल अपनी छोटी लाइब्रेरी एक बार डाउनलोड करते हैं)। आपकी फ़ोटो या डॉक्यूमेंट (आधार, मार्कशीट, सर्टिफ़िकेट) किसी सर्वर पर नहीं जाते, कहीं सेव नहीं होते, और हम उन्हें देख भी नहीं सकते। पेज बंद करते ही सब मिट जाता है। एक बार खुलने के बाद ज़्यादातर टूल बिना इंटरनेट के भी चलते हैं।</p><h2>किसके काम के</h2><p>ऑनलाइन फ़ॉर्म भरने वाले छात्र (फ़ोटो का साइज़ और KB), नौकरी या एडमिशन के लिए डॉक्यूमेंट की PDF, दुकान के प्रोडक्ट की साफ़ फ़ोटो, या बस नया लुक आज़माने के लिए। हर टूल मुफ़्त है, बिना लॉगिन और बिना वॉटरमार्क के।</p><p>ध्यान दें: हर फ़ॉर्म/दफ़्तर के अपने नियम होते हैं (साइज़, बैकग्राउंड, KB) — भेजने से पहले उनके नियम ज़रूर पढ़ लें।</p>" },
     stories: {
-      title: 'सोने से पहले की छोटी कहानियाँ — बच्चों के लिए नैतिक कहानियाँ | NextGrade',
+      title: 'बच्चों की हिंदी कहानियाँ — पंचतंत्र, अकबर-बीरबल और सोने से पहले की नैतिक कहानियाँ | NextGrade',
       desc: 'बच्चों को रात में सुलाने के लिए 2-3 मिनट की छोटी नैतिक कहानियाँ — पंचतंत्र, अकबर-बीरबल, तेनाली रामन, मुल्ला नसरुद्दीन। फ़ोन से पढ़कर सुनवाएँ, नाइट मोड और स्लीप टाइमर के साथ।',
       h1: '🌙 सोने से पहले की कहानियाँ',
       lead: 'बच्चों को रात में सुनाने के लिए 2-3 मिनट की छोटी कहानियाँ, हर कहानी के अंत में एक छोटी सीख। थक गई हों तो "सुनाओ" दबाइए — फ़ोन खुद कहानी पढ़कर सुनाएगा।',
@@ -87,11 +87,11 @@ const ui = {
       more: `<h2>गेम कैसे खेलें</h2><p>किसी भी गेम के कार्ड पर टैप करें — गेम सीधे ब्राउज़र में खुल जाता है, कुछ डाउनलोड नहीं करना पड़ता। हर गेम 45 सेकंड से 5 मिनट का है, इसलिए छोटे ब्रेक में भी खेला जा सकता है। गेम ख़त्म होने पर अपना नाम डालकर "चैलेंज भेजो" दबाएँ; दोस्त को जो लिंक मिलेगा उसमें आपका स्कोर दिखेगा और वह उसे हराने की कोशिश कर सकता है।</p>
 <h2>बच्चों और परिवार के लिए</h2><p>हमारे गेम्स में कोई हिंसा, जुआ या इन-ऐप ख़रीदारी नहीं है। आवाज़ हमेशा अपनी मर्ज़ी से चालू होती है। बेस्ट स्कोर सिर्फ़ आपके फ़ोन में सेव होता है — हम कोई अकाउंट, ईमेल या फ़ोन नंबर नहीं माँगते।</p>
 <h2>ऑफ़लाइन और इंस्टॉल</h2><p>एक बार खोलने के बाद ज़्यादातर गेम बिना इंटरनेट के भी चलते हैं। चाहें तो ब्राउज़र मेनू से "Add to Home screen" चुनकर इन्हें ऐप की तरह इंस्टॉल कर सकते हैं।</p>`,
-      title: 'त्योहारों के मुफ़्त गेम्स — Free Festival Games | NextGrade',
-      desc: 'त्योहारों पर बने छोटे, मुफ़्त ब्राउज़र गेम्स — फ़ोन पर खेलें, इंस्टॉल करें और दोस्तों को WhatsApp पर स्कोर का चैलेंज भेजें। कोई साइन-अप नहीं।',
-      h1: '🎮 त्योहारों के गेम्स',
-      lead: 'हर त्योहार पर एक छोटा, मज़ेदार गेम — फ़ोन पर सीधे खेलें, स्कोर बनाएं और WhatsApp पर दोस्तों को चैलेंज भेजें। गेम आपके फ़ोन में ही चलते हैं; हम कोई अकाउंट या निजी जानकारी नहीं लेते।',
-      soonH: 'जल्द आ रहे हैं', soonP: 'दिवाली पर दीये जलाओ, होली के रंग, ईद पर ईदी गेम और राखी डिज़ाइन। 🪔🎨🌙🪢', tag: (t) => `${t} game`,
+      title: 'मुफ़्त ऑनलाइन गेम्स — देसी खेल, बच्चों के गेम, पहेलियाँ और त्योहारों के गेम | NextGrade',
+      desc: 'कैरम, साँप-सीढ़ी, चौपड़, कंचे, गिल्ली-डंडा जैसे देसी खेल, शब्द पहेली, क्विज़ और हर त्योहार का गेम — फ़ोन पर सीधे खेलें, बिना डाउनलोड और साइन-अप।',
+      h1: '🎮 मुफ़्त ऑनलाइन गेम्स',
+      lead: 'बचपन के देसी खेल, बच्चों के गेम, दिमाग़ी पहेलियाँ और हर त्योहार का एक छोटा गेम — फ़ोन पर सीधे खेलें, स्कोर बनाएं और WhatsApp पर दोस्तों को चैलेंज भेजें। गेम आपके फ़ोन में ही चलते हैं; हम कोई अकाउंट या निजी जानकारी नहीं लेते।',
+      tag: (t) => `${t} game`,
     },
     apps: {
       more: `<h2>ये ऐप्स क्यों बनाए</h2><p>रोज़ के छोटे काम — जैसे किसे कितने पैसे दिए, महीने में कहाँ कितना ख़र्च हुआ, या किसी को सुंदर शुभकामना कार्ड भेजना — इनके लिए भारी ऐप डाउनलोड करने या अकाउंट बनाने की ज़रूरत नहीं होनी चाहिए। हमारे वेब ऐप्स कुछ ही सेकंड में खुलते हैं, फ़ोन में बहुत कम जगह लेते हैं और सस्ते फ़ोन पर भी आराम से चलते हैं।</p>
@@ -151,7 +151,7 @@ const ui = {
     nav: { home: 'Home', stories: 'Stories', wishes: 'Wishes', festivals: 'Festivals', games: 'Games', card: 'Wish Card', apps: 'Apps', about: 'About', tools: 'Tools', calc: 'Calculators', naam: 'Baby Names', ff: 'Full Forms' },
     tools: { title: "Free Online Tools India — PDF, Photo, Calculators, Hindi Typing | NextGrade", desc: "Compress photos and PDFs to any KB, JPG to PDF, merge PDFs, exam form photo & signature, typing test, QR codes and land units — free, and your photos and documents never leave your phone.", h1: "🧰 Free Tools", lead: "Small tools for forms, printing and everyday jobs. They all run inside your phone's browser — photos and documents are never uploaded to any server.", more: "<h2>Your files stay with you</h2><p>These tools run entirely inside your phone/browser (some download their small library once). Your photos and documents (Aadhaar, marksheets, certificates) are not sent to any server, not saved anywhere, and we cannot see them. Closing the page clears everything. After the first visit most tools work offline too.</p><h2>Who they are for</h2><p>Students filling online forms (photo size and KB), PDFs of documents for jobs or admissions, clean product photos for a shop, or just trying a new look. Every tool is free, with no login and no watermark.</p><p>Note: every form or office has its own rules (size, background, KB) — always read them before you send.</p>" },
     stories: {
-      title: 'Short Bedtime Stories for Kids — Moral Stories | NextGrade',
+      title: 'Short Moral Stories for Kids — Panchatantra, Akbar-Birbal and Bedtime Stories | NextGrade',
       desc: 'Short 2-3 minute bedtime stories with a moral — Panchatantra, Akbar-Birbal, Tenali Raman, Mulla Nasruddin and more. Let your phone read them aloud, with night mode and a sleep timer.',
       h1: '🌙 Bedtime stories',
       lead: 'Short 2-3 minute stories to tell children at night, each ending with a small lesson. Too tired to read? Tap "Read aloud" and your phone will tell the story.',
@@ -228,11 +228,11 @@ const ui = {
       more: `<h2>How to play</h2><p>Tap any game card — it opens straight in your browser, with nothing to download. Each game lasts between 45 seconds and 5 minutes, so it fits into a short break. When a game ends, add your name and tap "Send challenge"; your friend gets a link that shows your score and can try to beat it.</p>
 <h2>For kids and families</h2><p>Our games have no violence, gambling or in-app purchases. Sound only turns on when you choose. Best scores are saved only on your phone — we never ask for an account, email or phone number.</p>
 <h2>Offline and install</h2><p>Once opened, most games work without the internet. You can also install them like an app by choosing "Add to Home screen" from your browser menu.</p>`,
-      title: 'Free Festival Games | NextGrade',
-      desc: 'Small free browser games for Indian festivals — play on your phone, install them and challenge friends on WhatsApp. No sign-up.',
-      h1: '🎮 Festival games',
-      lead: 'A small, fun game for every festival — play right in your phone\'s browser, set a score and challenge friends on WhatsApp. The games run on your phone; we don\'t ask for an account or any personal details.',
-      soonH: 'Coming soon', soonP: 'Light the diyas for Diwali, Holi colours, an Eidi game for Eid and a rakhi designer. 🪔🎨🌙🪢', tag: (t) => `${t} game`,
+      title: 'Free Online Games — Indian Desi Games, Kids Games, Puzzles and Festival Games | NextGrade',
+      desc: 'Carrom, Snakes and Ladders, Chaupar, marbles and gilli-danda, word puzzles, quizzes and festival games — play on your phone, no download or sign-up.',
+      h1: '🎮 Free online games',
+      lead: 'Childhood desi games, kids\' games, brain puzzles and a small game for every festival — play right in your phone\'s browser, set a score and challenge friends on WhatsApp. The games run on your phone; we don\'t ask for an account or any personal details.',
+      tag: (t) => `${t} game`,
     },
     apps: {
       more: `<h2>Why we built these apps</h2><p>Small everyday jobs — who you lent money to, where your money went this month, or sending someone a pretty greeting card — shouldn't need a heavy download or a new account. Our web apps open in seconds, take very little space on your phone and run smoothly even on budget phones.</p>
@@ -292,7 +292,7 @@ const ui = {
     nav: { home: 'Home', stories: 'Kahaniyan', wishes: 'Wishes', festivals: 'Festivals', games: 'Games', card: 'Wish Card', apps: 'Apps', about: 'About', tools: 'Tools', calc: 'Calculators', naam: 'Baby Names', ff: 'Full Forms' },
     tools: { title: "Free Online Tools — PDF, Photo, Calculator, Hindi Typing | NextGrade", desc: "Photo aur PDF ko KB mein chhota karna, JPG se PDF, PDF jodna, form photo-signature, typing test, QR code aur zameen naap — free, aur aapki photo/document phone se bahar nahi jaate.", h1: "🧰 Free Tools", lead: "Form, print aur roz ke kaam ke chhote tools. Sab aapke phone ke browser mein hi chalte hain — photo ya document kisi server par upload nahi hote.", more: "<h2>Aapki files, aapke paas</h2><p>Yeh tools poori tarah aapke phone/browser mein hi chalte hain (kuch tools apni chhoti library ek baar download karte hain). Aapki photo ya document (Aadhaar, marksheet, certificate) kisi server par nahi jaate, kahin save nahi hote, aur hum unhe dekh bhi nahi sakte. Page band karte hi sab mit jaata hai. Ek baar khulne ke baad zyadatar tools bina internet ke bhi chalte hain.</p><h2>Kiske kaam ke</h2><p>Online form bharne wale students (photo ka size aur KB), naukri ya admission ke liye documents ki PDF, dukaan ke product ki saaf photo, ya bas naya look try karne ke liye. Har tool free hai, bina login aur bina watermark.</p><p>Dhyan dein: har form/office ke apne niyam hote hain (size, background, KB) — bhejne se pehle unke niyam zaroor padh lein.</p>" },
     stories: {
-      title: 'Sone se Pehle ki Chhoti Kahaniyan — Bachchon ki Moral Stories | NextGrade',
+      title: 'Bachchon ki Hindi Kahaniyan — Panchatantra, Akbar-Birbal aur Sone se Pehle ki Kahaniyan | NextGrade',
       desc: 'Bachchon ko raat mein sulaane ke liye 2-3 minute ki chhoti moral kahaniyan — Panchatantra, Akbar-Birbal, Tenali Raman, Mulla Nasruddin. Phone se padh ke sunwao, night mode aur sleep timer ke saath.',
       h1: '🌙 Sone se pehle ki kahaniyan',
       lead: 'Bachchon ko raat mein sunaane ke liye 2-3 minute ki chhoti kahaniyan, har kahani ke ant mein ek chhoti seekh. Thak gayi ho to "Sunao" dabao — phone khud kahani padh ke sunaayega.',
@@ -369,11 +369,11 @@ const ui = {
       more: `<h2>Game kaise khelein</h2><p>Kisi bhi game ke card pe tap karo — game seedha browser mein khul jaata hai, kuch download nahi karna padta. Har game 45 second se 5 minute ka hai, isliye chhote break mein bhi khela ja sakta hai. Game khatam hone pe apna naam daal ke "Challenge bhejo" dabao; dost ko jo link milega usmein aapka score dikhega aur wo use haraane ki koshish kar sakta hai.</p>
 <h2>Bachchon aur parivaar ke liye</h2><p>Hamare games mein koi hinsa, jua ya in-app kharidaari nahi hai. Awaaz hamesha aapki marzi se chalu hoti hai. Best score sirf aapke phone mein save hota hai — hum koi account, email ya phone number nahi maangte.</p>
 <h2>Offline aur install</h2><p>Ek baar kholne ke baad zyadatar games bina internet ke bhi chalte hain. Chaho to browser menu se "Add to Home screen" chun ke inhe app ki tarah install kar sakte ho.</p>`,
-      title: 'Tyoharon ke Free Games | NextGrade',
-      desc: 'Tyoharon pe bane chhote, free browser games — phone pe khelo, install karo aur doston ko WhatsApp pe score ka challenge bhejo. Koi sign-up nahi.',
-      h1: '🎮 Tyoharon ke games',
-      lead: 'Har tyohar pe ek chhota, mazedaar game — phone pe seedha khelo, score banao aur WhatsApp pe doston ko challenge bhejo. Games aapke phone mein hi chalte hain; hum koi account ya personal jaankari nahi lete.',
-      soonH: 'Jaldi aa rahe hain', soonP: 'Diwali pe diye jalao, Holi ke rang, Eid pe Eidi game aur rakhi design. 🪔🎨🌙🪢', tag: (t) => `${t} game`,
+      title: 'Free Online Games — Desi Khel, Bachchon ke Games, Paheliyan aur Tyohar Games | NextGrade',
+      desc: 'Carrom, saanp-seedhi, chaupar, kanche, gilli-danda jaise desi khel, shabd paheli, quiz aur har tyohar ka game — phone pe seedha khelo, bina download aur sign-up.',
+      h1: '🎮 Free online games',
+      lead: 'Bachpan ke desi khel, bachchon ke games, dimaagi paheliyan aur har tyohar ka ek chhota game — phone pe seedha khelo, score banao aur WhatsApp pe doston ko challenge bhejo. Games aapke phone mein hi chalte hain; hum koi account ya personal jaankari nahi lete.',
+      tag: (t) => `${t} game`,
     },
     apps: {
       more: `<h2>Ye apps kyun banaye</h2><p>Roz ke chhote kaam — jaise kisko kitne paise diye, mahine mein kahan kitna kharcha hua, ya kisi ko sundar wish card bhejna — inke liye bhaari app download karne ya account banane ki zaroorat nahi honi chahiye. Hamare web apps kuch hi second mein khulte hain, phone mein bahut kam jagah lete hain aur saste phone pe bhi aaraam se chalte hain.</p>
@@ -433,7 +433,7 @@ const ui = {
     nav: { home: 'হোম', stories: 'গল্প', wishes: 'শুভেচ্ছা', festivals: 'উৎসব', games: 'গেম', card: 'উইশ কার্ড', apps: 'অ্যাপ', about: 'আমাদের কথা', tools: 'টুলস', calc: 'ক্যালকুলেটর', naam: 'নাম', ff: 'ফুল ফর্ম' },
     tools: { title: "ফ্রি অনলাইন টুলস — PDF, ছবি, ক্যালকুলেটর, হিন্দি টাইপিং | NextGrade", desc: "ছবি আর PDF যেকোনো KB-তে ছোট করা, JPG থেকে PDF, PDF জোড়া, ফর্মের ছবি-সই, টাইপিং টেস্ট, QR কোড আর জমির মাপ — বিনামূল্যে, আর তোমার ছবি/ডকুমেন্ট ফোনের বাইরে যায় না।", h1: "🧰 বিনামূল্যের টুলস", lead: "ফর্ম, প্রিন্ট আর রোজের কাজের ছোট টুলস। সব তোমার ফোনের ব্রাউজারেই চলে — ছবি বা ডকুমেন্ট কোনো সার্ভারে আপলোড হয় না।", more: "<h2>তোমার ফাইল তোমার কাছেই</h2><p>এই টুলস পুরোপুরি তোমার ফোন/ব্রাউজারের ভেতরেই চলে (কিছু টুল নিজের ছোট লাইব্রেরি একবার ডাউনলোড করে)। তোমার ছবি বা ডকুমেন্ট (আধার, মার্কশিট, সার্টিফিকেট) কোনো সার্ভারে যায় না, কোথাও সেভ হয় না, আমরা দেখতেও পাই না। পেজ বন্ধ করলেই সব মুছে যায়। প্রথমবারের পর বেশিরভাগ টুল ইন্টারনেট ছাড়াও চলে।</p><h2>কাদের কাজে লাগবে</h2><p>অনলাইন ফর্ম ভরা ছাত্রছাত্রী (ছবির মাপ আর KB), চাকরি বা ভর্তির জন্য ডকুমেন্টের PDF, দোকানের প্রোডাক্টের পরিষ্কার ছবি, বা নতুন লুক দেখার জন্য। প্রতিটা টুল বিনামূল্যে, লগইন আর ওয়াটারমার্ক ছাড়া।</p><p>খেয়াল রেখো: প্রতিটা ফর্ম/অফিসের নিজের নিয়ম থাকে (মাপ, ব্যাকগ্রাউন্ড, KB) — পাঠানোর আগে অবশ্যই পড়ে নাও।</p>" },
     stories: {
-      title: 'ঘুমপাড়ানি ছোট গল্প — ছোটদের নীতিকথার গল্প | NextGrade',
+      title: 'ছোটদের গল্প — পঞ্চতন্ত্র, আকবর-বীরবল আর ঘুমপাড়ানি নীতিকথার গল্প | NextGrade',
       desc: 'ছোটদের রাতে ঘুম পাড়ানোর জন্য ২-৩ মিনিটের ছোট নীতিকথার গল্প — পঞ্চতন্ত্র, আকবর-বীরবল, তেনালি রামন, মোল্লা নাসিরুদ্দিন। ফোনে পড়ে শোনাও, নাইট মোড আর স্লিপ টাইমার সহ।',
       h1: '🌙 ঘুমপাড়ানি গল্প',
       lead: 'রাতে ছোটদের শোনানোর জন্য ২-৩ মিনিটের ছোট গল্প, প্রতিটির শেষে একটা ছোট্ট শিক্ষা। ক্লান্ত লাগলে "শোনাও" চাপো — ফোন নিজেই গল্প পড়ে শোনাবে।',
@@ -510,11 +510,11 @@ const ui = {
       more: `<h2>কীভাবে খেলবে</h2><p>যেকোনো গেমের কার্ডে ট্যাপ করো — গেম সরাসরি ব্রাউজারে খুলে যায়, কিছু ডাউনলোড করতে হয় না। প্রতিটি গেম ৪৫ সেকেন্ড থেকে ৫ মিনিটের, তাই ছোট বিরতিতেও খেলা যায়। খেলা শেষে নিজের নাম দিয়ে "চ্যালেঞ্জ পাঠাও" চাপো; বন্ধু যে লিংক পাবে তাতে তোমার স্কোর দেখা যাবে আর সে তা হারানোর চেষ্টা করতে পারবে।</p>
 <h2>ছোটদের আর পরিবারের জন্য</h2><p>আমাদের গেমে কোনো হিংসা, জুয়া বা ইন-অ্যাপ কেনাকাটা নেই। আওয়াজ সবসময় তোমার ইচ্ছেয় চালু হয়। সেরা স্কোর শুধু তোমার ফোনেই সেভ থাকে — আমরা কোনো অ্যাকাউন্ট, ইমেল বা ফোন নম্বর চাই না।</p>
 <h2>অফলাইন আর ইনস্টল</h2><p>একবার খোলার পর বেশিরভাগ গেম ইন্টারনেট ছাড়াও চলে। চাইলে ব্রাউজারের মেনু থেকে "Add to Home screen" বেছে এগুলো অ্যাপের মতো ইনস্টল করতে পারো।</p>`,
-      title: 'উৎসবের ফ্রি গেম | NextGrade',
-      desc: 'উৎসব নিয়ে তৈরি ছোট, ফ্রি ব্রাউজার গেম — ফোনে খেলো, ইনস্টল করো আর বন্ধুদের WhatsApp-এ স্কোরের চ্যালেঞ্জ পাঠাও। কোনো সাইন-আপ নেই।',
-      h1: '🎮 উৎসবের গেম',
-      lead: 'প্রতিটি উৎসবে একটা ছোট, মজার গেম — ফোনের ব্রাউজারেই খেলো, স্কোর করো আর WhatsApp-এ বন্ধুদের চ্যালেঞ্জ পাঠাও। গেমগুলো তোমার ফোনেই চলে; আমরা কোনো অ্যাকাউন্ট বা ব্যক্তিগত তথ্য নিই না।',
-      soonH: 'শিগগিরই আসছে', soonP: 'দীপাবলির প্রদীপ জ্বালানো, হোলির রং, ঈদের ঈদি গেম আর রাখি ডিজাইন। 🪔🎨🌙🪢', tag: (t) => `${t} গেম`,
+      title: 'ফ্রি অনলাইন গেম — দেশি খেলা, ছোটদের গেম, ধাঁধা আর উৎসবের গেম | NextGrade',
+      desc: 'ক্যারম, সাপ-লুডো, চৌপর, মার্বেল, ডাংগুলি সহ দেশি খেলা, শব্দের ধাঁধা, কুইজ আর প্রতিটি উৎসবের গেম — ফোনেই খেলো, ডাউনলোড বা সাইন-আপ ছাড়া।',
+      h1: '🎮 ফ্রি অনলাইন গেম',
+      lead: 'ছোটবেলার দেশি খেলা, ছোটদের গেম, মগজের ধাঁধা আর প্রতিটি উৎসবের একটা ছোট গেম — ফোনের ব্রাউজারেই খেলো, স্কোর করো আর WhatsApp-এ বন্ধুদের চ্যালেঞ্জ পাঠাও। গেমগুলো তোমার ফোনেই চলে; আমরা কোনো অ্যাকাউন্ট বা ব্যক্তিগত তথ্য নিই না।',
+      tag: (t) => `${t} গেম`,
     },
     apps: {
       more: `<h2>কেন এই অ্যাপগুলো বানালাম</h2><p>রোজকার ছোট কাজ — কাকে কত টাকা ধার দিলে, এ মাসে কোথায় কত খরচ হল, বা কাউকে সুন্দর শুভেচ্ছা কার্ড পাঠানো — এর জন্য ভারী অ্যাপ ডাউনলোড বা নতুন অ্যাকাউন্ট খোলার দরকার হওয়া উচিত নয়। আমাদের ওয়েব অ্যাপ কয়েক সেকেন্ডে খোলে, ফোনে খুব কম জায়গা নেয় আর কম দামের ফোনেও স্বচ্ছন্দে চলে।</p>
