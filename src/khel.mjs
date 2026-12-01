@@ -221,7 +221,7 @@ const rules = [
     },
     hinglish: {
       title: 'Kanche Kaise Khelte Hain — Gucchi aur Gole wale Khel ke Rules | NextGrade',
-      desc: 'Kanche (goli/goti) khelne ke rules Hinglish mein: kancha kaise pakdein aur chhitkein, gucchi (gaddhe) wala khel, gole wala khel, baari kaise tay ho aur kaun jeetta hai.',
+      desc: 'Kanche (goli/goti) khelne ke rules Hinglish mein: kancha kaise chhitkein, gucchi (gaddhe) wala khel, gole wala khel, baari kaise tay ho aur kaun jeetta hai.',
       h1: '🔵 Kanche kaise khelte hain — poore rules',
       lead: 'Kanche (kaanch ki rang-birangi goliyan) gali-mohalle ka sabse purana khel hai. Iske kai tareeke hain, yahan do sabse mashhoor — gucchi wala aur gole wala — aasaan bhasha mein.',
       needH: 'Kya-kya chahiye',
