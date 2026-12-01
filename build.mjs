@@ -216,7 +216,7 @@ const HOME_TILES = [
 ];
 const HERO = {
   hi: { h: 'रोज़ के काम की हर चीज़ — एक जगह, फ़्री', q: 'क्या ढूँढ रहे हैं? जैसे: फ़ोटो 20KB, पटना मौसम, निबंध…', none: 'कुछ नहीं मिला — दूसरा शब्द लिखकर देखें।' },
-  en: { h: 'Everyday tools for India — free, in one place', q: 'What do you need? e.g. photo 20KB, Delhi weather, essay…', none: 'Nothing found — try another word.' },
+  en: { h: 'Everything for every day — in one place, free', q: 'What do you need? e.g. photo 20KB, Delhi weather, essay…', none: 'Nothing found — try another word.' },
   hinglish: { h: 'Roz ke kaam ki har cheez — ek jagah, free', q: 'Kya dhoondh rahe ho? jaise: photo 20KB, Patna mausam, nibandh…', none: 'Kuch nahi mila — doosra shabd likh kar dekho.' },
   bn: { h: 'রোজকার কাজের সব কিছু — এক জায়গায়, ফ্রি', q: 'কী খুঁজছেন? যেমন: ছবি 20KB, কলকাতা আবহাওয়া, রচনা…', none: 'কিছু পাওয়া গেল না — অন্য শব্দ লিখে দেখুন।' },
 };
