@@ -240,7 +240,7 @@ const TOOL_CATS = [
   { id: 'pdf', emoji: '📄', name: { hi: 'PDF और डॉक्यूमेंट', en: 'PDF and documents', hinglish: 'PDF aur documents', bn: 'PDF আর ডকুমেন্ট' }, slugs: ['card-print', 'aadhaar-print', 'pan-card-print', 'voter-id-print', 'ayushman-card-print', 'pdf-compress', 'pdf-merge', 'jpg-to-pdf', 'doc-scanner', 'form-helper'] },
   { id: 'photo', emoji: '🖼️', name: { hi: 'फ़ोटो टूल्स', en: 'Photo tools', hinglish: 'Photo tools', bn: 'ছবির টুলস' }, slugs: ['passport-photo', 'photo-frame', 'image-compress', 'image-resize', 'image-crop', 'bg-remover', 'signature-maker', 'sticker-maker', 'hair-tryon'] },
   { id: 'hindi', emoji: '⌨️', name: { hi: 'हिंदी, बांग्ला और टाइपिंग', en: 'Hindi, Bangla and typing', hinglish: 'Hindi, Bangla aur typing', bn: 'হিন্দি, বাংলা আর টাইপিং' }, slugs: ['krutidev', 'bijoy', 'typing-test'] },
-  { id: 'more', emoji: '🧩', name: { hi: 'और काम के टूल्स', en: 'More handy tools', hinglish: 'Aur kaam ke tools', bn: 'আরও কাজের টুলস' }, slugs: ['marriage-biodata', 'qr-maker', 'land-converter'] },
+  { id: 'more', emoji: '🧩', name: { hi: 'और काम के टूल्स', en: 'More handy tools', hinglish: 'Aur kaam ke tools', bn: 'আরও কাজের টুলস' }, slugs: ['rent-receipt', 'salary-slip', 'marriage-biodata', 'qr-maker', 'land-converter'] },
 ];
 const toolsIn = (cat) => { const known = TOOL_CATS.flatMap((c) => c.slugs); return tools.filter((t) => cat.slugs.includes(t.slug) || (cat.id === 'more' && !known.includes(t.slug))); };
 const MAKERS = [
@@ -1970,7 +1970,7 @@ const dateFixFor = (path) => {
   return days.sort().pop();
 };
 // one-off content fixes on pages whose date otherwise comes from elsewhere (releases, festival date fixes)
-const CONTENT_FIX = { '/festivals/chhath-puja/': '2026-12-01', '/festivals/': '2026-12-01', '/games/': '2026-12-01', '/khel/chaupar/': '2026-12-01', '/khel/kanche/': '2026-12-01' }; // Chhath: stale 2026 dates removed; games: hub text for all 37 games, stale "coming soon" removed
+const CONTENT_FIX = { '/tools/rent-receipt/': '2026-12-01', '/tools/salary-slip/': '2026-12-01', '/tools/': '2026-12-01', '/festivals/chhath-puja/': '2026-12-01', '/festivals/': '2026-12-01', '/games/': '2026-12-01', '/khel/chaupar/': '2026-12-01', '/khel/kanche/': '2026-12-01' }; // Chhath: stale 2026 dates removed; games: hub text for all 37 games, stale "coming soon" removed
 const lastmodFor = (url) => {
   const path = url.replace(/^\/(en|hinglish|bn)(?=\/)/, '');
   return [lastmodBase(url), dateFixFor(path), CONTENT_FIX[path]].filter(Boolean).sort().pop();
