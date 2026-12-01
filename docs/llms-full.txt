@@ -200,6 +200,11 @@
 - 2027-11-14: Guru Nanak Jayanti — https://nextgrade.in/en/festivals/guru-nanak-jayanti/
 - 2027-12-25: Christmas — https://nextgrade.in/en/festivals/christmas/
 - 2028-01-01: New Year — https://nextgrade.in/en/festivals/new-year/
+- 2028-01-26: Republic Day — https://nextgrade.in/en/festivals/republic-day/
+- 2028-12-25: Christmas — https://nextgrade.in/en/festivals/christmas/
+- 2029-01-01: New Year — https://nextgrade.in/en/festivals/new-year/
+- 2029-01-26: Republic Day — https://nextgrade.in/en/festivals/republic-day/
+- 2029-12-25: Christmas — https://nextgrade.in/en/festivals/christmas/
 
 ## Vehicle RTO codes (from the public Wikipedia list; check parivahan.gov.in)
 
