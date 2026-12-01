@@ -1,0 +1,511 @@
+<!doctype html>
+<html data-prerendered="hi" lang="hi">
+<head>
+<!-- Google Analytics: counts visitors only --><script async src="https://www.googletagmanager.com/gtag/js?id=G-NJ43J91EBJ"></script><script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-NJ43J91EBJ');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rent Receipt Maker — किराया रसीद PDF, HRA के लिए (फ़्री, हिंदी/English) | NextGrade</title>
+<meta name="description" content="HRA क्लेम के लिए रेंट रसीद बनाएं: किरायेदार, मकान मालिक, किराया और महीने भरें — पूरे साल की रसीदें एक PDF में, PAN और रेवेन्यू स्टाम्प के साथ। फ़्री।">
+<meta name="theme-color" content="#2b6cb0">
+<link rel="canonical" href="https://nextgrade.in/tools/rent-receipt/">
+<meta property="og:title" content="Rent Receipt Maker — किराया रसीद PDF, HRA के लिए | NextGrade">
+<meta property="og:description" content="पूरे साल की रेंट रसीदें एक PDF में — मकान मालिक का PAN, रेवेन्यू स्टाम्प, हिंदी या English। सब फ़ोन में, कुछ अपलोड नहीं।">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/css/6a45250a9a38.css">
+<style>
+:root { --bg: #eef4fb; --card: #fff; --ink: #14243a; --muted: #52637a; --brand: #2b6cb0; --brand2: #3182ce; --line: #cddcee; --soft: #f5f9fd; --warn: #b34700; --ok: #2b8a3e; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input { font: inherit; }
+.langsel, .inp { padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); width: 100%; }
+.langsel { width: auto; }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: clamp(24px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.lead { color: var(--muted); margin: 0 0 8px; }
+.trust { display: inline-block; background: #e6fcf5; color: #087f5b; border: 1px solid #96f2d7; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
+.card h2 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: 21px; margin: 0 0 8px; }
+.g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.g .w { grid-column: 1 / -1; }
+@media (max-width: 520px) { .g { grid-template-columns: 1fr; } }
+label.f { display: flex; flex-direction: column; gap: 3px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 14px; font-weight: 700; cursor: pointer; color: var(--ink); }
+.tab.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.btn { border: 0; background: var(--brand); color: #fff; border-radius: 12px; padding: 11px 16px; font-weight: 700; cursor: pointer; }
+.btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.file { display: inline-flex; align-items: center; gap: 8px; border: 2px dashed var(--brand2); border-radius: 14px; padding: 10px 14px; cursor: pointer; background: var(--soft); font-weight: 700; }
+.file input { display: none; }
+.note { font-size: 14px; color: var(--muted); }
+.warn { color: var(--warn); font-weight: 600; }
+.chk { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
+.pages canvas { width: 100%; max-width: 460px; border: 1px solid var(--line); background: #fff; display: block; margin: 10px auto; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+details { border-top: 1px solid var(--line); padding: 10px 0; } details:first-of-type { border-top: 0; }
+summary { font-weight: 700; cursor: pointer; }
+footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px 0 40px; } footer a { color: var(--muted); }
+.more { display: flex; flex-wrap: wrap; gap: 8px; } .more a { text-decoration: none; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 7px 13px; font-weight: 600; font-size: 14px; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0d1724; --card: #142233; --ink: #e3ecf7; --muted: #9fb2c8; --line: #263a52; --soft: #11202f; } .langsel, .inp, .tab, .btn.ghost, .more a { background: #142233; color: var(--ink); } }
+</style>
+<style id="ngc-css">.ngc{font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.7;color:var(--text);-webkit-text-size-adjust:100%}.ngc *{box-sizing:border-box}.ngc a{color:var(--brand)}.ngc[hidden]{display:none!important}.ngc-top{position:relative;z-index:1000}.ngc{width:100%;align-self:stretch;flex:0 0 auto;text-align:left}.ngc .site-head,.ngc .site-foot{display:block;margin:0;justify-content:initial;align-items:initial}.ngc .site-head{position:relative;background:var(--bg);padding:0}.ngc details{background:none;border:0;padding:0;margin:0;border-radius:0;box-shadow:none}.ngc summary{background:none;border:0;margin:0}.ngc ul,.ngc li{margin:0}.ngc h4{font-family:inherit;line-height:1.3}.ngc nav{background:none;border:0;padding:0}.ngc .site-foot{text-align:left}.ngc .theme-btn{display:none}
+.ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  --max: 1080px;
+}
+@media (prefers-color-scheme: dark){.ngc{
+    --bg: #17120e;
+    --surface: #211a14;
+    --text: #f4ebe1;
+    --muted: #b9a998;
+    --line: #3a2f25;
+    --brand: #ff8a4c;
+    --brand-ink: #1b120b;
+    --accent: #b197fc;
+    --soft: #2b2017;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }}
+.ngc .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+.ngc .site-head{ position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.ngc .site-head .wrap{ display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+.ngc .logo{ display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+.ngc .logo-mark{ width: 34px; height: 34px; display: block; filter: drop-shadow(0 3px 6px rgba(217, 72, 15, 0.3)); }
+.ngc .logo b{ color: #e8590c; font-weight: 800; }
+.ngc .nav{ display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
+.ngc .nav > a,.ngc .nav-group > summary{ color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.ngc .nav-group > summary{ list-style: none; display: flex; align-items: center; gap: 4px; user-select: none; }
+.ngc .nav-group > summary::-webkit-details-marker{ display: none; }
+.ngc .nav-group > summary::after{ content: '▾'; font-size: 11px; color: var(--muted); transition: transform .15s; }
+.ngc .nav-group[open] > summary::after{ transform: rotate(180deg); }
+.ngc .nav > a:hover,.ngc .nav > a[aria-current="page"],.ngc .nav-group > summary:hover,.ngc .nav-group > summary[aria-current="page"],.ngc .nav-group[open] > summary{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group{ position: relative; }
+.ngc .nav-group ul{ position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; list-style: none; margin: 0; padding: 6px; min-width: 210px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);; max-height: calc(100vh - 90px); overflow-y: auto; overscroll-behavior: contain; }
+.ngc .nav-group li a{ display: block; padding: 9px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.ngc .nav-group li a:hover,.ngc .nav-group li a:focus-visible{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group li a[aria-current="page"]{ color: var(--brand); }
+.ngc .nav-group li:first-child a{ border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; margin-bottom: 4px; }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: column; align-items: flex-start; padding-top: 8px; padding-bottom: 8px; gap: 4px; }.ngc .nav{ margin-left: -10px; }.ngc .nav > a,.ngc .nav-group > summary{ font-size: 14px; padding: 5px 8px; }.ngc .nav-group{ position: static; }.ngc .nav-group ul{ left: 16px; right: 16px; top: 100%; min-width: 0; }.ngc .nav-group li a{ white-space: normal; }}
+.ngc .site-foot{ border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0; font-size: 15px; color: var(--muted); }
+.ngc .site-foot .wrap{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.ngc .site-foot nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+.ngc .site-foot a{ color: var(--muted); }
+.ngc .head-right{ display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.ngc .lang-menu{ position: relative; }
+.ngc .lang-menu summary{ list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); white-space: nowrap; }
+.ngc .lang-menu summary::-webkit-details-marker{ display: none; }
+.ngc .lang-menu summary::after{ content: '▾'; font-size: 12px; color: var(--muted); }
+.ngc .lang-menu[open] summary{ border-color: var(--brand); }
+.ngc .lang-menu ul{ position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; list-style: none; margin: 0; padding: 6px; min-width: 160px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.ngc .lang-menu li a{ display: block; padding: 8px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; }
+.ngc .lang-menu li a:hover{ background: var(--soft); }
+.ngc .lang-menu li a[aria-current="true"]{ color: var(--brand); }
+@media (max-width: 640px){.ngc .site-head .wrap{ position: relative; }.ngc .head-right{ width: 100%; }.ngc .lang-menu{ position: absolute; top: 8px; right: 16px; }}
+.ngc .menu-btn{ display: none; }
+.ngc .site-foot{ background: var(--surface); }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: row; align-items: center; flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; min-height: 56px; }.ngc .head-right{ width: auto; gap: 6px; }.ngc .lang-menu{ position: relative; top: auto; right: auto; }.ngc .menu-btn{ display: grid; place-items: center; width: 42px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 20px; cursor: pointer; }.ngc .nav{ display: none; }.ngc.menu-open .nav{ display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 10px 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(0, 0, 0, .12); max-height: calc(100vh - 56px); overflow-y: auto; }.ngc.menu-open .nav > a,.ngc.menu-open .nav-group > summary{ font-size: 16px; padding: 12px 12px; }.ngc.menu-open .nav-group ul{ position: static; box-shadow: none; border: 0; padding: 0 0 6px 12px; background: transparent;; max-height: none; overflow: visible; }.ngc.menu-open .nav-group li:first-child a{ border-bottom: 0; margin-bottom: 0; }}
+.ngc main > .wrap > section:not([class]){ padding: 10px 0; }
+.ngc main > .wrap > section > h2:first-child{ margin-top: 22px; }
+.ngc .site-foot{ padding: 36px 0 24px; }
+.ngc .site-foot .wrap{ display: block; }
+.ngc .foot-cols{ display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 24px; }
+.ngc .foot-cols h4{ margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--text); }
+.ngc .foot-cols nav{ display: flex; flex-direction: column; gap: 8px; }
+.ngc .foot-cols nav a{ text-decoration: none; }
+.ngc .foot-cols nav a:hover{ color: var(--brand); }
+.ngc .foot-brand .logo{ text-decoration: none; }
+.ngc .foot-brand p{ margin: 10px 0 0; font-size: 14px; line-height: 1.6; max-width: 280px; }
+.ngc .foot-bottom{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
+.ngc .foot-bottom nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 900px){.ngc .foot-cols{ grid-template-columns: 1fr 1fr; }.ngc .foot-brand{ grid-column: 1 / -1; }}
+.ngc .foot-bottom a{ text-decoration: none; }
+.ngc .foot-bottom a:hover{ color: var(--brand); }</style><style id="ngc-tool">header:not(.site-head):has(> a.brand):has(> select.langsel){display:none!important}</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c79c0e96af3466f826210eb91f124a0"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<div class="ngc ngc-top" data-ngc="hi"><header class="site-head"><div class="wrap">
+<a class="logo" href="/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/">होम</a><details class="nav-group"><summary>कहानियाँ</summary><ul><li><a href="/kahani/">सभी कहानियाँ</a></li><li><a href="/kahani/panchatantra/">पंचतंत्र</a></li><li><a href="/kahani/akbar-birbal/">अकबर-बीरबल</a></li><li><a href="/kahani/tenali-raman/">तेनाली राम</a></li><li><a href="/kahani/jataka/">जातक कथाएँ</a></li><li><a href="/kahani/aesop/">ईसप की कहानियाँ</a></li><li><a href="/kahani/lok-katha/">लोक कथाएँ</a></li></ul></details><details class="nav-group"><summary>पढ़ाई</summary><ul><li><a href="/nibandh/">निबंध</a></li><li><a href="/speech/">भाषण</a></li><li><a href="/paheliyan/">पहेलियाँ</a></li><li><a href="/full-form/">फुल फॉर्म</a></li><li><a href="/naam/">बच्चों के नाम</a></li><li><a href="/vilom-shabd/">विलोम शब्द</a></li><li><a href="/paryayvachi-shabd/">पर्यायवाची शब्द</a></li><li><a href="/muhavare/">मुहावरे</a></li><li><a href="/application/">एप्लीकेशन फ़ॉर्मेट</a></li></ul></details><details class="nav-group"><summary>त्योहार</summary><ul><li><a href="/festivals/">सभी त्योहार</a></li><li><a href="/festivals/2027/">त्योहार 2027 कब है</a></li><li><a href="/kitne-din-baaki/">कितने दिन बाक़ी</a></li><li><a href="/calendar/2027/">कैलेंडर 2027</a></li><li><a href="/bangla-tarikh/">आज की बांग्ला तारीख़</a></li><li><a href="/wishes/">शुभकामनाएँ</a></li><li><a href="/wish-card/">बधाई कार्ड</a></li><li><a href="/shaadi-card/">शादी कार्ड</a></li><li><a href="/naam-wali-image/">नाम वाली इमेज</a></li><li><a href="/islamic-calendar/">इस्लामी कैलेंडर</a></li></ul></details><details class="nav-group"><summary>गेम्स</summary><ul><li><a href="/games/">सभी गेम्स</a></li><li><a href="/khel/">देसी खेलों के नियम</a></li></ul></details><details class="nav-group"><summary>सीखो-खेलो</summary><ul><li><a href="/kids/">सभी विषय</a></li><li><a href="/kids/ginti/">गिनती 1 से 100</a></li><li><a href="/kids/pahade/">पहाड़े 2 से 20</a></li><li><a href="/kids/abc/">ABC — अंग्रेज़ी अक्षर</a></li><li><a href="/kids/hindi-varnamala/">क-ख-ग — हिंदी वर्णमाला</a></li><li><a href="/kids/barakhadi/">बारहखड़ी (क का कि की)</a></li><li><a href="/kids/matra/">मात्रा वाले शब्द</a></li><li><a href="/kids/bangla-bornomala/">बांग्ला वर्णमाला (অ-আ-ক-খ)</a></li><li><a href="/kids/urdu-haroof/">उर्दू हुरूफ़ (अलिफ़ बे पे)</a></li><li><a href="/tools/jaadui-slate/?lang=hi">जादुई स्लेट</a></li></ul></details><details class="nav-group"><summary>टूल्स</summary><ul><li><a href="/tools/">सभी टूल्स</a></li><li><a href="/tools/card-print/?lang=hi">कार्ड प्रिंट (आधार, PAN)</a></li><li><a href="/calculator/">कैलकुलेटर</a></li><li><a href="/mausam/">मौसम</a></li><li><a href="/sarkari-guide/">सरकारी गाइड</a></li><li><a href="/number-in-words/">नंबर शब्दों में</a></li><li><a href="/desi-naap/">देसी नाप-तोल</a></li><li><a href="/ghar-banane-ka-kharcha/">घर बनाने का ख़र्च</a></li><li><a href="/solar-calculator/">सोलर कैलकुलेटर</a></li><li><a href="/inverter-calculator/">इन्वर्टर कैलकुलेटर</a></li><li><a href="/rto/">RTO कोड</a></li><li><a href="/time/">दुनिया का समय</a></li><li><a href="/sunrise-sunset/">सूर्योदय-सूर्यास्त तुलना</a></li><li><a href="/currency/">विदेशी मुद्रा → रुपया</a></li><li><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a></li><li><a href="/nuskhe/">घरेलू नुस्खे</a></li><li><a href="/surya-namaskar/">सूर्य नमस्कार</a></li><li><a href="/pranayam/">प्राणायाम</a></li><li><a href="/apps/">ऐप्स</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="भाषा">🌐 <span>हिंदी</span></summary><ul><li><a href="/tools/rent-receipt/?lang=hi" hreflang="hi" lang="hi" aria-current="true">हिंदी ✓</a></li><li><a href="/tools/rent-receipt/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/rent-receipt/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/rent-receipt/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="डार्क / लाइट मोड" title="डार्क / लाइट मोड"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="मेनू">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="en" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/en/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/en/">Home</a><details class="nav-group"><summary>Stories</summary><ul><li><a href="/en/kahani/">All stories</a></li><li><a href="/en/kahani/panchatantra/">Panchatantra</a></li><li><a href="/en/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/en/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/en/kahani/jataka/">Jataka Tales</a></li><li><a href="/en/kahani/aesop/">Aesop's Fables</a></li><li><a href="/en/kahani/lok-katha/">Folk Tales</a></li></ul></details><details class="nav-group"><summary>Study</summary><ul><li><a href="/en/nibandh/">Essays</a></li><li><a href="/en/speech/">Speeches</a></li><li><a href="/en/paheliyan/">Riddles</a></li><li><a href="/en/full-form/">Full Forms</a></li><li><a href="/en/naam/">Baby Names</a></li><li><a href="/en/vilom-shabd/">Vilom Shabd</a></li><li><a href="/en/paryayvachi-shabd/">Paryayvachi Shabd</a></li><li><a href="/en/muhavare/">Muhavare</a></li><li><a href="/en/application/">Application formats</a></li></ul></details><details class="nav-group"><summary>Festivals</summary><ul><li><a href="/en/festivals/">All festivals</a></li><li><a href="/en/festivals/2027/">Festival dates 2027</a></li><li><a href="/en/kitne-din-baaki/">Days left</a></li><li><a href="/en/calendar/2027/">Calendar 2027</a></li><li><a href="/en/bangla-tarikh/">Bangla date today</a></li><li><a href="/en/wishes/">Wishes</a></li><li><a href="/en/wish-card/">Wish Card</a></li><li><a href="/en/shaadi-card/">Shaadi Card</a></li><li><a href="/en/naam-wali-image/">Name on image</a></li><li><a href="/en/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/en/games/">All games</a></li><li><a href="/en/khel/">Rules of desi games</a></li></ul></details><details class="nav-group"><summary>Learn &amp; Play</summary><ul><li><a href="/en/kids/">All topics</a></li><li><a href="/en/kids/ginti/">Numbers 1 to 100</a></li><li><a href="/en/kids/pahade/">Tables 2 to 20</a></li><li><a href="/en/kids/abc/">ABC — Alphabet</a></li><li><a href="/en/kids/hindi-varnamala/">Hindi Alphabet (Varnamala)</a></li><li><a href="/en/kids/barakhadi/">Hindi Barakhadi (Ka Kaa Ki Kee)</a></li><li><a href="/en/kids/matra/">Hindi Matra Words</a></li><li><a href="/en/kids/bangla-bornomala/">Bengali Alphabet (Bornomala)</a></li><li><a href="/en/kids/urdu-haroof/">Urdu Alphabet (Alif Be Pe)</a></li><li><a href="/tools/jaadui-slate/?lang=en">Magic Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/en/tools/">All tools</a></li><li><a href="/tools/card-print/?lang=en">Card print (Aadhaar, PAN)</a></li><li><a href="/en/calculator/">Calculators</a></li><li><a href="/en/mausam/">Weather</a></li><li><a href="/en/sarkari-guide/">Government guides</a></li><li><a href="/en/number-in-words/">Number in words</a></li><li><a href="/en/desi-naap/">Desi units</a></li><li><a href="/en/ghar-banane-ka-kharcha/">House construction cost</a></li><li><a href="/en/solar-calculator/">Solar calculator</a></li><li><a href="/en/inverter-calculator/">Inverter calculator</a></li><li><a href="/en/rto/">RTO codes</a></li><li><a href="/en/time/">World time</a></li><li><a href="/en/sunrise-sunset/">Sunrise-sunset compare</a></li><li><a href="/en/currency/">Currency to rupee</a></li><li><a href="/en/ghoomne-ki-jagah/">Places to visit</a></li><li><a href="/en/nuskhe/">Home remedies</a></li><li><a href="/en/surya-namaskar/">Surya Namaskar</a></li><li><a href="/en/pranayam/">Pranayam</a></li><li><a href="/en/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Language">🌐 <span>English</span></summary><ul><li><a href="/tools/rent-receipt/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/rent-receipt/?lang=en" hreflang="en" lang="en" aria-current="true">English ✓</a></li><li><a href="/tools/rent-receipt/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/rent-receipt/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="hinglish" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/hinglish/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/hinglish/">Home</a><details class="nav-group"><summary>Kahaniyan</summary><ul><li><a href="/hinglish/kahani/">Sabhi kahaniyan</a></li><li><a href="/hinglish/kahani/panchatantra/">Panchatantra</a></li><li><a href="/hinglish/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/hinglish/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/hinglish/kahani/jataka/">Jataka Kathayein</a></li><li><a href="/hinglish/kahani/aesop/">Aesop ki Kahaniyan</a></li><li><a href="/hinglish/kahani/lok-katha/">Lok Kathayein</a></li></ul></details><details class="nav-group"><summary>Padhai</summary><ul><li><a href="/hinglish/nibandh/">Nibandh</a></li><li><a href="/hinglish/speech/">Bhashan</a></li><li><a href="/hinglish/paheliyan/">Paheliyan</a></li><li><a href="/hinglish/full-form/">Full Forms</a></li><li><a href="/hinglish/naam/">Baby Names</a></li></ul></details><details class="nav-group"><summary>Tyohaar</summary><ul><li><a href="/hinglish/festivals/">Sabhi tyohaar</a></li><li><a href="/hinglish/festivals/2027/">Tyohaar 2027 kab hai</a></li><li><a href="/hinglish/kitne-din-baaki/">Kitne din baaki</a></li><li><a href="/hinglish/calendar/2027/">Calendar 2027</a></li><li><a href="/hinglish/bangla-tarikh/">Aaj ki Bangla tarikh</a></li><li><a href="/hinglish/wishes/">Wishes</a></li><li><a href="/hinglish/wish-card/">Wish Card</a></li><li><a href="/hinglish/shaadi-card/">Shaadi Card</a></li><li><a href="/hinglish/naam-wali-image/">Naam wali image</a></li><li><a href="/hinglish/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/hinglish/games/">Sabhi games</a></li><li><a href="/hinglish/khel/">Desi khelon ke niyam</a></li></ul></details><details class="nav-group"><summary>Seekho-Khelo</summary><ul><li><a href="/hinglish/kids/">Sabhi topics</a></li><li><a href="/hinglish/kids/ginti/">Ginti 1 se 100</a></li><li><a href="/hinglish/kids/pahade/">Pahade 2 se 20</a></li><li><a href="/hinglish/kids/abc/">ABC Alphabet</a></li><li><a href="/hinglish/kids/hindi-varnamala/">Ka Kha Ga — Hindi Varnamala</a></li><li><a href="/hinglish/kids/barakhadi/">Barakhadi — Ka Kaa Ki Kee</a></li><li><a href="/hinglish/kids/matra/">Matra wale Shabd</a></li><li><a href="/hinglish/kids/bangla-bornomala/">Bangla Bornomala</a></li><li><a href="/hinglish/kids/urdu-haroof/">Urdu Haroof — Alif Be Pe</a></li><li><a href="/tools/jaadui-slate/?lang=hinglish">Jaadui Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/hinglish/tools/">Sabhi tools</a></li><li><a href="/tools/card-print/?lang=hinglish">Card print (Aadhaar, PAN)</a></li><li><a href="/hinglish/calculator/">Calculators</a></li><li><a href="/hinglish/mausam/">Mausam</a></li><li><a href="/hinglish/sarkari-guide/">Sarkari guide</a></li><li><a href="/hinglish/number-in-words/">Number in words</a></li><li><a href="/hinglish/desi-naap/">Desi naap-tol</a></li><li><a href="/hinglish/ghar-banane-ka-kharcha/">Ghar banane ka kharcha</a></li><li><a href="/hinglish/solar-calculator/">Solar calculator</a></li><li><a href="/hinglish/inverter-calculator/">Inverter calculator</a></li><li><a href="/hinglish/rto/">RTO code</a></li><li><a href="/hinglish/time/">Duniya ka time</a></li><li><a href="/hinglish/sunrise-sunset/">Sunrise-sunset tulna</a></li><li><a href="/hinglish/currency/">Videshi currency → Rupaya</a></li><li><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a></li><li><a href="/hinglish/nuskhe/">Gharelu nuskhe</a></li><li><a href="/hinglish/surya-namaskar/">Surya Namaskar</a></li><li><a href="/hinglish/pranayam/">Pranayam</a></li><li><a href="/hinglish/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Bhasha">🌐 <span>Hinglish</span></summary><ul><li><a href="/tools/rent-receipt/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/rent-receipt/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/rent-receipt/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn" aria-current="true">Hinglish ✓</a></li><li><a href="/tools/rent-receipt/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="bn" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/bn/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/bn/">হোম</a><details class="nav-group"><summary>গল্প</summary><ul><li><a href="/bn/kahani/">সব গল্প</a></li><li><a href="/bn/kahani/panchatantra/">পঞ্চতন্ত্র</a></li><li><a href="/bn/kahani/akbar-birbal/">আকবর-বীরবল</a></li><li><a href="/bn/kahani/tenali-raman/">তেনালি রামন</a></li><li><a href="/bn/kahani/jataka/">জাতকের গল্প</a></li><li><a href="/bn/kahani/aesop/">ঈশপের গল্প</a></li><li><a href="/bn/kahani/lok-katha/">লোককথা</a></li></ul></details><details class="nav-group"><summary>পড়াশোনা</summary><ul><li><a href="/bn/nibandh/">রচনা</a></li><li><a href="/bn/speech/">বক্তৃতা</a></li><li><a href="/bn/paheliyan/">ধাঁধা</a></li><li><a href="/bn/full-form/">ফুল ফর্ম</a></li><li><a href="/bn/naam/">শিশুর নাম</a></li></ul></details><details class="nav-group"><summary>উৎসব</summary><ul><li><a href="/bn/festivals/">সব উৎসব</a></li><li><a href="/bn/festivals/2027/">উৎসবের তারিখ 2027</a></li><li><a href="/bn/kitne-din-baaki/">আর কত দিন</a></li><li><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a></li><li><a href="/bn/bangla-tarikh/">আজকের বাংলা তারিখ</a></li><li><a href="/bn/wishes/">শুভেচ্ছা</a></li><li><a href="/bn/wish-card/">উইশ কার্ড</a></li><li><a href="/bn/shaadi-card/">বিয়ের কার্ড</a></li><li><a href="/bn/naam-wali-image/">নামের ছবি</a></li><li><a href="/bn/islamic-calendar/">ইসলামি ক্যালেন্ডার</a></li></ul></details><details class="nav-group"><summary>গেম</summary><ul><li><a href="/bn/games/">সব গেম</a></li><li><a href="/bn/khel/">দেশি খেলার নিয়ম</a></li></ul></details><details class="nav-group"><summary>শেখো-খেলো</summary><ul><li><a href="/bn/kids/">সব বিষয়</a></li><li><a href="/bn/kids/ginti/">সংখ্যা ১ থেকে ১০০ (গণনা)</a></li><li><a href="/bn/kids/pahade/">নামতা ২ থেকে ২০</a></li><li><a href="/bn/kids/abc/">ABC — ইংরেজি বর্ণ</a></li><li><a href="/bn/kids/hindi-varnamala/">হিন্দি বর্ণমালা (ক-খ-গ)</a></li><li><a href="/bn/kids/barakhadi/">হিন্দি বারাখড়ি (ক কা কি কী)</a></li><li><a href="/bn/kids/matra/">হিন্দি মাত্রার শব্দ</a></li><li><a href="/bn/kids/bangla-bornomala/">বাংলা বর্ণমালা — অ আ ক খ</a></li><li><a href="/bn/kids/urdu-haroof/">উর্দু বর্ণমালা (আলিফ বে পে)</a></li><li><a href="/tools/jaadui-slate/?lang=bn">জাদু স্লেট</a></li></ul></details><details class="nav-group"><summary>টুলস</summary><ul><li><a href="/bn/tools/">সব টুলস</a></li><li><a href="/tools/card-print/?lang=bn">কার্ড প্রিন্ট (আধার, PAN)</a></li><li><a href="/bn/calculator/">ক্যালকুলেটর</a></li><li><a href="/bn/mausam/">আবহাওয়া</a></li><li><a href="/bn/sarkari-guide/">সরকারি গাইড</a></li><li><a href="/bn/number-in-words/">সংখ্যা কথায়</a></li><li><a href="/bn/desi-naap/">দেশি মাপ-ওজন</a></li><li><a href="/bn/ghar-banane-ka-kharcha/">বাড়ি তৈরির খরচ</a></li><li><a href="/bn/solar-calculator/">সোলার ক্যালকুলেটর</a></li><li><a href="/bn/inverter-calculator/">ইনভার্টার ক্যালকুলেটর</a></li><li><a href="/bn/rto/">RTO কোড</a></li><li><a href="/bn/time/">বিশ্বের সময়</a></li><li><a href="/bn/sunrise-sunset/">সূর্যোদয়-সূর্যাস্ত তুলনা</a></li><li><a href="/bn/currency/">বিদেশি মুদ্রা → টাকা</a></li><li><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a></li><li><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a></li><li><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a></li><li><a href="/bn/pranayam/">প্রাণায়াম</a></li><li><a href="/bn/apps/">অ্যাপ</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="ভাষা">🌐 <span>বাংলা</span></summary><ul><li><a href="/tools/rent-receipt/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/rent-receipt/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/rent-receipt/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/rent-receipt/?lang=bn" hreflang="bn" lang="bn" aria-current="true">বাংলা ✓</a></li></ul></details><button class="theme-btn" type="button" aria-label="ডার্ক / লাইট মোড" title="ডার্ক / লাইট মোড"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="মেনু">☰</button></div>
+</div></header></div>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://nextgrade.in/">NextGrade<small data-t="brandSub">फ़्री टूल्स</small></a>
+    <select class="langsel" id="langSel" aria-label="Language"><option value="hi">हिंदी</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="bn">বাংলা</option></select>
+  </header>
+  <h1 data-t="title">🧾 रेंट रसीद मेकर — किराया रसीद PDF (HRA के लिए)</h1>
+  <p class="lead" data-t="sub">किरायेदार, मकान मालिक, किराया और महीने भरें — पूरे साल की किराया रसीदें एक PDF में तैयार, एक पेज पर 3 रसीद। मकान मालिक का PAN, रेवेन्यू स्टाम्प की जगह और साइन भी।</p>
+  <span class="trust" data-t="trust">🔒 सब कुछ आपके फ़ोन में — कुछ भी अपलोड नहीं होता</span>
+
+  <section class="card">
+    <h2 data-t="s1">1. कौन किसको किराया दे रहा है</h2>
+    <div class="g">
+      <label class="f w"><span data-t="tenant">किरायेदार का नाम (आपका नाम)</span><input class="inp" id="tenant" autocomplete="name"></label>
+      <label class="f"><span data-t="landlord">मकान मालिक का नाम</span><input class="inp" id="landlord"></label>
+      <label class="f"><span data-t="pan">मकान मालिक का PAN (अगर हो)</span><input class="inp" id="pan" maxlength="10" autocapitalize="characters" spellcheck="false" placeholder="ABCDE1234F"></label>
+      <label class="f w"><span data-t="addr">किराये के मकान का पूरा पता</span><input class="inp" id="addr"></label>
+    </div>
+    <p class="note warn" id="panWarn" hidden></p>
+  </section>
+
+  <section class="card">
+    <h2 data-t="s2">2. किराया और महीने</h2>
+    <div class="g">
+      <label class="f"><span data-t="rent">हर महीने का किराया (₹)</span><input class="inp" id="rent" type="number" min="1" step="1" inputmode="numeric" placeholder="12000"></label>
+      <label class="f"><span data-t="mode">किराया कैसे दिया</span><select class="inp" id="mode"></select></label>
+      <label class="f"><span data-t="from">किस महीने से</span><input class="inp" id="from" type="month"></label>
+      <label class="f"><span data-t="to">किस महीने तक</span><input class="inp" id="to" type="month"></label>
+      <label class="f"><span data-t="day">रसीद की तारीख़ (हर महीने का दिन)</span><select class="inp" id="day"></select></label>
+      <label class="f"><span data-t="rlang">रसीद की भाषा</span><select class="inp" id="rlang"><option value="en">English</option><option value="hi">हिंदी</option></select></label>
+    </div>
+    <p class="note" id="yearTotal"></p>
+  </section>
+
+  <section class="card">
+    <h2 data-t="s3">3. स्टाम्प और साइन</h2>
+    <label class="chk"><input type="checkbox" id="stamp"> <span data-t="stampL">रेवेन्यू स्टाम्प का खाना दिखाएँ (कैश में ₹5,000 से ज़्यादा की रसीद पर ₹1 का स्टाम्प लगाकर साइन करते हैं)</span></label>
+    <div class="row"><label class="file"><span data-t="sign">✍️ मकान मालिक के साइन की फ़ोटो (अगर हो)</span><input type="file" id="signFile" accept="image/*"></label><button type="button" class="btn ghost" id="signClear" data-t="signClear" hidden></button></div>
+    <p class="note" data-t="signHelp">सफ़ेद काग़ज़ पर नीले/काले पेन से साइन करके फ़ोटो लें — सफ़ेद हिस्सा अपने-आप हट जाता है। या प्रिंट करके हर रसीद पर हाथ से साइन करवाएँ।</p>
+  </section>
+
+  <section class="card">
+    <h2 data-t="s4">4. रसीदें तैयार — PDF या प्रिंट</h2>
+    <p class="note" id="count">ऊपर किरायेदार, मकान मालिक, पता और किराया भरें — रसीद नीचे दिखने लगेगी।</p>
+    <div class="row"><button type="button" class="btn" id="dlPdf" data-t="dl"></button><button type="button" class="btn ghost" id="printBtn" data-t="print"></button><button type="button" class="btn ghost" id="clearAll" data-t="clear"></button></div>
+    <p class="msg note" id="msg" aria-live="polite"></p>
+    <div class="pages" id="pages"></div>
+  </section>
+
+  <section class="card"><h2 data-t="howH">रेंट रसीद कैसे बनाएँ</h2><ol id="how"><li>अपना (किरायेदार का) नाम, मकान मालिक का नाम और किराये के मकान का पता भरें।</li><li>हर महीने का किराया और किराया देने का तरीक़ा (कैश, UPI, बैंक, चेक) चुनें।</li><li>महीने चुनें — जैसे अप्रैल से मार्च तक, तो पूरे वित्त वर्ष की 12 रसीदें एक साथ बनेंगी।</li><li>PDF डाउनलोड करें या प्रिंट करें, मकान मालिक से हर रसीद पर साइन करवाएँ (कैश में ₹5,000 से ज़्यादा हो तो ₹1 का रेवेन्यू स्टाम्प लगाकर)।</li><li>रसीदें अपनी कंपनी (HR/अकाउंट्स) को HRA के प्रूफ़ के तौर पर दें।</li></ol></section>
+  <section class="card"><h2 data-t="faqH">अक्सर पूछे जाने वाले सवाल</h2><div id="faq"><details><summary>रेंट रसीद किस काम आती है?</summary><p>नौकरी करने वाले किरायेदार HRA (House Rent Allowance) पर टैक्स की छूट लेने के लिए कंपनी को किराया रसीदें देते हैं। कंपनी इन्हीं के आधार पर TDS कम काटती है।</p></details><details><summary>मकान मालिक का PAN कब ज़रूरी है?</summary><p>जब साल भर का किराया ₹1,00,000 से ज़्यादा हो (यानी लगभग ₹8,334 महीने से ऊपर) — यह आयकर विभाग का नियम है। मकान मालिक के पास PAN न हो तो उनसे लिखित घोषणा लेकर दें।</p></details><details><summary>रेवेन्यू स्टाम्प लगाना ज़रूरी है क्या?</summary><p>नकद (कैश) में ₹5,000 से ज़्यादा की रसीद पर ₹1 का रेवेन्यू स्टाम्प लगाकर मकान मालिक उस पर साइन करते हैं — यह आम चलन है। UPI, बैंक ट्रांसफ़र या चेक से दिए किराये पर आमतौर पर स्टाम्प नहीं माँगा जाता। अपनी कंपनी के नियम एक बार पूछ लें।</p></details><details><summary>नई टैक्स व्यवस्था (new regime) में HRA की छूट मिलती है?</summary><p>नहीं। HRA की छूट सिर्फ़ पुरानी टैक्स व्यवस्था (old regime) चुनने पर मिलती है। नई व्यवस्था में रसीद देने की ज़रूरत नहीं पड़ती, फिर भी कई कंपनियाँ रिकॉर्ड के लिए माँगती हैं।</p></details><details><summary>माता-पिता को किराया देकर HRA ले सकते हैं?</summary><p>हाँ, अगर मकान माता-पिता के नाम है और आप सच में हर महीने किराया देते हैं (बेहतर है बैंक/UPI से)। माता-पिता को यह किराया अपनी आमदनी में दिखाना होता है। पति/पत्नी को किराया देने पर HRA आमतौर पर नहीं माना जाता।</p></details><details><summary>क्या मेरी जानकारी कहीं जाती है?</summary><p>नहीं। रसीद आपके फ़ोन/कंप्यूटर के ब्राउज़र में ही बनती है। भरी हुई जानकारी सिर्फ़ इसी डिवाइस में रहती है ताकि अगली बार दोबारा न भरनी पड़े — "सब मिटाएँ" से हटा सकते हैं।</p></details></div></section>
+  <section class="card"><h2 data-t="moreH">और भी काम के</h2><div class="more" id="more"><a href="/tools/salary-slip/?lang=hi">💼 Salary slip</a><a href="/calculator/income-tax/">🧾 Income tax</a><a href="/calculator/salary/">💰 In-hand salary</a><a href="/application/">✉️ Application</a><a href="/tools/pan-card-print/?lang=hi">🪪 PAN print</a><a href="/tools/jpg-to-pdf/?lang=hi">🖼️ JPG → PDF</a></div></section>
+  <footer>© 2026 NextGrade · <span data-t="privacy">आपकी जानकारी आपके फ़ोन में ही रहती है</span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/privacy/">Privacy</a></footer>
+</div>
+<script type="application/ld+json" id="faq-ld">{}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rent Receipt Maker — NextGrade","url":"https://nextgrade.in/tools/rent-receipt/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script>
+const I18N = {
+  hi: { brandSub: 'फ़्री टूल्स', title: '🧾 रेंट रसीद मेकर — किराया रसीद PDF (HRA के लिए)', sub: 'किरायेदार, मकान मालिक, किराया और महीने भरें — पूरे साल की किराया रसीदें एक PDF में तैयार, एक पेज पर 3 रसीद। मकान मालिक का PAN, रेवेन्यू स्टाम्प की जगह और साइन भी।', trust: '🔒 सब कुछ आपके फ़ोन में — कुछ भी अपलोड नहीं होता',
+    s1: '1. कौन किसको किराया दे रहा है', tenant: 'किरायेदार का नाम (आपका नाम)', landlord: 'मकान मालिक का नाम', pan: 'मकान मालिक का PAN (अगर हो)', addr: 'किराये के मकान का पूरा पता',
+    s2: '2. किराया और महीने', rent: 'हर महीने का किराया (₹)', mode: 'किराया कैसे दिया', modes: ['नकद (कैश)', 'UPI', 'बैंक ट्रांसफ़र', 'चेक'], from: 'किस महीने से', to: 'किस महीने तक', day: 'रसीद की तारीख़ (हर महीने का दिन)', lastDay: 'महीने का आख़िरी दिन', rlang: 'रसीद की भाषा',
+    yearTotal: 'कुल {n} महीने · कुल किराया ₹{t}', panWarn: '⚠️ साल का किराया ₹1,00,000 से ज़्यादा है — HRA के लिए ज़्यादातर कंपनियाँ मकान मालिक का PAN माँगती हैं। PAN न हो तो मकान मालिक से लिखित घोषणा (declaration) ले लें।',
+    s3: '3. स्टाम्प और साइन', stampL: 'रेवेन्यू स्टाम्प का खाना दिखाएँ (कैश में ₹5,000 से ज़्यादा की रसीद पर ₹1 का स्टाम्प लगाकर साइन करते हैं)', sign: '✍️ मकान मालिक के साइन की फ़ोटो (अगर हो)', signClear: '✖ साइन हटाएँ', signHelp: 'सफ़ेद काग़ज़ पर नीले/काले पेन से साइन करके फ़ोटो लें — सफ़ेद हिस्सा अपने-आप हट जाता है। या प्रिंट करके हर रसीद पर हाथ से साइन करवाएँ।',
+    s4: '4. रसीदें तैयार — PDF या प्रिंट', count: '{n} रसीदें · {p} पेज (A4)', dl: '⬇️ PDF डाउनलोड करें', print: '🖨️ प्रिंट करें', clear: '🗑️ सब मिटाएँ', needAll: 'ऊपर किरायेदार, मकान मालिक, पता और किराया भरें — रसीद नीचे दिखने लगेगी।', tooMany: 'एक बार में ज़्यादा से ज़्यादा 24 महीने।', badRange: '"किस महीने तक" वाला महीना "किस महीने से" के बाद का होना चाहिए।', making: 'PDF बन रहा है…', done: '✅ PDF तैयार — डाउनलोड हो गया।', clearQ: 'सारी भरी हुई जानकारी मिटा दें?',
+    howH: 'रेंट रसीद कैसे बनाएँ', how: ['अपना (किरायेदार का) नाम, मकान मालिक का नाम और किराये के मकान का पता भरें।', 'हर महीने का किराया और किराया देने का तरीक़ा (कैश, UPI, बैंक, चेक) चुनें।', 'महीने चुनें — जैसे अप्रैल से मार्च तक, तो पूरे वित्त वर्ष की 12 रसीदें एक साथ बनेंगी।', 'PDF डाउनलोड करें या प्रिंट करें, मकान मालिक से हर रसीद पर साइन करवाएँ (कैश में ₹5,000 से ज़्यादा हो तो ₹1 का रेवेन्यू स्टाम्प लगाकर)।', 'रसीदें अपनी कंपनी (HR/अकाउंट्स) को HRA के प्रूफ़ के तौर पर दें।'],
+    faqH: 'अक्सर पूछे जाने वाले सवाल', faq: [
+      ['रेंट रसीद किस काम आती है?', 'नौकरी करने वाले किरायेदार HRA (House Rent Allowance) पर टैक्स की छूट लेने के लिए कंपनी को किराया रसीदें देते हैं। कंपनी इन्हीं के आधार पर TDS कम काटती है।'],
+      ['मकान मालिक का PAN कब ज़रूरी है?', 'जब साल भर का किराया ₹1,00,000 से ज़्यादा हो (यानी लगभग ₹8,334 महीने से ऊपर) — यह आयकर विभाग का नियम है। मकान मालिक के पास PAN न हो तो उनसे लिखित घोषणा लेकर दें।'],
+      ['रेवेन्यू स्टाम्प लगाना ज़रूरी है क्या?', 'नकद (कैश) में ₹5,000 से ज़्यादा की रसीद पर ₹1 का रेवेन्यू स्टाम्प लगाकर मकान मालिक उस पर साइन करते हैं — यह आम चलन है। UPI, बैंक ट्रांसफ़र या चेक से दिए किराये पर आमतौर पर स्टाम्प नहीं माँगा जाता। अपनी कंपनी के नियम एक बार पूछ लें।'],
+      ['नई टैक्स व्यवस्था (new regime) में HRA की छूट मिलती है?', 'नहीं। HRA की छूट सिर्फ़ पुरानी टैक्स व्यवस्था (old regime) चुनने पर मिलती है। नई व्यवस्था में रसीद देने की ज़रूरत नहीं पड़ती, फिर भी कई कंपनियाँ रिकॉर्ड के लिए माँगती हैं।'],
+      ['माता-पिता को किराया देकर HRA ले सकते हैं?', 'हाँ, अगर मकान माता-पिता के नाम है और आप सच में हर महीने किराया देते हैं (बेहतर है बैंक/UPI से)। माता-पिता को यह किराया अपनी आमदनी में दिखाना होता है। पति/पत्नी को किराया देने पर HRA आमतौर पर नहीं माना जाता।'],
+      ['क्या मेरी जानकारी कहीं जाती है?', 'नहीं। रसीद आपके फ़ोन/कंप्यूटर के ब्राउज़र में ही बनती है। भरी हुई जानकारी सिर्फ़ इसी डिवाइस में रहती है ताकि अगली बार दोबारा न भरनी पड़े — "सब मिटाएँ" से हटा सकते हैं।']],
+    moreH: 'और भी काम के', privacy: 'आपकी जानकारी आपके फ़ोन में ही रहती है' },
+  en: { brandSub: 'Free tools', title: '🧾 Rent Receipt Maker — Rent Receipt PDF for HRA', sub: 'Fill tenant, landlord, rent and months — a whole year of rent receipts in one PDF, 3 receipts per page. With landlord PAN, a revenue stamp box and signature.', trust: '🔒 Everything stays on your phone — nothing is uploaded',
+    s1: '1. Who pays rent to whom', tenant: 'Tenant name (your name)', landlord: 'Landlord name', pan: 'Landlord PAN (if any)', addr: 'Full address of the rented house',
+    s2: '2. Rent and months', rent: 'Monthly rent (₹)', mode: 'Paid by', modes: ['Cash', 'UPI', 'Bank transfer', 'Cheque'], from: 'From month', to: 'To month', day: 'Receipt date (day of each month)', lastDay: 'Last day of the month', rlang: 'Receipt language',
+    yearTotal: '{n} months · total rent ₹{t}', panWarn: '⚠️ Yearly rent is above ₹1,00,000 — for HRA most employers ask for the landlord’s PAN. If the landlord has no PAN, get a written declaration from them.',
+    s3: '3. Stamp and signature', stampL: 'Show a revenue stamp box (a ₹1 stamp is signed across on cash receipts above ₹5,000)', sign: '✍️ Photo of the landlord’s signature (optional)', signClear: '✖ Remove signature', signHelp: 'Sign on white paper with a blue/black pen and take a photo — the white part is removed automatically. Or print and get each receipt signed by hand.',
+    s4: '4. Receipts ready — PDF or print', count: '{n} receipts · {p} page(s) (A4)', dl: '⬇️ Download PDF', print: '🖨️ Print', clear: '🗑️ Clear all', needAll: 'Fill tenant, landlord, address and rent above — the receipts will appear below.', tooMany: 'At most 24 months at a time.', badRange: '"To month" must be after "From month".', making: 'Making the PDF…', done: '✅ PDF ready — downloaded.', clearQ: 'Clear everything you filled in?',
+    howH: 'How to make a rent receipt', how: ['Fill your (tenant) name, the landlord’s name and the address of the rented house.', 'Enter the monthly rent and how you paid (cash, UPI, bank, cheque).', 'Pick the months — e.g. April to March gives all 12 receipts of the financial year at once.', 'Download the PDF or print it and get each receipt signed by the landlord (with a ₹1 revenue stamp for cash above ₹5,000).', 'Submit the receipts to your employer (HR/accounts) as HRA proof.'],
+    faqH: 'Frequently asked questions', faq: [
+      ['What is a rent receipt used for?', 'Salaried tenants give rent receipts to their employer to claim the HRA (House Rent Allowance) tax exemption. The employer reduces TDS on that basis.'],
+      ['When is the landlord’s PAN required?', 'When the yearly rent is above ₹1,00,000 (about ₹8,334 a month) — this is an Income Tax Department rule. If the landlord has no PAN, give a written declaration from them.'],
+      ['Is a revenue stamp required?', 'For rent paid in cash above ₹5,000, the landlord usually signs across a ₹1 revenue stamp. For UPI, bank transfer or cheque payments a stamp is usually not asked for. Check your employer’s rules once.'],
+      ['Is HRA exempt under the new tax regime?', 'No. The HRA exemption is available only if you choose the old tax regime. Under the new regime rent receipts are not needed for tax, though some employers still collect them for records.'],
+      ['Can I pay rent to my parents and claim HRA?', 'Yes, if the house is in your parents’ name and you really pay rent every month (preferably by bank/UPI). Your parents must show this rent as their income. Rent paid to a spouse is generally not accepted for HRA.'],
+      ['Is my data sent anywhere?', 'No. The receipts are made inside your phone or computer browser. What you type stays only on this device so you need not fill it again — "Clear all" removes it.']],
+    moreH: 'More useful tools', privacy: 'Your details stay on your phone' },
+  hinglish: { brandSub: 'Free tools', title: '🧾 Rent Receipt Maker — Kiraya Rasid PDF (HRA ke liye)', sub: 'Kirayedar, makaan maalik, kiraya aur mahine bharo — poore saal ki rent receipts ek PDF mein, ek page par 3 rasid. Makaan maalik ka PAN, revenue stamp ki jagah aur sign bhi.', trust: '🔒 Sab kuchh aapke phone mein — kuchh upload nahi hota',
+    s1: '1. Kaun kisko kiraya de raha hai', tenant: 'Kirayedar ka naam (aapka naam)', landlord: 'Makaan maalik ka naam', pan: 'Makaan maalik ka PAN (agar ho)', addr: 'Kiraye ke makaan ka poora pata',
+    s2: '2. Kiraya aur mahine', rent: 'Har mahine ka kiraya (₹)', mode: 'Kiraya kaise diya', modes: ['Cash', 'UPI', 'Bank transfer', 'Cheque'], from: 'Kis mahine se', to: 'Kis mahine tak', day: 'Rasid ki tareekh (har mahine ka din)', lastDay: 'Mahine ka aakhri din', rlang: 'Rasid ki bhasha',
+    yearTotal: 'Kul {n} mahine · kul kiraya ₹{t}', panWarn: '⚠️ Saal ka kiraya ₹1,00,000 se zyada hai — HRA ke liye zyadatar companies makaan maalik ka PAN maangti hain. PAN na ho to makaan maalik se likhit declaration le lo.',
+    s3: '3. Stamp aur sign', stampL: 'Revenue stamp ka khaana dikhao (cash mein ₹5,000 se zyada ki rasid par ₹1 ka stamp laga kar sign karte hain)', sign: '✍️ Makaan maalik ke sign ki photo (agar ho)', signClear: '✖ Sign hatao', signHelp: 'Safed kaagaz par neele/kaale pen se sign karke photo lo — safed hissa apne aap hat jaata hai. Ya print karke har rasid par haath se sign karwao.',
+    s4: '4. Rasid taiyaar — PDF ya print', count: '{n} rasid · {p} page (A4)', dl: '⬇️ PDF download karo', print: '🖨️ Print karo', clear: '🗑️ Sab mitao', needAll: 'Upar kirayedar, makaan maalik, pata aur kiraya bharo — rasid neeche dikhne lagegi.', tooMany: 'Ek baar mein zyada se zyada 24 mahine.', badRange: '"Kis mahine tak" wala mahina "kis mahine se" ke baad ka hona chahiye.', making: 'PDF ban raha hai…', done: '✅ PDF taiyaar — download ho gaya.', clearQ: 'Saari bhari hui jaankari mita dein?',
+    howH: 'Rent receipt kaise banayein', how: ['Apna (kirayedar ka) naam, makaan maalik ka naam aur kiraye ke makaan ka pata bharo.', 'Har mahine ka kiraya aur dene ka tareeka (cash, UPI, bank, cheque) chuno.', 'Mahine chuno — jaise April se March tak, to poore financial year ki 12 rasid ek saath banengi.', 'PDF download ya print karo, makaan maalik se har rasid par sign karwao (cash mein ₹5,000 se zyada ho to ₹1 ka revenue stamp laga kar).', 'Rasid apni company (HR/accounts) ko HRA proof ke taur par do.'],
+    faqH: 'Aksar poochhe jaane wale sawaal', faq: [
+      ['Rent receipt kis kaam aati hai?', 'Naukri karne wale kirayedar HRA (House Rent Allowance) par tax chhoot lene ke liye company ko kiraya rasid dete hain. Company inhi ke aadhaar par TDS kam kaatti hai.'],
+      ['Makaan maalik ka PAN kab zaroori hai?', 'Jab saal bhar ka kiraya ₹1,00,000 se zyada ho (yaani lagbhag ₹8,334 mahine se upar) — yeh Income Tax ka niyam hai. Makaan maalik ke paas PAN na ho to unse likhit declaration le kar do.'],
+      ['Revenue stamp lagana zaroori hai kya?', 'Cash mein ₹5,000 se zyada ki rasid par ₹1 ka revenue stamp laga kar makaan maalik us par sign karte hain — yeh aam chalan hai. UPI, bank transfer ya cheque wale kiraye par aam taur par stamp nahi maanga jaata. Apni company ka niyam ek baar pooch lo.'],
+      ['New tax regime mein HRA ki chhoot milti hai?', 'Nahi. HRA ki chhoot sirf old tax regime chunne par milti hai. New regime mein tax ke liye rasid ki zaroorat nahi, phir bhi kai companies record ke liye maangti hain.'],
+      ['Mummy-papa ko kiraya de kar HRA le sakte hain?', 'Haan, agar makaan mummy-papa ke naam hai aur aap sach mein har mahine kiraya dete ho (behtar hai bank/UPI se). Unhe yeh kiraya apni income mein dikhana hota hai. Pati/patni ko diya kiraya HRA ke liye aam taur par nahi maana jaata.'],
+      ['Kya meri jaankari kahin jaati hai?', 'Nahi. Rasid aapke phone/computer ke browser mein hi banti hai. Bhari hui jaankari sirf isi device mein rehti hai taaki agli baar dobara na bharni pade — "Sab mitao" se hata sakte ho.']],
+    moreH: 'Aur bhi kaam ke', privacy: 'Aapki jaankari aapke phone mein hi rehti hai' },
+  bn: { brandSub: 'ফ্রি টুলস', title: '🧾 রেন্ট রসিদ মেকার — বাড়িভাড়ার রসিদ PDF (HRA-র জন্য)', sub: 'ভাড়াটে, বাড়িওয়ালা, ভাড়া আর মাস লিখুন — সারা বছরের ভাড়ার রসিদ এক PDF-এ, এক পাতায় ৩টি। বাড়িওয়ালার PAN, রেভিনিউ স্ট্যাম্পের ঘর আর সই সহ।', trust: '🔒 সব কিছু আপনার ফোনেই — কিছুই আপলোড হয় না',
+    s1: '১. কে কাকে ভাড়া দিচ্ছেন', tenant: 'ভাড়াটের নাম (আপনার নাম)', landlord: 'বাড়িওয়ালার নাম', pan: 'বাড়িওয়ালার PAN (থাকলে)', addr: 'ভাড়া বাড়ির পুরো ঠিকানা',
+    s2: '২. ভাড়া আর মাস', rent: 'মাসিক ভাড়া (₹)', mode: 'কীভাবে দিয়েছেন', modes: ['নগদ', 'UPI', 'ব্যাংক ট্রান্সফার', 'চেক'], from: 'কোন মাস থেকে', to: 'কোন মাস পর্যন্ত', day: 'রসিদের তারিখ (প্রতি মাসের দিন)', lastDay: 'মাসের শেষ দিন', rlang: 'রসিদের ভাষা',
+    yearTotal: 'মোট {n} মাস · মোট ভাড়া ₹{t}', panWarn: '⚠️ বছরের ভাড়া ₹১,০০,০০০-এর বেশি — HRA-র জন্য বেশিরভাগ অফিস বাড়িওয়ালার PAN চায়। PAN না থাকলে বাড়িওয়ালার লিখিত ঘোষণা (declaration) নিন।',
+    s3: '৩. স্ট্যাম্প আর সই', stampL: 'রেভিনিউ স্ট্যাম্পের ঘর দেখান (নগদে ₹৫,০০০-এর বেশি রসিদে ₹১-এর স্ট্যাম্পের ওপর সই করা হয়)', sign: '✍️ বাড়িওয়ালার সইয়ের ছবি (থাকলে)', signClear: '✖ সই সরান', signHelp: 'সাদা কাগজে নীল/কালো কলমে সই করে ছবি তুলুন — সাদা অংশ নিজে থেকেই সরে যায়। অথবা প্রিন্ট করে প্রতিটি রসিদে হাতে সই করান।',
+    s4: '৪. রসিদ তৈরি — PDF বা প্রিন্ট', count: '{n}টি রসিদ · {p} পাতা (A4)', dl: '⬇️ PDF ডাউনলোড', print: '🖨️ প্রিন্ট', clear: '🗑️ সব মুছুন', needAll: 'ওপরে ভাড়াটে, বাড়িওয়ালা, ঠিকানা আর ভাড়া লিখুন — নিচে রসিদ দেখা যাবে।', tooMany: 'একবারে সর্বোচ্চ ২৪ মাস।', badRange: '"কোন মাস পর্যন্ত" মাসটি "কোন মাস থেকে"-র পরে হতে হবে।', making: 'PDF তৈরি হচ্ছে…', done: '✅ PDF তৈরি — ডাউনলোড হয়েছে।', clearQ: 'লেখা সব তথ্য মুছে দেবেন?',
+    howH: 'রেন্ট রসিদ কীভাবে বানাবেন', how: ['আপনার (ভাড়াটের) নাম, বাড়িওয়ালার নাম আর ভাড়া বাড়ির ঠিকানা লিখুন।', 'মাসিক ভাড়া আর কীভাবে দিয়েছেন (নগদ, UPI, ব্যাংক, চেক) বেছে নিন।', 'মাস বেছে নিন — যেমন এপ্রিল থেকে মার্চ, তাহলে পুরো অর্থবছরের ১২টি রসিদ একসাথে।', 'PDF ডাউনলোড বা প্রিন্ট করে প্রতিটি রসিদে বাড়িওয়ালার সই নিন (নগদে ₹৫,০০০-এর বেশি হলে ₹১-এর রেভিনিউ স্ট্যাম্প লাগিয়ে)।', 'রসিদগুলো অফিসে (HR/অ্যাকাউন্টস) HRA-র প্রমাণ হিসেবে দিন।'],
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন', faq: [
+      ['রেন্ট রসিদ কী কাজে লাগে?', 'চাকরিজীবী ভাড়াটেরা HRA (House Rent Allowance)-তে করছাড় পেতে অফিসে ভাড়ার রসিদ জমা দেন। অফিস সেই অনুযায়ী TDS কম কাটে।'],
+      ['বাড়িওয়ালার PAN কখন লাগে?', 'যখন বছরের ভাড়া ₹১,০০,০০০-এর বেশি (মানে মাসে প্রায় ₹৮,৩৩৪-এর ওপরে) — এটা আয়কর দপ্তরের নিয়ম। বাড়িওয়ালার PAN না থাকলে তাঁর লিখিত ঘোষণা দিন।'],
+      ['রেভিনিউ স্ট্যাম্প কি লাগবেই?', 'নগদে ₹৫,০০০-এর বেশি ভাড়ার রসিদে বাড়িওয়ালা সাধারণত ₹১-এর রেভিনিউ স্ট্যাম্পের ওপর সই করেন। UPI, ব্যাংক ট্রান্সফার বা চেকে দেওয়া ভাড়ায় সাধারণত স্ট্যাম্প চাওয়া হয় না। অফিসের নিয়ম একবার জেনে নিন।'],
+      ['নতুন কর ব্যবস্থায় (new regime) HRA-র ছাড় আছে?', 'না। HRA-র ছাড় শুধু পুরনো কর ব্যবস্থা (old regime) বাছলে পাওয়া যায়। নতুন ব্যবস্থায় করের জন্য রসিদ লাগে না, তবু কিছু অফিস রেকর্ডের জন্য চায়।'],
+      ['বাবা-মাকে ভাড়া দিয়ে HRA নেওয়া যায়?', 'হ্যাঁ, যদি বাড়ি বাবা-মায়ের নামে হয় আর আপনি সত্যিই প্রতি মাসে ভাড়া দেন (ভালো হয় ব্যাংক/UPI-তে)। বাবা-মাকে এই ভাড়া নিজেদের আয়ে দেখাতে হয়। স্বামী/স্ত্রীকে দেওয়া ভাড়া সাধারণত HRA-তে ধরা হয় না।'],
+      ['আমার তথ্য কি কোথাও যায়?', 'না। রসিদ আপনার ফোন/কম্পিউটারের ব্রাউজারেই তৈরি হয়। লেখা তথ্য শুধু এই ডিভাইসে থাকে যাতে পরের বার আবার লিখতে না হয় — "সব মুছুন" দিয়ে মুছতে পারেন।']],
+    moreH: 'আরও কাজের টুলস', privacy: 'আপনার তথ্য আপনার ফোনেই থাকে' },
+};
+
+// ---------- receipt text (English or Hindi) ----------
+const RT = {
+  en: { title: 'RENT RECEIPT', no: 'Receipt No.', date: 'Date', modes: ['cash', 'UPI', 'bank transfer', 'cheque'],
+    body: (d) => `Received with thanks from ${d.tenant} the sum of ₹ ${d.amt} (${d.words}) by ${d.mode} towards the rent of the property at ${d.addr} for the month of ${d.month}.`,
+    landlord: 'Landlord', pan: 'PAN', sign: 'Signature of landlord', stamp: ['Revenue', 'Stamp'],
+    months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] },
+  hi: { title: 'किराया रसीद', no: 'रसीद सं.', date: 'दिनांक', modes: ['नकद', 'UPI', 'बैंक ट्रांसफ़र', 'चेक'],
+    body: (d) => `मैंने ${d.tenant} से ${d.month} महीने का किराया ₹ ${d.amt} (${d.words}) ${d.mode} द्वारा धन्यवाद सहित प्राप्त किया। किराये के मकान का पता: ${d.addr}।`,
+    landlord: 'मकान मालिक', pan: 'PAN', sign: 'मकान मालिक के हस्ताक्षर', stamp: ['रेवेन्यू', 'स्टाम्प'],
+    months: ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'] },
+};
+// Amount in words, Indian system (lakh, crore)
+const EN1 = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+const EN10 = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+const HI99 = ('एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन तिरपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उन्यासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी नब्बे इक्यानबे बानबे तिरानबे चौरानबे पचानबे छियानबे सत्तानबे अट्ठानबे निन्यानबे').split(' ');
+const en99 = (n) => (n < 20 ? EN1[n] : EN10[Math.floor(n / 10)] + (n % 10 ? '-' + EN1[n % 10] : ''));
+const words = (n, lg) => {
+  n = Math.round(n); if (!n) return lg === 'hi' ? 'शून्य' : 'Zero';
+  const w99 = lg === 'hi' ? (x) => HI99[x - 1] : en99;
+  const U = lg === 'hi' ? ['करोड़', 'लाख', 'हज़ार', 'सौ'] : ['Crore', 'Lakh', 'Thousand', 'Hundred'];
+  const cr = Math.floor(n / 1e7), parts = [];
+  if (cr) parts.push(`${cr > 99 ? words(cr, lg).replace(lg === 'hi' ? / रुपये मात्र$/ : /^Rupees | Only$/g, '') : w99(cr)} ${U[0]}`);
+  [[Math.floor(n / 1e5) % 100, U[1]], [Math.floor(n / 1e3) % 100, U[2]], [Math.floor(n / 100) % 10, U[3]]].forEach(([v, u]) => { if (v) parts.push(`${w99(v)} ${u}`); });
+  if (n % 100) parts.push(w99(n % 100));
+  return lg === 'hi' ? `${parts.join(' ')} रुपये मात्र` : `Rupees ${parts.join(' ')} Only`;
+};
+
+// ---------- helpers ----------
+const $ = (id) => document.getElementById(id);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private */ } }, del: (k) => { try { localStorage.removeItem(k); } catch (e) { /* private */ } } };
+const LANGS = ['hi', 'en', 'hinglish', 'bn'];
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const n = (navigator.language || 'hi').toLowerCase(); return n.startsWith('bn') ? 'bn' : n.startsWith('en') ? 'en' : 'hi'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('rr-lang')) ? store.get('rr-lang') : deviceLang();
+const t = (k) => (I18N[lang] || I18N.hi)[k];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+const inr = (n) => Math.round(n).toLocaleString('en-IN');
+const loadJs = (src) => new Promise((ok, bad) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); });
+let libP = null;
+const pdflib = () => libP || (libP = loadJs('/tools/pdf-merge/lib/pdf-lib.min.js').then(() => window.PDFLib));
+
+// ---------- form state ----------
+const FIELDS = ['tenant', 'landlord', 'pan', 'addr', 'rent', 'mode', 'from', 'to', 'day', 'rlang'];
+const KEY = 'ng-rent-receipt-v1';
+const today = new Date();
+const fyStart = today.getMonth() >= 3 ? today.getFullYear() : today.getFullYear() - 1;
+const DEF = { mode: '1', from: `${fyStart}-04`, to: `${fyStart + 1}-03`, day: '1', rlang: 'en' };
+let sign = null; // HTMLImageElement of the landlord's signature
+let stampTouched = false;
+
+const readForm = () => Object.fromEntries(FIELDS.map((f) => [f, $(f).value.trim()]));
+const save = () => { const v = readForm(); v.stamp = $('stamp').checked; v.stampTouched = stampTouched; if (sign) v.sign = sign.src; const s = JSON.stringify(v); try { localStorage.setItem(KEY, s); } catch (e) { delete v.sign; store.set(KEY, JSON.stringify(v)); } };
+const months = (from, to) => {
+  const [fy, fm] = from.split('-').map(Number), [ty, tm] = to.split('-').map(Number);
+  if (!fy || !ty) return [];
+  const n = (ty - fy) * 12 + (tm - fm) + 1; if (n < 1) return null; if (n > 24) return 'many';
+  return Array.from({ length: n }, (_, i) => { const m = fm - 1 + i; return { y: fy + Math.floor(m / 12), m: m % 12 }; });
+};
+
+// ---------- drawing ----------
+const W = 1240, H = 1754, PER = 3, SLOT = H / PER;
+const FONT = '"Inter", "Noto Sans Devanagari", system-ui, sans-serif';
+const wrap = (g, text, maxW) => { const out = []; let line = ''; text.split(' ').forEach((w) => { const tryL = line ? `${line} ${w}` : w; if (g.measureText(tryL).width > maxW && line) { out.push(line); line = w; } else line = tryL; }); if (line) out.push(line); return out; };
+const fitText = (g, text, maxW, size, weight = 600) => { let s = size; do { g.font = `${weight} ${s}px ${FONT}`; s -= 1; } while (g.measureText(text).width > maxW && s > 14); return text; };
+
+function drawReceipt(g, top, d, no) {
+  const R = RT[d.rlang], x = 60, y = top + 28, w = W - 120, h = SLOT - 56;
+  g.strokeStyle = '#2b6cb0'; g.lineWidth = 3; g.beginPath(); g.roundRect(x, y, w, h, 18); g.stroke();
+  g.fillStyle = '#eaf2fb'; g.beginPath(); g.roundRect(x + 2, y + 2, w - 4, 78, [16, 16, 0, 0]); g.fill();
+  g.fillStyle = '#14243a'; g.textBaseline = 'middle';
+  g.font = `800 40px ${FONT}`; g.textAlign = 'center'; g.fillText(R.title, W / 2, y + 42);
+  g.font = `600 24px ${FONT}`; g.textAlign = 'left'; g.fillText(`${R.no} ${no}`, x + 24, y + 42);
+  g.textAlign = 'right'; g.fillText(`${R.date}: ${d.date}`, x + w - 24, y + 42);
+  // body
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  let size = 30, lines;
+  do { g.font = `400 ${size}px ${FONT}`; lines = wrap(g, R.body(d), w - 60); size -= 1; } while (lines.length * size * 1.5 > 250 && size > 18);
+  const lh = (size + 1) * 1.5;
+  lines.forEach((ln, i) => g.fillText(ln, x + 30, y + 130 + i * lh));
+  // landlord block
+  const by = y + h - 112;
+  g.font = `600 25px ${FONT}`; fitText(g, `${R.landlord}: ${d.landlord}`, 560, 25); g.fillText(`${R.landlord}: ${d.landlord}`, x + 30, by + 30);
+  if (d.pan) { g.font = `600 25px ${FONT}`; g.fillText(`${R.pan}: ${d.pan}`, x + 30, by + 70); }
+  // revenue stamp box
+  const sx = x + w - 470;
+  if (d.stamp) {
+    g.save(); g.setLineDash([8, 6]); g.strokeStyle = '#7a8aa0'; g.lineWidth = 2; g.strokeRect(sx, by - 30, 110, 120); g.restore();
+    g.fillStyle = '#7a8aa0'; g.font = `600 18px ${FONT}`; g.textAlign = 'center'; g.fillText(R.stamp[0], sx + 55, by + 22); g.fillText(R.stamp[1], sx + 55, by + 46); g.fillStyle = '#14243a';
+  }
+  // signature
+  const lx1 = x + w - 330, lx2 = x + w - 30, ly = by + 62;
+  if (sign) {
+    const bw = lx2 - lx1, bh = 88, r = Math.min(bw / sign.naturalWidth, bh / sign.naturalHeight);
+    const iw = sign.naturalWidth * r, ih = sign.naturalHeight * r;
+    g.save(); g.globalCompositeOperation = 'multiply'; g.drawImage(sign, lx1 + (bw - iw) / 2, ly - ih - 4, iw, ih); g.restore();
+  }
+  g.strokeStyle = '#14243a'; g.lineWidth = 2; g.beginPath(); g.moveTo(lx1, ly); g.lineTo(lx2, ly); g.stroke();
+  g.font = `600 22px ${FONT}`; g.textAlign = 'center'; g.fillText(R.sign, (lx1 + lx2) / 2, ly + 32); g.textAlign = 'left';
+}
+
+function drawPage(c, list, startNo) {
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  list.forEach((d, i) => drawReceipt(g, i * SLOT, d, startNo + i));
+  g.save(); g.setLineDash([10, 10]); g.strokeStyle = '#b8c4d4'; g.lineWidth = 2;
+  for (let i = 1; i < list.length; i += 1) { g.beginPath(); g.moveTo(20, i * SLOT); g.lineTo(W - 20, i * SLOT); g.stroke(); g.fillStyle = '#b8c4d4'; g.font = `400 26px ${FONT}`; g.fillText('✂', 24, i * SLOT - 6); }
+  g.restore();
+}
+
+let receipts = [];
+const build = () => {
+  const v = readForm(), msgEl = $('msg'), rent = Number(v.rent);
+  msgEl.textContent = '';
+  const ms = months(v.from, v.to);
+  $('panWarn').hidden = !(rent > 0 && Array.isArray(ms) && rent * 12 > 100000 && !v.pan);
+  $('panWarn').textContent = t('panWarn');
+  if (!$('stamp').dataset.init && !stampTouched) $('stamp').checked = v.mode === '0' && rent > 5000;
+  if (ms === null) { receipts = []; $('count').textContent = t('badRange'); $('pages').innerHTML = ''; $('yearTotal').textContent = ''; return; }
+  if (ms === 'many') { receipts = []; $('count').textContent = t('tooMany'); $('pages').innerHTML = ''; $('yearTotal').textContent = ''; return; }
+  $('yearTotal').textContent = rent > 0 && ms.length ? fill(t('yearTotal'), { n: ms.length, t: inr(rent * ms.length) }) : '';
+  if (!v.tenant || !v.landlord || !v.addr || !(rent > 0) || !ms.length) { receipts = []; $('count').textContent = t('needAll'); $('pages').innerHTML = ''; return; }
+  const R = RT[v.rlang] || RT.en;
+  receipts = ms.map(({ y, m }) => {
+    const last = new Date(y, m + 1, 0).getDate(), dd = v.day === 'last' ? last : Math.min(Number(v.day) || 1, last);
+    return { rlang: v.rlang, tenant: v.tenant, landlord: v.landlord, pan: v.pan.toUpperCase(), addr: v.addr, amt: inr(rent), words: words(rent, v.rlang), mode: R.modes[Number(v.mode)] || R.modes[0], month: `${R.months[m]} ${y}`, date: `${String(dd).padStart(2, '0')}/${String(m + 1).padStart(2, '0')}/${y}`, stamp: $('stamp').checked };
+  });
+  const pages = Math.ceil(receipts.length / PER);
+  $('count').textContent = fill(t('count'), { n: receipts.length, p: pages });
+  const box = $('pages'); box.innerHTML = '';
+  for (let p = 0; p < pages; p += 1) { const c = document.createElement('canvas'); c.width = W; c.height = H; drawPage(c, receipts.slice(p * PER, p * PER + PER), p * PER + 1); box.appendChild(c); }
+};
+let timer = 0;
+const rebuild = () => { clearTimeout(timer); timer = setTimeout(() => { (document.fonts ? document.fonts.ready : Promise.resolve()).then(build); save(); }, 150); };
+
+async function makePdf() {
+  const { PDFDocument } = await pdflib(), pdf = await PDFDocument.create(), MM = 72 / 25.4;
+  for (let p = 0; p * PER < receipts.length; p += 1) {
+    const c = document.createElement('canvas'); c.width = W; c.height = H; drawPage(c, receipts.slice(p * PER, p * PER + PER), p * PER + 1);
+    const jpg = await pdf.embedJpg(await (await fetch(c.toDataURL('image/jpeg', 0.92))).arrayBuffer());
+    pdf.addPage([210 * MM, 297 * MM]).drawImage(jpg, { x: 0, y: 0, width: 210 * MM, height: 297 * MM });
+  }
+  return new Blob([await pdf.save()], { type: 'application/pdf' });
+}
+const fileName = () => { const v = readForm(); return `rent-receipt-${(v.tenant || 'tenant').replace(/[^\wऀ-ॿ]+/g, '-').toLowerCase()}-${v.from}-to-${v.to}.pdf`; };
+$('dlPdf').addEventListener('click', async () => {
+  if (!receipts.length) { $('msg').textContent = t('needAll'); return; }
+  $('msg').textContent = t('making'); const blob = await makePdf();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  $('msg').textContent = t('done');
+});
+$('printBtn').addEventListener('click', async () => {
+  if (!receipts.length) { $('msg').textContent = t('needAll'); return; }
+  const w = window.open('', '_blank'); const u = URL.createObjectURL(await makePdf()); if (w) w.location.href = u; else location.href = u;
+});
+$('clearAll').addEventListener('click', () => {
+  if (!confirm(t('clearQ'))) return;
+  store.del(KEY); FIELDS.forEach((f) => { $(f).value = DEF[f] || ''; }); sign = null; $('signClear').hidden = true; $('signFile').value = ''; stampTouched = false; build();
+});
+$('stamp').addEventListener('change', () => { stampTouched = true; rebuild(); });
+$('signFile').addEventListener('change', (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image(); img.onload = () => {
+    // shrink the photo so it fits in localStorage and the PDF stays small
+    const r = Math.min(1, 600 / img.naturalWidth), c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * r); c.height = Math.round(img.naturalHeight * r);
+    const g = c.getContext('2d'); g.drawImage(img, 0, 0, c.width, c.height);
+    const d = g.getImageData(0, 0, c.width, c.height), px = d.data; // light paper → white, ink darker
+    for (let i = 0; i < px.length; i += 4) { const l = (px[i] + px[i + 1] + px[i + 2]) / 3; if (l > 150) { px[i] = px[i + 1] = px[i + 2] = 255; } else { px[i] *= 0.6; px[i + 1] *= 0.6; px[i + 2] *= 0.8; } }
+    g.putImageData(d, 0, 0);
+    const s = new Image(); s.onload = () => { sign = s; $('signClear').hidden = false; rebuild(); }; s.src = c.toDataURL('image/jpeg', 0.85);
+    URL.revokeObjectURL(img.src);
+  };
+  img.src = URL.createObjectURL(f);
+});
+$('signClear').addEventListener('click', () => { sign = null; $('signFile').value = ''; $('signClear').hidden = true; rebuild(); });
+FIELDS.forEach((f) => $(f).addEventListener(f === 'pan' ? 'input' : ($(f).tagName === 'SELECT' || $(f).type === 'month' ? 'change' : 'input'), rebuild));
+
+// ---------- language ----------
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'hi-Latn' : lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('langSel').value = lang;
+  const mode = $('mode').value || DEF.mode; $('mode').innerHTML = t('modes').map((n, i) => `<option value="${i}">${esc(n)}</option>`).join(''); $('mode').value = mode;
+  const day = $('day').value || DEF.day; $('day').innerHTML = [...Array.from({ length: 28 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`), `<option value="last">${esc(t('lastDay'))}</option>`].join(''); $('day').value = day;
+  $('how').innerHTML = t('how').map((x) => `<li>${esc(x)}</li>`).join('');
+  $('faq').innerHTML = t('faq').map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  $('faq-ld').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  const L = lang === 'hi' ? '' : `/${lang}`;
+  const more = [['/tools/salary-slip/?lang=' + lang, '💼 Salary slip'], [`${L}/calculator/income-tax/`, '🧾 Income tax'], [`${L}/calculator/salary/`, '💰 In-hand salary'], [`${L}/application/`, '✉️ Application'], ['/tools/pan-card-print/?lang=' + lang, '🪪 PAN print'], ['/tools/jpg-to-pdf/?lang=' + lang, '🖼️ JPG → PDF']];
+  $('more').innerHTML = more.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('');
+  build();
+};
+$('langSel').addEventListener('change', () => { lang = $('langSel').value; store.set('rr-lang', lang); applyLang(); });
+
+// restore saved form
+(() => {
+  let sv = null; try { sv = JSON.parse(store.get(KEY) || 'null'); } catch (e) { sv = null; }
+  applyLang();
+  FIELDS.forEach((f) => { $(f).value = (sv && sv[f]) || DEF[f] || ''; });
+  if (!sv || !sv.rlang) $('rlang').value = lang === 'hi' ? 'hi' : 'en';
+  if (sv && sv.stampTouched) { stampTouched = true; $('stamp').checked = !!sv.stamp; }
+  if (sv && sv.sign) { const s = new Image(); s.onload = () => { sign = s; $('signClear').hidden = false; build(); }; s.src = sv.sign; }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(build);
+})();
+</script>
+<nav class="ng-more-tools" aria-label="More free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 और फ़्री टूल्स · More free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 Land Unit Converter</a><a href="/tools/jaadui-slate/" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ Magic Slate</a><a href="/tools/qr-maker/" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR Code Maker</a><a href="/tools/stylish-name/" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/salary-slip/" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">💼 Salary Slip Maker</a><a href="/tools/marriage-biodata/" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">💍 Marriage Biodata Maker</a><a href="/tools/passport-photo/" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🪪 Passport Size Photo Maker</a><a href="/tools/doc-scanner/" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Document Scanner → PDF</a><a href="/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">सारे टूल्स →</a></div></nav>
+<div class="ngc ngc-bottom" data-ngc="hi"><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>त्योहारों की जानकारी, शुभकामनाएँ और छोटे काम के ऐप्स।</p></div>
+<nav aria-label="टूल्स"><h4>टूल्स</h4><a href="/tools/card-print/">कार्ड प्रिंट (आधार, PAN)</a><a href="/tools/image-compress/">फ़ोटो KB कम करें</a><a href="/tools/pdf-compress/">PDF छोटा करें</a><a href="/tools/passport-photo/">पासपोर्ट फ़ोटो</a><a href="/calculator/">कैलकुलेटर</a><a href="/mausam/">आज का मौसम</a><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a><a href="/creator-guide/">क्रिएटर गाइड</a><a href="/sarkari-guide/">सरकारी गाइड</a><a href="/tools/">सभी टूल्स →</a></nav><nav aria-label="पढ़ाई"><h4>पढ़ाई</h4><a href="/nibandh/">निबंध</a><a href="/tools/jaadui-slate/">जादुई स्लेट</a><a href="/speech/">भाषण</a><a href="/kahani/">कहानियाँ</a><a href="/kids/">बच्चों की पढ़ाई</a><a href="/nuskhe/">घरेलू नुस्खे</a><a href="/surya-namaskar/">सूर्य नमस्कार</a><a href="/pranayam/">प्राणायाम</a></nav><nav aria-label="त्योहार"><h4>त्योहार</h4><a href="/festivals/">सभी त्योहार</a><a href="/calendar/2027/">कैलेंडर 2027</a><a href="/wishes/">शुभकामनाएँ</a><a href="/wish-card/">बधाई कार्ड</a><a href="/aaj/">आज का दिन</a><a href="/ekadashi/">एकादशी कब है</a><a href="/purnima/">पूर्णिमा / अमावस्या</a></nav><nav aria-label="खेल और ऐप"><h4>खेल और ऐप</h4><a href="/games/">ऑनलाइन गेम्स</a><a href="https://desi-games.nextgrade.in/">देसी गेम्स ऐप</a><a href="/apps/">ऐप्स</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/about/">हमारे बारे में</a><a href="/contact/">संपर्क करें</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="en" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Indian festivals, wishes and small useful apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Compress photo to KB</a><a href="/tools/pdf-compress/">Compress PDF</a><a href="/tools/passport-photo/">Passport photo</a><a href="/en/calculator/">Calculators</a><a href="/en/mausam/">Weather today</a><a href="/en/ghoomne-ki-jagah/">Places to visit</a><a href="/en/creator-guide/">Creator guide</a><a href="/en/sarkari-guide/">Government guides</a><a href="/en/tools/">All tools →</a></nav><nav aria-label="Learning"><h4>Learning</h4><a href="/en/nibandh/">Essays</a><a href="/tools/jaadui-slate/">Magic Slate</a><a href="/en/speech/">Speeches</a><a href="/en/kahani/">Stories</a><a href="/en/kids/">Kids learning</a><a href="/en/nuskhe/">Home remedies</a><a href="/en/surya-namaskar/">Surya Namaskar</a><a href="/en/pranayam/">Pranayama</a></nav><nav aria-label="Festivals"><h4>Festivals</h4><a href="/en/festivals/">All festivals</a><a href="/en/calendar/2027/">Calendar 2027</a><a href="/en/wishes/">Wishes</a><a href="/en/wish-card/">Wish card</a><a href="/en/aaj/">Today</a><a href="/en/ekadashi/">Ekadashi dates</a><a href="/en/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games and apps"><h4>Games and apps</h4><a href="/en/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="/en/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/en/about/">About NextGrade</a><a href="/en/contact/">Contact us</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="hinglish" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/hinglish/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Tyoharon ki jaankari, wishes aur chhote kaam ke apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Photo KB kam karo</a><a href="/tools/pdf-compress/">PDF chhota karo</a><a href="/tools/passport-photo/">Passport photo</a><a href="/hinglish/calculator/">Calculators</a><a href="/hinglish/mausam/">Aaj ka mausam</a><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a><a href="/hinglish/creator-guide/">Creator guide</a><a href="/hinglish/sarkari-guide/">Sarkari guide</a><a href="/hinglish/tools/">Sabhi tools →</a></nav><nav aria-label="Padhai"><h4>Padhai</h4><a href="/hinglish/nibandh/">Nibandh</a><a href="/tools/jaadui-slate/">Jaadui Slate</a><a href="/hinglish/speech/">Bhashan</a><a href="/hinglish/kahani/">Kahaniyan</a><a href="/hinglish/kids/">Bachchon ki padhai</a><a href="/hinglish/nuskhe/">Gharelu nuskhe</a><a href="/hinglish/surya-namaskar/">Surya Namaskar</a><a href="/hinglish/pranayam/">Pranayam</a></nav><nav aria-label="Tyohaar"><h4>Tyohaar</h4><a href="/hinglish/festivals/">Sabhi tyohaar</a><a href="/hinglish/calendar/2027/">Calendar 2027</a><a href="/hinglish/wishes/">Wishes</a><a href="/hinglish/wish-card/">Wish card</a><a href="/hinglish/aaj/">Aaj ka din</a><a href="/hinglish/ekadashi/">Ekadashi kab hai</a><a href="/hinglish/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games aur apps"><h4>Games aur apps</h4><a href="/hinglish/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="/hinglish/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/hinglish/about/">NextGrade ke baare mein</a><a href="/hinglish/contact/">Sampark karein</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="bn" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/bn/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>উৎসবের কথা, শুভেচ্ছা আর ছোট কাজের অ্যাপ।</p></div>
+<nav aria-label="টুলস"><h4>টুলস</h4><a href="/tools/card-print/">কার্ড প্রিন্ট (আধার, PAN)</a><a href="/tools/image-compress/">ছবি KB কম</a><a href="/tools/pdf-compress/">PDF ছোট করুন</a><a href="/tools/passport-photo/">পাসপোর্ট ছবি</a><a href="/bn/calculator/">ক্যালকুলেটর</a><a href="/bn/mausam/">আজকের আবহাওয়া</a><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a><a href="/bn/creator-guide/">ক্রিয়েটর গাইড</a><a href="/bn/sarkari-guide/">সরকারি গাইড</a><a href="/bn/tools/">সব টুলস →</a></nav><nav aria-label="পড়াশোনা"><h4>পড়াশোনা</h4><a href="/bn/nibandh/">রচনা</a><a href="/tools/jaadui-slate/">জাদু স্লেট</a><a href="/bn/speech/">বক্তৃতা</a><a href="/bn/kahani/">গল্প</a><a href="/bn/kids/">ছোটদের পড়া</a><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a><a href="/bn/pranayam/">প্রাণায়াম</a></nav><nav aria-label="উৎসব"><h4>উৎসব</h4><a href="/bn/festivals/">সব উৎসব</a><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a><a href="/bn/wishes/">শুভেচ্ছা</a><a href="/bn/wish-card/">শুভেচ্ছা কার্ড</a><a href="/bn/aaj/">আজকের দিন</a><a href="/bn/ekadashi/">একাদশী কবে</a><a href="/bn/purnima/">পূর্ণিমা / অমাবস্যা</a></nav><nav aria-label="গেম আর অ্যাপ"><h4>গেম আর অ্যাপ</h4><a href="/bn/games/">অনলাইন গেম</a><a href="https://desi-games.nextgrade.in/">দেশি গেমস অ্যাপ</a><a href="/bn/apps/">অ্যাপ</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/bn/about/">আমাদের কথা</a><a href="/bn/contact/">যোগাযোগ</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div>
+<script>(function(){var G={"hi":"hi","en":"en","hinglish":"hinglish","bn":"bn"};function cur(){var q=new URLSearchParams(location.search).get('lang'),h=(document.documentElement.lang||'hi').toLowerCase();if(h==='hi-latn'||q==='hinglish')return 'hinglish';if(h.indexOf('bn')===0)return 'bn';if(h.indexOf('en')===0)return 'en';if(h.indexOf('hi')===0)return 'hi';return G[q]?q:'hi';}
+function apply(){var L=cur();document.querySelectorAll('[data-ngc]').forEach(function(d){d.hidden=d.getAttribute('data-ngc')!==L;});}
+apply();new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});var sec=location.pathname.split('/')[1];document.querySelectorAll('.ngc .nav-group').forEach(function(g){if(g.querySelector('a[href$="/'+sec+'/"]'))g.querySelector('summary').setAttribute('aria-current','page');});
+document.querySelectorAll('.ngc .lang-menu a[hreflang]').forEach(function(a){var code={hi:'hi',en:'en','hi-Latn':'hinglish',bn:'bn'}[a.getAttribute('hreflang')];if(!code)return;a.addEventListener('click',function(e){e.preventDefault();var u=new URL(location.href);u.searchParams.set('lang',G[code]||code);location.href=u.toString();});});
+document.querySelectorAll('.ngc .menu-btn').forEach(function(b){var box=b.closest('.ngc');b.addEventListener('click',function(e){e.stopPropagation();var o=!box.classList.contains('menu-open');box.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',String(o));b.textContent=o?'✕':'☰';});});
+document.addEventListener('click',function(e){document.querySelectorAll('.ngc details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});document.querySelectorAll('.ngc.menu-open').forEach(function(box){if(!e.target.closest('.nav')){box.classList.remove('menu-open');var b=box.querySelector('.menu-btn');if(b){b.textContent='☰';b.setAttribute('aria-expanded','false');}}});});})();</script>
+</body>
+</html>
