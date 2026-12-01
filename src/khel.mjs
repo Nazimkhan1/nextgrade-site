@@ -186,8 +186,8 @@ const rules = [
       ],
     },
     en: {
-      title: 'How to Play Kanche (Marbles) — Pit and Circle Game Rules | NextGrade',
-      desc: 'Rules of kanche (marbles) as played in India: how to hold and flick a marble, the pit (gucchi) game, the circle game, who plays first and who wins.',
+      title: 'Kanche Game in English (Marbles) — How to Play, Pit and Circle Rules | NextGrade',
+      desc: 'Kanche is called marbles in English. How kanche is played in India: holding and flicking a marble, the pit (gucchi) game, the circle game, who plays first and who wins.',
       h1: '🔵 How to play Kanche (Marbles) — full rules',
       lead: 'Kanche — colourful glass marbles — is one of the oldest street games in India. There are many ways to play; here are the two most popular, the pit game and the circle game, in simple words.',
       needH: 'What you need',
@@ -213,6 +213,7 @@ const rules = [
       tipsH: 'Things to keep in mind',
       tips: ['Do not give marbles to very small children (under 3) — they may put them in their mouth.', 'Wash your hands after playing.', 'Do not play for money or anything else — play for fun.', 'Do not play with cracked or broken marbles.'],
       faq: [
+        ['What is kanche called in English?', 'Marbles. Kanche are small glass balls, and the game is called "marbles" in English. In India they are also called goli, goti, anti or banta, and the big shooting marble is often called a lakhota.'],
         ['What is the big marble used for?', 'The bigger, heavier marble is used for shooting, because it hits harder and moves the other marbles easily.'],
         ['How do we decide who plays first?', 'Everyone tosses a marble from a line towards the pit or a mark. The one whose marble stops closest plays first.'],
         ['Can I play kanche online?', 'Yes, NextGrade has a free online kanche game — pull back with your finger, let go and knock the marbles out of the circle.'],
@@ -697,8 +698,8 @@ const rules = [
   {
     slug: 'chaupar', emoji: '🐚',
     hi: {
-      title: 'चौपड़ / पचीसी कैसे खेलते हैं — कौड़ी की गिनती, दान, किले और गोटी मारने के नियम | NextGrade',
-      desc: 'चौपड़ या पचीसी खेलने के आसान नियम हिंदी में: कपड़े की क्रॉस बिसात, 6 कौड़ियों की गिनती (10 और 25 पर दान), गोटी का रास्ता, किले वाले ख़ाने, गोटी मारना और जोड़ी में खेलना।',
+      title: 'चौपड़ (चौसर / पचीसी) खेल — कैसे खेलते हैं, नियम और इतिहास | NextGrade',
+      desc: 'चौपड़ (चौसर, पचीसी) भारत का पुराना क्रॉस वाली बिसात का खेल है, लूडो इसी से बना। आसान नियम — बिसात, 6 कौड़ियाँ, चाल, गोटी मारना — इतिहास और फ़्री ऑनलाइन गेम।',
       h1: '🐚 चौपड़ / पचीसी कैसे खेलते हैं — पूरे नियम',
       lead: 'चौपड़ और पचीसी भारत का पुराना बोर्ड खेल है, जो प्लस के निशान जैसी कपड़े की बिसात पर कौड़ियों या लंबे पासों से खेला जाता है। हर खिलाड़ी अपनी गोटियों को पूरी बिसात का चक्कर लगवाकर बीच के घर (चार-कोनी) में पहुँचाता है। नीचे आसान भाषा में आम नियम हैं — हर इलाक़े में थोड़ा फ़र्क़ होता है।',
       needH: 'क्या-क्या चाहिए',
@@ -721,14 +722,15 @@ const rules = [
       tipsH: 'अच्छे खेल के लिए',
       tips: ['खेल शुरू करने से पहले स्थानीय नियम तय कर लें: दान कौन-से हैं, घर के लिए ठीक चाल चाहिए या नहीं, मारने पर एक और फेंक मिलेगी या नहीं।', 'कौड़ियाँ कपड़े या दरी पर फेंकें ताकि टूटें नहीं।', 'छोटे बच्चों को कौड़ियाँ मुँह में न डालने दें।', 'यह खेल सिर्फ़ मज़े के लिए खेलें — दाँव या पैसा नहीं।'],
       faq: [
+        ['चौपड़ का इतिहास क्या है?', 'चौपड़ भारत के सबसे पुराने बोर्ड खेलों में से है। मुग़ल बादशाह अकबर के फ़तेहपुर सीकरी में आँगन के फ़र्श पर पचीसी की बड़ी बिसात बनी है, जिस पर कहा जाता है कि लोग ख़ुद गोटी बनकर खड़े होते थे। लूडो, जो 1896 में इंग्लैंड में पेटेंट हुआ, इसी खेल का आसान रूप है।'],
         ['पचीसी में कौड़ियों से चाल कैसे गिनते हैं?', '6 कौड़ियों में जितनी का मुँह ऊपर हो, उतनी चाल (2 से 6)। 1 खुली हो तो 10, कोई न खुले तो 25। 10 और 25 दान हैं।'],
         ['चौपड़ और पचीसी में क्या फ़र्क़ है?', 'बिसात एक जैसी है। पचीसी कौड़ियों से और चौपड़ अक्सर 3 लंबे पासों से खेला जाता है। कई जगह दोनों नाम एक ही खेल के लिए बोले जाते हैं।'],
         ['किले वाले ख़ाने क्या होते हैं?', 'बिसात पर क्रॉस के निशान वाले 12 ख़ाने, जहाँ खड़ी गोटी को मारा नहीं जा सकता।'],
       ],
     },
     en: {
-      title: 'How to Play Chaupar / Pachisi — Cowrie Scores, Graces, Castles and Captures | NextGrade',
-      desc: 'Simple rules of Chaupar or Pachisi: the cross-shaped cloth board, counting 6 cowrie shells (graces on 10 and 25), the path of the pieces, castle squares, captures and playing in partners.',
+      title: 'Chaupar (Pachisi) Game — How to Play, Rules and History | NextGrade',
+      desc: 'Chaupar (Pachisi, Chausar) is India\'s old cross-board game and the parent of Ludo. Simple rules — board, 6 cowries, moves, captures — history and a free online game.',
       h1: '🐚 How to play Chaupar / Pachisi — full rules',
       lead: 'Chaupar and Pachisi are an old Indian board game played on a cross-shaped cloth board with cowrie shells or long dice. Each player races their pieces all the way round the board and back into the central home (char-koni). Here are the common rules in simple words — they vary a little from place to place.',
       needH: 'What you need',
@@ -751,14 +753,15 @@ const rules = [
       tipsH: 'For a good game',
       tips: ['Agree on the local rules before you start: which throws are graces, whether the exact number is needed to go home, and whether a capture gives another throw.', 'Throw the cowries on cloth or a mat so they do not break.', 'Keep cowries away from small children\'s mouths.', 'Play only for fun — no bets or money.'],
       faq: [
+        ['What is the history of Chaupar?', 'Chaupar is one of India\'s oldest board games. At Mughal emperor Akbar\'s Fatehpur Sikri a giant Pachisi board is laid into the courtyard floor, where people are said to have stood as the pieces. Ludo, patented in England in 1896, is a simplified form of this game.'],
         ['How do you count the cowries in Pachisi?', 'Count how many of the 6 shells land mouth up: that many squares for 2 to 6. One open shell is 10, none open is 25. 10 and 25 are graces.'],
         ['What is the difference between Chaupar and Pachisi?', 'The board is the same. Pachisi uses cowrie shells and Chaupar usually uses 3 long dice. In many places both names are used for the same game.'],
         ['What are the castle squares?', 'The 12 squares marked with a cross on the board, where a standing piece cannot be captured.'],
       ],
     },
     hinglish: {
-      title: 'Chaupar / Pachisi Kaise Khelte Hain — Kaudi ki Ginti, Daan, Kile aur Goti Maarne ke Rules | NextGrade',
-      desc: 'Chaupar ya Pachisi khelne ke aasaan rules Hinglish mein: kapde ki cross bisaat, 6 kaudiyon ki ginti (10 aur 25 pe daan), goti ka raasta, kile wale khaane, goti maarna aur jodi mein khelna.',
+      title: 'Chaupar (Chausar / Pachisi) Game — Kaise Khelte Hain, Rules aur Itihaas | NextGrade',
+      desc: 'Chaupar (Chausar, Pachisi) Bharat ka purana cross bisaat wala khel hai, Ludo isi se bana. Aasaan rules — 6 kaudiyan, chaal, goti maarna — itihaas aur online game.',
       h1: '🐚 Chaupar / Pachisi kaise khelte hain — poore rules',
       lead: 'Chaupar aur Pachisi Bharat ka purana board khel hai, jo plus ke nishaan jaisi kapde ki bisaat par kaudiyon ya lambe paason se khela jaata hai. Har khiladi apni goti ko poori bisaat ka chakkar lagwa ke beech ke ghar (char-koni) mein pahunchata hai. Neeche aasaan bhasha mein aam rules hain — har ilaake mein thoda farq hota hai.',
       needH: 'Kya-kya chahiye',
@@ -781,14 +784,15 @@ const rules = [
       tipsH: 'Achhe khel ke liye',
       tips: ['Khel shuru karne se pehle local rules tay kar lo: daan kaunse hain, ghar ke liye theek chaal chahiye ya nahi, maarne par ek aur phenk milegi ya nahi.', 'Kaudiyan kapde ya dari par phenko taaki tootein nahi.', 'Chhote bachchon ko kaudiyan munh mein na daalne do.', 'Yeh khel sirf mazze ke liye khelo — daav ya paisa nahi.'],
       faq: [
+        ['Chaupar ka itihaas kya hai?', 'Chaupar Bharat ke sabse purane board khelon mein se hai. Mughal badshah Akbar ke Fatehpur Sikri mein aangan ke farsh par Pachisi ki badi bisaat bani hai, jis par kaha jaata hai ki log khud goti bankar khade hote the. Ludo, jo 1896 mein England mein patent hua, isi khel ka aasaan roop hai.'],
         ['Pachisi mein kaudiyon se chaal kaise ginte hain?', '6 kaudiyon mein jitni ka munh upar ho, utni chaal (2 se 6). 1 khuli ho to 10, koi na khule to 25. 10 aur 25 daan hain.'],
         ['Chaupar aur Pachisi mein kya farq hai?', 'Bisaat ek jaisi hai. Pachisi kaudiyon se aur Chaupar aksar 3 lambe paason se khela jaata hai. Kai jagah dono naam ek hi khel ke liye bole jaate hain.'],
         ['Kile wale khaane kya hote hain?', 'Bisaat par cross ke nishaan wale 12 khaane, jahan khadi goti ko maara nahi jaa sakta.'],
       ],
     },
     bn: {
-      title: 'চৌপড় / পঁচিশি (পাশা) খেলার নিয়ম — কড়ির হিসেব, দান, কেল্লা আর ঘুঁটি কাটা | NextGrade',
-      desc: 'চৌপড় বা পঁচিশি খেলার সহজ নিয়ম বাংলায়: কাপড়ের যোগচিহ্ন-ছক, ৬টা কড়ির হিসেব (১০ আর ২৫-এ দান), ঘুঁটির পথ, কেল্লার ঘর, ঘুঁটি কাটা আর জুটিতে খেলা।',
+      title: 'চৌপড় / পঁচিশি (পাশা) খেলা — খেলার নিয়ম আর ইতিহাস | NextGrade',
+      desc: 'চৌপড় (পঁচিশি, পাশা) ভারতের পুরোনো যোগচিহ্ন-ছকের খেলা, লুডো এর থেকেই এসেছে। সহজ নিয়ম — ছক, ৬টা কড়ি, চাল, ঘুঁটি কাটা — ইতিহাস আর ফ্রি অনলাইন গেম।',
       h1: '🐚 চৌপড় / পঁচিশি (পাশা) খেলার নিয়ম — পুরোটা',
       lead: 'চৌপড় আর পঁচিশি ভারতের পুরোনো বোর্ড খেলা, যোগচিহ্নের মতো কাপড়ের ছকে কড়ি বা লম্বা পাশা দিয়ে খেলা হয়। প্রত্যেক খেলোয়াড় নিজের ঘুঁটিগুলোকে পুরো ছক ঘুরিয়ে মাঝের ঘরে (চারকোনা) তোলে। নিচে সহজ ভাষায় চেনা নিয়ম দেওয়া হল — জায়গাভেদে একটু আলাদা হয়।',
       needH: 'কী কী লাগবে',
@@ -811,6 +815,7 @@ const rules = [
       tipsH: 'ভালো খেলার জন্য',
       tips: ['খেলার আগে নিজেদের নিয়ম ঠিক করে নাও: কোনগুলো দান, ঘরে ঢুকতে ঠিক চাল লাগবে কি না, কাটলে আরেক দান মিলবে কি না।', 'কড়ি কাপড় বা মাদুরের ওপর চালো, যাতে না ভাঙে।', 'ছোটদের কড়ি মুখে দিতে দিও না।', 'শুধু মজার জন্য খেলো — কোনো বাজি বা টাকা নয়।'],
       faq: [
+        ['চৌপড়ের ইতিহাস কী?', 'চৌপড় ভারতের সবচেয়ে পুরোনো বোর্ড খেলাগুলোর একটি। মুঘল সম্রাট আকবরের ফতেপুর সিক্রিতে উঠোনের মেঝেতে পঁচিশির বিশাল ছক বানানো আছে, যেখানে বলা হয় মানুষ নিজেরাই ঘুঁটি হয়ে দাঁড়াত। লুডো, যা ১৮৯৬-এ ইংল্যান্ডে পেটেন্ট হয়, এই খেলারই সহজ রূপ।'],
         ['পঁচিশিতে কড়ি দিয়ে চাল কীভাবে গোনে?', '৬টা কড়ির মধ্যে কটা চিত পড়েছে, ততটা চাল (২ থেকে ৬)। ১টা চিত হলে ১০, একটাও না হলে ২৫। ১০ আর ২৫ দান।'],
         ['চৌপড় আর পঁচিশির তফাত কী?', 'ছক একই। পঁচিশি কড়ি দিয়ে আর চৌপড় সাধারণত ৩টে লম্বা পাশা দিয়ে খেলা হয়। অনেক জায়গায় দুটো নাম একই খেলার জন্য বলা হয়।'],
         ['কেল্লার ঘর কী?', 'ছকে যোগচিহ্ন আঁকা ১২টা ঘর, যেখানে দাঁড়ানো ঘুঁটি কাটা যায় না।'],

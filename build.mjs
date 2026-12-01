@@ -1970,7 +1970,7 @@ const dateFixFor = (path) => {
   return days.sort().pop();
 };
 // one-off content fixes on pages whose date otherwise comes from elsewhere (releases, festival date fixes)
-const CONTENT_FIX = { '/festivals/chhath-puja/': '2026-12-01', '/festivals/': '2026-12-01', '/games/': '2026-12-01' }; // Chhath: stale 2026 dates removed; games: hub text for all 37 games, stale "coming soon" removed
+const CONTENT_FIX = { '/festivals/chhath-puja/': '2026-12-01', '/festivals/': '2026-12-01', '/games/': '2026-12-01', '/khel/chaupar/': '2026-12-01', '/khel/kanche/': '2026-12-01' }; // Chhath: stale 2026 dates removed; games: hub text for all 37 games, stale "coming soon" removed
 const lastmodFor = (url) => {
   const path = url.replace(/^\/(en|hinglish|bn)(?=\/)/, '');
   return [lastmodBase(url), dateFixFor(path), CONTENT_FIX[path]].filter(Boolean).sort().pop();
