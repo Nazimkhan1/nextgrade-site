@@ -1,0 +1,525 @@
+<!doctype html>
+<html data-prerendered="hi" lang="hi">
+<head>
+<!-- Google Analytics: counts visitors only --><script async src="https://www.googletagmanager.com/gtag/js?id=G-NJ43J91EBJ"></script><script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-NJ43J91EBJ');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hindi Voice Typing — बोलकर हिंदी में लिखें (फ़्री, Hindi · English · Bangla · Urdu) | NextGrade</title>
+<meta name="description" content="Free Hindi voice typing: speak and your words appear as text in Hindi, English, Bengali or Urdu. Say “purn viram” for ।, copy, download .txt or share. No sign-up; your text stays on your device.">
+<meta name="theme-color" content="#0b7285">
+<link rel="canonical" href="https://nextgrade.in/tools/voice-typing/">
+<meta property="og:title" content="Hindi Voice Typing — बोलकर हिंदी में लिखें | NextGrade">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json" id="faqLd">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Hindi voice typing free?","acceptedAnswer":{"@type":"Answer","text":"Yes, completely free, with no sign-up and no limit on how much you dictate."}},{"@type":"Question","name":"Which browser do I need?","acceptedAnswer":{"@type":"Answer","text":"Google Chrome on Android, Windows, Mac or Linux works best. Microsoft Edge on a computer also works. Firefox does not support voice typing on web pages yet; on an iPhone, use your keyboard's mic button instead."}},{"@type":"Question","name":"Is my voice recorded or saved?","acceptedAnswer":{"@type":"Answer","text":"We do not record or store anything. Your browser sends the sound to its own speech service (Google's, in Chrome) to turn it into text, the same way the mic on a phone keyboard works. The text stays in this page and, as a draft, only in this device's browser."}},{"@type":"Question","name":"How do I add a full stop (purn viram) or a new line?","acceptedAnswer":{"@type":"Answer","text":"Tap the । , ? buttons, or say \"purn viram\", \"alpviram\", \"prashn chinh\" or \"nayi line\" in Hindi (\"full stop\", \"comma\", \"question mark\", \"new line\" in English). The tool turns these words into the sign."}},{"@type":"Question","name":"Why does it stop listening by itself?","acceptedAnswer":{"@type":"Answer","text":"Browsers stop the microphone after some silence. The tool restarts it automatically while the button shows Stop. If it still stops, tap Start again, and check the internet connection: speech recognition in Chrome needs the internet."}}]}</script>
+<style>
+:root { --bg: #e6fcf5; --card: #fff; --ink: #102a2e; --muted: #4b6266; --brand: #0b7285; --brand2: #1098ad; --line: #c3ecef; --soft: #f3fcfd; --ok: #2b8a3e; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px 24px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input, textarea { font: inherit; }
+.langsel { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: 30px; line-height: 1.15; margin: 6px 0 4px; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin: 14px 0; box-shadow: 0 6px 20px rgba(11, 114, 133, .08); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lbl { font-weight: 700; font-size: 14px; margin: 0 0 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; cursor: pointer; color: var(--ink); }
+.chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.mic { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin: 12px 0; padding: 16px; font-size: 20px; font-weight: 800; border: 0; border-radius: 16px; background: var(--brand); color: #fff; cursor: pointer; }
+.mic.live { background: var(--warn); animation: pulse 1.4s infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(201, 42, 42, .45); } 50% { box-shadow: 0 0 0 12px rgba(201, 42, 42, 0); } }
+.mic:disabled { background: #adb5bd; animation: none; cursor: not-allowed; }
+textarea { width: 100%; min-height: 230px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; font-size: 19px; line-height: 1.7; resize: vertical; color: var(--ink); background: #fff; }
+textarea.big { font-size: 26px; }
+textarea.ur { font-family: "Noto Nastaliq Urdu", serif; direction: rtl; line-height: 2.2; }
+.interim { min-height: 1.6em; color: var(--muted); font-style: italic; margin: 6px 2px; }
+.btn { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 12px; padding: 8px 12px; cursor: pointer; font-weight: 600; }
+.btn-sm { padding: 5px 10px; font-size: 14px; }
+.punct .btn { min-width: 44px; font-size: 18px; }
+.count { color: var(--muted); font-size: 14px; margin-left: auto; }
+.note { border-radius: 12px; padding: 10px 12px; margin: 10px 0; font-size: 15px; }
+.note.err { background: #fff5f5; border: 1px solid #ffc9c9; color: #a61e1e; }
+.note.tip { background: #fff9db; border: 1px solid #ffe066; }
+.hidden { display: none !important; }
+.info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: 22px; margin: 8px 0 6px; }
+details.faq { border-top: 1px solid var(--line); padding: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin: 18px 0; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 600; z-index: 30; max-width: 92vw; text-align: center; }
+#selftest { white-space: pre-wrap; background: #111; color: #9f9; padding: 10px; font-size: 12px; border-radius: 8px; }
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Hindi Voice Typing — Speak to Type","url":"https://nextgrade.in/tools/voice-typing/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NextGrade","item":"https://nextgrade.in/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://nextgrade.in/tools/"},{"@type":"ListItem","position":3,"name":"Hindi Voice Typing — Speak to Type","item":"https://nextgrade.in/tools/voice-typing/"}]}]</script>
+<style id="ngc-css">.ngc{font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.7;color:var(--text);-webkit-text-size-adjust:100%}.ngc *{box-sizing:border-box}.ngc a{color:var(--brand)}.ngc[hidden]{display:none!important}.ngc-top{position:relative;z-index:1000}.ngc{width:100%;align-self:stretch;flex:0 0 auto;text-align:left}.ngc .site-head,.ngc .site-foot{display:block;margin:0;justify-content:initial;align-items:initial}.ngc .site-head{position:relative;background:var(--bg);padding:0}.ngc details{background:none;border:0;padding:0;margin:0;border-radius:0;box-shadow:none}.ngc summary{background:none;border:0;margin:0}.ngc ul,.ngc li{margin:0}.ngc h4{font-family:inherit;line-height:1.3}.ngc nav{background:none;border:0;padding:0}.ngc .site-foot{text-align:left}.ngc .theme-btn{display:none}
+.ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  --max: 1080px;
+}
+@media (prefers-color-scheme: dark){.ngc{
+    --bg: #17120e;
+    --surface: #211a14;
+    --text: #f4ebe1;
+    --muted: #b9a998;
+    --line: #3a2f25;
+    --brand: #ff8a4c;
+    --brand-ink: #1b120b;
+    --accent: #b197fc;
+    --soft: #2b2017;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }}
+.ngc .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+.ngc .site-head{ position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.ngc .site-head .wrap{ display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+.ngc .logo{ display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+.ngc .logo-mark{ width: 34px; height: 34px; display: block; filter: drop-shadow(0 3px 6px rgba(217, 72, 15, 0.3)); }
+.ngc .logo b{ color: #e8590c; font-weight: 800; }
+.ngc .nav{ display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
+.ngc .nav > a,.ngc .nav-group > summary{ color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.ngc .nav-group > summary{ list-style: none; display: flex; align-items: center; gap: 4px; user-select: none; }
+.ngc .nav-group > summary::-webkit-details-marker{ display: none; }
+.ngc .nav-group > summary::after{ content: '▾'; font-size: 11px; color: var(--muted); transition: transform .15s; }
+.ngc .nav-group[open] > summary::after{ transform: rotate(180deg); }
+.ngc .nav > a:hover,.ngc .nav > a[aria-current="page"],.ngc .nav-group > summary:hover,.ngc .nav-group > summary[aria-current="page"],.ngc .nav-group[open] > summary{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group{ position: relative; }
+.ngc .nav-group ul{ position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; list-style: none; margin: 0; padding: 6px; min-width: 210px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);; max-height: calc(100vh - 90px); overflow-y: auto; overscroll-behavior: contain; }
+.ngc .nav-group li a{ display: block; padding: 9px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.ngc .nav-group li a:hover,.ngc .nav-group li a:focus-visible{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group li a[aria-current="page"]{ color: var(--brand); }
+.ngc .nav-group li:first-child a{ border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; margin-bottom: 4px; }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: column; align-items: flex-start; padding-top: 8px; padding-bottom: 8px; gap: 4px; }.ngc .nav{ margin-left: -10px; }.ngc .nav > a,.ngc .nav-group > summary{ font-size: 14px; padding: 5px 8px; }.ngc .nav-group{ position: static; }.ngc .nav-group ul{ left: 16px; right: 16px; top: 100%; min-width: 0; }.ngc .nav-group li a{ white-space: normal; }}
+.ngc .site-foot{ border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0; font-size: 15px; color: var(--muted); }
+.ngc .site-foot .wrap{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.ngc .site-foot nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+.ngc .site-foot a{ color: var(--muted); }
+.ngc .head-right{ display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.ngc .lang-menu{ position: relative; }
+.ngc .lang-menu summary{ list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); white-space: nowrap; }
+.ngc .lang-menu summary::-webkit-details-marker{ display: none; }
+.ngc .lang-menu summary::after{ content: '▾'; font-size: 12px; color: var(--muted); }
+.ngc .lang-menu[open] summary{ border-color: var(--brand); }
+.ngc .lang-menu ul{ position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; list-style: none; margin: 0; padding: 6px; min-width: 160px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.ngc .lang-menu li a{ display: block; padding: 8px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; }
+.ngc .lang-menu li a:hover{ background: var(--soft); }
+.ngc .lang-menu li a[aria-current="true"]{ color: var(--brand); }
+@media (max-width: 640px){.ngc .site-head .wrap{ position: relative; }.ngc .head-right{ width: 100%; }.ngc .lang-menu{ position: absolute; top: 8px; right: 16px; }}
+.ngc .menu-btn{ display: none; }
+.ngc .site-foot{ background: var(--surface); }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: row; align-items: center; flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; min-height: 56px; }.ngc .head-right{ width: auto; gap: 6px; }.ngc .lang-menu{ position: relative; top: auto; right: auto; }.ngc .menu-btn{ display: grid; place-items: center; width: 42px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 20px; cursor: pointer; }.ngc .nav{ display: none; }.ngc.menu-open .nav{ display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 10px 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(0, 0, 0, .12); max-height: calc(100vh - 56px); overflow-y: auto; }.ngc.menu-open .nav > a,.ngc.menu-open .nav-group > summary{ font-size: 16px; padding: 12px 12px; }.ngc.menu-open .nav-group ul{ position: static; box-shadow: none; border: 0; padding: 0 0 6px 12px; background: transparent;; max-height: none; overflow: visible; }.ngc.menu-open .nav-group li:first-child a{ border-bottom: 0; margin-bottom: 0; }}
+.ngc main > .wrap > section:not([class]){ padding: 10px 0; }
+.ngc main > .wrap > section > h2:first-child{ margin-top: 22px; }
+.ngc .site-foot{ padding: 36px 0 24px; }
+.ngc .site-foot .wrap{ display: block; }
+.ngc .foot-cols{ display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 24px; }
+.ngc .foot-cols h4{ margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--text); }
+.ngc .foot-cols nav{ display: flex; flex-direction: column; gap: 8px; }
+.ngc .foot-cols nav a{ text-decoration: none; }
+.ngc .foot-cols nav a:hover{ color: var(--brand); }
+.ngc .foot-brand .logo{ text-decoration: none; }
+.ngc .foot-brand p{ margin: 10px 0 0; font-size: 14px; line-height: 1.6; max-width: 280px; }
+.ngc .foot-bottom{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
+.ngc .foot-bottom nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 900px){.ngc .foot-cols{ grid-template-columns: 1fr 1fr; }.ngc .foot-brand{ grid-column: 1 / -1; }}
+.ngc .foot-bottom a{ text-decoration: none; }
+.ngc .foot-bottom a:hover{ color: var(--brand); }</style><style id="ngc-tool">header:not(.site-head):has(> a.brand):has(> select.langsel){display:none!important}</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c79c0e96af3466f826210eb91f124a0"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<div class="ngc ngc-top" data-ngc="hi"><header class="site-head"><div class="wrap">
+<a class="logo" href="/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/">होम</a><details class="nav-group"><summary>कहानियाँ</summary><ul><li><a href="/kahani/">सभी कहानियाँ</a></li><li><a href="/kahani/panchatantra/">पंचतंत्र</a></li><li><a href="/kahani/akbar-birbal/">अकबर-बीरबल</a></li><li><a href="/kahani/tenali-raman/">तेनाली राम</a></li><li><a href="/kahani/jataka/">जातक कथाएँ</a></li><li><a href="/kahani/aesop/">ईसप की कहानियाँ</a></li><li><a href="/kahani/lok-katha/">लोक कथाएँ</a></li></ul></details><details class="nav-group"><summary>पढ़ाई</summary><ul><li><a href="/nibandh/">निबंध</a></li><li><a href="/speech/">भाषण</a></li><li><a href="/paheliyan/">पहेलियाँ</a></li><li><a href="/full-form/">फुल फॉर्म</a></li><li><a href="/naam/">बच्चों के नाम</a></li><li><a href="/vilom-shabd/">विलोम शब्द</a></li><li><a href="/paryayvachi-shabd/">पर्यायवाची शब्द</a></li><li><a href="/muhavare/">मुहावरे</a></li><li><a href="/application/">एप्लीकेशन फ़ॉर्मेट</a></li></ul></details><details class="nav-group"><summary>त्योहार</summary><ul><li><a href="/festivals/">सभी त्योहार</a></li><li><a href="/festivals/2027/">त्योहार 2027 कब है</a></li><li><a href="/kitne-din-baaki/">कितने दिन बाक़ी</a></li><li><a href="/calendar/2027/">कैलेंडर 2027</a></li><li><a href="/bangla-tarikh/">आज की बांग्ला तारीख़</a></li><li><a href="/wishes/">शुभकामनाएँ</a></li><li><a href="/wish-card/">बधाई कार्ड</a></li><li><a href="/shaadi-card/">शादी कार्ड</a></li><li><a href="/naam-wali-image/">नाम वाली इमेज</a></li><li><a href="/islamic-calendar/">इस्लामी कैलेंडर</a></li></ul></details><details class="nav-group"><summary>गेम्स</summary><ul><li><a href="/games/">सभी गेम्स</a></li><li><a href="/khel/">देसी खेलों के नियम</a></li></ul></details><details class="nav-group"><summary>सीखो-खेलो</summary><ul><li><a href="/kids/">सभी विषय</a></li><li><a href="/kids/ginti/">गिनती 1 से 100</a></li><li><a href="/kids/pahade/">पहाड़े 2 से 20</a></li><li><a href="/kids/abc/">ABC — अंग्रेज़ी अक्षर</a></li><li><a href="/kids/hindi-varnamala/">क-ख-ग — हिंदी वर्णमाला</a></li><li><a href="/kids/barakhadi/">बारहखड़ी (क का कि की)</a></li><li><a href="/kids/matra/">मात्रा वाले शब्द</a></li><li><a href="/kids/bangla-bornomala/">बांग्ला वर्णमाला (অ-আ-ক-খ)</a></li><li><a href="/kids/urdu-haroof/">उर्दू हुरूफ़ (अलिफ़ बे पे)</a></li><li><a href="/tools/jaadui-slate/?lang=hi">जादुई स्लेट</a></li></ul></details><details class="nav-group"><summary>टूल्स</summary><ul><li><a href="/tools/">सभी टूल्स</a></li><li><a href="/tools/card-print/?lang=hi">कार्ड प्रिंट (आधार, PAN)</a></li><li><a href="/calculator/">कैलकुलेटर</a></li><li><a href="/mausam/">मौसम</a></li><li><a href="/sarkari-guide/">सरकारी गाइड</a></li><li><a href="/number-in-words/">नंबर शब्दों में</a></li><li><a href="/desi-naap/">देसी नाप-तोल</a></li><li><a href="/ghar-banane-ka-kharcha/">घर बनाने का ख़र्च</a></li><li><a href="/solar-calculator/">सोलर कैलकुलेटर</a></li><li><a href="/inverter-calculator/">इन्वर्टर कैलकुलेटर</a></li><li><a href="/rto/">RTO कोड</a></li><li><a href="/time/">दुनिया का समय</a></li><li><a href="/sunrise-sunset/">सूर्योदय-सूर्यास्त तुलना</a></li><li><a href="/currency/">विदेशी मुद्रा → रुपया</a></li><li><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a></li><li><a href="/nuskhe/">घरेलू नुस्खे</a></li><li><a href="/surya-namaskar/">सूर्य नमस्कार</a></li><li><a href="/pranayam/">प्राणायाम</a></li><li><a href="/apps/">ऐप्स</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="भाषा">🌐 <span>हिंदी</span></summary><ul><li><a href="/tools/voice-typing/?lang=hi" hreflang="hi" lang="hi" aria-current="true">हिंदी ✓</a></li><li><a href="/tools/voice-typing/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/voice-typing/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/voice-typing/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="डार्क / लाइट मोड" title="डार्क / लाइट मोड"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="मेनू">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="en" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/en/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/en/">Home</a><details class="nav-group"><summary>Stories</summary><ul><li><a href="/en/kahani/">All stories</a></li><li><a href="/en/kahani/panchatantra/">Panchatantra</a></li><li><a href="/en/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/en/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/en/kahani/jataka/">Jataka Tales</a></li><li><a href="/en/kahani/aesop/">Aesop's Fables</a></li><li><a href="/en/kahani/lok-katha/">Folk Tales</a></li></ul></details><details class="nav-group"><summary>Study</summary><ul><li><a href="/en/nibandh/">Essays</a></li><li><a href="/en/speech/">Speeches</a></li><li><a href="/en/paheliyan/">Riddles</a></li><li><a href="/en/full-form/">Full Forms</a></li><li><a href="/en/naam/">Baby Names</a></li><li><a href="/en/vilom-shabd/">Vilom Shabd</a></li><li><a href="/en/paryayvachi-shabd/">Paryayvachi Shabd</a></li><li><a href="/en/muhavare/">Muhavare</a></li><li><a href="/en/application/">Application formats</a></li></ul></details><details class="nav-group"><summary>Festivals</summary><ul><li><a href="/en/festivals/">All festivals</a></li><li><a href="/en/festivals/2027/">Festival dates 2027</a></li><li><a href="/en/kitne-din-baaki/">Days left</a></li><li><a href="/en/calendar/2027/">Calendar 2027</a></li><li><a href="/en/bangla-tarikh/">Bangla date today</a></li><li><a href="/en/wishes/">Wishes</a></li><li><a href="/en/wish-card/">Wish Card</a></li><li><a href="/en/shaadi-card/">Shaadi Card</a></li><li><a href="/en/naam-wali-image/">Name on image</a></li><li><a href="/en/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/en/games/">All games</a></li><li><a href="/en/khel/">Rules of desi games</a></li></ul></details><details class="nav-group"><summary>Learn &amp; Play</summary><ul><li><a href="/en/kids/">All topics</a></li><li><a href="/en/kids/ginti/">Numbers 1 to 100</a></li><li><a href="/en/kids/pahade/">Tables 2 to 20</a></li><li><a href="/en/kids/abc/">ABC — Alphabet</a></li><li><a href="/en/kids/hindi-varnamala/">Hindi Alphabet (Varnamala)</a></li><li><a href="/en/kids/barakhadi/">Hindi Barakhadi (Ka Kaa Ki Kee)</a></li><li><a href="/en/kids/matra/">Hindi Matra Words</a></li><li><a href="/en/kids/bangla-bornomala/">Bengali Alphabet (Bornomala)</a></li><li><a href="/en/kids/urdu-haroof/">Urdu Alphabet (Alif Be Pe)</a></li><li><a href="/tools/jaadui-slate/?lang=en">Magic Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/en/tools/">All tools</a></li><li><a href="/tools/card-print/?lang=en">Card print (Aadhaar, PAN)</a></li><li><a href="/en/calculator/">Calculators</a></li><li><a href="/en/mausam/">Weather</a></li><li><a href="/en/sarkari-guide/">Government guides</a></li><li><a href="/en/number-in-words/">Number in words</a></li><li><a href="/en/desi-naap/">Desi units</a></li><li><a href="/en/ghar-banane-ka-kharcha/">House construction cost</a></li><li><a href="/en/solar-calculator/">Solar calculator</a></li><li><a href="/en/inverter-calculator/">Inverter calculator</a></li><li><a href="/en/rto/">RTO codes</a></li><li><a href="/en/time/">World time</a></li><li><a href="/en/sunrise-sunset/">Sunrise-sunset compare</a></li><li><a href="/en/currency/">Currency to rupee</a></li><li><a href="/en/ghoomne-ki-jagah/">Places to visit</a></li><li><a href="/en/nuskhe/">Home remedies</a></li><li><a href="/en/surya-namaskar/">Surya Namaskar</a></li><li><a href="/en/pranayam/">Pranayam</a></li><li><a href="/en/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Language">🌐 <span>English</span></summary><ul><li><a href="/tools/voice-typing/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/voice-typing/?lang=en" hreflang="en" lang="en" aria-current="true">English ✓</a></li><li><a href="/tools/voice-typing/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/voice-typing/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="hinglish" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/hinglish/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/hinglish/">Home</a><details class="nav-group"><summary>Kahaniyan</summary><ul><li><a href="/hinglish/kahani/">Sabhi kahaniyan</a></li><li><a href="/hinglish/kahani/panchatantra/">Panchatantra</a></li><li><a href="/hinglish/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/hinglish/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/hinglish/kahani/jataka/">Jataka Kathayein</a></li><li><a href="/hinglish/kahani/aesop/">Aesop ki Kahaniyan</a></li><li><a href="/hinglish/kahani/lok-katha/">Lok Kathayein</a></li></ul></details><details class="nav-group"><summary>Padhai</summary><ul><li><a href="/hinglish/nibandh/">Nibandh</a></li><li><a href="/hinglish/speech/">Bhashan</a></li><li><a href="/hinglish/paheliyan/">Paheliyan</a></li><li><a href="/hinglish/full-form/">Full Forms</a></li><li><a href="/hinglish/naam/">Baby Names</a></li></ul></details><details class="nav-group"><summary>Tyohaar</summary><ul><li><a href="/hinglish/festivals/">Sabhi tyohaar</a></li><li><a href="/hinglish/festivals/2027/">Tyohaar 2027 kab hai</a></li><li><a href="/hinglish/kitne-din-baaki/">Kitne din baaki</a></li><li><a href="/hinglish/calendar/2027/">Calendar 2027</a></li><li><a href="/hinglish/bangla-tarikh/">Aaj ki Bangla tarikh</a></li><li><a href="/hinglish/wishes/">Wishes</a></li><li><a href="/hinglish/wish-card/">Wish Card</a></li><li><a href="/hinglish/shaadi-card/">Shaadi Card</a></li><li><a href="/hinglish/naam-wali-image/">Naam wali image</a></li><li><a href="/hinglish/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/hinglish/games/">Sabhi games</a></li><li><a href="/hinglish/khel/">Desi khelon ke niyam</a></li></ul></details><details class="nav-group"><summary>Seekho-Khelo</summary><ul><li><a href="/hinglish/kids/">Sabhi topics</a></li><li><a href="/hinglish/kids/ginti/">Ginti 1 se 100</a></li><li><a href="/hinglish/kids/pahade/">Pahade 2 se 20</a></li><li><a href="/hinglish/kids/abc/">ABC Alphabet</a></li><li><a href="/hinglish/kids/hindi-varnamala/">Ka Kha Ga — Hindi Varnamala</a></li><li><a href="/hinglish/kids/barakhadi/">Barakhadi — Ka Kaa Ki Kee</a></li><li><a href="/hinglish/kids/matra/">Matra wale Shabd</a></li><li><a href="/hinglish/kids/bangla-bornomala/">Bangla Bornomala</a></li><li><a href="/hinglish/kids/urdu-haroof/">Urdu Haroof — Alif Be Pe</a></li><li><a href="/tools/jaadui-slate/?lang=hinglish">Jaadui Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/hinglish/tools/">Sabhi tools</a></li><li><a href="/tools/card-print/?lang=hinglish">Card print (Aadhaar, PAN)</a></li><li><a href="/hinglish/calculator/">Calculators</a></li><li><a href="/hinglish/mausam/">Mausam</a></li><li><a href="/hinglish/sarkari-guide/">Sarkari guide</a></li><li><a href="/hinglish/number-in-words/">Number in words</a></li><li><a href="/hinglish/desi-naap/">Desi naap-tol</a></li><li><a href="/hinglish/ghar-banane-ka-kharcha/">Ghar banane ka kharcha</a></li><li><a href="/hinglish/solar-calculator/">Solar calculator</a></li><li><a href="/hinglish/inverter-calculator/">Inverter calculator</a></li><li><a href="/hinglish/rto/">RTO code</a></li><li><a href="/hinglish/time/">Duniya ka time</a></li><li><a href="/hinglish/sunrise-sunset/">Sunrise-sunset tulna</a></li><li><a href="/hinglish/currency/">Videshi currency → Rupaya</a></li><li><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a></li><li><a href="/hinglish/nuskhe/">Gharelu nuskhe</a></li><li><a href="/hinglish/surya-namaskar/">Surya Namaskar</a></li><li><a href="/hinglish/pranayam/">Pranayam</a></li><li><a href="/hinglish/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Bhasha">🌐 <span>Hinglish</span></summary><ul><li><a href="/tools/voice-typing/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/voice-typing/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/voice-typing/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn" aria-current="true">Hinglish ✓</a></li><li><a href="/tools/voice-typing/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="bn" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/bn/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/bn/">হোম</a><details class="nav-group"><summary>গল্প</summary><ul><li><a href="/bn/kahani/">সব গল্প</a></li><li><a href="/bn/kahani/panchatantra/">পঞ্চতন্ত্র</a></li><li><a href="/bn/kahani/akbar-birbal/">আকবর-বীরবল</a></li><li><a href="/bn/kahani/tenali-raman/">তেনালি রামন</a></li><li><a href="/bn/kahani/jataka/">জাতকের গল্প</a></li><li><a href="/bn/kahani/aesop/">ঈশপের গল্প</a></li><li><a href="/bn/kahani/lok-katha/">লোককথা</a></li></ul></details><details class="nav-group"><summary>পড়াশোনা</summary><ul><li><a href="/bn/nibandh/">রচনা</a></li><li><a href="/bn/speech/">বক্তৃতা</a></li><li><a href="/bn/paheliyan/">ধাঁধা</a></li><li><a href="/bn/full-form/">ফুল ফর্ম</a></li><li><a href="/bn/naam/">শিশুর নাম</a></li></ul></details><details class="nav-group"><summary>উৎসব</summary><ul><li><a href="/bn/festivals/">সব উৎসব</a></li><li><a href="/bn/festivals/2027/">উৎসবের তারিখ 2027</a></li><li><a href="/bn/kitne-din-baaki/">আর কত দিন</a></li><li><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a></li><li><a href="/bn/bangla-tarikh/">আজকের বাংলা তারিখ</a></li><li><a href="/bn/wishes/">শুভেচ্ছা</a></li><li><a href="/bn/wish-card/">উইশ কার্ড</a></li><li><a href="/bn/shaadi-card/">বিয়ের কার্ড</a></li><li><a href="/bn/naam-wali-image/">নামের ছবি</a></li><li><a href="/bn/islamic-calendar/">ইসলামি ক্যালেন্ডার</a></li></ul></details><details class="nav-group"><summary>গেম</summary><ul><li><a href="/bn/games/">সব গেম</a></li><li><a href="/bn/khel/">দেশি খেলার নিয়ম</a></li></ul></details><details class="nav-group"><summary>শেখো-খেলো</summary><ul><li><a href="/bn/kids/">সব বিষয়</a></li><li><a href="/bn/kids/ginti/">সংখ্যা ১ থেকে ১০০ (গণনা)</a></li><li><a href="/bn/kids/pahade/">নামতা ২ থেকে ২০</a></li><li><a href="/bn/kids/abc/">ABC — ইংরেজি বর্ণ</a></li><li><a href="/bn/kids/hindi-varnamala/">হিন্দি বর্ণমালা (ক-খ-গ)</a></li><li><a href="/bn/kids/barakhadi/">হিন্দি বারাখড়ি (ক কা কি কী)</a></li><li><a href="/bn/kids/matra/">হিন্দি মাত্রার শব্দ</a></li><li><a href="/bn/kids/bangla-bornomala/">বাংলা বর্ণমালা — অ আ ক খ</a></li><li><a href="/bn/kids/urdu-haroof/">উর্দু বর্ণমালা (আলিফ বে পে)</a></li><li><a href="/tools/jaadui-slate/?lang=bn">জাদু স্লেট</a></li></ul></details><details class="nav-group"><summary>টুলস</summary><ul><li><a href="/bn/tools/">সব টুলস</a></li><li><a href="/tools/card-print/?lang=bn">কার্ড প্রিন্ট (আধার, PAN)</a></li><li><a href="/bn/calculator/">ক্যালকুলেটর</a></li><li><a href="/bn/mausam/">আবহাওয়া</a></li><li><a href="/bn/sarkari-guide/">সরকারি গাইড</a></li><li><a href="/bn/number-in-words/">সংখ্যা কথায়</a></li><li><a href="/bn/desi-naap/">দেশি মাপ-ওজন</a></li><li><a href="/bn/ghar-banane-ka-kharcha/">বাড়ি তৈরির খরচ</a></li><li><a href="/bn/solar-calculator/">সোলার ক্যালকুলেটর</a></li><li><a href="/bn/inverter-calculator/">ইনভার্টার ক্যালকুলেটর</a></li><li><a href="/bn/rto/">RTO কোড</a></li><li><a href="/bn/time/">বিশ্বের সময়</a></li><li><a href="/bn/sunrise-sunset/">সূর্যোদয়-সূর্যাস্ত তুলনা</a></li><li><a href="/bn/currency/">বিদেশি মুদ্রা → টাকা</a></li><li><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a></li><li><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a></li><li><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a></li><li><a href="/bn/pranayam/">প্রাণায়াম</a></li><li><a href="/bn/apps/">অ্যাপ</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="ভাষা">🌐 <span>বাংলা</span></summary><ul><li><a href="/tools/voice-typing/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/voice-typing/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/voice-typing/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/voice-typing/?lang=bn" hreflang="bn" lang="bn" aria-current="true">বাংলা ✓</a></li></ul></details><button class="theme-btn" type="button" aria-label="ডার্ক / লাইট মোড" title="ডার্ক / লাইট মোড"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="মেনু">☰</button></div>
+</div></header></div>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://nextgrade.in/tools/">🎙️ NextGrade Tools<small data-t="brandSub">मुफ़्त टूल · कुछ अपलोड नहीं होता</small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title">🎙️ हिंदी वॉइस टाइपिंग — बोलो, लिखा जाए</h1>
+  <p class="sub" data-t="sub">माइक दबाइए और बोलिए — आपकी बात हिंदी, अंग्रेज़ी, बांग्ला या उर्दू में टेक्स्ट बन जाती है। कॉपी, डाउनलोड या WhatsApp पर शेयर कीजिए।</p>
+  <div class="privacy">🔒 <span data-t="privacy">हम आपकी आवाज़ रिकॉर्ड या सेव नहीं करते। ब्राउज़र आवाज़ को अपनी स्पीच सेवा (Chrome में Google की) से टेक्स्ट बनाता है — बिल्कुल फ़ोन कीबोर्ड के माइक जैसा। टेक्स्ट सिर्फ़ इसी पेज और इसी डिवाइस पर रहता है।</span></div>
+
+  <div class="card">
+    <p class="lbl" data-t="speakH">किस भाषा में बोलेंगे?</p>
+    <div class="chips" id="slChips"><button class="chip on" type="button" data-sl="hi-IN">हिंदी</button><button class="chip" type="button" data-sl="en-IN">English</button><button class="chip" type="button" data-sl="bn-IN">বাংলা</button><button class="chip" type="button" data-sl="ur-IN">اردو</button></div>
+    <div class="note err hidden" id="unsupported"></div>
+    <button class="mic" id="micBtn" type="button"><span id="micIcon">🎙️</span> <span id="micLabel">बोलना शुरू करें</span></button>
+    <div class="interim" id="interim" aria-live="polite"></div>
+    <textarea id="txt" spellcheck="false" aria-label="Text"></textarea>
+    <div class="row punct" style="margin-top:8px">
+      <button class="btn" type="button" data-ins="।">।</button><button class="btn" type="button" data-ins=",">,</button><button class="btn" type="button" data-ins="?">?</button><button class="btn" type="button" data-ins="!">!</button><button class="btn" type="button" data-ins=".">.</button><button class="btn" type="button" data-ins="&#10;">↵</button>
+      <span class="count" id="count">0 शब्द · 0 अक्षर</span>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="copyBtn" type="button" data-t="copy"></button>
+      <button class="btn" id="dlBtn" type="button" data-t="download"></button>
+      <button class="btn" id="shareBtn" type="button" data-t="share"></button>
+      <button class="btn" id="undoBtn" type="button" data-t="undo"></button>
+      <button class="btn" id="bigBtn" type="button" data-t="bigger"></button>
+      <button class="btn" id="clearBtn" type="button" data-t="clear"></button>
+    </div>
+    <div class="note tip" id="tip">टिप: "पूर्ण विराम" बोलें तो । लगेगा, "अल्पविराम" = , "प्रश्नवाचक चिह्न" = ? और "नई लाइन" = नई पंक्ति।</div>
+  </div>
+
+  <section class="info" id="article"><h2>हिंदी वॉइस टाइपिंग क्या है?</h2><p>वॉइस टाइपिंग का मतलब है बोलकर लिखना। आप माइक बटन दबाते हैं, आराम से अपनी बात बोलते हैं, और वे शब्द तुरंत स्क्रीन पर टेक्स्ट बन जाते हैं। फ़ोन पर हिंदी में लंबी बात टाइप करना — ख़ासकर मात्रा, आधे अक्षर और नुक़्ते के साथ — मुश्किल होता है। बोलकर लिखने से WhatsApp मैसेज, फ़ेसबुक पोस्ट, स्कूल का निबंध, आवेदन पत्र या YouTube वीडियो की स्क्रिप्ट कुछ ही मिनट में तैयार हो जाती है।</p>
+<h2>कैसे इस्तेमाल करें</h2><ul><li>ऊपर से भाषा चुनिए: हिंदी, अंग्रेज़ी, बांग्ला या उर्दू।</li><li>"बोलना शुरू करें" दबाइए। पहली बार ब्राउज़र माइक की अनुमति माँगेगा — Allow कीजिए।</li><li>साफ़ और सामान्य गति से बोलिए। जो शब्द अभी पक्के नहीं हुए, वे बॉक्स के ऊपर हल्के रंग में दिखते हैं; पक्के होते ही बॉक्स में आ जाते हैं।</li><li>विराम चिह्न के लिए बटन दबाइए या बोलकर लगाइए: "पूर्ण विराम" (।), "अल्पविराम" (,), "प्रश्नवाचक चिह्न" (?), "नई लाइन"।</li><li>ग़लत शब्द को बॉक्स में ख़ुद टैप करके सुधार लीजिए। कर्सर जहाँ होगा, अगला बोला हुआ टेक्स्ट वहीं जुड़ेगा।</li><li>काम हो जाए तो कॉपी, .txt डाउनलोड या शेयर से WhatsApp पर भेजिए।</li></ul>
+<h2>अच्छे नतीजे के लिए टिप्स</h2><ul><li>शांत जगह से बोलिए; पंखे, टीवी या गाड़ी का शोर शब्द बिगाड़ता है। ईयरफ़ोन का माइक अक्सर ज़्यादा साफ़ सुनता है।</li><li>छोटे-छोटे वाक्य बोलिए और हर वाक्य के बाद ज़रा रुकिए।</li><li>नाम और अंग्रेज़ी शब्द (जैसे "आधार", "PAN") साफ़ बोलिए; ज़रूरत हो तो बाद में सुधार लीजिए।</li><li>अगर माइक बार-बार रुक जाता है तो इंटरनेट देखिए — Chrome की आवाज़-पहचान ऑनलाइन चलती है।</li></ul>
+<h2>किस फ़ोन और ब्राउज़र पर चलेगा?</h2><p>Android फ़ोन पर Google Chrome में यह टूल सबसे अच्छा चलता है। Windows, Mac और Linux कंप्यूटर पर Chrome और Microsoft Edge दोनों चलते हैं। Firefox अभी वेब पेज पर वॉइस टाइपिंग नहीं देता, और iPhone के ब्राउज़रों में यह सुविधा सीमित है — वहाँ अपने कीबोर्ड का माइक बटन इस्तेमाल कीजिए (Gboard और iPhone कीबोर्ड दोनों हिंदी समझते हैं)। अगर आपके ब्राउज़र में यह नहीं चलता तो पेज आपको साफ़ बता देगा।</p>
+<h2>कहाँ काम आता है?</h2><ul><li><b>विद्यार्थी:</b> निबंध, अनुच्छेद, प्रोजेक्ट रिपोर्ट या नोट्स बोलकर लिखिए, फिर कॉपी करके Word या Google Docs में सजा लीजिए।</li><li><b>दुकान और कामकाज:</b> ग्राहक को लंबा WhatsApp मैसेज, रेट लिस्ट या ऑर्डर की जानकारी तुरंत भेजिए।</li><li><b>बड़े-बुज़ुर्ग:</b> जिन्हें फ़ोन का छोटा कीबोर्ड मुश्किल लगता है, वे बोलकर रिश्तेदारों को संदेश भेज सकते हैं।</li><li><b>YouTube और रील्स:</b> वीडियो की स्क्रिप्ट या कैप्शन पहले बोलकर लिखिए, फिर सुधारिए।</li><li><b>ऑफ़िस:</b> आवेदन, चिट्ठी या मीटिंग के नोट्स का पहला ड्राफ़्ट जल्दी तैयार कीजिए।</li></ul>
+<h2>आम दिक़्क़तें और उनका हल</h2><ul><li><b>शब्द अंग्रेज़ी अक्षरों में आ रहे हैं:</b> ऊपर सही भाषा (हिंदी) चुनिए; हिंदी चुनने पर देवनागरी में लिखा आता है।</li><li><b>कुछ नहीं लिख रहा:</b> देखिए कि माइक किसी और ऐप (कॉल, वीडियो) में तो नहीं चल रहा, और ब्राउज़र को माइक की अनुमति दी है।</li><li><b>विराम चिह्न शब्द की तरह लिख गया:</b> "पूर्ण विराम" को अलग से, ज़रा रुककर बोलिए, या । बटन दबाइए।</li></ul>
+<h2>आपकी प्राइवेसी</h2><p>NextGrade आपकी आवाज़ को रिकॉर्ड, सेव या कहीं अपलोड नहीं करता। आवाज़ से टेक्स्ट बनाने का काम आपका ब्राउज़र अपनी स्पीच सेवा से करता है (Chrome में यह Google की सेवा है), जैसे फ़ोन कीबोर्ड का माइक करता है। लिखा हुआ टेक्स्ट सिर्फ़ इस पेज में रहता है; अगली बार के लिए एक ड्राफ़्ट सिर्फ़ आपके इसी डिवाइस के ब्राउज़र में रखा जाता है, जिसे "साफ़ करें" से कभी भी मिटा सकते हैं। बैंक PIN, पासवर्ड या OTP जैसी गुप्त बातें कभी बोलकर न लिखें।</p></section>
+  <section class="info"><h2 data-t="faqH">अक्सर पूछे जाने वाले सवाल</h2><div id="faqList"><details class="faq"><summary>क्या हिंदी वॉइस टाइपिंग मुफ़्त है?</summary><p>हाँ, पूरी तरह मुफ़्त। न साइन-अप, न कोई सीमा — जितना चाहें बोलिए।</p></details><details class="faq"><summary>कौन-सा ब्राउज़र चाहिए?</summary><p>Android या कंप्यूटर पर Google Chrome सबसे अच्छा है; कंप्यूटर पर Edge भी चलता है। Firefox और iPhone ब्राउज़र में यह सुविधा नहीं है — वहाँ कीबोर्ड का माइक इस्तेमाल कीजिए।</p></details><details class="faq"><summary>क्या मेरी आवाज़ रिकॉर्ड होती है?</summary><p>नहीं। हम कुछ रिकॉर्ड या सेव नहीं करते। ब्राउज़र आवाज़ को अपनी स्पीच सेवा से टेक्स्ट बनाता है; टेक्स्ट सिर्फ़ आपके डिवाइस पर रहता है।</p></details><details class="faq"><summary>पूर्ण विराम (।) या नई लाइन कैसे लगाएँ?</summary><p>। , ? बटन दबाइए, या बोलिए: "पूर्ण विराम", "अल्पविराम", "प्रश्नवाचक चिह्न", "नई लाइन"। अंग्रेज़ी में "full stop", "comma", "question mark", "new line"।</p></details><details class="faq"><summary>माइक अपने-आप क्यों रुक जाता है?</summary><p>ब्राउज़र चुप रहने पर माइक बंद कर देता है। जब तक बटन "रोकें" दिखाता है, टूल उसे ख़ुद दोबारा चालू करता है। फिर भी रुके तो दोबारा दबाइए और इंटरनेट देखिए।</p></details></div></section>
+  <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer">मुफ़्त टूल · कुछ सेव या अपलोड नहीं होता</span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/tools/typing-test/hindi/">Hindi typing test</a> · <a href="https://nextgrade.in/tools/krutidev/">Krutidev ↔ Unicode</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy Policy</a></footer>
+</div>
+
+<script>
+'use strict';
+// Speech languages offered (BCP-47 tags the browser recogniser understands)
+const SL = [['hi-IN', 'हिंदी'], ['en-IN', 'English'], ['bn-IN', 'বাংলা'], ['ur-IN', 'اردو']];
+// Spoken punctuation → sign. Longest phrases first. Matched as whole words, case-insensitive (Latin).
+const CMDS = {
+  'hi-IN': [['पूर्ण विराम', '।'], ['पूर्णविराम', '।'], ['अल्पविराम', ','], ['अल्प विराम', ','], ['प्रश्नवाचक चिह्न', '?'], ['प्रश्न चिह्न', '?'], ['प्रश्नचिह्न', '?'], ['विस्मयादिबोधक चिह्न', '!'], ['नई लाइन', '\n'], ['नयी लाइन', '\n'], ['नया पैराग्राफ़', '\n\n'], ['नया पैराग्राफ', '\n\n']],
+  'en-IN': [['full stop', '.'], ['period', '.'], ['comma', ','], ['question mark', '?'], ['exclamation mark', '!'], ['new paragraph', '\n\n'], ['new line', '\n']],
+  'bn-IN': [['দাঁড়ি', '।'], ['পূর্ণচ্ছেদ', '।'], ['কমা', ','], ['প্রশ্নবোধক চিহ্ন', '?'], ['নতুন লাইন', '\n'], ['নতুন অনুচ্ছেদ', '\n\n']],
+  'ur-IN': [['فل اسٹاپ', '۔'], ['سوالیہ نشان', '؟'], ['کاما', '،'], ['نئی لائن', '\n']],
+};
+const PUNCT = /^[।॥.,?!،؟۔:;)\]]/;
+// pure: spoken commands → signs (used live and by ?selftest)
+const applyCommands = (s, sl) => {
+  let out = ` ${s} `;
+  for (const [w, sign] of (CMDS[sl] || [])) {
+    const re = new RegExp(`\\s${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=\\s)`, 'gi');
+    out = out.replace(re, sign === '\n' || sign === '\n\n' ? sign : ` ${sign}`);
+  }
+  return out.replace(/ +([।॥.,?!،؟۔])/g, '$1').replace(/ *\n */g, '\n').replace(/^ | $/g, '').replace(/^ +/, '');
+};
+// pure: put `add` into `text` at `pos`, with a space only where words meet (not before a sign, not after a new line)
+const insertAt = (text, pos, add) => {
+  if (!add) return { text, pos };
+  const before = text.slice(0, pos), after = text.slice(pos);
+  const needSpace = before && !/[\s]$/.test(before) && !PUNCT.test(add) && !add.startsWith('\n');
+  const piece = (needSpace ? ' ' : '') + add;
+  const spaceAfter = after && !/^[\s।॥.,?!،؟۔]/.test(after) && !/\n$/.test(piece) ? ' ' : '';
+  return { text: before + piece + spaceAfter + after, pos: (before + piece + spaceAfter).length };
+};
+const countWords = (s) => (s.trim() ? s.trim().split(/\s+/).filter((w) => !/^[।॥.,?!،؟۔]+$/.test(w)).length : 0);
+
+const T = {
+  hinglish: {
+    brandSub: 'Free tools · kuch upload nahi hota', title: '🎙️ Hindi Voice Typing — bolo, likha jaaye',
+    sub: 'Mic dabaiye aur boliye — aapki baat Hindi, English, Bangla ya Urdu mein text ban jaati hai. Copy, download ya WhatsApp par share kijiye.',
+    privacy: 'Hum aapki aawaz record ya save nahi karte. Browser aawaz ko apni speech seva (Chrome mein Google ki) se text banata hai — bilkul phone keyboard ke mic jaisa. Text sirf isi page aur isi device par rehta hai.',
+    speakH: 'Kis bhasha mein bolenge?', start: 'Bolna shuru karein', stop: 'Rokein (sun raha hai…)', listening: 'Sun raha hoon…',
+    copy: '📋 Copy', download: '⬇️ .txt download', share: '📤 Share', undo: '↩️ Undo', bigger: '🔠 Bade akshar', clear: '🗑️ Saaf karein',
+    copied: 'Copy ho gaya!', cleared: 'Text saaf ho gaya', confirmClear: 'Saara text mita dein?', nothing: 'Pehle kuch boliye ya likhiye',
+    words: 'shabd', chars: 'akshar', ph: 'Yahan aapka text aayega. Aap khud bhi type ya sudhaar kar sakte hain.',
+    unsupported: 'Is browser mein voice typing nahi chalti. Android ya computer par Google Chrome mein kholiye. iPhone par keyboard ka 🎙️ mic button use kijiye — wo bhi Hindi samajhta hai.',
+    errMic: 'Mic ki permission nahi mili. Address bar ke 🔒 par tap karke Microphone → Allow kijiye, phir dobara try kijiye.', errNet: 'Internet nahi mil raha. Chrome mein voice typing ke liye internet chahiye.', errNoMic: 'Koi microphone nahi mila.',
+    tips: { 'hi-IN': 'Tip: "पूर्ण विराम" bolein to । lagega, "अल्पविराम" = , "प्रश्नवाचक चिह्न" = ? aur "नई लाइन" = nayi line.', 'en-IN': 'Tip: say "full stop", "comma", "question mark" or "new line".', 'bn-IN': 'Tip: "দাঁড়ি" বললে । বসবে, "কমা" = , আর "নতুন লাইন" = নতুন লাইন।', 'ur-IN': 'Tip: "فل اسٹاپ" = ۔ ، "سوالیہ نشان" = ؟ ، "نئی لائن" = new line' },
+    faqH: 'Aksar puchhe jaane wale sawal', footer: 'Free tool · kuch save ya upload nahi hota',
+    article: `<h2>Hindi voice typing kya hai?</h2><p>Voice typing ka matlab hai bolkar likhna. Aap mic button dabaate hain, apni baat aaram se bolte hain, aur woh shabd turant screen par text ban jaate hain. Hindi mein lambi baat type karna — khaaskar maatra, aadha akshar aur nukta ke saath — phone par mushkil hota hai. Bolkar likhne se WhatsApp message, Facebook post, school ka nibandh, application ya YouTube video ki script kuch hi minute mein taiyaar ho jaati hai.</p>
+<h2>Kaise use karein</h2><ul><li>Upar se bhasha chuniye: Hindi, English, Bangla ya Urdu.</li><li>"Bolna shuru karein" dabaiye. Pehli baar browser mic ki permission maangega — Allow kijiye.</li><li>Saaf aur normal speed mein boliye. Jo shabd abhi pakke nahi hue, woh box ke upar halke rang mein dikhte hain; pakke hote hi box mein aa jaate hain.</li><li>Viram chinh ke liye button dabaiye ya bolkar lagaiye: "पूर्ण विराम" (।), "अल्पविराम" (,), "प्रश्नवाचक चिह्न" (?), "नई लाइन".</li><li>Galat shabd ko box mein khud tap karke sudhaar lijiye. Cursor jahan hoga, agla bola hua text wahin judega.</li><li>Kaam ho jaaye to Copy, .txt download ya Share se WhatsApp par bhejiye.</li></ul>
+<h2>Achhe nateeje ke liye tips</h2><ul><li>Shaant jagah se boliye; pankhe, TV ya gaadi ka shor shabd bigaadta hai. Earphone ka mic aksar zyada saaf sunta hai.</li><li>Ek saans mein chhote-chhote vaakya boliye aur har vaakya ke baad zara rukiye.</li><li>Naam aur angrezi shabd (jaise "Aadhaar", "PAN") saaf boliye; zarurat ho to baad mein sudhaar lijiye.</li><li>Agar mic baar-baar ruk jaata hai to internet check kijiye — Chrome ki speech pehchaan online chalti hai.</li></ul>
+<h2>Kaun se phone aur browser par chalega?</h2><p>Android phone par Google Chrome mein yeh tool sabse achha chalta hai. Windows, Mac aur Linux computer par Chrome aur Microsoft Edge dono chalte hain. Firefox abhi web page par voice typing nahi deta, aur iPhone par browsers ki speech suvidha seemit hai — wahan apne keyboard ka mic button use kijiye (Gboard ya iPhone keyboard dono Hindi samajhte hain). Agar aapke browser mein yeh nahi chalta to page aapko saaf bata dega.</p>
+<h2>Kahan kaam aata hai?</h2><ul><li><b>Students:</b> nibandh, paragraph, project report ya notes bolkar likhiye, phir copy karke Word ya Google Docs mein sajaa lijiye.</li><li><b>Dukaan aur kaam-kaaj:</b> grahak ko lamba WhatsApp message, rate list ya order ki details turant bhejiye.</li><li><b>Bade-buzurg:</b> jinhe phone ka chhota keyboard mushkil lagta hai, woh bolkar rishtedaaron ko sandesh bhej sakte hain.</li><li><b>YouTube aur reels:</b> video ki script ya caption pehle bolkar likhiye, phir sudhaariye.</li><li><b>Office:</b> application, chitthi ya meeting ke notes ka pehla draft jaldi taiyaar kijiye.</li></ul>
+<h2>Aam dikkatein aur unka hal</h2><ul><li><b>Shabd angrezi mein aa rahe hain:</b> upar sahi bhasha (Hindi) chuniye; Hindi chunne par Devanagari mein likha aata hai.</li><li><b>Kuch nahi likh raha:</b> dekhiye ki mic kisi aur app (call, video) mein to nahi chal raha, aur browser ko mic ki permission di hai.</li><li><b>Viram chinh shabd ki tarah likh gaya:</b> "पूर्ण विराम" ko alag se, zara rukkar boliye, ya । button dabaiye.</li></ul>
+<h2>Aapki privacy</h2><p>NextGrade aapki aawaz ko record, save ya kahin upload nahi karta. Aawaz se text banane ka kaam aapka browser apni speech seva se karta hai (Chrome mein yeh Google ki seva hai), jaise phone keyboard ka mic karta hai. Likha hua text sirf is page mein rehta hai; agli baar ke liye ek draft sirf aapke isi device ke browser mein rakha jaata hai, jise "Saaf karein" se kabhi bhi mita sakte hain. Bank PIN, password ya OTP jaisi gupt baatein kabhi bhi bolkar na likhein.</p>`,
+    faq: [['Kya Hindi voice typing free hai?', 'Haan, poori tarah free. Na sign-up, na limit — jitna chahein boliye.'], ['Kaun sa browser chahiye?', 'Android ya computer par Google Chrome sabse achha hai; computer par Edge bhi chalta hai. Firefox aur iPhone browser mein yeh suvidha nahi hai — wahan keyboard ka mic use kijiye.'], ['Kya meri aawaz record hoti hai?', 'Nahi. Hum kuch record ya save nahi karte. Browser aawaz ko apni speech seva se text banata hai; text sirf aapke device par rehta hai.'], ['Purn viram (।) ya nayi line kaise lagayein?', '। , ? button dabaiye, ya boliye: "पूर्ण विराम", "अल्पविराम", "प्रश्नवाचक चिह्न", "नई लाइन". English mein "full stop", "comma", "question mark", "new line".'], ['Mic apne-aap kyon ruk jaata hai?', 'Browser chup rehne par mic band kar deta hai. Jab tak button "Rokein" dikhata hai, tool use khud dobara chalu karta hai. Phir bhi ruke to dobara dabaiye aur internet check kijiye.']],
+  },
+  hi: {
+    brandSub: 'मुफ़्त टूल · कुछ अपलोड नहीं होता', title: '🎙️ हिंदी वॉइस टाइपिंग — बोलो, लिखा जाए',
+    sub: 'माइक दबाइए और बोलिए — आपकी बात हिंदी, अंग्रेज़ी, बांग्ला या उर्दू में टेक्स्ट बन जाती है। कॉपी, डाउनलोड या WhatsApp पर शेयर कीजिए।',
+    privacy: 'हम आपकी आवाज़ रिकॉर्ड या सेव नहीं करते। ब्राउज़र आवाज़ को अपनी स्पीच सेवा (Chrome में Google की) से टेक्स्ट बनाता है — बिल्कुल फ़ोन कीबोर्ड के माइक जैसा। टेक्स्ट सिर्फ़ इसी पेज और इसी डिवाइस पर रहता है।',
+    speakH: 'किस भाषा में बोलेंगे?', start: 'बोलना शुरू करें', stop: 'रोकें (सुन रहा है…)', listening: 'सुन रहा हूँ…',
+    copy: '📋 कॉपी', download: '⬇️ .txt डाउनलोड', share: '📤 शेयर', undo: '↩️ वापस', bigger: '🔠 बड़े अक्षर', clear: '🗑️ साफ़ करें',
+    copied: 'कॉपी हो गया!', cleared: 'टेक्स्ट साफ़ हो गया', confirmClear: 'सारा टेक्स्ट मिटा दें?', nothing: 'पहले कुछ बोलिए या लिखिए',
+    words: 'शब्द', chars: 'अक्षर', ph: 'यहाँ आपका टेक्स्ट आएगा। आप ख़ुद भी टाइप या सुधार कर सकते हैं।',
+    unsupported: 'इस ब्राउज़र में वॉइस टाइपिंग नहीं चलती। Android या कंप्यूटर पर Google Chrome में खोलिए। iPhone पर कीबोर्ड का 🎙️ माइक बटन इस्तेमाल कीजिए — वह भी हिंदी समझता है।',
+    errMic: 'माइक की अनुमति नहीं मिली। ऐड्रेस बार के 🔒 पर टैप करके Microphone → Allow कीजिए, फिर दोबारा कोशिश कीजिए।', errNet: 'इंटरनेट नहीं मिल रहा। Chrome में वॉइस टाइपिंग के लिए इंटरनेट चाहिए।', errNoMic: 'कोई माइक्रोफ़ोन नहीं मिला।',
+    tips: { 'hi-IN': 'टिप: "पूर्ण विराम" बोलें तो । लगेगा, "अल्पविराम" = , "प्रश्नवाचक चिह्न" = ? और "नई लाइन" = नई पंक्ति।', 'en-IN': 'टिप: अंग्रेज़ी में "full stop", "comma", "question mark" या "new line" बोलें।', 'bn-IN': 'टिप: "দাঁড়ি" = । , "কমা" = , और "নতুন লাইন" = नई पंक्ति।', 'ur-IN': 'टिप: "فل اسٹاپ" = ۔ ، "سوالیہ نشان" = ؟ ، "نئی لائن" = नई पंक्ति।' },
+    faqH: 'अक्सर पूछे जाने वाले सवाल', footer: 'मुफ़्त टूल · कुछ सेव या अपलोड नहीं होता',
+    article: `<h2>हिंदी वॉइस टाइपिंग क्या है?</h2><p>वॉइस टाइपिंग का मतलब है बोलकर लिखना। आप माइक बटन दबाते हैं, आराम से अपनी बात बोलते हैं, और वे शब्द तुरंत स्क्रीन पर टेक्स्ट बन जाते हैं। फ़ोन पर हिंदी में लंबी बात टाइप करना — ख़ासकर मात्रा, आधे अक्षर और नुक़्ते के साथ — मुश्किल होता है। बोलकर लिखने से WhatsApp मैसेज, फ़ेसबुक पोस्ट, स्कूल का निबंध, आवेदन पत्र या YouTube वीडियो की स्क्रिप्ट कुछ ही मिनट में तैयार हो जाती है।</p>
+<h2>कैसे इस्तेमाल करें</h2><ul><li>ऊपर से भाषा चुनिए: हिंदी, अंग्रेज़ी, बांग्ला या उर्दू।</li><li>"बोलना शुरू करें" दबाइए। पहली बार ब्राउज़र माइक की अनुमति माँगेगा — Allow कीजिए।</li><li>साफ़ और सामान्य गति से बोलिए। जो शब्द अभी पक्के नहीं हुए, वे बॉक्स के ऊपर हल्के रंग में दिखते हैं; पक्के होते ही बॉक्स में आ जाते हैं।</li><li>विराम चिह्न के लिए बटन दबाइए या बोलकर लगाइए: "पूर्ण विराम" (।), "अल्पविराम" (,), "प्रश्नवाचक चिह्न" (?), "नई लाइन"।</li><li>ग़लत शब्द को बॉक्स में ख़ुद टैप करके सुधार लीजिए। कर्सर जहाँ होगा, अगला बोला हुआ टेक्स्ट वहीं जुड़ेगा।</li><li>काम हो जाए तो कॉपी, .txt डाउनलोड या शेयर से WhatsApp पर भेजिए।</li></ul>
+<h2>अच्छे नतीजे के लिए टिप्स</h2><ul><li>शांत जगह से बोलिए; पंखे, टीवी या गाड़ी का शोर शब्द बिगाड़ता है। ईयरफ़ोन का माइक अक्सर ज़्यादा साफ़ सुनता है।</li><li>छोटे-छोटे वाक्य बोलिए और हर वाक्य के बाद ज़रा रुकिए।</li><li>नाम और अंग्रेज़ी शब्द (जैसे "आधार", "PAN") साफ़ बोलिए; ज़रूरत हो तो बाद में सुधार लीजिए।</li><li>अगर माइक बार-बार रुक जाता है तो इंटरनेट देखिए — Chrome की आवाज़-पहचान ऑनलाइन चलती है।</li></ul>
+<h2>किस फ़ोन और ब्राउज़र पर चलेगा?</h2><p>Android फ़ोन पर Google Chrome में यह टूल सबसे अच्छा चलता है। Windows, Mac और Linux कंप्यूटर पर Chrome और Microsoft Edge दोनों चलते हैं। Firefox अभी वेब पेज पर वॉइस टाइपिंग नहीं देता, और iPhone के ब्राउज़रों में यह सुविधा सीमित है — वहाँ अपने कीबोर्ड का माइक बटन इस्तेमाल कीजिए (Gboard और iPhone कीबोर्ड दोनों हिंदी समझते हैं)। अगर आपके ब्राउज़र में यह नहीं चलता तो पेज आपको साफ़ बता देगा।</p>
+<h2>कहाँ काम आता है?</h2><ul><li><b>विद्यार्थी:</b> निबंध, अनुच्छेद, प्रोजेक्ट रिपोर्ट या नोट्स बोलकर लिखिए, फिर कॉपी करके Word या Google Docs में सजा लीजिए।</li><li><b>दुकान और कामकाज:</b> ग्राहक को लंबा WhatsApp मैसेज, रेट लिस्ट या ऑर्डर की जानकारी तुरंत भेजिए।</li><li><b>बड़े-बुज़ुर्ग:</b> जिन्हें फ़ोन का छोटा कीबोर्ड मुश्किल लगता है, वे बोलकर रिश्तेदारों को संदेश भेज सकते हैं।</li><li><b>YouTube और रील्स:</b> वीडियो की स्क्रिप्ट या कैप्शन पहले बोलकर लिखिए, फिर सुधारिए।</li><li><b>ऑफ़िस:</b> आवेदन, चिट्ठी या मीटिंग के नोट्स का पहला ड्राफ़्ट जल्दी तैयार कीजिए।</li></ul>
+<h2>आम दिक़्क़तें और उनका हल</h2><ul><li><b>शब्द अंग्रेज़ी अक्षरों में आ रहे हैं:</b> ऊपर सही भाषा (हिंदी) चुनिए; हिंदी चुनने पर देवनागरी में लिखा आता है।</li><li><b>कुछ नहीं लिख रहा:</b> देखिए कि माइक किसी और ऐप (कॉल, वीडियो) में तो नहीं चल रहा, और ब्राउज़र को माइक की अनुमति दी है।</li><li><b>विराम चिह्न शब्द की तरह लिख गया:</b> "पूर्ण विराम" को अलग से, ज़रा रुककर बोलिए, या । बटन दबाइए।</li></ul>
+<h2>आपकी प्राइवेसी</h2><p>NextGrade आपकी आवाज़ को रिकॉर्ड, सेव या कहीं अपलोड नहीं करता। आवाज़ से टेक्स्ट बनाने का काम आपका ब्राउज़र अपनी स्पीच सेवा से करता है (Chrome में यह Google की सेवा है), जैसे फ़ोन कीबोर्ड का माइक करता है। लिखा हुआ टेक्स्ट सिर्फ़ इस पेज में रहता है; अगली बार के लिए एक ड्राफ़्ट सिर्फ़ आपके इसी डिवाइस के ब्राउज़र में रखा जाता है, जिसे "साफ़ करें" से कभी भी मिटा सकते हैं। बैंक PIN, पासवर्ड या OTP जैसी गुप्त बातें कभी बोलकर न लिखें।</p>`,
+    faq: [['क्या हिंदी वॉइस टाइपिंग मुफ़्त है?', 'हाँ, पूरी तरह मुफ़्त। न साइन-अप, न कोई सीमा — जितना चाहें बोलिए।'], ['कौन-सा ब्राउज़र चाहिए?', 'Android या कंप्यूटर पर Google Chrome सबसे अच्छा है; कंप्यूटर पर Edge भी चलता है। Firefox और iPhone ब्राउज़र में यह सुविधा नहीं है — वहाँ कीबोर्ड का माइक इस्तेमाल कीजिए।'], ['क्या मेरी आवाज़ रिकॉर्ड होती है?', 'नहीं। हम कुछ रिकॉर्ड या सेव नहीं करते। ब्राउज़र आवाज़ को अपनी स्पीच सेवा से टेक्स्ट बनाता है; टेक्स्ट सिर्फ़ आपके डिवाइस पर रहता है।'], ['पूर्ण विराम (।) या नई लाइन कैसे लगाएँ?', '। , ? बटन दबाइए, या बोलिए: "पूर्ण विराम", "अल्पविराम", "प्रश्नवाचक चिह्न", "नई लाइन"। अंग्रेज़ी में "full stop", "comma", "question mark", "new line"।'], ['माइक अपने-आप क्यों रुक जाता है?', 'ब्राउज़र चुप रहने पर माइक बंद कर देता है। जब तक बटन "रोकें" दिखाता है, टूल उसे ख़ुद दोबारा चालू करता है। फिर भी रुके तो दोबारा दबाइए और इंटरनेट देखिए।']],
+  },
+  en: {
+    brandSub: 'Free tools · nothing is uploaded', title: '🎙️ Hindi Voice Typing — speak and it types',
+    sub: 'Tap the mic and speak — your words become text in Hindi, English, Bengali or Urdu. Copy it, download it or share it on WhatsApp.',
+    privacy: 'We do not record or save your voice. Your browser turns speech into text with its own speech service (Google’s, in Chrome) — just like the mic on a phone keyboard. The text stays in this page, on this device.',
+    speakH: 'Which language will you speak?', start: 'Start speaking', stop: 'Stop (listening…)', listening: 'Listening…',
+    copy: '📋 Copy', download: '⬇️ Download .txt', share: '📤 Share', undo: '↩️ Undo', bigger: '🔠 Bigger text', clear: '🗑️ Clear',
+    copied: 'Copied!', cleared: 'Text cleared', confirmClear: 'Delete all the text?', nothing: 'Say or type something first',
+    words: 'words', chars: 'characters', ph: 'Your text appears here. You can also type or correct it yourself.',
+    unsupported: 'Voice typing does not work in this browser. Open this page in Google Chrome on Android or a computer. On an iPhone, use the 🎙️ mic button on your keyboard — it understands Hindi too.',
+    errMic: 'Microphone permission was blocked. Tap the 🔒 in the address bar → Microphone → Allow, then try again.', errNet: 'No internet. Voice typing in Chrome needs an internet connection.', errNoMic: 'No microphone was found.',
+    tips: { 'hi-IN': 'Tip: say "पूर्ण विराम" (purn viram) for ।, "अल्पविराम" for a comma, "प्रश्नवाचक चिह्न" for ? and "नई लाइन" for a new line.', 'en-IN': 'Tip: say "full stop", "comma", "question mark" or "new line".', 'bn-IN': 'Tip: say "দাঁড়ি" for ।, "কমা" for a comma and "নতুন লাইন" for a new line.', 'ur-IN': 'Tip: "فل اسٹاپ" = ۔ , "سوالیہ نشان" = ؟ , "نئی لائن" = new line.' },
+    faqH: 'Frequently asked questions', footer: 'Free tool · nothing is saved or uploaded',
+    article: `<h2>What is Hindi voice typing?</h2><p>Voice typing means writing by speaking. You tap the mic, say what you want at a normal pace, and the words appear on screen as text. Typing long Hindi on a phone — with matras, half letters and nuktas — is slow and fiddly. Speaking instead gets a WhatsApp message, a Facebook post, a school essay, an application or a video script done in minutes.</p>
+<h2>How to use it</h2><ul><li>Pick a language at the top: Hindi, English, Bengali or Urdu.</li><li>Tap “Start speaking”. The first time, the browser asks for microphone permission — allow it.</li><li>Speak clearly at a normal speed. Words that are not final yet show in light text above the box and move into the box once they are.</li><li>Add punctuation with the buttons or by voice: “पूर्ण विराम” (।), “अल्पविराम” (,), “प्रश्नवाचक चिह्न” (?), “नई लाइन” — or in English “full stop”, “comma”, “question mark”, “new line”.</li><li>Tap into the box to correct any word yourself. New speech is added where the cursor is.</li><li>When you are done, copy it, download a .txt file or share it straight to WhatsApp.</li></ul>
+<h2>Tips for better results</h2><ul><li>Speak from a quiet place; fans, TV and traffic noise spoil words. A headset mic often hears more clearly.</li><li>Say short sentences and pause briefly after each one.</li><li>Say names and English words (like “Aadhaar”, “PAN”) clearly, and fix them afterwards if needed.</li><li>If the mic keeps stopping, check your internet — speech recognition in Chrome works online.</li></ul>
+<h2>Which phones and browsers work?</h2><p>The tool works best in Google Chrome on Android. On Windows, Mac and Linux computers both Chrome and Microsoft Edge work. Firefox does not offer voice typing on web pages yet, and browsers on the iPhone have limited support — there, use your keyboard’s mic button (Gboard and the iPhone keyboard both understand Hindi). If your browser can’t do it, the page tells you clearly.</p>
+<h2>Where it helps</h2><ul><li><b>Students:</b> dictate essays, paragraphs, project reports or notes, then copy them into Word or Google Docs to format.</li><li><b>Shops and small businesses:</b> send customers a long WhatsApp message, a rate list or order details in seconds.</li><li><b>Elders:</b> people who find a small phone keyboard hard can send messages to family just by speaking.</li><li><b>YouTube and reels:</b> speak a video script or caption first, then polish it.</li><li><b>Office work:</b> get the first draft of an application, a letter or meeting notes done quickly.</li></ul>
+<h2>Common problems and fixes</h2><ul><li><b>Hindi comes out in English letters:</b> choose Hindi as the speaking language at the top; with Hindi selected the text is written in Devanagari.</li><li><b>Nothing is being written:</b> check that no other app (a call, a video) is using the microphone, and that the browser has mic permission.</li><li><b>A punctuation word was written as a word:</b> say “पूर्ण विराम” on its own with a small pause, or tap the । button.</li><li><b>Wrong word for a name:</b> recognisers know common words best; correct names by hand after dictating.</li></ul>
+<h2>Your privacy</h2><p>NextGrade does not record, save or upload your voice anywhere. Turning speech into text is done by your browser’s own speech service (in Chrome this is Google’s service), the same way a phone keyboard’s mic works. The text stays in this page; a draft for next time is kept only in this device’s browser and can be removed any time with “Clear”. Never dictate secrets like a bank PIN, password or OTP.</p>`,
+    faq: [['Is Hindi voice typing free?', 'Yes, completely free, with no sign-up and no limit on how much you dictate.'], ['Which browser do I need?', 'Google Chrome on Android, Windows, Mac or Linux works best. Microsoft Edge on a computer also works. Firefox does not support voice typing on web pages yet; on an iPhone, use your keyboard’s mic button instead.'], ['Is my voice recorded or saved?', 'We do not record or store anything. Your browser sends the sound to its own speech service (Google’s, in Chrome) to turn it into text, the same way the mic on a phone keyboard works. The text stays in this page and, as a draft, only in this device’s browser.'], ['How do I add a full stop (purn viram) or a new line?', 'Tap the । , ? buttons, or say "purn viram", "alpviram", "prashn chinh" or "nayi line" in Hindi ("full stop", "comma", "question mark", "new line" in English). The tool turns these words into the sign.'], ['Why does it stop listening by itself?', 'Browsers stop the microphone after some silence. The tool restarts it automatically while the button shows Stop. If it still stops, tap Start again, and check the internet connection: speech recognition in Chrome needs the internet.']],
+  },
+  bn: {
+    brandSub: 'ফ্রি টুল · কিছুই আপলোড হয় না', title: '🎙️ ভয়েস টাইপিং — বলুন, লেখা হয়ে যাক',
+    sub: 'মাইক টিপে কথা বলুন — আপনার কথা বাংলা, হিন্দি, ইংরেজি বা উর্দুতে লেখা হয়ে যাবে। কপি, ডাউনলোড বা WhatsApp-এ শেয়ার করুন।',
+    privacy: 'আমরা আপনার কণ্ঠস্বর রেকর্ড বা সেভ করি না। ব্রাউজার নিজের স্পিচ পরিষেবা (Chrome-এ Google-এর) দিয়ে কথাকে লেখা বানায় — ফোনের কিবোর্ডের মাইকের মতোই। লেখা শুধু এই পেজে, এই ডিভাইসেই থাকে।',
+    speakH: 'কোন ভাষায় বলবেন?', start: 'বলা শুরু করুন', stop: 'থামান (শুনছে…)', listening: 'শুনছি…',
+    copy: '📋 কপি', download: '⬇️ .txt ডাউনলোড', share: '📤 শেয়ার', undo: '↩️ আগের অবস্থা', bigger: '🔠 বড় অক্ষর', clear: '🗑️ মুছে দিন',
+    copied: 'কপি হয়েছে!', cleared: 'লেখা মুছে গেছে', confirmClear: 'সব লেখা মুছে দেবেন?', nothing: 'আগে কিছু বলুন বা লিখুন',
+    words: 'শব্দ', chars: 'অক্ষর', ph: 'এখানে আপনার লেখা আসবে। আপনি নিজেও টাইপ বা সংশোধন করতে পারেন।',
+    unsupported: 'এই ব্রাউজারে ভয়েস টাইপিং চলে না। Android বা কম্পিউটারে Google Chrome-এ খুলুন। iPhone-এ কিবোর্ডের 🎙️ মাইক বোতাম ব্যবহার করুন — সেটাও বাংলা বোঝে।',
+    errMic: 'মাইকের অনুমতি পাওয়া যায়নি। অ্যাড্রেস বারের 🔒-এ টিপে Microphone → Allow করুন, তারপর আবার চেষ্টা করুন।', errNet: 'ইন্টারনেট নেই। Chrome-এ ভয়েস টাইপিংয়ের জন্য ইন্টারনেট লাগে।', errNoMic: 'কোনো মাইক্রোফোন পাওয়া যায়নি।',
+    tips: { 'hi-IN': 'টিপ: হিন্দিতে "पूर्ण विराम" বললে । বসবে, "अल्पविराम" = , আর "नई लाइन" = নতুন লাইন।', 'en-IN': 'টিপ: ইংরেজিতে "full stop", "comma", "question mark" বা "new line" বলুন।', 'bn-IN': 'টিপ: "দাঁড়ি" বললে । বসবে, "কমা" = , "প্রশ্নবোধক চিহ্ন" = ? আর "নতুন লাইন" = নতুন লাইন।', 'ur-IN': 'টিপ: "فل اسٹاپ" = ۔ , "سوالیہ نشان" = ؟ , "نئی لائن" = নতুন লাইন।' },
+    faqH: 'সাধারণ প্রশ্ন', footer: 'ফ্রি টুল · কিছুই সেভ বা আপলোড হয় না',
+    article: `<h2>ভয়েস টাইপিং কী?</h2><p>ভয়েস টাইপিং মানে বলে বলে লেখা। মাইক বোতাম টিপে স্বাভাবিকভাবে কথা বলুন, আর সেই শব্দগুলো সঙ্গে সঙ্গে স্ক্রিনে লেখা হয়ে যায়। ফোনে বাংলা বা হিন্দিতে লম্বা লেখা টাইপ করা — যুক্তাক্ষর, মাত্রা আর চন্দ্রবিন্দু সমেত — সময়সাপেক্ষ। বলে লিখলে WhatsApp মেসেজ, ফেসবুক পোস্ট, স্কুলের রচনা, আবেদনপত্র বা ভিডিওর স্ক্রিপ্ট কয়েক মিনিটেই তৈরি।</p>
+<h2>কীভাবে ব্যবহার করবেন</h2><ul><li>ওপরে ভাষা বেছে নিন: বাংলা, হিন্দি, ইংরেজি বা উর্দু।</li><li>"বলা শুরু করুন" টিপুন। প্রথমবার ব্রাউজার মাইকের অনুমতি চাইবে — Allow করুন।</li><li>পরিষ্কার আর স্বাভাবিক গতিতে বলুন। যে শব্দ এখনও পাকা হয়নি, তা বাক্সের ওপরে হালকা রঙে দেখায়; পাকা হলেই বাক্সে চলে আসে।</li><li>যতিচিহ্নের জন্য বোতাম টিপুন বা মুখে বলুন: "দাঁড়ি" (।), "কমা" (,), "প্রশ্নবোধক চিহ্ন" (?), "নতুন লাইন"।</li><li>ভুল শব্দ বাক্সে টিপে নিজেই ঠিক করে নিন। কার্সর যেখানে থাকবে, পরের বলা লেখা সেখানেই বসবে।</li><li>কাজ শেষ হলে কপি, .txt ডাউনলোড বা শেয়ার করে WhatsApp-এ পাঠান।</li></ul>
+<h2>ভালো ফলের জন্য টিপস</h2><ul><li>শান্ত জায়গা থেকে বলুন; পাখা, টিভি বা গাড়ির আওয়াজ শব্দ গুলিয়ে দেয়। ইয়ারফোনের মাইক প্রায়ই বেশি পরিষ্কার শোনে।</li><li>ছোট ছোট বাক্য বলুন, প্রতিটির পরে একটু থামুন।</li><li>নাম আর ইংরেজি শব্দ পরিষ্কার করে বলুন; দরকারে পরে সংশোধন করুন।</li><li>মাইক বারবার থেমে গেলে ইন্টারনেট দেখুন — Chrome-এর কথা চেনার কাজ অনলাইনে হয়।</li></ul>
+<h2>কোন ফোন আর ব্রাউজারে চলবে?</h2><p>Android ফোনে Google Chrome-এ এই টুল সবচেয়ে ভালো চলে। Windows, Mac আর Linux কম্পিউটারে Chrome আর Microsoft Edge দুটোই চলে। Firefox এখনও ওয়েব পেজে ভয়েস টাইপিং দেয় না, আর iPhone-এর ব্রাউজারে এই সুবিধা সীমিত — সেখানে কিবোর্ডের মাইক বোতাম ব্যবহার করুন। আপনার ব্রাউজারে না চললে পেজ পরিষ্কার জানিয়ে দেবে।</p>
+<h2>কোথায় কাজে লাগে?</h2><ul><li><b>ছাত্রছাত্রী:</b> রচনা, অনুচ্ছেদ, প্রজেক্ট রিপোর্ট বা নোট বলে লিখুন, তারপর কপি করে Word বা Google Docs-এ সাজিয়ে নিন।</li><li><b>দোকান ও কাজকর্ম:</b> খদ্দেরকে লম্বা WhatsApp মেসেজ, রেট লিস্ট বা অর্ডারের খুঁটিনাটি সঙ্গে সঙ্গে পাঠান।</li><li><b>বয়স্করা:</b> যাঁদের ফোনের ছোট কিবোর্ডে অসুবিধা, তাঁরা বলে বলে আত্মীয়দের বার্তা পাঠাতে পারেন।</li><li><b>YouTube আর রিলস:</b> ভিডিওর স্ক্রিপ্ট বা ক্যাপশন আগে বলে লিখুন, পরে ঠিক করুন।</li></ul>
+<h2>সাধারণ সমস্যা আর সমাধান</h2><ul><li><b>লেখা ইংরেজি অক্ষরে আসছে:</b> ওপরে ঠিক ভাষা (বাংলা) বেছে নিন।</li><li><b>কিছুই লিখছে না:</b> দেখুন মাইক অন্য কোনো অ্যাপে (কল, ভিডিও) চলছে কি না, আর ব্রাউজারকে মাইকের অনুমতি দেওয়া আছে কি না।</li><li><b>যতিচিহ্ন শব্দ হয়ে লেখা হলো:</b> "দাঁড়ি" আলাদা করে, একটু থেমে বলুন, বা । বোতাম টিপুন।</li></ul>
+<h2>আপনার গোপনীয়তা</h2><p>NextGrade আপনার কণ্ঠস্বর রেকর্ড, সেভ বা কোথাও আপলোড করে না। কথা থেকে লেখা বানানোর কাজ আপনার ব্রাউজার নিজের স্পিচ পরিষেবা দিয়ে করে (Chrome-এ এটি Google-এর পরিষেবা)। লেখা শুধু এই পেজে থাকে; পরের বারের জন্য একটি খসড়া শুধু এই ডিভাইসের ব্রাউজারে রাখা হয়, যা "মুছে দিন" টিপে যে কোনো সময় মোছা যায়। ব্যাংকের PIN, পাসওয়ার্ড বা OTP কখনও বলে লিখবেন না।</p>`,
+    faq: [['ভয়েস টাইপিং কি ফ্রি?', 'হ্যাঁ, পুরোপুরি ফ্রি। সাইন-আপ নেই, সীমা নেই — যত খুশি বলুন।'], ['কোন ব্রাউজার লাগবে?', 'Android বা কম্পিউটারে Google Chrome সবচেয়ে ভালো; কম্পিউটারে Edge-ও চলে। Firefox আর iPhone ব্রাউজারে এই সুবিধা নেই — সেখানে কিবোর্ডের মাইক ব্যবহার করুন।'], ['আমার কণ্ঠস্বর কি রেকর্ড হয়?', 'না। আমরা কিছুই রেকর্ড বা সেভ করি না। ব্রাউজার নিজের স্পিচ পরিষেবা দিয়ে কথাকে লেখা বানায়; লেখা শুধু আপনার ডিভাইসে থাকে।'], ['দাঁড়ি (।) বা নতুন লাইন কীভাবে বসাব?', '। , ? বোতাম টিপুন, বা বলুন: "দাঁড়ি", "কমা", "প্রশ্নবোধক চিহ্ন", "নতুন লাইন"। হিন্দিতে "पूर्ण विराम", ইংরেজিতে "full stop"।'], ['মাইক নিজে থেকে থেমে যায় কেন?', 'চুপ থাকলে ব্রাউজার মাইক বন্ধ করে দেয়। বোতামে "থামান" দেখালে টুল নিজেই আবার চালু করে। তবু থামলে আবার টিপুন আর ইন্টারনেট দেখুন।']],
+  },
+};
+
+// ---------- helpers
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const SELFTEST = params.has('selftest');
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { if (SELFTEST) return; try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }, del: (k) => { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } } };
+const LANGS = ['hinglish', 'hi', 'en', 'bn'];
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('vt-lang')) ? store.get('vt-lang') : deviceLang();
+const defaultSl = () => (lang === 'bn' ? 'bn-IN' : lang === 'en' ? 'en-IN' : 'hi-IN');
+let sl = SL.some((x) => x[0] === params.get('sl')) ? params.get('sl') : SL.some((x) => x[0] === store.get('vt-sl')) ? store.get('vt-sl') : defaultSl();
+const t = (k) => T[lang][k];
+const stripTags = (s) => String(s).replace(/<[^>]+>/g, '');
+let toastTimer = 0;
+const toast = (msg) => { let el = document.querySelector('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); } el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), 1800); };
+
+const txt = $('txt');
+const undoStack = [];
+const remember = () => { undoStack.push(txt.value); if (undoStack.length > 50) undoStack.shift(); };
+const saveDraft = () => store.set('vt-draft', txt.value);
+const renderCount = () => { $('count').textContent = `${countWords(txt.value)} ${t('words')} · ${[...txt.value].length} ${t('chars')}`; };
+const addText = (s) => {
+  if (!s) return;
+  remember();
+  const pos = document.activeElement === txt || txt.selectionStart !== txt.value.length ? txt.selectionStart : txt.value.length;
+  const r = insertAt(txt.value, pos, s);
+  txt.value = r.text; txt.setSelectionRange(r.pos, r.pos);
+  saveDraft(); renderCount();
+};
+
+// ---------- speech
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, want = false, restarts = 0, lastStart = 0;
+const setMicUi = () => {
+  $('micBtn').classList.toggle('live', want);
+  $('micLabel').textContent = want ? t('stop') : t('start');
+  $('micIcon').textContent = want ? '⏹️' : '🎙️';
+};
+const showErr = (msg) => { const u = $('unsupported'); u.textContent = msg; u.classList.toggle('hidden', !msg); };
+const startRec = () => {
+  if (!SR) return;
+  rec = new SR(); rec.lang = sl; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+  rec.onresult = (e) => {
+    let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const r = e.results[i];
+      if (r.isFinal) addText(applyCommands(r[0].transcript.trim(), sl)); else interim += r[0].transcript;
+    }
+    $('interim').textContent = interim || (want ? t('listening') : '');
+  };
+  rec.onerror = (e) => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { want = false; showErr(t('errMic')); }
+    else if (e.error === 'network') { want = false; showErr(t('errNet')); }
+    else if (e.error === 'audio-capture') { want = false; showErr(t('errNoMic')); }
+    setMicUi();
+  };
+  rec.onend = () => {
+    $('interim').textContent = '';
+    if (!want) return;
+    // browsers stop after silence; restart, but not in a tight loop
+    restarts = Date.now() - lastStart < 1500 ? restarts + 1 : 0;
+    if (restarts > 5) { want = false; setMicUi(); return; }
+    setTimeout(() => { if (want) { try { lastStart = Date.now(); rec.start(); } catch (err) { /* already started */ } } }, 250);
+  };
+  lastStart = Date.now();
+  try { rec.start(); } catch (err) { /* ignore */ }
+};
+const stopRec = () => { want = false; setMicUi(); if (rec) { try { rec.stop(); } catch (err) { /* ignore */ } } $('interim').textContent = ''; };
+$('micBtn').addEventListener('click', () => {
+  if (!SR) return;
+  if (want) { stopRec(); return; }
+  showErr(''); want = true; restarts = 0; setMicUi(); startRec();
+  $('interim').textContent = t('listening');
+});
+
+// ---------- UI text
+const renderSl = () => {
+  $('slChips').innerHTML = SL.map(([code, name]) => `<button class="chip${code === sl ? ' on' : ''}" type="button" data-sl="${code}">${name}</button>`).join('');
+  txt.classList.toggle('ur', sl === 'ur-IN');
+  $('tip').textContent = t('tips')[sl];
+};
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'hi-Latn' : lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('langSel').value = lang; txt.placeholder = t('ph');
+  $('article').innerHTML = t('article');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: stripTags(q), acceptedAnswer: { '@type': 'Answer', text: stripTags(a) } })) });
+  if (!SR) { showErr(t('unsupported')); $('micBtn').disabled = true; }
+  renderSl(); setMicUi(); renderCount();
+};
+
+// ---------- events
+$('langSel').addEventListener('change', (e) => { lang = e.target.value; store.set('vt-lang', lang); applyLang(); });
+$('slChips').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip'); if (!b || b.dataset.sl === sl) return;
+  const was = want; if (was) stopRec();
+  sl = b.dataset.sl; store.set('vt-sl', sl); renderSl();
+  if (was) setTimeout(() => $('micBtn').click(), 300);
+});
+document.querySelector('.punct').addEventListener('click', (e) => { const b = e.target.closest('[data-ins]'); if (b) { addText(b.dataset.ins === '\n' ? '\n' : (sl === 'ur-IN' && b.dataset.ins === '।' ? '۔' : b.dataset.ins)); txt.focus(); } });
+txt.addEventListener('input', () => { saveDraft(); renderCount(); });
+txt.addEventListener('beforeinput', remember);
+$('copyBtn').addEventListener('click', async () => {
+  if (!txt.value.trim()) { toast(t('nothing')); return; }
+  try { await navigator.clipboard.writeText(txt.value); } catch (e) { txt.select(); document.execCommand('copy'); }
+  toast(t('copied'));
+});
+$('dlBtn').addEventListener('click', () => {
+  if (!txt.value.trim()) { toast(t('nothing')); return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([`﻿${txt.value}`], { type: 'text/plain;charset=utf-8' }));
+  a.download = `voice-typing-${new Date().toISOString().slice(0, 10)}.txt`; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+$('shareBtn').addEventListener('click', async () => {
+  if (!txt.value.trim()) { toast(t('nothing')); return; }
+  if (navigator.share) { try { await navigator.share({ text: txt.value }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  location.href = `https://wa.me/?text=${encodeURIComponent(txt.value)}`;
+});
+$('undoBtn').addEventListener('click', () => { if (undoStack.length) { txt.value = undoStack.pop(); saveDraft(); renderCount(); } });
+$('bigBtn').addEventListener('click', () => { txt.classList.toggle('big'); store.set('vt-big', txt.classList.contains('big') ? '1' : '0'); });
+$('clearBtn').addEventListener('click', () => { if (!txt.value || !confirm(t('confirmClear'))) return; remember(); txt.value = ''; store.del('vt-draft'); renderCount(); toast(t('cleared')); });
+
+// ---------- start
+$('year').textContent = new Date().getFullYear();
+if (!SELFTEST) { txt.value = store.get('vt-draft') || ''; if (store.get('vt-big') === '1') txt.classList.add('big'); }
+applyLang();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ---------- ?selftest: checks the pure text functions and the page (the real microphone can't be tested here)
+if (SELFTEST) {
+  const out = document.createElement('pre'); out.id = 'selftest'; document.body.prepend(out);
+  let pass = 0, fail = 0;
+  const ok = (name, cond, extra = '') => { if (cond) pass++; else fail++; out.textContent += `${cond ? 'PASS' : 'FAIL'} ${name}${extra ? ` — ${extra}` : ''}\n`; };
+  const eq = (name, got, want) => ok(name, got === want, `got ${JSON.stringify(got)}`);
+  eq('hi full stop', applyCommands('मैं घर जा रहा हूँ पूर्ण विराम', 'hi-IN'), 'मैं घर जा रहा हूँ।');
+  eq('hi comma + question', applyCommands('राम अल्पविराम तुम कहाँ हो प्रश्नवाचक चिह्न', 'hi-IN'), 'राम, तुम कहाँ हो?');
+  eq('hi new line', applyCommands('पहली बात नई लाइन दूसरी बात', 'hi-IN'), 'पहली बात\nदूसरी बात');
+  eq('en commands any case', applyCommands('Hello Comma how are you Question Mark', 'en-IN'), 'Hello, how are you?');
+  eq('en new paragraph', applyCommands('one new paragraph two', 'en-IN'), 'one\n\ntwo');
+  eq('en word inside word untouched', applyCommands('commander', 'en-IN'), 'commander');
+  eq('bn dari', applyCommands('আমি ভালো আছি দাঁড়ি', 'bn-IN'), 'আমি ভালো আছি।');
+  eq('ur full stop', applyCommands('میں ٹھیک ہوں فل اسٹاپ', 'ur-IN'), 'میں ٹھیک ہوں۔');
+  eq('plain text unchanged', applyCommands('नमस्ते दोस्तों', 'hi-IN'), 'नमस्ते दोस्तों');
+  eq('insert into empty', insertAt('', 0, 'नमस्ते').text, 'नमस्ते');
+  eq('insert adds space', insertAt('नमस्ते', 6, 'दोस्तों').text, 'नमस्ते दोस्तों');
+  eq('no space before sign', insertAt('नमस्ते', 6, '।').text, 'नमस्ते।');
+  eq('no space after new line', insertAt('a\n', 2, 'b').text, 'a\nb');
+  eq('insert in middle', insertAt('राम घर', 3, 'आज').text, 'राम आज घर');
+  eq('cursor after insert', insertAt('राम घर', 3, 'आज').pos, 'राम आज'.length);
+  eq('word count ignores signs', countWords('राम घर गया । फिर ?'), 4);
+  ok('4 UI languages', LANGS.every((l) => T[l] && T[l].article && T[l].faq.length === 5));
+  ok('tips for every speech language', LANGS.every((l) => SL.every(([c]) => T[l].tips[c])));
+  ok('article + FAQ 500+ words (en)', stripTags(T.en.article + T.en.faq.flat().join(' ')).split(/\s+/).length >= 500, String(stripTags(T.en.article + T.en.faq.flat().join(' ')).split(/\s+/).length));
+  ok('article + FAQ 500+ words (hi)', stripTags(T.hi.article + T.hi.faq.flat().join(' ')).split(/\s+/).length >= 500, String(stripTags(T.hi.article + T.hi.faq.flat().join(' ')).split(/\s+/).length));
+  const ld = JSON.parse($('faqLd').textContent);
+  ok('FAQ JSON-LD matches list', ld.mainEntity.length === document.querySelectorAll('#faqList details').length);
+  ok('mic button state', SR ? !$('micBtn').disabled : $('micBtn').disabled && !$('unsupported').classList.contains('hidden'));
+  txt.value = ''; document.querySelector('[data-ins="?"]').click();
+  eq('punct button inserts', txt.value, '?');
+  txt.value = '';
+  out.textContent += `\n${fail ? '❌' : '✅'} ${pass} passed, ${fail} failed`;
+  document.title = `${fail ? 'FAIL' : 'PASS'} ${pass}/${pass + fail}`;
+}
+</script>
+<nav class="ng-more-tools" aria-label="More free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 और फ़्री टूल्स · More free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/typing-test/" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⌨️ Hindi &amp; English Typing Test</a><a href="/tools/bijoy/" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔡 Bijoy to Unicode Converter (and Unicode to Bijoy)</a><a href="/tools/krutidev/" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔤 Krutidev to Unicode Converter (and back)</a><a href="/tools/passport-photo/" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🪪 Passport Size Photo Maker</a><a href="/tools/doc-scanner/" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Document Scanner → PDF</a><a href="/tools/image-compress/" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗜️ Image Compressor</a><a href="/tools/pdf-compress/" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📉 PDF Compressor</a><a href="/tools/jpg-to-pdf/" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗂️ JPG / Photo to PDF</a><a href="/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">सारे टूल्स →</a></div></nav>
+<div class="ngc ngc-bottom" data-ngc="hi"><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>त्योहारों की जानकारी, शुभकामनाएँ और छोटे काम के ऐप्स।</p></div>
+<nav aria-label="टूल्स"><h4>टूल्स</h4><a href="/tools/card-print/">कार्ड प्रिंट (आधार, PAN)</a><a href="/tools/image-compress/">फ़ोटो KB कम करें</a><a href="/tools/pdf-compress/">PDF छोटा करें</a><a href="/tools/passport-photo/">पासपोर्ट फ़ोटो</a><a href="/calculator/">कैलकुलेटर</a><a href="/mausam/">आज का मौसम</a><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a><a href="/creator-guide/">क्रिएटर गाइड</a><a href="/sarkari-guide/">सरकारी गाइड</a><a href="/tools/">सभी टूल्स →</a></nav><nav aria-label="पढ़ाई"><h4>पढ़ाई</h4><a href="/nibandh/">निबंध</a><a href="/tools/jaadui-slate/">जादुई स्लेट</a><a href="/speech/">भाषण</a><a href="/kahani/">कहानियाँ</a><a href="/kids/">बच्चों की पढ़ाई</a><a href="/nuskhe/">घरेलू नुस्खे</a><a href="/surya-namaskar/">सूर्य नमस्कार</a><a href="/pranayam/">प्राणायाम</a></nav><nav aria-label="त्योहार"><h4>त्योहार</h4><a href="/festivals/">सभी त्योहार</a><a href="/calendar/2027/">कैलेंडर 2027</a><a href="/wishes/">शुभकामनाएँ</a><a href="/wish-card/">बधाई कार्ड</a><a href="/aaj/">आज का दिन</a><a href="/ekadashi/">एकादशी कब है</a><a href="/purnima/">पूर्णिमा / अमावस्या</a></nav><nav aria-label="खेल और ऐप"><h4>खेल और ऐप</h4><a href="/games/">ऑनलाइन गेम्स</a><a href="https://desi-games.nextgrade.in/">देसी गेम्स ऐप</a><a href="/apps/">ऐप्स</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/about/">हमारे बारे में</a><a href="/contact/">संपर्क करें</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="en" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Indian festivals, wishes and small useful apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Compress photo to KB</a><a href="/tools/pdf-compress/">Compress PDF</a><a href="/tools/passport-photo/">Passport photo</a><a href="/en/calculator/">Calculators</a><a href="/en/mausam/">Weather today</a><a href="/en/ghoomne-ki-jagah/">Places to visit</a><a href="/en/creator-guide/">Creator guide</a><a href="/en/sarkari-guide/">Government guides</a><a href="/en/tools/">All tools →</a></nav><nav aria-label="Learning"><h4>Learning</h4><a href="/en/nibandh/">Essays</a><a href="/tools/jaadui-slate/">Magic Slate</a><a href="/en/speech/">Speeches</a><a href="/en/kahani/">Stories</a><a href="/en/kids/">Kids learning</a><a href="/en/nuskhe/">Home remedies</a><a href="/en/surya-namaskar/">Surya Namaskar</a><a href="/en/pranayam/">Pranayama</a></nav><nav aria-label="Festivals"><h4>Festivals</h4><a href="/en/festivals/">All festivals</a><a href="/en/calendar/2027/">Calendar 2027</a><a href="/en/wishes/">Wishes</a><a href="/en/wish-card/">Wish card</a><a href="/en/aaj/">Today</a><a href="/en/ekadashi/">Ekadashi dates</a><a href="/en/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games and apps"><h4>Games and apps</h4><a href="/en/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="/en/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/en/about/">About NextGrade</a><a href="/en/contact/">Contact us</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="hinglish" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/hinglish/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Tyoharon ki jaankari, wishes aur chhote kaam ke apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Photo KB kam karo</a><a href="/tools/pdf-compress/">PDF chhota karo</a><a href="/tools/passport-photo/">Passport photo</a><a href="/hinglish/calculator/">Calculators</a><a href="/hinglish/mausam/">Aaj ka mausam</a><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a><a href="/hinglish/creator-guide/">Creator guide</a><a href="/hinglish/sarkari-guide/">Sarkari guide</a><a href="/hinglish/tools/">Sabhi tools →</a></nav><nav aria-label="Padhai"><h4>Padhai</h4><a href="/hinglish/nibandh/">Nibandh</a><a href="/tools/jaadui-slate/">Jaadui Slate</a><a href="/hinglish/speech/">Bhashan</a><a href="/hinglish/kahani/">Kahaniyan</a><a href="/hinglish/kids/">Bachchon ki padhai</a><a href="/hinglish/nuskhe/">Gharelu nuskhe</a><a href="/hinglish/surya-namaskar/">Surya Namaskar</a><a href="/hinglish/pranayam/">Pranayam</a></nav><nav aria-label="Tyohaar"><h4>Tyohaar</h4><a href="/hinglish/festivals/">Sabhi tyohaar</a><a href="/hinglish/calendar/2027/">Calendar 2027</a><a href="/hinglish/wishes/">Wishes</a><a href="/hinglish/wish-card/">Wish card</a><a href="/hinglish/aaj/">Aaj ka din</a><a href="/hinglish/ekadashi/">Ekadashi kab hai</a><a href="/hinglish/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games aur apps"><h4>Games aur apps</h4><a href="/hinglish/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="/hinglish/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/hinglish/about/">NextGrade ke baare mein</a><a href="/hinglish/contact/">Sampark karein</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="bn" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/bn/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>উৎসবের কথা, শুভেচ্ছা আর ছোট কাজের অ্যাপ।</p></div>
+<nav aria-label="টুলস"><h4>টুলস</h4><a href="/tools/card-print/">কার্ড প্রিন্ট (আধার, PAN)</a><a href="/tools/image-compress/">ছবি KB কম</a><a href="/tools/pdf-compress/">PDF ছোট করুন</a><a href="/tools/passport-photo/">পাসপোর্ট ছবি</a><a href="/bn/calculator/">ক্যালকুলেটর</a><a href="/bn/mausam/">আজকের আবহাওয়া</a><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a><a href="/bn/creator-guide/">ক্রিয়েটর গাইড</a><a href="/bn/sarkari-guide/">সরকারি গাইড</a><a href="/bn/tools/">সব টুলস →</a></nav><nav aria-label="পড়াশোনা"><h4>পড়াশোনা</h4><a href="/bn/nibandh/">রচনা</a><a href="/tools/jaadui-slate/">জাদু স্লেট</a><a href="/bn/speech/">বক্তৃতা</a><a href="/bn/kahani/">গল্প</a><a href="/bn/kids/">ছোটদের পড়া</a><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a><a href="/bn/pranayam/">প্রাণায়াম</a></nav><nav aria-label="উৎসব"><h4>উৎসব</h4><a href="/bn/festivals/">সব উৎসব</a><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a><a href="/bn/wishes/">শুভেচ্ছা</a><a href="/bn/wish-card/">শুভেচ্ছা কার্ড</a><a href="/bn/aaj/">আজকের দিন</a><a href="/bn/ekadashi/">একাদশী কবে</a><a href="/bn/purnima/">পূর্ণিমা / অমাবস্যা</a></nav><nav aria-label="গেম আর অ্যাপ"><h4>গেম আর অ্যাপ</h4><a href="/bn/games/">অনলাইন গেম</a><a href="https://desi-games.nextgrade.in/">দেশি গেমস অ্যাপ</a><a href="/bn/apps/">অ্যাপ</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/bn/about/">আমাদের কথা</a><a href="/bn/contact/">যোগাযোগ</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div>
+<script>(function(){var G={"hi":"hi","en":"en","hinglish":"hinglish","bn":"bn"};function cur(){var q=new URLSearchParams(location.search).get('lang'),h=(document.documentElement.lang||'hi').toLowerCase();if(h==='hi-latn'||q==='hinglish')return 'hinglish';if(h.indexOf('bn')===0)return 'bn';if(h.indexOf('en')===0)return 'en';if(h.indexOf('hi')===0)return 'hi';return G[q]?q:'hi';}
+function apply(){var L=cur();document.querySelectorAll('[data-ngc]').forEach(function(d){d.hidden=d.getAttribute('data-ngc')!==L;});}
+apply();new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});var sec=location.pathname.split('/')[1];document.querySelectorAll('.ngc .nav-group').forEach(function(g){if(g.querySelector('a[href$="/'+sec+'/"]'))g.querySelector('summary').setAttribute('aria-current','page');});
+document.querySelectorAll('.ngc .lang-menu a[hreflang]').forEach(function(a){var code={hi:'hi',en:'en','hi-Latn':'hinglish',bn:'bn'}[a.getAttribute('hreflang')];if(!code)return;a.addEventListener('click',function(e){e.preventDefault();var u=new URL(location.href);u.searchParams.set('lang',G[code]||code);location.href=u.toString();});});
+document.querySelectorAll('.ngc .menu-btn').forEach(function(b){var box=b.closest('.ngc');b.addEventListener('click',function(e){e.stopPropagation();var o=!box.classList.contains('menu-open');box.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',String(o));b.textContent=o?'✕':'☰';});});
+document.addEventListener('click',function(e){document.querySelectorAll('.ngc details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});document.querySelectorAll('.ngc.menu-open').forEach(function(box){if(!e.target.closest('.nav')){box.classList.remove('menu-open');var b=box.querySelector('.menu-btn');if(b){b.textContent='☰';b.setAttribute('aria-expanded','false');}}});});})();</script>
+</body>
+</html>
