@@ -187,7 +187,7 @@ const rules = [
     },
     en: {
       title: 'Kanche Game in English (Marbles) — How to Play, Pit and Circle Rules | NextGrade',
-      desc: 'Kanche is called marbles in English. How kanche is played in India: holding and flicking a marble, the pit (gucchi) game, the circle game, who plays first and who wins.',
+      desc: 'Kanche is called marbles in English. How kanche is played in India: flicking a marble, the pit (gucchi) game, the circle game and who wins.',
       h1: '🔵 How to play Kanche (Marbles) — full rules',
       lead: 'Kanche — colourful glass marbles — is one of the oldest street games in India. There are many ways to play; here are the two most popular, the pit game and the circle game, in simple words.',
       needH: 'What you need',

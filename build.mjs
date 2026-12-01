@@ -227,6 +227,13 @@ const FOOT_COLS = [
   [{ hi: 'त्योहार', en: 'Festivals', hinglish: 'Tyohaar', bn: 'উৎসব' }, [['/festivals/', { hi: 'सभी त्योहार', en: 'All festivals', hinglish: 'Sabhi tyohaar', bn: 'সব উৎসব' }], ['/calendar/2027/', { hi: 'कैलेंडर 2027', en: 'Calendar 2027', hinglish: 'Calendar 2027', bn: 'ক্যালেন্ডার ২০২৭' }], ['/wishes/', { hi: 'शुभकामनाएँ', en: 'Wishes', hinglish: 'Wishes', bn: 'শুভেচ্ছা' }], ['/wish-card/', { hi: 'बधाई कार्ड', en: 'Wish card', hinglish: 'Wish card', bn: 'শুভেচ্ছা কার্ড' }], ['/aaj/', { hi: 'आज का दिन', en: 'Today', hinglish: 'Aaj ka din', bn: 'আজকের দিন' }], ['/ekadashi/', { hi: 'एकादशी कब है', en: 'Ekadashi dates', hinglish: 'Ekadashi kab hai', bn: 'একাদশী কবে' }], ['/purnima/', { hi: 'पूर्णिमा / अमावस्या', en: 'Purnima / Amavasya', hinglish: 'Purnima / Amavasya', bn: 'পূর্ণিমা / অমাবস্যা' }]]],
   [{ hi: 'खेल और ऐप', en: 'Games and apps', hinglish: 'Games aur apps', bn: 'গেম আর অ্যাপ' }, [['/games/', { hi: 'ऑनलाइन गेम्स', en: 'Online games', hinglish: 'Online games', bn: 'অনলাইন গেম' }], ['https://desi-games.nextgrade.in/', { hi: 'देसी गेम्स ऐप', en: 'Desi Games app', hinglish: 'Desi Games app', bn: 'দেশি গেমস অ্যাপ' }, false], ['/apps/', { hi: 'ऐप्स', en: 'Apps', hinglish: 'Apps', bn: 'অ্যাপ' }]]],
 ];
+// Meta descriptions over ~160 characters get cut by Google mid-word: end at the last full sentence that fits
+// (the date sentence always comes first on festival pages), else at a word with "…" (1 Dec 2026 review).
+const clipDesc = (s, n = 160) => {
+  if (s.length <= n) return s;
+  const cut = s.slice(0, n + 1), i = Math.max(cut.lastIndexOf('। '), cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('! '));
+  return i > 70 ? cut.slice(0, i + 1) : `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:—–-]+$/, '')}…`;
+};
 // Hindi–English wish pairs block for wish and festival pages (src/wish-pairs.mjs)
 const pairsBlock = (L, slug, name) => {
   const G = PAIRS[slug]; if (!G) return '';
@@ -859,7 +866,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
       page(L, {
         path,
         title: seo ? seo.title : nd ? DT.titleY(x.name, nd.year) : F.title(x.name, x.alt),
-        description: seo ? seo.desc : nd ? `${nd.a} ${F.desc(x.name, x.when)}` : F.desc(x.name, x.when),
+        description: seo ? seo.desc : clipDesc(nd ? `${nd.a} ${F.desc(x.name, x.when)}` : F.desc(x.name, x.when)),
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [T.nav.festivals, '/festivals/'], [x.name, path]]), articleLd(L, `${x.name} (${x.alt})`, path), faqLd(faq)],
         body: `<article class="wrap narrow article">
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/festivals/')}">${esc(T.nav.festivals)}</a> › ${esc(x.name)}</p>
