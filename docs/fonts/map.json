@@ -20,5 +20,6 @@
  "family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;700&display=swap": "/fonts/css/4fc9b5f82160.css",
  "family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;700&display=swap": "/fonts/css/fddcd44e050f.css",
  "family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;700&display=swap": "/fonts/css/06839ba36121.css",
- "family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;700&display=swap": "/fonts/css/d7e32576a2f5.css"
+ "family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;700&display=swap": "/fonts/css/d7e32576a2f5.css",
+ "family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap": "/fonts/css/293452082732.css"
 }
