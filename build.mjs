@@ -313,6 +313,14 @@ const lapp = (a, L) => {
 
 // ---- Page shell
 const P = (L, path) => `${L.prefix}${path}`;
+// Link to a section that exists only in some languages: same language if it has one, else English (Roman-script readers), else the first.
+const PL = (L, langs, path) => P(langs.includes(L.code) ? L : LANGS.find((l) => l.code === (langs.includes('en') ? 'en' : langs[0])), path);
+// Hub links for sections no menu or hub linked to (audit 2 Dec 2026: ~1,000 namaz-time / ramzan / dua / loan-emi / sip pages were reachable only from the sitemap).
+const HUB_LINKS = {
+  islamic: { hi: [['🕌 नमाज़ का समय (200 शहर)', '/namaz-time/'], ['🌙 रमज़ान 2027 सेहरी-इफ़्तार टाइम', '/ramzan/'], ['🤲 दुआएँ अर्थ सहित', '/dua/']], en: [['🕌 Namaz time today (200 cities)', '/namaz-time/'], ['🌙 Ramzan 2027 Sehri & Iftar time', '/ramzan/'], ['🤲 Duas with meaning', '/dua/']], hinglish: [['🕌 Namaz time today (200 cities)', '/namaz-time/'], ['🌙 Ramzan 2027 Sehri & Iftar time', '/ramzan/'], ['🤲 Duas with meaning', '/dua/']], bn: [['🕌 আজকের নামাজের সময় (২০০ শহর)', '/namaz-time/'], ['🌙 রমজান ২০২৭ সেহরি ও ইফতার', '/ramzan/'], ['🤲 দোয়া অর্থসহ', '/dua/']] },
+  money: { hi: [['🏠 लोन EMI टेबल (होम/पर्सनल लोन)', '/loan-emi/'], ['📈 SIP टेबल (हर महीने की रकम)', '/sip/'], ['🧾 सैलरी पर इनकम टैक्स', '/income-tax/']], en: [['🏠 Loan EMI tables (home / personal loan)', '/loan-emi/'], ['📈 SIP growth tables (per monthly amount)', '/sip/'], ['🧾 Income tax on every salary', '/income-tax/']] },
+};
+const hubLinks = (L, key, langs) => `<p class="chips no-print">${(HUB_LINKS[key][L.code] || HUB_LINKS[key].en).map(([t, h]) => `<a class="tag" href="${PL(L, langs, h)}">${esc(t)}</a>`).join(' ')}</p>`;
 // Main menu, grouped (user, 21 Nov 2026: "header ko menu hierarchy wala banao", the flat list was too long).
 // Each group is a <details> dropdown (works without JavaScript); a link only shows when its section is live.
 const MENU_T = {
@@ -1008,6 +1016,7 @@ ${faqBlock(x.faq)}
 <p class="note">${esc(I.upcomingNote)}</p>
 <h2>${esc(I.linksH)}</h2>
 <div class="btns"><a class="btn btn-primary" href="/celebrate/jumma-mubarak/?lang=${L.code}">🕌 ${esc(I.jumma)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/rajab-mubarak/')}">🌙 ${esc(I.rajab)}</a><a class="btn btn-ghost" href="${P(L, '/festivals/eid-ul-fitr/')}">${esc(I.eid)}</a></div>
+${hubLinks(L, 'islamic', ['hi', 'en', 'bn'])}
 </article>`,
     }),
   );
@@ -1552,6 +1561,7 @@ ${others.length ? `<h2>${esc(U.more)}</h2>\n<div class="grid">${others.map(card)
 <h1>🧮 ${esc(U.hub)}</h1>
 <p class="lead">${esc(U.hubLead)}</p>
 <div class="grid">${CALCS.map(card).join('')}</div>
+${hubLinks(L, 'money', ['hi', 'en'])}
 </div>`,
     }));
     CALCS.forEach((c) => {
@@ -1581,6 +1591,7 @@ ${paragraphs(x.formula)}
 ${paragraphs(x.example)}
 ${(x.more || []).map((m) => `<h2>${esc(m.h)}</h2>\n${m.list ? `<ul>${m.list.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}${m.p ? paragraphs(m.p) : ''}`).join('\n')}
 ${x.tableH ? pctTable(x) : ''}
+${['emi', 'sip', 'home-loan', 'loan-eligibility', 'salary'].includes(c.slug) ? hubLinks(L, 'money', ['hi', 'en']) : ''}
 ${c.slug === 'percentage' ? related(['marks-percentage', 'discount', 'gst', 'cgpa-to-percentage', 'simple-interest']) : ''}
 <h2>${esc(U.faqH)}</h2>
 ${faqBlock(faq)}
@@ -1619,6 +1630,7 @@ ${others.length ? `<h2 class="no-print">${esc(U.more)}</h2>\n<div class="grid no
 <div class="grid">
 <a class="card" href="${P(L, '/naam/boy/')}"><span class="emoji" aria-hidden="true">👦</span><h3>${esc(U.boy)}</h3><p>${esc(U.boyLead)}</p></a>
 <a class="card" href="${P(L, '/naam/girl/')}"><span class="emoji" aria-hidden="true">👧</span><h3>${esc(U.girl)}</h3><p>${esc(U.girlLead)}</p></a>
+<a class="card" href="${PL(L, ['hi', 'en', 'bn'], '/naam-se-rashi/')}"><span class="emoji" aria-hidden="true">♈</span><h3>${esc({ hi: 'नाम से राशि', en: 'Rashi from name', hinglish: 'Naam se rashi', bn: 'নাম থেকে রাশি' }[L.code])}</h3><p>${esc({ hi: 'नाम के पहले अक्षर से राशि जानें', en: 'Find the rashi from the first letter of a name', hinglish: 'Naam ke pehle akshar se rashi jaano', bn: 'নামের প্রথম অক্ষর থেকে রাশি জানুন' }[L.code])}</p></a>
 </div>
 <h2>${esc(U.popular)}</h2>
 <ul class="naam-list">${[...boys.slice(0, 6), ...girls.slice(0, 6)].map(row).join('')}</ul>
