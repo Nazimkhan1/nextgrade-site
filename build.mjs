@@ -73,6 +73,7 @@ import { buildRegionalWishes, RLANGS } from './src/regional-wishes-build.mjs';
 import { buildSurya } from './src/surya.mjs';
 import { buildCreatorGuide } from './src/creator-guide.mjs';
 import { buildTithi } from './src/tithi-pages.mjs';
+import { buildHolidays, HOLIDAYS_NAV, holidayYear } from './src/holidays.mjs';
 import { buildSarkari, SARKARI_NAV } from './src/sarkari-guide.mjs';
 import { buildPranayam, PRANAYAM_NAV } from './src/pranayam.mjs';
 import { buildAaj, AAJ_NAV } from './src/aaj.mjs';
@@ -108,6 +109,8 @@ const tools = allTools.filter((tl) => isLive(`tool:${tl.slug}`));
 const NAAM_LIVE = isLive('page:naam-wali-image');
 const SHAADI_LIVE = isLive('page:shaadi-card');
 const PAHELI_LIVE = isLive('page:paheliyan');
+const HOLIDAYS_LIVE = isLive('page:holidays'); // /holidays/<year>/ (user 2 Dec 2026)
+const HOL_Y = holidayYear(todayIST());
 const SPEECHES = allSpeeches.filter((sp) => isLive(`speech:${sp.slug}`));
 const ESSAYS = allEssays.filter((e) => isLive(`nibandh:${e.slug}`));
 const KHEL = allRules.filter((r) => isLive(`game:${r.slug}`)); // rules page goes live with its game
@@ -162,6 +165,7 @@ const firstSentence = (s) => (String(s).match(/^.*?[।.!?](\s|$)/) || [s])[0].t
 
 // Home: "New and trending" links (user 24 Nov: new pages should be linked from the home page for Google)
 const HOME_NEW = [
+  [`/holidays/${HOL_Y}/`, '🗓️', { hi: `छुट्टियों की लिस्ट ${HOL_Y} (सरकारी + प्राइवेट)`, en: `Holiday list ${HOL_Y} (govt + private)`, hinglish: `Holiday list ${HOL_Y} (sarkari + private)`, bn: `ছুটির তালিকা ${HOL_Y} (সরকারি + প্রাইভেট)` }, true],
   ['/bangla-tarikh/', '📅', { hi: 'आज की बांग्ला तारीख़', en: 'Bangla date today', hinglish: 'Aaj ki Bangla tarikh', bn: 'আজকের বাংলা তারিখ' }, true],
   ['/solar-calculator/', '☀️', { hi: 'सोलर कैलकुलेटर + सब्सिडी', en: 'Solar calculator + subsidy', hinglish: 'Solar calculator + subsidy', bn: 'সোলার ক্যালকুলেটর + ভর্তুকি' }, true],
   ['/ghar-banane-ka-kharcha/', '🏠', { hi: 'घर बनाने का ख़र्च कैलकुलेटर', en: 'House construction cost', hinglish: 'Ghar banane ka kharcha', bn: 'বাড়ি তৈরির খরচ' }, true],
@@ -336,7 +340,7 @@ const menuFor = (L) => {
   const groups = [
     [M.stories, [['/kahani/', M.allStories], ...['panchatantra', 'akbar-birbal', 'tenali-raman', 'jataka', 'aesop', 'lok-katha'].map((s) => [`/kahani/${s}/`, M[s]])]],
     [M.study, [...(ESSAYS.length ? [['/nibandh/', M.nibandh]] : []), ...(SPEECHES.length ? [['/speech/', M.speech]] : []), ...(PAHELI_LIVE ? [['/paheliyan/', M.paheli]] : []), ...(FF_LIVE ? [['/full-form/', M.ff]] : []), ...(BABY_LIVE ? [['/naam/', M.naam]] : []), ...Object.entries(VYAKARAN_NAV[L.code] || {}), ...(APP_NAV[L.code] ? [['/application/', APP_NAV[L.code]]] : [])]],
-    [M.fest, [['/festivals/', M.festivals], [`/festivals/${LIST_YEAR}/`, M.dates(LIST_YEAR)], ['/kitne-din-baaki/', CD_NAV[L.code]], [`/calendar/${CAL_YEAR}/`, CT[L.code].nav], ['/bangla-tarikh/', BT_NAV[L.code]], ['/wishes/', M.wishes], ['/wish-card/', M.card], ...(SHAADI_LIVE ? [['/shaadi-card/', M.shaadiCard]] : []), ...(NAAM_LIVE ? [['/naam-wali-image/', M.naamImg]] : []), ['/islamic-calendar/', M.islamic]]],
+    [M.fest, [['/festivals/', M.festivals], [`/festivals/${LIST_YEAR}/`, M.dates(LIST_YEAR)], ['/kitne-din-baaki/', CD_NAV[L.code]], [`/calendar/${CAL_YEAR}/`, CT[L.code].nav], ...(HOLIDAYS_LIVE ? [[`/holidays/${HOL_Y}/`, HOLIDAYS_NAV[L.code](HOL_Y)]] : []), ['/bangla-tarikh/', BT_NAV[L.code]], ['/wishes/', M.wishes], ['/wish-card/', M.card], ...(SHAADI_LIVE ? [['/shaadi-card/', M.shaadiCard]] : []), ...(NAAM_LIVE ? [['/naam-wali-image/', M.naamImg]] : []), ['/islamic-calendar/', M.islamic]]],
     [M.games, [['/games/', M.allGames], ...(KHEL.length ? [['/khel/', M.khel]] : [])]],
     [M.kids, [['/kids/', M.kidsAll], ...KIDS_SETS.slice(0, 8).map((s) => [`/kids/${s.slug}/`, s.name[L.code] || s.name.en]), ['/tools/jaadui-slate/', { hi: 'जादुई स्लेट', en: 'Magic Slate', hinglish: 'Jaadui Slate', bn: 'জাদু স্লেট' }[L.code], true]]],
     [M.tools, [...(tools.length ? [['/tools/', M.allTools], ['/tools/card-print/', { hi: 'कार्ड प्रिंट (आधार, PAN)', en: 'Card print (Aadhaar, PAN)', hinglish: 'Card print (Aadhaar, PAN)', bn: 'কার্ড প্রিন্ট (আধার, PAN)' }[L.code], true]] : []), ...(CALCS.length ? [['/calculator/', M.calc]] : []), ['/mausam/', WT[L.code].nav], ['/sarkari-guide/', SARKARI_NAV[L.code]], ['/number-in-words/', NW_NAV[L.code]], ['/desi-naap/', DN_NAV[L.code]], ['/ghar-banane-ka-kharcha/', CC_NAV[L.code]], ['/solar-calculator/', SOLAR_NAV[L.code]], ['/inverter-calculator/', INV_NAV[L.code]], ['/rto/', RTO_NAV[L.code]], ['/time/', WORLD_NAV[L.code][0]], ['/sunrise-sunset/', SC_NAV[L.code]], ['/currency/', WORLD_NAV[L.code][1]], ['/ghoomne-ki-jagah/', TT[L.code].nav], ['/nuskhe/', NUSKHE_UI[L.code].menu], ['/surya-namaskar/', { hi: 'सूर्य नमस्कार', en: 'Surya Namaskar', hinglish: 'Surya Namaskar', bn: 'সূর্য নমস্কার' }[L.code]], ['/pranayam/', PRANAYAM_NAV[L.code]], ['/apps/', M.apps]]],
@@ -655,7 +659,7 @@ LANGS.forEach((L) => {
 <nav class="tiles" aria-label="Quick links">${HOME_TILES.map(([h, ic, c, n, perLang]) => `<a class="tile" href="${perLang ? P(L, h) : `${h}?lang=${L.game}`}"><i class="c-${c}">${icon(ic, 26)}</i>${esc(n[L.code])}</a>`).join('')}</nav>
 </section></div>
 <section><h2>${esc(UT[L.code].homeH)}</h2><div class="pills">${TOOL_CATS.filter((c) => toolsIn(c).length).map((c) => `<a href="${P(L, `/tools/#${c.id}`)}">${c.emoji} ${esc(c.name[L.code])}</a>`).join('')}${CALCS.length ? `<a href="${P(L, '/calculator/')}">${esc(UT[L.code].calcH)}</a>` : ''}</div><p><a class="see-all" href="${P(L, '/tools/')}">${esc(UT[L.code].all)}</a></p></section>
-<section><h2>${esc(HOME_NEW_H[L.code])}</h2>${((items) => `<div class="pills">${items.slice(0, 12).join('')}</div>${items.length > 12 ? `<details class="more-pills"><summary class="see-all">${esc({ hi: 'और देखें', en: 'Show more', hinglish: 'Aur dekhein', bn: 'আরও দেখুন' }[L.code])} (${items.length - 12})</summary><div class="pills" style="margin-top:10px">${items.slice(12).join('')}</div></details>` : ''}`)(HOME_NEW.filter(([h]) => h !== '/shaadi-card/' || SHAADI_LIVE).map(([h, e, n, perLang]) => `<a href="${perLang ? P(L, h) : `${h}?lang=${L.game}`}">${e} ${esc(n[L.code])}</a>`))}</section>
+<section><h2>${esc(HOME_NEW_H[L.code])}</h2>${((items) => `<div class="pills">${items.slice(0, 12).join('')}</div>${items.length > 12 ? `<details class="more-pills"><summary class="see-all">${esc({ hi: 'और देखें', en: 'Show more', hinglish: 'Aur dekhein', bn: 'আরও দেখুন' }[L.code])} (${items.length - 12})</summary><div class="pills" style="margin-top:10px">${items.slice(12).join('')}</div></details>` : ''}`)(HOME_NEW.filter(([h]) => (h !== '/shaadi-card/' || SHAADI_LIVE) && (!h.startsWith('/holidays/') || HOLIDAYS_LIVE)).map(([h, e, n, perLang]) => `<a href="${perLang ? P(L, h) : `${h}?lang=${L.game}`}">${e} ${esc(n[L.code])}</a>`))}</section>
 <section><h2>${esc(T.home.secUpcoming)}</h2><div class="grid">${upcoming().slice(0, 4).map(festivalCard(L)).join('')}</div><p><a class="see-all" href="${P(L, '/festivals/')}">${esc(HOME_ALL[L.code].fest)} →</a></p></section>
 <section><h2>${esc(T.stories.h1)}</h2><div class="grid">${stories.slice(0, 3).map(storyCard(L)).join('')}</div><p><a class="see-all" href="${P(L, '/kahani/')}">${esc(T.stories.all)} →</a></p></section>
 <section><h2>${esc(T.home.secGames)}</h2><div class="grid">${games.slice(0, 6).map(gameCard(L)).join('')}</div><p><a class="see-all" href="${P(L, '/games/')}">${esc(HOME_ALL[L.code].games(games.length))} →</a></p></section>
@@ -823,6 +827,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
   buildSurya(L, { page, write, P, esc, T, breadcrumbLd, articleLd });
   buildCreatorGuide(L, { page, write, P, esc, T, breadcrumbLd });
   buildTithi(L, { page, write, P, esc, T, breadcrumbLd });
+  if (HOLIDAYS_LIVE) buildHolidays(L, { page, write, P, esc, T, breadcrumbLd, today: todayIST(), festYear: LIST_YEAR, calYear: CAL_YEAR });
   buildSarkari(L, { page, write, P, esc, T, breadcrumbLd });
   buildPranayam(L, { page, write, P, esc, T, breadcrumbLd });
   buildNumberWords(L, { page, write, P, esc, T, breadcrumbLd });
@@ -2035,7 +2040,7 @@ const lastmodBase = (url) => {
   if (mk && releases[`game:${mk[1]}`]) return releases[`game:${mk[1]}`];
   const m2 = path.match(/^\/(speech|nibandh)\/([^/]+)\/$/);
   if (m2 && releases[`${m2[1]}:${m2[2]}`]) return releases[`${m2[1]}:${m2[2]}`];
-  const pg = { '/paheliyan/': 'page:paheliyan', '/naam-wali-image/': 'page:naam-wali-image' }[path] || (path.startsWith('/naam-wali-image/') && 'page:naam-wali-image');
+  const pg = { '/paheliyan/': 'page:paheliyan', '/naam-wali-image/': 'page:naam-wali-image' }[path] || (path.startsWith('/naam-wali-image/') && 'page:naam-wali-image') || (path.startsWith('/holidays/') && 'page:holidays');
   if (pg && releases[pg]) return [CONTENT_DATE, releases[pg]].sort().pop();
   if (path === '/khel/') { const ds = allRules.map((r) => releases[`game:${r.slug}`]).filter((d) => d && d <= todayIST()).sort(); if (ds.length) return ds.pop(); }
   if (['/speech/', '/nibandh/'].includes(path)) { const ds = Object.entries(releases).filter(([k, d]) => k.startsWith(path === '/speech/' ? 'speech:' : 'nibandh:') && d <= todayIST()).map(([, d]) => d).sort(); if (ds.length) return ds.pop(); }
