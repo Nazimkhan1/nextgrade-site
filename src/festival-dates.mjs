@@ -1,9 +1,13 @@
 /**
  * Calendar dates for the festival pages ("Holi 2027 kab hai?") and the /festivals/2027/ list.
- * Lunar festivals move every year — add the next year's dates before the last one here passes.
+ * Lunar festivals move every year. The years nobody has typed in are worked out by src/panchang.mjs
+ * (dynamic, 2 Dec 2026: today's year … three years ahead) and marked `auto`; a hand-checked date below always
+ * wins over the computed one for the same festival day. Test: node scripts/test-panchang.mjs
  * Checked 18 Nov 2026 against several panchang sites (freepanchang, samvat, nakshtratak, vedicdisha,
  * drikpanchang, mypanchang). Where they differ, the note says so. Eid depends on the moon.
  */
+import { computeDates, addDays } from './panchang.mjs';
+
 const LIST_YEAR = '2027'; // the year shown on /festivals/<year>/
 
 const DATES = {
@@ -35,7 +39,31 @@ const FIXED_MD = { christmas: '12-25', 'new-year': '01-01', 'republic-day': '01-
   const y0 = new Date().getUTCFullYear();
   for (const [slug, md] of Object.entries(FIXED_MD)) DATES[slug] = [y0 - 1, y0, y0 + 1, y0 + 2, y0 + 3].map((y) => ({ d: `${y}-${md}` }));
 }
-/** Lunar festivals whose last listed date is within `days` of today: add next year's date to DATES (the build warns). */
+// Computed dates for the years not typed in above (an auto date within 60 days of a hand-checked one is the same
+// festival day and is dropped). Year-specific notes are rebuilt from the computed dates (AUTO_NOTES).
+const AUTO_NOTE = { 'eid-ul-fitr': 'moon', 'eid-ul-adha': 'moon', onam: 'onam', 'guru-gobind-singh-jayanti': 'ggsA', holi: 'holiA', pongal: 'pongalA', 'chhath-puja': 'chhathA', navratri: 'navrA' };
+{
+  const today = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10), y0 = +today.slice(0, 4), near = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) < 60 * 864e5;
+  for (const slug of Object.keys(DATES)) {
+    if (FIXED_MD[slug]) continue;
+    const auto = computeDates(slug, y0, y0 + 3);
+    if (!auto) continue;
+    for (const d of auto) {
+      if (d < today || DATES[slug].some((x) => near(x.d, d))) continue; // only upcoming days
+      const e = { d, auto: true };
+      const n = AUTO_NOTE[slug];
+      if (n) e.note = n;
+      if (n === 'moon') e.approx = true;
+      if (n === 'holiA') e.args = [addDays(d, -1)];
+      if (n === 'pongalA') e.args = [addDays(d, -1)];
+      if (n === 'chhathA') e.args = [addDays(d, -2), addDays(d, -1), d, addDays(d, 1)];
+      if (n === 'navrA') { const dus = computeDates('dussehra', +d.slice(0, 4), +d.slice(0, 4)).find((x) => x > d); if (dus) e.args = [dus]; else delete e.note; }
+      DATES[slug].push(e);
+    }
+    DATES[slug].sort((a, b) => a.d.localeCompare(b.d));
+  }
+}
+/** Festivals whose last date is within `days` of today (only if the calculation has no date for them: the build warns). */
 const datesRunningOut = (today, days = 90) => {
   const lim = new Date(Date.parse(`${today}T00:00:00Z`) + days * 864e5).toISOString().slice(0, 10);
   return Object.entries(DATES).filter(([slug, l]) => !FIXED_MD[slug] && l.map((x) => x.d).sort().pop() < lim).map(([slug, l]) => `${slug} (last ${l.map((x) => x.d).sort().pop()})`);
@@ -108,6 +136,16 @@ const S = {
 const parse = (ymd) => new Date(`${ymd}T00:00:00Z`);
 const fmt = (code, ymd) => { const d = parse(ymd); return code === 'en' ? `${d.getUTCDate()} ${MO.en[d.getUTCMonth()]} ${d.getUTCFullYear()}` : `${d.getUTCDate()} ${MO[code][d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 const weekday = (code, ymd) => WD[code][parse(ymd).getUTCDay()];
+const dayMonth = (code, ymd) => { const d = parse(ymd); return `${d.getUTCDate()} ${MO[code][d.getUTCMonth()]}`; };
+// Notes for computed dates: same facts as the hand-written notes, with the dates filled in.
+const AUTO_NOTES = {
+  hi: { holiA: (a) => `होलिका दहन एक शाम पहले, ${a} को।`, pongalA: (a) => `भोगी ${a} को।`, chhathA: (a, b, c, d) => `नहाय-खाय ${a}, खरना ${b}, संध्या अर्घ्य ${c}, उषा अर्घ्य ${d}।`, navrA: (a) => `यह नवरात्रि का पहला दिन है; दशहरा ${a} को।`, ggsA: () => 'यह पंचांग (पौष शुक्ल सप्तमी) की तारीख़ है; नानकशाही कैलेंडर के अनुसार 5 जनवरी।' },
+  hinglish: { holiA: (a) => `Holika Dahan ek shaam pehle, ${a} ko.`, pongalA: (a) => `Bhogi ${a} ko.`, chhathA: (a, b, c, d) => `Nahay-Khay ${a}, Kharna ${b}, Sandhya Arghya ${c}, Usha Arghya ${d}.`, navrA: (a) => `Yeh Navratri ka pehla din hai; Dussehra ${a} ko.`, ggsA: () => 'Yeh panchang (Paush Shukla Saptami) ki tareekh hai; Nanakshahi calendar ke hisaab se 5 January.' },
+  en: { holiA: (a) => `Holika Dahan is the evening before, ${a}.`, pongalA: (a) => `Bhogi is on ${a}.`, chhathA: (a, b, c, d) => `Nahay-Khay ${a}, Kharna ${b}, Sandhya Arghya ${c}, Usha Arghya ${d}.`, navrA: (a) => `This is the first day of Navratri; Dussehra is on ${a}.`, ggsA: () => 'This is the panchang date (Paush Shukla Saptami); by the Nanakshahi calendar it is 5 January.' },
+  bn: { holiA: (a) => `হোলিকা দহন আগের সন্ধ্যায়, ${a}।`, pongalA: (a) => `ভোগী ${a}।`, chhathA: (a, b, c, d) => `নহায়-খায় ${a}, খরনা ${b}, সন্ধ্যা অর্ঘ্য ${c}, ঊষা অর্ঘ্য ${d}।`, navrA: (a) => `এটা নবরাত্রির প্রথম দিন; দশেরা ${a}।`, ggsA: () => 'এটা পঞ্জিকার (পৌষ শুক্লা সপ্তমী) তারিখ; নানকশাহী ক্যালেন্ডারে ৫ জানুয়ারি।' },
+};
+/** The note for one date entry in one language ('' if none). */
+const noteText = (code, e) => !e.note ? '' : AUTO_NOTES[code][e.note] ? AUTO_NOTES[code][e.note](...(e.args || []).map((d) => dayMonth(code, d))) : S[code].notes[e.note] || '';
 
 /** The next date (today or later) for a festival, with ready-made text for one language, or null. */
 const nextFestivalDate = (slug, code, name, today) => {
@@ -116,14 +154,14 @@ const nextFestivalDate = (slug, code, name, today) => {
   const s = S[code], y = e.d.slice(0, 4), date = fmt(code, e.d), wd = weekday(code, e.d);
   const days = Math.round((parse(e.d) - parse(today)) / 864e5);
   const left = days === 0 ? s.today : days === 1 ? s.tomorrow : s.left(days);
-  const a = (e.approx ? s.aApprox : s.a)(name, date, wd) + (e.note ? ` ${s.notes[e.note]}` : '');
+  const a = (e.approx ? s.aApprox : s.a)(name, date, wd) + (e.note ? ` ${noteText(code, e)}` : '');
   return { year: y, date, weekday: wd, days, left, q: s.q(name, y), a, approx: !!e.approx, ymd: e.d };
 };
 
 /** All festival dates in one calendar year, sorted. */
 const festivalsInYear = (year) => Object.entries(DATES).flatMap(([slug, list]) => list.filter((x) => x.d.startsWith(`${year}-`)).map((x) => ({ slug, ...x }))).sort((a, b) => a.d.localeCompare(b.d));
 
-export { LIST_YEAR, DATES, FIXED_MD, nextFestivalDate, festivalsInYear, datesRunningOut, fmt, weekday, S as DATE_TEXT };
+export { LIST_YEAR, DATES, FIXED_MD, noteText, nextFestivalDate, festivalsInYear, datesRunningOut, fmt, weekday, S as DATE_TEXT };
 
 // Dates corrected after a page went live: slug → day of the fix (sitemap lastmod of the festival page and the
 // year/month lists that show the date, so Google re-reads them).

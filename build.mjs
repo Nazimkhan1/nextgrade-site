@@ -43,7 +43,7 @@ const FF_HI_UI = {
 import { whyFaq } from './src/festival-why.mjs';
 import { festSeo, FEST_SEO } from './src/festival-seo.mjs';
 import { rules as allRules, KHEL_UI } from './src/khel.mjs';
-import { LIST_YEAR, DATES, nextFestivalDate, festivalsInYear, datesRunningOut, fmt, weekday, DATE_TEXT, DATE_FIXED } from './src/festival-dates.mjs';
+import { LIST_YEAR, DATES, noteText, nextFestivalDate, festivalsInYear, datesRunningOut, fmt, weekday, DATE_TEXT, DATE_FIXED } from './src/festival-dates.mjs';
 import { buildWeather, WT } from './src/weather.mjs';
 import { buildTaxPages, SALARIES } from './src/tax-pages.mjs';
 import { buildMoneyPages } from './src/money-pages.mjs';
@@ -690,7 +690,7 @@ LANGS.forEach((L) => {
   {
     const DT = DATE_TEXT[L.code], path = `/festivals/${LIST_YEAR}/`;
     const rows = festivalsInYear(LIST_YEAR).filter((e) => festivals.some((z) => z.slug === e.slug)).map((e) => { const f = festivals.find((z) => z.slug === e.slug); const x = lf(f, L); return { e, f, x }; });
-    const notes = [...new Set(rows.filter((r) => r.e.note).map((r) => `${r.x.name}: ${DT.notes[r.e.note]}`))];
+    const notes = [...new Set(rows.filter((r) => r.e.note).map((r) => `${r.x.name}: ${noteText(L.code, r.e)}`))];
     // month by month, each with its own H2 (Search Console 30 Nov: "january festival 2027", "festivals in january 2027") and a link to that month's calendar
     const MT = {
       hi: { h: (m, y) => `${m} ${y} के त्योहार`, p: (m, y, n, ns) => `${m} ${y} में ${n} बड़े त्योहार: ${ns.join(', ')}।`, cal: (m, y) => `${m} ${y} का कैलेंडर (छुट्टियों के साथ)` },

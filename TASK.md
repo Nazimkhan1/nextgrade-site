@@ -438,3 +438,8 @@ Each page has: a short write-up, 10+ Hindi/Hinglish wishes + English wishes with
 ## Kattam-Katti / Zero-Kaata (18 Nov 2026)
 - `game:kattam-katti` → games line (after aam-todo). `src/static/games/kattam-katti/`: tic-tac-toe on a chalk slate (DOM + animated SVG marks, strike line), vs computer — easy (mostly random), medium (wins/blocks most of the time), hard (minimax, never loses) — or 2 players with names; best-of-5 match, first move alternates; 4 languages, tips, facts (255,168 games, OXO 1952), FAQ (FAQPage); no music; offline sw.
 - Tested: hard vs 150 random games = 0 losses; 2-player mode; all languages.
+
+## 2 Dec 2026: festival dates are dynamic (user: "yeh dynamic karo")
+- [x] `src/panchang.mjs` works out lunar/solar festival dates in the build (Meeus Sun/Moon, Lahiri, New Delhi sunrise; Drik Panchang rules: tithi at sunrise/madhyahna/aparahna/pradosh/nishita, bhadra for Raksha Bandhan, Holika Dahan, sankranti for Lohri/Makar Sankranti/Pongal/Baisakhi, Thiruvonam in Chingam for Onam; Eid = Umm al-Qura + 1 day, "expected").
+- `festival-dates.mjs` keeps the hand-checked dates (they always win); upcoming years up to +3 are filled from the calculation, marked `auto`, with year notes (Holika Dahan, Bhogi, Chhath days, Dussehra) rebuilt from computed dates. No more "dates running out" warning.
+- Check: `node scripts/test-panchang.mjs` → 75/75 published dates 2024–2027 match (`--show` lists the next years). Known limits: Janmashtami smarta/vaishnava split (2025), eclipse-year Holi (2026) — hand-type such years in DATES.
