@@ -449,3 +449,10 @@ Each page has: a short write-up, 10+ Hindi/Hinglish wishes + English wishes with
 - Content: DoPT OM F.No. 12/2/2023-JCA (16 Jul 2026) — 17 gazetted + 32 restricted (weekdays computed, checked against the OM: 0 mismatches), offices outside Delhi (14 + 3 of 12), private jobs (state law + company policy, no binding claims), bank note, long weekends worked out from the list (grouped cards, RH days named), FAQ (FAQPage) incl. "Holi 22 or 23 March" (DoPT 23, Drik 22), next-holiday countdown, print.
 - New year: add `HOLIDAY_DATA[<year>]` when DoPT publishes (June–July); menu switches to next year from 1 Oct if that list exists.
 - Later (plan): state-wise lists, bank holidays by state, .ics download.
+
+## 2 Dec 2026: Items 1–5 (commit b6ff4dd), live on main same day (user: "jo jo kaam aya usko live kar do")
+- [x] New Year essay + speech (`src/nibandh.mjs`, `src/speeches-more.mjs`); Makar Sankranti + Lohri essays (`/nibandh/lohri/`, …).
+- [x] Birthday wishes by relation (`src/birthday-relations.mjs`) → `/wishes/birthday/<relation>/` (patni, …).
+- [x] `/kaise-karein/` guides (`src/kaise-karein.mjs`).
+- [x] Bijli bill calculator `/calculator/bijli-bill/` (`src/calculators.mjs`, `src/assets/calc.js`) — plan item D4, done early.
+- Note: English festival pages keep their "wishes in Hindi" block — user decided 2 Dec: "jaisa hai waisa rahne do".
