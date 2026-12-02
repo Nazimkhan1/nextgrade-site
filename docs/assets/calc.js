@@ -302,6 +302,29 @@
       var total = emi * n;
       show(row(S('eligible', 'Loan you can get'), '₹ ' + fmt(p), true) + row(S('emiRow', 'Monthly EMI'), '₹ ' + fmt(emi)) + row(S('interest', 'Total interest'), '₹ ' + fmt(total - p)) + row(S('total', 'Total payment'), '₹ ' + fmt(total)));
     },
+    // Electricity units + bill (bijli-bill): rows of [watts, how many, hours a day]; rate and fixed charge are the user's own
+    bijli: function () {
+      var rows = form.querySelectorAll('.bj-table tbody tr'), items = [], day = 0;
+      for (var i = 0; i < rows.length; i++) {
+        var ins = rows[i].querySelectorAll('input');
+        var w = parseFloat(ins[0].value) || 0, n = parseFloat(ins[1].value) || 0, h = Math.min(24, parseFloat(ins[2].value) || 0);
+        var u = w * n * h / 1000;
+        if (u > 0) { items.push([rows[i].cells[0].textContent, u]); day += u; }
+      }
+      if (!day) return err(S('fill', 'Fill the number and hours for at least one appliance.'));
+      var d = num('days'); if (isNaN(d) || d <= 0) d = 30;
+      var month = day * d, rate = num('rate'), fixed = num('fixed'), unit = S('unit', 'units');
+      var html = row(S('perMonth', 'Units per month'), '<b>' + fmt(month, 1) + '</b> ' + unit, true) + row(S('perDay', 'Units per day'), fmt(day, 2));
+      if (!isNaN(rate) && rate > 0) {
+        var energy = month * rate, fx = !isNaN(fixed) && fixed > 0 ? fixed : 0;
+        html += row(S('bill', 'Estimated bill'), '₹ ' + fmt(energy + fx, 0), true) + row(S('energy', 'Units × rate'), '₹ ' + fmt(energy, 0)) + (fx ? row(S('fixedRow', 'Fixed charge'), '₹ ' + fmt(fx, 0)) : '');
+      } else html += '<p class="calc-note">' + S('noRate', 'Enter the rate from your bill to see the bill.') + '</p>';
+      items.sort(function (a, b) { return b[1] - a[1]; });
+      var safe = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+      html += '<p class="calc-note"><b>' + S('top', 'Biggest users of power') + '</b></p>';
+      for (var j = 0; j < Math.min(5, items.length); j++) html += row(safe(items[j][0]), fmt(items[j][1] * d, 1) + ' ' + unit + ' (' + Math.round(items[j][1] / day * 100) + '%)');
+      show(html + '<p class="calc-note">' + S('note', 'This is an estimate.') + '</p>');
+    },
     bmi: function () {
       var w = num('w'), h = num('h'), unit = val('hunit') || 'cm';
       if (isNaN(w) || isNaN(h) || w <= 0 || h <= 0) return err(S('fill', 'Please enter weight and height.'));

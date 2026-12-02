@@ -33,6 +33,13 @@
 - How to withdraw PF online: Where — EPFO member portal (unifiedportal-mem.epfindia.gov.in) — with UAN and password; You need — Active UAN + Aadhaar, PAN and an Aadhaar-seeded bank account (KYC); Fee — None — EPFO's online service is free; Helpline — 14470 / 1800-118-005 (EPFO). Official site: https://unifiedportal-mem.epfindia.gov.in/memberinterface/ — https://nextgrade.in/en/sarkari-guide/pf-withdrawal-online/
 - How to apply for a learner licence (LL) online: Where — sarathi.parivahan.gov.in (via parivahan.gov.in) — choose your state; Age — Gearless two-wheeler up to 50cc: 16 (with parent consent); other vehicles: 18 — as shown on the portal; Fee — Shown on the portal for your state; Validity — LL valid 6 months; permanent DL test after 30 days and before the LL expires. Official site: https://sarathi.parivahan.gov.in/ — https://nextgrade.in/en/sarkari-guide/learner-licence-apply/
 
+## Forms: PDF size, photo KB, signature, passport photo
+
+- How to reduce PDF size: Easiest way — Choose the KB in the PDF compressor → add the PDF → download; Scanned PDF — Turn on "black & white" — it cuts the size the most; Common limits — 100 KB, 200 KB, 300 KB, 500 KB or 1 MB; Need an app? — No — it runs in the browser and your file is not uploaded — https://nextgrade.in/en/kaise-karein/pdf-size-kam-kaise-kare/
+- How to reduce photo size in KB: Easiest way — Choose the KB in the image compressor → add the photo → download; KB vs px — KB = file weight; px = width and height of the photo — a form can ask for both; Common form sizes — Photo 20–50 KB, signature 10–20 KB (banks: 200×230 px photo); Many photos at once? — Yes — pick them all and download a ZIP — https://nextgrade.in/en/kaise-karein/photo-size-kb-kam-kaise-kare/
+- How to create an online signature: Easiest way — Signature maker → sign or add a photo → download PNG/JPG; For forms — Most forms: white background, black/blue ink, 10–20 KB; To place on a PDF/document — Transparent PNG — the white behind it does not show; Is this a DSC? — No — it is an image of your signature, not a legal digital signature certificate — https://nextgrade.in/en/kaise-karein/online-signature-kaise-banaye/
+- How to make a passport size photo at home: Common size in India — 3.5 × 4.5 cm, white background; US visa — 2 × 2 inch (5.1 × 5.1 cm); For printing — Many photos on one 4×6 inch sheet — the cost of a single print at a photo shop; Indian passport — The photo is taken at the Passport Seva Kendra (PSK) — you do not need to bring one — https://nextgrade.in/en/kaise-karein/passport-size-photo-kaise-banaye/
+
 ## House construction (thumb rules, Nov 2026 estimate)
 
 - Cost per sq ft: basic ₹1600–1900, standard ₹1900–2400, premium ₹2500–3500 (without land/interiors) — https://nextgrade.in/en/ghar-banane-ka-kharcha/
@@ -200,10 +207,50 @@
 - 2027-11-14: Guru Nanak Jayanti — https://nextgrade.in/en/festivals/guru-nanak-jayanti/
 - 2027-12-25: Christmas — https://nextgrade.in/en/festivals/christmas/
 - 2028-01-01: New Year — https://nextgrade.in/en/festivals/new-year/
+- 2028-01-04: Guru Gobind Singh Jayanti — https://nextgrade.in/en/festivals/guru-gobind-singh-jayanti/
+- 2028-01-14: Lohri — https://nextgrade.in/en/festivals/lohri/
+- 2028-01-15: Makar Sankranti — https://nextgrade.in/en/festivals/makar-sankranti/
+- 2028-01-15: Pongal — https://nextgrade.in/en/festivals/pongal/
 - 2028-01-26: Republic Day — https://nextgrade.in/en/festivals/republic-day/
+- 2028-01-31: Vasant Panchami — https://nextgrade.in/en/festivals/vasant-panchami/
+- 2028-02-23: Maha Shivratri — https://nextgrade.in/en/festivals/maha-shivratri/
+- 2028-02-27: Eid ul-Fitr — https://nextgrade.in/en/festivals/eid-ul-fitr/
+- 2028-03-11: Holi — https://nextgrade.in/en/festivals/holi/
+- 2028-04-03: Ram Navami — https://nextgrade.in/en/festivals/ram-navami/
+- 2028-04-13: Baisakhi (Vaisakhi) — https://nextgrade.in/en/festivals/baisakhi/
+- 2028-05-06: Eid ul-Adha (Bakrid) — https://nextgrade.in/en/festivals/eid-ul-adha/
+- 2028-08-05: Raksha Bandhan — https://nextgrade.in/en/festivals/raksha-bandhan/
+- 2028-08-13: Janmashtami — https://nextgrade.in/en/festivals/janmashtami/
+- 2028-08-23: Ganesh Chaturthi — https://nextgrade.in/en/festivals/ganesh-chaturthi/
+- 2028-09-01: Onam — https://nextgrade.in/en/festivals/onam/
+- 2028-09-19: Navratri — https://nextgrade.in/en/festivals/navratri/
+- 2028-09-27: Dussehra (Vijayadashami) — https://nextgrade.in/en/festivals/dussehra/
+- 2028-10-17: Diwali — https://nextgrade.in/en/festivals/diwali/
+- 2028-10-23: Chhath Puja — https://nextgrade.in/en/festivals/chhath-puja/
+- 2028-11-02: Guru Nanak Jayanti — https://nextgrade.in/en/festivals/guru-nanak-jayanti/
+- 2028-12-23: Guru Gobind Singh Jayanti — https://nextgrade.in/en/festivals/guru-gobind-singh-jayanti/
 - 2028-12-25: Christmas — https://nextgrade.in/en/festivals/christmas/
 - 2029-01-01: New Year — https://nextgrade.in/en/festivals/new-year/
+- 2029-01-13: Lohri — https://nextgrade.in/en/festivals/lohri/
+- 2029-01-14: Makar Sankranti — https://nextgrade.in/en/festivals/makar-sankranti/
+- 2029-01-14: Pongal — https://nextgrade.in/en/festivals/pongal/
+- 2029-01-19: Vasant Panchami — https://nextgrade.in/en/festivals/vasant-panchami/
 - 2029-01-26: Republic Day — https://nextgrade.in/en/festivals/republic-day/
+- 2029-02-11: Maha Shivratri — https://nextgrade.in/en/festivals/maha-shivratri/
+- 2029-02-15: Eid ul-Fitr — https://nextgrade.in/en/festivals/eid-ul-fitr/
+- 2029-03-01: Holi — https://nextgrade.in/en/festivals/holi/
+- 2029-04-13: Baisakhi (Vaisakhi) — https://nextgrade.in/en/festivals/baisakhi/
+- 2029-04-22: Ram Navami — https://nextgrade.in/en/festivals/ram-navami/
+- 2029-04-25: Eid ul-Adha (Bakrid) — https://nextgrade.in/en/festivals/eid-ul-adha/
+- 2029-08-22: Onam — https://nextgrade.in/en/festivals/onam/
+- 2029-08-24: Raksha Bandhan — https://nextgrade.in/en/festivals/raksha-bandhan/
+- 2029-08-31: Janmashtami — https://nextgrade.in/en/festivals/janmashtami/
+- 2029-09-11: Ganesh Chaturthi — https://nextgrade.in/en/festivals/ganesh-chaturthi/
+- 2029-10-08: Navratri — https://nextgrade.in/en/festivals/navratri/
+- 2029-10-16: Dussehra (Vijayadashami) — https://nextgrade.in/en/festivals/dussehra/
+- 2029-11-05: Diwali — https://nextgrade.in/en/festivals/diwali/
+- 2029-11-11: Chhath Puja — https://nextgrade.in/en/festivals/chhath-puja/
+- 2029-11-21: Guru Nanak Jayanti — https://nextgrade.in/en/festivals/guru-nanak-jayanti/
 - 2029-12-25: Christmas — https://nextgrade.in/en/festivals/christmas/
 
 ## Vehicle RTO codes (from the public Wikipedia list; check parivahan.gov.in)

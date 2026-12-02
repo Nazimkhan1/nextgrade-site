@@ -36,6 +36,14 @@ All text is written by NextGrade or is public domain (old folk tales retold in o
 
 - [Festival wish card maker](https://nextgrade.in/en/wish-card/): make a card with your name and share on WhatsApp
 - [Wishes for every day](https://nextgrade.in/en/wishes/)
+- [Birthday wishes for mother in Hindi and English](https://nextgrade.in/en/wishes/birthday/maa/): 25+ wishes, status lines, shayari and tips
+- [Birthday wishes for father in Hindi and English](https://nextgrade.in/en/wishes/birthday/papa/): 25+ wishes, status lines, shayari and tips
+- [Birthday wishes for brother in Hindi and English](https://nextgrade.in/en/wishes/birthday/bhai/): 25+ wishes, status lines, shayari and tips
+- [Birthday wishes for sister in Hindi and English](https://nextgrade.in/en/wishes/birthday/behen/): 25+ wishes, status lines, shayari and tips
+- [Birthday wishes for friend in Hindi and English](https://nextgrade.in/en/wishes/birthday/dost/): 25+ wishes, status lines, shayari and tips
+- [Birthday wishes for wife in Hindi and English](https://nextgrade.in/en/wishes/birthday/patni/): 25+ wishes, status lines, shayari and tips
+- [Birthday wishes for husband in Hindi and English](https://nextgrade.in/en/wishes/birthday/pati/): 25+ wishes, status lines, shayari and tips
+- [Birthday wishes for son and daughter in Hindi and English](https://nextgrade.in/en/wishes/birthday/beta-beti/): 25+ wishes, status lines, shayari and tips
 - [Name on image (naam wali image)](https://nextgrade.in/en/naam-wali-image/): write your name on a festival image
 - [Islamic (Hijri) calendar](https://nextgrade.in/en/islamic-calendar/): today's Islamic date and Ramadan / Eid dates
 
@@ -94,6 +102,7 @@ All text is written by NextGrade or is public domain (old folk tales retold in o
 - [All speeches](https://nextgrade.in/en/speech/)
 - [Republic Day (26 January) speech and essay](https://nextgrade.in/en/speech/republic-day/)
 - [Christmas speech for students](https://nextgrade.in/en/speech/christmas/)
+- [Speech on New Year](https://nextgrade.in/en/speech/new-year/)
 
 ## Essays for students (10 lines, short and long)
 
@@ -110,6 +119,9 @@ All text is written by NextGrade or is public domain (old folk tales retold in o
 - [Essay on Pollution](https://nextgrade.in/en/nibandh/pradushan/)
 - [Essay on Christmas](https://nextgrade.in/en/nibandh/christmas/)
 - [Essay on Republic Day](https://nextgrade.in/en/nibandh/gantantra-diwas/)
+- [Essay on New Year](https://nextgrade.in/en/nibandh/new-year/)
+- [Essay on Makar Sankranti](https://nextgrade.in/en/nibandh/makar-sankranti/)
+- [Essay on Lohri](https://nextgrade.in/en/nibandh/lohri/)
 
 ## Kids learning with pictures and audio (Hindi, English, Bengali, Urdu)
 
@@ -187,6 +199,7 @@ All text is written by NextGrade or is public domain (old folk tales retold in o
 - [8th Pay Commission Salary Calculator](https://nextgrade.in/en/calculator/8th-pay-commission/): Enter your 7th Pay Commission basic pay, pick a fitment factor and see roughly what your new basic pay could be under the 8th Pay Commission.
 - [DA (Dearness Allowance) Calculator](https://nextgrade.in/en/calculator/da/): Enter your basic pay and the DA percentage. If DA has gone up, add the new rate too — see how much more you get each month and each year.
 - [YouTube Money Calculator — how much per 1000 views?](https://nextgrade.in/en/calculator/youtube-earning/): Pick your monthly views, channel topic and where your viewers are. We show an estimated earning range — a guide, not a promise.
+- [Electricity Bill Calculator](https://nextgrade.in/en/calculator/bijli-bill/): Fill in how many hours each appliance runs — the calculator shows the units for the month, which appliance uses the most power, and an estimate of the bill once you add the rate from your bill.
 
 ## Free online games (desi and puzzle, play in the browser)
 
@@ -308,8 +321,16 @@ All text is written by NextGrade or is public domain (old folk tales retold in o
 - [How to withdraw PF online](https://nextgrade.in/en/sarkari-guide/pf-withdrawal-online/): Where: EPFO member portal (unifiedportal-mem.epfindia.gov.in) — with UAN and password; You need: Active UAN + Aadhaar, PAN and an Aadhaar-seeded bank account (KYC); Fee: None — EPFO's online service is free; Helpline: 14470 / 1800-118-005 (EPFO)
 - [How to apply for a learner licence (LL) online](https://nextgrade.in/en/sarkari-guide/learner-licence-apply/): Where: sarathi.parivahan.gov.in (via parivahan.gov.in) — choose your state; Age: Gearless two-wheeler up to 50cc: 16 (with parent consent); other vehicles: 18 — as shown on the portal; Fee: Shown on the portal for your state; Validity: LL valid 6 months; permanent DL test after 30 days and before the LL expires
 
+## How-to guides for forms (with free tools that do not upload your file)
+
+- [How to reduce PDF size](https://nextgrade.in/en/kaise-karein/pdf-size-kam-kaise-kare/): Easiest way: Choose the KB in the PDF compressor → add the PDF → download; Scanned PDF: Turn on "black & white" — it cuts the size the most; Common limits: 100 KB, 200 KB, 300 KB, 500 KB or 1 MB; Need an app?: No — it runs in the browser and your file is not uploaded
+- [How to reduce photo size in KB](https://nextgrade.in/en/kaise-karein/photo-size-kb-kam-kaise-kare/): Easiest way: Choose the KB in the image compressor → add the photo → download; KB vs px: KB = file weight; px = width and height of the photo — a form can ask for both; Common form sizes: Photo 20–50 KB, signature 10–20 KB (banks: 200×230 px photo); Many photos at once?: Yes — pick them all and download a ZIP
+- [How to create an online signature](https://nextgrade.in/en/kaise-karein/online-signature-kaise-banaye/): Easiest way: Signature maker → sign or add a photo → download PNG/JPG; For forms: Most forms: white background, black/blue ink, 10–20 KB; To place on a PDF/document: Transparent PNG — the white behind it does not show; Is this a DSC?: No — it is an image of your signature, not a legal digital signature certificate
+- [How to make a passport size photo at home](https://nextgrade.in/en/kaise-karein/passport-size-photo-kaise-banaye/): Common size in India: 3.5 × 4.5 cm, white background; US visa: 2 × 2 inch (5.1 × 5.1 cm); For printing: Many photos on one 4×6 inch sheet — the cost of a single print at a photo shop; Indian passport: The photo is taken at the Passport Seva Kendra (PSK) — you do not need to bring one
+
 ## Converters and calculators
 
+- [Electricity bill calculator — units per month from your appliances (fan, AC, geyser, heater, fridge) and the bill at the rate on your own bill; 1 unit = 1 kWh](https://nextgrade.in/en/calculator/bijli-bill/)
 - [Income tax calculator FY 2026-27 — new vs old regime side by side (₹12 lakh rebate, surcharge, cess)](https://nextgrade.in/en/calculator/income-tax/)
 - [Tax on every salary from ₹5 lakh to ₹1 crore (FY 2026-27, new vs old regime, slab-wise)](https://nextgrade.in/en/income-tax/)
 - [Loan EMI tables per amount — home loan ₹5 lakh–₹1 crore, personal loan ₹1–10 lakh, by rate and tenure](https://nextgrade.in/en/loan-emi/)

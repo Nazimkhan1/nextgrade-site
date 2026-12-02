@@ -75,9 +75,11 @@ import { buildCreatorGuide } from './src/creator-guide.mjs';
 import { buildTithi } from './src/tithi-pages.mjs';
 import { buildHolidays, HOLIDAYS_NAV, holidayYear } from './src/holidays.mjs';
 import { buildSarkari, SARKARI_NAV } from './src/sarkari-guide.mjs';
+import { buildKaise, KAISE_NAV, KAISE_LIST, kaiseLinks } from './src/kaise-karein.mjs';
 import { buildPranayam, PRANAYAM_NAV } from './src/pranayam.mjs';
 import { buildAaj, AAJ_NAV } from './src/aaj.mjs';
 import { GROUPS as BDAY, UI as BDAY_UI } from './src/birthday-pairs.mjs';
+import { RELS as BDAY_RELS } from './src/birthday-relations.mjs';
 import { PAIRS, PAIR_UI, pairCount, WISH_TITLES } from './src/wish-pairs.mjs';
 import { buildNumberWords, browserScript as nwScript, NW_NAV } from './src/numwords.mjs';
 import { buildDesiNaap, DN_NAV } from './src/desi-naap.mjs';
@@ -195,6 +197,8 @@ const HOME_NEW = [
   ['/speech/republic-day/', '🇮🇳', { hi: '26 जनवरी भाषण', en: 'Republic Day Speech', hinglish: '26 January Speech', bn: 'প্রজাতন্ত্র দিবসের বক্তৃতা' }, true],
   ['/speech/christmas/', '🎄', { hi: 'क्रिसमस पर भाषण', en: 'Christmas Speech', hinglish: 'Christmas par Bhashan', bn: 'বড়দিনের বক্তৃতা' }, true],
   ['/nibandh/christmas/', '📝', { hi: 'क्रिसमस पर निबंध', en: 'Essay on Christmas', hinglish: 'Christmas par Nibandh', bn: 'বড়দিন রচনা' }, true],
+  ['/speech/new-year/', '🎆', { hi: 'नए साल पर भाषण', en: 'New Year Speech', hinglish: 'Naye Saal par Bhashan', bn: 'নববর্ষের বক্তৃতা' }, true],
+  ['/nibandh/new-year/', '📝', { hi: 'नए साल पर निबंध', en: 'Essay on New Year', hinglish: 'Naye Saal par Nibandh', bn: 'নববর্ষ রচনা' }, true],
   ['/tools/bijoy/', '🔡', { hi: 'Bijoy ↔ Unicode (बांग्ला)', en: 'Bijoy ↔ Unicode (Bangla)', hinglish: 'Bijoy ↔ Unicode (Bangla)', bn: 'বিজয় ↔ ইউনিকোড' }, false],
   ['/tools/krutidev/', '🔤', { hi: 'Krutidev ↔ Unicode', en: 'Krutidev ↔ Unicode', hinglish: 'Krutidev ↔ Unicode', bn: 'Krutidev ↔ Unicode' }, false],
 ];
@@ -241,10 +245,17 @@ const clipDesc = (s, n = 160) => {
   return i > 70 ? cut.slice(0, i + 1) : `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:—–-]+$/, '')}…`;
 };
 // Hindi–English wish pairs block for wish and festival pages (src/wish-pairs.mjs)
+// Birthday-by-relation pages (2 Dec 2026)
+const BREL_UI = {
+  hi: { wishesH: (n) => `${n} के लिए जन्मदिन की शुभकामनाएँ (हिंदी + English)`, wishesNav: 'शुभकामनाएँ', wishesP: 'हर संदेश हिंदी और English दोनों में — "दोनों कॉपी करें" दबाएँ और WhatsApp पर भेजें। नाम जोड़ना न भूलें।', statusH: 'स्टेटस के लिए छोटी लाइनें', shayariH: 'जन्मदिन की शायरी', tipsH: 'अपना संदेश लिखने के टिप्स', cta: 'नाम और फ़ोटो के साथ जन्मदिन का कार्ड बनाएँ', otherH: 'दूसरे रिश्तों के लिए जन्मदिन की शुभकामनाएँ', allLink: 'सभी बर्थडे विश', allH: 'हर रिश्ते के लिए अलग पेज (25+ शुभकामनाएँ)', more: (n) => `${n} के लिए 25+ और शुभकामनाएँ →` },
+  en: { wishesH: (n) => `Birthday wishes for ${n} (Hindi + English)`, wishesNav: 'Wishes', wishesP: 'Every message in both Hindi and English — press "Copy both" and send it on WhatsApp. Do not forget to add the name.', statusH: 'Short lines for status', shayariH: 'Birthday shayari', tipsH: 'Tips for writing your own message', cta: 'Make a birthday card with a name and photo', otherH: 'Birthday wishes for other relations', allLink: 'All birthday wishes', allH: 'A page for every relation (25+ wishes each)', more: (n) => `25+ more wishes for ${n} →` },
+  hinglish: { wishesH: (n) => `${n} ke liye Birthday Wishes (Hindi + English)`, wishesNav: 'Wishes', wishesP: 'Har message Hindi aur English dono mein — "Dono copy karein" dabayein aur WhatsApp par bhejein. Naam jodna na bhoolein.', statusH: 'Status ke liye chhoti lines', shayariH: 'Birthday shayari', tipsH: 'Apna message likhne ke tips', cta: 'Naam aur photo ke saath birthday card banayein', otherH: 'Doosre rishton ke liye birthday wishes', allLink: 'Saari birthday wishes', allH: 'Har rishte ke liye alag page (25+ wishes)', more: (n) => `${n} ke liye 25+ aur wishes →` },
+  bn: { wishesH: (n) => `${n}-র জন্মদিনের শুভেচ্ছা (হিন্দি + English)`, wishesNav: 'শুভেচ্ছা', wishesP: 'প্রতিটি বার্তা হিন্দি আর English দুটোতেই — "দুটোই কপি করুন" টিপে WhatsApp-এ পাঠান। নাম যোগ করতে ভুলবেন না।', statusH: 'স্ট্যাটাসের জন্য ছোট লাইন', shayariH: 'জন্মদিনের শায়েরি', tipsH: 'নিজের বার্তা লেখার টিপস', cta: 'নাম আর ছবি দিয়ে জন্মদিনের কার্ড বানান', otherH: 'অন্য সম্পর্কের জন্য জন্মদিনের শুভেচ্ছা', allLink: 'সব জন্মদিনের শুভেচ্ছা', allH: 'প্রতিটি সম্পর্কের আলাদা পাতা (২৫+ শুভেচ্ছা)', more: (n) => `${n}-র জন্য আরও ২৫+ শুভেচ্ছা →` },
+};
 const pairsBlock = (L, slug, name) => {
   const G = PAIRS[slug]; if (!G) return '';
   const [h, p, both] = slug === 'birthday' ? [BDAY_UI[L.code].h, BDAY_UI[L.code].p, BDAY_UI[L.code].both] : PAIR_UI[L.code](name, pairCount(slug));
-  return `<h2>${esc(h)}</h2><p>${esc(p)}</p><p class="chips">${G.map(([k, hh]) => `<a class="tag" href="#wp-${k}">${esc(hh[L.code])}</a>`).join(' ')}</p>${G.map(([k, hh, list]) => `<h3 id="wp-${k}">${esc(hh[L.code])}</h3><ul class="wish-list">${list.map(([a, b]) => `<li><span>${esc(a)}<br><i style="color:var(--muted)">${esc(b)}</i></span><button class="copy" type="button" data-copy="${esc(`${a}\n${b}`)}" data-done="${esc(ui[L.code].copied)}">${esc(both)}</button></li>`).join('')}</ul>`).join('')}`;
+  return `<h2>${esc(h)}</h2><p>${esc(p)}</p><p class="chips">${G.map(([k, hh]) => `<a class="tag" href="#wp-${k}">${esc(hh[L.code])}</a>`).join(' ')}</p>${G.map(([k, hh, list]) => `<h3 id="wp-${k}">${esc(hh[L.code])}</h3><ul class="wish-list">${list.map(([a, b]) => `<li><span>${esc(a)}<br><i style="color:var(--muted)">${esc(b)}</i></span><button class="copy" type="button" data-copy="${esc(`${a}\n${b}`)}" data-done="${esc(ui[L.code].copied)}">${esc(both)}</button></li>`).join('')}</ul>${slug === 'birthday' ? BDAY_RELS.filter((r) => r.group === k).map((r) => `<p><a class="btn btn-ghost" href="${P(L, `/wishes/birthday/${r.slug}/`)}">${esc(BREL_UI[L.code].more(r.name[L.code]))}</a></p>`).join('') : ''}`).join('')}${slug === 'birthday' ? `<h3>${esc(BREL_UI[L.code].allH)}</h3><p class="chips">${BDAY_RELS.map((r) => `<a class="tag" href="${P(L, `/wishes/birthday/${r.slug}/`)}">${r.emoji} ${esc(r.name[L.code])}</a>`).join(' ')}</p>` : ''}`;
 };
 const HOME_NEW_H = { hi: '🆕 नया और ट्रेंडिंग', en: '🆕 New and trending', hinglish: '🆕 Naya aur trending', bn: '🆕 নতুন আর ট্রেন্ডিং' };
 // Utility platform (user 24 Nov: "multi-purpose Indian utility platform — SEO accordingly"): tool categories,
@@ -343,7 +354,7 @@ const menuFor = (L) => {
     [M.fest, [['/festivals/', M.festivals], [`/festivals/${LIST_YEAR}/`, M.dates(LIST_YEAR)], ['/kitne-din-baaki/', CD_NAV[L.code]], [`/calendar/${CAL_YEAR}/`, CT[L.code].nav], ...(HOLIDAYS_LIVE ? [[`/holidays/${HOL_Y}/`, HOLIDAYS_NAV[L.code](HOL_Y)]] : []), ['/bangla-tarikh/', BT_NAV[L.code]], ['/wishes/', M.wishes], ['/wish-card/', M.card], ...(SHAADI_LIVE ? [['/shaadi-card/', M.shaadiCard]] : []), ...(NAAM_LIVE ? [['/naam-wali-image/', M.naamImg]] : []), ['/islamic-calendar/', M.islamic]]],
     [M.games, [['/games/', M.allGames], ...(KHEL.length ? [['/khel/', M.khel]] : [])]],
     [M.kids, [['/kids/', M.kidsAll], ...KIDS_SETS.slice(0, 8).map((s) => [`/kids/${s.slug}/`, s.name[L.code] || s.name.en]), ['/tools/jaadui-slate/', { hi: 'जादुई स्लेट', en: 'Magic Slate', hinglish: 'Jaadui Slate', bn: 'জাদু স্লেট' }[L.code], true]]],
-    [M.tools, [...(tools.length ? [['/tools/', M.allTools], ['/tools/card-print/', { hi: 'कार्ड प्रिंट (आधार, PAN)', en: 'Card print (Aadhaar, PAN)', hinglish: 'Card print (Aadhaar, PAN)', bn: 'কার্ড প্রিন্ট (আধার, PAN)' }[L.code], true]] : []), ...(CALCS.length ? [['/calculator/', M.calc]] : []), ['/mausam/', WT[L.code].nav], ['/sarkari-guide/', SARKARI_NAV[L.code]], ['/number-in-words/', NW_NAV[L.code]], ['/desi-naap/', DN_NAV[L.code]], ['/ghar-banane-ka-kharcha/', CC_NAV[L.code]], ['/solar-calculator/', SOLAR_NAV[L.code]], ['/inverter-calculator/', INV_NAV[L.code]], ['/rto/', RTO_NAV[L.code]], ['/time/', WORLD_NAV[L.code][0]], ['/sunrise-sunset/', SC_NAV[L.code]], ['/currency/', WORLD_NAV[L.code][1]], ['/ghoomne-ki-jagah/', TT[L.code].nav], ['/nuskhe/', NUSKHE_UI[L.code].menu], ['/surya-namaskar/', { hi: 'सूर्य नमस्कार', en: 'Surya Namaskar', hinglish: 'Surya Namaskar', bn: 'সূর্য নমস্কার' }[L.code]], ['/pranayam/', PRANAYAM_NAV[L.code]], ['/apps/', M.apps]]],
+    [M.tools, [...(tools.length ? [['/tools/', M.allTools], ['/tools/card-print/', { hi: 'कार्ड प्रिंट (आधार, PAN)', en: 'Card print (Aadhaar, PAN)', hinglish: 'Card print (Aadhaar, PAN)', bn: 'কার্ড প্রিন্ট (আধার, PAN)' }[L.code], true]] : []), ...(CALCS.length ? [['/calculator/', M.calc]] : []), ['/mausam/', WT[L.code].nav], ['/sarkari-guide/', SARKARI_NAV[L.code]], ['/kaise-karein/', KAISE_NAV[L.code]], ['/number-in-words/', NW_NAV[L.code]], ['/desi-naap/', DN_NAV[L.code]], ['/ghar-banane-ka-kharcha/', CC_NAV[L.code]], ['/solar-calculator/', SOLAR_NAV[L.code]], ['/inverter-calculator/', INV_NAV[L.code]], ['/rto/', RTO_NAV[L.code]], ['/time/', WORLD_NAV[L.code][0]], ['/sunrise-sunset/', SC_NAV[L.code]], ['/currency/', WORLD_NAV[L.code][1]], ['/ghoomne-ki-jagah/', TT[L.code].nav], ['/nuskhe/', NUSKHE_UI[L.code].menu], ['/surya-namaskar/', { hi: 'सूर्य नमस्कार', en: 'Surya Namaskar', hinglish: 'Surya Namaskar', bn: 'সূর্য নমস্কার' }[L.code]], ['/pranayam/', PRANAYAM_NAV[L.code]], ['/apps/', M.apps]]],
   ];
   return groups.filter(([, items]) => items.length);
 };
@@ -829,6 +840,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
   buildTithi(L, { page, write, P, esc, T, breadcrumbLd });
   if (HOLIDAYS_LIVE) buildHolidays(L, { page, write, P, esc, T, breadcrumbLd, today: todayIST(), festYear: LIST_YEAR, calYear: CAL_YEAR });
   buildSarkari(L, { page, write, P, esc, T, breadcrumbLd });
+  buildKaise(L, { page, write, P, esc, T, breadcrumbLd }); // how-to guides that lead to the tools (2 Dec 2026)
   buildPranayam(L, { page, write, P, esc, T, breadcrumbLd });
   buildNumberWords(L, { page, write, P, esc, T, breadcrumbLd });
   buildDesiNaap(L, { page, write, P, esc, T, breadcrumbLd });
@@ -891,7 +903,11 @@ ${nd ? `<div class="when-box"><p class="when-q">📅 ${esc(nd.q)}</p><p class="w
 <p class="lead">${esc(x.intro)}</p>
 ${celebrateButton(L, 'festival', f.slug)}
 ${NAVRATRI_FEST_LINK[f.slug] && ['hi', 'en', 'bn'].includes(L.code) ? `<div class="btns"><a class="btn btn-ghost" href="${P(L, '/navratri/')}">🪔 ${esc({ hi: 'नवरात्रि 2027 — किस दिन कौन सी देवी', en: 'Navratri 2027 — which goddess on which day', bn: 'নবরাত্রি ২০২৭ — কোন দিন কোন দেবী' }[L.code])}</a></div>` : ''}
-${SPEECHES.some((sp) => sp.festival === f.slug) ? `<div class="btns"><a class="btn btn-ghost" href="${P(L, `/speech/${SPEECHES.find((sp) => sp.festival === f.slug).slug}/`)}">🎤 ${esc(SPEECHES.find((sp) => sp.festival === f.slug)[L.code].h1.replace(/^\S+\s/, ''))}</a></div>` : ''}
+${(() => { // school speech + essay for this festival (2 Dec 2026: essays linked too, e.g. Christmas / New Year)
+  const sp = SPEECHES.find((x) => x.festival === f.slug), es = ESSAYS.find((x) => (x.festival || x.slug) === f.slug);
+  const b = [sp && `<a class="btn btn-ghost" href="${P(L, `/speech/${sp.slug}/`)}">🎤 ${esc(sp[L.code].h1.replace(/^\S+\s/, ''))}</a>`, es && `<a class="btn btn-ghost" href="${P(L, `/nibandh/${es.slug}/`)}">📝 ${esc(es[L.code].h1.replace(/^\S+\s/, ''))}</a>`].filter(Boolean);
+  return b.length ? `<div class="btns">${b.join(' ')}</div>` : '';
+})()}
 ${NAAM_LIVE && NAAM_OCCASIONS.some((o) => o.slug === f.slug) ? `<div class="btns"><a class="btn btn-ghost" href="${P(L, `/naam-wali-image/${f.slug}/`)}">🖼️ ${esc(NAAM_OCCASIONS.find((o) => o.slug === f.slug)[L.code][0])}</a></div>` : ''}
 <div class="facts">
 <div class="fact"><b>${esc(F.when)}</b>${esc(x.when)}</div>
@@ -985,6 +1001,46 @@ ${faqBlock(x.faq)}
 </article>`,
       }),
     );
+  });
+
+  // Birthday wishes by relation (/wishes/birthday/<rel>/, 2 Dec 2026): 16 own pairs + the relation's pairs from the main page,
+  // status lines, shayari, tips and FAQ per relation
+  BDAY_RELS.forEach((r) => {
+    const U = BREL_UI[L.code], name = r.name[L.code], path = `/wishes/birthday/${r.slug}/`;
+    const bx = lw(wishes.find((w) => w.slug === 'birthday'), L);
+    const fromMain = (BDAY.find(([k]) => k === r.group) || [null, null, []])[2];
+    const pairLi = ([a, b]) => `<li><span>${esc(a)}<br><i style="color:var(--muted)">${esc(b)}</i></span><button class="copy" type="button" data-copy="${esc(`${a}\n${b}`)}" data-done="${esc(ui[L.code].copied)}">${esc(BDAY_UI[L.code].both)}</button></li>`;
+    const shayariLi = ([a, b]) => `<li><span style="white-space:pre-line">${esc(a)}<br><i style="color:var(--muted)">${esc(b)}</i></span><button class="copy" type="button" data-copy="${esc(a)}" data-done="${esc(ui[L.code].copied)}">${esc(ui[L.code].copy)}</button></li>`;
+    const faq = r.faq[L.code].map(([q, a]) => ({ q, a }));
+    const h1 = r.title[L.code].split(' — ')[0];
+    write(L, path, page(L, {
+      path, title: r.title[L.code], description: r.desc[L.code],
+      jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [T.nav.wishes, '/wishes/'], [bx.name, '/wishes/birthday/'], [name, path]]), articleLd(L, h1, path), faqLd(faq)],
+      body: `<article class="wrap narrow article">
+<p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/wishes/')}">${esc(T.nav.wishes)}</a> › <a href="${P(L, '/wishes/birthday/')}">${esc(bx.name)}</a> › ${esc(name)}</p>
+${fromBanner(L, bx.greet, r.emoji)}
+<h1>${r.emoji} ${esc(h1)}</h1>
+<p class="lead">${esc(r.intro[L.code])}</p>
+${celebrateButton(L, 'wish', 'birthday')}
+<p class="chips"><a class="tag" href="#br-wishes">${esc(U.wishesNav)}</a> <a class="tag" href="#br-status">${esc(U.statusH)}</a> <a class="tag" href="#br-shayari">${esc(U.shayariH)}</a> <a class="tag" href="#br-tips">${esc(U.tipsH)}</a></p>
+<h2 id="br-wishes">${esc(U.wishesH(name))}</h2>
+<p>${esc(U.wishesP)}</p>
+<ul class="wish-list">${[...r.pairs, ...fromMain].map(pairLi).join('')}</ul>
+<div class="ad" aria-hidden="true"></div>
+<h2 id="br-status">${esc(U.statusH)}</h2>
+<ul class="wish-list">${r.status.map(pairLi).join('')}</ul>
+<h2 id="br-shayari">${esc(U.shayariH)}</h2>
+<ul class="wish-list">${r.shayari.map(shayariLi).join('')}</ul>
+${shareBox(L, path, h1, r.pairs[0][L.code === 'en' ? 1 : 0])}
+<div class="cta"><p>${esc(U.cta)}</p><a class="btn btn-primary" href="${P(L, '/wish-card/?f=birthday')}">${esc(T.home.btnCard)}</a></div>
+<h2 id="br-tips">${esc(U.tipsH)}</h2>
+<ul>${r.tips[L.code].map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+<h2>${esc(T.wish.faqH)}</h2>
+${faqBlock(faq)}
+<h2>${esc(U.otherH)}</h2>
+<p class="chips">${BDAY_RELS.filter((o) => o.slug !== r.slug).map((o) => `<a class="tag" href="${P(L, `/wishes/birthday/${o.slug}/`)}">${o.emoji} ${esc(o.name[L.code])}</a>`).join(' ')} <a class="tag" href="${P(L, '/wishes/birthday/')}">🎂 ${esc(U.allLink)}</a></p>
+</article>`,
+    }));
   });
 
   // Islamic calendar: today's Hijri date (worked out in the browser) + the 12 months, facts and upcoming dates
@@ -1549,8 +1605,14 @@ ${others.length ? `<h2>${esc(U.more)}</h2>\n<div class="grid">${others.map(card)
       const firstMode = (c.fields.find((g) => g.name === 'mode') || { options: [] }).options[0];
       const attr = f.mode ? ` data-mode="${f.mode}"${f.mode !== firstMode ? ' hidden' : ''}` : '';
       if (f.kind === 'date') return `<label class="calc-field"${attr}><span>${lab}</span><input type="date" name="${f.name}"></label>`;
+      // appliance table (bijli bill, 2 Dec 2026): one row per appliance with editable watts, count and hours a day
+      if (f.kind === 'appliances') {
+        const [c1, c2, c3, c4] = String(x.label.cols || '').split('|');
+        const inp = (n, v, al, mx) => `<input type="number" inputmode="decimal" min="0"${mx ? ` max="${mx}"` : ''} step="any" name="${n}" value="${v}" aria-label="${esc(al)}">`;
+        return `<div class="calc-field calc-apps"><span>${lab}</span><div class="table-wrap"><table class="months bj-table"><thead><tr><th>${esc(c1)}</th><th>${esc(c2)}</th><th>${esc(c3)}</th><th>${esc(c4)}</th></tr></thead><tbody>${f.list.map(([k, w, n, h]) => { const nm = (x.opt && x.opt[k]) || k; return `<tr><td>${esc(nm)}</td><td>${inp(`w_${k}`, w, `${nm} — ${c2}`)}</td><td>${inp(`n_${k}`, n, `${nm} — ${c3}`)}</td><td>${inp(`h_${k}`, h, `${nm} — ${c4}`, 24)}</td></tr>`; }).join('')}</tbody></table></div></div>`;
+      }
       if (f.kind === 'select') return `<label class="calc-field"${attr}><span>${lab}</span><select name="${f.name}">${f.options.map((o) => `<option value="${o}">${esc((x.opt && x.opt[o]) || o)}</option>`).join('')}</select></label>`;
-      return `<label class="calc-field"${attr}><span>${lab}</span><input type="number" inputmode="decimal" step="${f.step || 'any'}" name="${f.name}"></label>`;
+      return `<label class="calc-field"${attr}><span>${lab}</span><input type="number" inputmode="decimal" step="${f.step || 'any'}" name="${f.name}"${f.value != null ? ` value="${f.value}"` : ''}></label>`;
     };
     // percentage page: ready table (percent × common numbers) and links to the related calculators
     const pctTable = (x) => {
@@ -1559,7 +1621,7 @@ ${others.length ? `<h2>${esc(U.more)}</h2>\n<div class="grid">${others.map(card)
       return `<h2>${esc(x.tableH)}</h2>\n<p>${esc(x.tableNote)}</p>\n<div class="table-wrap"><table class="months"><thead><tr><th>%</th>${nums.map((n) => `<th>${f(n)}</th>`).join('')}</tr></thead><tbody>${pcts.map((p) => `<tr><th>${p}%</th>${nums.map((n) => `<td>${f(p * n / 100)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     };
     const related = (slugs) => { const r = slugs.map((s) => CALCS.find((o) => o.slug === s)).filter(Boolean); return r.length ? `<p class="chips no-print">${r.map((o) => `<a class="tag" href="${P(L, `/calculator/${o.slug}/`)}">${o.emoji} ${esc(name(o))}</a>`).join(' ')}</p>` : ''; };
-    const calcStyle = `<style>.calc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:.6rem 0}.calc-col{border:1px solid var(--line);border-radius:14px;padding:.6rem .8rem}.calc-col.best{border:2px solid #2f9e44}.calc-col h3{margin:.2rem 0 .4rem;font-size:1.05rem}.calc-verdict{font-size:1.1rem;margin:.4rem 0}.calc-form{display:grid;gap:.9rem;margin:1.1rem 0}.calc-field{display:grid;gap:.3rem}.calc-field span{font-weight:600}.calc-field input::placeholder{color:var(--muted)}.calc-field input,.calc-field select{padding:.6rem .7rem;font-size:1.05rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface);color:var(--text);width:100%}.calc-result{margin-top:1rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--surface);color:var(--text)}.calc-row{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dashed var(--line)}.calc-row:last-child{border-bottom:0}.calc-strong{font-size:1.15rem}.calc-strong b{color:var(--brand)}.calc-note{margin:.6rem 0 0;font-size:.9rem;opacity:.8}.calc-err{color:#c0392b;margin:0}</style>`;
+    const calcStyle = `<style>.bj-table td,.bj-table th{padding:4px 6px;text-align:left}.bj-table input{padding:4px 5px;font-size:15px}.bj-table td:nth-child(2) input{width:5em}.bj-table td:nth-child(3) input{width:3.1em}.bj-table td:nth-child(4) input{width:4.5em}.bj-table td:first-child{min-width:6.5em}.calc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:.6rem 0}.calc-col{border:1px solid var(--line);border-radius:14px;padding:.6rem .8rem}.calc-col.best{border:2px solid #2f9e44}.calc-col h3{margin:.2rem 0 .4rem;font-size:1.05rem}.calc-verdict{font-size:1.1rem;margin:.4rem 0}.calc-form{display:grid;gap:.9rem;margin:1.1rem 0}.calc-field{display:grid;gap:.3rem}.calc-field span{font-weight:600}.calc-field input::placeholder{color:var(--muted)}.calc-field input,.calc-field select{padding:.6rem .7rem;font-size:1.05rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface);color:var(--text);width:100%}.calc-result{margin-top:1rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--surface);color:var(--text)}.calc-row{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dashed var(--line)}.calc-row:last-child{border-bottom:0}.calc-strong{font-size:1.15rem}.calc-strong b{color:var(--brand)}.calc-note{margin:.6rem 0 0;font-size:.9rem;opacity:.8}.calc-err{color:#c0392b;margin:0}</style>`;
     write(L, '/calculator/', page(L, {
       path: '/calculator/', title: U.hubTitle, description: U.hubLead,
       jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [U.hub, '/calculator/']])],
@@ -1841,6 +1903,7 @@ ${T.games.more || ''}
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › ${esc(T.nav.tools)}</p>
 <h1>${esc(T.tools.h1)}</h1>
 <p class="lead">${esc(T.tools.lead)}</p>
+<h2 id="guides">🧭 <a href="${P(L, '/kaise-karein/')}">${esc(KAISE_NAV[L.code])}</a></h2><div class="btns">${kaiseLinks(L.code).map(([h, e, n]) => `<a class="btn btn-ghost" href="${P(L, h)}">${e} ${esc(n)}</a>`).join('')}</div>
 ${TOOL_CATS.filter((c) => toolsIn(c).length).map((c) => `<h2 id="${c.id}">${c.emoji} ${esc(c.name[L.code])}</h2><div class="grid">${toolsIn(c).map(toolCard(L)).join('')}</div>`).join('\n')}
 ${CALCS.length ? `<h2 id="calculators">${esc(UT[L.code].calcH)}</h2><div class="btns">${CALCS.map((c) => `<a class="btn btn-ghost" href="${P(L, `/calculator/${c.slug}/`)}">${c.emoji} ${esc(c[L.code].h1.replace(/^\S+\s/, ''))}</a>`).join('')}</div>` : ''}
 <h2 id="makers">${esc(UT[L.code].makerH)}</h2><div class="btns">${MAKERS.filter(([h]) => (h !== '/shaadi-card/' || SHAADI_LIVE) && (h !== '/naam-wali-image/' || NAAM_LIVE)).map(([h, e, n]) => `<a class="btn btn-ghost" href="${P(L, h)}">${e} ${esc(n[L.code])}</a>`).join('')}</div>
@@ -2096,7 +2159,7 @@ writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\n${['GPTBot', 
 > Free Indian festival wishes, festival dates, children's stories, kids learning (counting 1-100, tables, Hindi/Bengali/Urdu alphabets) with audio, desi games and small tools, in Hindi, English, Hinglish and Bengali. No sign-up, works on any phone. Every page exists in 4 languages: Hindi at ${SITE}/, English at ${SITE}/en/, Hinglish at ${SITE}/hinglish/, Bengali at ${SITE}/bn/.
 
 All text is written by NextGrade or is public domain (old folk tales retold in our own words).
-${sec('Festival dates and guides', [line(`Indian festival dates ${LIST_YEAR}`, en(`/festivals/${LIST_YEAR}/`), `every major festival with date and weekday`), ...festivals.map((f) => line(`${f.nameEn}: date, meaning, how it is celebrated, wishes`, en(`/festivals/${f.slug}/`)))])}${sec('Wishes and greeting cards', [line('Festival wish card maker', en('/wish-card/'), 'make a card with your name and share on WhatsApp'), line('Wishes for every day', en('/wishes/')), ...(NAAM_LIVE ? [line('Name on image (naam wali image)', en('/naam-wali-image/'), 'write your name on a festival image')] : []), line('Islamic (Hijri) calendar', en('/islamic-calendar/'), "today's Islamic date and Ramadan / Eid dates")])}${sec("Children's stories (kahani)", [line('All stories', en('/kahani/')), ...stories.map((st) => line(st.en.title, en(`/kahani/${st.slug}/`)))])}${sec('School speeches', SPEECHES.length ? [line('All speeches', en('/speech/')), ...SPEECHES.map((sp) => line(sp.en.h1.replace(/^\S+\s/, ''), en(`/speech/${sp.slug}/`)))] : [])}${sec('Essays for students (10 lines, short and long)', ESSAYS.length ? [line('All essays', en('/nibandh/')), ...ESSAYS.map((e) => line(e.en.h1.replace(/^\S+\s/, ''), en(`/nibandh/${e.slug}/`)))] : [])}${sec('Kids learning with pictures and audio (Hindi, English, Bengali, Urdu)', [line('All kids topics', en('/kids/'), 'flashcards with a recorded voice; every page in Hindi, English, Hinglish and Bengali'), ...KIDS_SETS.map((ks) => line(KIDS_SEO[ks.slug] ? KIDS_SEO[ks.slug].en[0] : ks.name.en, en(`/kids/${ks.slug}/`), KIDS_SEO[ks.slug] ? KIDS_SEO[ks.slug].en[1] : '')), ...(KIDS_SETS.find((ks) => ks.slug === 'pahade') ? KIDS_SETS.find((ks) => ks.slug === 'pahade').children.map((c) => line(`Table of ${c.slug} (${c.slug} ka pahada)`, en(`/kids/pahade/${c.slug}/`))) : [])])}${sec('Wedding', SHAADI_LIVE ? [line('Shaadi card maker (wedding invitation card)', en('/shaadi-card/'), 'free Shubh Vivah invitation card, made on the phone, download or share on WhatsApp')] : [])}${sec('Riddles', PAHELI_LIVE ? [line('Riddles with answers (paheliyan)', en('/paheliyan/'), 'Hindi, English and Bengali riddles')] : [])}${sec('Free online calculators (run in the browser)', CALCS.length ? [line('All calculators', en('/calculator/')), ...CALCS.map((c) => line(c.en.h1.replace(/^\S+\s/, ''), en(`/calculator/${c.slug}/`), c.en.lead))] : [])}${sec('Free online games (desi and puzzle, play in the browser)', [line('All games', en('/games/')), ...games.map((g) => line(g.nameEn, `${SITE}/games/${g.slug}/?lang=en`))])}${sec('Rules of Indian desi games (how to play in real life)', KHEL.length ? [line('All rules', en('/khel/')), ...KHEL.map((r) => line(r.en.h1.replace(/^\S+\s/, ''), en(`/khel/${r.slug}/`)))] : [])}${sec('Tools', tools.map((tl) => line(tl.en[0], `${SITE}/tools/${tl.slug}/`, tl.en[1])))}${sec('Weather', [line('Weather today for 600+ Indian cities (Hindi, English, Hinglish, Bengali)', en('/mausam/'), 'current temperature, rain and umbrella tip, tomorrow, 10-day forecast, plus month-by-month climate averages for each city')])}${sec('Travel', [line('Places to visit in India by month and season', en('/ghoomne-ki-jagah/'), '70+ places picked by each month’s average temperature and rain; one page per month, plus winter, snow, summer and monsoon lists')])}
+${sec('Festival dates and guides', [line(`Indian festival dates ${LIST_YEAR}`, en(`/festivals/${LIST_YEAR}/`), `every major festival with date and weekday`), ...festivals.map((f) => line(`${f.nameEn}: date, meaning, how it is celebrated, wishes`, en(`/festivals/${f.slug}/`)))])}${sec('Wishes and greeting cards', [line('Festival wish card maker', en('/wish-card/'), 'make a card with your name and share on WhatsApp'), line('Wishes for every day', en('/wishes/')), ...BDAY_RELS.map((r) => line(`Birthday wishes for ${r.name.en.toLowerCase()} in Hindi and English`, en(`/wishes/birthday/${r.slug}/`), '25+ wishes, status lines, shayari and tips')), ...(NAAM_LIVE ? [line('Name on image (naam wali image)', en('/naam-wali-image/'), 'write your name on a festival image')] : []), line('Islamic (Hijri) calendar', en('/islamic-calendar/'), "today's Islamic date and Ramadan / Eid dates")])}${sec("Children's stories (kahani)", [line('All stories', en('/kahani/')), ...stories.map((st) => line(st.en.title, en(`/kahani/${st.slug}/`)))])}${sec('School speeches', SPEECHES.length ? [line('All speeches', en('/speech/')), ...SPEECHES.map((sp) => line(sp.en.h1.replace(/^\S+\s/, ''), en(`/speech/${sp.slug}/`)))] : [])}${sec('Essays for students (10 lines, short and long)', ESSAYS.length ? [line('All essays', en('/nibandh/')), ...ESSAYS.map((e) => line(e.en.h1.replace(/^\S+\s/, ''), en(`/nibandh/${e.slug}/`)))] : [])}${sec('Kids learning with pictures and audio (Hindi, English, Bengali, Urdu)', [line('All kids topics', en('/kids/'), 'flashcards with a recorded voice; every page in Hindi, English, Hinglish and Bengali'), ...KIDS_SETS.map((ks) => line(KIDS_SEO[ks.slug] ? KIDS_SEO[ks.slug].en[0] : ks.name.en, en(`/kids/${ks.slug}/`), KIDS_SEO[ks.slug] ? KIDS_SEO[ks.slug].en[1] : '')), ...(KIDS_SETS.find((ks) => ks.slug === 'pahade') ? KIDS_SETS.find((ks) => ks.slug === 'pahade').children.map((c) => line(`Table of ${c.slug} (${c.slug} ka pahada)`, en(`/kids/pahade/${c.slug}/`))) : [])])}${sec('Wedding', SHAADI_LIVE ? [line('Shaadi card maker (wedding invitation card)', en('/shaadi-card/'), 'free Shubh Vivah invitation card, made on the phone, download or share on WhatsApp')] : [])}${sec('Riddles', PAHELI_LIVE ? [line('Riddles with answers (paheliyan)', en('/paheliyan/'), 'Hindi, English and Bengali riddles')] : [])}${sec('Free online calculators (run in the browser)', CALCS.length ? [line('All calculators', en('/calculator/')), ...CALCS.map((c) => line(c.en.h1.replace(/^\S+\s/, ''), en(`/calculator/${c.slug}/`), c.en.lead))] : [])}${sec('Free online games (desi and puzzle, play in the browser)', [line('All games', en('/games/')), ...games.map((g) => line(g.nameEn, `${SITE}/games/${g.slug}/?lang=en`))])}${sec('Rules of Indian desi games (how to play in real life)', KHEL.length ? [line('All rules', en('/khel/')), ...KHEL.map((r) => line(r.en.h1.replace(/^\S+\s/, ''), en(`/khel/${r.slug}/`)))] : [])}${sec('Tools', tools.map((tl) => line(tl.en[0], `${SITE}/tools/${tl.slug}/`, tl.en[1])))}${sec('Weather', [line('Weather today for 600+ Indian cities (Hindi, English, Hinglish, Bengali)', en('/mausam/'), 'current temperature, rain and umbrella tip, tomorrow, 10-day forecast, plus month-by-month climate averages for each city')])}${sec('Travel', [line('Places to visit in India by month and season', en('/ghoomne-ki-jagah/'), '70+ places picked by each month’s average temperature and rain; one page per month, plus winter, snow, summer and monsoon lists')])}
 ## About
 
 - [About NextGrade](${en('/about/')})
@@ -2125,7 +2188,7 @@ if (!tools.length) rmSync(join(OUT, 'tools'), { recursive: true, force: true });
 tools.forEach((t) => {
   const cat = TOOL_CATS.find((c) => toolsIn(c).some((x) => x.slug === t.slug)) || TOOL_CATS[TOOL_CATS.length - 1];
   const rel = [...toolsIn(cat).filter((x) => x.slug !== t.slug), ...tools.filter((x) => !toolsIn(cat).includes(x))].slice(0, 8);
-  const block = LANGS.map((L) => `<nav class="ng-more-tools" data-ngc="${L.code}"${L.code === 'hi' ? '' : ' hidden'} aria-label="${esc(UT[L.code].relH.replace(/^\S+\s/, ''))}" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">${esc(UT[L.code].relH)}</h2><div style="display:flex;flex-wrap:wrap;gap:8px">${rel.map((x) => `<a href="/tools/${x.slug}/?lang=${L.game}" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">${x.emoji} ${esc((x[L.code] || x.en)[0].split(' — ')[0])}</a>`).join('')}<a href="${P(L, '/tools/')}" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">${esc(UT[L.code].allTools)} →</a></div></nav>`).join('');
+  const block = LANGS.map((L) => `<nav class="ng-more-tools" data-ngc="${L.code}"${L.code === 'hi' ? '' : ' hidden'} aria-label="${esc(UT[L.code].relH.replace(/^\S+\s/, ''))}" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">${esc(UT[L.code].relH)}</h2>${kaiseLinks(L.code).filter((_, i) => KAISE_LIST[i].tools.includes(`/tools/${t.slug}/`)).map(([h, e, n]) => `<p style="margin:0 0 10px"><a href="${P(L, h)}" style="font-weight:700;color:#e8590c">📖 ${esc(n)} →</a></p>`).join('')}<div style="display:flex;flex-wrap:wrap;gap:8px">${rel.map((x) => `<a href="/tools/${x.slug}/?lang=${L.game}" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">${x.emoji} ${esc((x[L.code] || x.en)[0].split(' — ')[0])}</a>`).join('')}<a href="${P(L, '/tools/')}" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">${esc(UT[L.code].allTools)} →</a></div></nav>`).join('');
   const ld = `<script type="application/ld+json">${JSON.stringify([{ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.en[0], url: `${SITE}/tools/${t.slug}/`, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, publisher: { '@type': 'Organization', name: NAME, url: `${SITE}/` } }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['NextGrade', `${SITE}/`], ['Tools', `${SITE}/tools/`], [t.en[0], `${SITE}/tools/${t.slug}/`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }])}</script>`;
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).forEach((d) => {
     const f = join(dir, d.name);
