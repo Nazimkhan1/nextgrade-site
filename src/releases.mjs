@@ -20,7 +20,7 @@ const addDays = (ymd, n) => new Date(Date.parse(`${ymd}T00:00:00Z`) + n * 864e5)
 const seeded = (seed) => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
 
 // Set this to the first day after AdSense approval (YYYY-MM-DD). Until then no tool is live.
-const TOOLS_START = null;
+const TOOLS_START = '2026-11-19';
 
 // already out (kept so their dates are recorded)
 const DONE = { 'game:meenar': '2026-11-16', 'game:langar-seva': '2026-11-17', 'game:saal-ka-safar': '2026-11-20' };
@@ -71,6 +71,7 @@ const LINES = [
   ] },
   { prefix: 'tool', start: TOOLS_START, gap: [3, 6], seed: 13, slugs: [
     'form-helper', // most searched, first
+    'image-compress', // "photo 20kb" is searched all year; right after the form helper
     'passport-photo', 'doc-scanner', 'bg-remover', 'hair-tryon',
   ] },
 ];

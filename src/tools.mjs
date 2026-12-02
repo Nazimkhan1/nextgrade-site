@@ -29,6 +29,11 @@ const tools = [
     en: ['Exam Form Photo & Signature Resizer', 'Photo, signature, thumb and declaration at the exact px and KB that SSC, UPSC, IBPS / SBI, NEET and JEE forms ask for. Cleans up a signature on paper.'],
     hinglish: ['Form Photo & Signature Resizer', 'SSC, UPSC, IBPS / SBI, NEET, JEE form ke liye photo, signature, angootha aur declaration — sahi px aur KB mein. Kaagaz wala signature saaf bhi.'],
     bn: ['ফর্মের ছবি ও সই রিসাইজার', 'SSC, UPSC, IBPS / SBI, NEET, JEE ফর্মের জন্য ছবি, সই, আঙুলের ছাপ আর ডিক্লারেশন — ঠিক px আর KB-তে। কাগজের সই পরিষ্কারও।'] },
+  { slug: 'image-compress', emoji: '🗜️', pages: ['20kb', '50kb', '100kb', '200kb'],
+    hi: ['इमेज कंप्रेसर — फ़ोटो 20/50/100/200 KB में', 'फ़ोटो को जितने KB में चाहिए उतने में छोटा करें, JPG या WebP में। कई फ़ोटो एक साथ, पहले/बाद देखें, सब एक ZIP में।'],
+    en: ['Image Compressor — photo to 20/50/100/200 KB', 'Make a photo as small as you need, in JPG or WebP. Many photos at once, a before/after check and one ZIP for all.'],
+    hinglish: ['Image Compressor — photo 20/50/100/200 KB mein', 'Photo ko jitne KB mein chahiye utne mein chhota karo, JPG ya WebP mein. Kai photos ek saath, pehle/baad dekho, sab ek ZIP mein.'],
+    bn: ['ইমেজ কম্প্রেসার — ছবি 20/50/100/200 KB-তে', 'ছবি যত KB-তে দরকার তত ছোট করুন, JPG বা WebP-তে। একসাথে অনেক ছবি, আগে/পরে দেখুন, সব একটা ZIP-এ।'] },
 ];
 
 export { tools };
