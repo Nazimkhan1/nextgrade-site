@@ -2235,7 +2235,8 @@ document.addEventListener('click',function(e){document.querySelectorAll('.ngc de
     + `:root:root[data-theme=light]{${light}}html[data-theme=light],html[data-theme=light] body{background:#fffaf3!important}`
     + `:root:root[data-theme=dark]{${dark}}html[data-theme=dark],html[data-theme=dark] body{background:#17120e!important}`;
   const darkTool = (html) => /--gold\s*:/.test(html);
-  const toolColors = (html) => (/--(brand|gold)\s*:/.test(html) ? `<style id="ngc-colors">${themed(SITE_COLORS, SITE_DARK)}:where(button,select,input,textarea):not(.ngc *){color:var(--ink,inherit)}</style>` : '');
+  // :where() twice = zero specificity, so a tool's own button colour (white text on .btn-main etc.) still wins (user 3 Dec: "Choose PDF ka text white karo")
+  const toolColors = (html) => (/--(brand|gold)\s*:/.test(html) ? `<style id="ngc-colors">${themed(SITE_COLORS, SITE_DARK)}:where(button,select,input,textarea):where(:not(.ngc *)){color:var(--ink,inherit)}</style>` : '');
   // colours written straight into a tool's CSS (not through its variables): accent purples/blues/pinks/teals → site orange
   // shades; on the dark-design tools also their see-through dark boxes → white, light-green text → dark green.
   const ACCENT = { '#1098ad': '#e8590c', '#3bc9db': '#f76707', '#7950f2': '#e8590c', '#b197fc': '#ffc078', '#d0bfff': '#ffc078', '#bac8ff': '#ffc078', '#91a7ff': '#ffc078', '#a5d8ff': '#ffc078', '#fcc2d7': '#ffc078', '#f1a7c0': '#ffc078', '#a68cf5': '#ffc078', '#ece6ff': '#fff0e3', '#efe9ff': '#fff0e3', '#efeaff': '#fff0e3', '#e9e2ff': '#fff0e3', '#dbe4ff': '#fff0e3', '#ffe3ee': '#fff0e3', '#fff0f5': '#fff0e3', '#ffe3ec': '#fff0e3', '#fff8fa': '#fff8f0', '#63c7c0': '#ffc078', '#d3f9f3': '#fff0e3', '#12262a': '#211a14', '#0c1a1d': '#17120e', '#0f2125': '#17120e', '#1b3036': '#2b2017', '#22404a': '#3a2f25', '#142030': '#211a14', '#0d1520': '#17120e' };
