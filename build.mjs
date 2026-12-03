@@ -75,6 +75,7 @@ import { buildCreatorGuide } from './src/creator-guide.mjs';
 import { buildTithi } from './src/tithi-pages.mjs';
 import { buildHolidays, HOLIDAYS_NAV, holidayYear } from './src/holidays.mjs';
 import { aboutPage } from './src/about.mjs';
+import { POLICY } from './src/policies.mjs';
 import { buildSarkari, SARKARI_NAV } from './src/sarkari-guide.mjs';
 import { buildKaise, KAISE_NAV, KAISE_LIST, kaiseLinks } from './src/kaise-karein.mjs';
 import { buildPranayam, PRANAYAM_NAV } from './src/pranayam.mjs';
@@ -364,6 +365,7 @@ const SPEECH = { hi: 'hi-IN', en: 'en-IN', hinglish: 'en-IN', bn: 'bn-IN' };
 
 function page(L, { path, title, description, body, jsonLd = [], scripts = [], langs = LANGS, extraFonts = '', noindex = false, altLangs = langs, ogImage = OG_BY_PATH[path] }) {
   const T = ui[L.code];
+  if (L.prefix) body = body.replace(/href="\/(privacy-policy|terms|disclaimer)\/"/g, `href="${L.prefix}/$1/"`); // policy pages exist in every language
   const img = ogImage ? `${SITE}${ogImage}` : 'https://nextgrade.in/og-image.jpg', imgH = ogImage ? 675 : 630; // own 16:9 image where we have one (src/og-cards.mjs)
   const url = `${SITE}${P(L, path)}`;
   const inSec = (href) => href !== '/' && path.startsWith(href);
@@ -424,7 +426,7 @@ ${body}
 <div class="foot-brand"><a class="logo" href="${P(L, '/')}"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>${esc(T.footer)}</p></div>
 ${FOOT_COLS.map(([h, items]) => `<nav aria-label="${esc(h[L.code])}"><h4>${esc(h[L.code])}</h4>${items.map(([href, n, perLang]) => `<a href="${perLang === false ? href : P(L, href)}">${esc(n[L.code])}</a>`).join('')}</nav>`).join('')}
 </div>
-<div class="foot-bottom"><span>© ${new Date().getFullYear()} ${NAME} · nextgrade.in</span><nav aria-label="Footer"><a href="${P(L, '/about/')}">${esc(T.about.title)}</a><a href="${P(L, '/contact/')}">${esc(T.contact.title)}</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+<div class="foot-bottom"><span>© ${new Date().getFullYear()} ${NAME} · nextgrade.in</span><nav aria-label="Footer"><a href="${P(L, '/about/')}">${esc(T.about.title)}</a><a href="${P(L, '/contact/')}">${esc(T.contact.title)}</a><a href="${P(L, '/privacy-policy/')}">${esc(POLICY[L.code].privacy.title)}</a><a href="${P(L, '/terms/')}">${esc(POLICY[L.code].terms.title)}</a><a href="${P(L, '/disclaimer/')}">${esc(POLICY[L.code].disclaimer.title)}</a><a href="/sitemap.xml">Sitemap</a></nav></div>
 </div></footer>
 <script src="/assets/site.js?v=${V}" defer></script>
 ${scripts.map((s) => `<script src="${s}?v=${V}" defer></script>`).join('\n')}
@@ -2006,66 +2008,17 @@ ${faqBlock(H.faq)}
   );
 });
 
-// ---- Policy pages: one version (English with a Hindi summary), linked from every language
+// ---- Policy pages: Privacy, Terms, Disclaimer in every language, each with its own header/footer (src/policies.mjs)
 const HI = ALL_LANGS[0];
-const policyPage = (path, title, description, html) =>
-  write(HI, path, page(HI, { path, title: `${title} | ${NAME}`, description, langs: [HI], jsonLd: [breadcrumbLd(HI, [['Home', '/'], [title, path]])], body: `<article class="wrap narrow article"><p class="crumbs"><a href="/">Home</a> › ${esc(title)}</p><h1>${esc(title)}</h1>${html}</article>` }));
-
-policyPage(
-  '/privacy-policy/',
-  'Privacy Policy',
-  'NextGrade की प्राइवेसी पॉलिसी — कौन सी जानकारी ली जाती है, कुकीज़ और Google AdSense विज्ञापन। NextGrade privacy policy: data, cookies and Google AdSense.',
-  `<p class="note">Last updated: ${TODAY}</p>
-<p>This Privacy Policy explains how NextGrade ("we", "us") at nextgrade.in handles information when you use this website in any language (Hindi, English, Hinglish or Bengali), including the games under nextgrade.in/games/. Our apps on nextgrade.in subdomains (for example hisab.nextgrade.in) have their own privacy pages that apply in addition to this one.</p>
-<h2>Information we collect</h2>
-<p>We do not ask you to create an account on this website and we do not collect your name, email or phone number unless you choose to email us. We have no server or database that stores your information. The Wish Card Maker works entirely in your browser: the names and message you type are not sent to us or stored by us. A name you add to a share link (for example ?from=Rahul) stays only in that link. Games save your best score and chosen language only on your own device.</p>
-<p>Like most websites, our hosting provider (GitHub Pages) and content delivery network (Cloudflare) may record standard technical information such as IP address, browser type and the pages requested, for security and to keep the service running.</p>
-<h2>Cookies and advertising</h2>
-<p>We use Google AdSense to show ads. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.</p>
-<p>You may opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" rel="nofollow">Google Ads Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow">www.aboutads.info</a>. Learn more about <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow">how Google uses information from sites that use its services</a>.</p>
-<p>Where required by law (for example for visitors in the EEA, UK or Switzerland), Google will show a consent message before using cookies for ads.</p>
-<h2>Visitor statistics</h2>
-<p>To understand which pages are useful, we use Cloudflare Web Analytics. It does not use cookies or local storage, does not track you across websites and does not collect personal information — it only counts page views, the country, the type of device and browser, and page load speed, in aggregate. See <a href="https://www.cloudflare.com/web-analytics/" rel="nofollow">Cloudflare Web Analytics</a>.</p>
-<p>We also use <strong>Google Analytics</strong> to count how many different people visit (for example: number of users, city or country, phone or computer, and which pages they read). Google Analytics uses cookies for this. It does not receive the names or messages you type into wish links, cards or games. You can block it with your browser's privacy settings, an ad blocker or the <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow">Google Analytics opt-out add-on</a>; the site works the same. Learn more about <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow">how Google uses this data</a>.</p>
-${tools.length ? '<h2>Photo and document tools</h2>\n<p>The tools under nextgrade.in/tools/ (for example the image and PDF compressors, JPG to PDF, PDF merge, image resizer, signature maker, sticker maker, QR code maker, typing test and passport photo maker) run entirely inside your browser. The photos, documents and text you choose or type are processed on your device and are never uploaded to us or to any server; the result is saved only to your device. Some tools download their library or model files from nextgrade.in once and may keep them for offline use.</p>\n' : ''}<h2>Children</h2>
-<p>This website is meant for a general audience and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
-<h2>Links to other sites</h2>
-<p>Our pages may link to other websites. We are not responsible for their content or privacy practices.</p>
-<h2>Changes</h2>
-<p>We may update this policy from time to time; the date at the top shows the latest version.</p>
-<h2>Contact</h2>
-<p>Questions about this policy: <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>
-<h2>हिंदी में सार</h2>
-<p>हम इस वेबसाइट पर आपसे कोई अकाउंट या निजी जानकारी नहीं माँगते और कोई सर्वर/डेटाबेस आपकी जानकारी नहीं रखता। Wish Card Maker में लिखे नाम और संदेश आपके ब्राउज़र में ही रहते हैं। साइट पर Google AdSense के विज्ञापन दिखते हैं, जो कुकीज़ का इस्तेमाल करते हैं; आप <a href="https://www.google.com/settings/ads" rel="nofollow">Google Ads Settings</a> में जाकर पर्सनलाइज़्ड विज्ञापन बंद कर सकते हैं।</p>`,
-);
-
-policyPage(
-  '/terms/',
-  'Terms of Use',
-  'NextGrade वेबसाइट, गेम्स और ऐप्स के इस्तेमाल की शर्तें। Terms of use for the NextGrade website, games and apps.',
-  `<p class="note">Last updated: ${TODAY}</p>
-<p>By using nextgrade.in in any language, including its games, you agree to these terms.</p>
-<h2>Use of content</h2>
-<p>You may read and share our pages and the wishes on them for personal, non-commercial use. Please link back to the page instead of copying whole articles. Greeting cards you make with the Wish Card Maker are yours to share.</p>
-<h2>Accuracy</h2>
-<p>We try to keep festival information accurate, but traditions vary by region and family, and dates of festivals that follow the lunar calendar change every year. Please check the exact date and muhurat in your local panchang. See our <a href="/disclaimer/">Disclaimer</a>.</p>
-<h2>Our apps and games</h2>
-<p>Our apps and games are provided free and "as is", without warranty. Keep your own backups of anything important you store in them.</p>
-<h2>Acceptable use</h2>
-<p>Do not use our tools to create cards or messages that are abusive, hateful, misleading or illegal.</p>
-<h2>Changes and contact</h2>
-<p>We may change these terms at any time. Questions: <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>`,
-);
-
-policyPage(
-  '/disclaimer/',
-  'Disclaimer',
-  'NextGrade पर दी गई त्योहारों और धार्मिक परंपराओं की जानकारी के बारे में डिस्क्लेमर। Disclaimer about festival and religious information on NextGrade.',
-  `<p>NextGrade पर दी गई त्योहारों, परंपराओं और पूजा से जुड़ी जानकारी सामान्य जानकारी के लिए है। अलग-अलग क्षेत्रों, समुदायों और परिवारों में परंपराएँ अलग हो सकती हैं।</p>
-<p>चंद्र कैलेंडर से तय होने वाले त्योहारों की तारीख और शुभ मुहूर्त हर साल बदलते हैं — सटीक समय के लिए अपने स्थानीय पंचांग, पुजारी या धार्मिक संस्था से पुष्टि करें। व्रत रखने से पहले, खासकर बीमारी या गर्भावस्था में, डॉक्टर की सलाह लें।</p>
-<p>The information on NextGrade, in every language, is for general purposes only. Traditions differ by region and community, and lunar-calendar festival dates change every year — confirm exact dates and timings locally. Health-related notes (such as fasting) are not medical advice.</p>
-<p>This site shows ads from Google AdSense. We are not responsible for the content of third-party ads or linked websites.</p>`,
-);
+LANGS.forEach((L) => {
+  const X = POLICY[L.code], T = ui[L.code];
+  [['/privacy-policy/', X.privacy], ['/terms/', X.terms], ['/disclaimer/', X.disclaimer]].forEach(([path, D]) =>
+    write(L, path, page(L, {
+      path, title: `${D.title} | ${NAME}`, description: D.desc,
+      jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [D.title, path]])],
+      body: `<article class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › ${esc(D.title)}</p><h1>${esc(D.title)}</h1><p class="note">${esc(X.updated)}: ${TODAY}</p>${D.html({ email: CONTACT, tools: tools.length > 0, P: (h) => P(L, h) })}</article>`,
+    })));
+});
 
 // ---- 404 (Hindi + English)
 write(
