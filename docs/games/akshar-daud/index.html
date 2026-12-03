@@ -258,7 +258,7 @@ function speak(it) {
   try { if (audio) audio.pause(); } catch (e) {}
   const tts = () => { try { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(it.speak); u.lang = it.voice; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) {} };
   if (!it.audio) return tts();
-  audio = new Audio('/assets/kids-audio/' + it.audio);
+  audio = new Audio(['', 'assets', 'kids-audio', it.audio].join('/')); // built from parts so crawlers do not read the folder as a page
   audio.play().catch(tts);
 }
 function blip(f, d) { try { const C = blip.c || (blip.c = new (window.AudioContext || window.webkitAudioContext)()); const o = C.createOscillator(), g = C.createGain(); o.frequency.value = f; g.gain.value = 0.06; o.connect(g); g.connect(C.destination); o.start(); g.gain.exponentialRampToValueAtTime(0.0001, C.currentTime + d); o.stop(C.currentTime + d); } catch (e) {} }
@@ -427,7 +427,7 @@ function renderRel() {
   const setBtns = SET_IDS.filter((id) => id !== setId).map((id) => `<a href="#" data-goset="${id}"><b>▶</b>${t('sets')[id][0]}</a>`).join('');
   $('rel').innerHTML = `<h2>${R.h1}</h2><div class="rel">${setBtns}</div>`
     + `<h2>${R.h2}</h2><div class="rel">${R.cards.map(([e, n, slug]) => `<a href="${R.p}/kids/${slug}/"><b>${e}</b>${n}</a>`).join('')}<a href="${R.p}/kids/"><b>🧒</b>${R.all}</a></div>`
-    + `<h2>${R.h3}</h2><div class="rel">${GAMES.map(([e, slug, n]) => `<a href="/games/${slug}/?lang=${lang}"><b>${e}</b>${n[lang]}</a>`).join('')}<a href="/games/"><b>🎮</b>${lang === 'en' ? 'All games' : lang === 'bn' ? 'সব খেলা' : lang === 'hi' ? 'सभी गेम्स' : 'Sabhi games'}</a></div>`;
+    + `<h2>${R.h3}</h2><div class="rel">${GAMES.map(([e, slug, n]) => `<a href="${['', 'games', slug, ''].join('/')}?lang=${lang}"><b>${e}</b>${n[lang]}</a>`).join('')}<a href="/games/"><b>🎮</b>${lang === 'en' ? 'All games' : lang === 'bn' ? 'সব খেলা' : lang === 'hi' ? 'सभी गेम्स' : 'Sabhi games'}</a></div>`;
 }
 $('rel').addEventListener('click', (e) => { const a = e.target.closest('[data-goset]'); if (!a) return; e.preventDefault(); setId = a.dataset.goset; running = false; renderSetup(); $('end').hidden = true; $('start').hidden = false; $('stage').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 // ---------- setup UI

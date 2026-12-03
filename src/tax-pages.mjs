@@ -24,6 +24,9 @@ export const regime = (t, isNew) => {
 // salaries in rupees: 5–30 lakh every lakh, 12.75 lakh, then bigger steps
 export const SALARIES = [...Array.from({ length: 26 }, (_, i) => (i + 5) * 1e5), 12.75e5, 35e5, 40e5, 45e5, 50e5, 60e5, 75e5, 100e5].sort((a, b) => a - b);
 const slugOf = (v) => `${String(v / 1e5).replace('.', '-')}-lakh-salary`;
+// 3 Dec 2026 (GSC: 12 salary pages crawled but not indexed): only these amounts are in Google and the sitemap;
+// every other amount stays live for visitors and is linked from the table, as noindex, follow.
+export const SALARY_INDEXED = [5e5, 7e5, 8e5, 10e5, 12e5, 12.75e5, 15e5, 18e5, 20e5, 25e5, 30e5, 40e5, 50e5, 100e5];
 const lakh = (v) => `${+(v / 1e5).toFixed(2)}`;
 const inr = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
 
@@ -87,7 +90,7 @@ export function buildTaxPages(L, { page, write, P, esc, T, breadcrumbLd, LANGS }
     const near = SALARIES.slice(Math.max(0, i - 3), i + 4).filter((x) => x !== v);
     const slabRows = w.rows.map(([a, b, r, t]) => `<tr><td>${inr(a)} – ${inr(b)}</td><td>${Math.round(r * 100)}%</td><td>${inr(t)}</td></tr>`).join('');
     write(L, path, page(L, {
-      path, title: X.title(l), description: X.desc(l, inr(w.n.total), inr(w.o0.total)), langs,
+      path, title: X.title(l), description: X.desc(l, inr(w.n.total), inr(w.o0.total)), langs, noindex: !SALARY_INDEXED.includes(v),
       jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.nav, hub], [`₹${l}`, path]]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
       body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, hub)}">${esc(X.nav)}</a> › ₹${l}</p>
 <h1>${esc(X.h1(l))}</h1>

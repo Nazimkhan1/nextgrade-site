@@ -60,6 +60,20 @@ const TX = {
   },
 };
 
+// /sip/ hub text (3 Dec 2026): what the table means and how it is worked out
+const SIP_HUB = {
+  hi: [
+    ['SIP क्या है?', ['SIP (सिस्टेमैटिक इन्वेस्टमेंट प्लान) में आप हर महीने एक तय रक़म म्यूचुअल फ़ंड में लगाते हैं — जैसे ₹1,000 हर महीने की 5 तारीख़ को। रक़म आपके बैंक खाते से अपने आप कटती है, इसलिए बचत की आदत बनती है और बाज़ार ऊपर-नीचे होने पर भी औसत क़ीमत पर यूनिट मिलती हैं।']],
+    ['यह टेबल कैसे बनी है', ['टेबल में मान लिया गया है कि हर महीने की SIP महीने की शुरुआत में लगती है और पैसा हर साल 12% की दर से बढ़ता है (महीने के हिसाब से जोड़ा गया)। सूत्र: अंतिम रक़म = P × [(1 + r)ⁿ − 1] ÷ r × (1 + r), जहाँ P महीने की SIP, r महीने का रिटर्न (12% ÷ 12 = 1%) और n कुल महीने हैं।', 'उदाहरण: ₹5,000 हर महीने, 20 साल (240 महीने) — कुल निवेश ₹12 लाख, और 12% पर रक़म लगभग ₹50 लाख हो जाती है। किसी भी रक़म पर क्लिक करें तो 10%, 12% और 15% रिटर्न के साथ 5 से 30 साल का पूरा हिसाब मिलेगा।']],
+    ['ध्यान रखें', ['म्यूचुअल फ़ंड का रिटर्न तय नहीं होता — 12% सिर्फ़ उदाहरण है, असली रिटर्न कम या ज़्यादा हो सकता है। टेबल में टैक्स और फ़ंड का ख़र्च (expense ratio) नहीं जोड़ा गया है। निवेश से पहले फ़ंड के दस्तावेज़ पढ़ें या किसी रजिस्टर्ड सलाहकार से बात करें।']],
+  ],
+  en: [
+    ['What is a SIP?', ['In a SIP (systematic investment plan) you put a fixed amount into a mutual fund every month — say ₹1,000 on the 5th of each month. It is taken from your bank account automatically, so saving becomes a habit and you buy units at an average price whether the market is up or down.']],
+    ['How this table is worked out', ['The table assumes each monthly SIP goes in at the start of the month and the money grows at 12% a year (added monthly). Formula: final value = P × [(1 + r)ⁿ − 1] ÷ r × (1 + r), where P is the monthly SIP, r the monthly return (12% ÷ 12 = 1%) and n the number of months.', 'Example: ₹5,000 a month for 20 years (240 months) — you invest ₹12 lakh, and at 12% it grows to about ₹50 lakh. Tap any amount for the full working at 10%, 12% and 15% for 5 to 30 years.']],
+    ['Keep in mind', ['Mutual fund returns are not fixed — 12% is only an example and real returns can be lower or higher. The table leaves out tax and the fund\'s expense ratio. Read the fund documents or speak to a registered adviser before you invest.']],
+  ],
+};
+
 export function buildMoneyPages(L, { page, write, P, esc, T, breadcrumbLd, LANGS }) {
   if (L.code !== 'hi' && L.code !== 'en') return;
   const X = TX[L.code], langs = LANGS.filter((l) => l.code === 'hi' || l.code === 'en');
@@ -107,7 +121,9 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
     path: sHub, title: X.sipHubT, description: X.sipHubD, langs, jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.sipNav, sHub]])],
     body: `${css}<div class="wrap narrow article">${crumbs([[X.sipNav]])}<h1>${esc(X.sipHubH)}</h1><p class="lead">${esc(X.sipHubL)}</p>
 <div class="table-wrap"><table class="tx-t"><tr><th>SIP / ${esc(X.mo)}</th>${[10, 20, 30].map((y) => `<th>${y} ${esc(X.yr)} (12%)</th>`).join('')}</tr>${SIPS.map((a) => `<tr><td><a href="${P(L, `${sHub}${slugS(a)}/`)}">₹${amt(a)}</a></td>${[10, 20, 30].map((y) => `<td>${inr(sipFv(a, 12, y))}</td>`).join('')}</tr>`).join('')}</table></div>
-<p><a class="btn btn-primary" href="${P(L, '/calculator/sip/')}">${esc(X.sipCalc)}</a></p><p class="note">${esc(X.sipNote)}</p></div>`,
+<p><a class="btn btn-primary" href="${P(L, '/calculator/sip/')}">${esc(X.sipCalc)}</a></p>
+${SIP_HUB[L.code].map(([h, ps]) => `<h2>${esc(h)}</h2>${ps.map((p) => `<p>${esc(p)}</p>`).join('')}`).join('\n')}
+<p class="note">${esc(X.sipNote)}</p></div>`,
   }));
   SIPS.forEach((a, i) => {
     const path = `${sHub}${slugS(a)}/`, v20 = sipFv(a, 12, 20), inv20 = a * 240;

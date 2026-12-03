@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Image Converter — JPG, PNG, WebP, HEIC badlo, free | NextGrade Tools</title>
+<meta name="description" content="Convert photos between JPG, PNG and WebP — and iPhone HEIC to JPG where your browser can open it. Many photos at once, choose quality, download one by one or as a ZIP. Free, nothing is uploaded.">
+<meta name="theme-color" content="#1971c2">
+<link rel="canonical" href="https://nextgrade.in/tools/image-convert/">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #e7f1fc; --card: #fff; --ink: #10233a; --muted: #4d6380; --brand: #1971c2; --brand2: #339af0; --line: #c9def5; --soft: #f3f8fe; --ok: #2b8a3e; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input { font: inherit; }
+.langsel { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(26px, 6vw, 36px); line-height: 1.15; margin: 4px 0; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: #ebfbee; border: 1px solid #b2f2bb; color: #1b5e20; border-radius: 12px; padding: 8px 12px; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: 0 4px 18px rgba(25, 113, 194, 0.08); }
+.hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.drop { border: 2px dashed #4dabf7; border-radius: 16px; padding: 24px 16px; text-align: center; background: var(--soft); cursor: pointer; }
+.drop.over { background: #dbeafe; }
+.drop b { display: block; font-size: 18px; margin-bottom: 4px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; }
+.btn-main { background: linear-gradient(90deg, var(--brand), var(--brand2)); color: #fff; border: 0; }
+.btn-ok { background: var(--ok); color: #fff; border: 0; }
+.btn-sm { padding: 7px 10px; font-size: 13.5px; border-radius: 10px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.opts { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; margin: 12px 0 0; align-items: center; }
+.opts label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.opts b { font-weight: 700; }
+input[type=range] { width: 160px; }
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+.it { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px; font-size: 12.5px; text-align: center; position: relative; }
+.it img { max-width: 100%; max-height: 120px; display: block; margin: 0 auto 6px; border-radius: 6px; background: repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0 / 14px 14px; }
+.it .nm { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.it .err { color: var(--warn); font-weight: 600; }
+.it .x { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; font-weight: 800; padding: 0; }
+.it .new { color: var(--ok); font-weight: 700; }
+.bar { position: sticky; bottom: 0; background: #fff; padding: 10px 0 2px; margin-top: 10px; border-top: 1px solid var(--line); z-index: 3; }
+.total { font-size: 14px; color: var(--muted); font-weight: 600; }
+.spin { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.5); border-top-color: #fff; border-radius: 50%; animation: sp 0.8s linear infinite; vertical-align: -2px; }
+@keyframes sp { to { transform: rotate(360deg); } }
+.hidden { display: none !important; }
+section.info { margin: 26px 0; }
+section.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 0 0 6px; }
+table.cmp { border-collapse: collapse; width: 100%; background: #fff; font-size: 14px; }
+table.cmp th, table.cmp td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+table.cmp th { background: var(--soft); }
+.links { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.links a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; color: var(--ink); text-decoration: none; font-weight: 700; }
+.links a small { display: block; color: var(--muted); font-weight: 400; font-size: 12.5px; }
+details.faq { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top: 1px solid var(--line); margin-top: 24px; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 600; z-index: 30; max-width: 92vw; text-align: center; }
+#selftest { white-space: pre-wrap; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; font-size: 12px; }
+</style>
+<script type="application/ld+json" id="faqLd">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my photos uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The photos are converted inside your own phone or computer browser. Nothing is sent to a server."}},{"@type":"Question","name":"How do I convert an iPhone HEIC photo to JPG?","acceptedAnswer":{"@type":"Answer","text":"Open this page in Safari on the iPhone or a Mac, choose the HEIC photo and pick JPG. Chrome on Android/Windows cannot open HEIC; there, take a screenshot of the photo, or set iPhone Settings → Camera → Formats → Most Compatible so new photos are JPG."}},{"@type":"Question","name":"Why did my PNG get a white background as JPG?","acceptedAnswer":{"@type":"Answer","text":"JPG cannot keep transparent areas, so they are filled with white. Choose PNG or WebP to keep the transparency."}},{"@type":"Question","name":"Which format should I use?","acceptedAnswer":{"@type":"Answer","text":"JPG for photos and almost every online form, PNG for screenshots, logos and pictures with text or a transparent background, WebP for the smallest files on websites."}}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://nextgrade.in/tools/">🔄 NextGrade Tools<small data-t="brandSub"></small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+  <div class="privacy">🔒 <span data-t="privacy"></span></div>
+
+  <div class="card">
+    <div class="drop" id="drop" role="button" tabindex="0">
+      <b data-t="pickTitle"></b>
+      <span class="hint" data-t="pickHint"></span>
+      <div class="row" style="justify-content:center;margin-top:12px"><button class="btn btn-main" id="pickBtn" type="button" data-t="pickBtn"></button></div>
+    </div>
+    <input type="file" id="file" accept="image/*,.heic,.heif" multiple hidden>
+    <div class="opts"><b data-t="toL"></b>
+      <label><input type="radio" name="fmt" value="jpg" checked> JPG</label>
+      <label><input type="radio" name="fmt" value="png"> PNG</label>
+      <label><input type="radio" name="fmt" value="webp"> WebP</label>
+    </div>
+    <div class="opts" id="qRow"><b data-t="qL"></b><input type="range" id="q" min="40" max="100" value="90"><span id="qv" class="total"></span></div>
+    <div id="work" class="hidden">
+      <div class="list" id="list"></div>
+      <div class="bar row">
+        <button class="btn btn-main" id="goBtn" type="button"></button>
+        <button class="btn btn-ok hidden" id="zipBtn" type="button" data-t="zipBtn"></button>
+        <button class="btn btn-sm" id="addBtn" type="button" data-t="addMore"></button>
+        <button class="btn btn-sm" id="clearBtn" type="button" data-t="clear"></button>
+        <span class="total" id="total"></span>
+      </div>
+    </div>
+  </div>
+
+  <pre id="selftest" class="hidden"></pre>
+  <section class="info"><h2 data-t="cmpH"></h2><div id="cmp"></div></section>
+  <section class="info"><h2 data-t="moreH"></h2><div class="links" id="links"></div></section>
+  <section class="info"><h2 data-t="aboutH"></h2><div id="aboutText"></div></section>
+  <section class="info"><h2 data-t="howH"></h2><ol id="howList"></ol></section>
+  <section class="info"><h2 data-t="probH"></h2><ul id="probList"></ul></section>
+  <section class="info"><h2 data-t="faqH"></h2><div id="faqList"></div></section>
+  <section class="info"><h2 data-t="privH"></h2><p data-t="privText"></p></section>
+  <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/contact/">Contact</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy Policy</a> · <a href="https://nextgrade.in/terms/">Terms</a></footer>
+</div>
+
+<script>
+'use strict';
+const T = {
+  hinglish: {
+    brandSub: 'Free · photo phone se bahar nahi jaati', title: 'Image Converter — JPG, PNG, WebP badlo',
+    sub: 'Photo ka format badlo: JPG se PNG, PNG se JPG, WebP se JPG, aur iPhone ki HEIC se JPG (jahan browser khol sake). Ek saath kai photos, ZIP mein download.',
+    privacy: 'Aapki photos kahin upload nahi hoti. Saara kaam aapke phone/browser mein hota hai.',
+    pickTitle: 'Photos chuno', pickHint: 'JPG, PNG, WebP, GIF, BMP, HEIC — ek ya kai saath mein.', pickBtn: '🖼️ Photos chuno', addMore: '➕ Aur', clear: '🗑️ Saaf karo',
+    toL: 'Kis format mein:', qL: 'Quality:', goBtn: (n, f) => `🔄 ${n} photo ${f.toUpperCase()} banao`, zipBtn: '📦 Sab ZIP mein', dlOne: '⬇️ Download', working: 'Ban rahi hai…',
+    total: (n, a, b) => `${n} photo · ${a}${b ? ` → ${b}` : ''}`, cantOpen: 'Yeh photo is browser mein nahi khuli', heicTip: 'HEIC: iPhone/Mac ke Safari mein kholo, ya screenshot lo.',
+    saved: '✅ Phone mein save ho gaya', zipMade: '✅ ZIP ban gayi', none: 'Pehle photos chuno.',
+    cmpH: 'Kaun sa format kab?', cmp: [['Format', 'Kab use karein', 'Dhyan rakhein'], ['JPG / JPEG', 'Photo, aur lagbhag har online form', 'Transparent hissa safed ho jaata hai'], ['PNG', 'Screenshot, logo, text wali photo, transparent background', 'File JPG se kaafi badi'], ['WebP', 'Website par sabse chhoti file', 'Kuch purane form/app nahi lete'], ['HEIC', 'iPhone ki apni photo', 'Zyadatar form nahi lete — JPG banao']],
+    moreH: 'Photo ke aur tools', lCompress: ['📸 Photo ka KB kam', '20 / 50 / 100 KB'], lResize: ['📐 Photo ka size badlo', 'px, cm, inch'], lCrop: ['✂️ Crop / ghumao', 'Photo kaato, seedha karo'], lPdf: ['🗂️ JPG se PDF', 'Photos → ek PDF'], lPdfJpg: ['🖼️ PDF se JPG', 'PDF page → photo'],
+    aboutH: 'Yeh tool kya karta hai?',
+    about: ['Kai baar form sirf JPG leta hai par aapke paas PNG ya WebP hoti hai, ya iPhone ki HEIC photo khulti hi nahi. Yeh tool photo ka format badal deta hai — bina quality kharab kiye jahan tak ho sake.', 'Ek saath kai photos daal sakte ho. Har photo ka naya size dikhta hai, ek-ek download karo ya sab ek ZIP mein. Sab kuch aapke phone ke browser mein hota hai — na app, na account, na watermark.'],
+    howH: 'Kaise karein',
+    how: ['<b>Photos chuno</b> dabao — ek ya kai.', 'Upar format chuno: <b>JPG</b>, <b>PNG</b> ya <b>WebP</b>. JPG/WebP ke liye quality set karo (90 achha hai).', '<b>Banao</b> dabao. Har photo ke neeche naya size aur <b>Download</b> aayega, ya <b>Sab ZIP mein</b> lo.'],
+    probH: 'Aam dikkatein aur unka hal',
+    probs: ['<b>HEIC photo nahi khuli:</b> Chrome HEIC nahi kholta. iPhone/Mac ke Safari mein yeh page kholo, ya photo ka screenshot lo. Aage ke liye iPhone mein Settings → Camera → Formats → "Most Compatible" karo.', '<b>PNG se JPG mein background safed ho gaya:</b> JPG transparent nahi rakh sakta. Transparent chahiye to PNG ya WebP chuno.', '<b>JPG se PNG banane par file badi ho gayi:</b> yeh normal hai — PNG photo ko bina daba kar rakhta hai. Form ke liye JPG hi rakho.', '<b>Form KB limit maangta hai:</b> format badalne ke baad Photo Compressor se KB kam karo.'],
+    faqH: 'Aksar pooche jaane wale sawaal',
+    faq: [['Kya meri photos kahin upload hoti hain?', 'Nahi. Photos aapke apne phone ya computer ke browser mein hi badalti hain. Kuch bhi server par nahi jaata.'], ['iPhone ki HEIC photo JPG kaise banayein?', 'Yeh page iPhone ya Mac ke Safari mein kholo, HEIC photo chuno aur JPG chuno. Android/Windows ka Chrome HEIC nahi kholta; wahan photo ka screenshot lo, ya iPhone mein Settings → Camera → Formats → Most Compatible karo taaki nayi photos JPG bane.'], ['PNG ko JPG banane par background safed kyon hua?', 'JPG mein transparent hissa nahi reh sakta, isliye woh safed bhar diya jaata hai. Transparent rakhna ho to PNG ya WebP chuno.'], ['Kaun sa format use karein?', 'Photo aur lagbhag har online form ke liye JPG, screenshot, logo aur text ya transparent background wali photo ke liye PNG, website par sabse chhoti file ke liye WebP.']],
+    privH: 'Aapki photos, aapke paas', privText: 'Yeh tool bina server ke aapke phone/browser mein chalta hai. Aapki photos kahin upload ya save nahi hoti, aur hum unhe dekh bhi nahi sakte. Page band karte hi sab mit jaata hai.',
+    footer: 'Free tool · kuch bhi upload nahi hota',
+  },
+  hi: {
+    brandSub: 'फ़्री · फ़ोटो फ़ोन से बाहर नहीं जाती', title: 'इमेज कन्वर्टर — JPG, PNG, WebP बदलें',
+    sub: 'फ़ोटो का फ़ॉर्मेट बदलें: JPG से PNG, PNG से JPG, WebP से JPG, और iPhone की HEIC से JPG (जहाँ ब्राउज़र खोल सके)। एक साथ कई फ़ोटो, ZIP में डाउनलोड।',
+    privacy: 'आपकी फ़ोटो कहीं अपलोड नहीं होतीं। सारा काम आपके फ़ोन/ब्राउज़र में होता है।',
+    pickTitle: 'फ़ोटो चुनें', pickHint: 'JPG, PNG, WebP, GIF, BMP, HEIC — एक या कई साथ में।', pickBtn: '🖼️ फ़ोटो चुनें', addMore: '➕ और', clear: '🗑️ साफ़ करें',
+    toL: 'किस फ़ॉर्मेट में:', qL: 'क्वालिटी:', goBtn: (n, f) => `🔄 ${n} फ़ोटो ${f.toUpperCase()} बनाएँ`, zipBtn: '📦 सब ZIP में', dlOne: '⬇️ डाउनलोड', working: 'बन रही है…',
+    total: (n, a, b) => `${n} फ़ोटो · ${a}${b ? ` → ${b}` : ''}`, cantOpen: 'यह फ़ोटो इस ब्राउज़र में नहीं खुली', heicTip: 'HEIC: iPhone/Mac के Safari में खोलें, या स्क्रीनशॉट लें।',
+    saved: '✅ फ़ोन में सेव हो गया', zipMade: '✅ ZIP बन गई', none: 'पहले फ़ोटो चुनें।',
+    cmpH: 'कौन-सा फ़ॉर्मेट कब?', cmp: [['फ़ॉर्मेट', 'कब इस्तेमाल करें', 'ध्यान रखें'], ['JPG / JPEG', 'फ़ोटो, और लगभग हर ऑनलाइन फ़ॉर्म', 'पारदर्शी (transparent) हिस्सा सफ़ेद हो जाता है'], ['PNG', 'स्क्रीनशॉट, लोगो, टेक्स्ट वाली फ़ोटो, पारदर्शी बैकग्राउंड', 'फ़ाइल JPG से काफ़ी बड़ी'], ['WebP', 'वेबसाइट पर सबसे छोटी फ़ाइल', 'कुछ पुराने फ़ॉर्म/ऐप नहीं लेते'], ['HEIC', 'iPhone की अपनी फ़ोटो', 'ज़्यादातर फ़ॉर्म नहीं लेते — JPG बनाएँ']],
+    moreH: 'फ़ोटो के और टूल', lCompress: ['📸 फ़ोटो का KB कम', '20 / 50 / 100 KB'], lResize: ['📐 फ़ोटो का साइज़ बदलें', 'px, cm, इंच'], lCrop: ['✂️ क्रॉप / घुमाएँ', 'फ़ोटो काटें, सीधा करें'], lPdf: ['🗂️ JPG से PDF', 'फ़ोटो → एक PDF'], lPdfJpg: ['🖼️ PDF से JPG', 'PDF पेज → फ़ोटो'],
+    aboutH: 'यह टूल क्या करता है?',
+    about: ['कई बार फ़ॉर्म सिर्फ़ JPG लेता है पर आपके पास PNG या WebP होती है, या iPhone की HEIC फ़ोटो खुलती ही नहीं। यह टूल फ़ोटो का फ़ॉर्मेट बदल देता है — जहाँ तक हो सके बिना क्वालिटी ख़राब किए।', 'एक साथ कई फ़ोटो डाल सकते हैं। हर फ़ोटो का नया साइज़ दिखता है, एक-एक डाउनलोड करें या सब एक ZIP में। सब कुछ आपके फ़ोन के ब्राउज़र में होता है — न ऐप, न अकाउंट, न वॉटरमार्क।'],
+    howH: 'कैसे करें',
+    how: ['<b>फ़ोटो चुनें</b> दबाएँ — एक या कई।', 'ऊपर फ़ॉर्मेट चुनें: <b>JPG</b>, <b>PNG</b> या <b>WebP</b>। JPG/WebP के लिए क्वालिटी सेट करें (90 अच्छा है)।', '<b>बनाएँ</b> दबाएँ। हर फ़ोटो के नीचे नया साइज़ और <b>डाउनलोड</b> आएगा, या <b>सब ZIP में</b> लें।'],
+    probH: 'आम दिक़्क़तें और उनका हल',
+    probs: ['<b>HEIC फ़ोटो नहीं खुली:</b> Chrome HEIC नहीं खोलता। iPhone/Mac के Safari में यह पेज खोलें, या फ़ोटो का स्क्रीनशॉट लें। आगे के लिए iPhone में Settings → Camera → Formats → "Most Compatible" करें।', '<b>PNG से JPG में बैकग्राउंड सफ़ेद हो गया:</b> JPG पारदर्शी हिस्सा नहीं रख सकता। पारदर्शी चाहिए तो PNG या WebP चुनें।', '<b>JPG से PNG बनाने पर फ़ाइल बड़ी हो गई:</b> यह सामान्य है — PNG फ़ोटो को बिना दबाए रखता है। फ़ॉर्म के लिए JPG ही रखें।', '<b>फ़ॉर्म KB लिमिट माँगता है:</b> फ़ॉर्मेट बदलने के बाद फ़ोटो कंप्रेसर से KB कम करें।'],
+    faqH: 'अक्सर पूछे जाने वाले सवाल',
+    faq: [['क्या मेरी फ़ोटो कहीं अपलोड होती हैं?', 'नहीं। फ़ोटो आपके अपने फ़ोन या कंप्यूटर के ब्राउज़र में ही बदलती हैं। कुछ भी सर्वर पर नहीं जाता।'], ['iPhone की HEIC फ़ोटो JPG कैसे बनाएँ?', 'यह पेज iPhone या Mac के Safari में खोलें, HEIC फ़ोटो चुनें और JPG चुनें। Android/Windows का Chrome HEIC नहीं खोलता; वहाँ फ़ोटो का स्क्रीनशॉट लें, या iPhone में Settings → Camera → Formats → Most Compatible करें ताकि नई फ़ोटो JPG बनें।'], ['PNG को JPG बनाने पर बैकग्राउंड सफ़ेद क्यों हुआ?', 'JPG में पारदर्शी हिस्सा नहीं रह सकता, इसलिए वह सफ़ेद भर दिया जाता है। पारदर्शी रखना हो तो PNG या WebP चुनें।'], ['कौन-सा फ़ॉर्मेट इस्तेमाल करें?', 'फ़ोटो और लगभग हर ऑनलाइन फ़ॉर्म के लिए JPG, स्क्रीनशॉट, लोगो और टेक्स्ट या पारदर्शी बैकग्राउंड वाली फ़ोटो के लिए PNG, वेबसाइट पर सबसे छोटी फ़ाइल के लिए WebP।']],
+    privH: 'आपकी फ़ोटो, आपके पास', privText: 'यह टूल बिना सर्वर के आपके फ़ोन/ब्राउज़र में चलता है। आपकी फ़ोटो कहीं अपलोड या सेव नहीं होतीं, और हम उन्हें देख भी नहीं सकते। पेज बंद करते ही सब मिट जाता है।',
+    footer: 'फ़्री टूल · कुछ भी अपलोड नहीं होता',
+  },
+  en: {
+    brandSub: 'Free · photos never leave your phone', title: 'Image Converter — JPG, PNG, WebP',
+    sub: 'Change a photo\'s format: JPG to PNG, PNG to JPG, WebP to JPG, and iPhone HEIC to JPG (where your browser can open it). Many photos at once, download as a ZIP.',
+    privacy: 'Your photos are not uploaded anywhere. Everything happens in your own phone/browser.',
+    pickTitle: 'Choose photos', pickHint: 'JPG, PNG, WebP, GIF, BMP, HEIC — one or many at once.', pickBtn: '🖼️ Choose photos', addMore: '➕ More', clear: '🗑️ Clear',
+    toL: 'Convert to:', qL: 'Quality:', goBtn: (n, f) => `🔄 Make ${n} photo${n === 1 ? '' : 's'} ${f.toUpperCase()}`, zipBtn: '📦 All as ZIP', dlOne: '⬇️ Download', working: 'Working…',
+    total: (n, a, b) => `${n} photo${n === 1 ? '' : 's'} · ${a}${b ? ` → ${b}` : ''}`, cantOpen: 'This browser could not open this photo', heicTip: 'HEIC: open in Safari on iPhone/Mac, or take a screenshot.',
+    saved: '✅ Saved on your phone', zipMade: '✅ ZIP ready', none: 'Choose photos first.',
+    cmpH: 'Which format, when?', cmp: [['Format', 'Use it for', 'Keep in mind'], ['JPG / JPEG', 'Photos, and almost every online form', 'Transparent parts turn white'], ['PNG', 'Screenshots, logos, pictures with text, transparent backgrounds', 'Files are much bigger than JPG'], ['WebP', 'The smallest files for websites', 'Some older forms/apps do not accept it'], ['HEIC', 'iPhone\'s own photo format', 'Most forms do not accept it — convert to JPG']],
+    moreH: 'More photo tools', lCompress: ['📸 Reduce photo KB', '20 / 50 / 100 KB'], lResize: ['📐 Resize photo', 'px, cm, inch'], lCrop: ['✂️ Crop / rotate', 'Cut and straighten'], lPdf: ['🗂️ JPG to PDF', 'Photos → one PDF'], lPdfJpg: ['🖼️ PDF to JPG', 'PDF page → photo'],
+    aboutH: 'What does this tool do?',
+    about: ['Often a form takes only JPG but you have a PNG or WebP, or an iPhone HEIC photo will not open at all. This tool changes the photo\'s format — keeping the quality as far as possible.', 'You can add many photos at once. Each shows its new size; download them one by one or all in one ZIP. It all happens in your phone\'s browser — no app, no account, no watermark.'],
+    howH: 'How to do it',
+    how: ['Tap <b>Choose photos</b> — one or many.', 'Pick the format at the top: <b>JPG</b>, <b>PNG</b> or <b>WebP</b>. For JPG/WebP set the quality (90 is good).', 'Tap <b>Make</b>. Each photo shows its new size and a <b>Download</b> button, or take <b>All as ZIP</b>.'],
+    probH: 'Common problems and fixes',
+    probs: ['<b>A HEIC photo will not open:</b> Chrome cannot open HEIC. Open this page in Safari on an iPhone/Mac, or take a screenshot of the photo. For the future, set iPhone Settings → Camera → Formats → "Most Compatible".', '<b>The background turned white from PNG to JPG:</b> JPG cannot keep transparency. Choose PNG or WebP to keep it.', '<b>The file got bigger from JPG to PNG:</b> that is normal — PNG keeps the photo without compressing it. Keep JPG for forms.', '<b>The form has a KB limit:</b> after converting, reduce the KB with the photo compressor.'],
+    faqH: 'Frequently asked questions',
+    faq: [['Are my photos uploaded anywhere?', 'No. The photos are converted inside your own phone or computer browser. Nothing is sent to a server.'], ['How do I convert an iPhone HEIC photo to JPG?', 'Open this page in Safari on the iPhone or a Mac, choose the HEIC photo and pick JPG. Chrome on Android/Windows cannot open HEIC; there, take a screenshot of the photo, or set iPhone Settings → Camera → Formats → Most Compatible so new photos are JPG.'], ['Why did my PNG get a white background as JPG?', 'JPG cannot keep transparent areas, so they are filled with white. Choose PNG or WebP to keep the transparency.'], ['Which format should I use?', 'JPG for photos and almost every online form, PNG for screenshots, logos and pictures with text or a transparent background, WebP for the smallest files on websites.']],
+    privH: 'Your photos stay with you', privText: 'This tool runs in your phone/browser with no server. Your photos are not uploaded or saved anywhere, and we cannot see them. Close the page and everything is gone.',
+    footer: 'Free tool · nothing is uploaded',
+  },
+  bn: {
+    brandSub: 'ফ্রি · ছবি ফোনের বাইরে যায় না', title: 'ইমেজ কনভার্টার — JPG, PNG, WebP বদলাও',
+    sub: 'ছবির ফরম্যাট বদলাও: JPG থেকে PNG, PNG থেকে JPG, WebP থেকে JPG, আর iPhone-এর HEIC থেকে JPG (যেখানে ব্রাউজার খুলতে পারে)। একসঙ্গে অনেক ছবি, ZIP-এ ডাউনলোড।',
+    privacy: 'তোমার ছবি কোথাও আপলোড হয় না। সব কাজ তোমার ফোন/ব্রাউজারেই হয়।',
+    pickTitle: 'ছবি বাছো', pickHint: 'JPG, PNG, WebP, GIF, BMP, HEIC — একটা বা অনেকগুলো একসঙ্গে।', pickBtn: '🖼️ ছবি বাছো', addMore: '➕ আরও', clear: '🗑️ মুছে ফেলো',
+    toL: 'কোন ফরম্যাটে:', qL: 'কোয়ালিটি:', goBtn: (n, f) => `🔄 ${n}টি ছবি ${f.toUpperCase()} বানাও`, zipBtn: '📦 সব ZIP-এ', dlOne: '⬇️ ডাউনলোড', working: 'তৈরি হচ্ছে…',
+    total: (n, a, b) => `${n}টি ছবি · ${a}${b ? ` → ${b}` : ''}`, cantOpen: 'এই ব্রাউজারে ছবিটা খুলল না', heicTip: 'HEIC: iPhone/Mac-এর Safari-তে খোলো, বা স্ক্রিনশট নাও।',
+    saved: '✅ ফোনে সেভ হয়েছে', zipMade: '✅ ZIP তৈরি', none: 'আগে ছবি বাছো।',
+    cmpH: 'কোন ফরম্যাট কখন?', cmp: [['ফরম্যাট', 'কখন ব্যবহার করবে', 'মনে রাখো'], ['JPG / JPEG', 'ছবি, আর প্রায় সব অনলাইন ফর্ম', 'স্বচ্ছ অংশ সাদা হয়ে যায়'], ['PNG', 'স্ক্রিনশট, লোগো, লেখাওয়ালা ছবি, স্বচ্ছ ব্যাকগ্রাউন্ড', 'ফাইল JPG-র চেয়ে অনেক বড়'], ['WebP', 'ওয়েবসাইটে সবচেয়ে ছোট ফাইল', 'কিছু পুরোনো ফর্ম/অ্যাপ নেয় না'], ['HEIC', 'iPhone-এর নিজের ছবি', 'বেশিরভাগ ফর্ম নেয় না — JPG বানাও']],
+    moreH: 'ছবির আরও টুল', lCompress: ['📸 ছবির KB কমাও', '20 / 50 / 100 KB'], lResize: ['📐 ছবির মাপ বদলাও', 'px, cm, ইঞ্চি'], lCrop: ['✂️ ক্রপ / ঘোরাও', 'ছবি কাটো, সোজা করো'], lPdf: ['🗂️ JPG থেকে PDF', 'ছবি → একটা PDF'], lPdfJpg: ['🖼️ PDF থেকে JPG', 'PDF পাতা → ছবি'],
+    aboutH: 'এই টুল কী করে?',
+    about: ['অনেক সময় ফর্ম শুধু JPG নেয় অথচ তোমার কাছে PNG বা WebP, বা iPhone-এর HEIC ছবি খোলেই না। এই টুল ছবির ফরম্যাট বদলে দেয় — যতটা সম্ভব কোয়ালিটি না কমিয়ে।', 'একসঙ্গে অনেক ছবি দিতে পারো। প্রতিটির নতুন সাইজ দেখায়; একটা একটা করে ডাউনলোড করো বা সব একটা ZIP-এ। সব কাজ তোমার ফোনের ব্রাউজারেই — না অ্যাপ, না অ্যাকাউন্ট, না ওয়াটারমার্ক।'],
+    howH: 'কীভাবে করবে',
+    how: ['<b>ছবি বাছো</b> টেপো — একটা বা অনেক।', 'ওপরে ফরম্যাট বাছো: <b>JPG</b>, <b>PNG</b> বা <b>WebP</b>। JPG/WebP-র জন্য কোয়ালিটি ঠিক করো (90 ভালো)।', '<b>বানাও</b> টেপো। প্রতিটি ছবির নিচে নতুন সাইজ আর <b>ডাউনলোড</b> আসবে, বা <b>সব ZIP-এ</b> নাও।'],
+    probH: 'সাধারণ সমস্যা আর সমাধান',
+    probs: ['<b>HEIC ছবি খুলল না:</b> Chrome HEIC খোলে না। iPhone/Mac-এর Safari-তে এই পাতা খোলো, বা ছবির স্ক্রিনশট নাও। এরপর থেকে iPhone-এ Settings → Camera → Formats → "Most Compatible" করো।', '<b>PNG থেকে JPG-তে ব্যাকগ্রাউন্ড সাদা হলো:</b> JPG স্বচ্ছতা রাখতে পারে না। স্বচ্ছ চাইলে PNG বা WebP বাছো।', '<b>JPG থেকে PNG করায় ফাইল বড় হলো:</b> এটা স্বাভাবিক — PNG ছবিকে না চেপে রাখে। ফর্মের জন্য JPG-ই রাখো।', '<b>ফর্ম KB সীমা চায়:</b> ফরম্যাট বদলানোর পর ছবি কম্প্রেসরে KB কমাও।'],
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন',
+    faq: [['আমার ছবি কি কোথাও আপলোড হয়?', 'না। ছবিগুলো তোমার নিজের ফোন বা কম্পিউটারের ব্রাউজারেই বদলায়। কিছুই সার্ভারে যায় না।'], ['iPhone-এর HEIC ছবি JPG কীভাবে করব?', 'এই পাতাটা iPhone বা Mac-এর Safari-তে খোলো, HEIC ছবি বেছে JPG বাছো। Android/Windows-এর Chrome HEIC খোলে না; সেখানে ছবির স্ক্রিনশট নাও, বা iPhone-এ Settings → Camera → Formats → Most Compatible করো যাতে নতুন ছবি JPG হয়।'], ['PNG থেকে JPG করায় ব্যাকগ্রাউন্ড সাদা কেন?', 'JPG-তে স্বচ্ছ অংশ থাকতে পারে না, তাই সেটা সাদা দিয়ে ভরে যায়। স্বচ্ছতা রাখতে PNG বা WebP বাছো।'], ['কোন ফরম্যাট ব্যবহার করব?', 'ছবি আর প্রায় সব অনলাইন ফর্মের জন্য JPG, স্ক্রিনশট, লোগো আর লেখা বা স্বচ্ছ ব্যাকগ্রাউন্ডের ছবির জন্য PNG, ওয়েবসাইটে সবচেয়ে ছোট ফাইলের জন্য WebP।']],
+    privH: 'তোমার ছবি, তোমার কাছেই', privText: 'এই টুল সার্ভার ছাড়াই তোমার ফোন/ব্রাউজারে চলে। তোমার ছবি কোথাও আপলোড বা সেভ হয় না, আর আমরা সেগুলো দেখতেও পারি না। পাতা বন্ধ করলেই সব মুছে যায়।',
+    footer: 'ফ্রি টুল · কিছুই আপলোড হয় না',
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const LANGS = ['hinglish', 'hi', 'en', 'bn'];
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('ic-lang')) ? store.get('ic-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmtSize = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+const toast = (msg) => { let el = document.querySelector('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); } el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.add('hidden'), 3000); };
+const baseName = (n) => (n || 'photo').replace(/\.[^.]+$/, '').replace(/[^\wऀ-ॿঀ-৿-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'photo';
+const MIME = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+const isImg = (f) => (f.type || '').startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|heic|heif|avif|tiff?)$/i.test(f.name || '');
+const isHeic = (f) => /heic|heif/i.test(f.type || '') || /\.(heic|heif)$/i.test(f.name || '');
+
+// ---------- decode (EXIF rotation applied by the browser) and encode
+const decode = async (file) => {
+  if ('createImageBitmap' in window) { try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { /* try <img> below */ } }
+  const url = URL.createObjectURL(file);
+  try { return await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; }); } finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
+};
+const convert = async (file, fmt, q) => {
+  const img = await decode(file);
+  const w = img.width || img.naturalWidth, h = img.height || img.naturalHeight;
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  if (fmt === 'jpg') { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); } // JPG has no transparency
+  x.drawImage(img, 0, 0); if (img.close) img.close();
+  let blob = await new Promise((r) => c.toBlob(r, MIME[fmt], fmt === 'png' ? undefined : q));
+  // a browser without WebP encoding returns PNG instead: say so by its real type
+  c.width = 1; c.height = 1;
+  return { blob, w, h, ext: blob && blob.type === 'image/webp' ? 'webp' : blob && blob.type === 'image/png' ? 'png' : 'jpg' };
+};
+
+// ---------- ZIP (stored)
+const CRC = (() => { const tb = new Uint32Array(256); for (let n = 0; n < 256; n += 1) { let c = n; for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; tb[n] = c >>> 0; } return tb; })();
+const crc32 = (u) => { let c = 0xffffffff; for (let i = 0; i < u.length; i += 1) c = CRC[(c ^ u[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+const makeZip = async (files) => {
+  const enc = new TextEncoder(); const parts = []; const central = []; let off = 0;
+  const d = new Date(); const dosT = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1); const dosD = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  for (const f of files) {
+    const data = new Uint8Array(await f.blob.arrayBuffer()); const nm = enc.encode(f.name); const crc = crc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true); lh.setUint16(10, dosT, true); lh.setUint16(12, dosD, true);
+    lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, nm.length, true); lh.setUint16(28, 0, true);
+    parts.push(lh.buffer, nm, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true); ch.setUint16(12, dosT, true); ch.setUint16(14, dosD, true);
+    ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, nm.length, true); ch.setUint32(42, off, true);
+    central.push(ch.buffer, nm); off += 30 + nm.length + data.length;
+  }
+  const size = central.reduce((s, p) => s + p.byteLength, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, size, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...central, end.buffer], { type: 'application/zip' });
+};
+const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+
+// ---------- list
+let items = []; let nextId = 1; // { id, file, url, out: { blob, url, name } | null, err }
+const fmt = () => document.querySelector('input[name=fmt]:checked').value;
+const q = () => +$('q').value / 100;
+const unique = (name, used) => { let n = name, k = 2; while (used.has(n)) { n = name.replace(/(\.[^.]+)$/, `-${k}$1`); k += 1; } used.add(n); return n; };
+const render = () => {
+  $('work').classList.toggle('hidden', !items.length); $('drop').classList.toggle('hidden', !!items.length);
+  $('list').innerHTML = items.map((it) => `<div class="it" data-id="${it.id}"><button class="x" type="button" aria-label="remove">✕</button>${it.err ? '<div style="font-size:34px">🚫</div>' : `<img src="${it.out ? it.out.url : it.url}" alt="">`}<div class="nm">${esc(it.out ? it.out.name : it.file.name)}</div>${it.err ? `<div class="err">${esc(t('cantOpen'))}${isHeic(it.file) ? `<br>${esc(t('heicTip'))}` : ''}</div>` : `<div>${fmtSize(it.file.size)}${it.out ? ` → <span class="new">${fmtSize(it.out.blob.size)}</span>` : ''}</div>`}${it.out ? `<button class="btn btn-sm" type="button" data-dl="${it.id}" style="margin-top:6px">${esc(t('dlOne'))}</button>` : ''}</div>`).join('');
+  $('list').querySelectorAll('.x').forEach((b) => b.addEventListener('click', () => { const id = +b.closest('.it').dataset.id; const it = items.find((i) => i.id === id); if (it) { URL.revokeObjectURL(it.url); if (it.out) URL.revokeObjectURL(it.out.url); } items = items.filter((i) => i.id !== id); render(); }));
+  $('list').querySelectorAll('[data-dl]').forEach((b) => b.addEventListener('click', () => { const it = items.find((i) => i.id === +b.dataset.dl); download(it.out.blob, it.out.name); toast(t('saved')); }));
+  const ok = items.filter((i) => !i.err), done = items.filter((i) => i.out);
+  $('goBtn').textContent = t('goBtn')(ok.length, fmt()); $('goBtn').disabled = !ok.length;
+  $('zipBtn').classList.toggle('hidden', done.length < 2);
+  $('total').textContent = items.length ? t('total')(items.length, fmtSize(items.reduce((s, i) => s + i.file.size, 0)), done.length ? fmtSize(done.reduce((s, i) => s + i.out.blob.size, 0)) : '') : '';
+  $('qRow').classList.toggle('hidden', fmt() === 'png');
+};
+const add = async (files) => {
+  for (const f of [...files].filter(isImg)) {
+    const it = { id: nextId += 1, file: f, url: URL.createObjectURL(f), out: null, err: false };
+    // check that this browser can open it (HEIC only works in Safari)
+    try { const b = await decode(f); if (b.close) b.close(); } catch (e) { it.err = true; }
+    items.push(it);
+  }
+  render();
+};
+const resetOut = () => { items.forEach((i) => { if (i.out) { URL.revokeObjectURL(i.out.url); i.out = null; } }); render(); };
+const go = async () => {
+  const ok = items.filter((i) => !i.err); if (!ok.length) { toast(t('none')); return; }
+  const f = fmt(), btn = $('goBtn'); btn.disabled = true; btn.innerHTML = `<span class="spin"></span> ${esc(t('working'))}`;
+  const used = new Set();
+  for (const it of ok) {
+    try { const r = await convert(it.file, f, q()); if (it.out) URL.revokeObjectURL(it.out.url); it.out = { blob: r.blob, url: URL.createObjectURL(r.blob), name: unique(`${baseName(it.file.name)}.${r.ext}`, used) }; }
+    catch (e) { it.err = true; }
+  }
+  render();
+};
+
+// ---------- language + events
+const plain = (h) => String(h).replace(/<[^>]+>/g, '');
+const faqLd = (faq) => JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([qq, a]) => ({ '@type': 'Question', name: plain(qq), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
+const LINKS = [['lCompress', '/tools/image-compress/'], ['lResize', '/tools/image-resize/'], ['lCrop', '/tools/image-crop/'], ['lPdf', '/tools/jpg-to-pdf/'], ['lPdfJpg', '/tools/pdf-to-jpg/']];
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'hi-Latn' : lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('langSel').value = lang;
+  const c = t('cmp'); $('cmp').innerHTML = `<table class="cmp"><tr>${c[0].map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${c.slice(1).map((r) => `<tr>${r.map((d, i) => (i ? `<td>${esc(d)}</td>` : `<td><b>${esc(d)}</b></td>`)).join('')}</tr>`).join('')}</table>`;
+  $('aboutText').innerHTML = t('about').map((s) => `<p>${s}</p>`).join('');
+  $('howList').innerHTML = t('how').map((s) => `<li>${s}</li>`).join('');
+  $('probList').innerHTML = t('probs').map((s) => `<li>${s}</li>`).join('');
+  $('faqList').innerHTML = t('faq').map(([qq, a]) => `<details class="faq"><summary>${qq}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = faqLd(t('faq'));
+  $('links').innerHTML = LINKS.map(([k, p]) => `<a href="${p}?lang=${lang}">${esc(t(k)[0])}<small>${esc(t(k)[1])}</small></a>`).join('');
+  $('qv').textContent = `${$('q').value}%`; render();
+};
+$('langSel').addEventListener('change', (e) => { lang = e.target.value; store.set('ic-lang', lang); applyLang(); });
+const zone = $('drop'), input = $('file');
+zone.addEventListener('click', () => input.click());
+zone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
+zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('over'); });
+zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+zone.addEventListener('drop', (e) => { e.preventDefault(); zone.classList.remove('over'); add(e.dataTransfer.files); });
+input.addEventListener('change', (e) => { add(e.target.files); e.target.value = ''; });
+$('pickBtn').addEventListener('click', (e) => { e.stopPropagation(); input.click(); });
+$('addBtn').addEventListener('click', () => input.click());
+$('clearBtn').addEventListener('click', () => { items.forEach((i) => { URL.revokeObjectURL(i.url); if (i.out) URL.revokeObjectURL(i.out.url); }); items = []; render(); });
+document.querySelectorAll('input[name=fmt]').forEach((r) => r.addEventListener('change', () => { store.set('ic-fmt', r.value); resetOut(); }));
+$('q').addEventListener('input', () => { $('qv').textContent = `${$('q').value}%`; store.set('ic-q', $('q').value); });
+$('q').addEventListener('change', resetOut);
+$('goBtn').addEventListener('click', go);
+$('zipBtn').addEventListener('click', async () => { const files = items.filter((i) => i.out).map((i) => ({ name: i.out.name, blob: i.out.blob })); download(await makeZip(files), `photos-${fmt()}.zip`); toast(t('zipMade')); });
+document.addEventListener('paste', (e) => { const f = [...(e.clipboardData ? e.clipboardData.files : [])].filter(isImg); if (f.length) add(f); });
+
+$('year').textContent = new Date().getFullYear();
+{ const f = store.get('ic-fmt'); const el = f && document.querySelector(`input[name=fmt][value="${f}"]`); if (el) el.checked = true; const qv = store.get('ic-q'); if (qv) $('q').value = qv; }
+// a format named in the address (?to=png) is chosen first, e.g. links from "JPG to PNG"
+{ const to = params.get('to'); const el = to && document.querySelector(`input[name=fmt][value="${to}"]`); if (el) el.checked = true; }
+applyLang();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+if (params.has('selftest')) {
+  const out = $('selftest'); out.classList.remove('hidden'); const log = (s) => { out.textContent += `${s}\n`; };
+  (async () => {
+    try {
+      // a 40×30 PNG with a transparent half, made here
+      const c = document.createElement('canvas'); c.width = 40; c.height = 30; const x = c.getContext('2d'); x.fillStyle = '#e8590c'; x.fillRect(0, 0, 20, 30);
+      const png = await new Promise((r) => c.toBlob(r, 'image/png'));
+      const file = new File([png], 'test.png', { type: 'image/png' });
+      const j = await convert(file, 'jpg', 0.9); log(`${j.blob.type === 'image/jpeg' && j.w === 40 && j.h === 30 ? 'PASS' : 'FAIL'} png→jpg ${j.blob.type} ${j.w}×${j.h}`);
+      // transparent half must become white in JPG
+      const bm = await createImageBitmap(j.blob); const c2 = document.createElement('canvas'); c2.width = 40; c2.height = 30; const x2 = c2.getContext('2d'); x2.drawImage(bm, 0, 0); const px = x2.getImageData(35, 15, 1, 1).data;
+      log(`${px[0] > 240 && px[1] > 240 && px[2] > 240 ? 'PASS' : 'FAIL'} transparent → white (${px[0]},${px[1]},${px[2]})`);
+      const w = await convert(file, 'webp', 0.8); log(`${w.ext === 'webp' || w.ext === 'png' ? 'PASS' : 'FAIL'} webp → ${w.blob.type}`);
+      const p = await convert(new File([j.blob], 'a.jpg', { type: 'image/jpeg' }), 'png'); log(`${p.blob.type === 'image/png' ? 'PASS' : 'FAIL'} jpg→png`);
+      await add([file, new File(['not an image'], 'bad.heic', { type: 'image/heic' })]);
+      log(`${items.length === 2 && !items[0].err && items[1].err ? 'PASS' : 'FAIL'} list: good + unreadable HEIC flagged`);
+      await go(); log(`${items[0].out && items[0].out.name === 'test.jpg' ? 'PASS' : 'FAIL'} batch name ${items[0].out && items[0].out.name}`);
+      const z = await makeZip([{ name: 'a.jpg', blob: j.blob }]); log(`${z.size > j.blob.size ? 'PASS' : 'FAIL'} zip`);
+      ['hi', 'en', 'hinglish', 'bn'].forEach((l) => { const miss = Object.keys(T.en).filter((k) => !(k in T[l])); log(`${miss.length ? 'FAIL' : 'PASS'} text ${l}${miss.length ? `: ${miss.join(',')}` : ''}`); });
+    } catch (e) { log(`FAIL ${e && e.message}`); }
+    log('DONE');
+  })();
+}
+</script>
+</body>
+</html>
