@@ -883,7 +883,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
   buildSolar(L, { page, write, P, esc, T, breadcrumbLd });
   buildBanglaTarikh(L, { page, write, P, esc, T, breadcrumbLd, today: todayIST() });
   buildAaj(L, { page, write, P, esc, T, breadcrumbLd, festName: (slug, LL) => { const f = allFestivals.find((z) => z.slug === slug); return f ? lf(f, LL).name : null; } });
-  if (L.code === 'en') buildRegionalWishes(L, { page, write, esc, T, breadcrumbLd });
+  if (L.code === 'en') buildRegionalWishes(L, { page, write, esc, T, breadcrumbLd, liveFest: new Set(festivals.map((f) => f.slug)) });
 
   // "Kitne din baaki" hub: every upcoming festival (same dates as the festival pages) + board exams, live counters
   buildCountdown(L, { page, write, P, esc, T, breadcrumbLd, LANGS, today: todayIST(), fmtDate: fmt, wdName: weekday, events: festivals.map((f) => { const x = lf(f, L), nd = nextFestivalDate(f.slug, L.code, x.name, todayIST()); return nd && { name: x.name, emoji: f.emoji, ymd: nd.ymd, approx: nd.approx, path: `/festivals/${f.slug}/`, date: nd.date, weekday: nd.weekday }; }).filter(Boolean) });
@@ -1794,15 +1794,18 @@ ${lettersFF.map((l) => `<h3 id="ff-${l.toLowerCase()}">${l}</h3><ul class="ff-li
     lettersFF.forEach((l) => {
       const sub = FULLFORMS.filter((x) => x.a[0].toUpperCase() === l).sort(byAbbr);
       const path = `/full-form/letter/${l.toLowerCase()}/`;
+      // A3 (audit 3 Dec): real Q&A for the most-searched terms of the letter (answer = full form + plain meaning)
+      const lfaq = sub.slice(0, 6).map((x) => { const [[q, a]] = U.faqT(x.a, x.f); return { q, a: `${a} ${note(x)}` }; });
       write(L, path, page(L, {
         path, noindex: sub.length < 8, title: U.letterTitleT(l), description: ((lead, ex) => { let out = `${lead.replace(/[।.]\s*$/, '')} — ${U.countT(sub.length)}: `; const b = out; for (const e of ex) { const nx = out === b ? out + e : `${out}, ${e}`; if (nx.length > 150) break; out = nx; } return `${out}…`; })(U.letterLeadT(l), sub.slice(0, 10).map((x, k) => (k < 2 ? `${x.a} (${x.f})` : x.a))),
-        jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [U.hub, '/full-form/'], [l, path]]), articleLd(L, U.letterH1T(l), path)],
+        jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [U.hub, '/full-form/'], [l, path]]), articleLd(L, U.letterH1T(l), path), ...(sub.length < 8 ? [] : [faqLd(lfaq)])],
         body: `<article class="wrap narrow article">${ffStyle}
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/full-form/')}">${esc(U.hub)}</a> › ${esc(l)}</p>
 <h1>${esc(U.letterH1T(l))}</h1>
 <p class="lead">${esc(U.letterLeadT(l))} · ${esc(U.countT(sub.length))}</p>
 <ul class="ff-list">${sub.map((x) => ffRow(x).replace('</li>', `<small class="ff-d" style="display:block;color:var(--muted);font-size:14px">${esc(note(x))}</small></li>`)).join('')}</ul>
 <div class="ad no-print" aria-hidden="true"></div>
+${sub.length < 8 ? '' : `<h2>${esc(U.faqH)}</h2>\n${faqBlock(lfaq)}`}
 <h2 class="no-print">${esc(U.otherLetters)}</h2>
 ${ffLetterNav(l)}
 </article>`,
@@ -2055,9 +2058,12 @@ const dateFixFor = (path) => {
 };
 // one-off content fixes on pages whose date otherwise comes from elsewhere (releases, festival date fixes)
 const CONTENT_FIX = { '/tools/resume-maker/': '2026-12-01', '/tools/voice-typing/': '2026-12-01', '/tools/rent-receipt/': '2026-12-01', '/tools/salary-slip/': '2026-12-01', '/tools/': '2026-12-01', '/festivals/chhath-puja/': '2026-12-01', '/festivals/': '2026-12-01', '/games/': '2026-12-01', '/khel/chaupar/': '2026-12-01', '/khel/kanche/': '2026-12-01' }; // Chhath: stale 2026 dates removed; games: hub text for all 37 games, stale "coming soon" removed
+// whole sections changed on one day (audit 3 Dec: RTO FAQs, regional-wishes English section + FAQ, full-form letter FAQs)
+const CONTENT_FIX_PREFIX = [[/^\/rto\//, '2026-12-03'], [/^\/wishes\/(marathi|gujarati|tamil|telugu|kannada|malayalam|punjabi|odia)\//, '2026-12-03'], [/^\/full-form\/letter\//, '2026-12-03']];
 const lastmodFor = (url) => {
   const path = url.replace(/^\/(en|hinglish|bn)(?=\/)/, '');
-  return [lastmodBase(url), dateFixFor(path), CONTENT_FIX[path]].filter(Boolean).sort().pop();
+  const pre = (CONTENT_FIX_PREFIX.find(([r]) => r.test(path)) || [])[1];
+  return [lastmodBase(url), dateFixFor(path), CONTENT_FIX[path], pre].filter(Boolean).sort().pop();
 };
 const lastmodBase = (url) => {
   const path = url.replace(/^\/(en|hinglish|bn)(?=\/)/, '');
