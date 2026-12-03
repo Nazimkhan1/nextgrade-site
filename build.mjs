@@ -363,8 +363,15 @@ const menuFor = (L) => {
 // Voice used by the browser to read stories aloud.
 const SPEECH = { hi: 'hi-IN', en: 'en-IN', hinglish: 'en-IN', bn: 'bn-IN' };
 
+// Evergreen guides say "(2026)" in their title (sarkari guides, solar, construction, YouTube guide). From 1 Jan the
+// build puts the current year there instead, so results never look out of date (site audit A1, 3 Dec 2026).
+// Only the bracketed "(2026)" / "(PM Surya Ghar 2026)" form is touched; "FY 2026-27", "July 2026 se" etc. stay.
+// Facts on these pages must be re-checked every January (TASK.md).
+const TITLE_YEAR = Math.max(2026, new Date(Date.now() + 5.5 * 36e5).getUTCFullYear());
+const freshYear = (t) => t.replace(/\(2026\)/g, `(${TITLE_YEAR})`).replace(/(Surya Ghar|सूर्य घर|সূর্য ঘর) 2026\)/g, `$1 ${TITLE_YEAR})`);
 function page(L, { path, title, description, body, jsonLd = [], scripts = [], langs = LANGS, extraFonts = '', noindex = false, altLangs = langs, ogImage = OG_BY_PATH[path] }) {
   const T = ui[L.code];
+  title = freshYear(title);
   if (L.prefix) body = body.replace(/href="\/(privacy-policy|terms|disclaimer)\/"/g, `href="${L.prefix}/$1/"`); // policy pages exist in every language
   const img = ogImage ? `${SITE}${ogImage}` : 'https://nextgrade.in/og-image.jpg', imgH = ogImage ? 675 : 630; // own 16:9 image where we have one (src/og-cards.mjs)
   const url = `${SITE}${P(L, path)}`;

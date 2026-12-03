@@ -130,7 +130,7 @@ ${tools ? `<h2>फ़ोटो और डॉक्यूमेंट टूल�
   hinglish: {
     updated: 'Aakhri baar update',
     privacy: {
-      title: 'Privacy Policy',
+      title: 'Privacy Policy (Hinglish mein)',
       desc: 'NextGrade ki privacy policy — kaun si jaankari li jaati hai, cookies, Google AdSense ads, analytics, aur hamare photo/PDF tools aapki file aapke hi phone mein kaise rakhte hain.',
       html: ({ email, tools, P }) => `<p>Ye Privacy Policy batati hai ki NextGrade ("hum") nextgrade.in par — kisi bhi bhasha (Hindi, English, Hinglish ya Bangla) mein aur nextgrade.in/games/ ke games mein — aapki jaankari ke saath kya karta hai. nextgrade.in ke sub-domain wale apps (jaise hisab.nextgrade.in) ke apne privacy page bhi hain, jo iske saath laagu hote hain.</p>
 <h2>Hum kaun si jaankari lete hain</h2>
@@ -155,7 +155,7 @@ ${tools ? `<h2>Photo aur document tools</h2>
 <p>Is policy se jude sawaal: <a href="mailto:${email}">${email}</a> ya hamara <a href="${P('/contact/')}">contact page</a>.</p>`,
     },
     terms: {
-      title: 'Terms of Use',
+      title: 'Terms of Use (Hinglish mein)',
       desc: 'NextGrade website, free tools, games aur apps ke istemaal ki shartein — content ka use, jaankari ki sateekta, sahi istemaal aur sampark.',
       html: ({ email, P }) => `<p>nextgrade.in ko kisi bhi bhasha mein — iske tools aur games samet — use karke aap in sharton se sehmat hote hain.</p>
 <h2>Content ka use</h2>
@@ -170,7 +170,7 @@ ${tools ? `<h2>Photo aur document tools</h2>
 <p>Hum ye shartein kabhi bhi badal sakte hain; upar likhi tareekh naya version batati hai. Sawaal: <a href="mailto:${email}">${email}</a>.</p>`,
     },
     disclaimer: {
-      title: 'Disclaimer',
+      title: 'Disclaimer (Hinglish mein)',
       desc: 'NextGrade ka disclaimer — tyohar aur dharmik jaankari, calculator aur sarkari guide, sehat se judi baatein, aur ads aur doosri websites.',
       html: ({ email }) => `<p>NextGrade par har bhasha mein di gayi saari jaankari sirf aam jaankari ke liye hai.</p>
 <h2>Tyohar aur dharmik paramparayein</h2>
