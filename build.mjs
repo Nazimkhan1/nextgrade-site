@@ -261,9 +261,9 @@ const HOME_NEW_H = { hi: '🆕 नया और ट्रेंडिंग', en
 // Utility platform (user 24 Nov: "multi-purpose Indian utility platform — SEO accordingly"): tool categories,
 // used by the /tools/ directory, the home page and the "more tools" block on every tool page.
 const TOOL_CATS = [
-  { id: 'pdf', emoji: '📄', name: { hi: 'PDF और डॉक्यूमेंट', en: 'PDF and documents', hinglish: 'PDF aur documents', bn: 'PDF আর ডকুমেন্ট' }, slugs: ['card-print', 'aadhaar-print', 'pan-card-print', 'voter-id-print', 'ayushman-card-print', 'pdf-compress', 'pdf-merge', 'jpg-to-pdf', 'doc-scanner', 'form-helper'] },
+  { id: 'pdf', emoji: '📄', name: { hi: 'PDF और डॉक्यूमेंट', en: 'PDF and documents', hinglish: 'PDF aur documents', bn: 'PDF আর ডকুমেন্ট' }, slugs: ['card-print', 'aadhaar-print', 'pan-card-print', 'voter-id-print', 'ayushman-card-print', 'pdf-compress', 'pdf-to-jpg', 'pdf-merge', 'jpg-to-pdf', 'doc-scanner', 'form-helper'] },
   { id: 'photo', emoji: '🖼️', name: { hi: 'फ़ोटो टूल्स', en: 'Photo tools', hinglish: 'Photo tools', bn: 'ছবির টুলস' }, slugs: ['passport-photo', 'photo-frame', 'image-compress', 'image-resize', 'image-crop', 'bg-remover', 'signature-maker', 'sticker-maker', 'hair-tryon'] },
-  { id: 'hindi', emoji: '⌨️', name: { hi: 'हिंदी, बांग्ला और टाइपिंग', en: 'Hindi, Bangla and typing', hinglish: 'Hindi, Bangla aur typing', bn: 'হিন্দি, বাংলা আর টাইপিং' }, slugs: ['voice-typing', 'krutidev', 'bijoy', 'typing-test'] },
+  { id: 'hindi', emoji: '⌨️', name: { hi: 'हिंदी, बांग्ला और टाइपिंग', en: 'Hindi, Bangla and typing', hinglish: 'Hindi, Bangla aur typing', bn: 'হিন্দি, বাংলা আর টাইপিং' }, slugs: ['hindi-typing', 'voice-typing', 'word-counter', 'krutidev', 'bijoy', 'typing-test'] },
   { id: 'more', emoji: '🧩', name: { hi: 'और काम के टूल्स', en: 'More handy tools', hinglish: 'Aur kaam ke tools', bn: 'আরও কাজের টুলস' }, slugs: ['resume-maker', 'rent-receipt', 'salary-slip', 'marriage-biodata', 'qr-maker', 'land-converter'] },
 ];
 const toolsIn = (cat) => { const known = TOOL_CATS.flatMap((c) => c.slugs); return tools.filter((t) => cat.slugs.includes(t.slug) || (cat.id === 'more' && !known.includes(t.slug))); };

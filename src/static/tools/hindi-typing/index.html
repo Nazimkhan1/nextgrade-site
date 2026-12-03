@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hindi Typing — English se Hindi likho (namaste → नमस्ते), free | NextGrade Tools</title>
+<meta name="description" content="Type Hindi with English letters: write “namaste” and press space to get “नमस्ते”. Works on phone and computer without any app, offline too. Copy, share on WhatsApp or download.">
+<meta name="theme-color" content="#0b7285">
+<link rel="canonical" href="https://nextgrade.in/tools/hindi-typing/">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #e9f8fb; --card: #fff; --ink: #0c2a30; --muted: #4f6f75; --brand: #0b7285; --brand2: #1098ad; --line: #c5e8ef; --soft: #f3fbfd; --ok: #2b8a3e; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input, textarea { font: inherit; }
+.langsel { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(26px, 6vw, 36px); line-height: 1.15; margin: 4px 0; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: #ebfbee; border: 1px solid #b2f2bb; color: #1b5e20; border-radius: 12px; padding: 8px 12px; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: 0 4px 18px rgba(11, 114, 133, 0.08); }
+.hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 13px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; text-decoration: none; }
+.btn-main { background: linear-gradient(90deg, var(--brand), var(--brand2)); color: #fff; border: 0; }
+.btn-sm { padding: 6px 10px; font-size: 13.5px; border-radius: 10px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.modes { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 3px; }
+.mode { border: 0; background: transparent; padding: 7px 12px; border-radius: 9px; font-weight: 700; color: var(--muted); cursor: pointer; }
+.mode.on { background: linear-gradient(90deg, var(--brand), var(--brand2)); color: #fff; }
+textarea#ed { width: 100%; min-height: 230px; margin-top: 10px; padding: 12px; border-radius: 14px; border: 2px solid var(--line); font-family: "Noto Sans Devanagari", "Noto Sans Bengali", Inter, sans-serif; font-size: 20px; line-height: 1.6; resize: vertical; color: var(--ink); background: #fff; }
+textarea#ed:focus { outline: none; border-color: var(--brand2); }
+.live { min-height: 30px; margin-top: 6px; font-size: 15px; color: var(--muted); }
+.live b { color: var(--brand); font-size: 18px; }
+.count { font-size: 13px; color: var(--muted); font-weight: 600; }
+.keys { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.keys button { min-width: 38px; padding: 5px 8px; border-radius: 9px; border: 1px solid var(--line); background: var(--soft); font-size: 18px; cursor: pointer; font-family: "Noto Sans Devanagari", sans-serif; }
+.hidden { display: none !important; }
+section.info { margin: 26px 0; }
+section.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 0 0 6px; }
+table.map { border-collapse: collapse; width: 100%; background: #fff; border-radius: 12px; overflow: hidden; font-size: 15px; }
+table.map td { border: 1px solid var(--line); padding: 6px 8px; }
+table.map td:nth-child(odd) { font-family: ui-monospace, Menlo, monospace; color: var(--muted); width: 18%; }
+table.map td:nth-child(even) { font-family: "Noto Sans Devanagari", sans-serif; font-size: 19px; width: 15%; }
+.links { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.links a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; color: var(--ink); text-decoration: none; font-weight: 700; }
+.links a small { display: block; color: var(--muted); font-weight: 400; font-size: 12.5px; }
+details.faq { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top: 1px solid var(--line); margin-top: 24px; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 600; z-index: 30; max-width: 92vw; text-align: center; }
+#selftest { white-space: pre-wrap; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; font-size: 12px; }
+</style>
+<script type="application/ld+json" id="faqLd">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I type in Hindi with an English keyboard?","acceptedAnswer":{"@type":"Answer","text":"Write the word the way you say it in English letters, e.g. \"namaste\", and press space. It turns into \"नमस्ते\". Copy the text or share it on WhatsApp."}},{"@type":"Question","name":"A word came out wrong. How do I fix it?","acceptedAnswer":{"@type":"Answer","text":"Press backspace once right after it changes: the English letters come back. Then type it another way, e.g. \"T\" for ट, \"D\" for ड, \"R\" for ड़."}},{"@type":"Question","name":"Do I need to install an app or a keyboard?","acceptedAnswer":{"@type":"Answer","text":"No. It works in the browser on any phone or computer, and keeps working offline once the page has opened."}},{"@type":"Question","name":"Is what I type saved anywhere?","acceptedAnswer":{"@type":"Answer","text":"Only on your own device, so the text is still there if you close the page. Nothing is sent to any server. Tap \"Clear\" to remove it."}}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://nextgrade.in/tools/">⌨️ NextGrade Tools<small data-t="brandSub"></small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+  <div class="privacy">🔒 <span data-t="privacy"></span></div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div class="modes" role="tablist">
+        <button class="mode" type="button" data-m="hi" id="mHi">अ हिंदी</button>
+        <button class="mode" type="button" data-m="en" id="mEn">A English</button>
+      </div>
+      <span class="count" id="count"></span>
+    </div>
+    <textarea id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+    <div class="live" id="live"></div>
+    <div class="row" style="margin-top:6px">
+      <button class="btn btn-main" id="copyBtn" type="button" data-t="copy"></button>
+      <button class="btn" id="waBtn" type="button" data-t="wa"></button>
+      <button class="btn" id="dlBtn" type="button" data-t="dl"></button>
+      <button class="btn btn-sm" id="clearBtn" type="button" data-t="clear"></button>
+    </div>
+    <p class="hint" data-t="tip"></p>
+    <div class="keys" id="keys"></div>
+  </div>
+
+  <pre id="selftest" class="hidden"></pre>
+  <section class="info"><h2 data-t="mapH"></h2><p class="hint" data-t="mapHint"></p><div id="mapBox"></div></section>
+  <section class="info"><h2 data-t="moreH"></h2><div class="links" id="links"></div></section>
+  <section class="info"><h2 data-t="aboutH"></h2><div id="aboutText"></div></section>
+  <section class="info"><h2 data-t="howH"></h2><ol id="howList"></ol></section>
+  <section class="info"><h2 data-t="tipsH"></h2><ul id="tipList"></ul></section>
+  <section class="info"><h2 data-t="faqH"></h2><div id="faqList"></div></section>
+  <section class="info"><h2 data-t="privH"></h2><p data-t="privText"></p></section>
+  <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/contact/">Contact</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy Policy</a> · <a href="https://nextgrade.in/terms/">Terms</a></footer>
+</div>
+
+<script>
+'use strict';
+const T = {
+  hinglish: {
+    brandSub: 'Free · bina app, bina keyboard', title: 'Hindi Typing — English se Hindi likho',
+    sub: 'English letters mein likho, space dabao — Hindi ban jaayegi. "namaste" → नमस्ते, "aap kaise hain" → आप कैसे हैं. Phone aur computer dono par.',
+    privacy: 'Aap jo likhte ho woh sirf aapke phone mein rehta hai. Kahin bheja nahi jaata.',
+    copy: '📋 Copy', wa: '💬 WhatsApp', dl: '⬇️ .txt', clear: '🗑️ Saaf karo', copied: '✅ Copy ho gaya', cleared: 'Saaf ho gaya',
+    placeholder: 'Yahan English mein likho, jaise: mera naam rahul hai…', live: 'Ban raha hai:', count: (w, c) => `${w} shabd · ${c} akshar`,
+    tip: 'Galat badla? Turant Backspace dabao — English wapas aa jaayegi. ट = T, ड = D, ण = N, ड़ = R, ष = Sh. Neeche ke buttons se matra/akshar jodo.',
+    mapH: 'Kaun sa akshar kaise likhein', mapHint: 'Bayein taraf jo likhoge, daayein taraf wahi Hindi banegi.',
+    moreH: 'Hindi ke aur tools', lVoice: ['🎙️ Bol kar likho', 'Voice typing Hindi mein'], lKruti: ['🔤 Krutidev ↔ Unicode', 'Purane font ka text badlo'], lTyping: ['⏱️ Hindi typing test', 'Speed aur accuracy'], lName: ['✨ Stylish naam', 'Naam fancy font mein'], lCount: ['🔢 Shabd ginti', 'Kitne shabd, kitne akshar'],
+    aboutH: 'Yeh tool kya karta hai?',
+    about: ['Phone ya computer ke English keyboard se Hindi likhna mushkil lagta hai. Is tool mein aap Hindi shabd waise hi English letters mein likhte ho jaise bolte ho — "dhanyavad", "shubh prabhat", "aap kaise hain" — aur space dabate hi woh Devanagari mein badal jaata hai.', 'Aam shabdon (मैं, हैं, नहीं, क्या, कैसे…) ki sahi spelling pehle se di gayi hai, aur baaki shabd niyam se bante hain. Koi app ya naya keyboard install nahi karna padta, aur page khulne ke baad internet ke bina bhi chalta hai.'],
+    howH: 'Kaise likhein',
+    how: ['Box mein English letters mein Hindi likhna shuru karo, jaise <b>mera naam</b>.', 'Har shabd ke baad <b>space</b> dabao — woh Hindi ban jaata hai (मेरा नाम).', 'Galat bana to turant <b>Backspace</b> — English wapas aa jaayegi; doosre tareeke se likho.', 'Kuch English shabd likhne ho to upar <b>A English</b> chuno, phir <b>अ हिंदी</b> par wapas aao.', 'Ho jaaye to <b>Copy</b> ya <b>WhatsApp</b> dabao.'],
+    tipsH: 'Kaam ki baatein',
+    tips: ['Lamba "aa" ke liye <b>aa</b>: kaam → काम. Lamba "ee" ke liye <b>ee</b>: deep → दीप, deep → <b>deep</b> = दीप.', 'Shabd ke ant ka <b>i</b> apne aap ी ban jaata hai (ki → की, bhi → भी).', 'Shabd ke ant ka <b>a</b> ा banta hai (tha → था). Bina "a" ke likho to aakhri akshar adhoora nahi rehta (kamal → कमल).', '"n" ke baad doosra akshar aaye to bindi banti hai: hindi → हिंदी, ganga → गंगा.', 'Beech mein aadha akshar nahi chahiye to "a" likho: paRhana → पढ़ना, kamala → कमला.', 'ँ (chandrabindu) ke liye <b>~</b>: maa~ → माँ. Dot (।) ke liye do baar full stop: <b>..</b>'],
+    faqH: 'Aksar pooche jaane wale sawaal',
+    faq: [['English keyboard se Hindi kaise likhein?', 'Shabd ko waise likho jaise bolte ho, jaise "namaste", aur space dabao. Woh "नमस्ते" ban jaayega. Phir Copy karo ya WhatsApp par bhejo.'], ['Koi shabd galat bana, kaise theek karein?', 'Badalne ke turant baad ek baar Backspace dabao — English letters wapas aa jaate hain. Phir doosre tareeke se likho, jaise ट ke liye "T", ड ke liye "D", ड़ ke liye "R".'], ['Kya app ya keyboard install karna padega?', 'Nahi. Yeh kisi bhi phone ya computer ke browser mein chalta hai, aur page ek baar khul jaaye to bina internet ke bhi.'], ['Kya mera likha kahin save hota hai?', 'Sirf aapke apne phone mein, taaki page band karne par bhi text bacha rahe. Kisi server par kuch nahi jaata. "Saaf karo" dabakar hata sakte ho.']],
+    privH: 'Aapka text, aapke paas', privText: 'Yeh tool aapke phone/browser mein chalta hai. Aap jo likhte ho woh kisi server par nahi jaata. Sirf aapke phone mein save hota hai taaki dobara khulne par mil jaaye — "Saaf karo" se mita sakte ho.',
+    footer: 'Free tool · kuch bhi upload nahi hota',
+  },
+  hi: {
+    brandSub: 'फ़्री · बिना ऐप, बिना कीबोर्ड', title: 'हिंदी टाइपिंग — English से हिंदी लिखें',
+    sub: 'English अक्षरों में लिखें, स्पेस दबाएँ — हिंदी बन जाएगी। "namaste" → नमस्ते, "aap kaise hain" → आप कैसे हैं। फ़ोन और कंप्यूटर दोनों पर।',
+    privacy: 'आप जो लिखते हैं वह सिर्फ़ आपके फ़ोन में रहता है। कहीं भेजा नहीं जाता।',
+    copy: '📋 कॉपी', wa: '💬 WhatsApp', dl: '⬇️ .txt', clear: '🗑️ साफ़ करें', copied: '✅ कॉपी हो गया', cleared: 'साफ़ हो गया',
+    placeholder: 'यहाँ English में लिखें, जैसे: mera naam rahul hai…', live: 'बन रहा है:', count: (w, c) => `${w} शब्द · ${c} अक्षर`,
+    tip: 'ग़लत बदला? तुरंत Backspace दबाएँ — English वापस आ जाएगी। ट = T, ड = D, ण = N, ड़ = R, ष = Sh। नीचे के बटन से मात्रा/अक्षर जोड़ें।',
+    mapH: 'कौन-सा अक्षर कैसे लिखें', mapHint: 'बाईं ओर जो लिखेंगे, दाईं ओर वही हिंदी बनेगी।',
+    moreH: 'हिंदी के और टूल', lVoice: ['🎙️ बोलकर लिखें', 'हिंदी में वॉइस टाइपिंग'], lKruti: ['🔤 Krutidev ↔ Unicode', 'पुराने फ़ॉन्ट का टेक्स्ट बदलें'], lTyping: ['⏱️ हिंदी टाइपिंग टेस्ट', 'स्पीड और एक्यूरेसी'], lName: ['✨ स्टाइलिश नाम', 'नाम फ़ैंसी फ़ॉन्ट में'], lCount: ['🔢 शब्द गिनती', 'कितने शब्द, कितने अक्षर'],
+    aboutH: 'यह टूल क्या करता है?',
+    about: ['फ़ोन या कंप्यूटर के English कीबोर्ड से हिंदी लिखना मुश्किल लगता है। इस टूल में आप हिंदी शब्द वैसे ही English अक्षरों में लिखते हैं जैसे बोलते हैं — "dhanyavad", "shubh prabhat", "aap kaise hain" — और स्पेस दबाते ही वह देवनागरी में बदल जाता है।', 'आम शब्दों (मैं, हैं, नहीं, क्या, कैसे…) की सही वर्तनी पहले से दी गई है, और बाक़ी शब्द नियम से बनते हैं। कोई ऐप या नया कीबोर्ड इंस्टॉल नहीं करना पड़ता, और पेज खुलने के बाद इंटरनेट के बिना भी चलता है।'],
+    howH: 'कैसे लिखें',
+    how: ['बॉक्स में English अक्षरों में हिंदी लिखना शुरू करें, जैसे <b>mera naam</b>।', 'हर शब्द के बाद <b>स्पेस</b> दबाएँ — वह हिंदी बन जाता है (मेरा नाम)।', 'ग़लत बना तो तुरंत <b>Backspace</b> — English वापस आ जाएगी; दूसरे तरीक़े से लिखें।', 'कुछ English शब्द लिखने हों तो ऊपर <b>A English</b> चुनें, फिर <b>अ हिंदी</b> पर वापस आएँ।', 'हो जाए तो <b>कॉपी</b> या <b>WhatsApp</b> दबाएँ।'],
+    tipsH: 'काम की बातें',
+    tips: ['लंबे "आ" के लिए <b>aa</b>: kaam → काम। लंबे "ई" के लिए <b>ee</b>: deep → दीप।', 'शब्द के अंत का <b>i</b> अपने आप ी बन जाता है (ki → की, bhi → भी)।', 'शब्द के अंत का <b>a</b> ा बनता है (tha → था)। बिना "a" के लिखें तो आख़िरी अक्षर पूरा रहता है (kamal → कमल)।', '"n" के बाद दूसरा अक्षर आए तो बिंदी बनती है: hindi → हिंदी, ganga → गंगा।', 'बीच में आधा अक्षर नहीं चाहिए तो "a" लिखें: paRhana → पढ़ना, kamala → कमला।', 'ँ (चंद्रबिंदु) के लिए <b>~</b>: maa~ → माँ। पूर्ण विराम (।) के लिए दो बार फ़ुल स्टॉप: <b>..</b>'],
+    faqH: 'अक्सर पूछे जाने वाले सवाल',
+    faq: [['English कीबोर्ड से हिंदी कैसे लिखें?', 'शब्द को वैसे लिखें जैसे बोलते हैं, जैसे "namaste", और स्पेस दबाएँ। वह "नमस्ते" बन जाएगा। फिर कॉपी करें या WhatsApp पर भेजें।'], ['कोई शब्द ग़लत बना, कैसे ठीक करें?', 'बदलने के तुरंत बाद एक बार Backspace दबाएँ — English अक्षर वापस आ जाते हैं। फिर दूसरे तरीक़े से लिखें, जैसे ट के लिए "T", ड के लिए "D", ड़ के लिए "R"।'], ['क्या ऐप या कीबोर्ड इंस्टॉल करना पड़ेगा?', 'नहीं। यह किसी भी फ़ोन या कंप्यूटर के ब्राउज़र में चलता है, और पेज एक बार खुल जाए तो बिना इंटरनेट के भी।'], ['क्या मेरा लिखा कहीं सेव होता है?', 'सिर्फ़ आपके अपने फ़ोन में, ताकि पेज बंद करने पर भी टेक्स्ट बचा रहे। किसी सर्वर पर कुछ नहीं जाता। "साफ़ करें" दबाकर हटा सकते हैं।']],
+    privH: 'आपका टेक्स्ट, आपके पास', privText: 'यह टूल आपके फ़ोन/ब्राउज़र में चलता है। आप जो लिखते हैं वह किसी सर्वर पर नहीं जाता। सिर्फ़ आपके फ़ोन में सेव होता है ताकि दोबारा खोलने पर मिल जाए — "साफ़ करें" से मिटा सकते हैं।',
+    footer: 'फ़्री टूल · कुछ भी अपलोड नहीं होता',
+  },
+  en: {
+    brandSub: 'Free · no app, no keyboard to install', title: 'Hindi Typing — type Hindi in English letters',
+    sub: 'Write in English letters and press space — it becomes Hindi. "namaste" → नमस्ते, "aap kaise hain" → आप कैसे हैं. On phone and computer.',
+    privacy: 'What you type stays on your phone. Nothing is sent anywhere.',
+    copy: '📋 Copy', wa: '💬 WhatsApp', dl: '⬇️ .txt', clear: '🗑️ Clear', copied: '✅ Copied', cleared: 'Cleared',
+    placeholder: 'Type here in English letters, e.g. mera naam rahul hai…', live: 'Becomes:', count: (w, c) => `${w} words · ${c} characters`,
+    tip: 'Wrong word? Press Backspace right away and the English comes back. ट = T, ड = D, ण = N, ड़ = R, ष = Sh. Use the buttons below to add a matra or letter.',
+    mapH: 'How to type each letter', mapHint: 'What you type on the left becomes the Hindi on the right.',
+    moreH: 'More Hindi tools', lVoice: ['🎙️ Speak to type', 'Hindi voice typing'], lKruti: ['🔤 Krutidev ↔ Unicode', 'Convert old-font text'], lTyping: ['⏱️ Hindi typing test', 'Speed and accuracy'], lName: ['✨ Stylish name', 'Your name in fancy fonts'], lCount: ['🔢 Word counter', 'Words and characters'],
+    aboutH: 'What does this tool do?',
+    about: ['Typing Hindi on an English phone or computer keyboard is hard. Here you write Hindi words the way you say them in English letters — "dhanyavad", "shubh prabhat", "aap kaise hain" — and they turn into Devanagari as soon as you press space.', 'Common words (मैं, हैं, नहीं, क्या, कैसे…) already have the right spelling built in, and other words follow simple rules. No app or new keyboard to install, and it works without internet once the page has opened.'],
+    howH: 'How to type',
+    how: ['Start writing Hindi in English letters in the box, e.g. <b>mera naam</b>.', 'Press <b>space</b> after each word — it becomes Hindi (मेरा नाम).', 'If a word is wrong, press <b>Backspace</b> right away — the English comes back; type it another way.', 'To type some English words, choose <b>A English</b> at the top, then switch back to <b>अ हिंदी</b>.', 'When done, tap <b>Copy</b> or <b>WhatsApp</b>.'],
+    tipsH: 'Good to know',
+    tips: ['For a long "aa" type <b>aa</b>: kaam → काम. For a long "ee" type <b>ee</b>: deep → दीप.', 'An <b>i</b> at the end of a word becomes ी on its own (ki → की, bhi → भी).', 'An <b>a</b> at the end becomes ा (tha → था). Leave the "a" out and the last letter stays full (kamal → कमल).', 'An "n" before another consonant becomes a bindi: hindi → हिंदी, ganga → गंगा.', 'If you do not want a half letter in the middle, type the "a": paRhana → पढ़ना, kamala → कमला.', 'For ँ (chandrabindu) type <b>~</b>: maa~ → माँ. For the full stop (।) type two dots: <b>..</b>'],
+    faqH: 'Frequently asked questions',
+    faq: [['How do I type in Hindi with an English keyboard?', 'Write the word the way you say it in English letters, e.g. "namaste", and press space. It turns into "नमस्ते". Copy the text or share it on WhatsApp.'], ['A word came out wrong. How do I fix it?', 'Press backspace once right after it changes: the English letters come back. Then type it another way, e.g. "T" for ट, "D" for ड, "R" for ड़.'], ['Do I need to install an app or a keyboard?', 'No. It works in the browser on any phone or computer, and keeps working offline once the page has opened.'], ['Is what I type saved anywhere?', 'Only on your own device, so the text is still there if you close the page. Nothing is sent to any server. Tap "Clear" to remove it.']],
+    privH: 'Your text stays with you', privText: 'This tool runs in your phone/browser. What you type is never sent to a server. It is saved only on your phone so it is there next time — tap "Clear" to remove it.',
+    footer: 'Free tool · nothing is uploaded',
+  },
+  bn: {
+    brandSub: 'ফ্রি · অ্যাপ বা কিবোর্ড লাগে না', title: 'হিন্দি টাইপিং — ইংরেজি অক্ষরে হিন্দি লেখো',
+    sub: 'ইংরেজি অক্ষরে লেখো, স্পেস টেপো — হিন্দি হয়ে যাবে। "namaste" → नमस्ते, "aap kaise hain" → आप कैसे हैं। ফোন আর কম্পিউটার দুটোতেই।',
+    privacy: 'তুমি যা লেখো তা শুধু তোমার ফোনেই থাকে। কোথাও পাঠানো হয় না।',
+    copy: '📋 কপি', wa: '💬 WhatsApp', dl: '⬇️ .txt', clear: '🗑️ মুছে ফেলো', copied: '✅ কপি হয়েছে', cleared: 'মুছে ফেলা হয়েছে',
+    placeholder: 'এখানে ইংরেজি অক্ষরে লেখো, যেমন: mera naam rahul hai…', live: 'হচ্ছে:', count: (w, c) => `${w} শব্দ · ${c} অক্ষর`,
+    tip: 'ভুল হলো? সঙ্গে সঙ্গে Backspace টেপো — ইংরেজি ফিরে আসবে। ट = T, ड = D, ण = N, ड़ = R, ष = Sh। নিচের বোতাম দিয়ে মাত্রা/অক্ষর যোগ করো।',
+    mapH: 'কোন অক্ষর কীভাবে লিখবে', mapHint: 'বাঁ দিকে যা লিখবে, ডান দিকে সেই হিন্দি হবে।',
+    moreH: 'হিন্দির আরও টুল', lVoice: ['🎙️ বলে লেখো', 'ভয়েস টাইপিং'], lKruti: ['🔤 Krutidev ↔ Unicode', 'পুরোনো ফন্টের লেখা বদলাও'], lTyping: ['⏱️ টাইপিং টেস্ট', 'স্পিড আর নির্ভুলতা'], lName: ['✨ স্টাইলিশ নাম', 'নাম ফ্যান্সি ফন্টে'], lCount: ['🔢 শব্দ গণনা', 'কটা শব্দ, কটা অক্ষর'],
+    aboutH: 'এই টুল কী করে?',
+    about: ['ফোন বা কম্পিউটারের ইংরেজি কিবোর্ডে হিন্দি লেখা কঠিন। এখানে হিন্দি শব্দ যেভাবে বলো সেভাবেই ইংরেজি অক্ষরে লেখো — "dhanyavad", "shubh prabhat", "aap kaise hain" — আর স্পেস টিপলেই সেটা দেবনাগরীতে বদলে যায়।', 'সাধারণ শব্দের (मैं, हैं, नहीं, क्या, कैसे…) সঠিক বানান আগে থেকেই দেওয়া আছে, বাকি শব্দ নিয়ম মেনে তৈরি হয়। কোনো অ্যাপ বা নতুন কিবোর্ড লাগে না, আর পাতা একবার খুললে ইন্টারনেট ছাড়াও চলে।'],
+    howH: 'কীভাবে লিখবে',
+    how: ['বাক্সে ইংরেজি অক্ষরে হিন্দি লেখা শুরু করো, যেমন <b>mera naam</b>।', 'প্রতিটি শব্দের পর <b>স্পেস</b> টেপো — সেটা হিন্দি হয়ে যায় (मेरा नाम)।', 'ভুল হলে সঙ্গে সঙ্গে <b>Backspace</b> — ইংরেজি ফিরে আসবে; অন্যভাবে লেখো।', 'কিছু ইংরেজি শব্দ লিখতে চাইলে ওপরে <b>A English</b> বাছো, তারপর আবার <b>अ हिंदी</b>-তে ফেরো।', 'শেষ হলে <b>কপি</b> বা <b>WhatsApp</b> টেপো।'],
+    tipsH: 'কাজের কথা',
+    tips: ['লম্বা "আ"-র জন্য <b>aa</b>: kaam → काम। লম্বা "ঈ"-র জন্য <b>ee</b>: deep → दीप।', 'শব্দের শেষের <b>i</b> নিজেই ी হয়ে যায় (ki → की, bhi → भी)।', 'শব্দের শেষের <b>a</b> ा হয় (tha → था)। "a" ছাড়া লিখলে শেষ অক্ষর পুরো থাকে (kamal → कमल)।', '"n"-এর পরে অন্য ব্যঞ্জন এলে বিন্দু হয়: hindi → हिंदी, ganga → गंगा।', 'মাঝখানে আধা অক্ষর না চাইলে "a" লেখো: paRhana → पढ़ना, kamala → कमला।', 'ँ (চন্দ্রবিন্দু)-র জন্য <b>~</b>: maa~ → माँ। দাঁড়ির (।) জন্য দুটো ফুলস্টপ: <b>..</b>'],
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন',
+    faq: [['ইংরেজি কিবোর্ডে হিন্দি কীভাবে লিখব?', 'শব্দটা যেভাবে বলো সেভাবে ইংরেজি অক্ষরে লেখো, যেমন "namaste", আর স্পেস টেপো। সেটা "नमस्ते" হয়ে যাবে। তারপর কপি করো বা WhatsApp-এ পাঠাও।'], ['কোনো শব্দ ভুল হলো, কীভাবে ঠিক করব?', 'বদলানোর পরপরই একবার Backspace টেপো — ইংরেজি অক্ষর ফিরে আসে। তারপর অন্যভাবে লেখো, যেমন ट-র জন্য "T", ड-র জন্য "D", ड़-র জন্য "R"।'], ['অ্যাপ বা কিবোর্ড ইনস্টল করতে হবে?', 'না। এটা যেকোনো ফোন বা কম্পিউটারের ব্রাউজারে চলে, আর পাতা একবার খুললে ইন্টারনেট ছাড়াও।'], ['আমার লেখা কি কোথাও সেভ হয়?', 'শুধু তোমার নিজের ফোনে, যাতে পাতা বন্ধ করলেও লেখা থেকে যায়। কোনো সার্ভারে কিছু যায় না। "মুছে ফেলো" টিপে সরাতে পারো।']],
+    privH: 'তোমার লেখা, তোমার কাছেই', privText: 'এই টুল তোমার ফোন/ব্রাউজারে চলে। তুমি যা লেখো তা কোনো সার্ভারে যায় না। শুধু তোমার ফোনে সেভ থাকে যাতে আবার খুললে পাও — "মুছে ফেলো" দিয়ে মুছতে পারো।',
+    footer: 'ফ্রি টুল · কিছুই আপলোড হয় না',
+  },
+};
+
+// ---------- English letters → Devanagari (rules + common words; runs on the device)
+const VOW = [['aa', 'आ', 'ा'], ['ai', 'ऐ', 'ै'], ['au', 'औ', 'ौ'], ['ee', 'ई', 'ी'], ['ii', 'ई', 'ी'], ['oo', 'ऊ', 'ू'], ['uu', 'ऊ', 'ू'], ['ri', 'ऋ', 'ृ'],
+  ['A', 'आ', 'ा'], ['I', 'ई', 'ी'], ['U', 'ऊ', 'ू'], ['a', 'अ', ''], ['i', 'इ', 'ि'], ['u', 'उ', 'ु'], ['e', 'ए', 'े'], ['o', 'ओ', 'ो']];
+const CON = [['ksh', 'क्ष'], ['chh', 'छ'], ['gy', 'ज्ञ'], ['Rh', 'ढ़'], ['kh', 'ख'], ['gh', 'घ'], ['ch', 'च'], ['jh', 'झ'], ['Th', 'ठ'], ['th', 'थ'], ['Dh', 'ढ'], ['dh', 'ध'],
+  ['ph', 'फ'], ['bh', 'भ'], ['Sh', 'ष'], ['sh', 'श'], ['k', 'क'], ['g', 'ग'], ['c', 'क'], ['j', 'ज'], ['T', 'ट'], ['t', 'त'], ['D', 'ड'], ['d', 'द'], ['N', 'ण'], ['n', 'न'],
+  ['p', 'प'], ['f', 'फ़'], ['b', 'ब'], ['m', 'म'], ['y', 'य'], ['r', 'र'], ['R', 'ड़'], ['l', 'ल'], ['v', 'व'], ['w', 'व'], ['s', 'स'], ['h', 'ह'], ['z', 'ज़'], ['q', 'क़'], ['x', 'क्स']];
+// "ri" is a vowel only at the start of a word (rishi → ऋषि); after a consonant it is र + ि (pari → परी)
+const WORDS = { main: 'मैं', mai: 'मैं', hain: 'हैं', hai: 'है', mein: 'में', me: 'में', nahi: 'नहीं', nahin: 'नहीं', nhi: 'नहीं', kya: 'क्या', kyon: 'क्यों', kyun: 'क्यों', kyu: 'क्यों', kyonki: 'क्योंकि', hum: 'हम', ham: 'हम', aap: 'आप', ap: 'आप', tum: 'तुम', tu: 'तू', yah: 'यह', yeh: 'यह', ye: 'ये', vah: 'वह', woh: 'वह', wo: 'वो', vo: 'वो', ve: 'वे', kaise: 'कैसे', kaisa: 'कैसा', kaisi: 'कैसी', kab: 'कब', kahan: 'कहाँ', kaha: 'कहा', yahan: 'यहाँ', wahan: 'वहाँ', vahan: 'वहाँ', aur: 'और', or: 'और', ki: 'की', ka: 'का', ke: 'के', ko: 'को', se: 'से', par: 'पर', pe: 'पे', bhi: 'भी', to: 'तो', ho: 'हो', tha: 'था', thi: 'थी', the: 'थे', raha: 'रहा', rahi: 'रही', rahe: 'रहे', gaya: 'गया', gayi: 'गई', gai: 'गई', gaye: 'गए', kar: 'कर', karna: 'करना', karo: 'करो', kiya: 'किया', diya: 'दिया', liya: 'लिया', hoga: 'होगा', hogi: 'होगी', honge: 'होंगे', sakta: 'सकता', sakti: 'सकती', sakte: 'सकते', chahiye: 'चाहिए', chahie: 'चाहिए', ladka: 'लड़का', ladki: 'लड़की', ladke: 'लड़के', padhai: 'पढ़ाई', padhna: 'पढ़ना', padho: 'पढ़ो', badhai: 'बधाई', badi: 'बड़ी', bada: 'बड़ा', bade: 'बड़े', shubhkamnaye: 'शुभकामनाएँ', shubhkamnayen: 'शुभकामनाएँ', shubh: 'शुभ', janamdin: 'जन्मदिन', janmdin: 'जन्मदिन', naya: 'नया', nayi: 'नई', naye: 'नए', saal: 'साल', mubarak: 'मुबारक', dhanyavad: 'धन्यवाद', dhanyawad: 'धन्यवाद', shukriya: 'शुक्रिया', namaste: 'नमस्ते', namaskar: 'नमस्कार', bharat: 'भारत', hindi: 'हिंदी', desh: 'देश', ghar: 'घर', pyar: 'प्यार', pyaar: 'प्यार', dost: 'दोस्त', maa: 'माँ', ma: 'माँ', papa: 'पापा', bhai: 'भाई', behen: 'बहन', bahan: 'बहन', beta: 'बेटा', beti: 'बेटी', aaj: 'आज', kal: 'कल', abhi: 'अभी', sab: 'सब', sabhi: 'सभी', kuch: 'कुछ', kuchh: 'कुछ', bahut: 'बहुत', bohot: 'बहुत', accha: 'अच्छा', achha: 'अच्छा', acha: 'अच्छा', achhi: 'अच्छी', acchi: 'अच्छी', theek: 'ठीक', thik: 'ठीक', paani: 'पानी', pani: 'पानी', khana: 'खाना', din: 'दिन', raat: 'रात', rat: 'रात', samay: 'समय', kaam: 'काम', naam: 'नाम', ek: 'एक', do: 'दो', teen: 'तीन', char: 'चार', chaar: 'चार', paanch: 'पाँच', panch: 'पाँच', das: 'दस', sau: 'सौ', gyarah: 'ग्यारह', saath: 'साथ', sath: 'साथ', liye: 'लिए', lie: 'लिए', jaise: 'जैसे', ab: 'अब', jab: 'जब', tab: 'तब', phir: 'फिर', fir: 'फिर', lekin: 'लेकिन', magar: 'मगर', ya: 'या', haan: 'हाँ', han: 'हाँ', ji: 'जी', shri: 'श्री', shree: 'श्री', mera: 'मेरा', meri: 'मेरी', mere: 'मेरे', tera: 'तेरा', teri: 'तेरी', tere: 'तेरे', apna: 'अपना', apni: 'अपनी', apne: 'अपने', uska: 'उसका', uski: 'उसकी', unka: 'उनका', unki: 'उनकी', iska: 'इसका', jo: 'जो', jaldi: 'जल्दी', school: 'स्कूल', mobile: 'मोबाइल', phone: 'फ़ोन', prabhat: 'प्रभात', suprabhat: 'सुप्रभात', ratri: 'रात्रि', bhagwan: 'भगवान', bhagavan: 'भगवान', ishwar: 'ईश्वर', allah: 'अल्लाह', diwali: 'दिवाली', holi: 'होली', eid: 'ईद', rakhi: 'राखी', sundar: 'सुंदर', ganga: 'गंगा', hindustan: 'हिंदुस्तान', parivar: 'परिवार', pariwar: 'परिवार', sharma: 'शर्मा', kumar: 'कुमार', singh: 'सिंह', khan: 'ख़ान', raj: 'राज', ram: 'राम', krishna: 'कृष्ण', shiv: 'शिव', zindagi: 'ज़िंदगी', khushi: 'ख़ुशी', khush: 'ख़ुश', dil: 'दिल', jaan: 'जान', sapna: 'सपना', duniya: 'दुनिया', bas: 'बस', mat: 'मत', na: 'न', hi: 'ही', hoon: 'हूँ', hun: 'हूँ', hu: 'हूँ', raja: 'राजा', rani: 'रानी', mata: 'माता', pita: 'पिता', dada: 'दादा', dadi: 'दादी', nana: 'नाना', nani: 'नानी', chacha: 'चाचा', chachi: 'चाची', mama: 'मामा', mami: 'मामी', kaka: 'काका', baba: 'बाबा', bhaiya: 'भैया', didi: 'दीदी', ladai: 'लड़ाई', padosi: 'पड़ोसी', sadak: 'सड़क', pahad: 'पहाड़', ped: 'पेड़', kapda: 'कपड़ा', kapde: 'कपड़े', thoda: 'थोड़ा', thodi: 'थोड़ी', chhota: 'छोटा', chhoti: 'छोटी', tamatar: 'टमाटर', tamaatar: 'टमाटर', aadmi: 'आदमी', aurat: 'औरत', bachcha: 'बच्चा', bachche: 'बच्चे', pyaari: 'प्यारी', pyari: 'प्यारी', sabse: 'सबसे', kitna: 'कितना', kitne: 'कितने', kitni: 'कितनी', paisa: 'पैसा', paise: 'पैसे', rupaye: 'रुपये', rupay: 'रुपये' };
+const SOFT = new Set(['य', 'र', 'व', 'ह', 'न', 'म', 'ल']); // n before these stays न (anya, nanna…)
+const tokens = (w) => {
+  const out = []; let i = 0;
+  while (i < w.length) {
+    const rest = w.slice(i);
+    const v = VOW.find(([k]) => rest.startsWith(k) && !(k === 'ri' && i > 0));
+    const c = CON.find(([k]) => rest.startsWith(k));
+    // prefer the longer match (e.g. "aa" vowel vs nothing; "ksh" consonant vs "k")
+    if (v && (!c || v[0].length >= c[0].length)) { out.push({ t: 'v', s: v }); i += v[0].length; }
+    else if (c) { out.push({ t: 'c', s: c[1] }); i += c[0].length; }
+    else { out.push({ t: 'x', s: w[i] }); i += 1; }
+  }
+  return out;
+};
+const toHindi = (word) => {
+  if (!word) return word;
+  // phone keyboards capitalise the first letter: treat it as lower case unless the word is all capitals
+  const w0 = /^[A-Z][^A-Z]*$/.test(word) ? word[0].toLowerCase() + word.slice(1) : word;
+  const plainW = w0.replace(/~$/, '');
+  const dict = WORDS[plainW.toLowerCase()];
+  if (dict) return dict + (w0.endsWith('~') && !dict.endsWith('ँ') ? 'ँ' : '');
+  const tk = tokens(w0); let out = ''; let pend = false;
+  for (let k = 0; k < tk.length; k += 1) {
+    const x = tk[k], nx = tk[k + 1], last = k === tk.length - 1 || (k === tk.length - 2 && tk[k + 1].s === '~');
+    if (x.t === 'v') {
+      let m = pend ? x.s[2] : x.s[1];
+      if (pend && last && x.s[0] === 'i') m = 'ी'; // word-final i → ी (ki, bhi, nadi)
+      if (pend && last && x.s[0] === 'a' && k > 1) m = 'ा'; // word-final a → ा (tha, raha) — not for 2-letter words like "na"
+      out += m; pend = false;
+    } else if (x.t === 'c') {
+      if (pend) {
+        // n/m + another consonant: bindi (hindi → हिंदी), except before y r v h n m l
+        if ((out.endsWith('न') || out.endsWith('म')) && !SOFT.has(x.s) && x.s !== out.slice(-1) && !/[्]$/.test(out.slice(0, -1))) out = `${out.slice(0, -1)}ं`;
+        else out += '्';
+      }
+      out += x.s; pend = true;
+    } else {
+      out += x.s === '~' ? 'ँ' : x.s === 'M' ? 'ं' : x.s === 'H' ? 'ः' : x.s; pend = false;
+    }
+  }
+  return out;
+};
+const toLine = (s) => s.replace(/\.\./g, '।').replace(/[A-Za-z~]+/g, (w) => toHindi(w));
+
+// ---------- helpers
+const $ = (id) => document.getElementById(id);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const LANGS = ['hinglish', 'hi', 'en', 'bn'];
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('ht-lang')) ? store.get('ht-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let toastTimer = 0;
+const toast = (msg) => { let el = document.querySelector('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); } el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), 2500); };
+
+// ---------- editor: convert the word before the cursor when a space / punctuation / Enter is typed
+const ed = $('ed');
+let mode = store.get('ht-mode') === 'en' ? 'en' : 'hi';
+let undo = null; // { start, hindi, roman, sep } — the last conversion, so Backspace can bring the English back
+const save = () => store.set('ht-text', ed.value);
+const count = () => { const v = ed.value.trim(); $('count').textContent = t('count')(v ? v.split(/\s+/).length : 0, [...ed.value.replace(/\s/g, '')].length); };
+const preview = () => {
+  const pos = ed.selectionStart, before = ed.value.slice(0, pos), m = mode === 'hi' && before.match(/[A-Za-z~]+$/);
+  $('live').innerHTML = m ? `${esc(t('live'))} <b>${esc(toHindi(m[0]))}</b>` : '';
+};
+ed.addEventListener('input', (e) => {
+  const pos = ed.selectionStart, v = ed.value;
+  if (mode === 'hi' && e.inputType !== 'deleteContentBackward' && pos > 0 && /[\s.,!?;:।'"()\-\n]/.test(v[pos - 1])) {
+    const sep = v[pos - 1], before = v.slice(0, pos - 1), m = before.match(/[A-Za-z~]+$/);
+    if (sep === '.' && before.endsWith('.')) { // ".." → ।
+      ed.value = `${v.slice(0, pos - 2)}।${v.slice(pos)}`; ed.selectionStart = ed.selectionEnd = pos - 1; undo = null;
+    } else if (m) {
+      const hindi = toHindi(m[0]), start = pos - 1 - m[0].length;
+      ed.value = v.slice(0, start) + hindi + sep + v.slice(pos);
+      const np = start + hindi.length + 1; ed.selectionStart = ed.selectionEnd = np;
+      undo = { at: np, roman: m[0], hindi, sep, start };
+    }
+  } else if (e.inputType !== 'deleteContentBackward') undo = null;
+  save(); count(); preview();
+});
+ed.addEventListener('keydown', (e) => {
+  if (e.key === 'Backspace' && undo && ed.selectionStart === undo.at && ed.selectionEnd === undo.at) {
+    e.preventDefault();
+    const v = ed.value; ed.value = v.slice(0, undo.start) + undo.roman + v.slice(undo.at);
+    const np = undo.start + undo.roman.length; ed.selectionStart = ed.selectionEnd = np; undo = null; save(); count(); preview();
+  }
+});
+// some phone keyboards send no keydown for backspace: catch it on beforeinput too
+ed.addEventListener('beforeinput', (e) => {
+  if (e.inputType === 'deleteContentBackward' && undo && ed.selectionStart === undo.at && ed.selectionEnd === undo.at) {
+    e.preventDefault();
+    const v = ed.value; ed.value = v.slice(0, undo.start) + undo.roman + v.slice(undo.at);
+    const np = undo.start + undo.roman.length; ed.selectionStart = ed.selectionEnd = np; undo = null; save(); count(); preview();
+  }
+});
+['click', 'keyup'].forEach((ev) => ed.addEventListener(ev, preview));
+const setMode = (m) => { mode = m; store.set('ht-mode', m); document.querySelectorAll('.mode').forEach((b) => { const on = b.dataset.m === m; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); preview(); ed.focus(); };
+document.querySelectorAll('.mode').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.m)));
+// finish the last word before copying/sharing, so "...hai" at the very end is converted too
+const finish = () => { if (mode !== 'hi') return ed.value; const v = ed.value.replace(/[A-Za-z~]+$/, (w) => toHindi(w)); if (v !== ed.value) { ed.value = v; save(); count(); } return v; };
+$('copyBtn').addEventListener('click', async () => { const v = finish(); try { await navigator.clipboard.writeText(v); } catch (e) { ed.select(); document.execCommand('copy'); } toast(t('copied')); });
+$('waBtn').addEventListener('click', () => { const v = finish(); window.open(`https://wa.me/?text=${encodeURIComponent(v)}`, '_blank', 'noopener'); });
+$('dlBtn').addEventListener('click', () => { const v = finish(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([v], { type: 'text/plain;charset=utf-8' })); a.download = 'hindi.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); });
+$('clearBtn').addEventListener('click', () => { ed.value = ''; undo = null; save(); count(); preview(); toast(t('cleared')); ed.focus(); });
+const KEYS = ['ा', 'ि', 'ी', 'ु', 'ू', 'े', 'ै', 'ो', 'ौ', 'ं', 'ँ', '्', 'ः', 'ृ', 'ॉ', '।', 'ड़', 'ढ़', 'ज़', 'फ़', 'ञ', 'ङ', 'ॐ', '₹'];
+$('keys').innerHTML = KEYS.map((k) => `<button type="button">${k}</button>`).join('');
+$('keys').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { const s = ed.selectionStart, e2 = ed.selectionEnd; ed.value = ed.value.slice(0, s) + b.textContent + ed.value.slice(e2); ed.selectionStart = ed.selectionEnd = s + b.textContent.length; undo = null; save(); count(); ed.focus(); }));
+
+// ---------- reference table (the same rules the tool uses)
+const MAP = [['a', 'अ'], ['aa', 'आ'], ['i', 'इ'], ['ee', 'ई'], ['u', 'उ'], ['oo', 'ऊ'], ['e', 'ए'], ['ai', 'ऐ'], ['o', 'ओ'], ['au', 'औ'], ['ri', 'ऋ'], ['~', 'ँ'],
+  ['k', 'क'], ['kh', 'ख'], ['g', 'ग'], ['gh', 'घ'], ['ch', 'च'], ['chh', 'छ'], ['j', 'ज'], ['jh', 'झ'], ['T', 'ट'], ['Th', 'ठ'], ['D', 'ड'], ['Dh', 'ढ'], ['N', 'ण'], ['t', 'त'],
+  ['th', 'थ'], ['d', 'द'], ['dh', 'ध'], ['n', 'न'], ['p', 'प'], ['ph', 'फ'], ['f', 'फ़'], ['b', 'ब'], ['bh', 'भ'], ['m', 'म'], ['y', 'य'], ['r', 'र'], ['l', 'ल'], ['v / w', 'व'],
+  ['sh', 'श'], ['Sh', 'ष'], ['s', 'स'], ['h', 'ह'], ['R', 'ड़'], ['Rh', 'ढ़'], ['z', 'ज़'], ['ksh', 'क्ष'], ['tr', 'त्र'], ['gy', 'ज्ञ'], ['shr', 'श्र'], ['..', '।']];
+const mapTable = () => { let h = '<table class="map">'; for (let i = 0; i < MAP.length; i += 3) { h += '<tr>'; for (let j = i; j < i + 3; j += 1) h += MAP[j] ? `<td>${esc(MAP[j][0])}</td><td>${MAP[j][1]}</td>` : '<td></td><td></td>'; h += '</tr>'; } return `${h}</table>`; };
+
+// ---------- language
+const plain = (h) => String(h).replace(/<[^>]+>/g, '');
+const faqLd = (faq) => JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
+const LINKS = [['lVoice', '/tools/voice-typing/'], ['lKruti', '/tools/krutidev/'], ['lTyping', '/tools/typing-test/hindi/'], ['lName', '/tools/stylish-name/']];
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'hi-Latn' : lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('langSel').value = lang; ed.placeholder = t('placeholder');
+  $('aboutText').innerHTML = t('about').map((s) => `<p>${s}</p>`).join('');
+  $('howList').innerHTML = t('how').map((s) => `<li>${s}</li>`).join('');
+  $('tipList').innerHTML = t('tips').map((s) => `<li>${s}</li>`).join('');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = faqLd(t('faq'));
+  $('links').innerHTML = LINKS.map(([k, p]) => `<a href="${p}?lang=${lang}">${esc(t(k)[0])}<small>${esc(t(k)[1])}</small></a>`).join('');
+  $('mapBox').innerHTML = mapTable();
+  count(); preview();
+};
+$('langSel').addEventListener('change', (e) => { lang = e.target.value; store.set('ht-lang', lang); applyLang(); });
+
+// ---------- start
+$('year').textContent = new Date().getFullYear();
+ed.value = store.get('ht-text') || '';
+setMode(mode); applyLang();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ---------- self-test (?selftest): known words and rules
+if (params.has('selftest')) {
+  const out = $('selftest'); out.classList.remove('hidden'); const log = (s) => { out.textContent += `${s}\n`; };
+  const cases = [['namaste', 'नमस्ते'], ['Namaste', 'नमस्ते'], ['kamal', 'कमल'], ['bharat', 'भारत'], ['hindi', 'हिंदी'], ['sundar', 'सुंदर'], ['ganga', 'गंगा'], ['kya', 'क्या'], ['main', 'मैं'], ['nahi', 'नहीं'],
+    ['dhanyavad', 'धन्यवाद'], ['vidyaalay', 'विद्यालय'], ['pustak', 'पुस्तक'], ['kitaab', 'किताब'], ['nadi', 'नदी'], ['guru', 'गुरु'], ['ritu', 'ऋतु'], ['kshama', 'क्षमा'], ['gyaan', 'ज्ञान'],
+    ['Tamatar', 'टमाटर'], ['TamaaTar', 'टमाटर'], ['paRhana', 'पढ़ना'], ['ann', 'अन्न'], ['manyata', 'मन्यता'], ['film', 'फ़िल्म'], ['shiksha', 'शिक्षा'], ['raja', 'राजा'], ['maa~', 'माँ'], ['aaj kal', 'आज कल'], ['mera naam rahul hai..', 'मेरा नाम रहुल है।']];
+  let bad = 0;
+  cases.forEach(([a, b]) => { const g = toLine(a); if (g !== b) { bad += 1; log(`FAIL ${a} → ${g} (expected ${b})`); } });
+  log(`${bad ? 'FAIL' : 'PASS'} ${cases.length - bad}/${cases.length} words`);
+  // editor: typing + space converts, backspace brings English back
+  ed.value = 'namaste'; ed.selectionStart = ed.selectionEnd = 7; ed.value += ' '; ed.selectionStart = ed.selectionEnd = 8;
+  ed.dispatchEvent(new InputEvent('input', { inputType: 'insertText', data: ' ' }));
+  log(`${ed.value === 'नमस्ते ' ? 'PASS' : 'FAIL'} space converts: "${ed.value}"`);
+  ed.dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace', cancelable: true }));
+  log(`${ed.value === 'namaste' ? 'PASS' : 'FAIL'} backspace undo: "${ed.value}"`);
+  ['hi', 'en', 'hinglish', 'bn'].forEach((l) => { const miss = Object.keys(T.en).filter((k) => !(k in T[l])); log(`${miss.length ? 'FAIL' : 'PASS'} text ${l}${miss.length ? `: ${miss.join(',')}` : ''}`); });
+  ed.value = ''; save();
+  log('DONE');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,697 @@
+<!doctype html>
+<html data-prerendered="hi" lang="hi">
+<head>
+<!-- Google Analytics: counts visitors only --><script async src="https://www.googletagmanager.com/gtag/js?id=G-NJ43J91EBJ"></script><script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-NJ43J91EBJ');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PDF to JPG — PDF ke pages ko photo banao, free | NextGrade Tools</title>
+<meta name="description" content="Turn every page of a PDF into a JPG or PNG image — choose quality, set a KB limit for forms, download one page or all as a ZIP. Free, runs on your phone: nothing is uploaded.">
+<meta name="theme-color" content="#d9480f">
+<link rel="canonical" href="https://nextgrade.in/tools/pdf-to-jpg/">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/css/6a45250a9a38.css">
+<style>
+:root { --bg: #fff4ec; --card: #fff; --ink: #2b1a10; --muted: #7a5a48; --brand: #d9480f; --brand2: #f76707; --line: #f5d6c4; --soft: #fff8f3; --ok: #2b8a3e; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input { font: inherit; }
+.langsel, .inp { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.inp { width: 100%; }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(26px, 6vw, 36px); line-height: 1.15; margin: 4px 0; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: #ebfbee; border: 1px solid #b2f2bb; color: #1b5e20; border-radius: 12px; padding: 8px 12px; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: 0 4px 18px rgba(217, 72, 15, 0.08); }
+.hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.drop { border: 2px dashed #ff922b; border-radius: 16px; padding: 24px 16px; text-align: center; background: var(--soft); cursor: pointer; }
+.drop.over { background: var(--soft); }
+.drop b { display: block; font-size: 18px; margin-bottom: 4px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 700; cursor: pointer; text-decoration: none; }
+.btn-main { background: linear-gradient(90deg, var(--brand), var(--brand2)); color: #fff; border: 0; }
+.btn-ok { background: var(--ok); color: #fff; border: 0; }
+.btn-sm { padding: 7px 10px; font-size: 13.5px; border-radius: 10px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.opts { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; margin: 10px 0 0; align-items: center; }
+.opts label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.opts b { font-weight: 700; }
+.kb { width: 90px; }
+.filebar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.iname { font-weight: 700; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60vw; }
+.imeta { font-size: 12.5px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 10px; margin-top: 12px; max-height: 60vh; overflow-y: auto; padding: 2px; }
+.pg { position: relative; }
+.pgsel { width: 100%; aspect-ratio: 1; border: 2px solid var(--line); border-radius: 12px; background: var(--soft); cursor: pointer; padding: 6px; display: flex; align-items: center; justify-content: center; }
+.pgsel canvas { max-width: 100%; max-height: 100%; display: block; box-shadow: 0 1px 4px rgba(0,0,0,.25); background: var(--card); }
+.pgno { position: absolute; left: 6px; bottom: 6px; background: rgba(43, 26, 16, .75); color: #fff; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 1px 6px; }
+.tick { position: absolute; right: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--card); border: 2px solid var(--line); font-size: 13px; font-weight: 800; line-height: 20px; text-align: center; color: transparent; }
+.pg.on .pgsel { border-color: var(--brand); background: var(--soft); }
+.pg.on .tick { background: var(--brand); border-color: var(--brand); color: #fff; }
+.bar { position: sticky; bottom: 0; background: var(--card); padding: 10px 0 2px; margin-top: 8px; border-top: 1px solid var(--line); z-index: 3; }
+.msg { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--soft); border: 1px solid #ffc9c9; color: var(--warn); font-weight: 600; font-size: 14px; }
+.pwrow { margin-top: 10px; }
+.res { margin-top: 14px; border: 2px solid #b2f2bb; background: var(--soft); border-radius: 14px; padding: 12px; }
+.res h2 { margin: 0; font-size: 18px; }
+.total { font-size: 14px; color: var(--muted); font-weight: 600; }
+.outs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
+.out { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px; text-align: center; font-size: 12.5px; }
+.out img { max-width: 100%; max-height: 150px; display: block; margin: 0 auto 6px; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.spin { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.5); border-top-color: #fff; border-radius: 50%; animation: sp 0.8s linear infinite; vertical-align: -2px; }
+@keyframes sp { to { transform: rotate(360deg); } }
+.hidden { display: none !important; }
+section.info { margin: 26px 0; }
+section.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 0 0 6px; }
+.links { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.links a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; color: var(--ink); text-decoration: none; font-weight: 700; }
+.links a small { display: block; color: var(--muted); font-weight: 400; font-size: 12.5px; }
+.links a.here { border-color: var(--brand); box-shadow: 0 0 0 2px rgba(217, 72, 15, 0.2); }
+details.faq { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top: 1px solid var(--line); margin-top: 24px; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 600; z-index: 30; max-width: 92vw; text-align: center; }
+#selftest { white-space: pre-wrap; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; font-size: 12px; }
+</style>
+<script type="application/ld+json" id="faqLd">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does my PDF get uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The pages are turned into images inside your own phone or computer browser. Nothing is sent to a server."}},{"@type":"Question","name":"How do I convert only one page of a PDF to JPG?","acceptedAnswer":{"@type":"Answer","text":"Choose the PDF, tap \"None\", then tap just the page you want and press \"Make images\". Only that page becomes a JPG."}},{"@type":"Question","name":"Which quality should I choose?","acceptedAnswer":{"@type":"Answer","text":"High (300 DPI) for printing or reading small text, Normal (150 DPI) for WhatsApp and most forms, Small (100 DPI) when the file must be tiny. You can also type a KB limit for JPG."}},{"@type":"Question","name":"Can I convert a password-protected PDF?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you know the password. A box appears asking for it; the password stays on your device."}},{"@type":"Question","name":"JPG or PNG — which is better?","acceptedAnswer":{"@type":"Answer","text":"JPG is smaller and is accepted by almost every form. PNG keeps text perfectly sharp but the file is bigger — use it for screenshots of text or diagrams."}}]}</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"PDF to JPG","url":"https://nextgrade.in/tools/pdf-to-jpg/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NextGrade","item":"https://nextgrade.in/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://nextgrade.in/tools/"},{"@type":"ListItem","position":3,"name":"PDF to JPG","item":"https://nextgrade.in/tools/pdf-to-jpg/"}]}]</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NextGrade">
+<meta property="og:title" content="PDF to JPG — PDF ke pages ko photo banao, free | NextGrade Tools">
+<meta property="og:description" content="Turn every page of a PDF into a JPG or PNG image — choose quality, set a KB limit for forms, download one page or all as a ZIP. Free, runs on your phone: nothing is uploaded.">
+<meta property="og:url" content="https://nextgrade.in/tools/pdf-to-jpg/">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script><style id="ngc-css">.ngc{font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.7;color:var(--text);-webkit-text-size-adjust:100%}.ngc *{box-sizing:border-box}.ngc a{color:var(--brand)}.ngc[hidden]{display:none!important}.ngc-top{position:sticky;top:0;z-index:1000}.ngc{width:100%;align-self:stretch;flex:0 0 auto;text-align:left}.ngc .site-head,.ngc .site-foot{display:block;margin:0;justify-content:initial;align-items:initial}.ngc .site-head{position:relative;background:var(--bg);padding:0}.ngc details{background:none;border:0;padding:0;margin:0;border-radius:0;box-shadow:none}.ngc summary{background:none;border:0;margin:0}.ngc ul,.ngc li{margin:0}.ngc h4{font-family:inherit;line-height:1.3}.ngc nav{background:none;border:0;padding:0}.ngc .site-foot{text-align:left}.ngc .theme-btn{display:none}
+.ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  --max: 1080px;
+}
+@media (prefers-color-scheme: dark){.ngc{
+    --bg: #17120e;
+    --surface: #211a14;
+    --text: #f4ebe1;
+    --muted: #b9a998;
+    --line: #3a2f25;
+    --brand: #ff8a4c;
+    --brand-ink: #1b120b;
+    --accent: #b197fc;
+    --soft: #2b2017;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }}
+:root[data-theme="light"] .ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  color-scheme: light;
+}
+:root[data-theme="dark"] .ngc{
+  --bg: #17120e;
+  --surface: #211a14;
+  --text: #f4ebe1;
+  --muted: #b9a998;
+  --line: #3a2f25;
+  --brand: #ff8a4c;
+  --brand-ink: #1b120b;
+  --accent: #b197fc;
+  --soft: #2b2017;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+.ngc .theme-btn{ display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+.ngc .theme-btn:hover{ border-color: var(--brand); }
+.ngc .theme-btn .t-sun{ display: none; }
+:root[data-theme="dark"] .ngc .theme-btn .t-sun{ display: inline; }
+:root[data-theme="dark"] .ngc .theme-btn .t-moon{ display: none; }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ngc .theme-btn .t-sun{ display: inline; }:root:not([data-theme="light"]) .ngc .theme-btn .t-moon{ display: none; }}
+.ngc .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+.ngc .site-head{ position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.ngc .site-head .wrap{ display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+.ngc .logo{ display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+.ngc .logo-mark{ width: 34px; height: 34px; display: block; filter: drop-shadow(0 3px 6px rgba(217, 72, 15, 0.3)); }
+.ngc .logo b{ color: #e8590c; font-weight: 800; }
+.ngc .nav{ display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
+.ngc .nav > a,.ngc .nav-group > summary{ color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.ngc .nav-group > summary{ list-style: none; display: flex; align-items: center; gap: 4px; user-select: none; }
+.ngc .nav-group > summary::-webkit-details-marker{ display: none; }
+.ngc .nav-group > summary::after{ content: '▾'; font-size: 11px; color: var(--muted); transition: transform .15s; }
+.ngc .nav-group[open] > summary::after{ transform: rotate(180deg); }
+.ngc .nav > a:hover,.ngc .nav > a[aria-current="page"],.ngc .nav-group > summary:hover,.ngc .nav-group > summary[aria-current="page"],.ngc .nav-group[open] > summary{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group{ position: relative; }
+.ngc .nav-group ul{ position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; list-style: none; margin: 0; padding: 6px; min-width: 210px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);; max-height: calc(100vh - 90px); overflow-y: auto; overscroll-behavior: contain; }
+.ngc .nav-group li a{ display: block; padding: 9px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.ngc .nav-group li a:hover,.ngc .nav-group li a:focus-visible{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group li a[aria-current="page"]{ color: var(--brand); }
+.ngc .nav-group li:first-child a{ border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; margin-bottom: 4px; }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: column; align-items: flex-start; padding-top: 8px; padding-bottom: 8px; gap: 4px; }.ngc .nav{ margin-left: -10px; }.ngc .nav > a,.ngc .nav-group > summary{ font-size: 14px; padding: 5px 8px; }.ngc .nav-group{ position: static; }.ngc .nav-group ul{ left: 16px; right: 16px; top: 100%; min-width: 0; }.ngc .nav-group li a{ white-space: normal; }}
+.ngc .site-foot{ border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0; font-size: 15px; color: var(--muted); }
+.ngc .site-foot .wrap{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.ngc .site-foot nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+.ngc .site-foot a{ color: var(--muted); }
+.ngc .head-right{ display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.ngc .lang-menu{ position: relative; }
+.ngc .lang-menu summary{ list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); white-space: nowrap; }
+.ngc .lang-menu summary::-webkit-details-marker{ display: none; }
+.ngc .lang-menu summary::after{ content: '▾'; font-size: 12px; color: var(--muted); }
+.ngc .lang-menu[open] summary{ border-color: var(--brand); }
+.ngc .lang-menu ul{ position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; list-style: none; margin: 0; padding: 6px; min-width: 160px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.ngc .lang-menu li a{ display: block; padding: 8px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; }
+.ngc .lang-menu li a:hover{ background: var(--soft); }
+.ngc .lang-menu li a[aria-current="true"]{ color: var(--brand); }
+@media (max-width: 640px){.ngc .site-head .wrap{ position: relative; }.ngc .head-right{ width: 100%; }.ngc .lang-menu{ position: absolute; top: 8px; right: 16px; }}
+.ngc .menu-btn{ display: none; }
+.ngc .site-foot{ background: var(--surface); }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: row; align-items: center; flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; min-height: 56px; }.ngc .head-right{ width: auto; gap: 6px; }.ngc .lang-menu{ position: relative; top: auto; right: auto; }.ngc .menu-btn{ display: grid; place-items: center; width: 42px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 20px; cursor: pointer; }.ngc .nav{ display: none; }.ngc.menu-open .nav{ display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 10px 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(0, 0, 0, .12); max-height: calc(100vh - 56px); overflow-y: auto; }.ngc.menu-open .nav > a,.ngc.menu-open .nav-group > summary{ font-size: 16px; padding: 12px 12px; }.ngc.menu-open .nav-group ul{ position: static; box-shadow: none; border: 0; padding: 0 0 6px 12px; background: transparent;; max-height: none; overflow: visible; }.ngc.menu-open .nav-group li:first-child a{ border-bottom: 0; margin-bottom: 0; }}
+.ngc main > .wrap > section:not([class]){ padding: 10px 0; }
+.ngc main > .wrap > section > h2:first-child{ margin-top: 22px; }
+.ngc .site-foot{ padding: 36px 0 24px; }
+.ngc .site-foot .wrap{ display: block; }
+.ngc .foot-cols{ display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 24px; }
+.ngc .foot-cols h4{ margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--text); }
+.ngc .foot-cols nav{ display: flex; flex-direction: column; gap: 8px; }
+.ngc .foot-cols nav a{ text-decoration: none; }
+.ngc .foot-cols nav a:hover{ color: var(--brand); }
+.ngc .foot-brand .logo{ text-decoration: none; }
+.ngc .foot-brand p{ margin: 10px 0 0; font-size: 14px; line-height: 1.6; max-width: 280px; }
+.ngc .foot-bottom{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
+.ngc .foot-bottom nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 900px){.ngc .foot-cols{ grid-template-columns: 1fr 1fr; }.ngc .foot-brand{ grid-column: 1 / -1; }}
+.ngc .foot-bottom a{ text-decoration: none; }
+.ngc .foot-bottom a:hover{ color: var(--brand); }</style><style id="ngc-tool">header:not(.site-head):has(> a.brand):has(> select.langsel){display:none!important}footer:not(.site-foot){display:none!important}header:not(.site-head)>a.brand,header:not(.site-head) select.langsel{display:none!important}:where(h1,h2,h3):not(.ngc *){font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif!important;letter-spacing:-.01em}:where(h1):not(.ngc *){font-weight:800}</style><style id="ngc-colors">@media (prefers-color-scheme: light){:root:root:not([data-theme=dark]){--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#fffaf3!important}}@media (prefers-color-scheme: dark){:root:root:not([data-theme=light]){--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html:not([data-theme=light]),html:not([data-theme=light]) body{background:#17120e!important}}:root:root[data-theme=light]{--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html[data-theme=light],html[data-theme=light] body{background:#fffaf3!important}:root:root[data-theme=dark]{--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html[data-theme=dark],html[data-theme=dark] body{background:#17120e!important}:where(button,select,input,textarea):not(.ngc *){color:var(--ink,inherit)}</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c79c0e96af3466f826210eb91f124a0"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<div class="ngc ngc-top" data-ngc="hi"><header class="site-head"><div class="wrap">
+<a class="logo" href="/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/">होम</a><details class="nav-group"><summary>कहानियाँ</summary><ul><li><a href="/kahani/">सभी कहानियाँ</a></li><li><a href="/kahani/panchatantra/">पंचतंत्र</a></li><li><a href="/kahani/akbar-birbal/">अकबर-बीरबल</a></li><li><a href="/kahani/tenali-raman/">तेनाली राम</a></li><li><a href="/kahani/jataka/">जातक कथाएँ</a></li><li><a href="/kahani/aesop/">ईसप की कहानियाँ</a></li><li><a href="/kahani/lok-katha/">लोक कथाएँ</a></li></ul></details><details class="nav-group"><summary>पढ़ाई</summary><ul><li><a href="/nibandh/">निबंध</a></li><li><a href="/speech/">भाषण</a></li><li><a href="/paheliyan/">पहेलियाँ</a></li><li><a href="/full-form/">फुल फॉर्म</a></li><li><a href="/naam/">बच्चों के नाम</a></li><li><a href="/vilom-shabd/">विलोम शब्द</a></li><li><a href="/paryayvachi-shabd/">पर्यायवाची शब्द</a></li><li><a href="/muhavare/">मुहावरे</a></li><li><a href="/application/">एप्लीकेशन फ़ॉर्मेट</a></li></ul></details><details class="nav-group"><summary>त्योहार</summary><ul><li><a href="/festivals/">सभी त्योहार</a></li><li><a href="/festivals/2027/">त्योहार 2027 कब है</a></li><li><a href="/kitne-din-baaki/">कितने दिन बाक़ी</a></li><li><a href="/calendar/2027/">कैलेंडर 2027</a></li><li><a href="/bangla-tarikh/">आज की बांग्ला तारीख़</a></li><li><a href="/wishes/">शुभकामनाएँ</a></li><li><a href="/wish-card/">बधाई कार्ड</a></li><li><a href="/shaadi-card/">शादी कार्ड</a></li><li><a href="/naam-wali-image/">नाम वाली इमेज</a></li><li><a href="/islamic-calendar/">इस्लामी कैलेंडर</a></li></ul></details><details class="nav-group"><summary>गेम्स</summary><ul><li><a href="/games/">सभी गेम्स</a></li><li><a href="/khel/">देसी खेलों के नियम</a></li></ul></details><details class="nav-group"><summary>सीखो-खेलो</summary><ul><li><a href="/kids/">सभी विषय</a></li><li><a href="/kids/ginti/">गिनती 1 से 100</a></li><li><a href="/kids/pahade/">पहाड़े 2 से 20</a></li><li><a href="/kids/abc/">ABC — अंग्रेज़ी अक्षर</a></li><li><a href="/kids/hindi-varnamala/">क-ख-ग — हिंदी वर्णमाला</a></li><li><a href="/kids/barakhadi/">बारहखड़ी (क का कि की)</a></li><li><a href="/kids/matra/">मात्रा वाले शब्द</a></li><li><a href="/kids/bangla-bornomala/">बांग्ला वर्णमाला (অ-আ-ক-খ)</a></li><li><a href="/kids/urdu-haroof/">उर्दू हुरूफ़ (अलिफ़ बे पे)</a></li><li><a href="/tools/jaadui-slate/?lang=hi">जादुई स्लेट</a></li></ul></details><details class="nav-group"><summary>टूल्स</summary><ul><li><a href="/tools/">सभी टूल्स</a></li><li><a href="/tools/card-print/?lang=hi">कार्ड प्रिंट (आधार, PAN)</a></li><li><a href="/calculator/">कैलकुलेटर</a></li><li><a href="/mausam/">मौसम</a></li><li><a href="/sarkari-guide/">सरकारी गाइड</a></li><li><a href="/kaise-karein/">कैसे करें</a></li><li><a href="/number-in-words/">नंबर शब्दों में</a></li><li><a href="/desi-naap/">देसी नाप-तोल</a></li><li><a href="/ghar-banane-ka-kharcha/">घर बनाने का ख़र्च</a></li><li><a href="/solar-calculator/">सोलर कैलकुलेटर</a></li><li><a href="/inverter-calculator/">इन्वर्टर कैलकुलेटर</a></li><li><a href="/rto/">RTO कोड</a></li><li><a href="/time/">दुनिया का समय</a></li><li><a href="/sunrise-sunset/">सूर्योदय-सूर्यास्त तुलना</a></li><li><a href="/currency/">विदेशी मुद्रा → रुपया</a></li><li><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a></li><li><a href="/nuskhe/">घरेलू नुस्खे</a></li><li><a href="/surya-namaskar/">सूर्य नमस्कार</a></li><li><a href="/pranayam/">प्राणायाम</a></li><li><a href="/apps/">ऐप्स</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="भाषा">🌐 <span>हिंदी</span></summary><ul><li><a href="/tools/pdf-to-jpg/?lang=hi" hreflang="hi" lang="hi" aria-current="true">हिंदी ✓</a></li><li><a href="/tools/pdf-to-jpg/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/pdf-to-jpg/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/pdf-to-jpg/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="डार्क / लाइट मोड" title="डार्क / लाइट मोड"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="मेनू">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="en" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/en/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/en/">Home</a><details class="nav-group"><summary>Stories</summary><ul><li><a href="/en/kahani/">All stories</a></li><li><a href="/en/kahani/panchatantra/">Panchatantra</a></li><li><a href="/en/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/en/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/en/kahani/jataka/">Jataka Tales</a></li><li><a href="/en/kahani/aesop/">Aesop's Fables</a></li><li><a href="/en/kahani/lok-katha/">Folk Tales</a></li></ul></details><details class="nav-group"><summary>Study</summary><ul><li><a href="/en/nibandh/">Essays</a></li><li><a href="/en/speech/">Speeches</a></li><li><a href="/en/paheliyan/">Riddles</a></li><li><a href="/en/full-form/">Full Forms</a></li><li><a href="/en/naam/">Baby Names</a></li><li><a href="/en/vilom-shabd/">Vilom Shabd</a></li><li><a href="/en/paryayvachi-shabd/">Paryayvachi Shabd</a></li><li><a href="/en/muhavare/">Muhavare</a></li><li><a href="/en/application/">Application formats</a></li></ul></details><details class="nav-group"><summary>Festivals</summary><ul><li><a href="/en/festivals/">All festivals</a></li><li><a href="/en/festivals/2027/">Festival dates 2027</a></li><li><a href="/en/kitne-din-baaki/">Days left</a></li><li><a href="/en/calendar/2027/">Calendar 2027</a></li><li><a href="/en/bangla-tarikh/">Bangla date today</a></li><li><a href="/en/wishes/">Wishes</a></li><li><a href="/en/wish-card/">Wish Card</a></li><li><a href="/en/shaadi-card/">Shaadi Card</a></li><li><a href="/en/naam-wali-image/">Name on image</a></li><li><a href="/en/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/en/games/">All games</a></li><li><a href="/en/khel/">Rules of desi games</a></li></ul></details><details class="nav-group"><summary>Learn &amp; Play</summary><ul><li><a href="/en/kids/">All topics</a></li><li><a href="/en/kids/ginti/">Numbers 1 to 100</a></li><li><a href="/en/kids/pahade/">Tables 2 to 20</a></li><li><a href="/en/kids/abc/">ABC — Alphabet</a></li><li><a href="/en/kids/hindi-varnamala/">Hindi Alphabet (Varnamala)</a></li><li><a href="/en/kids/barakhadi/">Hindi Barakhadi (Ka Kaa Ki Kee)</a></li><li><a href="/en/kids/matra/">Hindi Matra Words</a></li><li><a href="/en/kids/bangla-bornomala/">Bengali Alphabet (Bornomala)</a></li><li><a href="/en/kids/urdu-haroof/">Urdu Alphabet (Alif Be Pe)</a></li><li><a href="/tools/jaadui-slate/?lang=en">Magic Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/en/tools/">All tools</a></li><li><a href="/tools/card-print/?lang=en">Card print (Aadhaar, PAN)</a></li><li><a href="/en/calculator/">Calculators</a></li><li><a href="/en/mausam/">Weather</a></li><li><a href="/en/sarkari-guide/">Government guides</a></li><li><a href="/en/kaise-karein/">How-to guides</a></li><li><a href="/en/number-in-words/">Number in words</a></li><li><a href="/en/desi-naap/">Desi units</a></li><li><a href="/en/ghar-banane-ka-kharcha/">House construction cost</a></li><li><a href="/en/solar-calculator/">Solar calculator</a></li><li><a href="/en/inverter-calculator/">Inverter calculator</a></li><li><a href="/en/rto/">RTO codes</a></li><li><a href="/en/time/">World time</a></li><li><a href="/en/sunrise-sunset/">Sunrise-sunset compare</a></li><li><a href="/en/currency/">Currency to rupee</a></li><li><a href="/en/ghoomne-ki-jagah/">Places to visit</a></li><li><a href="/en/nuskhe/">Home remedies</a></li><li><a href="/en/surya-namaskar/">Surya Namaskar</a></li><li><a href="/en/pranayam/">Pranayam</a></li><li><a href="/en/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Language">🌐 <span>English</span></summary><ul><li><a href="/tools/pdf-to-jpg/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/pdf-to-jpg/?lang=en" hreflang="en" lang="en" aria-current="true">English ✓</a></li><li><a href="/tools/pdf-to-jpg/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/pdf-to-jpg/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="hinglish" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/hinglish/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/hinglish/">Home</a><details class="nav-group"><summary>Kahaniyan</summary><ul><li><a href="/hinglish/kahani/">Sabhi kahaniyan</a></li><li><a href="/hinglish/kahani/panchatantra/">Panchatantra</a></li><li><a href="/hinglish/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/hinglish/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/hinglish/kahani/jataka/">Jataka Kathayein</a></li><li><a href="/hinglish/kahani/aesop/">Aesop ki Kahaniyan</a></li><li><a href="/hinglish/kahani/lok-katha/">Lok Kathayein</a></li></ul></details><details class="nav-group"><summary>Padhai</summary><ul><li><a href="/hinglish/nibandh/">Nibandh</a></li><li><a href="/hinglish/speech/">Bhashan</a></li><li><a href="/hinglish/paheliyan/">Paheliyan</a></li><li><a href="/hinglish/full-form/">Full Forms</a></li><li><a href="/hinglish/naam/">Baby Names</a></li></ul></details><details class="nav-group"><summary>Tyohaar</summary><ul><li><a href="/hinglish/festivals/">Sabhi tyohaar</a></li><li><a href="/hinglish/festivals/2027/">Tyohaar 2027 kab hai</a></li><li><a href="/hinglish/kitne-din-baaki/">Kitne din baaki</a></li><li><a href="/hinglish/calendar/2027/">Calendar 2027</a></li><li><a href="/hinglish/bangla-tarikh/">Aaj ki Bangla tarikh</a></li><li><a href="/hinglish/wishes/">Wishes</a></li><li><a href="/hinglish/wish-card/">Wish Card</a></li><li><a href="/hinglish/shaadi-card/">Shaadi Card</a></li><li><a href="/hinglish/naam-wali-image/">Naam wali image</a></li><li><a href="/hinglish/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/hinglish/games/">Sabhi games</a></li><li><a href="/hinglish/khel/">Desi khelon ke niyam</a></li></ul></details><details class="nav-group"><summary>Seekho-Khelo</summary><ul><li><a href="/hinglish/kids/">Sabhi topics</a></li><li><a href="/hinglish/kids/ginti/">Ginti 1 se 100</a></li><li><a href="/hinglish/kids/pahade/">Pahade 2 se 20</a></li><li><a href="/hinglish/kids/abc/">ABC Alphabet</a></li><li><a href="/hinglish/kids/hindi-varnamala/">Ka Kha Ga — Hindi Varnamala</a></li><li><a href="/hinglish/kids/barakhadi/">Barakhadi — Ka Kaa Ki Kee</a></li><li><a href="/hinglish/kids/matra/">Matra wale Shabd</a></li><li><a href="/hinglish/kids/bangla-bornomala/">Bangla Bornomala</a></li><li><a href="/hinglish/kids/urdu-haroof/">Urdu Haroof — Alif Be Pe</a></li><li><a href="/tools/jaadui-slate/?lang=hinglish">Jaadui Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/hinglish/tools/">Sabhi tools</a></li><li><a href="/tools/card-print/?lang=hinglish">Card print (Aadhaar, PAN)</a></li><li><a href="/hinglish/calculator/">Calculators</a></li><li><a href="/hinglish/mausam/">Mausam</a></li><li><a href="/hinglish/sarkari-guide/">Sarkari guide</a></li><li><a href="/hinglish/kaise-karein/">Kaise karein</a></li><li><a href="/hinglish/number-in-words/">Number in words</a></li><li><a href="/hinglish/desi-naap/">Desi naap-tol</a></li><li><a href="/hinglish/ghar-banane-ka-kharcha/">Ghar banane ka kharcha</a></li><li><a href="/hinglish/solar-calculator/">Solar calculator</a></li><li><a href="/hinglish/inverter-calculator/">Inverter calculator</a></li><li><a href="/hinglish/rto/">RTO code</a></li><li><a href="/hinglish/time/">Duniya ka time</a></li><li><a href="/hinglish/sunrise-sunset/">Sunrise-sunset tulna</a></li><li><a href="/hinglish/currency/">Videshi currency → Rupaya</a></li><li><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a></li><li><a href="/hinglish/nuskhe/">Gharelu nuskhe</a></li><li><a href="/hinglish/surya-namaskar/">Surya Namaskar</a></li><li><a href="/hinglish/pranayam/">Pranayam</a></li><li><a href="/hinglish/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Bhasha">🌐 <span>Hinglish</span></summary><ul><li><a href="/tools/pdf-to-jpg/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/pdf-to-jpg/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/pdf-to-jpg/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn" aria-current="true">Hinglish ✓</a></li><li><a href="/tools/pdf-to-jpg/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="bn" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/bn/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/bn/">হোম</a><details class="nav-group"><summary>গল্প</summary><ul><li><a href="/bn/kahani/">সব গল্প</a></li><li><a href="/bn/kahani/panchatantra/">পঞ্চতন্ত্র</a></li><li><a href="/bn/kahani/akbar-birbal/">আকবর-বীরবল</a></li><li><a href="/bn/kahani/tenali-raman/">তেনালি রামন</a></li><li><a href="/bn/kahani/jataka/">জাতকের গল্প</a></li><li><a href="/bn/kahani/aesop/">ঈশপের গল্প</a></li><li><a href="/bn/kahani/lok-katha/">লোককথা</a></li></ul></details><details class="nav-group"><summary>পড়াশোনা</summary><ul><li><a href="/bn/nibandh/">রচনা</a></li><li><a href="/bn/speech/">বক্তৃতা</a></li><li><a href="/bn/paheliyan/">ধাঁধা</a></li><li><a href="/bn/full-form/">ফুল ফর্ম</a></li><li><a href="/bn/naam/">শিশুর নাম</a></li></ul></details><details class="nav-group"><summary>উৎসব</summary><ul><li><a href="/bn/festivals/">সব উৎসব</a></li><li><a href="/bn/festivals/2027/">উৎসবের তারিখ 2027</a></li><li><a href="/bn/kitne-din-baaki/">আর কত দিন</a></li><li><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a></li><li><a href="/bn/bangla-tarikh/">আজকের বাংলা তারিখ</a></li><li><a href="/bn/wishes/">শুভেচ্ছা</a></li><li><a href="/bn/wish-card/">উইশ কার্ড</a></li><li><a href="/bn/shaadi-card/">বিয়ের কার্ড</a></li><li><a href="/bn/naam-wali-image/">নামের ছবি</a></li><li><a href="/bn/islamic-calendar/">ইসলামি ক্যালেন্ডার</a></li></ul></details><details class="nav-group"><summary>গেম</summary><ul><li><a href="/bn/games/">সব গেম</a></li><li><a href="/bn/khel/">দেশি খেলার নিয়ম</a></li></ul></details><details class="nav-group"><summary>শেখো-খেলো</summary><ul><li><a href="/bn/kids/">সব বিষয়</a></li><li><a href="/bn/kids/ginti/">সংখ্যা ১ থেকে ১০০ (গণনা)</a></li><li><a href="/bn/kids/pahade/">নামতা ২ থেকে ২০</a></li><li><a href="/bn/kids/abc/">ABC — ইংরেজি বর্ণ</a></li><li><a href="/bn/kids/hindi-varnamala/">হিন্দি বর্ণমালা (ক-খ-গ)</a></li><li><a href="/bn/kids/barakhadi/">হিন্দি বারাখড়ি (ক কা কি কী)</a></li><li><a href="/bn/kids/matra/">হিন্দি মাত্রার শব্দ</a></li><li><a href="/bn/kids/bangla-bornomala/">বাংলা বর্ণমালা — অ আ ক খ</a></li><li><a href="/bn/kids/urdu-haroof/">উর্দু বর্ণমালা (আলিফ বে পে)</a></li><li><a href="/tools/jaadui-slate/?lang=bn">জাদু স্লেট</a></li></ul></details><details class="nav-group"><summary>টুলস</summary><ul><li><a href="/bn/tools/">সব টুলস</a></li><li><a href="/tools/card-print/?lang=bn">কার্ড প্রিন্ট (আধার, PAN)</a></li><li><a href="/bn/calculator/">ক্যালকুলেটর</a></li><li><a href="/bn/mausam/">আবহাওয়া</a></li><li><a href="/bn/sarkari-guide/">সরকারি গাইড</a></li><li><a href="/bn/kaise-karein/">কীভাবে করবেন</a></li><li><a href="/bn/number-in-words/">সংখ্যা কথায়</a></li><li><a href="/bn/desi-naap/">দেশি মাপ-ওজন</a></li><li><a href="/bn/ghar-banane-ka-kharcha/">বাড়ি তৈরির খরচ</a></li><li><a href="/bn/solar-calculator/">সোলার ক্যালকুলেটর</a></li><li><a href="/bn/inverter-calculator/">ইনভার্টার ক্যালকুলেটর</a></li><li><a href="/bn/rto/">RTO কোড</a></li><li><a href="/bn/time/">বিশ্বের সময়</a></li><li><a href="/bn/sunrise-sunset/">সূর্যোদয়-সূর্যাস্ত তুলনা</a></li><li><a href="/bn/currency/">বিদেশি মুদ্রা → টাকা</a></li><li><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a></li><li><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a></li><li><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a></li><li><a href="/bn/pranayam/">প্রাণায়াম</a></li><li><a href="/bn/apps/">অ্যাপ</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="ভাষা">🌐 <span>বাংলা</span></summary><ul><li><a href="/tools/pdf-to-jpg/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/pdf-to-jpg/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/pdf-to-jpg/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/pdf-to-jpg/?lang=bn" hreflang="bn" lang="bn" aria-current="true">বাংলা ✓</a></li></ul></details><button class="theme-btn" type="button" aria-label="ডার্ক / লাইট মোড" title="ডার্ক / লাইট মোড"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="মেনু">☰</button></div>
+</div></header></div>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://nextgrade.in/tools/">🖼️ NextGrade Tools<small data-t="brandSub">फ़्री · PDF फ़ोन से बाहर नहीं जाती</small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title">PDF से JPG — हर पेज की फ़ोटो बनाएँ, फ़्री</h1>
+  <p class="sub" data-t="sub">PDF के पेज को JPG या PNG फ़ोटो में बदलें। क्वालिटी चुनें, फ़ॉर्म के लिए KB लिमिट दें, एक पेज या सारे पेज एक ZIP में डाउनलोड करें।</p>
+  <div class="privacy">🔒 <span data-t="privacy">आपकी PDF कहीं अपलोड नहीं होती। सारा काम आपके फ़ोन/ब्राउज़र में होता है।</span></div>
+
+  <div class="card">
+    <div class="drop" id="drop" role="button" tabindex="0">
+      <b data-t="pickTitle">PDF चुनें</b>
+      <span class="hint" data-t="pickHint">हर पेज की छोटी फ़ोटो दिखेगी। जो पेज चाहिए उन्हें चुनें।</span>
+      <div class="row" style="justify-content:center;margin-top:12px"><button class="btn btn-main" id="pickBtn" type="button" data-t="pickBtn"></button></div>
+    </div>
+    <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+    <div id="msg" class="msg hidden"></div>
+    <div id="pwBox" class="pwrow hidden">
+      <p class="hint" data-t="pwHint"></p>
+      <div class="row"><input class="inp" id="pw" type="password" autocomplete="off" style="max-width:240px"><button class="btn btn-main" id="pwBtn" type="button" data-t="pwBtn"></button></div>
+    </div>
+    <div id="work" class="hidden">
+      <div class="filebar"><div><div class="iname" id="fName"></div><div class="imeta" id="fMeta"></div></div><button class="btn btn-sm" id="change" type="button" data-t="change"></button></div>
+      <div class="opts"><b data-t="fmtL"></b>
+        <label><input type="radio" name="fmt" value="jpg" checked> JPG</label>
+        <label><input type="radio" name="fmt" value="png"> PNG</label>
+      </div>
+      <div class="opts"><b data-t="qL"></b>
+        <label><input type="radio" name="q" value="300"> <span data-t="qHigh"></span></label>
+        <label><input type="radio" name="q" value="150" checked> <span data-t="qNorm"></span></label>
+        <label><input type="radio" name="q" value="100"> <span data-t="qSmall"></span></label>
+      </div>
+      <div class="opts" id="kbRow"><b data-t="kbL"></b><input class="inp kb" id="kb" type="number" inputmode="numeric" min="10" step="10" placeholder="200"> <span class="hint" data-t="kbHint" style="margin:0"></span></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn btn-sm" id="selAll" type="button" data-t="selAll"></button>
+        <button class="btn btn-sm" id="selNone" type="button" data-t="selNone"></button>
+        <span class="total" id="selInfo"></span>
+      </div>
+      <p class="hint" data-t="tapHint"></p>
+      <div class="grid" id="grid"></div>
+      <div class="bar row"><button class="btn btn-main" id="makeBtn" type="button"></button><span class="total" id="prog"></span></div>
+    </div>
+    <div id="result" class="res hidden">
+      <h2 data-t="resH"></h2><div class="total" id="resInfo"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn btn-ok" id="zipBtn" type="button" data-t="zipBtn"></button>
+        <button class="btn" id="shareBtn" type="button" data-t="share"></button>
+      </div>
+      <div class="outs" id="outs"></div>
+    </div>
+  </div>
+
+  <pre id="selftest" class="hidden"></pre>
+  <section class="info"><h2 data-t="moreH">PDF और फ़ोटो के और टूल</h2><div class="links" id="links"><a href="/tools/pdf-compress/?lang=hi">🗜️ PDF छोटी करें<small>फ़ॉर्म की KB लिमिट के लिए</small></a><a href="/tools/pdf-merge/?lang=hi">🔗 PDF जोड़ें / अलग करें<small>कई PDF एक, पेज निकालें</small></a><a href="/tools/jpg-to-pdf/?lang=hi">🗂️ JPG से PDF<small>फ़ोटो → एक PDF</small></a><a href="/tools/image-compress/?lang=hi">📸 फ़ोटो का KB कम<small>20 / 50 / 100 KB</small></a><a href="/tools/doc-scanner/?lang=hi">📷 डॉक्यूमेंट स्कैनर<small>काग़ज़ की फ़ोटो → PDF</small></a><a href="/kaise-karein/pdf-size-kam-kaise-kare/">📖 PDF का साइज़ कैसे कम करें<small>आसान गाइड</small></a></div></section>
+  <section class="info"><h2 data-t="aboutH">यह टूल क्या करता है?</h2><div id="aboutText"><p>कई बार PDF नहीं, <b>फ़ोटो (JPG)</b> चाहिए होती है — जैसे फ़ॉर्म में "इमेज अपलोड करें" लिखा हो, WhatsApp स्टेटस लगाना हो, या रिज़ल्ट का एक पेज फ़ोटो की तरह भेजना हो। यह टूल PDF के हर पेज को अलग JPG या PNG फ़ोटो बना देता है।</p><p>आप क्वालिटी चुन सकते हैं: प्रिंट के लिए हाई, WhatsApp और ज़्यादातर फ़ॉर्म के लिए नॉर्मल, और बहुत छोटी फ़ाइल के लिए छोटी। JPG के लिए KB लिमिट भी दे सकते हैं — टूल हर फ़ोटो को उस लिमिट के अंदर लाता है। सब काम आपके फ़ोन के ब्राउज़र में होता है — न अकाउंट, न ऐप, न वॉटरमार्क।</p></div></section>
+  <section class="info"><h2 data-t="whenH">कब काम आता है?</h2><ul id="whenList"><li>फ़ॉर्म "JPG/JPEG में अपलोड करें" माँगे और आपके पास सिर्फ़ PDF हो — जैसे मार्कशीट, सर्टिफ़िकेट या आधार।</li><li>रिज़ल्ट, एडमिट कार्ड या बिल का एक पेज WhatsApp पर फ़ोटो की तरह भेजना।</li><li>PDF की कोई स्लाइड या पेज प्रेज़ेंटेशन, Word फ़ाइल या सोशल मीडिया पोस्ट में लगाना।</li><li>ई-बुक या नोट्स का पेज फ़ोन की गैलरी में रखना, ताकि बिना PDF ऐप के देख सकें।</li></ul></section>
+  <section class="info"><h2 data-t="howH">कैसे करें</h2><ol id="howList"><li><b>PDF चुनें</b> दबाएँ और फ़ाइल चुनें।</li><li>फ़ॉर्मेट (JPG या PNG) और क्वालिटी चुनें। फ़ॉर्म के लिए KB लिमिट हो तो लिखें, जैसे 200।</li><li>जो पेज चाहिए उन पर टैप करें — या <b>सब चुनें</b>।</li><li><b>फ़ोटो बनाएँ</b> दबाएँ। हर फ़ोटो के नीचे <b>डाउनलोड</b> है, या <b>सब एक ZIP में</b> लें।</li></ol></section>
+  <section class="info"><h2 data-t="tipsH">काम की बातें</h2><ul id="tipList"><li>छोटे अक्षर वाले दस्तावेज़ (जैसे बैंक स्टेटमेंट) के लिए <b>हाई (300 DPI)</b> चुनें, ताकि टेक्स्ट साफ़ पढ़ा जाए।</li><li>WhatsApp पर भेजना हो तो <b>नॉर्मल</b> काफ़ी है — WhatsApp वैसे भी फ़ोटो को छोटा कर देता है।</li><li>फ़ॉर्म की लिमिट 50 KB जैसी बहुत कम हो तो क्वालिटी <b>छोटी</b> करें और KB लिमिट भी लिखें।</li><li>टेक्स्ट या डायग्राम वाले पेज के लिए PNG ज़्यादा साफ़ होता है, पर फ़ाइल बड़ी बनती है।</li></ul></section>
+  <section class="info"><h2 data-t="probH">आम दिक़्क़तें और उनका हल</h2><ul id="probList"><li><b>पासवर्ड माँगा:</b> PDF पर ताला है। पासवर्ड डालें — वह सिर्फ़ आपके फ़ोन में रहता है। पासवर्ड नहीं पता तो PDF भेजने वाले से पूछें।</li><li><b>फ़ोटो धुंधली है:</b> क्वालिटी हाई करें, या KB लिमिट बढ़ाएँ।</li><li><b>बहुत बड़ी PDF पर फ़ोन धीमा:</b> पहले कम पेज चुनें, या PDF को "PDF जोड़ें / अलग करें" टूल से छोटा करें।</li><li><b>डाउनलोड के बाद फ़ोटो नहीं मिली:</b> फ़ोन के Downloads फ़ोल्डर या Files ऐप में देखें। शेयर से सीधे WhatsApp या गैलरी में भी भेज सकते हैं।</li></ul></section>
+  <section class="info"><h2 data-t="faqH">अक्सर पूछे जाने वाले सवाल</h2><div id="faqList"><details class="faq"><summary>क्या मेरी PDF कहीं अपलोड होती है?</summary><p>नहीं। पेज आपके अपने फ़ोन या कंप्यूटर के ब्राउज़र में ही फ़ोटो बनते हैं। कुछ भी सर्वर पर नहीं जाता।</p></details><details class="faq"><summary>PDF का सिर्फ़ एक पेज JPG कैसे बनाएँ?</summary><p>PDF चुनें, "कोई नहीं" दबाएँ, फिर सिर्फ़ उस पेज पर टैप करें और "फ़ोटो बनाएँ" दबाएँ। सिर्फ़ वही पेज JPG बनेगा।</p></details><details class="faq"><summary>कौन-सी क्वालिटी चुनें?</summary><p>प्रिंट या छोटे टेक्स्ट के लिए हाई (300 DPI), WhatsApp और ज़्यादातर फ़ॉर्म के लिए नॉर्मल (150 DPI), बहुत छोटी फ़ाइल के लिए छोटी (100 DPI)। JPG के लिए KB लिमिट भी दे सकते हैं।</p></details><details class="faq"><summary>पासवर्ड वाली PDF का JPG बन सकता है?</summary><p>हाँ, अगर पासवर्ड पता है। एक बॉक्स पासवर्ड माँगेगा; पासवर्ड आपके फ़ोन में ही रहता है।</p></details><details class="faq"><summary>JPG या PNG — कौन-सा अच्छा है?</summary><p>JPG छोटा होता है और लगभग हर फ़ॉर्म लेता है। PNG में टेक्स्ट बिल्कुल साफ़ रहता है पर फ़ाइल बड़ी होती है — टेक्स्ट या डायग्राम के लिए ठीक है।</p></details></div></section>
+  <section class="info"><h2 data-t="privH">आपकी PDF, आपके पास</h2><p data-t="privText">यह टूल बिना किसी सर्वर के आपके फ़ोन/ब्राउज़र में चलता है। आपकी PDF और बनाई गई फ़ोटो कहीं अपलोड नहीं होतीं, कहीं सेव नहीं होतीं, और हम उन्हें देख भी नहीं सकते। पेज बंद करते ही सब मिट जाता है।</p></section>
+  <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer">फ़्री टूल · कुछ भी अपलोड नहीं होता</span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/contact/">Contact</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy Policy</a> · <a href="https://nextgrade.in/terms/">Terms</a></footer>
+</div>
+
+<script>
+'use strict';
+const T = {
+  hinglish: {
+    brandSub: 'Free · PDF phone se bahar nahi jaati', title: 'PDF se JPG — har page ki photo banao, free',
+    sub: 'PDF ke pages ko JPG ya PNG photo mein badlo. Quality chuno, form ke liye KB limit do, ek page ya saare pages ek ZIP mein download karo.',
+    privacy: 'Aapki PDF kahin upload nahi hoti. Saara kaam aapke phone/browser mein hota hai.',
+    pickTitle: 'PDF chuno', pickHint: 'Har page ki chhoti photo dikhegi. Jo pages chahiye unhe chuno.', pickBtn: '📄 PDF chuno', change: '🔄 Doosri PDF',
+    pwHint: '🔑 Is PDF par password hai. Password daalo — woh sirf aapke phone mein rehta hai.', pwBtn: 'Kholo', pwBad: 'Password galat hai. Dobara likho.',
+    fmtL: 'Format:', qL: 'Quality:', qHigh: 'High (300 DPI, print)', qNorm: 'Normal (150 DPI)', qSmall: 'Chhoti (100 DPI)',
+    kbL: 'Har photo max KB:', kbHint: '(khaali chhodo = koi limit nahi; sirf JPG)',
+    selAll: '☑️ Sab chuno', selNone: '⬜ Koi nahi', selInfo: (k, n) => `${n} mein se ${k} page chune`, tapHint: 'Page par tap karke chuno ya hatao.',
+    makeBtn: (k) => `🖼️ ${k} page ki photo banao`, prog: (i, n) => `Page ${i} / ${n}…`, noSel: 'Pehle kam se kam ek page chuno.',
+    resH: '✅ Photos taiyaar', resInfo: (n, s) => `${n} photo · kul ${s}`, zipBtn: '📦 Sab ek ZIP mein', share: '📲 Share', dlOne: '⬇️ Download', pageN: (i) => `Page ${i}`,
+    pagesN: (n) => `${n} page`, reading: 'Khul rahi hai…', working: 'Ban rahi hai…',
+    notPdf: 'Yahan ek PDF file chuno.', badPdf: 'Yeh PDF khul nahi payi. Ho sakta hai file poori download na hui ho.', libFail: 'Tool load nahi hua. Internet chalu karke page dobara kholo.', bigPage: 'Yeh page bahut bada hai, isliye photo thodi chhoti banai gayi.',
+    saved: '✅ Phone mein save ho gaya', zipMade: '✅ ZIP ban gayi',
+    moreH: 'PDF aur photo ke aur tools', lCompress: ['🗜️ PDF chhoti karo', 'Form ki KB limit ke liye'], lMerge: ['🔗 PDF jodo / alag karo', 'Kai PDF ek, page nikaalo'], lJpg: ['🗂️ JPG se PDF', 'Photos → ek PDF'], lImg: ['📸 Photo ka KB kam', '20 / 50 / 100 KB'], lScan: ['📷 Document Scanner', 'Kaagaz ki photo → PDF'], lGuide: ['📖 PDF ka size kaise kam karein', 'Aasaan guide'],
+    aboutH: 'Yeh tool kya karta hai?',
+    about: ['Kai baar PDF nahi, <b>photo (JPG)</b> chahiye hoti hai — jaise form mein "image upload karein" likha ho, WhatsApp status lagana ho, ya result ka ek page photo ki tarah bhejna ho. Yeh tool PDF ke har page ko alag JPG ya PNG photo bana deta hai.', 'Aap quality chun sakte ho: print ke liye High, WhatsApp aur zyadatar form ke liye Normal, aur bahut chhoti file ke liye Chhoti. JPG ke liye KB limit bhi de sakte ho — tool har photo ko us limit ke andar laata hai. Sab kaam aapke phone ke browser mein hota hai — na account, na app, na watermark.'],
+    whenH: 'Kab kaam aata hai?',
+    when: ['Form "JPG/JPEG mein upload karein" maange aur aapke paas sirf PDF ho — jaise marksheet, certificate ya Aadhaar.', 'Result, admit card ya bill ka ek page WhatsApp par photo ki tarah bhejna.', 'PDF ki koi slide ya page presentation, Word file ya social media post mein lagana.', 'Ebook ya notes ka page phone ki gallery mein rakhna, taaki bina PDF app ke dekh sako.'],
+    howH: 'Kaise karein',
+    how: ['<b>PDF chuno</b> dabao aur file chuno.', 'Format (JPG ya PNG) aur quality chuno. Form ke liye KB limit ho to likho, jaise 200.', 'Jo pages chahiye unpar tap karo — ya <b>Sab chuno</b>.', '<b>Photo banao</b> dabao. Har photo ke neeche <b>Download</b> hai, ya <b>Sab ek ZIP mein</b> lo.'],
+    tipsH: 'Kaam ki baatein',
+    tips: ['Chhote akshar wale document (jaise bank statement) ke liye <b>High (300 DPI)</b> chuno, taaki text saaf padha jaaye.', 'WhatsApp par bhejna ho to <b>Normal</b> kaafi hai — WhatsApp waise bhi photo ko chhota kar deta hai.', 'Form ki limit 50 KB jaisi bahut kam ho to quality <b>Chhoti</b> karo aur KB limit bhi likho.', 'Text ya diagram wale page ke liye PNG zyada saaf hota hai, par file badi banti hai.'],
+    probH: 'Aam dikkatein aur unka hal',
+    probs: ['<b>Password maanga:</b> PDF par taala hai. Password daalo — woh sirf aapke phone mein rehta hai. Password nahi pata to PDF bhejne wale se poochho.', '<b>Photo dhundhli hai:</b> quality High karo, ya KB limit badhao.', '<b>Bahut badi PDF par phone dheema:</b> pehle kam pages chuno, ya PDF ko "PDF jodo / alag karo" tool se chhota karo.', '<b>Download ke baad photo nahi mili:</b> phone ke Downloads folder ya Files app mein dekho. Share se seedhe WhatsApp ya Gallery mein bhi bhej sakte ho.'],
+    faqH: 'Aksar pooche jaane wale sawaal',
+    faq: [['Kya meri PDF kahin upload hoti hai?', 'Nahi. Pages aapke apne phone ya computer ke browser mein hi photo bante hain. Kuch bhi server par nahi jaata.'], ['PDF ka sirf ek page JPG kaise banayein?', 'PDF chuno, "Koi nahi" dabao, phir sirf us page par tap karo aur "Photo banao" dabao. Sirf wahi page JPG banega.'], ['Kaun si quality chunein?', 'Print ya chhote text ke liye High (300 DPI), WhatsApp aur zyadatar form ke liye Normal (150 DPI), bahut chhoti file ke liye Chhoti (100 DPI). JPG ke liye KB limit bhi de sakte ho.'], ['Password wali PDF ka JPG ban sakta hai?', 'Haan, agar password pata hai. Ek box password maangega; password aapke phone mein hi rehta hai.'], ['JPG ya PNG — kaun sa achha hai?', 'JPG chhota hota hai aur lagbhag har form leta hai. PNG mein text bilkul saaf rehta hai par file badi hoti hai — text ya diagram ke liye theek hai.']],
+    privH: 'Aapki PDF, aapke paas', privText: 'Yeh tool bina kisi server ke aapke phone/browser mein chalta hai. Aapki PDF aur banayi gayi photos kahin upload nahi hoti, kahin save nahi hoti, aur hum unhe dekh bhi nahi sakte. Page band karte hi sab mit jaata hai.',
+    footer: 'Free tool · kuch bhi upload nahi hota',
+  },
+  hi: {
+    brandSub: 'फ़्री · PDF फ़ोन से बाहर नहीं जाती', title: 'PDF से JPG — हर पेज की फ़ोटो बनाएँ, फ़्री',
+    sub: 'PDF के पेज को JPG या PNG फ़ोटो में बदलें। क्वालिटी चुनें, फ़ॉर्म के लिए KB लिमिट दें, एक पेज या सारे पेज एक ZIP में डाउनलोड करें।',
+    privacy: 'आपकी PDF कहीं अपलोड नहीं होती। सारा काम आपके फ़ोन/ब्राउज़र में होता है।',
+    pickTitle: 'PDF चुनें', pickHint: 'हर पेज की छोटी फ़ोटो दिखेगी। जो पेज चाहिए उन्हें चुनें।', pickBtn: '📄 PDF चुनें', change: '🔄 दूसरी PDF',
+    pwHint: '🔑 इस PDF पर पासवर्ड है। पासवर्ड डालें — वह सिर्फ़ आपके फ़ोन में रहता है।', pwBtn: 'खोलें', pwBad: 'पासवर्ड ग़लत है। दोबारा लिखें।',
+    fmtL: 'फ़ॉर्मेट:', qL: 'क्वालिटी:', qHigh: 'हाई (300 DPI, प्रिंट)', qNorm: 'नॉर्मल (150 DPI)', qSmall: 'छोटी (100 DPI)',
+    kbL: 'हर फ़ोटो अधिकतम KB:', kbHint: '(ख़ाली छोड़ें = कोई लिमिट नहीं; सिर्फ़ JPG)',
+    selAll: '☑️ सब चुनें', selNone: '⬜ कोई नहीं', selInfo: (k, n) => `${n} में से ${k} पेज चुने`, tapHint: 'पेज पर टैप करके चुनें या हटाएँ।',
+    makeBtn: (k) => `🖼️ ${k} पेज की फ़ोटो बनाएँ`, prog: (i, n) => `पेज ${i} / ${n}…`, noSel: 'पहले कम से कम एक पेज चुनें।',
+    resH: '✅ फ़ोटो तैयार', resInfo: (n, s) => `${n} फ़ोटो · कुल ${s}`, zipBtn: '📦 सब एक ZIP में', share: '📲 शेयर', dlOne: '⬇️ डाउनलोड', pageN: (i) => `पेज ${i}`,
+    pagesN: (n) => `${n} पेज`, reading: 'खुल रही है…', working: 'बन रही है…',
+    notPdf: 'यहाँ एक PDF फ़ाइल चुनें।', badPdf: 'यह PDF खुल नहीं पाई। हो सकता है फ़ाइल पूरी डाउनलोड न हुई हो।', libFail: 'टूल लोड नहीं हुआ। इंटरनेट चालू करके पेज दोबारा खोलें।', bigPage: 'यह पेज बहुत बड़ा है, इसलिए फ़ोटो थोड़ी छोटी बनाई गई।',
+    saved: '✅ फ़ोन में सेव हो गया', zipMade: '✅ ZIP बन गई',
+    moreH: 'PDF और फ़ोटो के और टूल', lCompress: ['🗜️ PDF छोटी करें', 'फ़ॉर्म की KB लिमिट के लिए'], lMerge: ['🔗 PDF जोड़ें / अलग करें', 'कई PDF एक, पेज निकालें'], lJpg: ['🗂️ JPG से PDF', 'फ़ोटो → एक PDF'], lImg: ['📸 फ़ोटो का KB कम', '20 / 50 / 100 KB'], lScan: ['📷 डॉक्यूमेंट स्कैनर', 'काग़ज़ की फ़ोटो → PDF'], lGuide: ['📖 PDF का साइज़ कैसे कम करें', 'आसान गाइड'],
+    aboutH: 'यह टूल क्या करता है?',
+    about: ['कई बार PDF नहीं, <b>फ़ोटो (JPG)</b> चाहिए होती है — जैसे फ़ॉर्म में "इमेज अपलोड करें" लिखा हो, WhatsApp स्टेटस लगाना हो, या रिज़ल्ट का एक पेज फ़ोटो की तरह भेजना हो। यह टूल PDF के हर पेज को अलग JPG या PNG फ़ोटो बना देता है।', 'आप क्वालिटी चुन सकते हैं: प्रिंट के लिए हाई, WhatsApp और ज़्यादातर फ़ॉर्म के लिए नॉर्मल, और बहुत छोटी फ़ाइल के लिए छोटी। JPG के लिए KB लिमिट भी दे सकते हैं — टूल हर फ़ोटो को उस लिमिट के अंदर लाता है। सब काम आपके फ़ोन के ब्राउज़र में होता है — न अकाउंट, न ऐप, न वॉटरमार्क।'],
+    whenH: 'कब काम आता है?',
+    when: ['फ़ॉर्म "JPG/JPEG में अपलोड करें" माँगे और आपके पास सिर्फ़ PDF हो — जैसे मार्कशीट, सर्टिफ़िकेट या आधार।', 'रिज़ल्ट, एडमिट कार्ड या बिल का एक पेज WhatsApp पर फ़ोटो की तरह भेजना।', 'PDF की कोई स्लाइड या पेज प्रेज़ेंटेशन, Word फ़ाइल या सोशल मीडिया पोस्ट में लगाना।', 'ई-बुक या नोट्स का पेज फ़ोन की गैलरी में रखना, ताकि बिना PDF ऐप के देख सकें।'],
+    howH: 'कैसे करें',
+    how: ['<b>PDF चुनें</b> दबाएँ और फ़ाइल चुनें।', 'फ़ॉर्मेट (JPG या PNG) और क्वालिटी चुनें। फ़ॉर्म के लिए KB लिमिट हो तो लिखें, जैसे 200।', 'जो पेज चाहिए उन पर टैप करें — या <b>सब चुनें</b>।', '<b>फ़ोटो बनाएँ</b> दबाएँ। हर फ़ोटो के नीचे <b>डाउनलोड</b> है, या <b>सब एक ZIP में</b> लें।'],
+    tipsH: 'काम की बातें',
+    tips: ['छोटे अक्षर वाले दस्तावेज़ (जैसे बैंक स्टेटमेंट) के लिए <b>हाई (300 DPI)</b> चुनें, ताकि टेक्स्ट साफ़ पढ़ा जाए।', 'WhatsApp पर भेजना हो तो <b>नॉर्मल</b> काफ़ी है — WhatsApp वैसे भी फ़ोटो को छोटा कर देता है।', 'फ़ॉर्म की लिमिट 50 KB जैसी बहुत कम हो तो क्वालिटी <b>छोटी</b> करें और KB लिमिट भी लिखें।', 'टेक्स्ट या डायग्राम वाले पेज के लिए PNG ज़्यादा साफ़ होता है, पर फ़ाइल बड़ी बनती है।'],
+    probH: 'आम दिक़्क़तें और उनका हल',
+    probs: ['<b>पासवर्ड माँगा:</b> PDF पर ताला है। पासवर्ड डालें — वह सिर्फ़ आपके फ़ोन में रहता है। पासवर्ड नहीं पता तो PDF भेजने वाले से पूछें।', '<b>फ़ोटो धुंधली है:</b> क्वालिटी हाई करें, या KB लिमिट बढ़ाएँ।', '<b>बहुत बड़ी PDF पर फ़ोन धीमा:</b> पहले कम पेज चुनें, या PDF को "PDF जोड़ें / अलग करें" टूल से छोटा करें।', '<b>डाउनलोड के बाद फ़ोटो नहीं मिली:</b> फ़ोन के Downloads फ़ोल्डर या Files ऐप में देखें। शेयर से सीधे WhatsApp या गैलरी में भी भेज सकते हैं।'],
+    faqH: 'अक्सर पूछे जाने वाले सवाल',
+    faq: [['क्या मेरी PDF कहीं अपलोड होती है?', 'नहीं। पेज आपके अपने फ़ोन या कंप्यूटर के ब्राउज़र में ही फ़ोटो बनते हैं। कुछ भी सर्वर पर नहीं जाता।'], ['PDF का सिर्फ़ एक पेज JPG कैसे बनाएँ?', 'PDF चुनें, "कोई नहीं" दबाएँ, फिर सिर्फ़ उस पेज पर टैप करें और "फ़ोटो बनाएँ" दबाएँ। सिर्फ़ वही पेज JPG बनेगा।'], ['कौन-सी क्वालिटी चुनें?', 'प्रिंट या छोटे टेक्स्ट के लिए हाई (300 DPI), WhatsApp और ज़्यादातर फ़ॉर्म के लिए नॉर्मल (150 DPI), बहुत छोटी फ़ाइल के लिए छोटी (100 DPI)। JPG के लिए KB लिमिट भी दे सकते हैं।'], ['पासवर्ड वाली PDF का JPG बन सकता है?', 'हाँ, अगर पासवर्ड पता है। एक बॉक्स पासवर्ड माँगेगा; पासवर्ड आपके फ़ोन में ही रहता है।'], ['JPG या PNG — कौन-सा अच्छा है?', 'JPG छोटा होता है और लगभग हर फ़ॉर्म लेता है। PNG में टेक्स्ट बिल्कुल साफ़ रहता है पर फ़ाइल बड़ी होती है — टेक्स्ट या डायग्राम के लिए ठीक है।']],
+    privH: 'आपकी PDF, आपके पास', privText: 'यह टूल बिना किसी सर्वर के आपके फ़ोन/ब्राउज़र में चलता है। आपकी PDF और बनाई गई फ़ोटो कहीं अपलोड नहीं होतीं, कहीं सेव नहीं होतीं, और हम उन्हें देख भी नहीं सकते। पेज बंद करते ही सब मिट जाता है।',
+    footer: 'फ़्री टूल · कुछ भी अपलोड नहीं होता',
+  },
+  en: {
+    brandSub: 'Free · your PDF never leaves the phone', title: 'PDF to JPG — turn every page into a photo, free',
+    sub: 'Convert PDF pages to JPG or PNG images. Choose the quality, set a KB limit for forms, and download one page or every page in one ZIP.',
+    privacy: 'Your PDF is not uploaded anywhere. Everything happens in your own phone/browser.',
+    pickTitle: 'Choose a PDF', pickHint: 'You will see a small picture of every page. Pick the pages you need.', pickBtn: '📄 Choose PDF', change: '🔄 Another PDF',
+    pwHint: '🔑 This PDF has a password. Enter it — it stays on your phone.', pwBtn: 'Open', pwBad: 'Wrong password. Try again.',
+    fmtL: 'Format:', qL: 'Quality:', qHigh: 'High (300 DPI, print)', qNorm: 'Normal (150 DPI)', qSmall: 'Small (100 DPI)',
+    kbL: 'Max KB per image:', kbHint: '(leave empty = no limit; JPG only)',
+    selAll: '☑️ All', selNone: '⬜ None', selInfo: (k, n) => `${k} of ${n} pages chosen`, tapHint: 'Tap a page to choose or remove it.',
+    makeBtn: (k) => `🖼️ Make images of ${k} page${k === 1 ? '' : 's'}`, prog: (i, n) => `Page ${i} / ${n}…`, noSel: 'Choose at least one page first.',
+    resH: '✅ Images ready', resInfo: (n, s) => `${n} image${n === 1 ? '' : 's'} · ${s} in all`, zipBtn: '📦 All in one ZIP', share: '📲 Share', dlOne: '⬇️ Download', pageN: (i) => `Page ${i}`,
+    pagesN: (n) => `${n} page${n === 1 ? '' : 's'}`, reading: 'Opening…', working: 'Working…',
+    notPdf: 'Please choose a PDF file here.', badPdf: 'This PDF could not be opened. The file may not have downloaded fully.', libFail: 'The tool did not load. Turn on the internet and open the page again.', bigPage: 'This page is very large, so the image was made a little smaller.',
+    saved: '✅ Saved on your phone', zipMade: '✅ ZIP ready',
+    moreH: 'More PDF and photo tools', lCompress: ['🗜️ Compress PDF', 'For a form\'s KB limit'], lMerge: ['🔗 Merge / split PDF', 'Join PDFs, take out pages'], lJpg: ['🗂️ JPG to PDF', 'Photos → one PDF'], lImg: ['📸 Reduce photo KB', '20 / 50 / 100 KB'], lScan: ['📷 Document scanner', 'Paper photo → PDF'], lGuide: ['📖 How to reduce PDF size', 'Easy guide'],
+    aboutH: 'What does this tool do?',
+    about: ['Sometimes you need a <b>photo (JPG)</b>, not a PDF — a form says "upload an image", you want a WhatsApp status, or you want to send one page of a result as a picture. This tool turns every page of a PDF into a separate JPG or PNG image.', 'You choose the quality: High for printing, Normal for WhatsApp and most forms, Small for a tiny file. For JPG you can also set a KB limit and the tool brings every image under it. It all happens in your phone\'s browser — no account, no app, no watermark.'],
+    whenH: 'When is it useful?',
+    when: ['A form asks for "JPG/JPEG upload" and you only have a PDF — a marksheet, certificate or Aadhaar.', 'Sending one page of a result, admit card or bill on WhatsApp as a photo.', 'Putting a slide or page from a PDF into a presentation, Word file or social media post.', 'Keeping a page of an ebook or notes in your phone gallery, to see it without a PDF app.'],
+    howH: 'How to do it',
+    how: ['Tap <b>Choose PDF</b> and pick the file.', 'Pick the format (JPG or PNG) and the quality. If the form has a KB limit, type it, e.g. 200.', 'Tap the pages you need — or <b>All</b>.', 'Tap <b>Make images</b>. Each image has its own <b>Download</b> button, or take <b>All in one ZIP</b>.'],
+    tipsH: 'Good to know',
+    tips: ['For documents with small text (like a bank statement) choose <b>High (300 DPI)</b> so the text stays readable.', 'For WhatsApp, <b>Normal</b> is enough — WhatsApp shrinks photos anyway.', 'If the form limit is very low, like 50 KB, choose <b>Small</b> quality and type the KB limit too.', 'PNG is sharper for text or diagrams, but the file is bigger.'],
+    probH: 'Common problems and fixes',
+    probs: ['<b>Asked for a password:</b> the PDF is locked. Enter the password — it stays on your phone. If you do not know it, ask whoever sent the PDF.', '<b>The image is blurry:</b> choose High quality, or raise the KB limit.', '<b>The phone is slow on a huge PDF:</b> choose fewer pages first, or make the PDF smaller with the "Merge / split PDF" tool.', '<b>Cannot find the image after download:</b> look in the Downloads folder or the Files app. You can also use Share to send it straight to WhatsApp or the gallery.'],
+    faqH: 'Frequently asked questions',
+    faq: [['Does my PDF get uploaded anywhere?', 'No. The pages are turned into images inside your own phone or computer browser. Nothing is sent to a server.'], ['How do I convert only one page of a PDF to JPG?', 'Choose the PDF, tap "None", then tap just the page you want and press "Make images". Only that page becomes a JPG.'], ['Which quality should I choose?', 'High (300 DPI) for printing or reading small text, Normal (150 DPI) for WhatsApp and most forms, Small (100 DPI) when the file must be tiny. You can also type a KB limit for JPG.'], ['Can I convert a password-protected PDF?', 'Yes, if you know the password. A box appears asking for it; the password stays on your device.'], ['JPG or PNG — which is better?', 'JPG is smaller and is accepted by almost every form. PNG keeps text perfectly sharp but the file is bigger — use it for screenshots of text or diagrams.']],
+    privH: 'Your PDF stays with you', privText: 'This tool runs in your phone/browser with no server. Your PDF and the images are not uploaded or saved anywhere, and we cannot see them. Close the page and everything is gone.',
+    footer: 'Free tool · nothing is uploaded',
+  },
+  bn: {
+    brandSub: 'ফ্রি · PDF ফোনের বাইরে যায় না', title: 'PDF থেকে JPG — প্রতিটি পাতার ছবি বানাও, ফ্রি',
+    sub: 'PDF-এর পাতাকে JPG বা PNG ছবিতে বদলাও। কোয়ালিটি বাছো, ফর্মের জন্য KB সীমা দাও, একটা পাতা বা সব পাতা একটা ZIP-এ ডাউনলোড করো।',
+    privacy: 'তোমার PDF কোথাও আপলোড হয় না। সব কাজ তোমার ফোন/ব্রাউজারেই হয়।',
+    pickTitle: 'PDF বাছো', pickHint: 'প্রতিটি পাতার ছোট ছবি দেখাবে। যে পাতাগুলো লাগবে সেগুলো বাছো।', pickBtn: '📄 PDF বাছো', change: '🔄 অন্য PDF',
+    pwHint: '🔑 এই PDF-এ পাসওয়ার্ড আছে। পাসওয়ার্ড দাও — সেটা শুধু তোমার ফোনেই থাকে।', pwBtn: 'খোলো', pwBad: 'পাসওয়ার্ড ভুল। আবার লেখো।',
+    fmtL: 'ফরম্যাট:', qL: 'কোয়ালিটি:', qHigh: 'হাই (300 DPI, প্রিন্ট)', qNorm: 'নর্মাল (150 DPI)', qSmall: 'ছোট (100 DPI)',
+    kbL: 'প্রতি ছবি সর্বোচ্চ KB:', kbHint: '(খালি রাখলে কোনো সীমা নেই; শুধু JPG)',
+    selAll: '☑️ সব', selNone: '⬜ কোনোটাই না', selInfo: (k, n) => `${n}টির মধ্যে ${k}টি পাতা বাছা হয়েছে`, tapHint: 'পাতায় ট্যাপ করে বাছো বা সরাও।',
+    makeBtn: (k) => `🖼️ ${k}টি পাতার ছবি বানাও`, prog: (i, n) => `পাতা ${i} / ${n}…`, noSel: 'আগে অন্তত একটা পাতা বাছো।',
+    resH: '✅ ছবি তৈরি', resInfo: (n, s) => `${n}টি ছবি · মোট ${s}`, zipBtn: '📦 সব একটা ZIP-এ', share: '📲 শেয়ার', dlOne: '⬇️ ডাউনলোড', pageN: (i) => `পাতা ${i}`,
+    pagesN: (n) => `${n} পাতা`, reading: 'খুলছে…', working: 'তৈরি হচ্ছে…',
+    notPdf: 'এখানে একটা PDF ফাইল বাছো।', badPdf: 'এই PDF খোলা গেল না। হয়তো ফাইলটা পুরো ডাউনলোড হয়নি।', libFail: 'টুল লোড হয়নি। ইন্টারনেট চালু করে পাতাটা আবার খোলো।', bigPage: 'পাতাটা খুব বড়, তাই ছবি একটু ছোট করা হয়েছে।',
+    saved: '✅ ফোনে সেভ হয়েছে', zipMade: '✅ ZIP তৈরি',
+    moreH: 'PDF আর ছবির আরও টুল', lCompress: ['🗜️ PDF ছোট করো', 'ফর্মের KB সীমার জন্য'], lMerge: ['🔗 PDF জোড়া / আলাদা', 'অনেক PDF এক, পাতা বের করো'], lJpg: ['🗂️ JPG থেকে PDF', 'ছবি → একটা PDF'], lImg: ['📸 ছবির KB কমাও', '20 / 50 / 100 KB'], lScan: ['📷 ডকুমেন্ট স্ক্যানার', 'কাগজের ছবি → PDF'], lGuide: ['📖 PDF-এর সাইজ কীভাবে কমাবেন', 'সহজ গাইড'],
+    aboutH: 'এই টুল কী করে?',
+    about: ['অনেক সময় PDF নয়, <b>ছবি (JPG)</b> লাগে — ফর্মে লেখা থাকে "ছবি আপলোড করুন", WhatsApp স্ট্যাটাস দিতে হয়, বা রেজাল্টের একটা পাতা ছবির মতো পাঠাতে হয়। এই টুল PDF-এর প্রতিটি পাতাকে আলাদা JPG বা PNG ছবি বানিয়ে দেয়।', 'কোয়ালিটি বাছতে পারো: প্রিন্টের জন্য হাই, WhatsApp আর বেশিরভাগ ফর্মের জন্য নর্মাল, খুব ছোট ফাইলের জন্য ছোট। JPG-র জন্য KB সীমাও দিতে পারো — টুল প্রতিটি ছবিকে সেই সীমার মধ্যে আনে। সব কাজ তোমার ফোনের ব্রাউজারে হয় — না অ্যাকাউন্ট, না অ্যাপ, না ওয়াটারমার্ক।'],
+    whenH: 'কখন কাজে লাগে?',
+    when: ['ফর্ম "JPG/JPEG আপলোড করুন" চায় অথচ তোমার কাছে শুধু PDF — যেমন মার্কশিট, সার্টিফিকেট বা আধার।', 'রেজাল্ট, অ্যাডমিট কার্ড বা বিলের একটা পাতা WhatsApp-এ ছবির মতো পাঠানো।', 'PDF-এর কোনো স্লাইড বা পাতা প্রেজেন্টেশন, Word ফাইল বা সোশ্যাল মিডিয়া পোস্টে লাগানো।', 'ই-বুক বা নোটসের পাতা ফোনের গ্যালারিতে রাখা, যাতে PDF অ্যাপ ছাড়াই দেখা যায়।'],
+    howH: 'কীভাবে করবে',
+    how: ['<b>PDF বাছো</b> টিপে ফাইল বাছো।', 'ফরম্যাট (JPG বা PNG) আর কোয়ালিটি বাছো। ফর্মে KB সীমা থাকলে লেখো, যেমন 200।', 'যে পাতাগুলো লাগবে সেগুলোয় ট্যাপ করো — বা <b>সব</b>।', '<b>ছবি বানাও</b> টেপো। প্রতিটি ছবির নিচে <b>ডাউনলোড</b> আছে, বা <b>সব একটা ZIP-এ</b> নাও।'],
+    tipsH: 'কাজের কথা',
+    tips: ['ছোট লেখার নথির (যেমন ব্যাংক স্টেটমেন্ট) জন্য <b>হাই (300 DPI)</b> বাছো, যাতে লেখা পরিষ্কার পড়া যায়।', 'WhatsApp-এ পাঠাতে <b>নর্মাল</b>-ই যথেষ্ট — WhatsApp এমনিতেই ছবি ছোট করে দেয়।', 'ফর্মের সীমা 50 KB-র মতো খুব কম হলে কোয়ালিটি <b>ছোট</b> করো আর KB সীমাও লেখো।', 'লেখা বা ডায়াগ্রামের পাতার জন্য PNG বেশি পরিষ্কার, তবে ফাইল বড় হয়।'],
+    probH: 'সাধারণ সমস্যা আর সমাধান',
+    probs: ['<b>পাসওয়ার্ড চাইছে:</b> PDF-এ তালা আছে। পাসওয়ার্ড দাও — সেটা শুধু তোমার ফোনেই থাকে। না জানলে যে PDF পাঠিয়েছে তাকে জিজ্ঞেস করো।', '<b>ছবি ঝাপসা:</b> কোয়ালিটি হাই করো, বা KB সীমা বাড়াও।', '<b>খুব বড় PDF-এ ফোন ধীর:</b> আগে কম পাতা বাছো, বা "PDF জোড়া / আলাদা" টুলে PDF ছোট করো।', '<b>ডাউনলোডের পর ছবি পাওয়া যাচ্ছে না:</b> ফোনের Downloads ফোল্ডার বা Files অ্যাপে দেখো। শেয়ার দিয়ে সোজা WhatsApp বা গ্যালারিতেও পাঠাতে পারো।'],
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন',
+    faq: [['আমার PDF কি কোথাও আপলোড হয়?', 'না। পাতাগুলো তোমার নিজের ফোন বা কম্পিউটারের ব্রাউজারেই ছবি হয়। কিছুই সার্ভারে যায় না।'], ['PDF-এর শুধু একটা পাতা JPG কীভাবে করব?', 'PDF বাছো, "কোনোটাই না" টেপো, তারপর শুধু সেই পাতায় ট্যাপ করে "ছবি বানাও" টেপো। শুধু সেই পাতাই JPG হবে।'], ['কোন কোয়ালিটি বাছব?', 'প্রিন্ট বা ছোট লেখার জন্য হাই (300 DPI), WhatsApp আর বেশিরভাগ ফর্মের জন্য নর্মাল (150 DPI), খুব ছোট ফাইলের জন্য ছোট (100 DPI)। JPG-র জন্য KB সীমাও দিতে পারো।'], ['পাসওয়ার্ড দেওয়া PDF-এর JPG হয়?', 'হ্যাঁ, পাসওয়ার্ড জানা থাকলে। একটা বাক্স পাসওয়ার্ড চাইবে; পাসওয়ার্ড তোমার ফোনেই থাকে।'], ['JPG না PNG — কোনটা ভালো?', 'JPG ছোট হয় আর প্রায় সব ফর্ম নেয়। PNG-তে লেখা একদম পরিষ্কার থাকে কিন্তু ফাইল বড় — লেখা বা ডায়াগ্রামের জন্য ঠিক।']],
+    privH: 'তোমার PDF, তোমার কাছেই', privText: 'এই টুল কোনো সার্ভার ছাড়াই তোমার ফোন/ব্রাউজারে চলে। তোমার PDF আর বানানো ছবি কোথাও আপলোড বা সেভ হয় না, আর আমরা সেগুলো দেখতেও পারি না। পাতা বন্ধ করলেই সব মুছে যায়।',
+    footer: 'ফ্রি টুল · কিছুই আপলোড হয় না',
+  },
+};
+
+// ---------- helpers
+const $ = (id) => document.getElementById(id);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const LANGS = ['hinglish', 'hi', 'en', 'bn'];
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('pj-lang')) ? store.get('pj-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmtSize = (b) => (b >= 1024 * 1024 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+let toastTimer = 0;
+const toast = (msg) => { let el = document.querySelector('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); } el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), 3600); };
+const baseName = (n) => (n || 'document').replace(/\.[^.]+$/, '').replace(/[^\wऀ-ॿঀ-৿-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'document';
+const encode = (c, type, q) => new Promise((r) => c.toBlob(r, type, q));
+const isPdf = (f) => f && (f.type === 'application/pdf' || /\.pdf$/i.test(f.name || ''));
+
+// ---------- pdf.js (kept in ./lib, loaded on first use; the service worker caches it for offline use)
+const loadJs = (src) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { s.remove(); rej(new Error(`load ${src}`)); }; document.head.appendChild(s); });
+let libP = null;
+const lib = () => libP || (libP = loadJs('lib/pdf.min.js').then(() => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js'; })
+  .catch((e) => { libP = null; toast(t('libFail')); throw e; }));
+// isEvalSupported:false keeps fonts from running generated code
+const openDoc = (bytes, password) => window.pdfjsLib.getDocument({ data: bytes.slice(0), isEvalSupported: false, password }).promise;
+
+// A page drawn at a scale; very large pages are capped so phones (iOS canvas limit ~16 MP) do not fail
+const MAX_PX = 14e6, MAX_SIDE = 8000;
+const renderPage = async (doc, i, scale) => {
+  const p = await doc.getPage(i + 1);
+  const v0 = p.getViewport({ scale: 1 });
+  let s = scale, capped = false;
+  const fit = Math.min(Math.sqrt(MAX_PX / (v0.width * v0.height)), MAX_SIDE / Math.max(v0.width, v0.height));
+  if (s > fit) { s = fit; capped = true; }
+  const vp = p.getViewport({ scale: s });
+  const c = mk(vp.width, vp.height); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  await p.render({ canvasContext: x, viewport: vp }).promise; p.cleanup();
+  return { c, capped };
+};
+// JPG under a KB limit: lower the quality first, then the size (never below ~35% of the width)
+const toJpgUnder = async (c, maxBytes) => {
+  let q = 0.92, b = await encode(c, 'image/jpeg', q);
+  if (!maxBytes || b.size <= maxBytes) return b;
+  let lo = 0.35, hi = 0.92, best = null;
+  for (let k = 0; k < 7; k += 1) { const m = (lo + hi) / 2; const t2 = await encode(c, 'image/jpeg', m); if (t2.size <= maxBytes) { best = t2; lo = m; } else hi = m; }
+  if (best) return best;
+  let cur = c;
+  for (let k = 0; k < 6; k += 1) {
+    const n = mk(cur.width * 0.8, cur.height * 0.8); const nx = n.getContext('2d'); nx.fillStyle = '#fff'; nx.fillRect(0, 0, n.width, n.height); nx.drawImage(cur, 0, 0, n.width, n.height); cur = n;
+    b = await encode(cur, 'image/jpeg', 0.6); if (b.size <= maxBytes || cur.width < c.width * 0.35) return b;
+  }
+  return b;
+};
+
+// ---------- ZIP (stored: JPG/PNG are already compressed)
+const CRC = (() => { const tb = new Uint32Array(256); for (let n = 0; n < 256; n += 1) { let c = n; for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; tb[n] = c >>> 0; } return tb; })();
+const crc32 = (u) => { let c = 0xffffffff; for (let i = 0; i < u.length; i += 1) c = CRC[(c ^ u[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+const makeZip = async (files) => {
+  const enc = new TextEncoder(); const parts = []; const central = []; let off = 0;
+  const d = new Date(); const dosT = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1); const dosD = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  for (const f of files) {
+    const data = new Uint8Array(await f.blob.arrayBuffer()); const nm = enc.encode(f.name); const crc = crc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true); lh.setUint16(10, dosT, true); lh.setUint16(12, dosD, true);
+    lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, nm.length, true); lh.setUint16(28, 0, true);
+    parts.push(lh.buffer, nm, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true); ch.setUint16(12, dosT, true); ch.setUint16(14, dosD, true);
+    ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, nm.length, true); ch.setUint32(42, off, true);
+    central.push(ch.buffer, nm);
+    off += 30 + nm.length + data.length;
+  }
+  const size = central.reduce((s, p) => s + p.byteLength, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, size, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...central, end.buffer], { type: 'application/zip' });
+};
+const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+
+// ---------- state
+const S = { file: null, bytes: null, doc: null, n: 0, sel: new Set(), out: [], token: 0 };
+const showMsg = (m) => { $('msg').textContent = m || ''; $('msg').classList.toggle('hidden', !m); };
+const opt = () => ({ fmt: document.querySelector('input[name=fmt]:checked').value, dpi: +document.querySelector('input[name=q]:checked').value, kb: Math.max(0, parseInt($('kb').value, 10) || 0) });
+const clearOut = () => { S.out.forEach((o) => URL.revokeObjectURL(o.url)); S.out = []; $('result').classList.add('hidden'); $('outs').innerHTML = ''; };
+
+let io = null; let thumbQ = Promise.resolve();
+const thumb = (i) => {
+  const box = document.querySelector(`.pg[data-i="${i}"] .pgsel`); if (!box || box.dataset.done) return;
+  box.dataset.done = '1'; const tok = S.token;
+  thumbQ = thumbQ.then(async () => {
+    if (tok !== S.token) return;
+    const p = await S.doc.getPage(i + 1); const v0 = p.getViewport({ scale: 1 });
+    const vp = p.getViewport({ scale: (96 * Math.min(2, window.devicePixelRatio || 1)) / Math.max(v0.width, v0.height) });
+    const c = mk(vp.width, vp.height); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    await p.render({ canvasContext: x, viewport: vp }).promise; p.cleanup();
+    if (tok === S.token) box.appendChild(c);
+  }).catch(() => {});
+};
+const renderGrid = () => {
+  const g = $('grid'); g.innerHTML = '';
+  for (let i = 0; i < S.n; i += 1) {
+    const d = document.createElement('div'); d.className = `pg${S.sel.has(i) ? ' on' : ''}`; d.dataset.i = i;
+    d.innerHTML = `<button class="pgsel" type="button" aria-pressed="${S.sel.has(i)}"><span class="pgno">${i + 1}</span><span class="tick">✓</span></button>`;
+    d.querySelector('button').addEventListener('click', () => { if (S.sel.has(i)) S.sel.delete(i); else S.sel.add(i); syncSel(); });
+    g.appendChild(d);
+  }
+  if (io) io.disconnect();
+  io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) thumb(+e.target.dataset.i); }), { root: g, rootMargin: '200px' }) : null;
+  document.querySelectorAll('.pg').forEach((el) => (io ? io.observe(el) : thumb(+el.dataset.i)));
+};
+const syncSel = () => {
+  document.querySelectorAll('.pg').forEach((el) => { const on = S.sel.has(+el.dataset.i); el.classList.toggle('on', on); el.querySelector('button').setAttribute('aria-pressed', String(on)); });
+  $('selInfo').textContent = S.n ? t('selInfo')(S.sel.size, S.n) : '';
+  $('makeBtn').textContent = t('makeBtn')(S.sel.size); $('makeBtn').disabled = !S.sel.size;
+  $('kbRow').classList.toggle('hidden', opt().fmt !== 'jpg');
+};
+
+const openFile = async (file, password) => {
+  showMsg(''); $('pwBox').classList.add('hidden');
+  if (!isPdf(file)) { showMsg(t('notPdf')); return; }
+  S.token += 1; clearOut();
+  try {
+    await lib();
+    const bytes = S.file === file && S.bytes ? S.bytes : new Uint8Array(await file.arrayBuffer());
+    S.file = file; S.bytes = bytes;
+    const doc = await openDoc(bytes, password);
+    S.doc = doc; S.n = doc.numPages; S.sel = new Set(Array.from({ length: S.n }, (_, i) => i));
+    $('drop').classList.add('hidden'); $('work').classList.remove('hidden');
+    $('fName').textContent = file.name || 'document.pdf'; $('fMeta').textContent = `${t('pagesN')(S.n)} · ${fmtSize(file.size)}`;
+    renderGrid(); syncSel();
+  } catch (e) {
+    if (e && e.name === 'PasswordException') { $('pwBox').classList.remove('hidden'); if (password) showMsg(t('pwBad')); $('pw').value = ''; $('pw').focus(); return; }
+    if (!/load /.test(String(e && e.message))) showMsg(t('badPdf'));
+  }
+};
+
+const make = async () => {
+  if (!S.sel.size) { toast(t('noSel')); return; }
+  const o = opt(); const idx = [...S.sel].sort((a, b) => a - b); const btn = $('makeBtn');
+  btn.disabled = true; btn.innerHTML = `<span class="spin"></span> ${esc(t('working'))}`; clearOut();
+  const base = baseName(S.file.name); let capped = false; const tok = S.token;
+  try {
+    for (let k = 0; k < idx.length; k += 1) {
+      if (tok !== S.token) return;
+      $('prog').textContent = t('prog')(k + 1, idx.length);
+      const r = await renderPage(S.doc, idx[k], o.dpi / 72); capped = capped || r.capped;
+      const blob = o.fmt === 'png' ? await encode(r.c, 'image/png') : await toJpgUnder(r.c, o.kb * 1024);
+      const name = idx.length === 1 && S.n === 1 ? `${base}.${o.fmt}` : `${base}-page-${idx[k] + 1}.${o.fmt}`;
+      S.out.push({ page: idx[k] + 1, name, blob, url: URL.createObjectURL(blob) });
+      r.c.width = 1; r.c.height = 1; // free the big canvas memory at once
+    }
+    showOut(); if (capped) toast(t('bigPage'));
+  } catch (e) { showMsg(t('badPdf')); }
+  finally { $('prog').textContent = ''; syncSel(); }
+};
+const showOut = () => {
+  if (!S.out.length) return;
+  $('resInfo').textContent = t('resInfo')(S.out.length, fmtSize(S.out.reduce((s, x) => s + x.blob.size, 0)));
+  $('outs').innerHTML = S.out.map((x, k) => `<div class="out"><img src="${x.url}" alt="${esc(t('pageN')(x.page))}" loading="lazy"><div><b>${esc(t('pageN')(x.page))}</b> · ${fmtSize(x.blob.size)}</div><button class="btn btn-sm" type="button" data-k="${k}" style="margin-top:6px">${esc(t('dlOne'))}</button></div>`).join('');
+  $('outs').querySelectorAll('button[data-k]').forEach((b) => b.addEventListener('click', () => { const x = S.out[+b.dataset.k]; download(x.blob, x.name); toast(t('saved')); }));
+  $('zipBtn').classList.toggle('hidden', S.out.length < 2);
+  $('result').classList.remove('hidden'); $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+};
+const zipName = () => `${baseName(S.file.name)}-images.zip`;
+const share = async () => {
+  const fl = S.out.map((x) => new File([x.blob], x.name, { type: x.blob.type }));
+  if (navigator.canShare && navigator.canShare({ files: fl })) { try { await navigator.share({ files: fl }); } catch (e) { /* cancelled */ } return; }
+  if (fl.length === 1) { download(fl[0], fl[0].name); toast(t('saved')); } else { download(await makeZip(S.out), zipName()); toast(t('zipMade')); }
+};
+
+// ---------- language
+const plain = (h) => String(h).replace(/<[^>]+>/g, '');
+const faqLd = (faq) => JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
+const LINKS = [['lCompress', '/tools/pdf-compress/'], ['lMerge', '/tools/pdf-merge/'], ['lJpg', '/tools/jpg-to-pdf/'], ['lImg', '/tools/image-compress/'], ['lScan', '/tools/doc-scanner/']];
+const GUIDE = { hi: '/kaise-karein/pdf-size-kam-kaise-kare/', en: '/en/kaise-karein/pdf-size-kam-kaise-kare/', hinglish: '/hinglish/kaise-karein/pdf-size-kam-kaise-kare/', bn: '/bn/kaise-karein/pdf-size-kam-kaise-kare/' };
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'hi-Latn' : lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('langSel').value = lang;
+  $('aboutText').innerHTML = t('about').map((s) => `<p>${s}</p>`).join('');
+  $('whenList').innerHTML = t('when').map((s) => `<li>${s}</li>`).join('');
+  $('howList').innerHTML = t('how').map((s) => `<li>${s}</li>`).join('');
+  $('tipList').innerHTML = t('tips').map((s) => `<li>${s}</li>`).join('');
+  $('probList').innerHTML = t('probs').map((s) => `<li>${s}</li>`).join('');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = faqLd(t('faq'));
+  $('links').innerHTML = LINKS.map(([k, p]) => `<a href="${p}?lang=${lang}">${esc(t(k)[0])}<small>${esc(t(k)[1])}</small></a>`).join('') + `<a href="${GUIDE[lang]}">${esc(t('lGuide')[0])}<small>${esc(t('lGuide')[1])}</small></a>`;
+  if (S.n) $('fMeta').textContent = `${t('pagesN')(S.n)} · ${fmtSize(S.file.size)}`;
+  syncSel(); showOut();
+};
+
+// ---------- events
+$('langSel').addEventListener('change', (e) => { lang = e.target.value; store.set('pj-lang', lang); applyLang(); });
+const zone = $('drop'), input = $('file');
+zone.addEventListener('click', () => input.click());
+zone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
+zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('over'); });
+zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+zone.addEventListener('drop', (e) => { e.preventDefault(); zone.classList.remove('over'); if (e.dataTransfer.files[0]) openFile(e.dataTransfer.files[0]); });
+input.addEventListener('change', (e) => { if (e.target.files[0]) openFile(e.target.files[0]); e.target.value = ''; });
+$('pickBtn').addEventListener('click', (e) => { e.stopPropagation(); input.click(); });
+$('change').addEventListener('click', () => input.click());
+$('pwBtn').addEventListener('click', () => S.file && openFile(S.file, $('pw').value));
+$('pw').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('pwBtn').click(); });
+$('selAll').addEventListener('click', () => { S.sel = new Set(Array.from({ length: S.n }, (_, i) => i)); syncSel(); });
+$('selNone').addEventListener('click', () => { S.sel.clear(); syncSel(); });
+document.querySelectorAll('input[name=fmt],input[name=q]').forEach((r) => r.addEventListener('change', () => { store.set(`pj-${r.name}`, r.value); syncSel(); }));
+$('makeBtn').addEventListener('click', make);
+$('zipBtn').addEventListener('click', async () => { download(await makeZip(S.out), zipName()); toast(t('zipMade')); });
+$('shareBtn').addEventListener('click', share);
+document.addEventListener('paste', (e) => { const f = [...(e.clipboardData ? e.clipboardData.files : [])].find(isPdf); if (f) openFile(f); });
+
+// ---------- start
+$('year').textContent = new Date().getFullYear();
+['fmt', 'q'].forEach((n) => { const v = store.get(`pj-${n}`); const el = v && document.querySelector(`input[name=${n}][value="${v}"]`); if (el) el.checked = true; });
+applyLang();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+setTimeout(() => { lib().catch(() => {}); }, 1200);
+
+// ---------- self-test (?selftest): a 2-page PDF made here → JPG, PNG and a JPG under a KB limit
+if (params.has('selftest')) {
+  const out = $('selftest'); out.classList.remove('hidden'); const log = (s) => { out.textContent += `${s}\n`; };
+  (async () => {
+    try {
+      // a tiny valid PDF (two A4 pages with text), written by hand so the test needs no other library
+      const objs = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>',
+        '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 5 0 R /Resources << /Font << /F1 6 0 R >> >> >>',
+        '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Contents 5 0 R /Resources << /Font << /F1 6 0 R >> >> >>',
+        null, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];
+      const stream = 'BT /F1 48 Tf 72 400 Td (NextGrade test) Tj ET';
+      objs[4] = `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`;
+      let pdf = '%PDF-1.4\n'; const offs = [];
+      objs.forEach((o, i) => { offs.push(pdf.length); pdf += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+      const xref = pdf.length;
+      pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n${offs.map((o) => `${String(o).padStart(10, '0')} 00000 n \n`).join('')}trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+      const file = new File([pdf], 'selftest.pdf', { type: 'application/pdf' });
+      await openFile(file);
+      log(`${S.n === 2 ? 'PASS' : 'FAIL'} open: ${S.n} pages`);
+      document.querySelector('input[name=fmt][value=jpg]').checked = true; $('kb').value = '';
+      await make(); log(`${S.out.length === 2 && S.out[0].blob.type === 'image/jpeg' ? 'PASS' : 'FAIL'} jpg: ${S.out.map((x) => fmtSize(x.blob.size)).join(', ')}`);
+      document.querySelector('input[name=q][value="300"]').checked = true; $('kb').value = '30'; S.sel = new Set([0]);
+      await make(); log(`${S.out.length === 1 && S.out[0].blob.size <= 30 * 1024 ? 'PASS' : 'FAIL'} jpg ≤30 KB at 300 DPI: ${fmtSize(S.out[0].blob.size)}`);
+      document.querySelector('input[name=fmt][value=png]').checked = true; S.sel = new Set([1]);
+      await make(); log(`${S.out.length === 1 && S.out[0].blob.type === 'image/png' ? 'PASS' : 'FAIL'} png landscape page: ${fmtSize(S.out[0].blob.size)}`);
+      const z = await makeZip([{ name: 'a.txt', blob: new Blob(['hi']) }]); log(`${z.size > 100 ? 'PASS' : 'FAIL'} zip ${z.size} bytes`);
+      ['hi', 'en', 'hinglish', 'bn'].forEach((l) => { const miss = Object.keys(T.en).filter((k) => !(k in T[l])); log(`${miss.length ? 'FAIL' : 'PASS'} text ${l}${miss.length ? `: ${miss.join(',')}` : ''}`); });
+    } catch (e) { log(`FAIL ${e && e.message}`); }
+    log('DONE');
+  })();
+}
+</script>
+<nav class="ng-more-tools" data-ngc="hi" aria-label="और फ़्री टूल्स" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 और फ़्री टूल्स</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/doc-scanner/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 डॉक्यूमेंट स्कैनर → PDF</a><a href="/tools/pdf-compress/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📉 PDF कंप्रेसर</a><a href="/tools/jpg-to-pdf/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗂️ JPG / फ़ोटो से PDF</a><a href="/tools/pdf-merge/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📎 PDF जोड़ो / अलग करो</a><a href="/tools/card-print/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖨️ कार्ड प्रिंट स्टूडियो</a><a href="/tools/pan-card-print/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">💳 PAN कार्ड प्रिंट</a><a href="/tools/voter-id-print/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗳️ वोटर ID प्रिंट</a><a href="/tools/ayushman-card-print/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🏥 आयुष्मान कार्ड प्रिंट</a><a href="/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">सारे टूल्स →</a></div></nav><nav class="ng-more-tools" data-ngc="en" hidden aria-label="More free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 More free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/doc-scanner/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Document Scanner → PDF</a><a href="/tools/pdf-compress/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📉 PDF Compressor</a><a href="/tools/jpg-to-pdf/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗂️ JPG / Photo to PDF</a><a href="/tools/pdf-merge/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📎 PDF Merge &amp; Split</a><a href="/tools/card-print/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖨️ Card Print Studio</a><a href="/tools/pan-card-print/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">💳 PAN Card Print</a><a href="/tools/voter-id-print/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗳️ Voter ID Print</a><a href="/tools/ayushman-card-print/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🏥 Ayushman Card Print</a><a href="/en/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">All tools →</a></div></nav><nav class="ng-more-tools" data-ngc="hinglish" hidden aria-label="Aur free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 Aur free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/doc-scanner/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Document Scanner → PDF</a><a href="/tools/pdf-compress/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📉 PDF Compressor</a><a href="/tools/jpg-to-pdf/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗂️ JPG / Photo se PDF</a><a href="/tools/pdf-merge/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📎 PDF Jodo / Alag Karo</a><a href="/tools/card-print/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖨️ Card Print Studio</a><a href="/tools/pan-card-print/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">💳 PAN Card Print</a><a href="/tools/voter-id-print/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗳️ Voter ID Print</a><a href="/tools/ayushman-card-print/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🏥 Ayushman Card Print</a><a href="/hinglish/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">Saare tools →</a></div></nav><nav class="ng-more-tools" data-ngc="bn" hidden aria-label="আরও ফ্রি টুলস" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 আরও ফ্রি টুলস</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/doc-scanner/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 ডকুমেন্ট স্ক্যানার → PDF</a><a href="/tools/pdf-compress/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📉 PDF কম্প্রেসর</a><a href="/tools/jpg-to-pdf/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗂️ JPG / ছবি থেকে PDF</a><a href="/tools/pdf-merge/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📎 PDF জোড়া / আলাদা করা</a><a href="/tools/card-print/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖨️ কার্ড প্রিন্ট স্টুডিও</a><a href="/tools/pan-card-print/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">💳 PAN কার্ড প্রিন্ট</a><a href="/tools/voter-id-print/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗳️ ভোটার কার্ড প্রিন্ট</a><a href="/tools/ayushman-card-print/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🏥 আয়ুষ্মান কার্ড প্রিন্ট</a><a href="/bn/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">সব টুলস →</a></div></nav>
+<div class="ngc ngc-bottom" data-ngc="hi"><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>त्योहारों की जानकारी, शुभकामनाएँ और छोटे काम के ऐप्स।</p></div>
+<nav aria-label="टूल्स"><h4>टूल्स</h4><a href="/tools/card-print/">कार्ड प्रिंट (आधार, PAN)</a><a href="/tools/image-compress/">फ़ोटो KB कम करें</a><a href="/tools/pdf-compress/">PDF छोटा करें</a><a href="/tools/passport-photo/">पासपोर्ट फ़ोटो</a><a href="/calculator/">कैलकुलेटर</a><a href="/mausam/">आज का मौसम</a><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a><a href="/creator-guide/">क्रिएटर गाइड</a><a href="/sarkari-guide/">सरकारी गाइड</a><a href="/tools/">सभी टूल्स →</a></nav><nav aria-label="पढ़ाई"><h4>पढ़ाई</h4><a href="/nibandh/">निबंध</a><a href="/tools/jaadui-slate/">जादुई स्लेट</a><a href="/speech/">भाषण</a><a href="/kahani/">कहानियाँ</a><a href="/kids/">बच्चों की पढ़ाई</a><a href="/nuskhe/">घरेलू नुस्खे</a><a href="/surya-namaskar/">सूर्य नमस्कार</a><a href="/pranayam/">प्राणायाम</a></nav><nav aria-label="त्योहार"><h4>त्योहार</h4><a href="/festivals/">सभी त्योहार</a><a href="/calendar/2027/">कैलेंडर 2027</a><a href="/wishes/">शुभकामनाएँ</a><a href="/wish-card/">बधाई कार्ड</a><a href="/aaj/">आज का दिन</a><a href="/ekadashi/">एकादशी कब है</a><a href="/purnima/">पूर्णिमा / अमावस्या</a></nav><nav aria-label="खेल और ऐप"><h4>खेल और ऐप</h4><a href="/games/">ऑनलाइन गेम्स</a><a href="https://desi-games.nextgrade.in/">देसी गेम्स ऐप</a><a href="/apps/">ऐप्स</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/about/">हमारे बारे में</a><a href="/contact/">संपर्क करें</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="en" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Indian festivals, wishes and small useful apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Compress photo to KB</a><a href="/tools/pdf-compress/">Compress PDF</a><a href="/tools/passport-photo/">Passport photo</a><a href="/en/calculator/">Calculators</a><a href="/en/mausam/">Weather today</a><a href="/en/ghoomne-ki-jagah/">Places to visit</a><a href="/en/creator-guide/">Creator guide</a><a href="/en/sarkari-guide/">Government guides</a><a href="/en/tools/">All tools →</a></nav><nav aria-label="Learning"><h4>Learning</h4><a href="/en/nibandh/">Essays</a><a href="/tools/jaadui-slate/">Magic Slate</a><a href="/en/speech/">Speeches</a><a href="/en/kahani/">Stories</a><a href="/en/kids/">Kids learning</a><a href="/en/nuskhe/">Home remedies</a><a href="/en/surya-namaskar/">Surya Namaskar</a><a href="/en/pranayam/">Pranayama</a></nav><nav aria-label="Festivals"><h4>Festivals</h4><a href="/en/festivals/">All festivals</a><a href="/en/calendar/2027/">Calendar 2027</a><a href="/en/wishes/">Wishes</a><a href="/en/wish-card/">Wish card</a><a href="/en/aaj/">Today</a><a href="/en/ekadashi/">Ekadashi dates</a><a href="/en/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games and apps"><h4>Games and apps</h4><a href="/en/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="/en/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/en/about/">About NextGrade</a><a href="/en/contact/">Contact us</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="hinglish" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/hinglish/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Tyoharon ki jaankari, wishes aur chhote kaam ke apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Photo KB kam karo</a><a href="/tools/pdf-compress/">PDF chhota karo</a><a href="/tools/passport-photo/">Passport photo</a><a href="/hinglish/calculator/">Calculators</a><a href="/hinglish/mausam/">Aaj ka mausam</a><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a><a href="/hinglish/creator-guide/">Creator guide</a><a href="/hinglish/sarkari-guide/">Sarkari guide</a><a href="/hinglish/tools/">Sabhi tools →</a></nav><nav aria-label="Padhai"><h4>Padhai</h4><a href="/hinglish/nibandh/">Nibandh</a><a href="/tools/jaadui-slate/">Jaadui Slate</a><a href="/hinglish/speech/">Bhashan</a><a href="/hinglish/kahani/">Kahaniyan</a><a href="/hinglish/kids/">Bachchon ki padhai</a><a href="/hinglish/nuskhe/">Gharelu nuskhe</a><a href="/hinglish/surya-namaskar/">Surya Namaskar</a><a href="/hinglish/pranayam/">Pranayam</a></nav><nav aria-label="Tyohaar"><h4>Tyohaar</h4><a href="/hinglish/festivals/">Sabhi tyohaar</a><a href="/hinglish/calendar/2027/">Calendar 2027</a><a href="/hinglish/wishes/">Wishes</a><a href="/hinglish/wish-card/">Wish card</a><a href="/hinglish/aaj/">Aaj ka din</a><a href="/hinglish/ekadashi/">Ekadashi kab hai</a><a href="/hinglish/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games aur apps"><h4>Games aur apps</h4><a href="/hinglish/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="/hinglish/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/hinglish/about/">NextGrade ke baare mein</a><a href="/hinglish/contact/">Sampark karein</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="bn" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/bn/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>উৎসবের কথা, শুভেচ্ছা আর ছোট কাজের অ্যাপ।</p></div>
+<nav aria-label="টুলস"><h4>টুলস</h4><a href="/tools/card-print/">কার্ড প্রিন্ট (আধার, PAN)</a><a href="/tools/image-compress/">ছবি KB কম</a><a href="/tools/pdf-compress/">PDF ছোট করুন</a><a href="/tools/passport-photo/">পাসপোর্ট ছবি</a><a href="/bn/calculator/">ক্যালকুলেটর</a><a href="/bn/mausam/">আজকের আবহাওয়া</a><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a><a href="/bn/creator-guide/">ক্রিয়েটর গাইড</a><a href="/bn/sarkari-guide/">সরকারি গাইড</a><a href="/bn/tools/">সব টুলস →</a></nav><nav aria-label="পড়াশোনা"><h4>পড়াশোনা</h4><a href="/bn/nibandh/">রচনা</a><a href="/tools/jaadui-slate/">জাদু স্লেট</a><a href="/bn/speech/">বক্তৃতা</a><a href="/bn/kahani/">গল্প</a><a href="/bn/kids/">ছোটদের পড়া</a><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a><a href="/bn/pranayam/">প্রাণায়াম</a></nav><nav aria-label="উৎসব"><h4>উৎসব</h4><a href="/bn/festivals/">সব উৎসব</a><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a><a href="/bn/wishes/">শুভেচ্ছা</a><a href="/bn/wish-card/">শুভেচ্ছা কার্ড</a><a href="/bn/aaj/">আজকের দিন</a><a href="/bn/ekadashi/">একাদশী কবে</a><a href="/bn/purnima/">পূর্ণিমা / অমাবস্যা</a></nav><nav aria-label="গেম আর অ্যাপ"><h4>গেম আর অ্যাপ</h4><a href="/bn/games/">অনলাইন গেম</a><a href="https://desi-games.nextgrade.in/">দেশি গেমস অ্যাপ</a><a href="/bn/apps/">অ্যাপ</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/bn/about/">আমাদের কথা</a><a href="/bn/contact/">যোগাযোগ</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div>
+<script>(function(){var G={"hi":"hi","en":"en","hinglish":"hinglish","bn":"bn"};function cur(){var q=new URLSearchParams(location.search).get('lang'),h=(document.documentElement.lang||'hi').toLowerCase();if(h==='hi-latn'||q==='hinglish')return 'hinglish';if(h.indexOf('bn')===0)return 'bn';if(h.indexOf('en')===0)return 'en';if(h.indexOf('hi')===0)return 'hi';return G[q]?q:'hi';}
+function apply(){var L=cur();document.querySelectorAll('[data-ngc]').forEach(function(d){d.hidden=d.getAttribute('data-ngc')!==L;});}
+apply();document.addEventListener('DOMContentLoaded',apply);document.querySelectorAll('.ngc .theme-btn').forEach(function(b){b.addEventListener('click',function(){var r=document.documentElement,t=r.getAttribute('data-theme'),d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=d?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('ng-theme',n)}catch(e){}});});new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});var sec=location.pathname.split('/')[1];document.querySelectorAll('.ngc .nav-group').forEach(function(g){if(g.querySelector('a[href$="/'+sec+'/"]'))g.querySelector('summary').setAttribute('aria-current','page');});
+document.querySelectorAll('.ngc .lang-menu a[hreflang]').forEach(function(a){var code={hi:'hi',en:'en','hi-Latn':'hinglish',bn:'bn'}[a.getAttribute('hreflang')];if(!code)return;a.addEventListener('click',function(e){e.preventDefault();var u=new URL(location.href);u.searchParams.set('lang',G[code]||code);location.href=u.toString();});});
+document.querySelectorAll('.ngc .menu-btn').forEach(function(b){var box=b.closest('.ngc');b.addEventListener('click',function(e){e.stopPropagation();var o=!box.classList.contains('menu-open');box.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',String(o));b.textContent=o?'✕':'☰';});});
+document.addEventListener('click',function(e){document.querySelectorAll('.ngc details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});document.querySelectorAll('.ngc.menu-open').forEach(function(box){if(!e.target.closest('.nav')){box.classList.remove('menu-open');var b=box.querySelector('.menu-btn');if(b){b.textContent='☰';b.setAttribute('aria-expanded','false');}}});});})();</script>
+</body>
+</html>

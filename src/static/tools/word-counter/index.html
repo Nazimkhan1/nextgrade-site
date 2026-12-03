@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word Counter — shabd aur akshar gino (Hindi, English, Bangla), free | NextGrade Tools</title>
+<meta name="description" content="Count words, characters, sentences and paragraphs as you type — in English, Hindi and Bangla. Reading and speaking time, most used words and limits for SMS, Instagram bio and X. Free, nothing is uploaded.">
+<meta name="theme-color" content="#5c940d">
+<link rel="canonical" href="https://nextgrade.in/tools/word-counter/">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #f2f9e8; --card: #fff; --ink: #1d2b0e; --muted: #5a6b48; --brand: #5c940d; --brand2: #74b816; --line: #d8ecc0; --soft: #f8fcf2; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input, textarea { font: inherit; }
+.langsel, .inp { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(26px, 6vw, 36px); line-height: 1.15; margin: 4px 0; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: #ebfbee; border: 1px solid #b2f2bb; color: #1b5e20; border-radius: 12px; padding: 8px 12px; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: 0 4px 18px rgba(92, 148, 13, 0.08); }
+.hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; }
+.btn-main { background: linear-gradient(90deg, var(--brand), var(--brand2)); color: #fff; border: 0; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin-bottom: 10px; }
+.stat { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.stat b { display: block; font-size: 24px; font-family: "Baloo 2", Inter, sans-serif; line-height: 1.1; color: var(--brand); }
+.stat span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+textarea#ed { width: 100%; min-height: 240px; padding: 12px; border-radius: 14px; border: 2px solid var(--line); font-family: "Noto Sans Devanagari", "Noto Sans Bengali", Inter, sans-serif; font-size: 17px; line-height: 1.6; resize: vertical; color: var(--ink); background: #fff; }
+textarea#ed:focus { outline: none; border-color: var(--brand2); }
+.limits { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; margin-top: 10px; }
+.lim { font-size: 13.5px; border: 1px solid var(--line); border-radius: 10px; padding: 6px 9px; background: #fff; display: flex; justify-content: space-between; gap: 6px; }
+.lim.over { border-color: #ffa8a8; background: #fff5f5; color: var(--warn); font-weight: 700; }
+.lim em { font-style: normal; font-weight: 700; }
+.goal { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; font-size: 14px; }
+.goal .inp { width: 110px; }
+.bar { height: 10px; background: var(--soft); border: 1px solid var(--line); border-radius: 99px; overflow: hidden; flex: 1; min-width: 120px; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--brand), var(--brand2)); width: 0; }
+table.top { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 6px; background: #fff; }
+table.top td { border-bottom: 1px solid var(--line); padding: 5px 8px; }
+table.top td:last-child { text-align: right; color: var(--muted); font-weight: 700; }
+.hidden { display: none !important; }
+section.info { margin: 26px 0; }
+section.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 0 0 6px; }
+.links { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.links a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; color: var(--ink); text-decoration: none; font-weight: 700; }
+.links a small { display: block; color: var(--muted); font-weight: 400; font-size: 12.5px; }
+details.faq { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top: 1px solid var(--line); margin-top: 24px; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 600; z-index: 30; }
+#selftest { white-space: pre-wrap; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; font-size: 12px; }
+</style>
+<script type="application/ld+json" id="faqLd">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are words counted?","acceptedAnswer":{"@type":"Answer","text":"Every group of letters or numbers between spaces is one word, in any language. Hindi and Bangla words with matras count as one word each."}},{"@type":"Question","name":"Does it count Hindi letters correctly?","acceptedAnswer":{"@type":"Answer","text":"Yes. \"Characters\" counts what you see as one letter, so कि or ক্ষ counts as one, not as separate code points. A separate line shows the code points that SMS and some websites count."}},{"@type":"Question","name":"How long will my speech take?","acceptedAnswer":{"@type":"Answer","text":"Speaking time is worked out at about 130 words a minute, the pace of a calm school speech. Reading time uses about 200 words a minute."}},{"@type":"Question","name":"Is my text saved or sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"It is counted inside your browser and saved only on your device so it is there next time. Nothing is sent to a server."}}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://nextgrade.in/tools/">🔢 NextGrade Tools<small data-t="brandSub"></small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+  <div class="privacy">🔒 <span data-t="privacy"></span></div>
+
+  <div class="card">
+    <div class="stats" id="stats"></div>
+    <textarea id="ed" spellcheck="true"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="btn btn-main" id="copyBtn" type="button" data-t="copy"></button>
+      <button class="btn" id="pasteBtn" type="button" data-t="paste"></button>
+      <button class="btn" id="clearBtn" type="button" data-t="clear"></button>
+    </div>
+    <div class="goal"><b data-t="goalL"></b><input class="inp" id="goal" type="number" inputmode="numeric" min="1" placeholder="500"><div class="bar"><i id="goalBar"></i></div><span id="goalTxt" class="hint" style="margin:0"></span></div>
+    <div class="limits" id="limits"></div>
+    <div id="topBox" class="hidden"><p class="hint" data-t="topH" style="font-weight:700;color:var(--ink)"></p><table class="top" id="top"></table></div>
+  </div>
+
+  <pre id="selftest" class="hidden"></pre>
+  <section class="info"><h2 data-t="moreH"></h2><div class="links" id="links"></div></section>
+  <section class="info"><h2 data-t="aboutH"></h2><div id="aboutText"></div></section>
+  <section class="info"><h2 data-t="whenH"></h2><ul id="whenList"></ul></section>
+  <section class="info"><h2 data-t="tipsH"></h2><ul id="tipList"></ul></section>
+  <section class="info"><h2 data-t="faqH"></h2><div id="faqList"></div></section>
+  <section class="info"><h2 data-t="privH"></h2><p data-t="privText"></p></section>
+  <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/contact/">Contact</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy Policy</a> · <a href="https://nextgrade.in/terms/">Terms</a></footer>
+</div>
+
+<script>
+'use strict';
+const T = {
+  hinglish: {
+    brandSub: 'Free · text phone mein hi rehta hai', title: 'Word Counter — shabd aur akshar gino',
+    sub: 'Text likho ya paste karo — shabd, akshar, vakya, paragraph turant gine jaate hain. English, Hindi aur Bangla teeno mein. Saath mein padhne/bolne ka samay aur limit check.',
+    privacy: 'Aapka text kahin nahi bheja jaata. Ginti aapke phone/browser mein hoti hai.',
+    placeholder: 'Yahan text likho ya paste karo…', copy: '📋 Copy', paste: '📥 Paste', clear: '🗑️ Saaf karo', copied: '✅ Copy ho gaya',
+    sWords: 'Shabd', sChars: 'Akshar', sNoSp: 'Bina space', sSent: 'Vakya', sPara: 'Paragraph', sRead: 'Padhne ka samay', sSpeak: 'Bolne ka samay', sUnits: 'Code points (SMS)',
+    min: (m) => (m < 1 ? '< 1 min' : `${Math.round(m)} min`),
+    goalL: 'Shabd-seema:', goalTxt: (w, g) => `${w} / ${g} shabd`, goalDone: '✅ Poora', goalLeft: (n) => `${n} aur chahiye`, goalOver: (n) => `${n} zyada`,
+    limH: 'Limit', lims: [['SMS (1 message)', 160, 'u'], ['X / Twitter post', 280, 'c'], ['Instagram bio', 150, 'c'], ['WhatsApp status', 700, 'c'], ['YouTube title', 100, 'c'], ['Google title (search)', 60, 'c'], ['Meta description', 160, 'c']],
+    topH: 'Sabse zyada aaye shabd',
+    moreH: 'Likhne ke aur tools', lHindi: ['⌨️ Hindi typing', 'English se Hindi'], lVoice: ['🎙️ Bol kar likho', 'Voice typing'], lKruti: ['🔤 Krutidev ↔ Unicode', 'Font badlo'], lNibandh: ['✍️ Nibandh', '10 lines, chhota, lamba'], lSpeech: ['🎤 Bhashan', 'School ke liye'],
+    aboutH: 'Yeh tool kya karta hai?',
+    about: ['Nibandh, assignment, application ya social media post — aksar likha hota hai "300 shabd mein likho" ya "150 akshar tak". Yeh tool likhte-likhte bata deta hai ki kitne shabd, akshar, vakya aur paragraph hue.', 'Hindi aur Bangla ke akshar sahi gine jaate hain: "कि" ya "ক্ষ" ek akshar gina jaata hai, jaise aankh se dikhta hai. SMS aur kuch websites code points ginti hain — woh alag dikhaya gaya hai.'],
+    whenH: 'Kab kaam aata hai?',
+    when: ['School/college ka nibandh ya assignment jismein shabd-seema di gayi ho (jaise 250 ya 500 shabd).', 'Bhashan ki taiyaari — bolne ka samay dekh kar 2 minute ya 3 minute ka bhashan banana.', 'Instagram bio, X post, YouTube title ya SMS jinki akshar limit hoti hai.', 'Naukri ki application ya cover letter ko chhota aur saaf rakhna.'],
+    tipsH: 'Kaam ki baatein',
+    tips: ['Bhashan ke liye: 1 minute ≈ 130 shabd. 2 minute ka bhashan ≈ 260 shabd.', 'Shabd-seema ka box bharo — progress bar batayega kitne aur chahiye.', '"Sabse zyada aaye shabd" dekh kar ek hi shabd baar-baar likhne se bacho.', 'Hindi SMS mein 160 nahi, 70 akshar ka ek message hota hai — lambe Hindi SMS kai hisson mein jaate hain.'],
+    faqH: 'Aksar pooche jaane wale sawaal',
+    faq: [['Shabd kaise gine jaate hain?', 'Space ke beech har letters/numbers ka samooh ek shabd hai, kisi bhi bhasha mein. Matra wale Hindi aur Bangla shabd bhi ek-ek shabd gine jaate hain.'], ['Kya Hindi akshar sahi gine jaate hain?', 'Haan. "Akshar" mein wahi gina jaata hai jo ek akshar dikhta hai — "कि" ya "ক্ষ" ek. Alag line mein code points bhi hain, jo SMS aur kuch websites ginti hain.'], ['Mera bhashan kitni der ka hoga?', 'Bolne ka samay lagbhag 130 shabd prati minute se nikala jaata hai — school ke shaant bhashan ki raftaar. Padhne ka samay 200 shabd prati minute se.'], ['Kya mera text save ya kahin bheja jaata hai?', 'Ginti aapke browser mein hoti hai aur text sirf aapke phone mein save hota hai taaki dobara mil jaaye. Kisi server par kuch nahi jaata.']],
+    privH: 'Aapka text, aapke paas', privText: 'Yeh tool bina server ke aapke phone/browser mein chalta hai. Text kahin upload nahi hota; sirf aapke phone mein save rehta hai — "Saaf karo" se mita sakte ho.',
+    footer: 'Free tool · kuch bhi upload nahi hota',
+  },
+  hi: {
+    brandSub: 'फ़्री · टेक्स्ट फ़ोन में ही रहता है', title: 'वर्ड काउंटर — शब्द और अक्षर गिनें',
+    sub: 'टेक्स्ट लिखें या पेस्ट करें — शब्द, अक्षर, वाक्य, पैराग्राफ़ तुरंत गिने जाते हैं। English, हिंदी और बांग्ला तीनों में। साथ में पढ़ने/बोलने का समय और लिमिट चेक।',
+    privacy: 'आपका टेक्स्ट कहीं नहीं भेजा जाता। गिनती आपके फ़ोन/ब्राउज़र में होती है।',
+    placeholder: 'यहाँ टेक्स्ट लिखें या पेस्ट करें…', copy: '📋 कॉपी', paste: '📥 पेस्ट', clear: '🗑️ साफ़ करें', copied: '✅ कॉपी हो गया',
+    sWords: 'शब्द', sChars: 'अक्षर', sNoSp: 'बिना स्पेस', sSent: 'वाक्य', sPara: 'पैराग्राफ़', sRead: 'पढ़ने का समय', sSpeak: 'बोलने का समय', sUnits: 'कोड पॉइंट (SMS)',
+    min: (m) => (m < 1 ? '< 1 मिनट' : `${Math.round(m)} मिनट`),
+    goalL: 'शब्द-सीमा:', goalTxt: (w, g) => `${w} / ${g} शब्द`, goalDone: '✅ पूरा', goalLeft: (n) => `${n} और चाहिए`, goalOver: (n) => `${n} ज़्यादा`,
+    limH: 'लिमिट', lims: [['SMS (1 मैसेज)', 160, 'u'], ['X / Twitter पोस्ट', 280, 'c'], ['Instagram बायो', 150, 'c'], ['WhatsApp स्टेटस', 700, 'c'], ['YouTube टाइटल', 100, 'c'], ['Google टाइटल (सर्च)', 60, 'c'], ['मेटा डिस्क्रिप्शन', 160, 'c']],
+    topH: 'सबसे ज़्यादा आए शब्द',
+    moreH: 'लिखने के और टूल', lHindi: ['⌨️ हिंदी टाइपिंग', 'English से हिंदी'], lVoice: ['🎙️ बोलकर लिखें', 'वॉइस टाइपिंग'], lKruti: ['🔤 Krutidev ↔ Unicode', 'फ़ॉन्ट बदलें'], lNibandh: ['✍️ निबंध', '10 लाइनें, छोटा, लंबा'], lSpeech: ['🎤 भाषण', 'स्कूल के लिए'],
+    aboutH: 'यह टूल क्या करता है?',
+    about: ['निबंध, असाइनमेंट, एप्लिकेशन या सोशल मीडिया पोस्ट — अक्सर लिखा होता है "300 शब्दों में लिखें" या "150 अक्षर तक"। यह टूल लिखते-लिखते बता देता है कि कितने शब्द, अक्षर, वाक्य और पैराग्राफ़ हुए।', 'हिंदी और बांग्ला के अक्षर सही गिने जाते हैं: "कि" या "ক্ষ" एक अक्षर गिना जाता है, जैसे आँख से दिखता है। SMS और कुछ वेबसाइटें कोड पॉइंट गिनती हैं — वह अलग दिखाया गया है।'],
+    whenH: 'कब काम आता है?',
+    when: ['स्कूल/कॉलेज का निबंध या असाइनमेंट जिसमें शब्द-सीमा दी गई हो (जैसे 250 या 500 शब्द)।', 'भाषण की तैयारी — बोलने का समय देखकर 2 मिनट या 3 मिनट का भाषण बनाना।', 'Instagram बायो, X पोस्ट, YouTube टाइटल या SMS जिनकी अक्षर-सीमा होती है।', 'नौकरी की एप्लिकेशन या कवर लेटर को छोटा और साफ़ रखना।'],
+    tipsH: 'काम की बातें',
+    tips: ['भाषण के लिए: 1 मिनट ≈ 130 शब्द। 2 मिनट का भाषण ≈ 260 शब्द।', 'शब्द-सीमा का बॉक्स भरें — प्रोग्रेस बार बताएगा कितने और चाहिए।', '"सबसे ज़्यादा आए शब्द" देखकर एक ही शब्द बार-बार लिखने से बचें।', 'हिंदी SMS में 160 नहीं, 70 अक्षर का एक मैसेज होता है — लंबे हिंदी SMS कई हिस्सों में जाते हैं।'],
+    faqH: 'अक्सर पूछे जाने वाले सवाल',
+    faq: [['शब्द कैसे गिने जाते हैं?', 'स्पेस के बीच अक्षरों/अंकों का हर समूह एक शब्द है, किसी भी भाषा में। मात्रा वाले हिंदी और बांग्ला शब्द भी एक-एक शब्द गिने जाते हैं।'], ['क्या हिंदी अक्षर सही गिने जाते हैं?', 'हाँ। "अक्षर" में वही गिना जाता है जो एक अक्षर दिखता है — "कि" या "ক্ষ" एक। अलग लाइन में कोड पॉइंट भी हैं, जो SMS और कुछ वेबसाइटें गिनती हैं।'], ['मेरा भाषण कितनी देर का होगा?', 'बोलने का समय लगभग 130 शब्द प्रति मिनट से निकाला जाता है — स्कूल के शांत भाषण की रफ़्तार। पढ़ने का समय 200 शब्द प्रति मिनट से।'], ['क्या मेरा टेक्स्ट सेव या कहीं भेजा जाता है?', 'गिनती आपके ब्राउज़र में होती है और टेक्स्ट सिर्फ़ आपके फ़ोन में सेव होता है ताकि दोबारा मिल जाए। किसी सर्वर पर कुछ नहीं जाता।']],
+    privH: 'आपका टेक्स्ट, आपके पास', privText: 'यह टूल बिना सर्वर के आपके फ़ोन/ब्राउज़र में चलता है। टेक्स्ट कहीं अपलोड नहीं होता; सिर्फ़ आपके फ़ोन में सेव रहता है — "साफ़ करें" से मिटा सकते हैं।',
+    footer: 'फ़्री टूल · कुछ भी अपलोड नहीं होता',
+  },
+  en: {
+    brandSub: 'Free · your text stays on your phone', title: 'Word Counter — count words and characters',
+    sub: 'Type or paste text — words, characters, sentences and paragraphs are counted at once. Works in English, Hindi and Bangla, with reading/speaking time and limit checks.',
+    privacy: 'Your text is not sent anywhere. Counting happens in your own phone/browser.',
+    placeholder: 'Type or paste your text here…', copy: '📋 Copy', paste: '📥 Paste', clear: '🗑️ Clear', copied: '✅ Copied',
+    sWords: 'Words', sChars: 'Characters', sNoSp: 'No spaces', sSent: 'Sentences', sPara: 'Paragraphs', sRead: 'Reading time', sSpeak: 'Speaking time', sUnits: 'Code points (SMS)',
+    min: (m) => (m < 1 ? '< 1 min' : `${Math.round(m)} min`),
+    goalL: 'Word limit:', goalTxt: (w, g) => `${w} / ${g} words`, goalDone: '✅ Done', goalLeft: (n) => `${n} more needed`, goalOver: (n) => `${n} over`,
+    limH: 'Limit', lims: [['SMS (1 message)', 160, 'u'], ['X / Twitter post', 280, 'c'], ['Instagram bio', 150, 'c'], ['WhatsApp status', 700, 'c'], ['YouTube title', 100, 'c'], ['Google title (search)', 60, 'c'], ['Meta description', 160, 'c']],
+    topH: 'Most used words',
+    moreH: 'More writing tools', lHindi: ['⌨️ Hindi typing', 'English to Hindi'], lVoice: ['🎙️ Speak to type', 'Voice typing'], lKruti: ['🔤 Krutidev ↔ Unicode', 'Convert fonts'], lNibandh: ['✍️ Essays', '10 lines, short, long'], lSpeech: ['🎤 Speeches', 'For school'],
+    aboutH: 'What does this tool do?',
+    about: ['Essays, assignments, applications and social media posts often say "write in 300 words" or "up to 150 characters". This tool tells you, as you type, how many words, characters, sentences and paragraphs you have.', 'Hindi and Bangla letters are counted properly: "कि" or "ক্ষ" counts as one letter, the way it looks. SMS and some websites count code points instead — that is shown separately.'],
+    whenH: 'When is it useful?',
+    when: ['A school or college essay or assignment with a word limit (say 250 or 500 words).', 'Preparing a speech — use the speaking time to make a 2- or 3-minute speech.', 'An Instagram bio, X post, YouTube title or SMS with a character limit.', 'Keeping a job application or cover letter short and clear.'],
+    tipsH: 'Good to know',
+    tips: ['For a speech: 1 minute ≈ 130 words. A 2-minute speech ≈ 260 words.', 'Fill the word-limit box — the progress bar shows how many more you need.', 'Check "Most used words" to avoid repeating the same word.', 'A Hindi SMS holds 70 characters, not 160 — longer Hindi SMS go in several parts.'],
+    faqH: 'Frequently asked questions',
+    faq: [['How are words counted?', 'Every group of letters or numbers between spaces is one word, in any language. Hindi and Bangla words with matras count as one word each.'], ['Does it count Hindi letters correctly?', 'Yes. "Characters" counts what you see as one letter, so कि or ক্ষ counts as one, not as separate code points. A separate line shows the code points that SMS and some websites count.'], ['How long will my speech take?', 'Speaking time is worked out at about 130 words a minute, the pace of a calm school speech. Reading time uses about 200 words a minute.'], ['Is my text saved or sent anywhere?', 'It is counted inside your browser and saved only on your device so it is there next time. Nothing is sent to a server.']],
+    privH: 'Your text stays with you', privText: 'This tool runs in your phone/browser with no server. Your text is not uploaded; it is saved only on your phone — tap "Clear" to remove it.',
+    footer: 'Free tool · nothing is uploaded',
+  },
+  bn: {
+    brandSub: 'ফ্রি · লেখা ফোনেই থাকে', title: 'ওয়ার্ড কাউন্টার — শব্দ আর অক্ষর গোনো',
+    sub: 'লেখা টাইপ বা পেস্ট করো — শব্দ, অক্ষর, বাক্য, অনুচ্ছেদ সঙ্গে সঙ্গে গোনা হয়। ইংরেজি, হিন্দি আর বাংলা তিনটেতেই। সঙ্গে পড়া/বলার সময় আর সীমা যাচাই।',
+    privacy: 'তোমার লেখা কোথাও পাঠানো হয় না। গোনা হয় তোমার ফোন/ব্রাউজারেই।',
+    placeholder: 'এখানে লেখো বা পেস্ট করো…', copy: '📋 কপি', paste: '📥 পেস্ট', clear: '🗑️ মুছে ফেলো', copied: '✅ কপি হয়েছে',
+    sWords: 'শব্দ', sChars: 'অক্ষর', sNoSp: 'স্পেস ছাড়া', sSent: 'বাক্য', sPara: 'অনুচ্ছেদ', sRead: 'পড়ার সময়', sSpeak: 'বলার সময়', sUnits: 'কোড পয়েন্ট (SMS)',
+    min: (m) => (m < 1 ? '< ১ মিনিট' : `${Math.round(m)} মিনিট`),
+    goalL: 'শব্দসীমা:', goalTxt: (w, g) => `${w} / ${g} শব্দ`, goalDone: '✅ পূর্ণ', goalLeft: (n) => `আরও ${n} লাগবে`, goalOver: (n) => `${n} বেশি`,
+    limH: 'সীমা', lims: [['SMS (১টা মেসেজ)', 160, 'u'], ['X / Twitter পোস্ট', 280, 'c'], ['Instagram বায়ো', 150, 'c'], ['WhatsApp স্ট্যাটাস', 700, 'c'], ['YouTube টাইটেল', 100, 'c'], ['Google টাইটেল (সার্চ)', 60, 'c'], ['মেটা ডেসক্রিপশন', 160, 'c']],
+    topH: 'সবচেয়ে বেশি আসা শব্দ',
+    moreH: 'লেখার আরও টুল', lHindi: ['⌨️ হিন্দি টাইপিং', 'ইংরেজি থেকে হিন্দি'], lVoice: ['🎙️ বলে লেখো', 'ভয়েস টাইপিং'], lKruti: ['🔤 Krutidev ↔ Unicode', 'ফন্ট বদলাও'], lNibandh: ['✍️ রচনা', '১০ লাইন, ছোট, বড়'], lSpeech: ['🎤 বক্তৃতা', 'স্কুলের জন্য'],
+    aboutH: 'এই টুল কী করে?',
+    about: ['রচনা, অ্যাসাইনমেন্ট, আবেদন বা সোশ্যাল মিডিয়া পোস্ট — প্রায়ই লেখা থাকে "৩০০ শব্দে লেখো" বা "১৫০ অক্ষর পর্যন্ত"। এই টুল লিখতে লিখতেই বলে দেয় কটা শব্দ, অক্ষর, বাক্য আর অনুচ্ছেদ হলো।', 'হিন্দি আর বাংলার অক্ষর ঠিকভাবে গোনা হয়: "কি" বা "ক্ষ" একটা অক্ষর ধরা হয়, যেমন চোখে দেখায়। SMS আর কিছু ওয়েবসাইট কোড পয়েন্ট গোনে — সেটা আলাদা দেখানো আছে।'],
+    whenH: 'কখন কাজে লাগে?',
+    when: ['স্কুল/কলেজের রচনা বা অ্যাসাইনমেন্ট যেখানে শব্দসীমা দেওয়া (যেমন ২৫০ বা ৫০০ শব্দ)।', 'বক্তৃতার প্রস্তুতি — বলার সময় দেখে ২ বা ৩ মিনিটের বক্তৃতা বানানো।', 'Instagram বায়ো, X পোস্ট, YouTube টাইটেল বা SMS যার অক্ষরসীমা আছে।', 'চাকরির আবেদন বা কভার লেটার ছোট আর পরিষ্কার রাখা।'],
+    tipsH: 'কাজের কথা',
+    tips: ['বক্তৃতার জন্য: ১ মিনিট ≈ ১৩০ শব্দ। ২ মিনিটের বক্তৃতা ≈ ২৬০ শব্দ।', 'শব্দসীমার বাক্স ভরো — প্রোগ্রেস বার বলবে আর কত লাগবে।', '"সবচেয়ে বেশি আসা শব্দ" দেখে একই শব্দ বারবার লেখা এড়াও।', 'বাংলা/হিন্দি SMS-এ ১৬০ নয়, ৭০ অক্ষরে একটা মেসেজ — লম্বা SMS কয়েক ভাগে যায়।'],
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন',
+    faq: [['শব্দ কীভাবে গোনা হয়?', 'স্পেসের মাঝে অক্ষর/সংখ্যার প্রতিটি দল একটা শব্দ, যেকোনো ভাষায়। মাত্রাওয়ালা হিন্দি আর বাংলা শব্দও একটা করে গোনা হয়।'], ['হিন্দি/বাংলা অক্ষর কি ঠিক গোনা হয়?', 'হ্যাঁ। "অক্ষর"-এ সেটাই গোনা হয় যা একটা অক্ষর দেখায় — "কি" বা "ক্ষ" একটা। আলাদা লাইনে কোড পয়েন্টও আছে, যা SMS আর কিছু ওয়েবসাইট গোনে।'], ['আমার বক্তৃতা কতক্ষণের হবে?', 'বলার সময় প্রায় ১৩০ শব্দ প্রতি মিনিট ধরে বের করা হয় — স্কুলের শান্ত বক্তৃতার গতি। পড়ার সময় ২০০ শব্দ প্রতি মিনিট ধরে।'], ['আমার লেখা কি সেভ বা কোথাও পাঠানো হয়?', 'গোনা হয় তোমার ব্রাউজারে আর লেখা শুধু তোমার ফোনে সেভ থাকে যাতে আবার পাও। কোনো সার্ভারে কিছু যায় না।']],
+    privH: 'তোমার লেখা, তোমার কাছেই', privText: 'এই টুল সার্ভার ছাড়াই তোমার ফোন/ব্রাউজারে চলে। লেখা কোথাও আপলোড হয় না; শুধু তোমার ফোনে সেভ থাকে — "মুছে ফেলো" দিয়ে মুছতে পারো।',
+    footer: 'ফ্রি টুল · কিছুই আপলোড হয় না',
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const LANGS = ['hinglish', 'hi', 'en', 'bn'];
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('wc-lang')) ? store.get('wc-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nf = (n) => new Intl.NumberFormat('en-IN').format(n);
+const toast = (msg) => { let el = document.querySelector('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); } el.textContent = msg; el.classList.remove('hidden'); setTimeout(() => el.classList.add('hidden'), 2200); };
+
+// ---------- counting (Unicode aware: a "character" is what you see, so कि / ক্ষ count once)
+const seg = 'Segmenter' in Intl ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+const graphemes = (s) => (seg ? [...seg.segment(s)].length : [...s.replace(/[ऀ-ःऺ-ॏ॑-ॗॢॣঁ-ঃ়-ৗৢৣ‌‍]/g, '')].length);
+const WORD = /[\p{L}\p{N}\p{M}]+(?:['’.\-][\p{L}\p{N}\p{M}]+)*/gu;
+const stats = (s) => {
+  const words = s.match(WORD) || [];
+  const trimmed = s.trim();
+  const sentences = trimmed ? (trimmed.match(/[^.!?।॥\n]+[.!?।॥]+|[^.!?।॥\n]+$/gmu) || []).filter((x) => /[\p{L}\p{N}]/u.test(x)).length : 0;
+  const paras = trimmed ? trimmed.split(/\n\s*\n+/).filter((p) => p.trim()).length : 0;
+  return { words: words.length, chars: graphemes(s), noSp: graphemes(s.replace(/\s/g, '')), units: [...s].length, sentences, paras, list: words };
+};
+const STOP = new Set(['the', 'a', 'an', 'and', 'or', 'of', 'to', 'in', 'is', 'it', 'for', 'on', 'with', 'as', 'at', 'by', 'be', 'this', 'that', 'are', 'was', 'i', 'you', 'we', 'he', 'she', 'they', 'my',
+  'है', 'हैं', 'का', 'की', 'के', 'को', 'में', 'से', 'और', 'पर', 'भी', 'तो', 'था', 'थी', 'थे', 'एक', 'यह', 'वह', 'हम', 'ने', 'न', 'ही', 'हो', 'कि', 'जो',
+  'এবং', 'ও', 'এই', 'সে', 'আমি', 'তুমি', 'আর', 'হয়', 'করে', 'থেকে', 'জন্য', 'না', 'কি', 'যে', 'একটি']);
+
+const ed = $('ed');
+const render = () => {
+  const s = stats(ed.value);
+  const cells = [['sWords', nf(s.words)], ['sChars', nf(s.chars)], ['sNoSp', nf(s.noSp)], ['sSent', nf(s.sentences)], ['sPara', nf(s.paras)], ['sRead', t('min')(s.words / 200)], ['sSpeak', t('min')(s.words / 130)], ['sUnits', nf(s.units)]];
+  $('stats').innerHTML = cells.map(([k, v]) => `<div class="stat"><b>${v}</b><span>${esc(t(k))}</span></div>`).join('');
+  // SMS: 160 GSM letters, or 70 when the text has Hindi/Bangla (Unicode SMS)
+  const uni = /[^\x00-\x7f]/.test(ed.value);
+  $('limits').innerHTML = t('lims').map(([name, max, kind]) => {
+    const lim = kind === 'u' && uni ? 70 : max, n = kind === 'u' ? s.units : s.chars;
+    return `<div class="lim${n > lim ? ' over' : ''}"><span>${esc(name)}${kind === 'u' && uni ? ' · 70' : ''}</span><em>${nf(n)} / ${nf(lim)}</em></div>`;
+  }).join('');
+  const g = parseInt($('goal').value, 10);
+  if (g > 0) { $('goalBar').style.width = `${Math.min(100, (s.words / g) * 100)}%`; $('goalTxt').textContent = `${t('goalTxt')(s.words, g)} · ${s.words === g ? t('goalDone') : s.words < g ? t('goalLeft')(g - s.words) : t('goalOver')(s.words - g)}`; }
+  else { $('goalBar').style.width = '0'; $('goalTxt').textContent = ''; }
+  const freq = new Map(); s.list.forEach((w) => { const k = w.toLowerCase(); if (k.length > 1 && !STOP.has(k) && !/^\d+$/.test(k)) freq.set(k, (freq.get(k) || 0) + 1); });
+  const top = [...freq].filter(([, c]) => c > 1).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  $('topBox').classList.toggle('hidden', !top.length);
+  $('top').innerHTML = top.map(([w, c]) => `<tr><td>${esc(w)}</td><td>${c}×</td></tr>`).join('');
+};
+let saveT = 0;
+ed.addEventListener('input', () => { render(); clearTimeout(saveT); saveT = setTimeout(() => store.set('wc-text', ed.value), 400); });
+$('goal').addEventListener('input', () => { store.set('wc-goal', $('goal').value); render(); });
+$('copyBtn').addEventListener('click', async () => { try { await navigator.clipboard.writeText(ed.value); } catch (e) { ed.select(); document.execCommand('copy'); } toast(t('copied')); });
+$('pasteBtn').addEventListener('click', async () => { try { const v = await navigator.clipboard.readText(); ed.value += (ed.value && !ed.value.endsWith('\n') ? '\n' : '') + v; } catch (e) { ed.focus(); } ed.dispatchEvent(new Event('input')); });
+$('clearBtn').addEventListener('click', () => { ed.value = ''; ed.dispatchEvent(new Event('input')); ed.focus(); });
+
+const plain = (h) => String(h).replace(/<[^>]+>/g, '');
+const faqLd = (faq) => JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
+const P = { hi: '', en: '/en', hinglish: '/hinglish', bn: '/bn' };
+const LINKS = [['lHindi', () => `/tools/hindi-typing/?lang=${lang}`], ['lVoice', () => `/tools/voice-typing/?lang=${lang}`], ['lKruti', () => `/tools/krutidev/?lang=${lang}`], ['lNibandh', () => `${P[lang]}/nibandh/`], ['lSpeech', () => `${P[lang]}/speech/`]];
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'hi-Latn' : lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('langSel').value = lang; ed.placeholder = t('placeholder');
+  $('aboutText').innerHTML = t('about').map((s) => `<p>${s}</p>`).join('');
+  $('whenList').innerHTML = t('when').map((s) => `<li>${s}</li>`).join('');
+  $('tipList').innerHTML = t('tips').map((s) => `<li>${s}</li>`).join('');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = faqLd(t('faq'));
+  $('links').innerHTML = LINKS.map(([k, f]) => `<a href="${f()}">${esc(t(k)[0])}<small>${esc(t(k)[1])}</small></a>`).join('');
+  render();
+};
+$('langSel').addEventListener('change', (e) => { lang = e.target.value; store.set('wc-lang', lang); applyLang(); });
+
+$('year').textContent = new Date().getFullYear();
+ed.value = store.get('wc-text') || ''; $('goal').value = store.get('wc-goal') || '';
+applyLang();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+if (params.has('selftest')) {
+  const out = $('selftest'); out.classList.remove('hidden'); const log = (s) => { out.textContent += `${s}\n`; };
+  const chk = (name, got, exp) => log(`${got === exp ? 'PASS' : 'FAIL'} ${name}: ${got}${got === exp ? '' : ` (expected ${exp})`}`);
+  let s = stats('Hello world. This is a test!\n\nSecond paragraph here.');
+  chk('en words', s.words, 9); chk('en sentences', s.sentences, 3); chk('en paragraphs', s.paras, 2);
+  s = stats('मेरा नाम राहुल है। मैं स्कूल जाता हूँ।'); chk('hi words', s.words, 8); chk('hi sentences', s.sentences, 2);
+  s = stats('कि'); chk('hi grapheme कि', s.chars, 1); chk('hi code points कि', s.units, 2);
+  s = stats('আমি বাংলায় কথা বলি।'); chk('bn words', s.words, 4); chk('bn grapheme ক্ষ', stats('ক্ষ').chars, 1);
+  s = stats("don't stop-me 2026"); chk('apostrophe/hyphen words', s.words, 3);
+  chk('empty', stats('   ').words, 0);
+  ['hi', 'en', 'hinglish', 'bn'].forEach((l) => { const miss = Object.keys(T.en).filter((k) => !(k in T[l])); log(`${miss.length ? 'FAIL' : 'PASS'} text ${l}${miss.length ? `: ${miss.join(',')}` : ''}`); });
+  log('DONE');
+}
+</script>
+</body>
+</html>

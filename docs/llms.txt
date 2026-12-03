@@ -261,6 +261,9 @@ All text is written by NextGrade or is public domain (old folk tales retold in o
 - [Image Compressor — 20/50/100 KB](https://nextgrade.in/tools/image-compress/): Make a photo 20, 50, 100, 200 KB or any size. JPG or WebP, many photos at once, ZIP download.
 - [PDF Compressor — 100/200/500 KB](https://nextgrade.in/tools/pdf-compress/): Make a PDF smaller than 100, 200, 500 KB or 1 MB for form uploads. Black & white option for scans.
 - [JPG / Photo to PDF](https://nextgrade.in/tools/jpg-to-pdf/): Many photos (marksheet, ID, certificates) into one PDF — A4, reorder, rotate, and a KB limit.
+- [Hindi Typing (English to Hindi)](https://nextgrade.in/tools/hindi-typing/): Type in English letters and press space — it turns into Hindi: namaste → नमस्ते. No app, works offline.
+- [Word Counter](https://nextgrade.in/tools/word-counter/): Words, characters, sentences, paragraphs — English, Hindi, Bangla. Reading/speaking time and SMS, Instagram, X limits.
+- [PDF to JPG](https://nextgrade.in/tools/pdf-to-jpg/): Every PDF page as a JPG or PNG image — pick the quality, set a KB limit, one page or all in a ZIP.
 - [PDF Merge & Split](https://nextgrade.in/tools/pdf-merge/): Join PDFs into one, take out or delete pages, rotate pages — text and quality stay the same.
 - [Image Resizer — px / cm / inch](https://nextgrade.in/tools/image-resize/): Resize a photo to an exact size: 3.5×4.5 cm, 200×230, 600×600 or your own — with crop, background and a KB limit.
 - [Image Crop & Rotate](https://nextgrade.in/tools/image-crop/): Crop a photo (1:1, 4:3, 16:9, passport), rotate, straighten and flip — save as JPG, PNG or WebP.
