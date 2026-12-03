@@ -88,6 +88,7 @@ import { buildNumberWords, browserScript as nwScript, NW_NAV } from './src/numwo
 import { buildDesiNaap, DN_NAV } from './src/desi-naap.mjs';
 import { buildRto, RTO_NAV } from './src/rto.mjs';
 import { buildWorld, loadRates, WORLD_NAV } from './src/world.mjs';
+import { midnightWidget } from './src/call-india.mjs';
 import { buildSunCompare, SC_NAV } from './src/sun-compare.mjs';
 import { buildConstruction, CC_NAV } from './src/construction.mjs';
 import { buildSolar, SOLAR_NAV, INV_NAV } from './src/solar.mjs';
@@ -114,6 +115,7 @@ const tools = allTools.filter((tl) => isLive(`tool:${tl.slug}`));
 const NAAM_LIVE = isLive('page:naam-wali-image');
 const SHAADI_LIVE = isLive('page:shaadi-card');
 const PAHELI_LIVE = isLive('page:paheliyan');
+const TIME_INDIA_LIVE = isLive('page:time-india'); // W5: /time/india/ "India time now" (user 3 Dec 2026)
 const WORLD_NAMAZ_LIVE = isLive('page:world-namaz'); // W1: namaz + Ramzan 2027 for 32 world cities (user 3 Dec 2026)
 const HOLIDAYS_LIVE = isLive('page:holidays'); // /holidays/<year>/ (user 2 Dec 2026)
 const HOL_Y = holidayYear(todayIST());
@@ -877,7 +879,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
   buildRashi(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildNavratri(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildVyakaran(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
-  buildWorld(L, { page, write, P, esc, T, breadcrumbLd, fx: FX });
+  buildWorld(L, { page, write, P, esc, T, breadcrumbLd, fx: FX, indiaLive: TIME_INDIA_LIVE });
   buildSunCompare(L, { page, write, P, esc, T, breadcrumbLd });
   buildConstruction(L, { page, write, P, esc, T, breadcrumbLd });
   buildSolar(L, { page, write, P, esc, T, breadcrumbLd });
@@ -914,6 +916,7 @@ ${fromBanner(L, F.greet(x.name), f.emoji)}
 <h1>${f.emoji} ${esc(x.name)}${nd ? ` ${esc(String(nd.year))}` : ''} <span style="color:var(--muted);font-weight:600">· ${esc(x.alt)}</span></h1>
 ${nd ? `<div class="when-box"><p class="when-q">📅 ${esc(nd.q)}</p><p class="when-a"><b>${esc(nd.date)}</b>, ${esc(nd.weekday)}${nd.approx ? ` (${esc(DT.approx)})` : ''} · <span class="when-left">${esc(nd.left)}</span></p><p class="when-note">${esc(nd.a)} <a href="${P(L, `/festivals/${LIST_YEAR}/`)}">${esc(DT.listLink(LIST_YEAR))}</a></p></div>` : ''}
 <p class="lead">${esc(x.intro)}</p>
+${f.slug === 'new-year' ? midnightWidget(L.code, P, L, 'ny', TIME_INDIA_LIVE) : ''}
 ${celebrateButton(L, 'festival', f.slug)}
 ${NAVRATRI_FEST_LINK[f.slug] && ['hi', 'en', 'bn'].includes(L.code) ? `<div class="btns"><a class="btn btn-ghost" href="${P(L, '/navratri/')}">🪔 ${esc({ hi: 'नवरात्रि 2027 — किस दिन कौन सी देवी', en: 'Navratri 2027 — which goddess on which day', bn: 'নবরাত্রি ২০২৭ — কোন দিন কোন দেবী' }[L.code])}</a></div>` : ''}
 ${(() => { // school speech + essay for this festival (2 Dec 2026: essays linked too, e.g. Christmas / New Year)
@@ -995,6 +998,7 @@ ${faqBlock(faq)}
 ${fromBanner(L, x.greet, w.emoji)}
 <h1>${w.emoji} ${wishTitle ? esc(wishTitle.split(' — ')[0]) : `${esc(x.name)} <span style="color:var(--muted);font-weight:600">· ${esc(x.alt)}</span>`}</h1>
 <p class="lead">${esc(x.intro)}</p>
+${w.slug === 'birthday' ? midnightWidget(L.code, P, L, 'next', TIME_INDIA_LIVE) : ''}
 ${celebrateButton(L, 'wish', w.slug)}
 <h2>${esc(W.wishesH(x.name))}</h2>
 <ul class="wish-list">${wishItems(L, x.wishes)}</ul>

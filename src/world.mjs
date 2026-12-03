@@ -5,6 +5,7 @@
  * (the daily release) and cached in src/fx-cache.json so a failed fetch never breaks the build.
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { callBlock, callText, CALL_LINK, buildTimeIndia } from './call-india.mjs';
 
 export const PLACES = [
   ['dubai', 'Asia/Dubai', '🇦🇪', { hi: 'दुबई (UAE)', en: 'Dubai (UAE)', hinglish: 'Dubai (UAE)', bn: 'দুবাই (UAE)' }],
@@ -113,7 +114,7 @@ const TX = {
 export const WORLD_NAV = Object.fromEntries(Object.entries(TX).map(([k, v]) => [k, [v.tNav, v.cNav]]));
 const PLACE_CUR = { dubai: 'AED', 'abu-dhabi': 'AED', 'saudi-arabia': 'SAR', qatar: 'QAR', kuwait: 'KWD', oman: 'OMR', bahrain: 'BHD', london: 'GBP', 'new-york': 'USD', california: 'USD', toronto: 'CAD', sydney: 'AUD', singapore: 'SGD', malaysia: 'MYR', nepal: 'NPR', bangladesh: 'BDT', japan: 'JPY' };
 
-export function buildWorld(L, { page, write, P, esc, T, breadcrumbLd, fx }) {
+export function buildWorld(L, { page, write, P, esc, T, breadcrumbLd, fx, indiaLive = false }) {
   const code = L.code, X = TX[code], LOC = { hi: 'hi-IN', bn: 'bn-IN', en: 'en-IN', hinglish: 'en-IN' }[code];
   const css = '<style>.wt-clock{color:#1f2937;text-align:center;padding:18px;border-radius:18px;background:linear-gradient(135deg,#e7f5ff,#f3f0ff);border:1px solid var(--line);margin:12px 0}.wt-clock b{display:block;font-size:46px;font-weight:800;letter-spacing:1px}.wt-clock span{font-size:16px}.wt-t{width:100%;border-collapse:collapse}.wt-t td,.wt-t th{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}.cx-ans{color:#2b2118;font-size:28px;font-weight:800;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#ebfbee,#fff9db);border:1px solid var(--line);margin:12px 0}.cx-c{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.cx-c input{width:150px;padding:10px;border-radius:10px;border:1px solid var(--line);font:inherit;font-size:18px;background:var(--surface);color:var(--text)}#cx-out,#cx-out2{font-size:20px;font-weight:800}</style>';
   const now = Date.now(), inOff = 330;
@@ -126,8 +127,9 @@ export function buildWorld(L, { page, write, P, esc, T, breadcrumbLd, fx }) {
     body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › ${esc(X.tNav)}</p><h1>${esc(X.tHubH1)}</h1>
 <table class="wt-t">${PLACES.map(([s, tz, fl, n]) => `<tr><td>${fl} <a href="${tLink(s)}">${esc(n[code])}</a></td><td><b data-tz="${tz}"></b></td><td><small>${esc(X.diff(n[code].split(' (')[0], (inOff - offMin(tz, now)) / 60))}</small></td></tr>`).join('')}</table>
 <script>(function(){function t(){document.querySelectorAll('[data-tz]').forEach(function(e){e.textContent=new Intl.DateTimeFormat('${LOC}',{timeZone:e.dataset.tz,hour:'numeric',minute:'2-digit',weekday:'short'}).format(new Date())})}t();setInterval(t,20000)})();</script>
-<div class="ad" aria-hidden="true"></div><p><a class="btn btn-ghost" href="${P(L, '/currency/')}">${esc(X.cNav)} →</a></p></div>`,
+<div class="ad" aria-hidden="true"></div><p>${indiaLive ? `<a class="btn btn-primary" href="${P(L, '/time/india/')}">${esc(CALL_LINK[code])}</a> ` : ''}<a class="btn btn-ghost" href="${P(L, '/currency/')}">${esc(X.cNav)} →</a></p></div>`,
   }));
+  if (indiaLive) buildTimeIndia(L, { page, write, P, esc, T, breadcrumbLd, X });
   for (const [s, tz, fl, n] of PLACES) {
     const N = n[code], short = N.split(' (')[0], path = `/time/${s}/`, h = (inOff - offMin(tz, now)) / 60;
     const jan = offMin(tz, Date.UTC(2027, 0, 15)), jul = offMin(tz, Date.UTC(2027, 6, 15)), dst = jan !== jul;
@@ -142,8 +144,8 @@ export function buildWorld(L, { page, write, P, esc, T, breadcrumbLd, fx }) {
 <p class="lead"><b>${esc(X.diff(short, h))}</b>${dst ? `<br><small>${esc(X.dst)}</small>` : ''}</p>
 <h2>${esc(X.tableH(short))}</h2><table class="wt-t"><tr><th>🇮🇳 ${esc(X.india)}</th><th>${fl} ${esc(short)}</th></tr>${rows}</table>
 <div class="ad" aria-hidden="true"></div>
-<h2>${esc(X.callH)}</h2><p>${esc(X.call(short))}</p>
-${(() => { const Q = TZQ[code], u = dst ? `${utcTxt(jan)} / ${utcTxt(jul)}` : utcTxt(jan); const fq = [[Q.q1(short), X.diff(short, h) + (dst ? ` ${X.dst}` : '')], [Q.q2(short), Q.zone(short, tz, u)], [Q.q3(short), dst ? Q.a3y : Q.a3n], [Q.q4(short), X.call(short)]]; return `<h2>${esc(Q.h)}</h2><p>${esc(Q.zone(short, tz, u))}</p><h2>${esc(Q.faqH)}</h2>${fq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: fq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }).replace(/</g, '\\u003c')}</script>`; })()}
+<h2>${esc(X.callH)}</h2>${callBlock(code, LOC, tz, short, esc, now)}${indiaLive ? `<p><a href="${P(L, '/time/india/')}">${esc(CALL_LINK[code])}</a></p>` : ''}
+${(() => { const Q = TZQ[code], u = dst ? `${utcTxt(jan)} / ${utcTxt(jul)}` : utcTxt(jan); const fq = [[Q.q1(short), X.diff(short, h) + (dst ? ` ${X.dst}` : '')], [Q.q2(short), Q.zone(short, tz, u)], [Q.q3(short), dst ? Q.a3y : Q.a3n], [Q.q4(short), callText(code, LOC, tz, short, now)]]; return `<h2>${esc(Q.h)}</h2><p>${esc(Q.zone(short, tz, u))}</p><h2>${esc(Q.faqH)}</h2>${fq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: fq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }).replace(/</g, '\\u003c')}</script>`; })()}
 <p class="chips">${cur ? `<a class="tag" href="${cLink(cur)}">${esc(X.curL)}: ${cur}</a>` : ''} ${PLACES.filter((x) => x[0] !== s).slice(0, 8).map(([s2, , f2, n2]) => `<a class="tag" href="${tLink(s2)}">${f2} ${esc(n2[code].split(' (')[0])}</a>`).join(' ')}</p></div>${clockJs(tz)}`,
     }));
   }
