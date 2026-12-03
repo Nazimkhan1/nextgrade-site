@@ -1986,7 +1986,7 @@ ${faqBlock(H.faq)}
 
   // About (home-page layout, src/about.mjs) + Contact
   {
-    const A = aboutPage(L, { T, P, esc, site: SITE, counts: { tools: tools.length, calc: CALCS.length, stories: stories.length, study: ESSAYS.length + SPEECHES.length, fest: festivals.length, games: games.length } });
+    const A = aboutPage(L, { T, P, esc, site: SITE, email: CONTACT, counts: { tools: tools.length, calc: CALCS.length, stories: stories.length, study: ESSAYS.length + SPEECHES.length, fest: festivals.length, games: games.length } });
     write(L, '/about/', page(L, { path: '/about/', title: `${T.about.title} | ${NAME}`, description: T.about.desc, jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [T.about.title, '/about/']]), A.jsonLd], body: A.body }));
   }
   [
