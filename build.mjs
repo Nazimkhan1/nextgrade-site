@@ -74,6 +74,7 @@ import { buildSurya } from './src/surya.mjs';
 import { buildCreatorGuide } from './src/creator-guide.mjs';
 import { buildTithi } from './src/tithi-pages.mjs';
 import { buildHolidays, HOLIDAYS_NAV, holidayYear } from './src/holidays.mjs';
+import { aboutPage } from './src/about.mjs';
 import { buildSarkari, SARKARI_NAV } from './src/sarkari-guide.mjs';
 import { buildKaise, KAISE_NAV, KAISE_LIST, kaiseLinks } from './src/kaise-karein.mjs';
 import { buildPranayam, PRANAYAM_NAV } from './src/pranayam.mjs';
@@ -1983,9 +1984,12 @@ ${faqBlock(H.faq)}
     );
   }
 
-  // About + Contact
+  // About (home-page layout, src/about.mjs) + Contact
+  {
+    const A = aboutPage(L, { T, P, esc, site: SITE, counts: { tools: tools.length, calc: CALCS.length, stories: stories.length, study: ESSAYS.length + SPEECHES.length, fest: festivals.length, games: games.length } });
+    write(L, '/about/', page(L, { path: '/about/', title: `${T.about.title} | ${NAME}`, description: T.about.desc, jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [T.about.title, '/about/']]), A.jsonLd], body: A.body }));
+  }
   [
-    ['/about/', T.about, T.about.html(P(L, '/contact/'))],
     ['/contact/', T.contact, T.contact.html(CONTACT)],
   ].forEach(([path, X, html]) =>
     write(

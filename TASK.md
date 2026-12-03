@@ -456,3 +456,6 @@ Each page has: a short write-up, 10+ Hindi/Hinglish wishes + English wishes with
 - [x] `/kaise-karein/` guides (`src/kaise-karein.mjs`).
 - [x] Bijli bill calculator `/calculator/bijli-bill/` (`src/calculators.mjs`, `src/assets/calc.js`) — plan item D4, done early.
 - Note: English festival pages keep their "wishes in Hindi" block — user decided 2 Dec: "jaisa hai waisa rahne do".
+
+## 3 Dec 2026: About page redone (user: "about us page ka content thora badhiya kar do")
+- [x] `src/about.mjs`: home-page layout — hero box (badges, lead, live counts as tiles: tools, calculators, stories, essays+speeches, festivals, games; rounded down to 5 with "+", Bengali digits on /bn/), "why we built it", 6 principles (cards), "how we check information" (panchang maths, Eid "expected", DoPT/Income Tax/UIDAI/RBI, yearly re-check), then the older sections from `ui.mjs` (how we write, data, what you'll find, ads), corrections + contact button. AboutPage + Organization JSON-LD. 4 languages.
