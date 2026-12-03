@@ -192,7 +192,7 @@ export const PAIR_UI = {
 export const pairCount = COUNT;
 // new titles for wish pages (birthday title stays in build.mjs)
 export const WISH_TITLES = {
-  anniversary: { hi: 'शादी की सालगिरह की शुभकामनाएँ हिंदी और English में — पति-पत्नी, माँ-पापा, बेटी-दामाद के लिए 40+ | NextGrade', en: 'Marriage Anniversary Wishes in Hindi and English — 40+ for Husband, Wife, Parents and Family | NextGrade', hinglish: 'Marriage Anniversary Wishes in Hindi English — 40+ Pati-Patni, Maa-Papa, Beti-Damad ke liye | NextGrade', bn: 'বিবাহবার্ষিকীর শুভেচ্ছা — হিন্দি, English আর বাংলায় ৪০+ | NextGrade' },
+  anniversary: { hi: 'शादी की सालगिरह की शुभकामनाएँ हिंदी और English में — 40+ कॉपी करें | NextGrade', en: 'Marriage Anniversary Wishes in Hindi and English — 40+ to Copy | NextGrade', hinglish: 'Marriage Anniversary Wishes in Hindi English — 40+ Pati-Patni, Maa-Papa, Beti-Damad ke liye | NextGrade', bn: 'বিবাহবার্ষিকীর শুভেচ্ছা — হিন্দি, English আর বাংলায় ৪০+ | NextGrade' },
   'good-morning': { hi: 'गुड मॉर्निंग / सुप्रभात शुभकामनाएँ हिंदी और English में — 25+ पॉज़िटिव और भक्ति संदेश | NextGrade', en: 'Good Morning Wishes in Hindi and English — 25+ Positive and Devotional Messages | NextGrade', hinglish: 'Good Morning Wishes in Hindi English — 25+ Positive aur Bhakti Messages | NextGrade', bn: 'শুভ সকালের শুভেচ্ছা — হিন্দি, English আর বাংলায় ২৫+ | NextGrade' },
   'good-night': { hi: 'गुड नाइट / शुभ रात्रि शुभकामनाएँ हिंदी और English में — 20+ प्यारे संदेश | NextGrade', en: 'Good Night Wishes in Hindi and English — 20+ Sweet Messages | NextGrade', hinglish: 'Good Night Wishes in Hindi English — 20+ Pyaare Messages | NextGrade', bn: 'শুভ রাত্রির শুভেচ্ছা — হিন্দি, English আর বাংলায় ২০+ | NextGrade' },
 };

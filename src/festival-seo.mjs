@@ -27,7 +27,7 @@ const FEST_SEO = {
   'guru-gobind-singh-jayanti': {
     updated: '2026-12-01', // sitemap lastmod
     hi: {
-      title: 'गुरु गोबिंद सिंह जयंती {Y} कब है? प्रकाश पर्व (गुरपुरब) की तारीख़ | NextGrade',
+      title: 'गुरु गोबिंद सिंह जयंती {Y}: {DM}, {WD} — प्रकाश पर्व की तारीख़ | NextGrade',
       desc: 'गुरु गोबिंद सिंह जी का प्रकाश पर्व {Y} में {DATE}, {WD} को है। 5 जनवरी क्यों कहते हैं, नगर कीर्तन, इतिहास, सीख और प्रकाश पर्व की शुभकामनाएँ।',
       sections: [
         {
@@ -61,7 +61,7 @@ const FEST_SEO = {
       ],
     },
     en: {
-      title: 'Guru Gobind Singh Jayanti {Y}: Prakash Purab (Birthday) Date and Wishes | NextGrade',
+      title: 'Guru Gobind Singh Ji Birthday {Y}: {DM}, {WD} — Prakash Purab | NextGrade',
       desc: 'Guru Gobind Singh Ji\'s birthday (Prakash Purab) in {Y} is on {WD}, {DATE}. Why some say 5 January, the Nagar Kirtan, history, teachings and wishes.',
       sections: [
         {
@@ -95,7 +95,7 @@ const FEST_SEO = {
       ],
     },
     hinglish: {
-      title: 'Guru Gobind Singh Jayanti {Y} Kab Hai? Prakash Purab Date aur Wishes | NextGrade',
+      title: 'Guru Gobind Singh Jayanti {Y} Kab Hai? {DM}, {WD} — Prakash Purab | NextGrade',
       desc: 'Guru Gobind Singh Ji ka Prakash Purab {Y} mein {DATE}, {WD} ko hai. 5 January kyun kehte hain, Nagar Kirtan, itihaas, seekh aur wishes.',
       sections: [
         {
@@ -129,7 +129,7 @@ const FEST_SEO = {
       ],
     },
     bn: {
-      title: 'গুরু গোবিন্দ সিং জয়ন্তী {Y} কবে? প্রকাশ পর্বের (গুরপুরব) তারিখ | NextGrade',
+      title: 'গুরু গোবিন্দ সিং জয়ন্তী {Y}: {DM}, {WD} — প্রকাশ পর্ব | NextGrade',
       desc: 'গুরু গোবিন্দ সিংজির প্রকাশ পর্ব {Y}-এ {DATE}, {WD}। কেন কেউ 5 জানুয়ারি বলেন, নগর কীর্তন, ইতিহাস, শিক্ষা আর শুভেচ্ছা।',
       sections: [
         {
@@ -188,8 +188,8 @@ FEST_SEO['new-year'] = {
     };
   },
   hi: {
-    title: 'नया साल {Y} कब है? Happy New Year की तारीख़, दिन और शुभकामनाएँ | NextGrade',
-    desc: 'नया साल {Y} {WD}, 1 जनवरी को है; जश्न 31 दिसंबर ({EWD}) की रात। हिंदू नव वर्ष (विक्रम संवत {VS}), सबसे पहले कहाँ आता है, पूरी जानकारी और शुभकामनाएँ।',
+    title: 'नया साल {Y} कब है? {WD}, 1 जनवरी — काउंटडाउन और शुभकामनाएँ | NextGrade',
+    desc: 'नया साल {Y} {WD}, 1 जनवरी को है; जश्न 31 दिसंबर ({EWD}) की रात। लाइव काउंटडाउन, हिंदी-English शुभकामनाएँ, विक्रम संवत {VS}, निबंध और भाषण।',
     sections: [
       {
         h: 'नया साल {Y}: तारीख़ और दिन',
@@ -215,8 +215,8 @@ FEST_SEO['new-year'] = {
     ],
   },
   en: {
-    title: 'When Is New Year {Y}? Date, Day, Countdown and Wishes | NextGrade',
-    desc: 'New Year {Y} is on {WD}, 1 January; New Year\'s Eve is {EWD}, 31 December {PY}. Hindu New Year (Vikram Samvat {VS}), where it starts first, and wishes.',
+    title: 'New Year {Y}: {WD}, 1 January — Countdown and Wishes | NextGrade',
+    desc: 'New Year {Y} is on {WD}, 1 January; New Year\'s Eve is {EWD}, 31 December {PY}. Live countdown, wishes in Hindi and English, Vikram Samvat {VS}, essay and speech.',
     sections: [
       {
         h: 'New Year {Y}: date and day',
@@ -242,7 +242,7 @@ FEST_SEO['new-year'] = {
     ],
   },
   hinglish: {
-    title: 'Naya Saal {Y} Kab Hai? Happy New Year Date, Din aur Wishes | NextGrade',
+    title: 'Naya Saal {Y} Kab Hai? {WD}, 1 January — Countdown aur Wishes | NextGrade',
     desc: 'Naya saal {Y} {WD}, 1 January ko hai; jashn 31 December ({EWD}) ki raat. Hindu nav varsh (Vikram Samvat {VS}), sabse pehle kahan aata hai, aur wishes.',
     sections: [
       {
@@ -269,7 +269,7 @@ FEST_SEO['new-year'] = {
     ],
   },
   bn: {
-    title: 'নতুন বছর {Y} কবে? Happy New Year-এর তারিখ, বার আর শুভেচ্ছা | NextGrade',
+    title: 'নতুন বছর {Y} কবে? {WD}, ১ জানুয়ারি — কাউন্টডাউন আর শুভেচ্ছা | NextGrade',
     desc: 'নতুন বছর {Y} {WD}, 1 জানুয়ারি; উৎসব 31 ডিসেম্বর ({EWD}) রাতে। হিন্দু নববর্ষ (বিক্রম সংবৎ {VS}), সবার আগে কোথায় আসে, আর শুভেচ্ছা।',
     sections: [
       {
