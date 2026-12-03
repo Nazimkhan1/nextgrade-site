@@ -11,6 +11,7 @@
  * Ramzan 1448: Umm al-Qura 1 Ramadan = 8 Feb 2027 (Intl), so 8 Feb is the expected first fast abroad;
  * Nepal/Bangladesh follow local sighting like India (~9 Feb). Always "expected" + "follow your masjid".
  */
+import { qiblaCompass } from './qibla-compass.mjs';
 const RAD = Math.PI / 180;
 
 // method: [fajr angle, isha angle, isha minutes after maghrib (0 = use angle), high-latitude rule]
@@ -258,12 +259,12 @@ var row=document.querySelector('tr[data-d="'+y+'"]');if(row)row.className='today
         path, title: X.nT(n, cn), description: X.nD(n, hmT(today, t0.fajr, c.tz), hmT(today, t0.maghrib, c.tz), cn), langs,
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [{ hi: 'नमाज़ का समय', en: 'Namaz time', bn: 'নামাজের সময়' }[code], '/namaz-time/'], [n, path]]), faqLd(faq)],
         body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/namaz-time/#world')}">${esc({ hi: 'नमाज़ का समय', en: 'Namaz time', bn: 'নামাজের সময়' }[code])}</a> › ${esc(n)}</p>
-<h1>🕌 ${esc(X.nH1(n))}</h1><h2>${esc(X.today)} — <span id="nz-day">${esc(dLabel(code, today))}</span></h2>${now}${live}<p class="note">${esc(X.local(c.tz))}</p>
+<h1>🕌 ${esc(X.nH1(n))}</h1><h2>${esc(X.today)} — <span id="nz-day">${esc(dLabel(code, today))}</span></h2>${now}${live}<p class="note">${esc(X.local(c.tz))}</p>${km < 20 ? '' : `<p><a class="tag" href="#qibla">🧭 ${esc({ hi: 'क़िबला कंपास — दिशा देखें', en: 'Qibla compass — find the direction', bn: 'কিবলা কম্পাস — দিক দেখুন' }[code])}</a></p>`}
 <div class="ad" aria-hidden="true"></div>
 <h2>${esc(X.methodH)}</h2><p>${esc(X.method(mt))}</p>
 <h2>${esc(X.indiaH)}</h2><p>${esc(X.india(n, offText(code, o), hmT(today, t0.maghrib, c.tz), hmT(today, t0.maghrib, 'Asia/Kolkata')))}</p>
 <h2>${esc(X.next30)}</h2><div class="table-wrap"><table class="rz-t"><tr><th>${esc(X.date)}</th>${X.names.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${days.map(([d, r]) => `<tr data-d="${d}"><td>${esc(dLabel(code, d))}</td>${KEYS.map((k) => `<td>${hmT(d, r[k], c.tz)}</td>`).join('')}</tr>`).join('')}</table></div>
-<h2>${esc(X.qH(n))}</h2><p>${esc(km < 20 ? X.qHere : X.q(n, Dg(code, qb), Dg(code, km.toLocaleString('en-IN'))))}</p>
+<h2 id="qibla">${esc(X.qH(n))}</h2><p>${esc(km < 20 ? X.qHere : X.q(n, Dg(code, qb), Dg(code, km.toLocaleString('en-IN'))))}</p>${km < 20 ? '' : qiblaCompass(code, qibla(c.lat, c.lon), esc)}
 <h2>${esc(X.jH)}</h2><p>${esc(X.j(hmT(today, t0.zuhr, c.tz)))}</p>
 ${moon ? `<h2>${esc(X.moonH(cn))}</h2><p>${esc(moon[code])}</p>` : ''}
 ${faqHtml(faq)}

@@ -9,6 +9,7 @@
  */
 import { RZ_CITIES, rzLangs } from './ramzan.mjs';
 import { BIG } from './weather-extra.mjs';
+import { qiblaCompass } from './qibla-compass.mjs';
 import { cityName, stateName } from './weather.mjs';
 
 const RAD = Math.PI / 180;
@@ -105,9 +106,9 @@ var row=document.querySelector('tr[data-d="'+y+'"]');if(row)row.className='today
       jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.nav, hub], [n, path]])],
       body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, hub)}">${esc(X.nav)}</a> › ${esc(n)}</p>
 <h1>🕌 ${esc(X.h1(n))}</h1><h2>${esc(X.todayH)} — ${esc(dLabel(code, today))}</h2>${now}${live}
-<p class="note">${esc(X.note)}</p><div class="ad" aria-hidden="true"></div>
+<p><a class="tag" href="#qibla">🧭 ${esc({ hi: 'क़िबला कंपास — दिशा देखें', en: 'Qibla compass — find the direction', bn: 'কিবলা কম্পাস — দিক দেখুন' }[code])}</a></p><p class="note">${esc(X.note)}</p><div class="ad" aria-hidden="true"></div>
 <h2>${esc(X.monthH)}</h2><div class="table-wrap"><table class="rz-t"><tr><th>${esc(X.date)}</th>${KEYS.map((key, i) => `<th>${esc(X.names[i])}</th>`).join('')}</tr>${days.map(([d, r]) => `<tr data-d="${d}"><td>${esc(dLabel(code, d))}</td>${KEYS.map((key) => `<td>${hm(r[key])}</td>`).join('')}</tr>`).join('')}</table></div>
-<h2>${esc(X.qH(n))}</h2><p>${esc(X.q(n, D(q), D(k.toLocaleString('en-IN'))))}</p>
+<h2 id="qibla">${esc(X.qH(n))}</h2><p>${esc(X.q(n, D(q), D(k.toLocaleString('en-IN'))))}</p>${qiblaCompass(code, qibla(c.lat, c.lon), esc)}
 <h2>${esc(X.jH)}</h2><p>${esc(X.j(hm(t0.zuhr)))}</p>
 <h2>${esc(X.hH)}</h2><p>${esc(X.h)}</p>
 <p><a class="btn btn-primary" href="${P(L, `/ramzan/${c.slug}/`)}">${esc(X.rz)}</a></p>
