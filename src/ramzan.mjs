@@ -85,7 +85,7 @@ const TX = {
 };
 const dur = (code, m) => { const h = Math.floor(m / 60), mm = m % 60; return code === 'hi' ? `${h} घंटे ${mm} मिनट` : code === 'bn' ? `${D('bn', h)} ঘণ্টা ${D('bn', mm)} মিনিট` : `${h} h ${mm} min`; };
 
-export function buildRamzan(L, { page, write, P, esc, T, breadcrumbLd, LANGS }) {
+export function buildRamzan(L, { page, write, P, esc, T, breadcrumbLd, LANGS, worldHub = '' }) {
   const code = L.code; if (!TX[code]) return;
   const X = TX[code], hub = '/ramzan/', nm = (c) => cityName(code, c);
   const css = '<style>.tx-ans{font-size:1.12rem;padding:14px 16px;border-radius:14px;background:rgba(47,158,68,.12);margin:12px 0}.rz-t{width:100%;border-collapse:collapse}.rz-t td,.rz-t th{padding:7px 8px;border-bottom:1px solid var(--line);font-size:15px;text-align:left}.rz-t tr.today{background:rgba(245,159,0,.18);font-weight:700}.rz-s input{width:100%;padding:.7rem;font-size:1.05rem;border:1px solid var(--line);border-radius:12px}</style>';
@@ -102,7 +102,7 @@ export function buildRamzan(L, { page, write, P, esc, T, breadcrumbLd, LANGS }) 
 <script>(function(){var m=${JSON.stringify(Object.fromEntries(cities.map((c) => [nm(c), P(L, `${hub}${c.slug}/`)])))},q=document.getElementById('rz-q');q.addEventListener('change',function(){if(m[q.value])location.href=m[q.value];});})();</script>
 <p class="chips">${cities.filter((c) => BIG.includes(c.slug)).map((c) => `<a class="tag" href="${P(L, `${hub}${c.slug}/`)}">${esc(nm(c))}</a>`).join(' ')}</p><p class="chips"><a class="tag" href="${P(L, '/dua/roza-ki-dua/')}">🤲 ${esc({ hi: 'रोज़े की नीयत और इफ़्तार की दुआ', en: 'Roza niyat and iftar dua', bn: 'রোজার নিয়ত ও ইফতারের দোয়া' }[code])}</a> <a class="tag" href="${P(L, '/dua/')}">📖 ${esc({ hi: 'सभी दुआएँ', en: 'All duas', bn: 'সব দোয়া' }[code])}</a></p>
 <div class="ad" aria-hidden="true"></div>
-<h2>${esc(X.byState)}</h2>${states.map((s) => `<h3>${esc(stateName(code, s))}</h3><p class="chips">${cities.filter((c) => c.state === s).map((c) => `<a class="tag" href="${P(L, `${hub}${c.slug}/`)}">${esc(nm(c))}</a>`).join(' ')}</p>`).join('')}
+${worldHub}<h2>${esc(X.byState)}</h2>${states.map((s) => `<h3>${esc(stateName(code, s))}</h3><p class="chips">${cities.filter((c) => c.state === s).map((c) => `<a class="tag" href="${P(L, `${hub}${c.slug}/`)}">${esc(nm(c))}</a>`).join(' ')}</p>`).join('')}
 <p class="note">${esc(X.noteT)}</p><h2>${esc(X.eidH)}</h2><p>${esc(X.eid)}</p></div>`,
   }));
   for (const c of cities) {

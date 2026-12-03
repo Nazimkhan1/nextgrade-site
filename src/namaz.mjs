@@ -74,7 +74,7 @@ const TX = {
 };
 const KEYS = ['fajr', 'sunrise', 'zuhr', 'asrH', 'maghrib', 'isha'];
 
-export function buildNamaz(L, { page, write, P, esc, T, breadcrumbLd, LANGS }) {
+export function buildNamaz(L, { page, write, P, esc, T, breadcrumbLd, LANGS, worldHub = '' }) {
   const code = L.code; if (!TX[code]) return;
   const X = TX[code], hub = '/namaz-time/', nm = (c) => cityName(code, c), today = todayIST();
   const D = (s) => (code === 'bn' ? String(s).replace(/\d/g, (x) => '০১২৩৪৫৬৭৮৯'[x]) : String(s));
@@ -87,7 +87,7 @@ export function buildNamaz(L, { page, write, P, esc, T, breadcrumbLd, LANGS }) {
 <div class="rz-s"><input id="nz-q" type="search" list="nz-dl" placeholder="${esc(X.search)}" aria-label="${esc(X.search)}"></div><datalist id="nz-dl">${cities.map((c) => `<option value="${esc(nm(c))}">`).join('')}</datalist>
 <script>(function(){var m=${JSON.stringify(Object.fromEntries(cities.map((c) => [nm(c), P(L, `${hub}${c.slug}/`)])))},q=document.getElementById('nz-q');q.addEventListener('change',function(){if(m[q.value])location.href=m[q.value];});})();</script>
 <p class="chips">${cities.filter((c) => BIG.includes(c.slug)).map((c) => `<a class="tag" href="${P(L, `${hub}${c.slug}/`)}">${esc(nm(c))}</a>`).join(' ')}</p><p class="chips"><a class="tag" href="${P(L, '/dua/')}">🤲 ${esc({ hi: 'दुआएँ — आयतुल कुर्सी, सफ़र, सोने की दुआ', en: 'Duas — Ayatul Kursi, travel, sleeping', bn: 'দোয়া — আয়াতুল কুরসি, সফর, ঘুমের দোয়া' }[code])}</a></p><div class="ad" aria-hidden="true"></div>
-<h2>${esc(X.byState)}</h2>${states.map((s) => `<h3>${esc(stateName(code, s))}</h3><p class="chips">${cities.filter((c) => c.state === s).map((c) => `<a class="tag" href="${P(L, `${hub}${c.slug}/`)}">${esc(nm(c))}</a>`).join(' ')}</p>`).join('')}
+${worldHub}<h2>${esc(X.byState)}</h2>${states.map((s) => `<h3>${esc(stateName(code, s))}</h3><p class="chips">${cities.filter((c) => c.state === s).map((c) => `<a class="tag" href="${P(L, `${hub}${c.slug}/`)}">${esc(nm(c))}</a>`).join(' ')}</p>`).join('')}
 <p class="note">${esc(X.note)}</p><p><a href="${P(L, '/ramzan/')}">${esc(X.rz)}</a></p></div>`,
   }));
   for (const c of cities) {

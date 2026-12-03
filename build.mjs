@@ -49,6 +49,7 @@ import { buildTaxPages, SALARIES } from './src/tax-pages.mjs';
 import { buildMoneyPages } from './src/money-pages.mjs';
 import { buildRamzan } from './src/ramzan.mjs';
 import { buildNamaz } from './src/namaz.mjs';
+import { buildWorldNamaz, worldHubHtml } from './src/world-namaz.mjs';
 import { buildBoardExam } from './src/board-exam.mjs';
 import { buildUpBoard } from './src/up-board.mjs';
 import { buildApplications, APP_NAV } from './src/application.mjs';
@@ -113,6 +114,7 @@ const tools = allTools.filter((tl) => isLive(`tool:${tl.slug}`));
 const NAAM_LIVE = isLive('page:naam-wali-image');
 const SHAADI_LIVE = isLive('page:shaadi-card');
 const PAHELI_LIVE = isLive('page:paheliyan');
+const WORLD_NAMAZ_LIVE = isLive('page:world-namaz'); // W1: namaz + Ramzan 2027 for 32 world cities (user 3 Dec 2026)
 const HOLIDAYS_LIVE = isLive('page:holidays'); // /holidays/<year>/ (user 2 Dec 2026)
 const HOL_Y = holidayYear(todayIST());
 const SPEECHES = allSpeeches.filter((sp) => isLive(`speech:${sp.slug}`));
@@ -857,8 +859,9 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
   buildRto(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildTaxPages(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildMoneyPages(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
-  buildRamzan(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
-  buildNamaz(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
+  buildRamzan(L, { page, write, P, esc, T, breadcrumbLd, LANGS, worldHub: WORLD_NAMAZ_LIVE ? worldHubHtml(L, 'ramzan', P, esc) : '' });
+  buildNamaz(L, { page, write, P, esc, T, breadcrumbLd, LANGS, worldHub: WORLD_NAMAZ_LIVE ? worldHubHtml(L, 'namaz', P, esc) : '' });
+  if (WORLD_NAMAZ_LIVE) buildWorldNamaz(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildBoardExam(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildUpBoard(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildApplications(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
