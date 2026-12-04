@@ -478,3 +478,7 @@ Each page has: a short write-up, 10+ Hindi/Hinglish wishes + English wishes with
 - Entry is FIRST in `src/wishes.mjs` with `card: 'new-year'`: the page uses the New Year festival card, the "midnight in India" clock (`ny` mode) and the New Year animated wish; it is left out of the Wish Card Maker list (no second New Year choice). **After mid-January: move it down the list** (and the year in the name/texts needs changing for 2028).
 - /festivals/new-year/ got a "More for New Year" links block (wishes page, essay, speech); FEST_SEO new-year `updated` 2026-12-04.
 - Anniversary description now says 65+ with romantic (was 40+).
+
+## 4 Dec 2026: everything held → LIVE now (user: "jo bana, usko live karo")
+- Dates in `src/releases.mjs` set to 2026-12-04 (old date kept in the comment): animated wishes Vasant Panchami, Maha Shivratri, Eid Mubarak, Holi; /time/india/; /namaz-time/ + /ramzan/ world cities; /holidays/2027/; speeches Yuva Diwas, Netaji Jayanti, Shaheed Diwas, Saraswati Puja.
+- Still held on purpose: `page:year-in-search-2026` (empty until Google publishes the 2026 lists), `tool:bg-remover` + `tool:hair-tryon` (user's condition: real-phone testing first).

@@ -28,26 +28,26 @@ const DONE = { 'game:meenar': '2026-11-16', 'game:langar-seva': '2026-11-17', 'g
 // animated wishes: fixed dates before their festivals
 const FIXED = {
   'celebrate:republic-day': '2026-11-27', // 26 Jan
-  'celebrate:vasant-panchami': '2027-01-20', // 11 Feb (Saraswati Puja)
-  'celebrate:maha-shivratri': '2027-02-05', // ~6 Mar
-  'celebrate:eid-mubarak': '2027-02-09', // ~10 Mar
-  'celebrate:holi': '2027-02-19', // ~22 Mar
+  'celebrate:vasant-panchami': '2026-12-04', // user 4 Dec: "jo bana, usko live karo" (was 2027-01-20); 11 Feb (Saraswati Puja)
+  'celebrate:maha-shivratri': '2026-12-04', // user 4 Dec: "jo bana, usko live karo" (was 2027-02-05); ~6 Mar
+  'celebrate:eid-mubarak': '2026-12-04', // user 4 Dec: "jo bana, usko live karo" (was 2027-02-09); ~10 Mar
+  'celebrate:holi': '2026-12-04', // user 4 Dec: "jo bana, usko live karo" (was 2027-02-19); ~22 Mar
 
   // single pages / sections (fixed dates)
   'page:naam-wali-image': '2026-11-24', // user 24 Nov: live now, before Christmas and New Year
   'page:shaadi-card': '2026-11-24', // user 24 Nov: live now (wedding season); free wedding (Shubh Vivah) card maker — high-traffic, routes paid-search traffic to us
   'page:paheliyan': '2026-11-20', // riddles with answers — live now (user 21 Nov)
-  'page:time-india': '2026-12-15', // W5 (user 3 Dec): /time/india/ India time now + call windows; Tuesday, two weeks before New Year
-  'page:world-namaz': '2026-12-11', // W1 (user 3 Dec: "ok w1 karo"): /namaz-time/ + /ramzan/ for 32 world cities (Gulf, UK, USA, Canada…); next free Friday, ~2 months before Ramzan
-  'page:holidays': '2026-12-08', // holiday list for job people (user 2 Dec: "banao pages"); next free Tuesday, peak search Dec–Jan
+  'page:time-india': '2026-12-04', // user 4 Dec: "jo bana, usko live karo" (was 2026-12-15); W5 (user 3 Dec): /time/india/ India time now + call windows; Tuesday, two weeks before New Year
+  'page:world-namaz': '2026-12-04', // user 4 Dec: "jo bana, usko live karo" (was 2026-12-11); W1 (user 3 Dec: "ok w1 karo"): /namaz-time/ + /ramzan/ for 32 world cities (Gulf, UK, USA, Canada…); next free Friday, ~2 months before Ramzan
+  'page:holidays': '2026-12-04', // user 4 Dec: "jo bana, usko live karo" (was 2026-12-08); holiday list for job people (user 2 Dec: "banao pages"); next free Tuesday, peak search Dec–Jan
   // K2: held until Google publishes Year in Search 2026 (early Dec) and the lists in src/year-in-search.mjs are filled — then set the real date
   'page:year-in-search-2026': '9999-12-31',
   // school speeches and essays (about 3–4 weeks before the day)
   'speech:republic-day': '2026-11-24', // 26 Jan — user 24 Nov: live now (teachers and students prepare early)
-  'speech:yuva-diwas': '2026-12-05', // 12 Jan National Youth Day (Vivekananda) — school prep starts early
-  'speech:netaji-jayanti': '2027-01-02', // 23 Jan (Parakram Diwas)
-  'speech:shaheed-diwas': '2027-01-06', // 30 Jan Martyrs' Day
-  'speech:saraswati-puja': '2027-01-15', // Vasant Panchami, 11 Feb 2027
+  'speech:yuva-diwas': '2026-12-04', // user 4 Dec: "jo bana, usko live karo" (was 2026-12-05); 12 Jan National Youth Day (Vivekananda) — school prep starts early
+  'speech:netaji-jayanti': '2026-12-04', // user 4 Dec: "jo bana, usko live karo" (was 2027-01-02); 23 Jan (Parakram Diwas)
+  'speech:shaheed-diwas': '2026-12-04', // user 4 Dec: "jo bana, usko live karo" (was 2027-01-06); 30 Jan Martyrs' Day
+  'speech:saraswati-puja': '2026-12-04', // user 4 Dec: "jo bana, usko live karo" (was 2027-01-15); Vasant Panchami, 11 Feb 2027
 };
 
 const LINES = [
