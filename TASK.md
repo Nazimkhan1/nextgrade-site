@@ -465,3 +465,9 @@ Each page has: a short write-up, 10+ Hindi/Hinglish wishes + English wishes with
 - Content: the same English policy, translated, plus: kids pages note (Children), tools section links to /tools/; Terms: tools "as is", true information in rent receipt / salary slip / biodata, no fraud; Disclaimer: festivals + Islamic dates, calculators/government guides (not financial/legal advice), health (nuskhe, pranayam, vrat — ask a doctor), ads/links.
 - AdSense: the English policy URL is now https://nextgrade.in/en/privacy-policy/ (the old URL is the Hindi version; both say the same).
 - [x] A2 (first step): every RTO code page (hi + en) gets 4 more FAQs in the page and FAQPage JSON-LD: where the RTO office is, other codes of the same office/area, how to look up a vehicle (parivahan / mParivahan, owner masked), driving in another state (12 months → NOC + re-registration, BH series). ~190 → ~350 words. Next: after ~3 months of Search Console data, enrich top codes and noindex codes with no impressions.
+
+## 4 Dec 2026: Anniversary wishes — romantic + more text (user: "anniversary wishes me thora romantic wala wishes v likhna", "wishes ka content thora badha dena")
+- `src/wish-pairs.mjs` anniversary: 4 new groups — ❤️ wife ke liye romantic (8), 💖 husband ke liye romantic (8), 🌹 romantic shayari (6), 💌 short romantic status (6). Total pairs 39 → 67; titles now "65+ Romantic…" in all 4 languages.
+- `src/wishes.mjs` + `src/i18n/{en,hinglish,bn}.mjs`: longer intro, 2–3 more tip paragraphs (personal memory, timing, elders vs partner), more romantic wishes, new FAQs (wife ko romantic wish, husband ke liye kya likhein, pehli saalgirah).
+- Existing page, so no release date; `/wishes/anniversary/` lastmod → 2026-12-04 in build.mjs.
+- Next if wanted: same treatment for other wish pages (good-morning, good-night, thank-you…).

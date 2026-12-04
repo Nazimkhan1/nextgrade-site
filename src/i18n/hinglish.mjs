@@ -730,10 +730,12 @@ const wishes = {
   anniversary: {
     name: 'Shaadi ki Saalgirah',
     greet: 'shaadi ki saalgirah ki haardik shubhkamnayein',
-    intro: 'Shaadi ki saalgirah saath bitaye saalon ka jashn hai. Yahan jeevansaathi, Mummy-Papa, bhaiya-bhabhi aur doston ke liye anniversary wishes hain.',
+    intro: 'Shaadi ki saalgirah saath bitaye saalon ka jashn hai. Yahan wife aur husband ke liye romantic wishes aur shayari, aur Mummy-Papa, beti-damad, bhaiya-bhabhi, didi-jiju aur doston ke liye anniversary wishes hain — har message Hindi aur English dono mein.',
     about: [
       'Saalgirah pe sabse achha message woh hota hai jisme saath bitaye palon ki yaad ho aur aane wale saalon ke liye dua. Jeevansaathi ke liye dil ki baat likho, aur maa-baap ya rishtedaaron ke liye aadar aur aashirwaad wale shabd chuno.',
       'Maa-baap ki 25vin (Silver Jubilee) ya 50vin (Golden Jubilee) saalgirah pe parivaar aksar chhota sa karyakram rakhta hai — aise mauke pe purani photos ke saath card banana bahut pasand kiya jaata hai.',
+      'Wife ya husband ke liye romantic message mein koi aisi baat jodo jo sirf tum dono jaante ho — pehli mulaqaat, shaadi ka koi mazedaar pal, ya koi purana waada. Aisi ek line kisi bhi lambe forward se zyada asar karti hai.',
+      'Bhejne ka time bhi maayne rakhta hai: raat 12 baje ka message, subah chai ke saath haath se likhi parchi, ya office jaate waqt ek chhota voice note. Door ho to video call pe shaadi ki koi purani photo saath dekho.',
     ],
     wishes: [
       'Shaadi ki saalgirah mubarak ho! Aapki jodi hamesha yun hi salaamat rahe.',
@@ -742,10 +744,16 @@ const wishes = {
       'Bhagwan aapki jodi ko har khushi aur lambi umar dein. Happy Anniversary!',
       'Tumhare saath har din tyohar jaisa hai. Happy Anniversary, mere humsafar!',
       'Bhaiya-Bhabhi, aapki jodi pe kisi ki nazar na lage! Happy Anniversary.',
+      'Tumse milke hi jaana ki pyaar kise kehte hain. Happy Anniversary, meri jaan!',
+      'Har saal tumhe aur zyada chahne lagta hoon. Saalgirah mubarak, meri humsafar!',
+      'Tumhara haath thaama to laga jaise poori duniya thaam li. Happy Anniversary, mere humsafar!',
+      'Na chaand chahiye, na taaron ki baaraat, bas har janam mein mile tera saath. Happy Anniversary!',
     ],
     faq: [
       { q: '25vin aur 50vin saalgirah ko kya kehte hain?', a: '25vin saalgirah ko Silver Jubilee (Rajat Jayanti) aur 50vin ko Golden Jubilee (Swarn Jayanti) kehte hain.' },
       { q: 'Saalgirah aur varshgaanth mein kya farq hai?', a: 'Dono ka matlab ek hi hai — kisi khaas din ka har saal laut kar aana. Aam bolchaal mein shaadi ke liye "saalgirah" zyada kaha jaata hai.' },
+      { q: 'Wife ko romantic anniversary wish kaise bhejein?', a: 'Upar "Wife ke liye romantic" wale hisse se koi message chuno, usme unka pyaar ka naam aur tum dono ki koi yaad jodo, aur raat 12 baje ya subah sabse pehle bhejo. Photo wala card banake bhejna aur bhi achha lagta hai.' },
+      { q: 'Husband ke liye anniversary pe kya likhein?', a: 'Unke saath, sahaare aur kisi khaas pal ke liye shukriya kaho, phir aage ke saalon ke liye pyaar bhari dua jodo — jaise "Tumhare saath har mushkil aasaan lagti hai. Happy Anniversary!"' },
     ],
   },
   'rajab-mubarak': {

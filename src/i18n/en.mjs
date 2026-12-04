@@ -565,13 +565,18 @@ const wishes = {
   anniversary: {
     name: 'Wedding Anniversary',
     greet: 'a very Happy Anniversary',
-    intro: 'A wedding anniversary celebrates the years spent together. Here are anniversary wishes for your partner, your parents, your brother and sister-in-law, and friends.',
+    intro: 'A wedding anniversary celebrates the years spent together. Here are romantic anniversary wishes and shayari for your wife or husband, and wishes for your parents, daughter and son-in-law, brother and sister-in-law, sister and brother-in-law, and friends — each one in Hindi and English.',
     about: [
       'The best anniversary message remembers the moments spent together and blesses the years ahead. Write from the heart for your partner, and choose words of respect and blessing for parents and relatives.',
       'Families often hold a small celebration for parents\' 25th (silver jubilee) or 50th (golden jubilee) anniversary — a card with old photographs is always loved on such days.',
+      'For a romantic message to your wife or husband, add something only the two of you know — the day you first met, a funny moment from the wedding, or an old promise. One such line means more than any long forward.',
+      'Timing matters too: a message at midnight, a handwritten note with the morning tea, or a short voice note on the way to work. If you are apart, look at an old wedding photo together on a video call.',
+      'For elders (parents, aunts and uncles) choose respectful words and blessings, and keep the romantic or teasing lines for your partner and close friends.',
     ],
     faq: [
       { q: 'What are the 25th and 50th anniversaries called?', a: 'The 25th anniversary is the silver jubilee and the 50th is the golden jubilee.' },
+      { q: 'How do I send a romantic anniversary wish to my wife?', a: 'Pick a line from "Romantic wishes for your wife" above, add her pet name and a memory you share, and send it at midnight or first thing in the morning. A card with your photo makes it even better.' },
+      { q: 'What should I write to my husband on our anniversary?', a: 'Thank him for his company, support or a special moment, then add a loving wish for the years ahead — for example, "With you every hardship feels easy. Happy anniversary!"' },
       { q: 'How do you say Happy Anniversary in Hindi?', a: '"Shaadi ki saalgirah mubarak ho" or "Shaadi ki saalgirah ki hardik shubhkamnayein".' },
     ],
   },

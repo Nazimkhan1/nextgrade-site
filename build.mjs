@@ -2092,7 +2092,7 @@ const lastmodBase = (url) => {
   if (/^\/naam\/(boy|girl)\/[a-z]\/$/.test(path)) return '2026-11-28'; // more names + per-letter block (src/naam-more.mjs)
   if (['/speech/', '/wish-card/', '/nuskhe/'].includes(path) || /^\/naam\/(boy|girl)\//.test(path)) return '2026-11-26';
   { const kd = path.match(/^\/kids\/([^/]+)\/$/); if (kd && KIDS_EXTRA[kd[1]]) return '2026-11-26'; }
-  if (path === '/wishes/anniversary/') return '2026-12-01'; // 5 more relation groups (beti-damad, bua-fufa…), keyword title
+  if (path === '/wishes/anniversary/') return '2026-12-04'; // romantic wishes for wife/husband, shayari, status; more text + FAQ (earlier: beti-damad, bua-fufa…)
   if (/^\/kids\/matra\/[^/]+\/$/.test(path)) return '2026-12-01'; // 10 sentences + keyword titles
   if (/^\/kids\/(barakhadi|matra|pahade)\/[^/]+\/$/.test(path)) return '2026-11-27';
   if (/^\/namaz-time\//.test(path)) return todayIST(); // tables move with the date

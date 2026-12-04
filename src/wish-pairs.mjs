@@ -88,6 +88,38 @@ export const PAIRS = {
       ['हर झगड़े के बाद भी हम साथ हैं — यही हमारा प्यार है।', 'Even after every fight, we are together — that is our love.'],
       ['ज़िंदगी का हर पड़ाव तुम्हारे साथ ख़ूबसूरत है। सालगिरह मुबारक!', 'Every stage of life is beautiful with you. Happy anniversary!'],
     ]],
+    // 4 Dec 2026, user: "anniversary wishes me thora romantic wala wishes v likhna"
+    ['romantic-wife', H('❤️ पत्नी के लिए रोमांटिक', '❤️ Romantic wishes for your wife', '❤️ Wife ke liye romantic', '❤️ স্ত্রীর জন্য রোমান্টিক'), [
+      ['तुम्हारी एक मुस्कान पर आज भी दिल वैसे ही धड़कता है जैसे पहली बार धड़का था। हैप्पी एनिवर्सरी, मेरी जान!', 'My heart still skips a beat at your smile, just like the first time. Happy anniversary, my love!'],
+      ['सुबह की चाय से रात की बातों तक — मेरे हर पल में तुम हो। सालगिरह मुबारक, जानेमन!', 'From morning tea to late-night talks — you are in every moment of mine. Happy anniversary, sweetheart!'],
+      ['दुनिया के लिए तुम मेरी पत्नी हो, मेरे लिए मेरी पूरी दुनिया। हैप्पी एनिवर्सरी!', 'To the world you are my wife; to me you are my whole world. Happy anniversary!'],
+      ['तुमने मेरे मकान को घर बना दिया और मेरे दिल को अपना ठिकाना। सालगिरह मुबारक!', 'You turned my house into a home and made my heart your own. Happy anniversary!'],
+      ['अगर फिर से चुनना पड़े, तो हर बार, हर जन्म में तुम्हें ही चुनूँगा। हैप्पी एनिवर्सरी, मेरी हमसफ़र!', 'If I had to choose again, I would choose you every time, in every lifetime. Happy anniversary, my partner!'],
+      ['तुम्हारे बिना मेरी कहानी अधूरी थी — तुम आईं तो हर पन्ना रंगीन हो गया।', 'My story was incomplete without you — you came and every page turned colourful.'],
+      ['आज भी तुम्हें देखता हूँ तो लगता है जैसे पहली मुलाक़ात हो। सालगिरह मुबारक, मेरी जान!', 'Even today, looking at you feels like our first meeting. Happy anniversary, my love!'],
+      ['मेरी हर दुआ में तुम्हारा नाम है, और हर ख़ुशी में तुम्हारा साथ। आई लव यू, हैप्पी एनिवर्सरी!', 'Your name is in every prayer of mine, and you are part of every joy. I love you — happy anniversary!'],
+    ]],
+    ['romantic-husband', H('💖 पति के लिए रोमांटिक', '💖 Romantic wishes for your husband', '💖 Husband ke liye romantic', '💖 স্বামীর জন্য রোমান্টিক'), [
+      ['तुम्हारा हाथ थामा तो लगा जैसे पूरी दुनिया थाम ली। हैप्पी एनिवर्सरी, मेरे हमसफ़र!', 'When I held your hand, it felt like I held the whole world. Happy anniversary, my partner!'],
+      ['तुम्हारे कंधे पर सिर रखकर हर फ़िक्र भूल जाती हूँ। सालगिरह मुबारक, मेरी जान!', 'With my head on your shoulder, I forget every worry. Happy anniversary, my love!'],
+      ['तुम मेरे सबसे अच्छे दोस्त, मेरा सहारा और मेरा सबसे प्यारा सपना हो। हैप्पी एनिवर्सरी!', 'You are my best friend, my support and my sweetest dream. Happy anniversary!'],
+      ['सात फेरों में जो वादा किया था, तुमने हर दिन उसे निभाया है। आई लव यू!', 'The promise you made in our seven pheras, you have kept every single day. I love you!'],
+      ['तुम्हारी हँसी मेरी सबसे पसंदीदा आवाज़ है। सालगिरह मुबारक, मेरे पतिदेव!', 'Your laugh is my favourite sound in the world. Happy anniversary, my dear husband!'],
+      ['तुम्हारे साथ हर मुश्किल आसान और हर दिन ख़ास लगता है। हैप्पी एनिवर्सरी!', 'With you every hardship feels easy and every day feels special. Happy anniversary!'],
+      ['मेरी माँग का सिंदूर और मेरे दिल की धड़कन — दोनों तुम हो। सालगिरह मुबारक!', 'The sindoor in my hair and the beat of my heart — both are you. Happy anniversary!'],
+      ['उम्र भर का साथ कम लगता है, तुम्हारे साथ तो हर जन्म चाहिए। हैप्पी एनिवर्सरी!', 'A lifetime together feels too short; with you I want every lifetime. Happy anniversary!'],
+    ]],
+    ['romantic-shayari', H('🌹 रोमांटिक शायरी (एनिवर्सरी)', '🌹 Romantic anniversary shayari', '🌹 Romantic anniversary shayari', '🌹 রোমান্টিক বিবাহবার্ষিকী শায়েরি'), [
+      ['तुम साथ हो तो हर मौसम सुहाना है, तुमसे ही मेरी ज़िंदगी का हर फ़साना है।', 'With you every season is lovely; every story of my life begins with you.'],
+      ['एक साल और बीता तेरे प्यार की छाँव में, अब तो बस यही दुआ — रहूँ उम्र भर तेरी बाँहों में।', 'One more year passed in the shade of your love; my only prayer — to stay in your arms for life.'],
+      ['ना चाँद चाहिए, ना तारों की बारात, बस हर जनम में मिले तेरा साथ।', 'I don\'t want the moon or a parade of stars — only you, in every lifetime.'],
+      ['तेरी आँखों में देखा तो ये जाना, प्यार का मतलब है बस तुझे पाना।', 'Looking into your eyes, I understood — love simply means having you.'],
+      ['कितने साल गुज़र गए, पता ही न चला; तेरे साथ हर लम्हा नया-सा लगा।', 'So many years have passed without my noticing; every moment with you felt new.'],
+      ['दिल की किताब का हर पन्ना तेरे नाम, सालगिरह मुबारक हो मेरी जान।', 'Every page of my heart\'s book is in your name — happy anniversary, my love.'],
+    ]],
+    ['romantic-short', H('💌 छोटे रोमांटिक स्टेटस', '💌 Short romantic status lines', '💌 Chhote romantic status', '💌 ছোট রোমান্টিক স্ট্যাটাস'), [
+      ['तुम्हारे साथ हर साल, मेरा सबसे प्यारा साल। ❤️', 'Every year with you is my favourite year. ❤️'], ['मेरी हर सुबह, हर शाम — तुम्हारे नाम। 💕', 'Every morning, every evening — yours. 💕'], ['हमेशा तुम्हारा, हर जन्म तुम्हारा। 💍', 'Always yours, yours in every lifetime. 💍'], ['प्यार का एक और ख़ूबसूरत साल! 🌹', 'One more beautiful year of love! 🌹'], ['तुम + मैं = हमेशा। ♾️', 'You + me = forever. ♾️'], ['आज भी पहली नज़र वाला प्यार। 😍', 'Still in love-at-first-sight mode. 😍'],
+    ]],
     ['parents', H('👨‍👩‍👧 माँ-पापा के लिए', '👨‍👩‍👧 For parents', '👨‍👩‍👧 Maa-papa ke liye', '👨‍👩‍👧 বাবা-মায়ের জন্য'), [
       ['माँ-पापा, आपकी जोड़ी हमेशा सलामत रहे। शादी की सालगिरह मुबारक!', 'Maa-Papa, may your pair stay blessed forever. Happy anniversary!'],
       ['आपसे ही हमने सीखा कि प्यार और साथ क्या होता है।', 'From you we learned what love and togetherness mean.'],
@@ -192,7 +224,7 @@ export const PAIR_UI = {
 export const pairCount = COUNT;
 // new titles for wish pages (birthday title stays in build.mjs)
 export const WISH_TITLES = {
-  anniversary: { hi: 'शादी की सालगिरह की शुभकामनाएँ हिंदी और English में — 40+ कॉपी करें | NextGrade', en: 'Marriage Anniversary Wishes in Hindi and English — 40+ to Copy | NextGrade', hinglish: 'Marriage Anniversary Wishes in Hindi English — 40+ Pati-Patni, Maa-Papa, Beti-Damad ke liye | NextGrade', bn: 'বিবাহবার্ষিকীর শুভেচ্ছা — হিন্দি, English আর বাংলায় ৪০+ | NextGrade' },
+  anniversary: { hi: 'शादी की सालगिरह की शुभकामनाएँ — 65+ रोमांटिक, पति-पत्नी, माँ-पापा के लिए (हिंदी + English) | NextGrade', en: 'Marriage Anniversary Wishes in Hindi and English — 65+ Romantic, for Wife, Husband, Parents | NextGrade', hinglish: 'Marriage Anniversary Wishes in Hindi English — 65+ Romantic, Wife, Husband, Maa-Papa, Beti-Damad ke liye | NextGrade', bn: 'বিবাহবার্ষিকীর শুভেচ্ছা — ৬৫+ রোমান্টিক, স্বামী-স্ত্রী, মা-বাবার জন্য | NextGrade' },
   'good-morning': { hi: 'गुड मॉर्निंग / सुप्रभात शुभकामनाएँ हिंदी और English में — 25+ पॉज़िटिव और भक्ति संदेश | NextGrade', en: 'Good Morning Wishes in Hindi and English — 25+ Positive and Devotional Messages | NextGrade', hinglish: 'Good Morning Wishes in Hindi English — 25+ Positive aur Bhakti Messages | NextGrade', bn: 'শুভ সকালের শুভেচ্ছা — হিন্দি, English আর বাংলায় ২৫+ | NextGrade' },
   'good-night': { hi: 'गुड नाइट / शुभ रात्रि शुभकामनाएँ हिंदी और English में — 20+ प्यारे संदेश | NextGrade', en: 'Good Night Wishes in Hindi and English — 20+ Sweet Messages | NextGrade', hinglish: 'Good Night Wishes in Hindi English — 20+ Pyaare Messages | NextGrade', bn: 'শুভ রাত্রির শুভেচ্ছা — হিন্দি, English আর বাংলায় ২০+ | NextGrade' },
 };
