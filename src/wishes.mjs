@@ -4,6 +4,57 @@
  * `greetHi` / `greetEn` finish the sentence "<name> ki taraf se aapko …".
  */
 const wishes = [
+  // 4 Dec 2026 (user: "new year wishes … bana ke live karo"). Seasonal: move it down the list after mid-January.
+  // card: uses the New Year festival card in the Wish Card Maker, so the maker has no second New Year choice.
+  {
+    slug: 'happy-new-year',
+    card: 'new-year',
+    emoji: '🎆',
+    nameHi: 'हैप्पी न्यू ईयर 2027',
+    nameEn: 'Happy New Year 2027',
+    greetHi: 'नए साल 2027 की हार्दिक शुभकामनाएँ',
+    greetEn: 'a very Happy New Year 2027',
+    colors: ['#1d3557', '#e63946'],
+    introHi:
+      'नया साल 2027 शुक्रवार, 1 जनवरी को शुरू होगा, और जश्न 31 दिसंबर 2026 (गुरुवार) की रात से। यहाँ 100+ नई शुभकामनाएँ हैं — पति-पत्नी, गर्लफ्रेंड-बॉयफ्रेंड, माँ-पापा, भाई-बहन, दोस्तों, बॉस, ग्राहकों और टीचर्स के लिए, साथ में शायरी, मज़ेदार मैसेज और छोटे स्टेटस। हर संदेश हिंदी और English दोनों में है।',
+    aboutHi: [
+      'नए साल की रात भारत में करोड़ों लोग ठीक 12 बजे एक-दूसरे को "हैप्पी न्यू ईयर" भेजते हैं। इसी वजह से उस समय WhatsApp और नेटवर्क अक्सर धीमे हो जाते हैं। ज़रूरी लोगों को 11:50 के आसपास मैसेज तैयार रखें, या 31 दिसंबर की शाम "एडवांस" शुभकामना भेज दें।',
+      'अच्छा नए साल का संदेश छोटा और अपना होता है। सामने वाले का नाम लिखें, बीते साल की कोई एक याद या शुक्रिया जोड़ें, फिर आने वाले साल के लिए दुआ दें। सौ लोगों को एक जैसा फ़ॉरवर्ड भेजने से अच्छा है दस करीबी लोगों को अलग-अलग दो लाइनें लिखना।',
+      'किसे क्या भेजें: बड़ों और बॉस को आदर वाले शब्द और "आप"; दोस्तों और भाई-बहन को मज़ेदार लाइनें; जीवनसाथी को रोमांटिक संदेश; और दुकान या बिज़नेस वाले ग्राहकों को धन्यवाद के साथ छोटा, साफ़ संदेश, जिसमें अपनी दुकान का नाम हो।',
+      'विदेश में रहने वाले अपनों के लिए ध्यान रखें कि उनके यहाँ आधी रात अलग समय पर होती है — ऊपर दी घड़ी से देखें कि भारत में 12 बजे वहाँ कितने बजे होंगे। नीचे "अपना विश बनाएं" से नाम वाला कार्ड या लिंक भी बना सकते हैं।',
+    ],
+    aboutEn:
+      'New Year 2027 begins on Friday, 1 January, with celebrations on the night of Thursday, 31 December 2026. This page has 100+ original Happy New Year wishes in Hindi and English: for your wife or husband, girlfriend or boyfriend, parents, brother and sister, friends (funny ones too), boss and colleagues, customers, teachers and students, plus advance wishes, 31 December goodbye-2026 lines, blessings, shayari and short status captions. Keep it short, use the person’s name, and send early — networks are busy at midnight.',
+    wishesHi: [
+      'नया साल 2027 आपके लिए नई उम्मीदें, अच्छी सेहत और ढेर सारी ख़ुशियाँ लेकर आए। हैप्पी न्यू ईयर!',
+      'बीते साल के लिए शुक्रिया, आने वाले साल के लिए दुआ — नया साल मुबारक हो!',
+      'जो खोया उसका ग़म नहीं, जो पाया उसका शुक्र — और 2027 से बहुत सारी उम्मीद। हैप्पी न्यू ईयर!',
+      'आपके घर में सुख, मन में शांति और काम में तरक़्क़ी हो। नव वर्ष 2027 की शुभकामनाएँ!',
+      'नया साल नई शुरुआत का नाम है — आपकी हर शुरुआत कामयाब हो।',
+      'पिछले साल हमारे साथ रहने के लिए धन्यवाद। 2027 में भी यह साथ बना रहे।',
+      'हर दिन थोड़ी हँसी, थोड़ा सुकून और ढेर सारा प्यार — यही दुआ है नए साल के लिए।',
+      'नए साल का पहला दिन आपको और आपके परिवार को मुबारक हो।',
+      'इस साल आपके सपने बड़े हों और रास्ते आसान। हैप्पी न्यू ईयर 2027!',
+      'रात के 12 बजे की आतिशबाज़ी जैसी चमक आपके पूरे साल में रहे। नया साल मुबारक!',
+    ],
+    wishesEn: [
+      'Happy New Year 2027! May it bring you new hopes, good health and plenty of happiness.',
+      'Thank you for being part of my 2026. Here’s to an even better 2027!',
+      'Cheers to new beginnings, fresh chances and the people who make life sweet. Happy New Year!',
+      'May the year ahead be kind to you and everyone you love.',
+      'New year, new goals, same wonderful you. Happy New Year!',
+      'Wishing you 12 months of success, 52 weeks of laughter and 365 days of joy.',
+      'Let’s leave the worries in 2026 and carry only the good memories into 2027.',
+      'May your 2027 be as bright as the midnight fireworks. Happy New Year!',
+    ],
+    faq: [
+      { q: 'नया साल 2027 किस दिन है?', a: 'नया साल 2027 शुक्रवार, 1 जनवरी 2027 को है। न्यू ईयर ईव यानी 31 दिसंबर 2026 गुरुवार को है, और उसी रात 12 बजे नया साल शुरू होता है।' },
+      { q: 'हिंदी में Happy New Year कैसे लिखें?', a: '"नया साल मुबारक हो", "नव वर्ष की हार्दिक शुभकामनाएँ" या "नए साल की ढेरों बधाई" — तीनों सही और प्रचलित हैं। लिखने में "हैप्पी न्यू ईयर" भी आम है।' },
+      { q: 'नए साल की शुभकामना कब भेजें?', a: 'करीबी लोगों को ठीक 12 बजे या 1 जनवरी की सुबह। 12 बजे नेटवर्क व्यस्त रहता है, इसलिए कई लोग 31 दिसंबर की शाम "एडवांस हैप्पी न्यू ईयर" भेज देते हैं। 1 से 7 जनवरी तक शुभकामना भेजना भी अच्छा माना जाता है।' },
+      { q: 'बॉस या ऑफ़िस में नए साल का मैसेज कैसा हो?', a: 'छोटा, आदर वाला और धन्यवाद के साथ — जैसे "पिछले साल आपके मार्गदर्शन के लिए धन्यवाद। नया साल आपके और आपके परिवार के लिए मंगलमय हो।" इमोजी और मज़ाक कम रखें।' },
+      { q: 'क्या इन शुभकामनाओं को कॉपी करके भेज सकते हैं?', a: 'हाँ, ये सब हमारी अपनी लिखी हैं और आप इन्हें मुफ़्त कॉपी करके WhatsApp, Instagram या SMS पर भेज सकते हैं। "दोनों कॉपी करें" से हिंदी और English एक साथ कॉपी होती है।' },
+    ],
+  },
   {
     slug: 'good-morning',
     emoji: '🌅',

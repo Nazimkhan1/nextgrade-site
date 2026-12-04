@@ -562,6 +562,28 @@ const wishes = {
       { q: 'How do you say Happy Birthday in Hindi?', a: '"Janmdin mubarak ho" or "Janmdin ki hardik shubhkamnayein" — both are correct and common.' },
     ],
   },
+  'happy-new-year': {
+    name: 'Happy New Year 2027',
+    greet: 'a very Happy New Year 2027',
+    intro: 'New Year 2027 begins on Friday, 1 January, and the celebrations start on the night of Thursday, 31 December 2026. Here are 100+ fresh New Year wishes for your wife or husband, girlfriend or boyfriend, parents, siblings, friends, boss, customers and teachers, plus shayari, funny messages and short status lines — every one in Hindi and English.',
+    about: [
+      'On New Year’s night millions of people in India send “Happy New Year” at exactly midnight, so WhatsApp and mobile networks often slow down. Keep your most important messages ready by 11:50 pm, or send an “advance” wish on the evening of 31 December.',
+      'A good New Year message is short and personal. Use the person’s name, add one memory or thank-you from the past year, then a wish for the year ahead. Two personal lines to ten close people mean more than one forward to a hundred.',
+      'What to send to whom: respectful words for elders and your boss; funny lines for friends and siblings; romantic ones for your partner; and a short thank-you with your shop’s name for customers.',
+      'For family abroad, remember that their midnight comes at a different time — the clock above shows what time it will be in your city when it is midnight in India. Use “Make your wish” below to send a card or link with your name.',
+    ],
+    moreWishes: [
+      'Happy New Year, my love — every year with you is my favourite year.',
+      'To my wonderful parents: thank you for everything. Happy New Year 2027!',
+    ],
+    faq: [
+      { q: 'What day is New Year 2027?', a: 'New Year’s Day 2027 is on Friday, 1 January 2027. New Year’s Eve is Thursday, 31 December 2026, and the new year starts at midnight that night.' },
+      { q: 'How do you say Happy New Year in Hindi?', a: '“Naya saal mubarak ho” (नया साल मुबारक हो) or “Nav varsh ki hardik shubhkamnayein” (नव वर्ष की हार्दिक शुभकामनाएँ). Both are correct and widely used.' },
+      { q: 'When should I send New Year wishes?', a: 'To close family and friends at midnight or on the morning of 1 January. Networks are busy at midnight, so many people send an advance wish on the evening of 31 December. Wishing anyone during the first week of January is still fine.' },
+      { q: 'What should I write to my boss for New Year?', a: 'Keep it short, respectful and thankful — for example, “Thank you for your guidance last year. Wishing you and your family a happy and prosperous 2027.” Go easy on emojis and jokes.' },
+      { q: 'Can I copy these wishes?', a: 'Yes. They are written by us and free to copy for WhatsApp, Instagram or SMS. “Copy both” copies the Hindi and English lines together.' },
+    ],
+  },
   anniversary: {
     name: 'Wedding Anniversary',
     greet: 'a very Happy Anniversary',

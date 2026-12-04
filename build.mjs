@@ -975,7 +975,9 @@ ${faqBlock(faq)}
   const bdayPairs = (LL) => { const B = BDAY_UI[LL.code]; return `<h2>${esc(B.h)}</h2><p>${esc(B.p)}</p><p class="chips">${BDAY.map(([k, h]) => `<a class="tag" href="#bd-${k}">${esc(h[LL.code])}</a>`).join(' ')}</p>${BDAY.map(([k, h, list]) => `<h3 id="bd-${k}">${esc(h[LL.code])}</h3><ul class="wish-list">${list.map(([a, b]) => `<li><span>${esc(a)}<br><i style="color:var(--muted)">${esc(b)}</i></span><button class="copy" type="button" data-copy="${esc(`${a}\n${b}`)}" data-done="${esc(ui[LL.code].copied)}">${esc(B.both)}</button></li>`).join('')}</ul>`).join('')}`; };
   const BDAY_TITLE = { hi: 'जन्मदिन की शुभकामनाएँ हिंदी और English में — 50+ कॉपी करें (माँ, पापा, दोस्त) | NextGrade', en: 'Birthday Wishes in Hindi and English — 50+ to Copy (Mom, Dad, Friend) | NextGrade', hinglish: 'Birthday Wishes in Hindi English — 50+ Copy Karein (Maa, Papa, Dost) | NextGrade', bn: 'জন্মদিনের শুভেচ্ছা — হিন্দি, English আর বাংলায় ৫০+ বার্তা | NextGrade' };
   // GSC 23–28 Nov 2026: "marriage anniversary wishes in hindi and english" 113 impr pos 9.3, "... beti damad", "... bua and fufa ji"
-  const ANNIV_DESC = { hi: 'पति, पत्नी, माँ-पापा, बेटी-दामाद, भैया-भाभी, दीदी-जीजू, बुआ-फूफा और दोस्तों के लिए शादी की सालगिरह की 40+ शुभकामनाएँ — हर एक हिंदी और English में।', en: '40+ marriage anniversary wishes in Hindi and English for husband, wife, parents, daughter and son-in-law, bhaiya-bhabhi, didi-jiju, bua-fufa ji and friends.', hinglish: 'Pati, patni, maa-papa, beti-damad, bhaiya-bhabhi, didi-jiju, bua-fufa aur doston ke liye 40+ marriage anniversary wishes — har ek Hindi aur English mein.', bn: 'স্বামী, স্ত্রী, বাবা-মা, মেয়ে-জামাই, দাদা-বৌদি, দিদি-জামাইবাবু আর বন্ধুদের জন্য ৪০+ বিবাহবার্ষিকীর শুভেচ্ছা — হিন্দি আর English দুটোতে।' };
+  const ANNIV_DESC = { hi: 'पत्नी और पति के लिए रोमांटिक संदेश और शायरी, माँ-पापा, बेटी-दामाद, भैया-भाभी, दीदी-जीजू, बुआ-फूफा और दोस्तों के लिए शादी की सालगिरह की 65+ शुभकामनाएँ — हर एक हिंदी और English में।', en: '65+ marriage anniversary wishes in Hindi and English: romantic wishes and shayari for your wife or husband, and wishes for parents, daughter and son-in-law, bhaiya-bhabhi, didi-jiju, bua-fufa ji and friends.', hinglish: 'Wife aur husband ke liye romantic wishes aur shayari, maa-papa, beti-damad, bhaiya-bhabhi, didi-jiju, bua-fufa aur doston ke liye 65+ marriage anniversary wishes — har ek Hindi aur English mein.', bn: 'স্ত্রী আর স্বামীর জন্য রোমান্টিক শুভেচ্ছা ও শায়েরি, আর বাবা-মা, মেয়ে-জামাই, দাদা-বৌদি, দিদি-জামাইবাবু ও বন্ধুদের জন্য ৬৫+ বিবাহবার্ষিকীর শুভেচ্ছা — হিন্দি আর English দুটোতে।' };
+  // 4 Dec 2026: /wishes/happy-new-year/ (GSC: "new year 2027" 491 impr pos 9.5)
+  const NY_WISH_DESC = { hi: 'हैप्पी न्यू ईयर 2027 की 100+ शुभकामनाएँ हिंदी और English में — पति-पत्नी, गर्लफ्रेंड, माँ-पापा, दोस्त (मज़ेदार), बॉस, ग्राहक, टीचर, एडवांस विश, शायरी और स्टेटस। कॉपी करें, WhatsApp पर भेजें।', en: '100+ Happy New Year 2027 wishes in Hindi and English for your wife or husband, girlfriend, parents, friends (funny too), boss, customers and teachers, plus advance wishes, shayari and status lines. Copy and send on WhatsApp.', hinglish: '100+ Happy New Year 2027 wishes Hindi aur English mein — wife-husband, girlfriend, maa-papa, dost (funny), boss, customers, teachers, advance wishes, shayari aur status. Copy karo, WhatsApp pe bhejo.', bn: 'হ্যাপি নিউ ইয়ার ২০২৭-এর ১০০+ শুভেচ্ছা হিন্দি আর English-এ — স্বামী-স্ত্রী, প্রিয়জন, মা-বাবা, বন্ধু, বস, গ্রাহক, শিক্ষক, আগাম শুভেচ্ছা, শায়েরি আর স্ট্যাটাস।' };
   const BDAY_DESC = { hi: 'जन्मदिन की 50+ दिल छू लेने वाली शुभकामनाएँ, हर एक हिंदी और English में — एक टैप में कॉपी करें या नाम के साथ WhatsApp पर भेजें। माँ, पापा, बहन, भाई, दोस्त, पत्नी, पति के लिए अलग 25+ भी।', en: '50+ heart-touching birthday wishes, each in Hindi and English — copy in one tap or send on WhatsApp with your name. Plus a page of 25+ for mom, dad, sister, brother, friend, wife and husband.', hinglish: '50+ dil chhoo lene wali birthday wishes, har ek Hindi aur English mein — ek tap mein copy karein ya naam ke saath WhatsApp par bhejein. Maa, papa, behen, bhai, dost, wife, husband ke liye alag 25+ bhi.', bn: 'মা, বাবা, ভাই, বোন, বন্ধু, স্বামী/স্ত্রী আর ছোটদের জন্য ৫০+ জন্মদিনের শুভেচ্ছা — হিন্দি আর English দুটোতে, সঙ্গে বাংলা। কপি করুন বা নামসহ WhatsApp-এ পাঠান।' };
   // Wish pages
   wishes.forEach((w) => {
@@ -991,15 +993,15 @@ ${faqBlock(faq)}
       page(L, {
         path,
         title: wishTitle || W.title(x.name, x.alt),
-        description: w.slug === 'birthday' ? BDAY_DESC[L.code] : w.slug === 'anniversary' ? ANNIV_DESC[L.code] : W.desc(x.name),
+        description: w.slug === 'birthday' ? BDAY_DESC[L.code] : w.slug === 'anniversary' ? ANNIV_DESC[L.code] : w.slug === 'happy-new-year' ? NY_WISH_DESC[L.code] : W.desc(x.name),
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [T.nav.wishes, '/wishes/'], [x.name, path]]), articleLd(L, `${x.name} (${x.alt})`, path), faqLd(x.faq)],
         body: `<article class="wrap narrow article">
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/wishes/')}">${esc(T.nav.wishes)}</a> › ${esc(x.name)}</p>
 ${fromBanner(L, x.greet, w.emoji)}
 <h1>${w.emoji} ${wishTitle ? esc(wishTitle.split(' — ')[0]) : `${esc(x.name)} <span style="color:var(--muted);font-weight:600">· ${esc(x.alt)}</span>`}</h1>
 <p class="lead">${esc(x.intro)}</p>
-${w.slug === 'birthday' ? midnightWidget(L.code, P, L, 'next', TIME_INDIA_LIVE) : ''}
-${celebrateButton(L, 'wish', w.slug)}
+${w.slug === 'birthday' ? midnightWidget(L.code, P, L, 'next', TIME_INDIA_LIVE) : w.card === 'new-year' ? midnightWidget(L.code, P, L, 'ny', TIME_INDIA_LIVE) : ''}
+${w.card ? celebrateButton(L, 'festival', w.card) : celebrateButton(L, 'wish', w.slug)}
 <h2>${esc(W.wishesH(x.name))}</h2>
 <ul class="wish-list">${wishItems(L, x.wishes)}</ul>
 <div class="ad" aria-hidden="true"></div>
@@ -1007,7 +1009,7 @@ ${pairsBlock(L, w.slug, x.name)}
 <h2>${esc(W.wishes2H(x.name))}</h2>
 <ul class="wish-list">${wishItems(L, x.wishes2)}</ul>
 ${shareBox(L, path, x.greet, x.wishes[0])}
-<div class="cta"><p>${esc(W.cta(x.name))}</p><a class="btn btn-primary" href="${P(L, `/wish-card/?f=${w.slug}`)}">${esc(T.home.btnCard)}</a></div>
+<div class="cta"><p>${esc(W.cta(x.name))}</p><a class="btn btn-primary" href="${P(L, `/wish-card/?f=${w.card || w.slug}`)}">${esc(T.home.btnCard)}</a></div>
 <h2>${esc(W.aboutH(x.name))}</h2>
 ${paragraphs(x.about)}
 ${x.summary.length && W.summaryH ? `<h2>${esc(W.summaryH)}</h2>\n${paragraphs(x.summary)}` : ''}
@@ -1194,7 +1196,7 @@ ${faqBlock(ex.faq)}
   writeFileSync(
     join(OUT, 'assets', `cards.${L.code}.js`),
     `window.NG_FESTIVALS = ${JSON.stringify([
-      ...wishes.map((w) => ({ w, x: lw(w, L) })),
+      ...wishes.filter((w) => !w.card).map((w) => ({ w, x: lw(w, L) })),
       ...festivals.map((f) => ({ w: f, x: lf(f, L) })),
     ].map(({ w, x }) => ({ slug: w.slug, emoji: w.emoji, name: x.name, alt: x.alt, colors: w.colors, wishes: [...x.wishes, ...x.wishes2] })))};\nwindow.NG_CARD_UI = ${JSON.stringify({ dear: C.dear, downloaded: C.downloaded, cantShare: C.cantShare })};\n`,
   );
@@ -2092,6 +2094,7 @@ const lastmodBase = (url) => {
   if (/^\/naam\/(boy|girl)\/[a-z]\/$/.test(path)) return '2026-11-28'; // more names + per-letter block (src/naam-more.mjs)
   if (['/speech/', '/wish-card/', '/nuskhe/'].includes(path) || /^\/naam\/(boy|girl)\//.test(path)) return '2026-11-26';
   { const kd = path.match(/^\/kids\/([^/]+)\/$/); if (kd && KIDS_EXTRA[kd[1]]) return '2026-11-26'; }
+  if (path === '/wishes/happy-new-year/') return '2026-12-04'; // new page, 100+ wishes
   if (path === '/wishes/anniversary/') return '2026-12-04'; // romantic wishes for wife/husband, shayari, status; more text + FAQ (earlier: beti-damad, bua-fufa…)
   if (/^\/kids\/matra\/[^/]+\/$/.test(path)) return '2026-12-01'; // 10 sentences + keyword titles
   if (/^\/kids\/(barakhadi|matra|pahade)\/[^/]+\/$/.test(path)) return '2026-11-27';

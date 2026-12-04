@@ -167,7 +167,7 @@ const FEST_SEO = {
 
 // ---- New Year: 1 January every year, so everything is worked out from the year
 FEST_SEO['new-year'] = {
-  updated: '2026-12-01',
+  updated: '2026-12-04',
   vars: (y, code) => {
     const lp = isLeap(y), nly = nextLeap(y), eve = `${y - 1}-12-31`, hny = HINDU_NY[y];
     const LEAP = {
@@ -207,6 +207,7 @@ FEST_SEO['new-year'] = {
         ],
       },
     ],
+    links: { h: 'नए साल से जुड़े पेज', items: [['/wishes/happy-new-year/', '🎆 हैप्पी न्यू ईयर 2027 — 100+ शुभकामनाएँ और शायरी'], ['/nibandh/new-year/', 'नए साल पर निबंध'], ['/speech/new-year/', 'नए साल पर भाषण']] },
     faq: [
       { need: 'HNY', q: 'हिंदू नव वर्ष {Y} कब है?', a: '{HNYWD}, {HNY} {Y} को (चैत्र शुक्ल प्रतिपदा)। इसी दिन विक्रम संवत {VS} शुरू होगा और चैत्र नवरात्रि, गुड़ी पड़वा और उगादि भी इसी दिन हैं।' },
       { q: 'न्यू ईयर ईव {PY} किस दिन है?', a: '{EVE} {PY}, {EWD} को। उसी रात 12 बजे नया साल {Y} शुरू होता है।' },
@@ -234,6 +235,7 @@ FEST_SEO['new-year'] = {
         ],
       },
     ],
+    links: { h: 'More for New Year', items: [['/wishes/happy-new-year/', '🎆 Happy New Year 2027 — 100+ wishes and shayari'], ['/nibandh/new-year/', 'Essay on New Year'], ['/speech/new-year/', 'New Year speech']] },
     faq: [
       { need: 'HNY', q: 'When is Hindu New Year {Y}?', a: 'On {HNYWD}, {HNY} {Y} (Chaitra Shukla Pratipada). Vikram Samvat {VS} begins that day, which is also the first day of Chaitra Navratri, Gudi Padwa and Ugadi.' },
       { q: 'What day is New Year\'s Eve {PY}?', a: '{EWD}, {EVE} {PY}. New Year {Y} begins at midnight that night.' },
@@ -261,6 +263,7 @@ FEST_SEO['new-year'] = {
         ],
       },
     ],
+    links: { h: 'Naye saal se jude pages', items: [['/wishes/happy-new-year/', '🎆 Happy New Year 2027 — 100+ wishes aur shayari'], ['/nibandh/new-year/', 'Naye saal par nibandh'], ['/speech/new-year/', 'Naye saal par bhashan']] },
     faq: [
       { need: 'HNY', q: 'Hindu nav varsh {Y} kab hai?', a: '{HNYWD}, {HNY} {Y} ko (Chaitra shukla pratipada). Isi din Vikram Samvat {VS} shuru hoga aur Chaitra Navratri, Gudi Padwa aur Ugadi bhi isi din hain.' },
       { q: 'New Year\'s Eve {PY} kis din hai?', a: '{EVE} {PY}, {EWD} ko. Usi raat 12 baje naya saal {Y} shuru hota hai.' },
@@ -288,6 +291,7 @@ FEST_SEO['new-year'] = {
         ],
       },
     ],
+    links: { h: 'নববর্ষের আরও পাতা', items: [['/wishes/happy-new-year/', '🎆 হ্যাপি নিউ ইয়ার ২০২৭ — ১০০+ শুভেচ্ছা ও শায়েরি'], ['/nibandh/new-year/', 'নববর্ষ রচনা'], ['/speech/new-year/', 'নববর্ষের বক্তৃতা']] },
     faq: [
       { need: 'HNY', q: 'হিন্দু নববর্ষ {Y} কবে?', a: '{HNYWD}, {HNY} {Y} (চৈত্র শুক্লা প্রতিপদ)। এই দিনে বিক্রম সংবৎ {VS} শুরু, আর চৈত্র নবরাত্রি, গুড়ি পাড়ওয়া ও উগাদিও এই দিনে।' },
       { q: 'নিউ ইয়ার্স ইভ {PY} কোন বার?', a: '{EVE} {PY}, {EWD}। সেই রাত 12টায় নতুন বছর {Y} শুরু।' },

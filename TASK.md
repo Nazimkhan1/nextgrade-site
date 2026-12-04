@@ -471,3 +471,10 @@ Each page has: a short write-up, 10+ Hindi/Hinglish wishes + English wishes with
 - `src/wishes.mjs` + `src/i18n/{en,hinglish,bn}.mjs`: longer intro, 2–3 more tip paragraphs (personal memory, timing, elders vs partner), more romantic wishes, new FAQs (wife ko romantic wish, husband ke liye kya likhein, pehli saalgirah).
 - Existing page, so no release date; `/wishes/anniversary/` lastmod → 2026-12-04 in build.mjs.
 - Next if wanted: same treatment for other wish pages (good-morning, good-night, thank-you…).
+
+## 4 Dec 2026: New Year 2027 wishes page — LIVE (user: "new year wishes aur high trafic wala bana ke live karo")
+- New page **/wishes/happy-new-year/** (4 languages), live directly because the user said so (not via releases.mjs). Why: GSC 30 Nov "new year 2027" 491 impr, pos 9.5, 0 clicks.
+- 13 groups in `src/wish-pairs.mjs` `'happy-new-year'` (83 Hindi+English pairs): pati/patni, GF/BF, maa-papa, bhai-behan, funny friends, boss/colleagues, customers (shop), teachers/students, advance wishes, 31 Dec goodbye 2026, blessings (all faiths), shayari, status. Plus 10 Hindi + 8 English top wishes = 101 → title "100+".
+- Entry is FIRST in `src/wishes.mjs` with `card: 'new-year'`: the page uses the New Year festival card, the "midnight in India" clock (`ny` mode) and the New Year animated wish; it is left out of the Wish Card Maker list (no second New Year choice). **After mid-January: move it down the list** (and the year in the name/texts needs changing for 2028).
+- /festivals/new-year/ got a "More for New Year" links block (wishes page, essay, speech); FEST_SEO new-year `updated` 2026-12-04.
+- Anniversary description now says 65+ with romantic (was 40+).
