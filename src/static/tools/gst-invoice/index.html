@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GST Invoice Maker — GST बिल PDF फ़्री | NextGrade</title>
+<meta name="description" content="GST बिल बनाएं: सामान, HSN, रेट और GST % भरें — CGST+SGST या IGST अपने-आप, रक़म शब्दों में, UPI QR के साथ PDF। फ़्री, बिना login।">
+<meta name="theme-color" content="#2b5aa8">
+<link rel="canonical" href="https://nextgrade.in/tools/gst-invoice/">
+<link rel="manifest" href="manifest.json">
+<meta property="og:title" content="GST Invoice Maker — GST बिल PDF फ़्री | NextGrade">
+<meta property="og:description" content="सामान, HSN, रेट और GST % भरें — CGST+SGST या IGST अपने-आप, रक़म शब्दों में, UPI QR के साथ A4 PDF। सब फ़ोन में, कुछ अपलोड नहीं।">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #edf2fb; --card: #fff; --ink: #14213a; --muted: #4f5d78; --brand: #2b5aa8; --line: #d3ddef; --soft: #f5f8fd; --warn: #b34700; --ok: #2b8a3e; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input, textarea { font: inherit; }
+.langsel, .inp { padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); width: 100%; min-width: 0; }
+.langsel { width: auto; }
+textarea.inp { min-height: 64px; resize: vertical; }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: clamp(24px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.lead { color: var(--muted); margin: 0 0 8px; }
+.trust { display: inline-block; background: #e7f0ff; color: #1c4f9c; border: 1px solid #b8cff5; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
+.card h2 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: 21px; margin: 0 0 8px; }
+.g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.g .w { grid-column: 1 / -1; }
+@media (max-width: 560px) { .g { grid-template-columns: 1fr; } }
+label.f { display: flex; flex-direction: column; gap: 3px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.hint { font-size: 13px; font-weight: 600; min-height: 1em; }
+.hint.bad { color: var(--warn); } .hint.good { color: var(--ok); }
+.item { border: 1px solid var(--line); background: var(--soft); border-radius: 12px; padding: 10px; margin: 10px 0; display: grid; grid-template-columns: 2fr 1fr 0.8fr 0.8fr 1fr 0.9fr auto; gap: 8px; align-items: end; }
+.item .n { grid-column: 1 / -1; font-size: 13px; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; }
+.item label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.item .del { border: 1px solid var(--line); background: #fff; color: var(--warn); border-radius: 10px; padding: 8px 10px; cursor: pointer; font-weight: 700; }
+@media (max-width: 720px) { .item { grid-template-columns: 1fr 1fr 1fr; } .item .desc { grid-column: 1 / -1; } }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.btn { border: 0; background: var(--brand); color: #fff; border-radius: 12px; padding: 11px 16px; font-weight: 700; cursor: pointer; }
+.btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.note { font-size: 14px; color: var(--muted); }
+.chk { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; margin: 6px 0; }
+.sumbox { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-top: 10px; }
+.sumbox table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.sumbox td { padding: 3px 0; } .sumbox td:last-child { text-align: right; font-weight: 700; }
+.sumbox tr.tot td { border-top: 1px solid var(--line); font-size: 18px; font-weight: 800; padding-top: 6px; }
+.pages canvas { width: 100%; max-width: 480px; border: 1px solid var(--line); background: #fff; display: block; margin: 10px auto; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+details { border-top: 1px solid var(--line); padding: 10px 0; } details:first-of-type { border-top: 0; }
+summary { font-weight: 700; cursor: pointer; }
+footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px 0 40px; } footer a { color: var(--muted); }
+.more { display: flex; flex-wrap: wrap; gap: 8px; } .more a { text-decoration: none; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 7px 13px; font-weight: 600; font-size: 14px; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0e1524; --card: #151f33; --ink: #e3eaf7; --muted: #9eacc6; --line: #2a3a58; --soft: #111a2b; } .langsel, .inp, .btn.ghost, .more a, .item .del { background: #151f33; color: var(--ink); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://nextgrade.in/">NextGrade<small data-t="brandSub"></small></a>
+    <select class="langsel" id="langSel" aria-label="Language"><option value="hi">हिंदी</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="bn">বাংলা</option></select>
+  </header>
+  <h1 data-t="title"></h1>
+  <p class="lead" data-t="sub"></p>
+  <span class="trust" data-t="trust"></span>
+
+  <section class="card">
+    <h2 data-t="s1"></h2>
+    <div class="g">
+      <label class="f w"><span data-t="sname"></span><input class="inp" id="sname" autocomplete="organization"></label>
+      <label class="f w"><span data-t="addr"></span><input class="inp" id="saddr"></label>
+      <label class="f"><span data-t="gstin"></span><input class="inp" id="sgstin" maxlength="15" autocapitalize="characters" spellcheck="false" placeholder="09ABCDE1234F1Z5"><span class="hint" id="sgstinHint"></span></label>
+      <label class="f"><span data-t="state"></span><select class="inp" id="sstate"></select></label>
+      <label class="f"><span data-t="phone"></span><input class="inp" id="sphone" inputmode="tel"></label>
+      <label class="f"><span data-t="email"></span><input class="inp" id="semail" type="email"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-t="s2"></h2>
+    <div class="g">
+      <label class="f w"><span data-t="bname"></span><input class="inp" id="bname"></label>
+      <label class="f w"><span data-t="addr"></span><input class="inp" id="baddr"></label>
+      <label class="f"><span data-t="bgstin"></span><input class="inp" id="bgstin" maxlength="15" autocapitalize="characters" spellcheck="false"><span class="hint" id="bgstinHint"></span></label>
+      <label class="f"><span data-t="pos"></span><select class="inp" id="bstate"></select></label>
+      <label class="f"><span data-t="phone"></span><input class="inp" id="bphone" inputmode="tel"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-t="s3"></h2>
+    <div class="g">
+      <label class="f"><span data-t="ino"></span><input class="inp" id="ino" maxlength="16" spellcheck="false"></label>
+      <label class="f"><span data-t="idate"></span><input class="inp" id="idate" type="date"></label>
+      <label class="f"><span data-t="due"></span><input class="inp" id="due" type="date"></label>
+      <label class="f"><span data-t="dtype"></span><select class="inp" id="dtype"><option value="tax" data-t="dtTax"></option><option value="bos" data-t="dtBos"></option></select></label>
+      <label class="f"><span data-t="ilang"></span><select class="inp" id="ilang"><option value="en">English</option><option value="hi">हिंदी</option></select></label>
+    </div>
+    <label class="chk" id="inclRow"><input type="checkbox" id="incl"> <span data-t="incl"></span></label>
+    <label class="chk" id="compRow"><input type="checkbox" id="comp"> <span data-t="comp"></span></label>
+  </section>
+
+  <section class="card">
+    <h2 data-t="s4"></h2>
+    <datalist id="units"><option value="Nos"><option value="Pcs"><option value="Kg"><option value="Gm"><option value="Ltr"><option value="Mtr"><option value="Sq.ft"><option value="Box"><option value="Pkt"><option value="Set"><option value="Pair"><option value="Hrs"><option value="Days"><option value="Month"></datalist>
+    <div id="items"></div>
+    <div class="row"><button type="button" class="btn ghost" id="addItem" data-t="add"></button></div>
+    <div class="sumbox" id="sumbox"></div>
+  </section>
+
+  <section class="card">
+    <h2 data-t="s5"></h2>
+    <div class="g">
+      <label class="f"><span data-t="bank"></span><input class="inp" id="bank" placeholder="State Bank of India"></label>
+      <label class="f"><span data-t="acno"></span><input class="inp" id="acno" inputmode="numeric"></label>
+      <label class="f"><span data-t="ifsc"></span><input class="inp" id="ifsc" maxlength="11" autocapitalize="characters" spellcheck="false" placeholder="SBIN0001234"></label>
+      <label class="f"><span data-t="upi"></span><input class="inp" id="upi" spellcheck="false" autocapitalize="off" placeholder="shop@okaxis"><span class="hint" id="upiHint"></span></label>
+      <label class="f w"><span data-t="notes"></span><textarea class="inp" id="notes"></textarea></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-t="s6"></h2>
+    <div class="row"><button type="button" class="btn" id="dlPdf" data-t="dl"></button><button type="button" class="btn ghost" id="dlJpg" data-t="dlJpg"></button><button type="button" class="btn ghost" id="printBtn" data-t="print"></button></div>
+    <div class="row"><button type="button" class="btn ghost" id="newBill" data-t="newBill"></button><button type="button" class="btn ghost" id="clearAll" data-t="clear"></button></div>
+    <p class="note" id="msg" aria-live="polite"></p>
+    <div class="pages" id="pages"></div>
+    <p class="note" data-t="honest"></p>
+  </section>
+
+  <section class="card"><h2 data-t="howH"></h2><ol id="how"></ol></section>
+  <section class="card"><h2 data-t="faqH"></h2><div id="faq"></div></section>
+  <section class="card"><h2 data-t="moreH"></h2><div class="more" id="more"></div></section>
+  <footer>© 2026 NextGrade · <span data-t="privacy"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a></footer>
+</div>
+<script type="application/ld+json" id="faq-ld">{}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GST Invoice Maker — NextGrade","url":"https://nextgrade.in/tools/gst-invoice/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script>
+const I18N = {
+  hi: { brandSub: 'फ़्री टूल्स', title: '🧾 GST बिल / इनवॉइस मेकर — PDF फ़्री', sub: 'दुकान, होलसेल, सर्विस या फ़्रीलांस काम का GST बिल बनाएं: सामान, HSN, मात्रा, रेट और GST % भरें — CGST + SGST या IGST, कुल रक़म और शब्दों में रक़म अपने-आप। UPI QR के साथ A4 PDF, फ़ोटो या प्रिंट।', trust: '🔒 सब कुछ आपके फ़ोन में — कुछ भी अपलोड नहीं होता',
+    s1: '1. आपकी दुकान / कंपनी (बेचने वाला)', sname: 'दुकान या कंपनी का नाम', addr: 'पता', gstin: 'GSTIN (अगर है)', state: 'राज्य', phone: 'फ़ोन', email: 'ईमेल',
+    s2: '2. ग्राहक (ख़रीदने वाला)', bname: 'ग्राहक का नाम / फ़र्म', bgstin: 'ग्राहक का GSTIN (अगर है)', pos: 'Place of supply (ग्राहक का राज्य)',
+    s3: '3. बिल की जानकारी', ino: 'बिल नंबर (16 अक्षर तक)', idate: 'बिल की तारीख़', due: 'भुगतान की आख़िरी तारीख़ (अगर हो)', dtype: 'बिल का प्रकार', dtTax: 'टैक्स इनवॉइस (GST के साथ)', dtBos: 'बिल ऑफ़ सप्लाई (बिना GST)', ilang: 'बिल की भाषा',
+    incl: 'मेरे रेट में GST पहले से जुड़ा है (MRP जैसा) — टूल उसमें से टैक्स अलग करके दिखाए', comp: 'मैं composition dealer हूँ (बिल पर ज़रूरी लाइन छप जाएगी)',
+    s4: '4. सामान / सेवा', desc: 'सामान या सेवा', hsn: 'HSN / SAC', qty: 'मात्रा', unit: 'यूनिट', rate: 'रेट (₹)', gst: 'GST %', del: 'हटाएँ', add: '➕ एक और लाइन', itemN: 'लाइन {n}', amt: 'रक़म ₹{a}',
+    sumTaxable: 'टैक्स से पहले रक़म', sumRound: 'राउंड ऑफ़', sumTotal: 'कुल रक़म', sumIntra: 'एक ही राज्य: CGST + {s}', sumInter: 'दूसरा राज्य: IGST',
+    s5: '5. बैंक, UPI और नोट (ज़रूरी नहीं)', bank: 'बैंक का नाम', acno: 'खाता नंबर', ifsc: 'IFSC', upi: 'UPI ID — बिल पर रक़म वाला QR छपेगा', notes: 'नोट / शर्तें (जैसे: माल वापस नहीं होगा)',
+    s6: '6. बिल तैयार — PDF, फ़ोटो या प्रिंट', dl: '⬇️ PDF डाउनलोड करें', dlJpg: '🖼️ फ़ोटो (JPG)', print: '🖨️ प्रिंट करें', newBill: '🆕 अगला बिल (नया नंबर)', clear: '🗑️ सब मिटाएँ',
+    needAll: 'ऊपर दुकान का नाम, ग्राहक का नाम और कम से कम एक सामान (रेट के साथ) भरें — बिल नीचे दिखने लगेगा।', making: 'बन रहा है…', done: '✅ डाउनलोड हो गया।', clearQ: 'सारी भरी हुई जानकारी मिटा दें? (आपकी दुकान की जानकारी भी)', newQ: 'ग्राहक और सामान खाली करके अगला बिल नंबर ({n}) लगा दें?',
+    gOk: '✓ GSTIN सही लग रहा है — राज्य: {s}', gBad: '⚠️ यह GSTIN सही नहीं लग रहा (15 अक्षर, आख़िरी अक्षर जाँच वाला) — दोबारा देखें', upiBad: '⚠️ UPI ID ऐसी होती है: naam@bank', noGstin: '⚠️ टैक्स इनवॉइस पर आपका GSTIN ज़रूरी है। GST में रजिस्टर्ड नहीं हैं तो "बिल ऑफ़ सप्लाई" चुनें।',
+    honest: 'यह टूल सिर्फ़ बिल का फ़ॉर्मेट बनाता है — GST की सही दर, HSN और टैक्स जमा करना आपकी ज़िम्मेदारी है। ₹5 करोड़ से ज़्यादा टर्नओवर वाले कारोबार के लिए B2B बिल सरकारी IRP पोर्टल पर e-invoice के रूप में बनना ज़रूरी है।',
+    howH: 'GST बिल कैसे बनाएँ', how: ['अपनी दुकान/कंपनी का नाम, पता और GSTIN भरें — GSTIN से राज्य अपने-आप चुन लिया जाता है। यह जानकारी अगली बार के लिए फ़ोन में याद रहती है।', 'ग्राहक का नाम, पता और राज्य भरें। B2B बिल हो तो ग्राहक का GSTIN भी।', 'हर सामान या सेवा की लाइन भरें: नाम, HSN/SAC, मात्रा, रेट और GST %।', 'टूल ख़ुद देखता है कि राज्य एक है या अलग — उसी हिसाब से CGST + SGST या IGST लगाता है।', 'PDF डाउनलोड करें या प्रिंट करें। अगले ग्राहक के लिए "अगला बिल" दबाएँ — बिल नंबर अपने-आप एक बढ़ जाता है।'],
+    faqH: 'अक्सर पूछे जाने वाले सवाल', faq: [
+      ['GST बिल में क्या-क्या होना ज़रूरी है?', 'बेचने वाले का नाम, पता और GSTIN; बिल नंबर (16 अक्षर तक, एक वित्त वर्ष में हर बिल का अलग); तारीख़; ग्राहक का नाम-पता (और GSTIN, अगर रजिस्टर्ड है); हर सामान का विवरण, HSN/SAC, मात्रा, रेट और टैक्स से पहले की रक़म; GST की दर और CGST/SGST या IGST की रक़म; दूसरे राज्य की बिक्री में place of supply; और साइन। यह टूल ये सब लाइनें बिल पर छापता है।'],
+      ['CGST + SGST कब लगता है और IGST कब?', 'अगर आप और ग्राहक (place of supply) एक ही राज्य में हैं तो GST आधा-आधा CGST और SGST में बँटता है — जैसे 18% = 9% CGST + 9% SGST। अलग राज्य हो तो पूरा 18% IGST लगता है। चंडीगढ़, लद्दाख जैसे केंद्र शासित प्रदेशों में SGST की जगह UTGST लिखा जाता है — टूल यह भी अपने-आप करता है।'],
+      ['अब GST की दरें क्या हैं?', '22 सितंबर 2025 से GST की ज़्यादातर चीज़ें दो दरों में हैं — 5% और 18%। कुछ लग्ज़री और नुक़सानदेह चीज़ों पर 40% है, और सोना-चाँदी (3%), कुछ ज़रूरी चीज़ें (0%) अलग हैं। पुरानी 12% और 28% वाली ज़्यादातर चीज़ें 5% या 18% में चली गईं। अपने सामान की सही दर GST पोर्टल या अपने CA से पक्की कर लें।'],
+      ['HSN कोड कितने अंक का लिखें?', 'पिछले साल का टर्नओवर ₹5 करोड़ तक है तो B2B बिल पर 4 अंक का HSN ज़रूरी है, ₹5 करोड़ से ज़्यादा है तो 6 अंक का। सेवाओं के लिए SAC कोड लिखा जाता है (जैसे 9983)।'],
+      ['बिल ऑफ़ सप्लाई कब बनाते हैं?', 'जब आप GST नहीं वसूल सकते — जैसे composition scheme में हों या GST-मुक्त सामान बेचते हों। इसमें टैक्स नहीं जुड़ता। Composition dealer को बिल पर "composition taxable person, not eligible to collect tax on supplies" लिखना होता है — ऊपर टिक करें तो यह लाइन छप जाएगी। GST में रजिस्टर्ड ही नहीं हैं तो आप GST नहीं ले सकते; सादा बिल (बिल ऑफ़ सप्लाई) दें।'],
+      ['क्या मेरी जानकारी कहीं जाती है?', 'नहीं। बिल आपके फ़ोन/कंप्यूटर के ब्राउज़र में ही बनता है। दुकान की जानकारी और आख़िरी बिल सिर्फ़ इसी डिवाइस में सेव रहते हैं ताकि दोबारा न भरने पड़ें — "सब मिटाएँ" से हटा सकते हैं।']],
+    moreH: 'और भी काम के', privacy: 'आपकी जानकारी आपके फ़ोन में ही रहती है' },
+  en: { brandSub: 'Free tools', title: '🧾 GST Invoice / Bill Maker — Free PDF', sub: 'Make a GST bill for your shop, wholesale, service or freelance work: fill items, HSN, quantity, rate and GST % — CGST + SGST or IGST, the total and the amount in words are worked out for you. A4 PDF with a UPI QR, as an image or printed.', trust: '🔒 Everything stays on your phone — nothing is uploaded',
+    s1: '1. Your shop / company (seller)', sname: 'Shop or company name', addr: 'Address', gstin: 'GSTIN (if any)', state: 'State', phone: 'Phone', email: 'Email',
+    s2: '2. Customer (buyer)', bname: 'Customer / firm name', bgstin: 'Customer GSTIN (if any)', pos: 'Place of supply (customer’s state)',
+    s3: '3. Invoice details', ino: 'Invoice number (up to 16 characters)', idate: 'Invoice date', due: 'Due date (if any)', dtype: 'Type of bill', dtTax: 'Tax invoice (with GST)', dtBos: 'Bill of supply (no GST)', ilang: 'Invoice language',
+    incl: 'My rates already include GST (like MRP) — take the tax out of them', comp: 'I am a composition dealer (the required line is printed on the bill)',
+    s4: '4. Items / services', desc: 'Item or service', hsn: 'HSN / SAC', qty: 'Qty', unit: 'Unit', rate: 'Rate (₹)', gst: 'GST %', del: 'Remove', add: '➕ Add a line', itemN: 'Line {n}', amt: 'Amount ₹{a}',
+    sumTaxable: 'Taxable value', sumRound: 'Round off', sumTotal: 'Total', sumIntra: 'Same state: CGST + {s}', sumInter: 'Other state: IGST',
+    s5: '5. Bank, UPI and notes (optional)', bank: 'Bank name', acno: 'Account number', ifsc: 'IFSC', upi: 'UPI ID — a QR with the amount is printed on the bill', notes: 'Notes / terms (e.g. goods once sold will not be taken back)',
+    s6: '6. Bill ready — PDF, image or print', dl: '⬇️ Download PDF', dlJpg: '🖼️ Image (JPG)', print: '🖨️ Print', newBill: '🆕 Next bill (new number)', clear: '🗑️ Clear all',
+    needAll: 'Fill your shop name, the customer name and at least one item with a rate above — the bill will appear below.', making: 'Making…', done: '✅ Downloaded.', clearQ: 'Clear everything you filled in? (your shop details too)', newQ: 'Clear the customer and items and use the next invoice number ({n})?',
+    gOk: '✓ GSTIN looks right — state: {s}', gBad: '⚠️ This GSTIN does not look right (15 characters, the last one is a check character) — check it again', upiBad: '⚠️ A UPI ID looks like: name@bank', noGstin: '⚠️ A tax invoice needs your GSTIN. If you are not registered under GST, choose "Bill of supply".',
+    honest: 'This tool only makes the bill format — the right GST rate, HSN and paying the tax are your responsibility. Businesses with turnover above ₹5 crore must make B2B bills as e-invoices on the government IRP portal.',
+    howH: 'How to make a GST bill', how: ['Fill your shop/company name, address and GSTIN — the state is picked from the GSTIN. These details are remembered on your phone for next time.', 'Fill the customer’s name, address and state, and their GSTIN for a B2B bill.', 'Fill one line for each item or service: name, HSN/SAC, quantity, rate and GST %.', 'The tool checks whether the states are the same or different and applies CGST + SGST or IGST accordingly.', 'Download the PDF or print it. For the next customer tap "Next bill" — the invoice number goes up by one.'],
+    faqH: 'Frequently asked questions', faq: [
+      ['What must a GST invoice contain?', 'The seller’s name, address and GSTIN; an invoice number (up to 16 characters, unique within a financial year); the date; the buyer’s name and address (and GSTIN if registered); for each item the description, HSN/SAC, quantity, rate and taxable value; the GST rate and the CGST/SGST or IGST amount; the place of supply for inter-state sales; and a signature. This tool prints all of these on the bill.'],
+      ['When is it CGST + SGST and when IGST?', 'If you and the customer (place of supply) are in the same state, GST is split half and half into CGST and SGST — e.g. 18% = 9% CGST + 9% SGST. If the states differ, the full 18% is IGST. In union territories such as Chandigarh and Ladakh, UTGST is written instead of SGST — the tool does this for you.'],
+      ['What are the GST rates now?', 'Since 22 September 2025 most goods and services are in two rates — 5% and 18%. Some luxury and harmful goods are at 40%, and gold and silver (3%) and some essentials (0%) are separate. Most items that were at 12% or 28% moved to 5% or 18%. Confirm the right rate for your item on the GST portal or with your CA.'],
+      ['How many digits of HSN should I write?', 'If last year’s turnover was up to ₹5 crore, a 4-digit HSN is required on B2B invoices; above ₹5 crore, 6 digits. Services use an SAC code (e.g. 9983).'],
+      ['When do I make a bill of supply?', 'When you cannot charge GST — for example under the composition scheme or when selling exempt goods. No tax is added. A composition dealer must write "composition taxable person, not eligible to collect tax on supplies" on the bill — tick the box above and it is printed. If you are not registered under GST at all, you cannot charge GST; give a plain bill (bill of supply).'],
+      ['Is my data sent anywhere?', 'No. The bill is made inside your phone or computer browser. Your shop details and the last bill are saved only on this device so you need not fill them again — "Clear all" removes them.']],
+    moreH: 'More useful tools', privacy: 'Your details stay on your phone' },
+  hinglish: { brandSub: 'Free tools', title: '🧾 GST Bill / Invoice Maker — Free PDF', sub: 'Dukaan, wholesale, service ya freelance kaam ka GST bill banao: saamaan, HSN, quantity, rate aur GST % bharo — CGST + SGST ya IGST, kul rakam aur shabdon mein rakam apne aap. UPI QR ke saath A4 PDF, photo ya print.', trust: '🔒 Sab kuchh aapke phone mein — kuchh upload nahi hota',
+    s1: '1. Aapki dukaan / company (bechne wala)', sname: 'Dukaan ya company ka naam', addr: 'Pata', gstin: 'GSTIN (agar hai)', state: 'Rajya (state)', phone: 'Phone', email: 'Email',
+    s2: '2. Grahak (khareedne wala)', bname: 'Grahak ka naam / firm', bgstin: 'Grahak ka GSTIN (agar hai)', pos: 'Place of supply (grahak ka rajya)',
+    s3: '3. Bill ki jaankari', ino: 'Bill number (16 akshar tak)', idate: 'Bill ki tareekh', due: 'Payment ki aakhri tareekh (agar ho)', dtype: 'Bill ka prakaar', dtTax: 'Tax invoice (GST ke saath)', dtBos: 'Bill of supply (bina GST)', ilang: 'Bill ki bhasha',
+    incl: 'Mere rate mein GST pehle se juda hai (MRP jaisa) — tool usme se tax alag karke dikhaye', comp: 'Main composition dealer hoon (bill par zaroori line chhap jayegi)',
+    s4: '4. Saamaan / service', desc: 'Saamaan ya service', hsn: 'HSN / SAC', qty: 'Quantity', unit: 'Unit', rate: 'Rate (₹)', gst: 'GST %', del: 'Hatao', add: '➕ Ek aur line', itemN: 'Line {n}', amt: 'Rakam ₹{a}',
+    sumTaxable: 'Tax se pehle rakam', sumRound: 'Round off', sumTotal: 'Kul rakam', sumIntra: 'Ek hi rajya: CGST + {s}', sumInter: 'Doosra rajya: IGST',
+    s5: '5. Bank, UPI aur note (zaroori nahi)', bank: 'Bank ka naam', acno: 'Account number', ifsc: 'IFSC', upi: 'UPI ID — bill par rakam wala QR chhapega', notes: 'Note / shartein (jaise: maal wapas nahi hoga)',
+    s6: '6. Bill taiyaar — PDF, photo ya print', dl: '⬇️ PDF download karo', dlJpg: '🖼️ Photo (JPG)', print: '🖨️ Print karo', newBill: '🆕 Agla bill (naya number)', clear: '🗑️ Sab mitao',
+    needAll: 'Upar dukaan ka naam, grahak ka naam aur kam se kam ek saamaan (rate ke saath) bharo — bill neeche dikhne lagega.', making: 'Ban raha hai…', done: '✅ Download ho gaya.', clearQ: 'Saari bhari hui jaankari mita dein? (dukaan ki jaankari bhi)', newQ: 'Grahak aur saamaan khaali karke agla bill number ({n}) laga dein?',
+    gOk: '✓ GSTIN sahi lag raha hai — rajya: {s}', gBad: '⚠️ Yeh GSTIN sahi nahi lag raha (15 akshar, aakhri akshar check wala) — dobara dekho', upiBad: '⚠️ UPI ID aisi hoti hai: naam@bank', noGstin: '⚠️ Tax invoice par aapka GSTIN zaroori hai. GST mein registered nahi ho to "Bill of supply" chuno.',
+    honest: 'Yeh tool sirf bill ka format banata hai — GST ki sahi dar, HSN aur tax jama karna aapki zimmedari hai. ₹5 crore se zyada turnover wale business ke B2B bill sarkari IRP portal par e-invoice ke roop mein banna zaroori hai.',
+    howH: 'GST bill kaise banayein', how: ['Apni dukaan/company ka naam, pata aur GSTIN bharo — GSTIN se rajya apne aap chun liya jaata hai. Yeh jaankari agli baar ke liye phone mein yaad rehti hai.', 'Grahak ka naam, pata aur rajya bharo. B2B bill ho to grahak ka GSTIN bhi.', 'Har saamaan ya service ki line bharo: naam, HSN/SAC, quantity, rate aur GST %.', 'Tool khud dekhta hai ki rajya ek hai ya alag — usi hisaab se CGST + SGST ya IGST lagata hai.', 'PDF download karo ya print karo. Agle grahak ke liye "Agla bill" dabao — bill number apne aap ek badh jaata hai.'],
+    faqH: 'Aksar poochhe jaane wale sawaal', faq: [
+      ['GST bill mein kya-kya hona zaroori hai?', 'Bechne wale ka naam, pata aur GSTIN; bill number (16 akshar tak, ek financial year mein har bill ka alag); tareekh; grahak ka naam-pata (aur GSTIN, agar registered hai); har saamaan ka vivran, HSN/SAC, quantity, rate aur tax se pehle ki rakam; GST ki dar aur CGST/SGST ya IGST ki rakam; doosre rajya ki bikri mein place of supply; aur sign. Yeh tool ye sab lines bill par chhaapta hai.'],
+      ['CGST + SGST kab lagta hai aur IGST kab?', 'Agar aap aur grahak (place of supply) ek hi rajya mein hain to GST aadha-aadha CGST aur SGST mein bantta hai — jaise 18% = 9% CGST + 9% SGST. Alag rajya ho to poora 18% IGST lagta hai. Chandigarh, Ladakh jaise UT mein SGST ki jagah UTGST likha jaata hai — tool yeh bhi apne aap karta hai.'],
+      ['Ab GST ki dar kya hai?', '22 September 2025 se GST mein zyadatar cheezein do dar mein hain — 5% aur 18%. Kuch luxury aur nuksaandeh cheezon par 40% hai, aur sona-chaandi (3%), kuch zaroori cheezein (0%) alag hain. Purani 12% aur 28% wali zyadatar cheezein 5% ya 18% mein chali gayin. Apne saamaan ki sahi dar GST portal ya apne CA se pakki kar lo.'],
+      ['HSN code kitne ank ka likhein?', 'Pichhle saal ka turnover ₹5 crore tak hai to B2B bill par 4 ank ka HSN zaroori hai, ₹5 crore se zyada hai to 6 ank ka. Service ke liye SAC code likha jaata hai (jaise 9983).'],
+      ['Bill of supply kab banate hain?', 'Jab aap GST nahi le sakte — jaise composition scheme mein ho ya GST-free saamaan bechte ho. Isme tax nahi judta. Composition dealer ko bill par "composition taxable person, not eligible to collect tax on supplies" likhna hota hai — upar tick karo to yeh line chhap jayegi. GST mein registered hi nahi ho to GST nahi le sakte; saada bill (bill of supply) do.'],
+      ['Kya meri jaankari kahin jaati hai?', 'Nahi. Bill aapke phone/computer ke browser mein hi banta hai. Dukaan ki jaankari aur aakhri bill sirf isi device mein save rehte hain taaki dobara na bharne padein — "Sab mitao" se hata sakte ho.']],
+    moreH: 'Aur bhi kaam ke', privacy: 'Aapki jaankari aapke phone mein hi rehti hai' },
+  bn: { brandSub: 'ফ্রি টুলস', title: '🧾 GST বিল / ইনভয়েস মেকার — ফ্রি PDF', sub: 'দোকান, পাইকারি, সার্ভিস বা ফ্রিল্যান্স কাজের GST বিল বানান: জিনিস, HSN, পরিমাণ, দর আর GST % লিখুন — CGST + SGST বা IGST, মোট টাকা আর কথায় টাকা নিজে থেকেই। UPI QR সহ A4 PDF, ছবি বা প্রিন্ট।', trust: '🔒 সব কিছু আপনার ফোনেই — কিছুই আপলোড হয় না',
+    s1: '১. আপনার দোকান / কোম্পানি (বিক্রেতা)', sname: 'দোকান বা কোম্পানির নাম', addr: 'ঠিকানা', gstin: 'GSTIN (থাকলে)', state: 'রাজ্য', phone: 'ফোন', email: 'ইমেল',
+    s2: '২. ক্রেতা', bname: 'ক্রেতার নাম / ফার্ম', bgstin: 'ক্রেতার GSTIN (থাকলে)', pos: 'Place of supply (ক্রেতার রাজ্য)',
+    s3: '৩. বিলের তথ্য', ino: 'বিল নম্বর (১৬ অক্ষর পর্যন্ত)', idate: 'বিলের তারিখ', due: 'টাকা দেওয়ার শেষ তারিখ (থাকলে)', dtype: 'বিলের ধরন', dtTax: 'ট্যাক্স ইনভয়েস (GST সহ)', dtBos: 'বিল অফ সাপ্লাই (GST ছাড়া)', ilang: 'বিলের ভাষা',
+    incl: 'আমার দরে GST আগে থেকেই ধরা আছে (MRP-র মতো) — টুল তার থেকে ট্যাক্স আলাদা করে দেখাক', comp: 'আমি composition dealer (বিলে দরকারি লাইন ছাপা হবে)',
+    s4: '৪. জিনিস / সার্ভিস', desc: 'জিনিস বা সার্ভিস', hsn: 'HSN / SAC', qty: 'পরিমাণ', unit: 'একক', rate: 'দর (₹)', gst: 'GST %', del: 'মুছুন', add: '➕ আরেকটা লাইন', itemN: 'লাইন {n}', amt: 'টাকা ₹{a}',
+    sumTaxable: 'ট্যাক্সের আগে টাকা', sumRound: 'রাউন্ড অফ', sumTotal: 'মোট টাকা', sumIntra: 'একই রাজ্য: CGST + {s}', sumInter: 'অন্য রাজ্য: IGST',
+    s5: '৫. ব্যাংক, UPI আর নোট (দরকার নেই)', bank: 'ব্যাংকের নাম', acno: 'অ্যাকাউন্ট নম্বর', ifsc: 'IFSC', upi: 'UPI ID — বিলে টাকার QR ছাপা হবে', notes: 'নোট / শর্ত (যেমন: বিক্রি হওয়া মাল ফেরত হবে না)',
+    s6: '৬. বিল তৈরি — PDF, ছবি বা প্রিন্ট', dl: '⬇️ PDF ডাউনলোড', dlJpg: '🖼️ ছবি (JPG)', print: '🖨️ প্রিন্ট', newBill: '🆕 পরের বিল (নতুন নম্বর)', clear: '🗑️ সব মুছুন',
+    needAll: 'ওপরে দোকানের নাম, ক্রেতার নাম আর অন্তত একটা জিনিস (দর সহ) লিখুন — নিচে বিল দেখা যাবে।', making: 'তৈরি হচ্ছে…', done: '✅ ডাউনলোড হয়েছে।', clearQ: 'লেখা সব তথ্য মুছে দেবেন? (দোকানের তথ্যও)', newQ: 'ক্রেতা আর জিনিস খালি করে পরের বিল নম্বর ({n}) দেবেন?',
+    gOk: '✓ GSTIN ঠিক মনে হচ্ছে — রাজ্য: {s}', gBad: '⚠️ এই GSTIN ঠিক মনে হচ্ছে না (১৫ অক্ষর, শেষেরটা যাচাইয়ের অক্ষর) — আবার দেখুন', upiBad: '⚠️ UPI ID এরকম হয়: naam@bank', noGstin: '⚠️ ট্যাক্স ইনভয়েসে আপনার GSTIN লাগবে। GST-তে নথিভুক্ত না হলে "বিল অফ সাপ্লাই" বাছুন।',
+    honest: 'এই টুল শুধু বিলের ফরম্যাট বানায় — সঠিক GST হার, HSN আর ট্যাক্স জমা দেওয়া আপনার দায়িত্ব। ₹৫ কোটির বেশি টার্নওভারের ব্যবসার B2B বিল সরকারি IRP পোর্টালে e-invoice হিসেবে বানানো বাধ্যতামূলক।',
+    howH: 'GST বিল কীভাবে বানাবেন', how: ['দোকান/কোম্পানির নাম, ঠিকানা আর GSTIN লিখুন — GSTIN থেকে রাজ্য নিজে থেকেই বাছা হয়। এই তথ্য পরের বারের জন্য ফোনে মনে থাকে।', 'ক্রেতার নাম, ঠিকানা আর রাজ্য লিখুন। B2B বিল হলে ক্রেতার GSTIN-ও।', 'প্রতিটা জিনিস বা সার্ভিসের লাইন লিখুন: নাম, HSN/SAC, পরিমাণ, দর আর GST %।', 'রাজ্য এক না আলাদা, টুল নিজেই দেখে CGST + SGST বা IGST বসায়।', 'PDF ডাউনলোড বা প্রিন্ট করুন। পরের ক্রেতার জন্য "পরের বিল" চাপুন — বিল নম্বর নিজে থেকেই এক বাড়ে।'],
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন', faq: [
+      ['GST বিলে কী কী থাকা দরকার?', 'বিক্রেতার নাম, ঠিকানা আর GSTIN; বিল নম্বর (১৬ অক্ষর পর্যন্ত, এক আর্থিক বছরে প্রতিটা আলাদা); তারিখ; ক্রেতার নাম-ঠিকানা (আর নথিভুক্ত হলে GSTIN); প্রতিটা জিনিসের বিবরণ, HSN/SAC, পরিমাণ, দর আর ট্যাক্সের আগের টাকা; GST হার আর CGST/SGST বা IGST-র টাকা; অন্য রাজ্যে বিক্রিতে place of supply; আর সই। এই টুল সব লাইন বিলে ছাপে।'],
+      ['CGST + SGST কখন আর IGST কখন?', 'আপনি আর ক্রেতা (place of supply) একই রাজ্যে হলে GST অর্ধেক-অর্ধেক CGST আর SGST-তে ভাগ হয় — যেমন ১৮% = ৯% CGST + ৯% SGST। রাজ্য আলাদা হলে পুরো ১৮% IGST। চণ্ডীগড়, লাদাখের মতো কেন্দ্রশাসিত অঞ্চলে SGST-র জায়গায় UTGST লেখা হয় — টুল এটাও নিজে করে।'],
+      ['এখন GST-র হার কত?', '২২ সেপ্টেম্বর ২০২৫ থেকে বেশির ভাগ জিনিস দুটো হারে — ৫% আর ১৮%। কিছু বিলাসী আর ক্ষতিকর জিনিসে ৪০%, আর সোনা-রুপো (৩%), কিছু জরুরি জিনিস (০%) আলাদা। আগের ১২% আর ২৮%-এর বেশির ভাগ জিনিস ৫% বা ১৮%-এ গেছে। নিজের জিনিসের সঠিক হার GST পোর্টাল বা CA-র কাছে যাচাই করুন।'],
+      ['HSN কোড কত সংখ্যার লিখব?', 'গত বছরের টার্নওভার ₹৫ কোটি পর্যন্ত হলে B2B বিলে ৪ সংখ্যার HSN লাগবে, ₹৫ কোটির বেশি হলে ৬ সংখ্যার। সার্ভিসের জন্য SAC কোড লেখা হয় (যেমন 9983)।'],
+      ['বিল অফ সাপ্লাই কখন বানাব?', 'যখন আপনি GST নিতে পারেন না — যেমন composition scheme-এ থাকলে বা GST-মুক্ত জিনিস বেচলে। এতে ট্যাক্স যোগ হয় না। Composition dealer-কে বিলে "composition taxable person, not eligible to collect tax on supplies" লিখতে হয় — ওপরে টিক দিলে লাইনটা ছাপা হবে। GST-তে নথিভুক্তই না হলে GST নিতে পারবেন না; সাধারণ বিল (বিল অফ সাপ্লাই) দিন।'],
+      ['আমার তথ্য কি কোথাও যায়?', 'না। বিল আপনার ফোন/কম্পিউটারের ব্রাউজারেই তৈরি হয়। দোকানের তথ্য আর শেষ বিল শুধু এই ডিভাইসে থাকে যাতে আবার লিখতে না হয় — "সব মুছুন" দিয়ে মুছতে পারেন।']],
+    moreH: 'আরও কাজের টুলস', privacy: 'আপনার তথ্য আপনার ফোনেই থাকে' },
+};
+
+// GST state codes (first two digits of a GSTIN). ut: union territory without a legislature → UTGST instead of SGST.
+const STATES = [['01', 'Jammu and Kashmir', 'जम्मू और कश्मीर'], ['02', 'Himachal Pradesh', 'हिमाचल प्रदेश'], ['03', 'Punjab', 'पंजाब'], ['04', 'Chandigarh', 'चंडीगढ़', 1], ['05', 'Uttarakhand', 'उत्तराखंड'], ['06', 'Haryana', 'हरियाणा'], ['07', 'Delhi', 'दिल्ली'], ['08', 'Rajasthan', 'राजस्थान'], ['09', 'Uttar Pradesh', 'उत्तर प्रदेश'], ['10', 'Bihar', 'बिहार'], ['11', 'Sikkim', 'सिक्किम'], ['12', 'Arunachal Pradesh', 'अरुणाचल प्रदेश'], ['13', 'Nagaland', 'नागालैंड'], ['14', 'Manipur', 'मणिपुर'], ['15', 'Mizoram', 'मिज़ोरम'], ['16', 'Tripura', 'त्रिपुरा'], ['17', 'Meghalaya', 'मेघालय'], ['18', 'Assam', 'असम'], ['19', 'West Bengal', 'पश्चिम बंगाल'], ['20', 'Jharkhand', 'झारखंड'], ['21', 'Odisha', 'ओडिशा'], ['22', 'Chhattisgarh', 'छत्तीसगढ़'], ['23', 'Madhya Pradesh', 'मध्य प्रदेश'], ['24', 'Gujarat', 'गुजरात'], ['26', 'Dadra and Nagar Haveli and Daman and Diu', 'दादरा और नगर हवेली और दमन और दीव', 1], ['27', 'Maharashtra', 'महाराष्ट्र'], ['29', 'Karnataka', 'कर्नाटक'], ['30', 'Goa', 'गोवा'], ['31', 'Lakshadweep', 'लक्षद्वीप', 1], ['32', 'Kerala', 'केरल'], ['33', 'Tamil Nadu', 'तमिलनाडु'], ['34', 'Puducherry', 'पुडुचेरी'], ['35', 'Andaman and Nicobar Islands', 'अंडमान और निकोबार द्वीप समूह', 1], ['36', 'Telangana', 'तेलंगाना'], ['37', 'Andhra Pradesh', 'आंध्र प्रदेश'], ['38', 'Ladakh', 'लद्दाख', 1], ['97', 'Other Territory', 'अन्य क्षेत्र', 1]];
+const stateOf = (code) => STATES.find((s) => s[0] === code);
+const RATES = [0, 0.25, 3, 5, 18, 40, 12, 28];
+
+// Bill text (the printed invoice is in English or Hindi)
+const BT = {
+  en: { tax: 'TAX INVOICE', bos: 'BILL OF SUPPLY', ino: 'Invoice No.', date: 'Date', due: 'Due Date', pos: 'Place of Supply', billTo: 'Bill To', gstin: 'GSTIN', state: 'State', ph: 'Ph', email: 'Email',
+    no: '#', item: 'Item / Service', hsn: 'HSN/SAC', qty: 'Qty', rate: 'Rate', gst: 'GST', amt: 'Amount', taxable: 'Taxable Value', round: 'Round Off', total: 'TOTAL', words: 'Amount in words', bank: 'Bank Details', acno: 'A/c No.', ifsc: 'IFSC', upi: 'UPI', scan: 'Scan to pay ₹{a}',
+    notes: 'Notes / Terms', forS: 'For {s}', sign: 'Authorised Signatory', comp: 'Composition taxable person, not eligible to collect tax on supplies', page: 'Page {p} of {n}', cont: 'continued…', incl: 'Rates are inclusive of GST' },
+  hi: { tax: 'टैक्स इनवॉइस', bos: 'बिल ऑफ़ सप्लाई', ino: 'बिल नं.', date: 'तारीख़', due: 'भुगतान तिथि', pos: 'सप्लाई का स्थान', billTo: 'ग्राहक', gstin: 'GSTIN', state: 'राज्य', ph: 'फ़ोन', email: 'ईमेल',
+    no: '#', item: 'सामान / सेवा', hsn: 'HSN/SAC', qty: 'मात्रा', rate: 'रेट', gst: 'GST', amt: 'रक़म', taxable: 'टैक्स योग्य रक़म', round: 'राउंड ऑफ़', total: 'कुल रक़म', words: 'रक़म शब्दों में', bank: 'बैंक विवरण', acno: 'खाता नं.', ifsc: 'IFSC', upi: 'UPI', scan: 'स्कैन करके ₹{a} भरें',
+    notes: 'नोट / शर्तें', forS: 'कृते {s}', sign: 'अधिकृत हस्ताक्षर', comp: 'Composition taxable person, not eligible to collect tax on supplies', page: 'पेज {p} / {n}', cont: 'आगे जारी…', incl: 'रेट GST सहित हैं' },
+};
+
+// Amount in words, Indian system (lakh, crore)
+const EN1 = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+const EN10 = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+const HI99 = ('एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन तिरपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उन्यासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी नब्बे इक्यानबे बानबे तिरानबे चौरानबे पचानबे छियानबे सत्तानबे अट्ठानबे निन्यानबे').split(' ');
+const en99 = (n) => (n < 20 ? EN1[n] : EN10[Math.floor(n / 10)] + (n % 10 ? '-' + EN1[n % 10] : ''));
+const wordsBare = (n, lg) => {
+  const w99 = lg === 'hi' ? (x) => HI99[x - 1] : en99;
+  const U = lg === 'hi' ? ['करोड़', 'लाख', 'हज़ार', 'सौ'] : ['Crore', 'Lakh', 'Thousand', 'Hundred'];
+  const cr = Math.floor(n / 1e7), parts = [];
+  if (cr) parts.push(`${cr > 99 ? wordsBare(cr, lg) : w99(cr)} ${U[0]}`);
+  [[Math.floor(n / 1e5) % 100, U[1]], [Math.floor(n / 1e3) % 100, U[2]], [Math.floor(n / 100) % 10, U[3]]].forEach(([v, u]) => { if (v) parts.push(`${w99(v)} ${u}`); });
+  if (n % 100) parts.push(w99(n % 100));
+  return parts.join(' ');
+};
+const words = (n, lg) => { n = Math.round(n); if (!n) return lg === 'hi' ? 'शून्य रुपये मात्र' : 'Rupees Zero Only'; return lg === 'hi' ? `${wordsBare(n, lg)} रुपये मात्र` : `Rupees ${wordsBare(n, lg)} Only`; };
+
+// GSTIN: 2-digit state + PAN + entity no. + Z + check character (mod-36 checksum)
+const GCH = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const gstinOk = (g) => {
+  if (!/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(g)) return false;
+  let sum = 0;
+  for (let i = 0; i < 14; i += 1) { const p = GCH.indexOf(g[i]) * (i % 2 ? 2 : 1); sum += Math.floor(p / 36) + (p % 36); }
+  return GCH[(36 - (sum % 36)) % 36] === g[14];
+};
+// Next invoice number: the last run of digits goes up by one, keeping its zero padding (INV-009 → INV-010, 2026-27/41 → 2026-27/42).
+const nextNo = (s) => { const m = /^(.*?)(\d+)(\D*)$/.exec(s || ''); if (!m) return s ? `${s}-2` : '1'; const n = String(Number(m[2]) + 1).padStart(m[2].length, '0'); return `${m[1]}${n}${m[3]}`; };
+const r2 = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
+
+// Totals. items: [{qty, rate, gst}]. intra: same state. incl: rates include GST. tax: false for a bill of supply.
+function compute(items, { intra, incl, tax }) {
+  const lines = items.map((it) => {
+    const gross = (Number(it.qty) || 0) * (Number(it.rate) || 0), g = tax ? Number(it.gst) || 0 : 0;
+    const taxable = incl && g ? gross / (1 + g / 100) : gross;
+    return { taxable: r2(taxable), g };
+  });
+  const byRate = new Map();
+  lines.forEach((l) => { if (!l.taxable) return; byRate.set(l.g, r2((byRate.get(l.g) || 0) + l.taxable)); });
+  const taxRows = [];
+  [...byRate.entries()].sort((a, b) => a[0] - b[0]).forEach(([g, base]) => {
+    if (!g) return;
+    if (intra) { const half = r2(base * g / 200); taxRows.push({ kind: 'C', g: g / 2, base, amt: half }, { kind: 'S', g: g / 2, base, amt: half }); } else taxRows.push({ kind: 'I', g, base, amt: r2(base * g / 100) });
+  });
+  const taxable = r2(lines.reduce((s, l) => s + l.taxable, 0));
+  const taxSum = r2(taxRows.reduce((s, r) => s + r.amt, 0));
+  const exact = r2(taxable + taxSum), total = Math.round(exact);
+  return { lines, taxRows, taxable, taxSum, exact, round: r2(total - exact), total };
+}
+
+// ---------- helpers ----------
+const $ = (id) => document.getElementById(id);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }, del: (k) => { try { localStorage.removeItem(k); } catch (e) { /* private mode */ } } };
+const LANGS = ['hi', 'en', 'hinglish', 'bn'];
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const n = (navigator.language || 'hi').toLowerCase(); return n.startsWith('bn') ? 'bn' : n.startsWith('en') ? 'en' : 'hi'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('gi-lang')) ? store.get('gi-lang') : deviceLang();
+const t = (k) => (I18N[lang] || I18N.hi)[k];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+const inr2 = (n) => Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const qtyFmt = (n) => Number(n).toLocaleString('en-IN', { maximumFractionDigits: 3 });
+const rateFmt = (g) => `${String(g)}%`;
+const loadJs = (src) => new Promise((ok, bad) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); });
+let libP = null, qrP = null;
+const pdflib = () => libP || (libP = loadJs('/tools/pdf-merge/lib/pdf-lib.min.js').then(() => window.PDFLib));
+const qrlib = () => qrP || (qrP = loadJs('/tools/qr-maker/lib/qrcode.min.js').then(() => window.qrcode).catch(() => { qrP = null; return null; }));
+const upiOk = (u) => /^[\w.\-]{2,256}@[a-zA-Z][a-zA-Z0-9]{1,63}$/.test(u);
+
+// ---------- form ----------
+const stateOpts = (code) => STATES.map(([c, en, hi]) => `<option value="${c}"${c === code ? ' selected' : ''}>${c} — ${esc(lang === 'hi' ? hi : en)}</option>`).join('');
+const SELLER = ['sname', 'saddr', 'sgstin', 'sstate', 'sphone', 'semail', 'bank', 'acno', 'ifsc', 'upi', 'notes', 'ilang', 'dtype', 'incl', 'comp'];
+const BILL = ['bname', 'baddr', 'bgstin', 'bstate', 'bphone', 'ino', 'idate', 'due'];
+const KEY = 'ng-gst-invoice-v1';
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const val = (id) => { const el = $(id); return el.type === 'checkbox' ? el.checked : el.value; };
+const setVal = (id, v) => { const el = $(id); if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v; };
+let items = [];
+const blankItem = () => ({ desc: '', hsn: '', qty: '1', unit: 'Nos', rate: '', gst: '18' });
+
+const renderItems = () => {
+  $('items').innerHTML = items.map((it, i) => `<div class="item" data-i="${i}">
+<div class="n"><span>${esc(fill(t('itemN'), { n: i + 1 }))}</span><span class="lineAmt" id="la-${i}"></span></div>
+<label class="desc"><span>${esc(t('desc'))}</span><input class="inp" data-k="desc" value="${esc(it.desc)}"></label>
+<label><span>${esc(t('hsn'))}</span><input class="inp" data-k="hsn" inputmode="numeric" maxlength="8" value="${esc(it.hsn)}"></label>
+<label><span>${esc(t('qty'))}</span><input class="inp" data-k="qty" type="number" min="0" step="any" inputmode="decimal" value="${esc(it.qty)}"></label>
+<label><span>${esc(t('unit'))}</span><input class="inp" data-k="unit" list="units" value="${esc(it.unit)}"></label>
+<label><span>${esc(t('rate'))}</span><input class="inp" data-k="rate" type="number" min="0" step="any" inputmode="decimal" value="${esc(it.rate)}"></label>
+<label class="gstc"><span>${esc(t('gst'))}</span><select class="inp" data-k="gst">${RATES.map((r) => `<option value="${r}"${String(r) === String(it.gst) ? ' selected' : ''}>${r}%</option>`).join('')}</select></label>
+<button type="button" class="del" data-del="${i}" aria-label="${esc(t('del'))}">✕</button>
+</div>`).join('');
+  syncGstCols();
+};
+const syncGstCols = () => { const show = $('dtype').value === 'tax'; document.querySelectorAll('.gstc').forEach((el) => { el.style.display = show ? '' : 'none'; }); $('inclRow').style.display = show ? '' : 'none'; $('compRow').style.display = show ? 'none' : ''; };
+$('items').addEventListener('input', (e) => { const k = e.target.dataset.k, box = e.target.closest('.item'); if (!k || !box) return; items[Number(box.dataset.i)][k] = e.target.value; rebuild(); });
+$('items').addEventListener('change', (e) => { if (e.target.dataset.k === 'gst') { items[Number(e.target.closest('.item').dataset.i)].gst = e.target.value; rebuild(); } });
+$('items').addEventListener('click', (e) => { const d = e.target.dataset.del; if (d == null) return; items.splice(Number(d), 1); if (!items.length) items.push(blankItem()); renderItems(); rebuild(); });
+$('addItem').addEventListener('click', () => { if (items.length >= 60) return; items.push({ ...blankItem(), gst: items.length ? items[items.length - 1].gst : '18', unit: items.length ? items[items.length - 1].unit : 'Nos' }); renderItems(); const last = $('items').lastElementChild; if (last) last.querySelector('input').focus(); rebuild(); });
+
+const save = () => { const v = {}; [...SELLER, ...BILL].forEach((k) => { v[k] = val(k); }); v.items = items; store.set(KEY, JSON.stringify(v)); };
+
+// GSTIN hints; a valid seller GSTIN picks the seller state, a valid buyer GSTIN picks the place of supply
+const gstHint = (inp, hint, sel, follow) => {
+  const g = $(inp).value.trim().toUpperCase(); const h = $(hint);
+  if (!g) { h.textContent = ''; h.className = 'hint'; return; }
+  if (g.length < 15) { h.textContent = ''; h.className = 'hint'; return; }
+  if (gstinOk(g)) { const s = stateOf(g.slice(0, 2)); if (s && $(sel).value !== s[0]) { if (follow && !$('bgstin').value.trim() && $(follow).value === $(sel).value) $(follow).value = s[0]; $(sel).value = s[0]; } h.textContent = fill(t('gOk'), { s: s ? (lang === 'hi' ? s[2] : s[1]) : g.slice(0, 2) }); h.className = 'hint good'; } else { h.textContent = t('gBad'); h.className = 'hint bad'; }
+};
+
+// ---------- the bill ----------
+const W = 1240, H = 1754, FONT = '"Inter", "Noto Sans Devanagari", system-ui, sans-serif', X0 = 60, X1 = W - 60, INK = '#14213a', MUTED = '#55627c', LINE = '#c9d4e8', BRAND = '#2b5aa8', SOFT = '#eef3fb';
+const fmtDate = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
+const setF = (g, w, s) => { g.font = `${w} ${s}px ${FONT}`; };
+const fitFont = (g, text, maxW, size, weight) => { let s = size; do { setF(g, weight, s); s -= 1; } while (g.measureText(text).width > maxW && s > 12); };
+const wrap = (g, text, maxW) => { const out = []; String(text).split('\n').forEach((para) => { let line = ''; para.split(/\s+/).filter(Boolean).forEach((w) => { const tryL = line ? `${line} ${w}` : w; if (g.measureText(tryL).width > maxW && line) { out.push(line); line = w; } else line = tryL; }); if (line) out.push(line); }); return out; };
+// Columns of the items table: [key, width, align]
+const colsFor = (tax) => (tax
+  ? [['no', 50, 'center'], ['item', 400, 'left'], ['hsn', 120, 'center'], ['qty', 130, 'right'], ['rate', 150, 'right'], ['gst', 80, 'right'], ['amt', 190, 'right']]
+  : [['no', 50, 'center'], ['item', 480, 'left'], ['hsn', 120, 'center'], ['qty', 150, 'right'], ['rate', 170, 'right'], ['amt', 150, 'right']]);
+const ROWH = 32, ROWPAD = 18;
+
+// Lay the bill out into pages; returns [{rows: [...], first, last}]
+function paginate(g, d) {
+  const cols = colsFor(d.tax), itemW = cols.find((c) => c[0] === 'item')[1] - 20;
+  setF(g, 400, 22);
+  const rows = d.items.map((it) => { const ln = wrap(g, it.desc || '—', itemW).slice(0, 4); return { it, ln, h: ln.length * ROWH + ROWPAD }; });
+  const headH = headerHeight(g, d), footH = footerHeight(g, d), contHead = 190, bottom = H - 70, thead = 48;
+  const pages = []; let cur = [], y = headH + thead, first = true;
+  rows.forEach((r) => {
+    if (y + r.h > bottom - 40 && cur.length) { pages.push({ rows: cur, first }); cur = []; first = false; y = contHead + thead; }
+    cur.push(r); y += r.h;
+  });
+  // the footer needs room on the last page; if it does not fit, it gets a page of its own
+  // (a few rows go with it, so the totals never stand alone)
+  if (y + footH > bottom) { const carry = cur.length > 1 ? cur.splice(-Math.min(3, cur.length - 1)) : []; pages.push({ rows: cur, first }); cur = carry; first = false; }
+  pages.push({ rows: cur, first, last: true });
+  return pages;
+}
+
+// the header is drawn on the measuring canvas, so its height is exactly what the page gets
+const headerHeight = (g, d) => drawHeader(g, d, BT[d.ilang]);
+
+function drawHeader(g, d, B) {
+  // title band
+  g.fillStyle = BRAND; g.fillRect(X0, 60, X1 - X0, 64);
+  g.fillStyle = '#fff'; g.textAlign = 'center'; setF(g, 800, 32); g.fillText(d.tax ? B.tax : B.bos, W / 2, 104);
+  // seller (left)
+  let y = 180; g.textAlign = 'left';
+  g.fillStyle = INK; fitFont(g, d.sname, 640, 36, 800); g.fillText(d.sname, X0, y); y += 40;
+  setF(g, 400, 22); g.fillStyle = MUTED;
+  wrap(g, d.saddr, 600).slice(0, 3).forEach((ln) => { g.fillText(ln, X0, y); y += 32; });
+  g.fillStyle = INK;
+  if (d.sgstin) { setF(g, 700, 22); g.fillText(`${B.gstin}: ${d.sgstin}`, X0, y); y += 32; }
+  setF(g, 400, 22); g.fillText(`${B.state}: ${d.sstateName} (${d.sstate})`, X0, y); y += 32;
+  const contact = [d.sphone && `${B.ph}: ${d.sphone}`, d.semail && `${B.email}: ${d.semail}`].filter(Boolean).join('   ');
+  if (contact) { fitFont(g, contact, 640, 22, 400); g.fillText(contact, X0, y); y += 32; }
+  // invoice box (right)
+  const bx = X1 - 400, meta = [[B.ino, d.ino], [B.date, fmtDate(d.idate)], [B.due, fmtDate(d.due)], [B.pos, `${d.bstateName} (${d.bstate})`]].filter(([, v]) => v);
+  g.fillStyle = SOFT; g.fillRect(bx, 148, 400, meta.length * 40 + 24); g.strokeStyle = LINE; g.lineWidth = 2; g.strokeRect(bx, 148, 400, meta.length * 40 + 24);
+  meta.forEach(([k, v], i) => { const yy = 184 + i * 40; g.fillStyle = MUTED; setF(g, 600, 20); g.textAlign = 'left'; g.fillText(k, bx + 16, yy); g.fillStyle = INK; g.textAlign = 'right'; fitFont(g, v, 220, 22, 700); g.fillText(v, X1 - 16, yy); });
+  y = Math.max(y, 148 + meta.length * 40 + 24 + 20) + 10;
+  // bill to
+  g.strokeStyle = LINE; g.beginPath(); g.moveTo(X0, y); g.lineTo(X1, y); g.stroke(); y += 36;
+  g.textAlign = 'left'; g.fillStyle = BRAND; setF(g, 800, 20); g.fillText(B.billTo.toUpperCase(), X0, y); y += 34;
+  g.fillStyle = INK; fitFont(g, d.bname, X1 - X0, 26, 700); g.fillText(d.bname, X0, y); y += 32;
+  setF(g, 400, 22); g.fillStyle = MUTED; wrap(g, d.baddr, 600).slice(0, 3).forEach((ln) => { g.fillText(ln, X0, y); y += 32; });
+  g.fillStyle = INK;
+  if (d.bgstin) { setF(g, 700, 22); g.fillText(`${B.gstin}: ${d.bgstin}`, X0, y); y += 32; }
+  setF(g, 400, 22); g.fillText(`${B.state}: ${d.bstateName} (${d.bstate})`, X0, y); y += 32;
+  if (d.bphone) { g.fillText(`${B.ph}: ${d.bphone}`, X0, y); y += 32; }
+  return y + 8;
+}
+
+function drawContHeader(g, d, B) {
+  g.fillStyle = BRAND; g.fillRect(X0, 60, X1 - X0, 64);
+  g.fillStyle = '#fff'; g.textAlign = 'center'; setF(g, 800, 30); g.fillText(d.tax ? B.tax : B.bos, W / 2, 102);
+  g.fillStyle = INK; g.textAlign = 'left'; fitFont(g, d.sname, 640, 26, 700); g.fillText(d.sname, X0, 168);
+  g.textAlign = 'right'; setF(g, 600, 22); g.fillText(`${B.ino} ${d.ino}  ·  ${fmtDate(d.idate)}`, X1, 168);
+  return 190;
+}
+
+function drawTable(g, d, B, rows, y, startNo) {
+  const cols = colsFor(d.tax);
+  g.fillStyle = SOFT; g.fillRect(X0, y, X1 - X0, 48); g.strokeStyle = LINE; g.lineWidth = 2;
+  let x = X0; g.fillStyle = INK; setF(g, 800, 20);
+  cols.forEach(([k, w, al]) => { g.textAlign = al; const tx = al === 'left' ? x + 10 : al === 'right' ? x + w - 10 : x + w / 2; g.fillText(B[k], tx, y + 31); x += w; });
+  const top = y; y += 48;
+  rows.forEach((r, i) => {
+    const it = r.it, cells = { no: String(startNo + i), hsn: it.hsn || '', qty: `${qtyFmt(it.qty)} ${it.unit || ''}`.trim(), rate: inr2(it.rate), gst: rateFmt(it.g), amt: inr2(it.taxable) };
+    x = X0;
+    cols.forEach(([k, w, al]) => {
+      g.textAlign = al; const tx = al === 'left' ? x + 10 : al === 'right' ? x + w - 10 : x + w / 2;
+      g.fillStyle = INK;
+      if (k === 'item') { setF(g, 400, 22); r.ln.forEach((ln, j) => g.fillText(ln, tx, y + 30 + j * ROWH)); } else { fitFont(g, cells[k], w - 16, 22, k === 'amt' ? 700 : 400); g.fillText(cells[k], tx, y + 30); }
+      x += w;
+    });
+    y += r.h;
+    g.strokeStyle = '#e1e8f4'; g.beginPath(); g.moveTo(X0, y); g.lineTo(X1, y); g.stroke();
+  });
+  g.strokeStyle = LINE; g.strokeRect(X0, top, X1 - X0, y - top);
+  x = X0; cols.slice(0, -1).forEach(([, w]) => { x += w; g.beginPath(); g.moveTo(x, top); g.lineTo(x, y); g.stroke(); });
+  return y;
+}
+
+function footerParts(d, B) {
+  const sum = [[B.taxable, inr2(d.c.taxable)]];
+  d.c.taxRows.forEach((r) => sum.push([`${r.kind === 'I' ? 'IGST' : r.kind === 'C' ? 'CGST' : d.ut ? 'UTGST' : 'SGST'} @ ${rateFmt(r.g)}`, inr2(r.amt)]));
+  if (d.c.round) sum.push([B.round, `${d.c.round > 0 ? '+' : '−'}${inr2(Math.abs(d.c.round))}`]);
+  const bank = [d.bank && d.bank, d.acno && `${B.acno}: ${d.acno}`, d.ifsc && `${B.ifsc}: ${d.ifsc}`, d.upi && `${B.upi}: ${d.upi}`].filter(Boolean);
+  return { sum, bank };
+}
+function footerHeight(g, d) {
+  const B = BT[d.ilang], { sum, bank } = footerParts(d, B);
+  setF(g, 600, 22);
+  const wl = wrap(g, words(d.c.total, d.ilang), 600).length;
+  const left = 34 + wl * 30 + (bank.length ? 50 + bank.length * 30 : 0);
+  const right = sum.length * 38 + 70;
+  setF(g, 400, 20);
+  const notes = [d.comp && !d.tax ? B.comp : '', d.incl && d.tax ? B.incl : '', d.notes].filter(Boolean).join('\n');
+  const nl = notes ? wrap(g, notes, d.qr ? 560 : 760).slice(0, 8).length : 0;
+  const bottomRow = Math.max(d.qr ? 240 : 0, nl ? 56 + nl * 28 : 0, 190);
+  return 30 + Math.max(left, right) + 30 + bottomRow;
+}
+
+function drawFooter(g, d, B, y) {
+  const { sum, bank } = footerParts(d, B);
+  y += 30;
+  // totals (right)
+  const sx = X1 - 470; let sy = y;
+  sum.forEach(([k, v]) => { g.fillStyle = MUTED; setF(g, 600, 21); g.textAlign = 'left'; g.fillText(k, sx, sy + 26); g.fillStyle = INK; g.textAlign = 'right'; setF(g, 700, 22); g.fillText(v, X1 - 12, sy + 26); sy += 38; });
+  g.fillStyle = BRAND; g.fillRect(sx - 12, sy + 6, X1 - sx + 12, 58);
+  g.fillStyle = '#fff'; g.textAlign = 'left'; setF(g, 800, 26); g.fillText(B.total, sx, sy + 45);
+  g.textAlign = 'right'; fitFont(g, `₹ ${inr2(d.c.total)}`, 300, 28, 800); g.fillText(`₹ ${inr2(d.c.total)}`, X1 - 12, sy + 45);
+  sy += 70;
+  // words and bank (left)
+  let ly = y; g.textAlign = 'left';
+  g.fillStyle = MUTED; setF(g, 700, 19); g.fillText(B.words.toUpperCase(), X0, ly + 22); ly += 34;
+  g.fillStyle = INK; setF(g, 600, 22); wrap(g, words(d.c.total, d.ilang), 600).forEach((ln) => { g.fillText(ln, X0, ly + 22); ly += 30; });
+  if (bank.length) { ly += 20; g.fillStyle = MUTED; setF(g, 700, 19); g.fillText(B.bank.toUpperCase(), X0, ly + 22); ly += 30; g.fillStyle = INK; setF(g, 400, 21); bank.forEach((ln) => { fitFont(g, ln, 600, 21, 400); g.fillText(ln, X0, ly + 22); ly += 30; }); }
+  y = Math.max(sy, ly) + 30;
+  // QR, notes, signature
+  let nx = X0;
+  if (d.qr) {
+    const q = d.qr, n = q.getModuleCount(), size = 200, cell = size / (n + 8), ox = X0, oy = y;
+    g.fillStyle = '#fff'; g.fillRect(ox, oy, size, size); g.fillStyle = '#000';
+    for (let r = 0; r < n; r += 1) for (let c = 0; c < n; c += 1) if (q.isDark(r, c)) g.fillRect(Math.floor(ox + (c + 4) * cell), Math.floor(oy + (r + 4) * cell), Math.ceil(cell), Math.ceil(cell));
+    g.fillStyle = INK; g.textAlign = 'center'; fitFont(g, fill(B.scan, { a: inr2(d.c.total) }), size + 20, 18, 600); g.fillText(fill(B.scan, { a: inr2(d.c.total) }), ox + size / 2, oy + size + 26);
+    nx = X0 + 230;
+  }
+  const notes = [d.comp && !d.tax ? B.comp : '', d.incl && d.tax ? B.incl : '', d.notes].filter(Boolean).join('\n');
+  if (notes) {
+    g.textAlign = 'left'; g.fillStyle = MUTED; setF(g, 700, 19); g.fillText(B.notes.toUpperCase(), nx, y + 20);
+    g.fillStyle = INK; setF(g, 400, 20); wrap(g, notes, d.qr ? 560 : 760).slice(0, 8).forEach((ln, i) => g.fillText(ln, nx, y + 50 + i * 28));
+  }
+  // signature, at the bottom right of this block
+  const sgy = y + 150; g.textAlign = 'center'; g.fillStyle = INK;
+  const forS = fill(B.forS, { s: d.sname }); fitFont(g, forS, 340, 21, 700); g.fillText(forS, X1 - 180, y + 24);
+  g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(X1 - 340, sgy); g.lineTo(X1 - 20, sgy); g.stroke();
+  setF(g, 600, 20); g.fillText(B.sign, X1 - 180, sgy + 30);
+}
+
+function drawPages(d) {
+  const meas = document.createElement('canvas').getContext('2d');
+  const B = BT[d.ilang], pages = paginate(meas, d);
+  let no = 1;
+  return pages.map((pg, pi) => {
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.textBaseline = 'alphabetic'; g.lineWidth = 2;
+    let y = pg.first ? drawHeader(g, d, B) : drawContHeader(g, d, B);
+    if (pg.rows.length) { y = drawTable(g, d, B, pg.rows, y, no); no += pg.rows.length; }
+    if (pg.last) drawFooter(g, d, B, y); else { g.fillStyle = MUTED; g.textAlign = 'right'; setF(g, 600, 20); g.fillText(B.cont, X1, y + 34); }
+    if (pages.length > 1) { g.fillStyle = MUTED; g.textAlign = 'center'; setF(g, 400, 18); g.fillText(fill(B.page, { p: pi + 1, n: pages.length }), W / 2, H - 36); }
+    return c;
+  });
+}
+
+// ---------- build ----------
+let bill = null, canvases = [];
+const collect = () => {
+  const v = {}; [...SELLER, ...BILL].forEach((k) => { const x = val(k); v[k] = typeof x === 'string' ? x.trim() : x; });
+  v.sgstin = v.sgstin.toUpperCase(); v.bgstin = v.bgstin.toUpperCase(); v.ifsc = v.ifsc.toUpperCase();
+  v.tax = v.dtype === 'tax'; v.ilang = BT[v.ilang] ? v.ilang : 'en';
+  const ss = stateOf(v.sstate) || STATES[8], bs = stateOf(v.bstate) || ss;
+  v.sstate = ss[0]; v.bstate = bs[0]; v.sstateName = v.ilang === 'hi' ? ss[2] : ss[1]; v.bstateName = v.ilang === 'hi' ? bs[2] : bs[1];
+  v.intra = v.sstate === v.bstate; v.ut = !!bs[3];
+  const live = items.filter((it) => (it.desc || '').trim() || Number(it.rate) > 0);
+  v.c = compute(live, { intra: v.intra, incl: v.incl, tax: v.tax });
+  v.items = live.map((it, i) => ({ ...it, desc: (it.desc || '').trim(), hsn: (it.hsn || '').trim(), qty: Number(it.qty) || 0, rate: Number(it.rate) || 0, g: v.c.lines[i].g, taxable: v.c.lines[i].taxable }));
+  // with GST-inclusive rates the printed rate is the rate before tax, so qty × rate = amount on the bill
+  if (v.incl && v.tax) v.items.forEach((it) => { if (it.g && it.qty) it.rate = r2(it.taxable / it.qty); });
+  return v;
+};
+const showSummary = (v) => {
+  const rows = [[t('sumTaxable'), inr2(v.c.taxable)]];
+  v.c.taxRows.forEach((r) => rows.push([`${r.kind === 'I' ? 'IGST' : r.kind === 'C' ? 'CGST' : v.ut ? 'UTGST' : 'SGST'} @ ${rateFmt(r.g)}`, inr2(r.amt)]));
+  if (v.c.round) rows.push([t('sumRound'), inr2(v.c.round)]);
+  const mode = v.tax ? `<p class="note" style="margin:0 0 6px">${esc(v.intra ? fill(t('sumIntra'), { s: v.ut ? 'UTGST' : 'SGST' }) : t('sumInter'))}</p>` : '';
+  $('sumbox').innerHTML = `${mode}<table>${rows.map(([k, x]) => `<tr><td>${esc(k)}</td><td>₹ ${x}</td></tr>`).join('')}<tr class="tot"><td>${esc(t('sumTotal'))}</td><td>₹ ${inr2(v.c.total)}</td></tr></table>`;
+  items.forEach((it, i) => { const el = $(`la-${i}`); if (el) { const a = (Number(it.qty) || 0) * (Number(it.rate) || 0); el.textContent = a ? fill(t('amt'), { a: inr2(a) }) : ''; } });
+};
+const build = async () => {
+  gstHint('sgstin', 'sgstinHint', 'sstate', 'bstate'); gstHint('bgstin', 'bgstinHint', 'bstate');
+  const v = collect();
+  showSummary(v);
+  const u = $('upi').value.trim(); $('upiHint').textContent = u && !upiOk(u) ? t('upiBad') : ''; $('upiHint').className = u && !upiOk(u) ? 'hint bad' : 'hint';
+  const box = $('pages');
+  if (!v.sname || !v.bname || !v.items.length || !(v.c.total > 0)) { bill = null; canvases = []; box.innerHTML = ''; $('msg').textContent = t('needAll'); return; }
+  $('msg').textContent = v.tax && !v.sgstin ? t('noGstin') : '';
+  v.qr = null;
+  if (u && upiOk(u)) {
+    const qrcode = await qrlib();
+    if (qrcode) { const q = qrcode(0, 'M'); q.addData(`upi://pay?pa=${encodeURIComponent(u).replace(/%40/g, '@')}&pn=${encodeURIComponent(v.sname)}&am=${v.c.total.toFixed(2)}&cu=INR&tn=${encodeURIComponent(`Invoice ${v.ino}`.trim())}`, 'Byte'); q.make(); v.qr = q; }
+  }
+  bill = v; canvases = drawPages(v);
+  box.innerHTML = ''; canvases.forEach((c) => box.appendChild(c));
+};
+let timer = 0;
+const rebuild = () => { clearTimeout(timer); timer = setTimeout(() => { save(); (document.fonts ? document.fonts.ready : Promise.resolve()).then(build); }, 200); };
+
+const fileBase = () => `invoice-${(bill.ino || 'bill').replace(/[^\w-]+/g, '-')}-${(bill.bname || '').replace(/[^\wऀ-ॿ]+/g, '-').toLowerCase()}`.replace(/-+$/, '');
+async function makePdf() {
+  const { PDFDocument } = await pdflib(), pdf = await PDFDocument.create(), MM = 72 / 25.4;
+  for (const c of canvases) {
+    const jpg = await pdf.embedJpg(await (await fetch(c.toDataURL('image/jpeg', 0.92))).arrayBuffer());
+    pdf.addPage([210 * MM, 297 * MM]).drawImage(jpg, { x: 0, y: 0, width: 210 * MM, height: 297 * MM });
+  }
+  pdf.setTitle(`${bill.tax ? 'Tax Invoice' : 'Bill of Supply'} ${bill.ino}`.trim()); pdf.setProducer('NextGrade GST Invoice Maker');
+  return new Blob([await pdf.save()], { type: 'application/pdf' });
+}
+const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+$('dlPdf').addEventListener('click', async () => { if (!bill) { $('msg').textContent = t('needAll'); return; } $('msg').textContent = t('making'); download(await makePdf(), `${fileBase()}.pdf`); $('msg').textContent = t('done'); });
+$('dlJpg').addEventListener('click', () => {
+  if (!bill) { $('msg').textContent = t('needAll'); return; }
+  canvases.forEach((c, i) => c.toBlob((b) => download(b, `${fileBase()}${canvases.length > 1 ? `-p${i + 1}` : ''}.jpg`), 'image/jpeg', 0.92));
+  $('msg').textContent = t('done');
+});
+$('printBtn').addEventListener('click', async () => { if (!bill) { $('msg').textContent = t('needAll'); return; } const w = window.open('', '_blank'); const u = URL.createObjectURL(await makePdf()); if (w) w.location.href = u; else location.href = u; });
+$('newBill').addEventListener('click', () => {
+  const n = nextNo($('ino').value.trim());
+  if (!confirm(fill(t('newQ'), { n }))) return;
+  ['bname', 'baddr', 'bgstin', 'bphone', 'due'].forEach((k) => setVal(k, '')); $('bstate').value = $('sstate').value;
+  $('ino').value = n; $('idate').value = today(); items = [blankItem()]; renderItems(); rebuild();
+});
+$('clearAll').addEventListener('click', () => {
+  if (!confirm(t('clearQ'))) return;
+  store.del(KEY); [...SELLER, ...BILL].forEach((k) => setVal(k, '')); defaults(); items = [blankItem()]; renderItems(); rebuild();
+});
+const defaults = () => { $('ilang').value = lang === 'hi' ? 'hi' : 'en'; $('dtype').value = 'tax'; $('sstate').value = '09'; $('bstate').value = '09'; $('ino').value = 'INV-001'; $('idate').value = today(); };
+[...SELLER, ...BILL].forEach((k) => { const el = $(k); el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' || el.type === 'date' ? 'change' : 'input', rebuild); });
+$('dtype').addEventListener('change', syncGstCols);
+// the seller state is the usual place of supply: keep them together until the user picks another
+$('sstate').addEventListener('change', () => { if (!$('bgstin').value.trim()) $('bstate').value = $('sstate').value; });
+
+// ---------- language ----------
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'hi-Latn' : lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  const s1 = $('sstate').value || '09', s2 = $('bstate').value || s1;
+  $('sstate').innerHTML = stateOpts(s1); $('bstate').innerHTML = stateOpts(s2);
+  $('langSel').value = lang;
+  $('how').innerHTML = t('how').map((x) => `<li>${esc(x)}</li>`).join('');
+  $('faq').innerHTML = t('faq').map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  $('faq-ld').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  const L = lang === 'hi' ? '' : `/${lang}`;
+  const more = [[`${L}/calculator/gst/`, '🧮 GST calculator'], [`/tools/qr-maker/?lang=${lang}`, '📱 UPI QR'], [`/tools/salary-slip/?lang=${lang}`, '💼 Salary slip'], [`/tools/rent-receipt/?lang=${lang}`, '🧾 Rent receipt'], [`${L}/calculator/income-tax/`, '🧾 Income tax'], [`/tools/pdf-merge/?lang=${lang}`, '📄 PDF merge']];
+  $('more').innerHTML = more.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('');
+  renderItems();
+  rebuild();
+};
+$('langSel').addEventListener('change', () => { lang = $('langSel').value; store.set('gi-lang', lang); applyLang(); });
+
+(() => {
+  let sv = null; try { sv = JSON.parse(store.get(KEY) || 'null'); } catch (e) { sv = null; }
+  $('sstate').innerHTML = stateOpts('09'); $('bstate').innerHTML = stateOpts('09');
+  defaults();
+  if (sv) [...SELLER, ...BILL].forEach((k) => { if (sv[k] != null && sv[k] !== '') setVal(k, sv[k]); });
+  items = sv && Array.isArray(sv.items) && sv.items.length ? sv.items.map((it) => ({ ...blankItem(), ...it })) : [blankItem()];
+  applyLang();
+})();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ---------- self-test: open with ?selftest ----------
+if (params.has('selftest')) {
+  const out = [], ok = (name, got, want) => out.push([name, JSON.stringify(got) === JSON.stringify(want), got, want]);
+  ok('gstin valid', gstinOk('27AAPFU0939F1ZV'), true);
+  ok('gstin bad check', gstinOk('27AAPFU0939F1ZX'), false);
+  ok('gstin bad shape', gstinOk('27AAPFU0939F1Z'), false);
+  ok('next INV-009', nextNo('INV-009'), 'INV-010');
+  ok('next 2026-27/41', nextNo('2026-27/41'), '2026-27/42');
+  ok('next 99', nextNo('99'), '100');
+  ok('next none', nextNo('ABC'), 'ABC-2');
+  const a = compute([{ qty: 2, rate: 500, gst: 18 }, { qty: 1, rate: 1000, gst: 5 }], { intra: true, incl: false, tax: true });
+  ok('intra taxable', a.taxable, 2000); ok('intra rows', a.taxRows.map((r) => [r.kind, r.g, r.amt]), [['C', 2.5, 25], ['S', 2.5, 25], ['C', 9, 90], ['S', 9, 90]]); ok('intra total', a.total, 2230);
+  const b = compute([{ qty: 3, rate: 333.33, gst: 18 }], { intra: false, incl: false, tax: true });
+  ok('igst', b.taxRows.map((r) => [r.kind, r.amt]), [['I', 180]]); ok('igst exact', b.exact, 1179.99); ok('igst round', [b.total, b.round], [1180, 0.01]);
+  const c = compute([{ qty: 1, rate: 118, gst: 18 }], { intra: true, incl: true, tax: true });
+  ok('inclusive', [c.taxable, c.taxSum, c.total], [100, 18, 118]);
+  const d = compute([{ qty: 4, rate: 250, gst: 18 }], { intra: true, incl: false, tax: false });
+  ok('bill of supply', [d.taxRows.length, d.total], [0, 1000]);
+  ok('words en', words(2230, 'en'), 'Rupees Two Thousand Two Hundred Thirty Only');
+  ok('words hi', words(105000, 'hi'), 'एक लाख पाँच हज़ार रुपये मात्र');
+  ok('words crore', words(123456789, 'en'), 'Rupees Twelve Crore Thirty-Four Lakh Fifty-Six Thousand Seven Hundred Eighty-Nine Only');
+  ok('ut', !!stateOf('04')[3] && !stateOf('07')[3], true);
+  // pagination: 45 items make more than one page and every item is drawn once
+  const many = { tax: true, ilang: 'en', sname: 'Test', saddr: 'Addr', sgstin: '', sphone: '', semail: '', baddr: '', bgstin: '', bphone: '', comp: false, incl: false, notes: '', bank: '', acno: '', ifsc: '', upi: '', qr: null, items: Array.from({ length: 45 }, (_, i) => ({ desc: `Item ${i}`, qty: 1, rate: 10, g: 18, taxable: 10 })) };
+  many.c = compute(many.items.map((x) => ({ qty: 1, rate: 10, gst: 18 })), { intra: true, incl: false, tax: true });
+  const pg = paginate(document.createElement('canvas').getContext('2d'), many);
+  ok('pages > 1', pg.length > 1, true); ok('rows drawn once', pg.reduce((s, p) => s + p.rows.length, 0), 45); ok('last page flagged', pg[pg.length - 1].last === true && pg.filter((p) => p.last).length === 1, true);
+  const pass = out.filter((r) => r[1]).length;
+  document.title = `selftest ${pass}/${out.length}`;
+  const pre = document.createElement('pre'); pre.id = 'selftest'; pre.textContent = `selftest ${pass}/${out.length}\n` + out.filter((r) => !r[1]).map((r) => `FAIL ${r[0]}: got ${JSON.stringify(r[2])} want ${JSON.stringify(r[3])}`).join('\n');
+  document.body.prepend(pre);
+}
+</script>
+</body>
+</html>
