@@ -178,6 +178,26 @@
       var d = r.o.total - r.n.total, bn = d >= 0;
       show('<p class="calc-verdict">' + (Math.abs(d) < 1 ? S('same', 'Same tax in both') : S('better', 'Cheaper for you') + ': <b>' + (bn ? S('newR', 'New regime') : S('oldR', 'Old regime')) + '</b> — ' + S('save', 'You save') + ' ₹ ' + fmt(Math.abs(d), 0)) + '</p><div class="calc-cols">' + col(r.n, S('newR', 'New regime'), bn && Math.abs(d) >= 1) + col(r.o, S('oldR', 'Old regime'), !bn) + '</div><p class="calc-note">' + S('note', '') + '</p>');
     },
+    hra: function () {
+      // HRA exemption = least of: HRA received; rent − 10% of (basic + DA); 50% (8 cities from FY 2026-27, 4 before) or 40% of (basic + DA)
+      var b = num('basic'), h = num('hra'), r = num('rent'), da = num('da'), m = num('mon');
+      if (isNaN(b) || b <= 0 || isNaN(h) || h <= 0 || isNaN(r) || r < 0) return err(S('fill', 'Please fill basic salary, HRA and rent.'));
+      if (isNaN(da) || da < 0) da = 0; if (isNaN(m) || m <= 0) m = 12; m = Math.min(12, Math.round(m));
+      var city = val('city') || 'other', yr = val('yr') || '2627';
+      var big = yr === '2526' ? ['delhi', 'mumbai', 'kolkata', 'chennai'] : ['delhi', 'mumbai', 'kolkata', 'chennai', 'bengaluru', 'hyderabad', 'pune', 'ahmedabad'];
+      var p = big.indexOf(city) >= 0 ? 50 : 40, sal = (b + da) * m;
+      var l1 = h * m, l2 = Math.max(0, r * m - sal * 0.1), l3 = sal * p / 100, ex = Math.min(l1, l2, l3);
+      var tag = function (v) { return v === ex ? ' <small>' + S('least', '← the lowest') + '</small>' : ''; };
+      var needRent = h + (b + da) * 0.1, html = row(S('exempt', 'HRA exemption'), '₹ ' + fmt(ex, 0), true) + row(S('taxable', 'Taxable HRA'), '₹ ' + fmt(l1 - ex, 0)) + row(S('perMonth', 'Exempt per month'), '₹ ' + fmt(ex / m, 0)) +
+        row(S('l1', 'HRA received'), '₹ ' + fmt(l1, 0) + tag(l1)) + row(S('l2', 'Rent − 10%'), '₹ ' + fmt(l2, 0) + tag(l2)) + row(S('l3', '{p}% of basic+DA').replace('{p}', p), '₹ ' + fmt(l3, 0) + tag(l3));
+      var notes = [];
+      if (ex >= l1) notes.push(S('allFree', 'Your whole HRA is tax-free.'));
+      else if (l2 === 0) notes.push(S('noRent', 'No exemption.'));
+      if (ex < l1 && l3 >= l1) notes.push(S('full', 'Rent needed: ₹{r}').replace('{r}', fmt(Math.ceil(needRent), 0)));
+      if (r * m > 100000) notes.push(S('pan', 'Landlord PAN needed.'));
+      notes.push(S('newReg', 'Old regime only.'));
+      show(html + notes.map(function (n) { return '<p class="calc-note">' + n + '</p>'; }).join(''));
+    },
     salary: function () {
       var ctc = num('ctc'); if (isNaN(ctc) || ctc <= 0) return err(S('fill', 'Please enter your yearly CTC.'));
       var bp = parseFloat(val('bp') || '40') / 100, pfm = val('pf') || 'cap', gr = val('gr') === 'yes', reg = val('reg') || 'new';

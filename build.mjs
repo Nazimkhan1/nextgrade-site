@@ -1681,6 +1681,7 @@ ${(x.more || []).map((m) => `<h2>${esc(m.h)}</h2>\n${m.list ? `<ul>${m.list.map(
 ${x.tableH ? pctTable(x) : ''}
 ${['emi', 'sip', 'home-loan', 'loan-eligibility', 'salary'].includes(c.slug) ? hubLinks(L, 'money', ['hi', 'en']) : ''}
 ${c.slug === 'percentage' ? related(['marks-percentage', 'discount', 'gst', 'cgpa-to-percentage', 'simple-interest']) : ''}
+${['income-tax', 'salary'].includes(c.slug) ? related(['hra']) : ''}${c.slug === 'hra' ? `${related(['income-tax', 'salary'])}<p class="chips no-print"><a class="tag" href="/tools/rent-receipt/?lang=${L.game}">🧾 ${esc({ hi: 'रेंट रसीद मेकर', en: 'Rent receipt maker', hinglish: 'Rent receipt maker', bn: 'রেন্ট রসিদ মেকার' }[L.code])}</a></p>` : ''}
 <h2>${esc(U.faqH)}</h2>
 ${faqBlock(faq)}
 ${others.length ? `<h2 class="no-print">${esc(U.more)}</h2>\n<div class="grid no-print">${others.map(card).join('')}</div>` : ''}
@@ -2348,7 +2349,9 @@ if (CF_BEACON) {
 // Names in share links (?from=, ?to=, ?with=, ?d=, ?m=, ?score=) are dropped by GA's own "Redact data → URL query
 // parameters" setting on the NextGrade site web stream (GA ignores page_location overrides for this tag).
 if (GA_ID) {
-  const tag = `<!-- Google Analytics: counts visitors only --><script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script><script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${GA_ID}');</script>`;
+  // Loaded only on nextgrade.in (5 Dec 2026: GA showed 127.0.0.1:5500 sessions from local previews).
+  // tool_download: every file a tool hands over (PDF, JPG, ZIP…) — tools download through a.click() with a.download set.
+  const tag = `<!-- Google Analytics: counts visitors and tool downloads only --><script>(function(){if(!/(^|\\.)nextgrade\\.in$/.test(location.hostname))return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','${GA_ID}');var c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{if(this.download){var m=/\\.([a-z0-9]{2,5})$/i.exec(this.download);gtag('event','tool_download',{tool_path:location.pathname,file_type:m?m[1].toLowerCase():''});}}catch(e){}return c.apply(this,arguments);};})();</script>`;
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).forEach((d) => {
     const f = join(dir, d.name);
     if (d.isDirectory()) { walk(f); return; }
