@@ -67,7 +67,9 @@ ${hubAbout}
 ${f[4] && liveFest.has(f[4]) ? `<p><a href="/en/festivals/${f[4]}/">Read about ${esc(f[3])}: date, meaning and how it is celebrated →</a></p>` : ''}
 <h2>Questions</h2>${faqHtml(esc, fFaq)}</section>`;
       write(L, path, page(L, {
-        path, title: U.title(f[2]), description: `${f[6]} ${f[7][0]}`.slice(0, 300), langs: [L], extraFonts: fonts,
+        // 6 Dec 2026: searchers type these in Roman letters ("gurpurab di lakh lakh vadhaiyan" 122 impr @ 10.6, "christmas wishes in tamil"),
+        // so every regional festival page leads with "<Festival> Wishes in <Language>" and then the native-script name
+        path, title: rl.code === 'pa' && f[0] === 'gurpurab' ? 'Gurpurab Diyan Lakh Lakh Vadhaiyan — ਗੁਰਪੁਰਬ ਦੀਆਂ ਵਧਾਈਆਂ | NextGrade' : `${f[3]} Wishes in ${rl.en}: ${f[2]} ${U.wishesH} | NextGrade`, description: (rl.code === 'pa' && f[0] === 'gurpurab' ? `Gurpurab diyan lakh lakh vadhaiyan in Punjabi — for Guru Nanak Dev Ji and Guru Gobind Singh Ji's Prakash Purab. ${f[7][0]}` : `${f[6]} ${f[7][0]}`).slice(0, 300), langs: [L], extraFonts: fonts,
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [U.hub, hub], [f[2], path]]), faqLd(fFaq)],
         body: `${style}<div class="wrap narrow article rw" lang="${rl.html}">
 <p class="crumbs"><a href="/">${esc(T.nav.home)}</a> › <a href="${hub}">${esc(U.hub)}</a> › ${esc(f[2])}</p>

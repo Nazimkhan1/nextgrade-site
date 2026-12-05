@@ -29,6 +29,7 @@ const FEST_SEO = {
     hi: {
       title: 'गुरु गोबिंद सिंह जयंती {Y}: {DM}, {WD} — प्रकाश पर्व की तारीख़ | NextGrade',
       desc: 'गुरु गोबिंद सिंह जी का प्रकाश पर्व {Y} में {DATE}, {WD} को है। 5 जनवरी क्यों कहते हैं, नगर कीर्तन, इतिहास, सीख और प्रकाश पर्व की शुभकामनाएँ।',
+      links: { h: 'गुरपुरब से जुड़े पेज', items: [['=/wishes/punjabi/gurpurab/', '🙏 Gurpurab Diyan Lakh Lakh Vadhaiyan — पंजाबी शुभकामनाएँ'], ['=/celebrate/gurpurab/', '✨ नाम वाली एनिमेटेड गुरपुरब बधाई']] },
       sections: [
         {
           h: 'प्रकाश पर्व {Y}: {DM} या 5 जनवरी?',
@@ -63,6 +64,7 @@ const FEST_SEO = {
     en: {
       title: 'Guru Gobind Singh Ji Birthday {Y}: {DM}, {WD} — Prakash Purab | NextGrade',
       desc: 'Guru Gobind Singh Ji\'s birthday (Prakash Purab) in {Y} is on {WD}, {DATE}. Why some say 5 January, the Nagar Kirtan, history, teachings and wishes.',
+      links: { h: 'More for Gurpurab', items: [['=/wishes/punjabi/gurpurab/', '🙏 Gurpurab Diyan Lakh Lakh Vadhaiyan — Punjabi wishes'], ['=/celebrate/gurpurab/', '✨ Animated Gurpurab wish with your name']] },
       sections: [
         {
           h: 'Prakash Purab {Y}: {DM} or 5 January?',
@@ -97,6 +99,7 @@ const FEST_SEO = {
     hinglish: {
       title: 'Guru Gobind Singh Jayanti {Y} Kab Hai? {DM}, {WD} — Prakash Purab | NextGrade',
       desc: 'Guru Gobind Singh Ji ka Prakash Purab {Y} mein {DATE}, {WD} ko hai. 5 January kyun kehte hain, Nagar Kirtan, itihaas, seekh aur wishes.',
+      links: { h: 'Gurpurab se jude pages', items: [['=/wishes/punjabi/gurpurab/', '🙏 Gurpurab Diyan Lakh Lakh Vadhaiyan — Punjabi wishes'], ['=/celebrate/gurpurab/', '✨ Naam wali animated Gurpurab badhai']] },
       sections: [
         {
           h: 'Prakash Purab {Y}: {DM} ya 5 January?',
@@ -131,6 +134,7 @@ const FEST_SEO = {
     bn: {
       title: 'গুরু গোবিন্দ সিং জয়ন্তী {Y}: {DM}, {WD} — প্রকাশ পর্ব | NextGrade',
       desc: 'গুরু গোবিন্দ সিংজির প্রকাশ পর্ব {Y}-এ {DATE}, {WD}। কেন কেউ 5 জানুয়ারি বলেন, নগর কীর্তন, ইতিহাস, শিক্ষা আর শুভেচ্ছা।',
+      links: { h: 'গুরপুরব নিয়ে আরও', items: [['=/wishes/punjabi/gurpurab/', '🙏 Gurpurab Diyan Lakh Lakh Vadhaiyan — পাঞ্জাবি শুভেচ্ছা'], ['=/celebrate/gurpurab/', '✨ নাম সহ অ্যানিমেটেড গুরপুরব শুভেচ্ছা']] },
       sections: [
         {
           h: 'প্রকাশ পর্ব {Y}: {DM} না 5 জানুয়ারি?',

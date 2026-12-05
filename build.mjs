@@ -1076,7 +1076,10 @@ ${faqBlock(faq)}
     '/islamic-calendar/',
     page(L, {
       path: '/islamic-calendar/',
-      title: I.title,
+      // 6 Dec 2026 (GSC: "islamic month today" 91 impr @ 11, "islamic months" 34): the title names the current Hijri
+      // month. Worked out at build time (the site rebuilds daily) from Umm al-Qura for yesterday, because India's
+      // moon-sighting usually starts a month a day later; the page body still says dates are approximate.
+      title: ((parts) => { const g = (t) => +(parts.find((x) => x.type === t) || {}).value; const m = islamic.months[g('month') - 1], y = g('year'), nm = (k) => m[k].replace(/\s*\(.*\)$/, ''); return m && y ? { hi: `आज कौन-सा इस्लामी महीना है? ${nm('hi')} ${y} हिजरी | NextGrade`, en: `Islamic Month Today: ${m.en} ${y} AH | NextGrade`, hinglish: `Aaj Kaun sa Islami Mahina Hai: ${nm('hinglish')} ${y} Hijri | NextGrade`, bn: `আজ কোন ইসলামি মাস: ${m.bn} ${y} হিজরি | NextGrade` }[L.code] : I.title; })((() => { try { return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'Asia/Kolkata' }).formatToParts(new Date(Date.now() - 864e5)); } catch (e) { return []; } })()),
       description: I.desc,
       jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [I.h1.replace('🌙 ', ''), '/islamic-calendar/']]), articleLd(L, I.h1.replace('🌙 ', ''), '/islamic-calendar/')],
       scripts: ['/assets/islamic.js'],
