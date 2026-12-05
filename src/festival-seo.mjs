@@ -668,6 +668,164 @@ FEST_SEO['republic-day'] = {
   },
 };
 
+// ---- Christmas: 25 December every year (GSC 2 Dec 2026: hi 906 impr pos 8.3 0 clicks, bn 494 pos 8.0, en 294 pos 23;
+// "christmas kab hai 2026", "christmas tree kab hai?"). Advent starts on the 4th Sunday before Christmas.
+FEST_SEO.christmas = {
+  updated: '2026-12-05',
+  vars: (y, code) => {
+    const eve = `${y}-12-24`;
+    const d = new Date(Date.UTC(y, 11, 24)); d.setUTCDate(d.getUTCDate() - d.getUTCDay() - 21);
+    const adv = d.toISOString().slice(0, 10);
+    return { EVE: dm(code, eve), EWD: weekday(code, eve), ADV: dm(code, adv) };
+  },
+  hi: {
+    title: 'क्रिसमस {Y} कब है? {WD}, 25 दिसंबर — इतिहास, क्रिसमस ट्री और शुभकामनाएँ | NextGrade',
+    desc: 'क्रिसमस {Y} {WD}, 25 दिसंबर को है; क्रिसमस ईव {EWD}, 24 दिसंबर की रात। 25 दिसंबर ही क्यों, क्रिसमस ट्री कब सजाएँ, सांता क्लॉज़ की कहानी, भारत में क्रिसमस और 60+ शुभकामनाएँ।',
+    sections: [
+      {
+        h: 'क्रिसमस {Y}: तारीख़, दिन और छुट्टी',
+        p: [
+          'क्रिसमस {Y} {WD}, 25 दिसंबर को है। क्रिसमस ईव {EVE} {EWD} को है — उस रात चर्चों में कैरोल गाए जाते हैं और आधी रात को मिडनाइट मास (विशेष प्रार्थना) होती है।',
+          '25 दिसंबर भारत में राजपत्रित (गज़टेड) छुट्टी है: सरकारी दफ़्तर, बैंक और ज़्यादातर स्कूल बंद रहते हैं। बहुत से स्कूलों की सर्दियों की छुट्टियाँ भी इसी के आसपास शुरू होती हैं। रूस, सर्बिया, इथियोपिया और मिस्र के कॉप्टिक जैसे कुछ ऑर्थोडॉक्स चर्च पुराने जूलियन कैलेंडर के हिसाब से 7 जनवरी को क्रिसमस मनाते हैं।',
+        ],
+      },
+      {
+        h: 'क्रिसमस ट्री कब सजाते हैं?',
+        p: [
+          'कोई एक तय दिन नहीं है। बहुत से परिवार एडवेंट के पहले रविवार से ट्री सजाते हैं — यह क्रिसमस से चार रविवार पहले होता है ({Y} में {ADV})। भारत में ज़्यादातर घर और चर्च दिसंबर के पहले-दूसरे हफ़्ते में ट्री और तारा लगा लेते हैं। परंपरा के हिसाब से सजावट 6 जनवरी (एपिफ़नी) तक रहती है, यानी "क्रिसमस के बारह दिन" पूरे होने तक।',
+          'सदाबहार पेड़ सर्दियों में भी हरा रहता है, इसलिए उसे जीवन और उम्मीद का निशान माना गया। ट्री के ऊपर लगा तारा बेथलहम के उस तारे की याद है, जिसने ज्ञानी लोगों को नन्हे यीशु तक का रास्ता दिखाया था। सजे हुए ट्री की परंपरा 16वीं सदी के जर्मनी से शुरू हुई और 1840 के दशक में इंग्लैंड की रानी विक्टोरिया और प्रिंस अल्बर्ट के समय पूरी दुनिया में फैल गई।',
+        ],
+      },
+      {
+        h: 'सांता क्लॉज़ कौन हैं?',
+        p: [
+          'सांता क्लॉज़ की कहानी संत निकोलस से आई है, जो चौथी सदी में मायरा (आज के तुर्की में) के बिशप थे और ग़रीबों और बच्चों को चुपके से तोहफ़े देने के लिए जाने जाते थे। डच लोग उन्हें "सिंटरक्लास" कहते थे, और यही नाम अमेरिका पहुँचकर "सांता क्लॉज़" बन गया। लाल कपड़े, सफ़ेद दाढ़ी और रेनडियर वाली गाड़ी 19वीं सदी की कविताओं और तस्वीरों से मशहूर हुई।',
+        ],
+      },
+      {
+        h: 'भारत में क्रिसमस',
+        p: [
+          'भारत में करीब 2.3% लोग ईसाई हैं (जनगणना 2011), पर क्रिसमस सब मिलकर मनाते हैं। गोवा के चर्चों में मिडनाइट मास और रोशनी, केरल में घरों के बाहर कागज़ के तारे और प्लम केक, कोलकाता की पार्क स्ट्रीट की जगमगाहट, मुंबई के बांद्रा की सजावट और नागालैंड, मिज़ोरम और मेघालय में पूरे शहर का उत्सव — हर जगह इसका अपना रंग है।',
+        ],
+      },
+    ],
+    links: { h: 'क्रिसमस से जुड़े पेज', items: [['/wishes/merry-christmas/', '🎄 मेरी क्रिसमस — 60+ शुभकामनाएँ हिंदी और English में'], ['/celebrate/christmas/', '✨ नाम वाली एनिमेटेड क्रिसमस विश'], ['/naam-wali-image/christmas/', '🖼️ नाम वाली क्रिसमस इमेज'], ['/nibandh/christmas/', '📝 क्रिसमस पर निबंध'], ['/speech/christmas/', '🎤 क्रिसमस पर भाषण'], ['/games/christmas/', '🎮 क्रिसमस गेम']] },
+    faq: [
+      { q: 'क्रिसमस {Y} किस दिन है?', a: '{WD}, 25 दिसंबर {Y} को। क्रिसमस ईव {EWD}, 24 दिसंबर की रात है।' },
+      { q: 'क्रिसमस 25 दिसंबर को ही क्यों मनाया जाता है?', a: 'बाइबल में यीशु के जन्म की तारीख़ नहीं लिखी है। चौथी सदी में रोम के चर्च ने 25 दिसंबर को उनका जन्मदिन मनाना शुरू किया — रोम में 336 ईस्वी का रिकॉर्ड सबसे पुराना माना जाता है। तब से ज़्यादातर दुनिया इसी दिन क्रिसमस मनाती है।' },
+      { q: 'क्रिसमस को "बड़ा दिन" क्यों कहते हैं?', a: 'हिंदी और बांग्ला में क्रिसमस को "बड़ा दिन" कहा जाता है, यानी बड़ा (महान) दिन। कई लोग यह भी बताते हैं कि 21-22 दिसंबर के बाद दिन बड़े होने लगते हैं, इसलिए यह नाम जुड़ा।' },
+      { q: 'क्या 25 दिसंबर को बैंक बंद रहते हैं?', a: 'हाँ। क्रिसमस पूरे भारत में राजपत्रित छुट्टी है, इसलिए बैंक, सरकारी दफ़्तर और ज़्यादातर स्कूल बंद रहते हैं।' },
+      { q: '"मेरी क्रिसमस" का मतलब क्या है?', a: '"मेरी" (Merry) का मतलब है ख़ुश या आनंद भरा, और "क्रिसमस" (Christ + Mass) का मतलब है ईसा मसीह की प्रार्थना-सभा। यानी "आपका क्रिसमस ख़ुशियों भरा हो"।' },
+    ],
+  },
+  en: {
+    title: 'Christmas {Y}: {WD}, 25 December — Why 25 Dec, Christmas Tree, Santa | NextGrade',
+    desc: 'Christmas {Y} is on {WD}, 25 December, and Christmas Eve on {EWD}, 24 December. Why 25 December, when to put up the tree, who Santa Claus was, Christmas in India and 60+ wishes.',
+    sections: [
+      {
+        h: 'Christmas {Y}: date, day and holiday',
+        p: [
+          'Christmas {Y} is on {WD}, 25 December. Christmas Eve is {EWD}, {EVE} — carols are sung that night and churches hold midnight mass.',
+          '25 December is a gazetted holiday in India: government offices, banks and most schools are closed, and many schools start their winter break around it. Some Orthodox churches — in Russia, Serbia, Ethiopia and the Coptic church in Egypt — follow the old Julian calendar and celebrate on 7 January.',
+        ],
+      },
+      {
+        h: 'When do you put up the Christmas tree?',
+        p: [
+          'There is no single rule. Many families put it up on the first Sunday of Advent, four Sundays before Christmas ({ADV} in {Y}); in India most homes and churches set up the tree and the star in the first two weeks of December. Traditionally the decorations stay until 6 January (Epiphany), the end of the Twelve Days of Christmas.',
+          'An evergreen stays green through winter, so it became a sign of life and hope; the star on top recalls the Star of Bethlehem that led the wise men to the baby Jesus. Decorated trees began in 16th-century Germany and spread around the world after Queen Victoria and Prince Albert made them popular in England in the 1840s.',
+        ],
+      },
+      {
+        h: 'Who is Santa Claus?',
+        p: [
+          'Santa Claus comes from Saint Nicholas, a 4th-century bishop of Myra (in today’s Turkey) known for giving secret gifts to the poor and to children. The Dutch called him “Sinterklaas”, and in America the name became “Santa Claus”. The red suit, white beard and reindeer sleigh came from 19th-century poems and pictures.',
+        ],
+      },
+      {
+        h: 'Christmas in India',
+        p: [
+          'About 2.3% of Indians are Christian (Census 2011), but everyone joins in. Goa’s churches fill for midnight mass, Kerala homes hang paper stars and bake plum cake, Kolkata’s Park Street and Mumbai’s Bandra glow with lights, and in Nagaland, Mizoram and Meghalaya whole towns celebrate.',
+        ],
+      },
+    ],
+    links: { h: 'More for Christmas', items: [['/wishes/merry-christmas/', '🎄 Merry Christmas — 60+ wishes in Hindi and English'], ['/celebrate/christmas/', '✨ Animated Christmas wish with your name'], ['/naam-wali-image/christmas/', '🖼️ Christmas image with your name'], ['/nibandh/christmas/', '📝 Essay on Christmas'], ['/speech/christmas/', '🎤 Christmas speech'], ['/games/christmas/', '🎮 Christmas game']] },
+    faq: [
+      { q: 'What day is Christmas {Y}?', a: '{WD}, 25 December {Y}. Christmas Eve is {EWD}, 24 December.' },
+      { q: 'Why is Christmas on 25 December?', a: 'The Bible does not give the date of Jesus’s birth. In the 4th century the church in Rome began to celebrate it on 25 December — a Roman record from AD 336 is the oldest known — and most of the world has kept that date since.' },
+      { q: 'Why is Christmas called “Bada Din” in India?', a: 'In Hindi and Bengali Christmas is called “Bada Din”, the great day. Many also link the name to the days growing longer after the winter solstice on 21–22 December.' },
+      { q: 'Are banks closed on 25 December?', a: 'Yes. Christmas is a gazetted holiday across India, so banks, government offices and most schools are closed.' },
+      { q: 'What does “Merry Christmas” mean?', a: '“Merry” means happy or joyful, and “Christmas” comes from “Christ’s Mass”, the church service for Christ. So it means “have a joyful Christmas”.' },
+    ],
+  },
+  hinglish: {
+    title: 'Christmas {Y} kab hai? {WD}, 25 December — Itihaas, Christmas Tree aur Wishes | NextGrade',
+    desc: 'Christmas {Y} {WD}, 25 December ko hai; Christmas Eve {EWD}, 24 December ki raat. 25 December hi kyun, Christmas tree kab sajayein, Santa Claus ki kahani aur 60+ wishes.',
+    sections: [
+      {
+        h: 'Christmas {Y}: tareekh, din aur chhutti',
+        p: [
+          'Christmas {Y} {WD}, 25 December ko hai. Christmas Eve {EVE} {EWD} ko hai — us raat churches mein carols gaaye jaate hain aur aadhi raat ko midnight mass hota hai.',
+          '25 December India mein gazetted chhutti hai: sarkari daftar, bank aur zyaadatar school band rehte hain. Russia, Serbia, Ethiopia aur Misr ke Coptic jaise kuch Orthodox church purane Julian calendar se 7 January ko Christmas manate hain.',
+        ],
+      },
+      {
+        h: 'Christmas tree kab sajate hain?',
+        p: [
+          'Koi ek tay din nahi hai. Bahut se parivaar Advent ke pehle Sunday se tree sajate hain — yeh Christmas se chaar Sunday pehle hota hai ({Y} mein {ADV}). India mein zyaadatar ghar aur church December ke pehle-doosre hafte mein tree aur sitara laga lete hain. Sajawat 6 January (Epiphany) tak rehti hai.',
+          'Sadabahar ped sardiyon mein bhi hara rehta hai, isliye use jeevan aur ummeed ka nishaan maana gaya. Upar laga sitara Bethlehem ke us taare ki yaad hai jisne gyaani logon ko nanhe Yeshu tak raasta dikhaya. Saje hue tree ki parampara 16vi sadi ke Germany se shuru hui.',
+        ],
+      },
+      {
+        h: 'Santa Claus kaun hain?',
+        p: [
+          'Santa Claus ki kahani Sant Nicholas se aayi hai, jo chauthi sadi mein Myra (aaj ke Turkey mein) ke bishop the aur gareebon aur bachchon ko chupke se tohfe dete the. Dutch log unhe "Sinterklaas" kehte the, aur America pahunchkar yahi naam "Santa Claus" ban gaya.',
+        ],
+      },
+    ],
+    links: { h: 'Christmas se jude pages', items: [['/wishes/merry-christmas/', '🎄 Merry Christmas — 60+ wishes Hindi aur English mein'], ['/celebrate/christmas/', '✨ Naam wali animated Christmas wish'], ['/naam-wali-image/christmas/', '🖼️ Naam wali Christmas image'], ['/nibandh/christmas/', '📝 Christmas par nibandh'], ['/speech/christmas/', '🎤 Christmas speech'], ['/games/christmas/', '🎮 Christmas game']] },
+    faq: [
+      { q: 'Christmas {Y} kis din hai?', a: '{WD}, 25 December {Y} ko. Christmas Eve {EWD}, 24 December ki raat hai.' },
+      { q: 'Christmas 25 December ko hi kyun manate hain?', a: 'Bible mein Yeshu ke janm ki tareekh nahi likhi hai. Chauthi sadi mein Rome ke church ne 25 December ko unka janmdin manana shuru kiya — Rome ka 336 AD ka record sabse purana maana jaata hai.' },
+      { q: 'Christmas ko "Bada Din" kyun kehte hain?', a: 'Hindi aur Bangla mein Christmas ko "Bada Din" yaani mahaan din kehte hain. Kai log yeh bhi batate hain ki 21-22 December ke baad din bade hone lagte hain.' },
+      { q: 'Kya 25 December ko bank band rehte hain?', a: 'Haan. Christmas poore India mein gazetted chhutti hai, isliye bank, sarkari daftar aur zyaadatar school band rehte hain.' },
+    ],
+  },
+  bn: {
+    title: 'বড়দিন {Y} কবে? {WD}, 25 ডিসেম্বর — ইতিহাস, ক্রিসমাস ট্রি আর শুভেচ্ছা | NextGrade',
+    desc: 'বড়দিন {Y} {WD}, 25 ডিসেম্বর; ক্রিসমাস ইভ {EWD}, 24 ডিসেম্বর রাতে। কেন 25 ডিসেম্বর, ক্রিসমাস ট্রি কবে সাজাবে, সান্তা ক্লজের গল্প, পার্ক স্ট্রিট আর 60+ শুভেচ্ছা।',
+    sections: [
+      {
+        h: 'বড়দিন {Y}: তারিখ, বার আর ছুটি',
+        p: [
+          'বড়দিন {Y} {WD}, 25 ডিসেম্বর। ক্রিসমাস ইভ {EVE} {EWD} — সেই রাতে গির্জায় ক্যারল গাওয়া হয় আর মাঝরাতে মিডনাইট মাস হয়।',
+          '25 ডিসেম্বর ভারতে গেজেটেড ছুটি: সরকারি অফিস, ব্যাংক আর বেশিরভাগ স্কুল বন্ধ থাকে। রাশিয়া, সার্বিয়া, ইথিওপিয়া আর মিশরের কপটিক চার্চের মতো কিছু অর্থোডক্স চার্চ পুরোনো জুলিয়ান ক্যালেন্ডার মেনে 7 জানুয়ারি বড়দিন পালন করে।',
+        ],
+      },
+      {
+        h: 'ক্রিসমাস ট্রি কবে সাজানো হয়?',
+        p: [
+          'নির্দিষ্ট কোনো দিন নেই। অনেক পরিবার অ্যাডভেন্টের প্রথম রবিবার ট্রি সাজায় — বড়দিনের চার রবিবার আগে ({Y}-এ {ADV})। ভারতে বেশিরভাগ বাড়ি আর গির্জা ডিসেম্বরের প্রথম দুই সপ্তাহে ট্রি আর তারা লাগায়, আর সাজ থাকে 6 জানুয়ারি (এপিফ্যানি) পর্যন্ত।',
+          'চিরসবুজ গাছ শীতেও সবুজ থাকে, তাই এটি জীবন আর আশার প্রতীক। মাথার তারাটি বেথলেহেমের সেই তারার কথা মনে করায়, যা জ্ঞানীদের শিশু যিশুর কাছে পথ দেখিয়েছিল।',
+        ],
+      },
+      {
+        h: 'কলকাতার বড়দিন',
+        p: [
+          'বড়দিনে কলকাতার পার্ক স্ট্রিট আলোয় ঝলমল করে, সেন্ট পলস ক্যাথিড্রাল আর বো ব্যারাকে ভিড় জমে, আর নিউ মার্কেটের পুরোনো বেকারির কেক কিনতে লাইন পড়ে। বাংলায় বড়দিন মানেই সবার উৎসব।',
+        ],
+      },
+    ],
+    links: { h: 'বড়দিনের আরও পাতা', items: [['/wishes/merry-christmas/', '🎄 মেরি ক্রিসমাস — 60+ শুভেচ্ছা হিন্দি আর English-এ'], ['/celebrate/christmas/', '✨ নাম দিয়ে অ্যানিমেটেড ক্রিসমাস উইশ'], ['/naam-wali-image/christmas/', '🖼️ নাম দিয়ে ক্রিসমাস ছবি'], ['/nibandh/christmas/', '📝 বড়দিনের রচনা'], ['/speech/christmas/', '🎤 বড়দিনের বক্তৃতা'], ['/games/christmas/', '🎮 ক্রিসমাস গেম']] },
+    faq: [
+      { q: 'বড়দিন {Y} কোন দিন?', a: '{WD}, 25 ডিসেম্বর {Y}। ক্রিসমাস ইভ {EWD}, 24 ডিসেম্বর রাতে।' },
+      { q: 'বড়দিন কেন 25 ডিসেম্বর?', a: 'বাইবেলে যিশুর জন্মের তারিখ লেখা নেই। চতুর্থ শতকে রোমের চার্চ 25 ডিসেম্বর তাঁর জন্মদিন পালন শুরু করে — রোমের 336 খ্রিস্টাব্দের নথিটিই সবচেয়ে পুরোনো বলে ধরা হয়।' },
+      { q: 'একে "বড়দিন" বলা হয় কেন?', a: '"বড়দিন" মানে মহান দিন। অনেকে বলেন, 21-22 ডিসেম্বরের পর থেকে দিন বড় হতে শুরু করে, তাই এই নাম।' },
+      { q: '25 ডিসেম্বর কি ব্যাংক বন্ধ থাকে?', a: 'হ্যাঁ। বড়দিন সারা ভারতে গেজেটেড ছুটি, তাই ব্যাংক, সরকারি অফিস আর বেশিরভাগ স্কুল বন্ধ থাকে।' },
+    ],
+  },
+};
+
 /**
  * The extras for one festival page in one language, filled for the festival's next date (nd from nextFestivalDate),
  * or null when there are none. Throws on an unknown {placeholder} so a typo fails the build instead of going live.

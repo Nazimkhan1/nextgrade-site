@@ -169,7 +169,97 @@ export const PAIRS = {
       ['सालगिरह मुबारक! 💐', 'Happy anniversary! 💐'], ['जोड़ी सलामत रहे! ❤️', 'Stay together forever! ❤️'], ['प्यार का एक और साल! 🥂', 'Cheers to another year of love! 🥂'], ['हमेशा साथ! 💑', 'Together forever! 💑'],
     ]],
   ],
-  // 4 Dec 2026, user: "new year wishes aur high trafic wala bana ke live karo" — own page /wishes/happy-new-year/
+  // 5 Dec 2026: own page /wishes/merry-christmas/ (GSC 2 Dec: /festivals/christmas/ 906 impr pos 8.3, 0 clicks; no Christmas wishes page yet).
+  'merry-christmas': [
+    ['friends', H('🤝 दोस्तों के लिए', '🤝 For friends', '🤝 Doston ke liye', '🤝 বন্ধুদের জন্য'), [
+      ['मेरी क्रिसमस, दोस्त! सांता से जो माँगा, वो सब मिले — और जो नहीं माँगा, वो भी।', 'Merry Christmas, my friend! May you get everything you asked Santa for — and a few things you didn’t.'],
+      ['केक तुम लाओ, गाने मैं गाऊँगा — इस क्रिसमस भी हमारी दोस्ती ऐसे ही मीठी रहे।', 'You bring the cake, I’ll do the singing — may our friendship stay this sweet this Christmas too.'],
+      ['तुम्हारी दोस्ती मेरे लिए क्रिसमस ट्री के सबसे चमकीले तारे जैसी है। मेरी क्रिसमस!', 'Your friendship is the brightest star on my Christmas tree. Merry Christmas!'],
+      ['इस क्रिसमस तुम्हारे घर हँसी, प्यार और ढेर सारा प्लम केक पहुँचे। 🎄', 'May laughter, love and lots of plum cake reach your home this Christmas. 🎄'],
+      ['साल भर साथ देने के लिए शुक्रिया, दोस्त। तुम्हें और तुम्हारे परिवार को मेरी क्रिसमस!', 'Thank you for standing by me all year, my friend. A Merry Christmas to you and your family!'],
+      ['दूर हो तो क्या, दुआएँ तो पहुँच जाती हैं। मेरी क्रिसमस, यार!', 'So what if you are far away — wishes always find their way. Merry Christmas, buddy!'],
+      ['जिंगल बेल की तरह तुम्हारी ज़िंदगी भी हमेशा ख़ुशियों से बजती रहे। मेरी क्रिसमस!', 'Like jingle bells, may your life always ring with happiness. Merry Christmas!'],
+    ]],
+    ['family', H('👨‍👩‍👧 परिवार और माँ-पापा के लिए', '👨‍👩‍👧 For family and parents', '👨‍👩‍👧 Family aur Mummy-Papa ke liye', '👨‍👩‍👧 পরিবার আর মা-বাবার জন্য'), [
+      ['माँ-पापा, आप दोनों मेरी ज़िंदगी का सबसे प्यारा तोहफ़ा हैं। मेरी क्रिसमस!', 'Mom and Dad, you are the best gift of my life. Merry Christmas!'],
+      ['पूरा परिवार एक साथ, एक मेज़ पर — इससे अच्छा क्रिसमस और क्या होगा? सबको मेरी क्रिसमस!', 'The whole family together around one table — what better Christmas could there be? Merry Christmas, everyone!'],
+      ['भैया-दीदी, बचपन के क्रिसमस की वो रातें आज भी याद हैं। इस बार भी ख़ूब मज़ा करेंगे!', 'Brother, sister, I still remember those childhood Christmas nights. Let’s have just as much fun this year!'],
+      ['नाना-नानी, दादा-दादी को क्रिसमस का प्यार भरा नमस्ते — आपका आशीर्वाद हमेशा साथ रहे।', 'Loving Christmas wishes to Nana-Nani and Dada-Dadi — may your blessings always stay with us.'],
+      ['घर में रोशनी, दिल में सुकून और सबके चेहरों पर मुस्कान — परिवार को क्रिसमस की ढेरों शुभकामनाएँ।', 'Lights in the home, peace in the heart and smiles on every face — warm Christmas wishes to the family.'],
+      ['जो इस क्रिसमस घर नहीं आ पाए, उन्हें ढेर सारा प्यार। जल्दी मिलेंगे! 🎁', 'Lots of love to those who could not come home this Christmas. See you soon! 🎁'],
+    ]],
+    ['love', H('❤️ पति-पत्नी और प्यार के लिए', '❤️ For your partner', '❤️ Pati-patni aur pyaar ke liye', '❤️ জীবনসঙ্গী আর ভালোবাসার জন্য'), [
+      ['मुझे सांता से कुछ नहीं चाहिए — मेरा सबसे अच्छा तोहफ़ा तुम हो। मेरी क्रिसमस, जान!', 'I don’t need anything from Santa — my best gift is you. Merry Christmas, my love!'],
+      ['ठंडी रात, गर्म कॉफ़ी, जगमगाता ट्री और तुम्हारा साथ — यही मेरा परफ़ेक्ट क्रिसमस है।', 'A cold night, warm coffee, a glowing tree and you — that’s my perfect Christmas.'],
+      ['हर क्रिसमस तुम्हारे साथ पिछले से ज़्यादा ख़ूबसूरत लगता है। मेरी क्रिसमस, मेरे हमसफ़र!', 'Every Christmas with you is more beautiful than the last. Merry Christmas, my partner!'],
+      ['तुम्हारी मुस्कान से ज़्यादा चमकीली कोई क्रिसमस लाइट नहीं। ❤️', 'No Christmas light shines brighter than your smile. ❤️'],
+      ['इस क्रिसमस मेरी एक ही विश है: हर साल तुम्हारे साथ ट्री सजाना।', 'My only wish this Christmas: to decorate the tree with you every year.'],
+      ['तुम मेरी ज़िंदगी का वो तोहफ़ा हो जिसे मैं रोज़ खोलकर ख़ुश होता/होती हूँ। मेरी क्रिसमस!', 'You are the gift I get to unwrap with joy every single day. Merry Christmas!'],
+    ]],
+    ['blessing', H('✝️ आशीर्वाद वाली शुभकामनाएँ', '✝️ With blessings', '✝️ Aashirwaad wali wishes', '✝️ আশীর্বাদের শুভেচ্ছা'), [
+      ['प्रभु यीशु के जन्म का यह पावन दिन आपके घर शांति, प्रेम और आशा लेकर आए। मेरी क्रिसमस!', 'May this holy day of the birth of Jesus bring peace, love and hope to your home. Merry Christmas!'],
+      ['जिस तरह बेथलहम के तारे ने राह दिखाई, उसी तरह ईश्वर का प्रकाश आपकी हर राह रोशन करे।', 'As the star of Bethlehem showed the way, may God’s light brighten every path you take.'],
+      ['प्रभु का प्रेम आपके दिल में और उनका आशीर्वाद आपके घर में हमेशा बना रहे। क्रिसमस मुबारक!', 'May the Lord’s love fill your heart and His blessings stay in your home. Blessed Christmas!'],
+      ['क्रिसमस हमें सिखाता है: प्रेम दो, माफ़ करो और ज़रूरतमंदों का साथ दो। आपको पावन क्रिसमस!', 'Christmas teaches us to love, to forgive and to stand by those in need. A blessed Christmas to you!'],
+      ['इस क्रिसमस आपके परिवार पर ईश्वर की कृपा, सेहत और सुकून बरसे।', 'This Christmas, may God’s grace, good health and peace pour down on your family.'],
+      ['शांति के राजकुमार का जन्मदिन आपके जीवन में भी सच्ची शांति लाए। मेरी क्रिसमस!', 'May the birthday of the Prince of Peace bring true peace into your life too. Merry Christmas!'],
+    ]],
+    ['kids', H('🎅 बच्चों के लिए', '🎅 For children', '🎅 Bachchon ke liye', '🎅 ছোটদের জন্য'), [
+      ['सांता क्लॉज़ आज रात तुम्हारे मोज़े में सबसे बड़ा तोहफ़ा रखें! मेरी क्रिसमस, नन्हे सितारे! ⭐', 'May Santa Claus put the biggest gift in your stocking tonight! Merry Christmas, little star! ⭐'],
+      ['तुमने पूरे साल अच्छे काम किए, इसलिए सांता की लिस्ट में तुम्हारा नाम सबसे ऊपर है! 🎅', 'You were good all year, so your name is right at the top of Santa’s list! 🎅'],
+      ['केक, गुब्बारे, जिंगल बेल और ढेर सारी मस्ती — हैप्पी क्रिसमस, बेटा/बिटिया!', 'Cake, balloons, jingle bells and lots of fun — Happy Christmas, sweetheart!'],
+      ['आज रात रेनडियर की घंटियाँ सुनना… सांता रास्ते में हैं! 🦌', 'Listen for the reindeer bells tonight… Santa is on his way! 🦌'],
+      ['सबसे प्यारे क्रिसमस ट्री से भी प्यारी है तुम्हारी मुस्कान। मेरी क्रिसमस!', 'Your smile is lovelier than the prettiest Christmas tree. Merry Christmas!'],
+    ]],
+    ['office', H('💼 बॉस और ऑफ़िस के लिए', '💼 For boss and colleagues', '💼 Boss aur office ke liye', '💼 বস আর অফিসের জন্য'), [
+      ['आपको और आपके परिवार को क्रिसमस की हार्दिक शुभकामनाएँ। साल भर के मार्गदर्शन के लिए धन्यवाद।', 'Warm Christmas wishes to you and your family. Thank you for your guidance all through the year.'],
+      ['पूरी टीम को मेरी क्रिसमस! आपके साथ काम करना इस साल की सबसे अच्छी बात रही।', 'Merry Christmas to the whole team! Working with you was the best part of this year.'],
+      ['यह त्योहार आपके लिए सुकून के पल और नए साल के लिए नई ऊर्जा लेकर आए। मेरी क्रिसमस!', 'May the festive season bring you restful moments and fresh energy for the new year. Merry Christmas!'],
+      ['सीक्रेट सांता कौन है, यह तो नहीं पता, पर इतनी अच्छी टीम मिली — यही सबसे बड़ा तोहफ़ा है। 🎁', 'I don’t know who my Secret Santa is, but having such a great team is the best gift. 🎁'],
+      ['मेरी क्रिसमस और नया साल मुबारक! आने वाले साल में हमारी टीम और ऊँचाइयाँ छुए।', 'Merry Christmas and a Happy New Year! May our team reach new heights in the year ahead.'],
+    ]],
+    ['customers', H('🛍️ ग्राहकों के लिए (दुकान/बिज़नेस)', '🛍️ For customers (shop/business)', '🛍️ Customers ke liye (dukaan/business)', '🛍️ গ্রাহকদের জন্য (দোকান/ব্যবসা)'), [
+      ['हम पर भरोसा करने के लिए धन्यवाद! आपको और आपके परिवार को मेरी क्रिसमस। — [दुकान का नाम]', 'Thank you for trusting us! A Merry Christmas to you and your family. — [Shop name]'],
+      ['आपके साथ से हमारा साल ख़ास बना। क्रिसमस और नए साल की शुभकामनाएँ!', 'You made our year special. Season’s greetings and best wishes for the new year!'],
+      ['इस क्रिसमस आपके घर ख़ुशियाँ और हमारी दुकान में आपका स्वागत — हमेशा की तरह। मेरी क्रिसमस!', 'Joy in your home this Christmas, and a warm welcome at our shop as always. Merry Christmas!'],
+      ['हमारे सभी ग्राहकों को मेरी क्रिसमस! आपका साथ ही हमारा सबसे बड़ा तोहफ़ा है।', 'Merry Christmas to all our customers! Your support is our biggest gift.'],
+    ]],
+    ['teacher', H('🍎 टीचर के लिए', '🍎 For teachers', '🍎 Teacher ke liye', '🍎 শিক্ষকের জন্য'), [
+      ['मैम/सर, आपको मेरी क्रिसमस! आपने हमें जो सिखाया, वो किसी तोहफ़े से कम नहीं।', 'Merry Christmas, Ma’am/Sir! What you taught us is no less than a gift.'],
+      ['सबसे धैर्यवान और प्यारे टीचर को क्रिसमस की ढेरों शुभकामनाएँ। 🎄', 'Lots of Christmas wishes to the most patient and caring teacher. 🎄'],
+      ['आप हमारी क्लास के सांता हैं — रोज़ ज्ञान का तोहफ़ा देते हैं। मेरी क्रिसमस!', 'You are our class’s Santa — you give us the gift of learning every day. Merry Christmas!'],
+      ['छुट्टियों में आराम कीजिए, मैम/सर — होमवर्क हम ज़रूर करेंगे! 😄 मेरी क्रिसमस!', 'Enjoy a good rest over the holidays, Ma’am/Sir — we promise to do our homework! 😄 Merry Christmas!'],
+    ]],
+    ['funny', H('😄 मज़ेदार क्रिसमस मैसेज', '😄 Funny Christmas messages', '😄 Funny Christmas messages', '😄 মজার ক্রিসমাস মেসেজ'), [
+      ['सांता ने पूछा, "अच्छे बच्चे रहे?" मैंने कहा, "पहले बताओ तोहफ़ा कितना बड़ा है।" 😄 मेरी क्रिसमस!', 'Santa asked, “Have you been good?” I said, “Depends — how big is the gift?” 😄 Merry Christmas!'],
+      ['इस क्रिसमस डाइट को भी छुट्टी दे दी है। केक की सारी ज़िम्मेदारी मेरी! 🍰', 'This Christmas my diet is on holiday too. I’ll take full responsibility for the cake! 🍰'],
+      ['सांता की चिमनी नहीं मिली तो तोहफ़ा मेरे घर छोड़ देना — दरवाज़ा खुला है। 🎅', 'If Santa can’t find your chimney, tell him to leave the gift at mine — the door is open. 🎅'],
+      ['मेरी क्रिसमस! बाकी तोहफ़ा ऑनलाइन ऑर्डर किया है… डिलीवरी "जल्द ही"। 😅', 'Merry Christmas! The rest of your gift is ordered online… delivery “coming soon”. 😅'],
+      ['सांता के रेनडियर भी इतना नहीं दौड़ते, जितना मैं दिसंबर में पार्टियों के लिए दौड़ता हूँ। 🦌', 'Even Santa’s reindeer don’t run as much as I do between December parties. 🦌'],
+    ]],
+    ['shayari', H('📝 क्रिसमस शायरी', '📝 Christmas shayari (with meaning)', '📝 Christmas shayari', '📝 ক্রিসমাস শায়েরি'), [
+      ['ठंडी हवा, जगमग तारा, घर में केक की ख़ुशबू है, / आपको मुबारक हो क्रिसमस, यही दिल की आरज़ू है।', 'A cool breeze, a shining star, the smell of cake at home — / Merry Christmas to you, that is my heart’s wish.'],
+      ['सितारों से सजी रात आई, सांता ख़ुशियों की बरसात लाई, / आपके घर हर दिन क्रिसमस हो, यही दुआ आज ज़बान पर आई।', 'A night dressed in stars has come, Santa brings a shower of joy — / may every day be Christmas in your home, is the prayer on my lips today.'],
+      ['ट्री पर चमके रंग-बिरंगी लाइट, ख़ुशियों से भरी हो हर रात, / प्रभु का प्रेम मिले आपको, क्रिसमस की यही सौग़ात।', 'Colourful lights shine on the tree, may every night be full of joy — / may you receive the Lord’s love, that is the gift of Christmas.'],
+      ['घंटियों की आवाज़ कहे, आया है त्योहार प्यारा, / हँसते रहो, मुस्कुराते रहो, मुबारक हो क्रिसमस तुम्हारा।', 'The ringing bells say a lovely festival is here — / keep laughing, keep smiling, a Merry Christmas to you.'],
+      ['बर्फ़ सी सफ़ेद ख़ुशियाँ हों, तारे सी चमकती राहें, / इस क्रिसमस पूरी हों आपकी सारी चाहें।', 'May your joys be as white as snow and your paths shine like stars — / may all your wishes come true this Christmas.'],
+    ]],
+    ['newyear', H('🎆 क्रिसमस + नया साल एक साथ', '🎆 Christmas and New Year together', '🎆 Christmas + New Year ek saath', '🎆 বড়দিন আর নববর্ষ একসঙ্গে'), [
+      ['मेरी क्रिसमस और हैप्पी न्यू ईयर 2027! यह हफ़्ता आपके लिए ढेर सारी ख़ुशियाँ लेकर आए।', 'Merry Christmas and Happy New Year 2027! May this week bring you plenty of happiness.'],
+      ['क्रिसमस की रोशनी नए साल तक आपके साथ रहे। सीज़न्स ग्रीटिंग्स!', 'May the light of Christmas stay with you into the new year. Season’s greetings!'],
+      ['25 दिसंबर से 1 जनवरी तक — हर दिन जश्न, हर दिन मुस्कान। मेरी क्रिसमस और नया साल मुबारक!', 'From 25 December to 1 January — a celebration every day, a smile every day. Merry Christmas and Happy New Year!'],
+      ['इस क्रिसमस प्यार बाँटें और नए साल में सपने पूरे करें। दोनों त्योहारों की शुभकामनाएँ!', 'Share love this Christmas and chase your dreams in the new year. Best wishes for both!'],
+    ]],
+    ['status', H('✨ छोटे स्टेटस', '✨ Short status lines', '✨ Chhote status', '✨ ছোট স্ট্যাটাস'), [
+      ['मेरी क्रिसमस! 🎄✨', 'Merry Christmas! 🎄✨'],
+      ['प्यार, शांति और प्लम केक। 🎂', 'Love, peace and plum cake. 🎂'],
+      ['जिंगल बेल, जिंगल बेल — ख़ुशियाँ हर जगह! 🔔', 'Jingle bells, jingle bells — joy all the way! 🔔'],
+      ['सबसे अच्छा तोहफ़ा: अपनों का साथ। 🎁', 'The best gift: being with the people you love. 🎁'],
+      ['ट्री सज गया, दिल भी। मेरी क्रिसमस! 🌟', 'The tree is decorated, and so is my heart. Merry Christmas! 🌟'],
+      ['बाँटने से बढ़ती है ख़ुशी — मेरी क्रिसमस! ❤️', 'Joy grows when you share it — Merry Christmas! ❤️'],
+    ]],
+  ],
+    // 4 Dec 2026, user: "new year wishes aur high trafic wala bana ke live karo" — own page /wishes/happy-new-year/
   // (GSC 30 Nov: "new year 2027" 491 impr pos 9.5, 0 clicks). Different lines from the /festivals/new-year/ set.
   'happy-new-year': [
     ['couple', H('💑 पति/पत्नी के लिए', '💑 For your husband or wife', '💑 Pati/patni ke liye', '💑 স্বামী/স্ত্রীর জন্য'), [
@@ -331,6 +421,7 @@ export const PAIR_UI = {
 export const pairCount = COUNT;
 // new titles for wish pages (birthday title stays in build.mjs)
 export const WISH_TITLES = {
+  'merry-christmas': { hi: 'मेरी क्रिसमस की शुभकामनाएँ 2026 — 60+ हिंदी और English में, शायरी और स्टेटस | NextGrade', en: 'Merry Christmas Wishes 2026 in Hindi and English — 60+ for Friends, Family, Boss | NextGrade', hinglish: 'Merry Christmas Wishes 2026 in Hindi English — 60+ Shayari, Status, Dost, Family ke liye | NextGrade', bn: 'মেরি ক্রিসমাস শুভেচ্ছা ২০২৬ — ৬০+ হিন্দি আর English-এ, শায়েরি আর স্ট্যাটাস | NextGrade' },
   'happy-new-year': { hi: 'हैप्पी न्यू ईयर 2027 की शुभकामनाएँ — 100+ हिंदी और English में, शायरी और स्टेटस | NextGrade', en: 'Happy New Year 2027 Wishes in Hindi and English — 100+ for Wife, Family, Friends, Boss | NextGrade', hinglish: 'Happy New Year 2027 Wishes in Hindi English — 100+ Shayari, Status, Wife, Dost, Boss ke liye | NextGrade', bn: 'হ্যাপি নিউ ইয়ার ২০২৭ শুভেচ্ছা — ১০০+ হিন্দি আর English-এ, শায়েরি ও স্ট্যাটাস | NextGrade' },
   anniversary: { hi: 'शादी की सालगिरह की शुभकामनाएँ — 65+ रोमांटिक, पति-पत्नी, माँ-पापा के लिए (हिंदी + English) | NextGrade', en: 'Marriage Anniversary Wishes in Hindi and English — 65+ Romantic, for Wife, Husband, Parents | NextGrade', hinglish: 'Marriage Anniversary Wishes in Hindi English — 65+ Romantic, Wife, Husband, Maa-Papa, Beti-Damad ke liye | NextGrade', bn: 'বিবাহবার্ষিকীর শুভেচ্ছা — ৬৫+ রোমান্টিক, স্বামী-স্ত্রী, মা-বাবার জন্য | NextGrade' },
   'good-morning': { hi: 'गुड मॉर्निंग / सुप्रभात शुभकामनाएँ हिंदी और English में — 25+ पॉज़िटिव और भक्ति संदेश | NextGrade', en: 'Good Morning Wishes in Hindi and English — 25+ Positive and Devotional Messages | NextGrade', hinglish: 'Good Morning Wishes in Hindi English — 25+ Positive aur Bhakti Messages | NextGrade', bn: 'শুভ সকালের শুভেচ্ছা — হিন্দি, English আর বাংলায় ২৫+ | NextGrade' },

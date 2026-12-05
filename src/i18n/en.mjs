@@ -562,6 +562,27 @@ const wishes = {
       { q: 'How do you say Happy Birthday in Hindi?', a: '"Janmdin mubarak ho" or "Janmdin ki hardik shubhkamnayein" — both are correct and common.' },
     ],
   },
+  'merry-christmas': {
+    name: 'Merry Christmas',
+    greet: 'a very Merry Christmas',
+    intro: 'Christmas 2026 is on Friday, 25 December, and Christmas Eve is the night of Thursday, 24 December. Here are 60+ fresh Christmas wishes for friends, family and parents, your partner, children, boss and colleagues, customers and teachers, plus blessings, funny messages, shayari and short status lines — every one in Hindi and English.',
+    about: [
+      'In India, Christmas has become everyone’s festival — Santa visits schools, markets glow with stars and lights, and cakes are cut in homes of every faith. So a “Merry Christmas” message can go to every friend, neighbour and colleague.',
+      'For Christian friends and families it is the holy day of the birth of Jesus. For them, pick from “With blessings”; for children, the Santa messages; and at work, keep it short and respectful.',
+      'The week from Christmas to New Year is a week of greetings, so you can send both in one message — see “Christmas and New Year together”. Use “Make your wish” to send a card or an animated wish with your name.',
+    ],
+    moreWishes: [
+      'Merry Christmas, my love — you are the only gift I need.',
+      'To the best parents in the world: Merry Christmas and thank you for every Christmas you made magical.',
+    ],
+    faq: [
+      { q: 'What day is Christmas 2026?', a: 'Christmas Day 2026 is on Friday, 25 December. Christmas Eve is Thursday, 24 December, when churches hold midnight mass.' },
+      { q: 'How do you say Merry Christmas in Hindi?', a: '“Christmas ki hardik shubhkamnayein” (क्रिसमस की हार्दिक शुभकामनाएँ), “Bade din ki badhai” (बड़े दिन की बधाई) or “Christmas mubarak ho”. “Merry Christmas” itself is also widely used in Hindi.' },
+      { q: 'Can I send Merry Christmas to friends who are not Christian?', a: 'Yes. In India Christmas is celebrated together — schools, offices and markets all join in. Light Santa-and-cake messages suit friends; messages with blessings suit Christian families.' },
+      { q: 'What should I write to my boss or clients for Christmas?', a: 'Keep it short, respectful and thankful — for example, “Warm wishes to you and your family for Christmas and the New Year. Thank you for your support this year.”' },
+      { q: 'Can I copy these wishes?', a: 'Yes. They are written by us and free to copy for WhatsApp, Instagram or SMS. “Copy both” copies the Hindi and English lines together.' },
+    ],
+  },
   'happy-new-year': {
     name: 'Happy New Year 2027',
     greet: 'a very Happy New Year 2027',

@@ -482,3 +482,8 @@ Each page has: a short write-up, 10+ Hindi/Hinglish wishes + English wishes with
 ## 4 Dec 2026: everything held → LIVE now (user: "jo bana, usko live karo")
 - Dates in `src/releases.mjs` set to 2026-12-04 (old date kept in the comment): animated wishes Vasant Panchami, Maha Shivratri, Eid Mubarak, Holi; /time/india/; /namaz-time/ + /ramzan/ world cities; /holidays/2027/; speeches Yuva Diwas, Netaji Jayanti, Shaheed Diwas, Saraswati Puja.
 - Still held on purpose: `page:year-in-search-2026` (empty until Google publishes the 2026 lists), `tool:bg-remover` + `tool:hair-tryon` (user's condition: real-phone testing first).
+
+## 5 Dec 2026: Christmas (Search Console fix list #5)
+- `/festivals/christmas/` (hi 906 impr pos 8.3, 0 clicks; bn 494; en 294): keyword titles "Christmas 2026 kab hai? Friday, 25 December", new sections in 4 languages (date + holiday + 7 Jan Orthodox, when to put up the tree with the Advent date worked out each year, Santa Claus, Christmas in India / Park Street for bn), 4–5 FAQs, links. `src/festival-seo.mjs` FEST_SEO.christmas, lastmod 5 Dec.
+- New `/wishes/merry-christmas/` (slug not `christmas`: PAIRS.christmas is the festival page's own set): 63 Hindi–English pairs in 12 groups (friends, family, partner, blessings, kids/Santa, office, customers, teachers, funny, shayari, Christmas + New Year, status), 4 languages, card = christmas festival card. Seasonal: move down the list after New Year.
+- Guru Gobind Singh Jayanti: already rewritten 1 Dec (not in the 2 Dec GSC data yet); nothing new.

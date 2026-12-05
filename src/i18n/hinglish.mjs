@@ -727,6 +727,32 @@ const wishes = {
       { q: 'Hindi mein Happy Birthday kaise kehte hain?', a: '"Janamdin mubarak ho" ya "Janamdin ki haardik shubhkamnayein" — dono sahi aur chalte hain.' },
     ],
   },
+  'merry-christmas': {
+    name: 'Merry Christmas',
+    greet: 'Christmas ki haardik shubhkamnayein',
+    intro: 'Christmas 2026 Shukravaar, 25 December ko hai, aur Christmas Eve 24 December (Guruvaar) ki raat. Yahan 60+ nayi Christmas wishes hain — doston, family, pati-patni, bachchon, boss-office, customers aur teachers ke liye, saath mein aashirwaad wale messages, funny messages, shayari aur chhote status. Har message Hindi aur English dono mein hai.',
+    about: [
+      'India mein Christmas ab sabka tyohaar hai — schools mein Santa aate hain, bazaar sitaron aur lights se sajte hain aur ghar-ghar cake katta hai. Isliye "Merry Christmas" ka message har dost, padosi aur colleague ko bheja ja sakta hai.',
+      'Christian doston aur parivaaron ke liye yeh Prabhu Yeshu ke janm ka paavan din hai. Unke liye "Aashirwaad wali wishes" chuno; bachchon ke liye Santa wale messages, aur office mein chhote, aadar wale shabd achhe rehte hain.',
+      'Christmas se New Year tak ka hafta wishes ka hafta hai — chaho to ek hi message mein dono bhejo. Naam wala card ya animated wish banane ke liye "Apna wish banayein" button dabao.',
+    ],
+    wishes: [
+      'Merry Christmas! Yeh tyohaar aapke ghar pyaar, shaanti aur dher saari khushiyan laaye.',
+      'Christmas ki roshni aapke jeevan ke har kone ko jagmag kar de. Merry Christmas!',
+      'Mujhe Santa se kuch nahi chahiye — mera sabse achha tohfa tum ho. Merry Christmas, jaan!',
+      'Cake tum lao, gaane main gaunga — is Christmas bhi hamari dosti aise hi meethi rahe.',
+      'Mummy-Papa, aap dono meri zindagi ka sabse pyaara tohfa hain. Merry Christmas!',
+      'Prabhu Yeshu ka prem aur aashirwaad hamesha aapke saath rahe. Merry Christmas!',
+      'Santa ne poocha, "Achhe bachche rahe?" Maine kaha, "Pehle batao tohfa kitna bada hai." 😄',
+      'Merry Christmas aur Happy New Year 2027! Yeh hafta aapke liye dher saari khushiyan laaye.',
+    ],
+    faq: [
+      { q: 'Christmas 2026 kis din hai?', a: 'Christmas Shukravaar, 25 December 2026 ko hai. Christmas Eve 24 December (Guruvaar) ki raat hai, jab churches mein midnight mass hota hai.' },
+      { q: 'Hindi mein Merry Christmas kaise kahein?', a: '"Christmas ki haardik shubhkamnayein", "Bade din ki badhai" ya "Christmas mubarak ho" — teeno chalte hain. "Merry Christmas" bhi aam taur par bola jaata hai.' },
+      { q: 'Kya non-Christian doston ko Merry Christmas bhej sakte hain?', a: 'Haan. India mein Christmas sab milkar manate hain. Doston ke liye Santa aur cake wale halke messages, aur Christian parivaaron ke liye aashirwaad wale messages achhe rehte hain.' },
+      { q: 'Kya in wishes ko copy karke bhej sakte hain?', a: 'Haan, yeh sab hamari apni likhi hain aur aap inhe free copy karke WhatsApp, Instagram ya SMS par bhej sakte hain.' },
+    ],
+  },
   'happy-new-year': {
     name: 'Happy New Year 2027',
     greet: 'naye saal 2027 ki haardik shubhkamnayein',

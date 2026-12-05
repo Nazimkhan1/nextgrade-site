@@ -4,6 +4,52 @@
  * `greetHi` / `greetEn` finish the sentence "<name> ki taraf se aapko …".
  */
 const wishes = [
+  // 5 Dec 2026: Christmas wishes (GSC 2 Dec: /festivals/christmas/ 906 impr pos 8.3, 0 clicks). Seasonal: move down after New Year.
+  // card: uses the Christmas festival card in the Wish Card Maker, so the maker has no second Christmas choice.
+  {
+    slug: 'merry-christmas',
+    card: 'christmas',
+    emoji: '🎄',
+    nameHi: 'मेरी क्रिसमस',
+    nameEn: 'Merry Christmas',
+    greetHi: 'क्रिसमस की हार्दिक शुभकामनाएँ',
+    greetEn: 'a very Merry Christmas',
+    colors: ['#2b8a3e', '#c92a2a'],
+    introHi:
+      'क्रिसमस 2026 शुक्रवार, 25 दिसंबर को है, और क्रिसमस ईव 24 दिसंबर (गुरुवार) की रात। यहाँ 60+ नई क्रिसमस शुभकामनाएँ हैं — दोस्तों, परिवार, पति-पत्नी, बच्चों, बॉस-ऑफ़िस, ग्राहकों और टीचर्स के लिए, साथ में आशीर्वाद वाले संदेश, मज़ेदार मैसेज, शायरी और छोटे स्टेटस। हर संदेश हिंदी और English दोनों में है।',
+    aboutHi: [
+      'भारत में क्रिसमस सिर्फ़ ईसाई परिवारों का नहीं, सबका त्योहार बन गया है — स्कूलों में सांता आते हैं, बाज़ार सितारों और लाइटों से सजते हैं और घर-घर केक कटता है। इसलिए "मेरी क्रिसमस" का संदेश हर दोस्त, पड़ोसी और साथी को भेजा जा सकता है।',
+      'ईसाई दोस्तों और परिवारों के लिए यह प्रभु यीशु के जन्म का पावन दिन है। उन्हें भेजने के लिए "आशीर्वाद वाली शुभकामनाएँ" वाला हिस्सा चुनें; बच्चों के लिए सांता वाले संदेश, और ऑफ़िस में छोटे, आदर वाले शब्द अच्छे रहते हैं।',
+      'क्रिसमस से नए साल तक का हफ़्ता शुभकामनाओं का हफ़्ता है। चाहें तो एक ही संदेश में दोनों भेजें — नीचे "क्रिसमस + नया साल" वाले संदेश देखें। नाम वाला कार्ड या एनिमेटेड विश बनाने के लिए "अपना विश बनाएं" बटन दबाएँ।',
+    ],
+    aboutEn:
+      'Christmas 2026 is on Friday, 25 December, with Christmas Eve on the night of Thursday, 24 December. This page has 60+ original Christmas wishes in Hindi and English: for friends, family and parents, your partner, children (Santa messages), boss and colleagues, customers and teachers, plus messages with blessings, funny lines, shayari and short status lines.',
+    wishesHi: [
+      'मेरी क्रिसमस! यह त्योहार आपके घर प्यार, शांति और ढेर सारी ख़ुशियाँ लेकर आए।',
+      'क्रिसमस की रोशनी आपके जीवन के हर कोने को जगमग कर दे। मेरी क्रिसमस!',
+      'आपको और आपके परिवार को क्रिसमस की हार्दिक शुभकामनाएँ।',
+      'सांता आपकी सारी विश पूरी करे और नया साल ख़ुशियों से भरा हो। मेरी क्रिसमस!',
+      'केक की मिठास, घंटियों की खनक और अपनों का साथ — मुबारक हो क्रिसमस!',
+      'प्रभु यीशु का प्रेम और आशीर्वाद हमेशा आपके साथ रहे। मेरी क्रिसमस!',
+      'इस क्रिसमस हर दिल में प्यार हो और हर घर में उजाला।',
+      'तोहफ़े चाहे छोटे हों, ख़ुशियाँ बड़ी हों। मेरी क्रिसमस!',
+    ],
+    wishesEn: [
+      'Merry Christmas! May this season fill your home with love, peace and joy.',
+      'Wishing you a Christmas full of warm hugs, good food and happy memories.',
+      'May the light of Christmas brighten every corner of your life. Merry Christmas!',
+      'Merry Christmas to you and your family — and a very Happy New Year!',
+      'May Santa bring you everything on your list, and a little more. Merry Christmas!',
+      'Peace on earth, joy in your heart — a blessed Christmas to you.',
+    ],
+    faq: [
+      { q: 'क्रिसमस 2026 में किस दिन है?', a: 'क्रिसमस शुक्रवार, 25 दिसंबर 2026 को है। क्रिसमस ईव 24 दिसंबर (गुरुवार) की रात है, जब चर्चों में मिडनाइट मास होता है।' },
+      { q: 'हिंदी में मेरी क्रिसमस कैसे कहें?', a: '"क्रिसमस की हार्दिक शुभकामनाएँ", "बड़े दिन की बधाई" या "क्रिसमस मुबारक हो" — तीनों प्रचलित हैं। "मेरी क्रिसमस" भी हिंदी में आम तौर पर लिखा और बोला जाता है।' },
+      { q: 'क्या गैर-ईसाई दोस्तों को भी मेरी क्रिसमस भेज सकते हैं?', a: 'हाँ। भारत में क्रिसमस सब मिलकर मनाते हैं — स्कूल, दफ़्तर और बाज़ार सब इसमें शामिल होते हैं। दोस्तों के लिए सांता और केक वाले हल्के संदेश, और ईसाई परिवारों के लिए आशीर्वाद वाले संदेश अच्छे रहते हैं।' },
+      { q: 'बॉस या क्लाइंट को क्रिसमस का मैसेज कैसा हो?', a: 'छोटा, आदर वाला और धन्यवाद के साथ — जैसे "आपको और आपके परिवार को क्रिसमस और नए साल की हार्दिक शुभकामनाएँ। साल भर के साथ के लिए धन्यवाद।"' },
+      { q: 'क्या इन शुभकामनाओं को कॉपी करके भेज सकते हैं?', a: 'हाँ, ये सब हमारी अपनी लिखी हैं और आप इन्हें मुफ़्त कॉपी करके WhatsApp, Instagram या SMS पर भेज सकते हैं। "दोनों कॉपी करें" से हिंदी और English एक साथ कॉपी होती है।' },
+    ],
+  },
   // 4 Dec 2026 (user: "new year wishes … bana ke live karo"). Seasonal: move it down the list after mid-January.
   // card: uses the New Year festival card in the Wish Card Maker, so the maker has no second New Year choice.
   {
