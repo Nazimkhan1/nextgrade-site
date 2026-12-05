@@ -33,6 +33,7 @@ const babyNames = [...babyNamesBase.map((x) => ({ ...x, mBn: x.mBn || NAAM_BN[x.
 import { FULLFORMS, FF_UI, ffSlug } from './src/fullforms.mjs';
 import { FF_MORE, FF_MORE_H, ffMoreDate } from './src/fullforms-more.mjs';
 import { FF_HINDI } from './src/fullforms-hindi.mjs';
+import { FF_PLUS, FF_PLUS_UI } from './src/fullforms-plus.mjs';
 // "<ABBR> full form in Hindi": label for the definition box + one FAQ (Search Console 30 Nov: "uae full form in hindi", "यूएई का फुल फॉर्म हिंदी में")
 const FF_HI_UI = {
   hi: { l: (a) => `${a} का हिंदी में फुल फॉर्म`, q: (a) => `${a} का हिंदी में फुल फॉर्म क्या है?`, a: (a, f, h) => `हिंदी में ${a} का फुल फॉर्म "${h}" है (अंग्रेज़ी में: ${f})।` },
@@ -1835,15 +1836,23 @@ ${ffLetterNav(l)}
       const hn = FF_HINDI[ffSlug(x)], HU = FF_HI_UI[L.code];
       const faq = U.faqT(x.a, x.f).map(([q, a]) => ({ q, a }));
       if (hn) faq.splice(1, 0, { q: HU.q(x.a), a: HU.a(x.a, x.f, hn) });
+      // 5 Dec 2026: high-impression terms get an answer-first title, quick facts, other meanings and useful links
+      const plus = FF_PLUS[ffSlug(x)];
+      const plusHtml = plus ? `<h2>${esc(FF_PLUS_UI.factsH[L.code])}</h2>
+<div class="table-wrap"><table class="months"><tbody>${plus.facts[L.code].map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>
+<h2>${esc((plus.otherH || FF_PLUS_UI.otherH)[L.code](x.a))}</h2>
+<ul>${plus.other[L.code].map(([t, h]) => `<li>${esc(t)}${h ? ` <a href="${P(L, h)}">→</a>` : ''}</li>`).join('')}</ul>
+${((ls) => (ls.length ? `<p class="chips no-print">${ls.map(([h, n]) => `<a class="tag" href="${P(L, h)}">${esc(n[L.code])}</a>`).join(' ')}</p>` : ''))(plus.links.filter(([h, , langs]) => !langs || langs.includes(L.code)))}
+` : '';
       write(L, path, page(L, {
-        path, title: U.termTitleT(x.a), description: ((d) => (d.length >= 90 ? d : `${d} ${{ hi: 'आसान मतलब, कहाँ इस्तेमाल होता है और मिलते-जुलते फुल फॉर्म।', en: 'Simple meaning, where it is used, and related full forms.', hinglish: 'Aasaan matlab, kahan use hota hai aur milte-julte full form.', bn: 'সহজ অর্থ, কোথায় ব্যবহার হয় আর সম্পর্কিত ফুল ফর্ম।' }[L.code]}`))(U.termLeadT(x.a, x.f) + ' ' + note(x)),
+        path, title: plus ? plus.title[L.code] : U.termTitleT(x.a), description: plus ? plus.desc[L.code] : ((d) => (d.length >= 90 ? d : `${d} ${{ hi: 'आसान मतलब, कहाँ इस्तेमाल होता है और मिलते-जुलते फुल फॉर्म।', en: 'Simple meaning, where it is used, and related full forms.', hinglish: 'Aasaan matlab, kahan use hota hai aur milte-julte full form.', bn: 'সহজ অর্থ, কোথায় ব্যবহার হয় আর সম্পর্কিত ফুল ফর্ম।' }[L.code]}`))(U.termLeadT(x.a, x.f) + ' ' + note(x)),
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [U.hub, '/full-form/'], [`${x.a}`, path]]), articleLd(L, U.termH1T(x.a), path), faqLd(faq)],
         body: `<article class="wrap narrow article">${ffStyle}
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/full-form/')}">${esc(U.hub)}</a> › <a href="${P(L, `/full-form/letter/${l.toLowerCase()}/`)}">${esc(l)}</a> › ${esc(x.a)}</p>
 <h1>${esc(U.termH1T(x.a))}</h1>
 <p class="lead">${esc(U.termLeadT(x.a, x.f))}</p>
 <div class="ff-def"><b>${esc(x.a)}</b> ${esc(U.stands)} <b>${esc(x.f)}</b>.<br>${hn ? `${esc(HU.l(x.a))}: <b lang="hi">${esc(hn)}</b><br>` : ''}${esc(note(x))}</div>
-${FF_MORE[ffSlug(x)] ? `<h2>${esc(FF_MORE_H[L.code])}</h2>\n${FF_MORE[ffSlug(x)][L.code].map((t) => `<p>${esc(t)}</p>`).join('\n')}\n` : ''}<div class="ad no-print" aria-hidden="true"></div>
+${plusHtml}${FF_MORE[ffSlug(x)] ? `<h2>${esc(FF_MORE_H[L.code])}</h2>\n${FF_MORE[ffSlug(x)][L.code].map((t) => `<p>${esc(t)}</p>`).join('\n')}\n` : ''}<div class="ad no-print" aria-hidden="true"></div>
 <h2>${esc(U.faqH)}</h2>
 ${faqBlock(faq)}
 ${related.length ? `<h2 class="no-print">${esc(U.relH)}</h2>\n<ul class="ff-list no-print">${related.map(ffRow).join('')}</ul>` : ''}
