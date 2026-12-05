@@ -273,7 +273,7 @@ const TOOL_CATS = [
   { id: 'pdf', emoji: '📄', name: { hi: 'PDF और डॉक्यूमेंट', en: 'PDF and documents', hinglish: 'PDF aur documents', bn: 'PDF আর ডকুমেন্ট' }, slugs: ['card-print', 'aadhaar-print', 'pan-card-print', 'voter-id-print', 'ayushman-card-print', 'pdf-compress', 'pdf-to-jpg', 'pdf-merge', 'jpg-to-pdf', 'doc-scanner', 'form-helper'] },
   { id: 'photo', emoji: '🖼️', name: { hi: 'फ़ोटो टूल्स', en: 'Photo tools', hinglish: 'Photo tools', bn: 'ছবির টুলস' }, slugs: ['passport-photo', 'photo-frame', 'image-compress', 'image-convert', 'image-resize', 'image-crop', 'bg-remover', 'signature-maker', 'sticker-maker', 'hair-tryon'] },
   { id: 'hindi', emoji: '⌨️', name: { hi: 'हिंदी, बांग्ला और टाइपिंग', en: 'Hindi, Bangla and typing', hinglish: 'Hindi, Bangla aur typing', bn: 'হিন্দি, বাংলা আর টাইপিং' }, slugs: ['hindi-typing', 'voice-typing', 'word-counter', 'krutidev', 'bijoy', 'typing-test'] },
-  { id: 'more', emoji: '🧩', name: { hi: 'और काम के टूल्स', en: 'More handy tools', hinglish: 'Aur kaam ke tools', bn: 'আরও কাজের টুলস' }, slugs: ['gst-invoice', 'resume-maker', 'rent-receipt', 'salary-slip', 'marriage-biodata', 'qr-maker', 'land-converter'] },
+  { id: 'more', emoji: '🧩', name: { hi: 'और काम के टूल्स', en: 'More handy tools', hinglish: 'Aur kaam ke tools', bn: 'আরও কাজের টুলস' }, slugs: ['gst-invoice', 'unit-converter', 'password-generator', 'resume-maker', 'rent-receipt', 'salary-slip', 'marriage-biodata', 'qr-maker', 'land-converter'] },
 ];
 const toolsIn = (cat) => { const known = TOOL_CATS.flatMap((c) => c.slugs); return tools.filter((t) => cat.slugs.includes(t.slug) || (cat.id === 'more' && !known.includes(t.slug))); };
 const MAKERS = [
@@ -2131,9 +2131,9 @@ const lastmodBase = (url) => {
   if (['/aaj/', '/purnima/', '/amavasya/', '/ekadashi/'].includes(path)) return todayIST();
   if (path.startsWith('/currency/')) return todayIST(); // rates change daily
   { const cu = path.match(/^\/calculator\/([^/]+)\/$/); const cc = cu && allCalculators.find((c) => c.slug === cu[1]); if (cc && cc.updated) return cc.updated; }
-  const sec = { '/mausam/': '2026-11-25', '/ghoomne-ki-jagah/': '2026-11-25', '/nuskhe/': '2026-11-25', '/surya-namaskar/': '2026-11-25', '/creator-guide/': '2026-11-25', '/calculator/youtube-earning/': '2026-11-25', '/sarkari-guide/': '2026-11-26', '/pranayam/': '2026-11-26', '/tools/photo-frame/': '2026-11-25' };
+  const sec = { '/mausam/': '2026-12-06', '/ghoomne-ki-jagah/': '2026-11-25', '/nuskhe/': '2026-11-25', '/surya-namaskar/': '2026-11-25', '/creator-guide/': '2026-11-25', '/calculator/youtube-earning/': '2026-11-25', '/sarkari-guide/': '2026-11-26', '/pranayam/': '2026-11-26', '/tools/photo-frame/': '2026-11-25' };
   for (const [pre, d] of Object.entries(sec)) if (path.startsWith(pre)) return d;
-  if (/^\/wishes\/(marathi|gujarati|tamil|telugu|kannada|malayalam|punjabi|odia)\//.test(path)) return '2026-11-25';
+  if (/^\/wishes\/(marathi|gujarati|tamil|telugu|kannada|malayalam|punjabi|odia)\//.test(path)) return '2026-12-06'; // 6 Dec: English-first titles
   return CONTENT_DATE;
 };
 const gameUrls = games.map((g) => `/games/${g.slug}/`);

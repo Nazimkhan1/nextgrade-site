@@ -1,0 +1,509 @@
+<!doctype html>
+<html data-prerendered="hi" lang="hi">
+<head>
+<!-- Google Analytics: counts visitors and tool downloads only --><script>(function(){if(!/(^|\.)nextgrade\.in$/.test(location.hostname))return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-NJ43J91EBJ';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-NJ43J91EBJ');var c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{if(this.download){var m=/\.([a-z0-9]{2,5})$/i.exec(this.download);gtag('event','tool_download',{tool_path:location.pathname,file_type:m?m[1].toLowerCase():''});}}catch(e){}return c.apply(this,arguments);};})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Password Generator — मज़बूत पासवर्ड बनाएँ, फ़्री | NextGrade</title>
+<meta name="description" content="मज़बूत और रैंडम पासवर्ड, याद रखने लायक़ पासफ़्रेज़ और PIN बनाएँ — फ़ोन में ही, कुछ भी कहीं नहीं भेजा जाता। अपना पासवर्ड कितना मज़बूत है, यह भी जाँचें।">
+<meta name="theme-color" content="#5f3dc4">
+<link rel="canonical" href="https://nextgrade.in/tools/password-generator/">
+<meta property="og:title" content="Password Generator — मज़बूत पासवर्ड बनाएँ | NextGrade">
+<meta property="og:description" content="रैंडम पासवर्ड, पासफ़्रेज़ और PIN — फ़ोन में ही बनते हैं, कहीं नहीं भेजे जाते।">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #f3f0ff; --card: #fff; --ink: #1f1640; --muted: #5c5478; --brand: #5f3dc4; --line: #ddd6fe; --soft: #faf8ff; --hl: #ede9fe; --bad: #c92a2a; --mid: #e67700; --good: #2b8a3e; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 820px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input { font: inherit; }
+.langsel, .inp { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); min-width: 0; }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: clamp(24px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.lead { color: var(--muted); margin: 0 0 8px; }
+.trust { display: inline-block; background: #e6fcf5; color: #087f5b; border: 1px solid #96f2d7; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
+.card h2 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: 21px; margin: 0 0 8px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tabs button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 13px; font-weight: 700; font-size: 14px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.pw { display: flex; gap: 8px; align-items: center; background: var(--hl); border-radius: 12px; padding: 12px 14px; }
+.pw code { flex: 1; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 20px; font-weight: 700; word-break: break-all; }
+.btn { border: 0; background: var(--brand); color: #fff; border-radius: 12px; padding: 10px 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.btn.ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+.chk { display: flex; gap: 8px; align-items: center; font-size: 15px; margin: 6px 0; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; }
+@media (max-width: 520px) { .opts { grid-template-columns: 1fr; } .pw code { font-size: 17px; } }
+.meter { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 10px 0 4px; }
+.meter i { display: block; height: 100%; width: 0; transition: width .2s; }
+.str { font-size: 14px; font-weight: 700; }
+.list { margin: 10px 0 0; padding: 0; list-style: none; }
+.list li { display: flex; gap: 8px; align-items: center; border-bottom: 1px solid var(--line); padding: 6px 0; }
+.list code { flex: 1; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 15px; word-break: break-all; }
+.list button { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 4px 9px; cursor: pointer; font-size: 13px; }
+label.f { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 700; color: var(--muted); }
+input[type=range] { width: 100%; accent-color: var(--brand); }
+.note { font-size: 14px; color: var(--muted); }
+details { border-top: 1px solid var(--line); padding: 10px 0; } details:first-of-type { border-top: 0; }
+summary { font-weight: 700; cursor: pointer; }
+ul.tips { padding-left: 20px; margin: 4px 0; } ul.tips li { margin: 4px 0; }
+.hidden { display: none !important; }
+.more { display: flex; flex-wrap: wrap; gap: 8px; } .more a { text-decoration: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 13px; font-weight: 600; font-size: 14px; }
+footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px 0 40px; } footer a { color: var(--muted); }
+#selftest { white-space: pre-wrap; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; font-size: 12px; }
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){ --bg: #15112a; --card: #1e1838; --ink: #ece8ff; --muted: #a9a1cc; --line: #352c5e; --soft: #19142f; --hl: #2a2150; }:root:not([data-theme=light]) .langsel,:root:not([data-theme=light]) .inp,:root:not([data-theme=light]) .tabs button,:root:not([data-theme=light]) .btn.ghost,:root:not([data-theme=light]) .list button,:root:not([data-theme=light]) .more a{ background: #1e1838; color: var(--ink); } }:root[data-theme=dark]{ --bg: #15112a; --card: #1e1838; --ink: #ece8ff; --muted: #a9a1cc; --line: #352c5e; --soft: #19142f; --hl: #2a2150; }:root[data-theme=dark] .langsel,:root[data-theme=dark] .inp,:root[data-theme=dark] .tabs button,:root[data-theme=dark] .btn.ghost,:root[data-theme=dark] .list button,:root[data-theme=dark] .more a{ background: #1e1838; color: var(--ink); } 
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script><style id="ngc-css">.ngc{font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.7;color:var(--text);-webkit-text-size-adjust:100%}.ngc *{box-sizing:border-box}.ngc a{color:var(--brand)}.ngc[hidden]{display:none!important}.ngc-top{position:sticky;top:0;z-index:1000}.ngc{width:100%;align-self:stretch;flex:0 0 auto;text-align:left}.ngc .site-head,.ngc .site-foot{display:block;margin:0;justify-content:initial;align-items:initial}.ngc .site-head{position:relative;background:var(--bg);padding:0}.ngc details{background:none;border:0;padding:0;margin:0;border-radius:0;box-shadow:none}.ngc summary{background:none;border:0;margin:0}.ngc ul,.ngc li{margin:0}.ngc h4{font-family:inherit;line-height:1.3}.ngc nav{background:none;border:0;padding:0}.ngc .site-foot{text-align:left}.ngc .theme-btn{display:none}
+.ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  --max: 1080px;
+}
+@media (prefers-color-scheme: dark){.ngc{
+    --bg: #17120e;
+    --surface: #211a14;
+    --text: #f4ebe1;
+    --muted: #b9a998;
+    --line: #3a2f25;
+    --brand: #ff8a4c;
+    --brand-ink: #1b120b;
+    --accent: #b197fc;
+    --soft: #2b2017;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }}
+:root[data-theme="light"] .ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  color-scheme: light;
+}
+:root[data-theme="dark"] .ngc{
+  --bg: #17120e;
+  --surface: #211a14;
+  --text: #f4ebe1;
+  --muted: #b9a998;
+  --line: #3a2f25;
+  --brand: #ff8a4c;
+  --brand-ink: #1b120b;
+  --accent: #b197fc;
+  --soft: #2b2017;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+.ngc .theme-btn{ display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+.ngc .theme-btn:hover{ border-color: var(--brand); }
+.ngc .theme-btn .t-sun{ display: none; }
+:root[data-theme="dark"] .ngc .theme-btn .t-sun{ display: inline; }
+:root[data-theme="dark"] .ngc .theme-btn .t-moon{ display: none; }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ngc .theme-btn .t-sun{ display: inline; }:root:not([data-theme="light"]) .ngc .theme-btn .t-moon{ display: none; }}
+.ngc .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+.ngc .site-head{ position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.ngc .site-head .wrap{ display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+.ngc .logo{ display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+.ngc .logo-mark{ width: 34px; height: 34px; display: block; filter: drop-shadow(0 3px 6px rgba(217, 72, 15, 0.3)); }
+.ngc .logo b{ color: #e8590c; font-weight: 800; }
+.ngc .nav{ display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
+.ngc .nav > a,.ngc .nav-group > summary{ color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.ngc .nav-group > summary{ list-style: none; display: flex; align-items: center; gap: 4px; user-select: none; }
+.ngc .nav-group > summary::-webkit-details-marker{ display: none; }
+.ngc .nav-group > summary::after{ content: '▾'; font-size: 11px; color: var(--muted); transition: transform .15s; }
+.ngc .nav-group[open] > summary::after{ transform: rotate(180deg); }
+.ngc .nav > a:hover,.ngc .nav > a[aria-current="page"],.ngc .nav-group > summary:hover,.ngc .nav-group > summary[aria-current="page"],.ngc .nav-group[open] > summary{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group{ position: relative; }
+.ngc .nav-group ul{ position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; list-style: none; margin: 0; padding: 6px; min-width: 210px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);; max-height: calc(100vh - 90px); overflow-y: auto; overscroll-behavior: contain; }
+.ngc .nav-group li a{ display: block; padding: 9px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.ngc .nav-group li a:hover,.ngc .nav-group li a:focus-visible{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group li a[aria-current="page"]{ color: var(--brand); }
+.ngc .nav-group li:first-child a{ border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; margin-bottom: 4px; }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: column; align-items: flex-start; padding-top: 8px; padding-bottom: 8px; gap: 4px; }.ngc .nav{ margin-left: -10px; }.ngc .nav > a,.ngc .nav-group > summary{ font-size: 14px; padding: 5px 8px; }.ngc .nav-group{ position: static; }.ngc .nav-group ul{ left: 16px; right: 16px; top: 100%; min-width: 0; }.ngc .nav-group li a{ white-space: normal; }}
+.ngc .site-foot{ border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0; font-size: 15px; color: var(--muted); }
+.ngc .site-foot .wrap{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.ngc .site-foot nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+.ngc .site-foot a{ color: var(--muted); }
+.ngc .head-right{ display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.ngc .lang-menu{ position: relative; }
+.ngc .lang-menu summary{ list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); white-space: nowrap; }
+.ngc .lang-menu summary::-webkit-details-marker{ display: none; }
+.ngc .lang-menu summary::after{ content: '▾'; font-size: 12px; color: var(--muted); }
+.ngc .lang-menu[open] summary{ border-color: var(--brand); }
+.ngc .lang-menu ul{ position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; list-style: none; margin: 0; padding: 6px; min-width: 160px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.ngc .lang-menu li a{ display: block; padding: 8px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; }
+.ngc .lang-menu li a:hover{ background: var(--soft); }
+.ngc .lang-menu li a[aria-current="true"]{ color: var(--brand); }
+@media (max-width: 640px){.ngc .site-head .wrap{ position: relative; }.ngc .head-right{ width: 100%; }.ngc .lang-menu{ position: absolute; top: 8px; right: 16px; }}
+.ngc .menu-btn{ display: none; }
+.ngc .site-foot{ background: var(--surface); }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: row; align-items: center; flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; min-height: 56px; }.ngc .head-right{ width: auto; gap: 6px; }.ngc .lang-menu{ position: relative; top: auto; right: auto; }.ngc .menu-btn{ display: grid; place-items: center; width: 42px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 20px; cursor: pointer; }.ngc .nav{ display: none; }.ngc.menu-open .nav{ display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 10px 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(0, 0, 0, .12); max-height: calc(100vh - 56px); overflow-y: auto; }.ngc.menu-open .nav > a,.ngc.menu-open .nav-group > summary{ font-size: 16px; padding: 12px 12px; }.ngc.menu-open .nav-group ul{ position: static; box-shadow: none; border: 0; padding: 0 0 6px 12px; background: transparent;; max-height: none; overflow: visible; }.ngc.menu-open .nav-group li:first-child a{ border-bottom: 0; margin-bottom: 0; }}
+.ngc main > .wrap > section:not([class]){ padding: 10px 0; }
+.ngc main > .wrap > section > h2:first-child{ margin-top: 22px; }
+.ngc .site-foot{ padding: 36px 0 24px; }
+.ngc .site-foot .wrap{ display: block; }
+.ngc .foot-cols{ display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 24px; }
+.ngc .foot-cols h4{ margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--text); }
+.ngc .foot-cols nav{ display: flex; flex-direction: column; gap: 8px; }
+.ngc .foot-cols nav a{ text-decoration: none; }
+.ngc .foot-cols nav a:hover{ color: var(--brand); }
+.ngc .foot-brand .logo{ text-decoration: none; }
+.ngc .foot-brand p{ margin: 10px 0 0; font-size: 14px; line-height: 1.6; max-width: 280px; }
+.ngc .foot-bottom{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
+.ngc .foot-bottom nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 900px){.ngc .foot-cols{ grid-template-columns: 1fr 1fr; }.ngc .foot-brand{ grid-column: 1 / -1; }}
+.ngc .foot-bottom a{ text-decoration: none; }
+.ngc .foot-bottom a:hover{ color: var(--brand); }</style><style id="ngc-tool">header:not(.site-head):has(> a.brand):has(> select.langsel){display:none!important}footer:not(.site-foot){display:none!important}header:not(.site-head)>a.brand,header:not(.site-head) select.langsel{display:none!important}:where(h1,h2,h3):not(.ngc *){font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif!important;letter-spacing:-.01em}:where(h1):not(.ngc *){font-weight:800}</style><style id="ngc-colors">@media (prefers-color-scheme: light){:root:root:not([data-theme=dark]){--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#fffaf3!important}}@media (prefers-color-scheme: dark){:root:root:not([data-theme=light]){--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html:not([data-theme=light]),html:not([data-theme=light]) body{background:#17120e!important}}:root:root[data-theme=light]{--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html[data-theme=light],html[data-theme=light] body{background:#fffaf3!important}:root:root[data-theme=dark]{--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html[data-theme=dark],html[data-theme=dark] body{background:#17120e!important}:where(button,select,input,textarea):where(:not(.ngc *)){color:var(--ink,inherit)}</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c79c0e96af3466f826210eb91f124a0"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<div class="ngc ngc-top" data-ngc="hi"><header class="site-head"><div class="wrap">
+<a class="logo" href="/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/">होम</a><details class="nav-group"><summary>कहानियाँ</summary><ul><li><a href="/kahani/">सभी कहानियाँ</a></li><li><a href="/kahani/panchatantra/">पंचतंत्र</a></li><li><a href="/kahani/akbar-birbal/">अकबर-बीरबल</a></li><li><a href="/kahani/tenali-raman/">तेनाली राम</a></li><li><a href="/kahani/jataka/">जातक कथाएँ</a></li><li><a href="/kahani/aesop/">ईसप की कहानियाँ</a></li><li><a href="/kahani/lok-katha/">लोक कथाएँ</a></li></ul></details><details class="nav-group"><summary>पढ़ाई</summary><ul><li><a href="/nibandh/">निबंध</a></li><li><a href="/speech/">भाषण</a></li><li><a href="/paheliyan/">पहेलियाँ</a></li><li><a href="/full-form/">फुल फॉर्म</a></li><li><a href="/naam/">बच्चों के नाम</a></li><li><a href="/vilom-shabd/">विलोम शब्द</a></li><li><a href="/paryayvachi-shabd/">पर्यायवाची शब्द</a></li><li><a href="/muhavare/">मुहावरे</a></li><li><a href="/application/">एप्लीकेशन फ़ॉर्मेट</a></li></ul></details><details class="nav-group"><summary>त्योहार</summary><ul><li><a href="/festivals/">सभी त्योहार</a></li><li><a href="/festivals/2027/">त्योहार 2027 कब है</a></li><li><a href="/kitne-din-baaki/">कितने दिन बाक़ी</a></li><li><a href="/calendar/2027/">कैलेंडर 2027</a></li><li><a href="/holidays/2027/">छुट्टियाँ 2027</a></li><li><a href="/bangla-tarikh/">आज की बांग्ला तारीख़</a></li><li><a href="/wishes/">शुभकामनाएँ</a></li><li><a href="/wish-card/">बधाई कार्ड</a></li><li><a href="/shaadi-card/">शादी कार्ड</a></li><li><a href="/naam-wali-image/">नाम वाली इमेज</a></li><li><a href="/islamic-calendar/">इस्लामी कैलेंडर</a></li></ul></details><details class="nav-group"><summary>गेम्स</summary><ul><li><a href="/games/">सभी गेम्स</a></li><li><a href="/khel/">देसी खेलों के नियम</a></li></ul></details><details class="nav-group"><summary>सीखो-खेलो</summary><ul><li><a href="/kids/">सभी विषय</a></li><li><a href="/kids/ginti/">गिनती 1 से 100</a></li><li><a href="/kids/pahade/">पहाड़े 2 से 20</a></li><li><a href="/kids/abc/">ABC — अंग्रेज़ी अक्षर</a></li><li><a href="/kids/hindi-varnamala/">क-ख-ग — हिंदी वर्णमाला</a></li><li><a href="/kids/barakhadi/">बारहखड़ी (क का कि की)</a></li><li><a href="/kids/matra/">मात्रा वाले शब्द</a></li><li><a href="/kids/bangla-bornomala/">बांग्ला वर्णमाला (অ-আ-ক-খ)</a></li><li><a href="/kids/urdu-haroof/">उर्दू हुरूफ़ (अलिफ़ बे पे)</a></li><li><a href="/tools/jaadui-slate/?lang=hi">जादुई स्लेट</a></li></ul></details><details class="nav-group"><summary>टूल्स</summary><ul><li><a href="/tools/">सभी टूल्स</a></li><li><a href="/tools/card-print/?lang=hi">कार्ड प्रिंट (आधार, PAN)</a></li><li><a href="/calculator/">कैलकुलेटर</a></li><li><a href="/mausam/">मौसम</a></li><li><a href="/sarkari-guide/">सरकारी गाइड</a></li><li><a href="/kaise-karein/">कैसे करें</a></li><li><a href="/number-in-words/">नंबर शब्दों में</a></li><li><a href="/desi-naap/">देसी नाप-तोल</a></li><li><a href="/ghar-banane-ka-kharcha/">घर बनाने का ख़र्च</a></li><li><a href="/solar-calculator/">सोलर कैलकुलेटर</a></li><li><a href="/inverter-calculator/">इन्वर्टर कैलकुलेटर</a></li><li><a href="/rto/">RTO कोड</a></li><li><a href="/time/">दुनिया का समय</a></li><li><a href="/sunrise-sunset/">सूर्योदय-सूर्यास्त तुलना</a></li><li><a href="/currency/">विदेशी मुद्रा → रुपया</a></li><li><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a></li><li><a href="/nuskhe/">घरेलू नुस्खे</a></li><li><a href="/surya-namaskar/">सूर्य नमस्कार</a></li><li><a href="/pranayam/">प्राणायाम</a></li><li><a href="/apps/">ऐप्स</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="भाषा">🌐 <span>हिंदी</span></summary><ul><li><a href="/tools/password-generator/?lang=hi" hreflang="hi" lang="hi" aria-current="true">हिंदी ✓</a></li><li><a href="/tools/password-generator/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/password-generator/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/password-generator/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="डार्क / लाइट मोड" title="डार्क / लाइट मोड"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="मेनू">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="en" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/en/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/en/">Home</a><details class="nav-group"><summary>Stories</summary><ul><li><a href="/en/kahani/">All stories</a></li><li><a href="/en/kahani/panchatantra/">Panchatantra</a></li><li><a href="/en/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/en/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/en/kahani/jataka/">Jataka Tales</a></li><li><a href="/en/kahani/aesop/">Aesop's Fables</a></li><li><a href="/en/kahani/lok-katha/">Folk Tales</a></li></ul></details><details class="nav-group"><summary>Study</summary><ul><li><a href="/en/nibandh/">Essays</a></li><li><a href="/en/speech/">Speeches</a></li><li><a href="/en/paheliyan/">Riddles</a></li><li><a href="/en/full-form/">Full Forms</a></li><li><a href="/en/naam/">Baby Names</a></li><li><a href="/en/vilom-shabd/">Vilom Shabd</a></li><li><a href="/en/paryayvachi-shabd/">Paryayvachi Shabd</a></li><li><a href="/en/muhavare/">Muhavare</a></li><li><a href="/en/application/">Application formats</a></li></ul></details><details class="nav-group"><summary>Festivals</summary><ul><li><a href="/en/festivals/">All festivals</a></li><li><a href="/en/festivals/2027/">Festival dates 2027</a></li><li><a href="/en/kitne-din-baaki/">Days left</a></li><li><a href="/en/calendar/2027/">Calendar 2027</a></li><li><a href="/en/holidays/2027/">Holidays 2027</a></li><li><a href="/en/bangla-tarikh/">Bangla date today</a></li><li><a href="/en/wishes/">Wishes</a></li><li><a href="/en/wish-card/">Wish Card</a></li><li><a href="/en/shaadi-card/">Shaadi Card</a></li><li><a href="/en/naam-wali-image/">Name on image</a></li><li><a href="/en/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/en/games/">All games</a></li><li><a href="/en/khel/">Rules of desi games</a></li></ul></details><details class="nav-group"><summary>Learn &amp; Play</summary><ul><li><a href="/en/kids/">All topics</a></li><li><a href="/en/kids/ginti/">Numbers 1 to 100</a></li><li><a href="/en/kids/pahade/">Tables 2 to 20</a></li><li><a href="/en/kids/abc/">ABC — Alphabet</a></li><li><a href="/en/kids/hindi-varnamala/">Hindi Alphabet (Varnamala)</a></li><li><a href="/en/kids/barakhadi/">Hindi Barakhadi (Ka Kaa Ki Kee)</a></li><li><a href="/en/kids/matra/">Hindi Matra Words</a></li><li><a href="/en/kids/bangla-bornomala/">Bengali Alphabet (Bornomala)</a></li><li><a href="/en/kids/urdu-haroof/">Urdu Alphabet (Alif Be Pe)</a></li><li><a href="/tools/jaadui-slate/?lang=en">Magic Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/en/tools/">All tools</a></li><li><a href="/tools/card-print/?lang=en">Card print (Aadhaar, PAN)</a></li><li><a href="/en/calculator/">Calculators</a></li><li><a href="/en/mausam/">Weather</a></li><li><a href="/en/sarkari-guide/">Government guides</a></li><li><a href="/en/kaise-karein/">How-to guides</a></li><li><a href="/en/number-in-words/">Number in words</a></li><li><a href="/en/desi-naap/">Desi units</a></li><li><a href="/en/ghar-banane-ka-kharcha/">House construction cost</a></li><li><a href="/en/solar-calculator/">Solar calculator</a></li><li><a href="/en/inverter-calculator/">Inverter calculator</a></li><li><a href="/en/rto/">RTO codes</a></li><li><a href="/en/time/">World time</a></li><li><a href="/en/sunrise-sunset/">Sunrise-sunset compare</a></li><li><a href="/en/currency/">Currency to rupee</a></li><li><a href="/en/ghoomne-ki-jagah/">Places to visit</a></li><li><a href="/en/nuskhe/">Home remedies</a></li><li><a href="/en/surya-namaskar/">Surya Namaskar</a></li><li><a href="/en/pranayam/">Pranayam</a></li><li><a href="/en/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Language">🌐 <span>English</span></summary><ul><li><a href="/tools/password-generator/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/password-generator/?lang=en" hreflang="en" lang="en" aria-current="true">English ✓</a></li><li><a href="/tools/password-generator/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/password-generator/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="hinglish" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/hinglish/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/hinglish/">Home</a><details class="nav-group"><summary>Kahaniyan</summary><ul><li><a href="/hinglish/kahani/">Sabhi kahaniyan</a></li><li><a href="/hinglish/kahani/panchatantra/">Panchatantra</a></li><li><a href="/hinglish/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/hinglish/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/hinglish/kahani/jataka/">Jataka Kathayein</a></li><li><a href="/hinglish/kahani/aesop/">Aesop ki Kahaniyan</a></li><li><a href="/hinglish/kahani/lok-katha/">Lok Kathayein</a></li></ul></details><details class="nav-group"><summary>Padhai</summary><ul><li><a href="/hinglish/nibandh/">Nibandh</a></li><li><a href="/hinglish/speech/">Bhashan</a></li><li><a href="/hinglish/paheliyan/">Paheliyan</a></li><li><a href="/hinglish/full-form/">Full Forms</a></li><li><a href="/hinglish/naam/">Baby Names</a></li></ul></details><details class="nav-group"><summary>Tyohaar</summary><ul><li><a href="/hinglish/festivals/">Sabhi tyohaar</a></li><li><a href="/hinglish/festivals/2027/">Tyohaar 2027 kab hai</a></li><li><a href="/hinglish/kitne-din-baaki/">Kitne din baaki</a></li><li><a href="/hinglish/calendar/2027/">Calendar 2027</a></li><li><a href="/hinglish/holidays/2027/">Chhuttiyan 2027</a></li><li><a href="/hinglish/bangla-tarikh/">Aaj ki Bangla tarikh</a></li><li><a href="/hinglish/wishes/">Wishes</a></li><li><a href="/hinglish/wish-card/">Wish Card</a></li><li><a href="/hinglish/shaadi-card/">Shaadi Card</a></li><li><a href="/hinglish/naam-wali-image/">Naam wali image</a></li><li><a href="/hinglish/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/hinglish/games/">Sabhi games</a></li><li><a href="/hinglish/khel/">Desi khelon ke niyam</a></li></ul></details><details class="nav-group"><summary>Seekho-Khelo</summary><ul><li><a href="/hinglish/kids/">Sabhi topics</a></li><li><a href="/hinglish/kids/ginti/">Ginti 1 se 100</a></li><li><a href="/hinglish/kids/pahade/">Pahade 2 se 20</a></li><li><a href="/hinglish/kids/abc/">ABC Alphabet</a></li><li><a href="/hinglish/kids/hindi-varnamala/">Ka Kha Ga — Hindi Varnamala</a></li><li><a href="/hinglish/kids/barakhadi/">Barakhadi — Ka Kaa Ki Kee</a></li><li><a href="/hinglish/kids/matra/">Matra wale Shabd</a></li><li><a href="/hinglish/kids/bangla-bornomala/">Bangla Bornomala</a></li><li><a href="/hinglish/kids/urdu-haroof/">Urdu Haroof — Alif Be Pe</a></li><li><a href="/tools/jaadui-slate/?lang=hinglish">Jaadui Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/hinglish/tools/">Sabhi tools</a></li><li><a href="/tools/card-print/?lang=hinglish">Card print (Aadhaar, PAN)</a></li><li><a href="/hinglish/calculator/">Calculators</a></li><li><a href="/hinglish/mausam/">Mausam</a></li><li><a href="/hinglish/sarkari-guide/">Sarkari guide</a></li><li><a href="/hinglish/kaise-karein/">Kaise karein</a></li><li><a href="/hinglish/number-in-words/">Number in words</a></li><li><a href="/hinglish/desi-naap/">Desi naap-tol</a></li><li><a href="/hinglish/ghar-banane-ka-kharcha/">Ghar banane ka kharcha</a></li><li><a href="/hinglish/solar-calculator/">Solar calculator</a></li><li><a href="/hinglish/inverter-calculator/">Inverter calculator</a></li><li><a href="/hinglish/rto/">RTO code</a></li><li><a href="/hinglish/time/">Duniya ka time</a></li><li><a href="/hinglish/sunrise-sunset/">Sunrise-sunset tulna</a></li><li><a href="/hinglish/currency/">Videshi currency → Rupaya</a></li><li><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a></li><li><a href="/hinglish/nuskhe/">Gharelu nuskhe</a></li><li><a href="/hinglish/surya-namaskar/">Surya Namaskar</a></li><li><a href="/hinglish/pranayam/">Pranayam</a></li><li><a href="/hinglish/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Bhasha">🌐 <span>Hinglish</span></summary><ul><li><a href="/tools/password-generator/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/password-generator/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/password-generator/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn" aria-current="true">Hinglish ✓</a></li><li><a href="/tools/password-generator/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="bn" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/bn/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/bn/">হোম</a><details class="nav-group"><summary>গল্প</summary><ul><li><a href="/bn/kahani/">সব গল্প</a></li><li><a href="/bn/kahani/panchatantra/">পঞ্চতন্ত্র</a></li><li><a href="/bn/kahani/akbar-birbal/">আকবর-বীরবল</a></li><li><a href="/bn/kahani/tenali-raman/">তেনালি রামন</a></li><li><a href="/bn/kahani/jataka/">জাতকের গল্প</a></li><li><a href="/bn/kahani/aesop/">ঈশপের গল্প</a></li><li><a href="/bn/kahani/lok-katha/">লোককথা</a></li></ul></details><details class="nav-group"><summary>পড়াশোনা</summary><ul><li><a href="/bn/nibandh/">রচনা</a></li><li><a href="/bn/speech/">বক্তৃতা</a></li><li><a href="/bn/paheliyan/">ধাঁধা</a></li><li><a href="/bn/full-form/">ফুল ফর্ম</a></li><li><a href="/bn/naam/">শিশুর নাম</a></li></ul></details><details class="nav-group"><summary>উৎসব</summary><ul><li><a href="/bn/festivals/">সব উৎসব</a></li><li><a href="/bn/festivals/2027/">উৎসবের তারিখ 2027</a></li><li><a href="/bn/kitne-din-baaki/">আর কত দিন</a></li><li><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a></li><li><a href="/bn/holidays/2027/">ছুটি 2027</a></li><li><a href="/bn/bangla-tarikh/">আজকের বাংলা তারিখ</a></li><li><a href="/bn/wishes/">শুভেচ্ছা</a></li><li><a href="/bn/wish-card/">উইশ কার্ড</a></li><li><a href="/bn/shaadi-card/">বিয়ের কার্ড</a></li><li><a href="/bn/naam-wali-image/">নামের ছবি</a></li><li><a href="/bn/islamic-calendar/">ইসলামি ক্যালেন্ডার</a></li></ul></details><details class="nav-group"><summary>গেম</summary><ul><li><a href="/bn/games/">সব গেম</a></li><li><a href="/bn/khel/">দেশি খেলার নিয়ম</a></li></ul></details><details class="nav-group"><summary>শেখো-খেলো</summary><ul><li><a href="/bn/kids/">সব বিষয়</a></li><li><a href="/bn/kids/ginti/">সংখ্যা ১ থেকে ১০০ (গণনা)</a></li><li><a href="/bn/kids/pahade/">নামতা ২ থেকে ২০</a></li><li><a href="/bn/kids/abc/">ABC — ইংরেজি বর্ণ</a></li><li><a href="/bn/kids/hindi-varnamala/">হিন্দি বর্ণমালা (ক-খ-গ)</a></li><li><a href="/bn/kids/barakhadi/">হিন্দি বারাখড়ি (ক কা কি কী)</a></li><li><a href="/bn/kids/matra/">হিন্দি মাত্রার শব্দ</a></li><li><a href="/bn/kids/bangla-bornomala/">বাংলা বর্ণমালা — অ আ ক খ</a></li><li><a href="/bn/kids/urdu-haroof/">উর্দু বর্ণমালা (আলিফ বে পে)</a></li><li><a href="/tools/jaadui-slate/?lang=bn">জাদু স্লেট</a></li></ul></details><details class="nav-group"><summary>টুলস</summary><ul><li><a href="/bn/tools/">সব টুলস</a></li><li><a href="/tools/card-print/?lang=bn">কার্ড প্রিন্ট (আধার, PAN)</a></li><li><a href="/bn/calculator/">ক্যালকুলেটর</a></li><li><a href="/bn/mausam/">আবহাওয়া</a></li><li><a href="/bn/sarkari-guide/">সরকারি গাইড</a></li><li><a href="/bn/kaise-karein/">কীভাবে করবেন</a></li><li><a href="/bn/number-in-words/">সংখ্যা কথায়</a></li><li><a href="/bn/desi-naap/">দেশি মাপ-ওজন</a></li><li><a href="/bn/ghar-banane-ka-kharcha/">বাড়ি তৈরির খরচ</a></li><li><a href="/bn/solar-calculator/">সোলার ক্যালকুলেটর</a></li><li><a href="/bn/inverter-calculator/">ইনভার্টার ক্যালকুলেটর</a></li><li><a href="/bn/rto/">RTO কোড</a></li><li><a href="/bn/time/">বিশ্বের সময়</a></li><li><a href="/bn/sunrise-sunset/">সূর্যোদয়-সূর্যাস্ত তুলনা</a></li><li><a href="/bn/currency/">বিদেশি মুদ্রা → টাকা</a></li><li><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a></li><li><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a></li><li><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a></li><li><a href="/bn/pranayam/">প্রাণায়াম</a></li><li><a href="/bn/apps/">অ্যাপ</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="ভাষা">🌐 <span>বাংলা</span></summary><ul><li><a href="/tools/password-generator/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/password-generator/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/password-generator/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/password-generator/?lang=bn" hreflang="bn" lang="bn" aria-current="true">বাংলা ✓</a></li></ul></details><button class="theme-btn" type="button" aria-label="ডার্ক / লাইট মোড" title="ডার্ক / লাইট মোড"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="মেনু">☰</button></div>
+</div></header></div>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://nextgrade.in/">NextGrade<small data-t="brandSub">फ़्री टूल्स</small></a>
+    <select class="langsel" id="langSel" aria-label="Language"><option value="hi">हिंदी</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="bn">বাংলা</option></select>
+  </header>
+  <h1 data-t="title">🔐 पासवर्ड जनरेटर — मज़बूत पासवर्ड बनाएँ</h1>
+  <p class="lead" data-t="sub">ईमेल, बैंक, Wi-Fi या किसी भी ऐप के लिए रैंडम और मज़बूत पासवर्ड, याद रखने लायक़ पासफ़्रेज़ या PIN — एक टैप में। पासवर्ड आपके फ़ोन में ही बनता है।</p>
+  <span class="trust" data-t="trust">🔒 कुछ भी कहीं नहीं भेजा जाता, कुछ भी सेव नहीं होता</span>
+  <pre id="selftest" class="hidden"></pre>
+
+  <section class="card">
+    <div class="tabs" id="tabs" role="group">
+      <button type="button" data-m="pw" aria-pressed="true" data-t="mPw"></button>
+      <button type="button" data-m="phrase" aria-pressed="false" data-t="mPhrase"></button>
+      <button type="button" data-m="pin" aria-pressed="false" data-t="mPin"></button>
+    </div>
+    <div class="pw"><code id="out" aria-live="polite">/V9Lj?KNxAQj=Vq*</code><button type="button" class="btn" id="copy" data-t="copy"></button></div>
+    <div class="meter"><i id="bar"></i></div>
+    <div class="str" id="str">बहुत मज़बूत · 103 बिट · अंदाज़न तोड़ने में: लाखों साल से ज़्यादा</div>
+    <div class="row"><button type="button" class="btn ghost" id="again" data-t="again"></button></div>
+
+    <div id="oPw">
+      <label class="f"><span><span data-t="len">लंबाई</span>: <b id="lenV">16</b></span><input type="range" id="len" min="8" max="64" value="16"></label>
+      <div class="opts">
+        <label class="chk"><input type="checkbox" id="up" checked> <span data-t="up">बड़े अक्षर (A–Z)</span></label>
+        <label class="chk"><input type="checkbox" id="lo" checked> <span data-t="lo">छोटे अक्षर (a–z)</span></label>
+        <label class="chk"><input type="checkbox" id="dg" checked> <span data-t="dg">अंक (0–9)</span></label>
+        <label class="chk"><input type="checkbox" id="sy" checked> <span data-t="sy">चिह्न (!@#$…)</span></label>
+        <label class="chk"><input type="checkbox" id="sim"> <span data-t="sim">मिलते-जुलते अक्षर हटाएँ (O 0, l 1 I)</span></label>
+      </div>
+    </div>
+    <div id="oPhrase" class="hidden">
+      <label class="f"><span><span data-t="words"></span>: <b id="wordsV"></b></span><input type="range" id="words" min="5" max="12" value="8"></label>
+      <div class="opts">
+        <label class="chk"><input type="checkbox" id="cap" checked> <span data-t="cap"></span></label>
+        <label class="chk"><input type="checkbox" id="num" checked> <span data-t="num"></span></label>
+      </div>
+      <label class="f" style="max-width:220px"><span data-t="sep"></span><select class="inp" id="sepSel"><option value="-">-</option><option value=".">.</option><option value="_">_</option><option value=" ">␣</option></select></label>
+    </div>
+    <div id="oPin" class="hidden">
+      <label class="f" style="max-width:220px"><span data-t="pinLen"></span><select class="inp" id="pinLen"><option>4</option><option selected>6</option><option>8</option></select></label>
+      <p class="note" data-t="pinNote"></p>
+    </div>
+    <h2 style="margin-top:16px" data-t="fiveH">और 5 विकल्प</h2>
+    <ul class="list" id="list"><li><code>:C64;_}EI[5-q=#n</code><button type="button" data-cp=":C64;_}EI[5-q=#n">कॉपी</button></li><li><code>1O+()Si3}Yjj}FT9</code><button type="button" data-cp="1O+()Si3}Yjj}FT9">कॉपी</button></li><li><code>{LfXL5s+i4I=!G[;</code><button type="button" data-cp="{LfXL5s+i4I=!G[;">कॉपी</button></li><li><code>%,7qT5DC{qiI!#:$</code><button type="button" data-cp="%,7qT5DC{qiI!#:$">कॉपी</button></li><li><code>3W!(9(uG2DF2c{!T</code><button type="button" data-cp="3W!(9(uG2DF2c{!T">कॉपी</button></li></ul>
+  </section>
+
+  <section class="card">
+    <h2 data-t="checkH">अपना पासवर्ड जाँचें</h2>
+    <p class="note" data-t="checkNote">टाइप करें — जाँच आपके ब्राउज़र में ही होती है, पासवर्ड कहीं नहीं जाता और सेव भी नहीं होता।</p>
+    <input class="inp" id="chkIn" type="password" autocomplete="off" spellcheck="false" style="width:100%">
+    <label class="chk"><input type="checkbox" id="show"> <span data-t="show">पासवर्ड दिखाएँ</span></label>
+    <div class="meter"><i id="bar2"></i></div>
+    <div class="str" id="str2"></div>
+    <ul class="tips" id="hints"></ul>
+  </section>
+
+  <section class="card"><h2 data-t="tipsH">सुरक्षित रहने के 6 नियम</h2><ul class="tips" id="tips"><li>हर साइट और ऐप का अलग पासवर्ड रखें — एक लीक हुआ तो बाक़ी बचे रहें।</li><li>जहाँ हो सके, टू-स्टेप वेरिफ़िकेशन (OTP / ऑथेंटिकेटर ऐप) चालू करें।</li><li>पासवर्ड, OTP या UPI PIN कभी किसी को न बताएँ — बैंक या कंपनी कभी फ़ोन पर नहीं माँगती।</li><li>पैसे लेने के लिए UPI PIN डालना कभी ज़रूरी नहीं — PIN सिर्फ़ पैसे भेजने में लगता है।</li><li>पासवर्ड मैनेजर (Google Password Manager, iCloud Keychain या कोई भरोसेमंद ऐप) में सेव करें, काग़ज़ पर खुला न लिखें।</li><li>ईमेल का पासवर्ड सबसे मज़बूत रखें — बाक़ी सब खातों का "पासवर्ड भूल गए" उसी पर आता है।</li></ul></section>
+  <section class="card"><h2 data-t="faqH">अक्सर पूछे जाने वाले सवाल</h2><div id="faq"><details><summary>क्या यह पासवर्ड सुरक्षित है? कहीं सेव तो नहीं होता?</summary><p>पासवर्ड आपके ब्राउज़र के क्रिप्टोग्राफ़िक रैंडम जनरेटर (crypto.getRandomValues) से फ़ोन में ही बनता है। न सर्वर पर जाता है, न कहीं सेव होता है। पेज बंद करते ही ग़ायब।</p></details><details><summary>मज़बूत पासवर्ड कितना लंबा होना चाहिए?</summary><p>कम से कम 12 अक्षर, और बैंक-ईमेल के लिए 16 या ज़्यादा। लंबाई सबसे ज़्यादा फ़र्क़ डालती है — हर एक अक्षर बढ़ाने से तोड़ना कई गुना मुश्किल हो जाता है।</p></details><details><summary>पासफ़्रेज़ क्या होता है?</summary><p>कुछ रैंडम शब्दों को जोड़कर बना पासवर्ड, जैसे "River-Candle-Mango-Tiger-Rocket-Paper-Lotus-Comet7"। यह याद रखने में आसान और 8 शब्दों पर मज़बूत होता है — बशर्ते शब्द आप ख़ुद न चुनें, टूल रैंडम चुने।</p></details><details><summary>Wi-Fi पासवर्ड कैसा रखें?</summary><p>WPA2/WPA3 Wi-Fi के लिए 12–20 अक्षर काफ़ी हैं। मिलते-जुलते अक्षर हटाने वाला विकल्प चालू कर लें ताकि मेहमानों को टाइप करने में दिक़्क़त न हो।</p></details><details><summary>"तोड़ने में कितना समय" कैसे निकलता है?</summary><p>अंदाज़ा है कि हमलावर हर सेकंड 10 अरब अंदाज़े लगा सकता है (चोरी हुए पासवर्ड-डेटाबेस पर तेज़ कंप्यूटर)। असल ख़तरा तब ज़्यादा है जब पासवर्ड आम हो या कहीं और लीक हुआ हो — इसलिए हर जगह अलग पासवर्ड रखें।</p></details></div></section>
+  <section class="card"><h2 data-t="moreH">और भी काम के</h2><div class="more" id="more"><a href="/tools/qr-maker/?lang=hi">📱 QR code (Wi-Fi)</a><a href="/tools/unit-converter/?lang=hi">📏 Unit converter</a><a href="/tools/word-counter/?lang=hi">🔢 Word counter</a><a href="/tools/gst-invoice/?lang=hi">🧾 GST bill</a><a href="/full-form/otp/">OTP full form</a><a href="/sarkari-guide/">🏛️ Sarkari guide</a></div></section>
+  <footer>© 2026 NextGrade · <span data-t="privacy">पासवर्ड आपके फ़ोन में ही बनता है</span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a></footer>
+</div>
+<script type="application/ld+json" id="faq-ld">{}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Password Generator — NextGrade","url":"https://nextgrade.in/tools/password-generator/","applicationCategory":"SecurityApplication","operatingSystem":"Any (web browser)","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script>
+const I18N = {
+  hi: { brandSub: 'फ़्री टूल्स', title: '🔐 पासवर्ड जनरेटर — मज़बूत पासवर्ड बनाएँ', sub: 'ईमेल, बैंक, Wi-Fi या किसी भी ऐप के लिए रैंडम और मज़बूत पासवर्ड, याद रखने लायक़ पासफ़्रेज़ या PIN — एक टैप में। पासवर्ड आपके फ़ोन में ही बनता है।', trust: '🔒 कुछ भी कहीं नहीं भेजा जाता, कुछ भी सेव नहीं होता',
+    mPw: 'पासवर्ड', mPhrase: 'याद रखने लायक़ (पासफ़्रेज़)', mPin: 'PIN', copy: 'कॉपी', copied: '✓ कॉपी हुआ', again: '🔄 नया बनाएँ', len: 'लंबाई', up: 'बड़े अक्षर (A–Z)', lo: 'छोटे अक्षर (a–z)', dg: 'अंक (0–9)', sy: 'चिह्न (!@#$…)', sim: 'मिलते-जुलते अक्षर हटाएँ (O 0, l 1 I)',
+    words: 'शब्द', cap: 'हर शब्द का पहला अक्षर बड़ा', num: 'आख़िर में एक अंक', sep: 'शब्दों के बीच', pinLen: 'कितने अंक', pinNote: 'PIN में 1234, 0000, जन्म-तारीख़ या मोबाइल नंबर के अंक न रखें। यह टूल ऐसे आसान PIN अपने-आप हटा देता है।', fiveH: 'और 5 विकल्प',
+    s: ['बहुत कमज़ोर', 'कमज़ोर', 'ठीक-ठाक', 'मज़बूत', 'बहुत मज़बूत'], bits: '{b} बिट', crack: 'अंदाज़न तोड़ने में: {t}', tUnits: ['सेकंड', 'मिनट', 'घंटे', 'दिन', 'साल', 'हज़ारों साल', 'लाखों साल से ज़्यादा'],
+    checkH: 'अपना पासवर्ड जाँचें', checkNote: 'टाइप करें — जाँच आपके ब्राउज़र में ही होती है, पासवर्ड कहीं नहीं जाता और सेव भी नहीं होता।', show: 'पासवर्ड दिखाएँ',
+    hShort: '12 से कम अक्षर हैं — कम से कम 12 रखें।', hMix: 'बड़े-छोटे अक्षर, अंक और चिह्न मिलाएँ।', hCommon: 'यह बहुत आम पासवर्ड है — हमलावर सबसे पहले इन्हें ही आज़माते हैं।', hSeq: '123, abc, qwerty जैसी लगातार चीज़ें न रखें।', hRepeat: 'एक ही अक्षर बार-बार न दोहराएँ।', hYear: 'साल या जन्म-तारीख़ जैसे अंक आसानी से अंदाज़े में आ जाते हैं।', hGood: 'बढ़िया! बस इसे किसी और साइट पर दोबारा इस्तेमाल न करें।',
+    tipsH: 'सुरक्षित रहने के 6 नियम', tips: ['हर साइट और ऐप का अलग पासवर्ड रखें — एक लीक हुआ तो बाक़ी बचे रहें।', 'जहाँ हो सके, टू-स्टेप वेरिफ़िकेशन (OTP / ऑथेंटिकेटर ऐप) चालू करें।', 'पासवर्ड, OTP या UPI PIN कभी किसी को न बताएँ — बैंक या कंपनी कभी फ़ोन पर नहीं माँगती।', 'पैसे लेने के लिए UPI PIN डालना कभी ज़रूरी नहीं — PIN सिर्फ़ पैसे भेजने में लगता है।', 'पासवर्ड मैनेजर (Google Password Manager, iCloud Keychain या कोई भरोसेमंद ऐप) में सेव करें, काग़ज़ पर खुला न लिखें।', 'ईमेल का पासवर्ड सबसे मज़बूत रखें — बाक़ी सब खातों का "पासवर्ड भूल गए" उसी पर आता है।'],
+    faqH: 'अक्सर पूछे जाने वाले सवाल', faq: [
+      ['क्या यह पासवर्ड सुरक्षित है? कहीं सेव तो नहीं होता?', 'पासवर्ड आपके ब्राउज़र के क्रिप्टोग्राफ़िक रैंडम जनरेटर (crypto.getRandomValues) से फ़ोन में ही बनता है। न सर्वर पर जाता है, न कहीं सेव होता है। पेज बंद करते ही ग़ायब।'],
+      ['मज़बूत पासवर्ड कितना लंबा होना चाहिए?', 'कम से कम 12 अक्षर, और बैंक-ईमेल के लिए 16 या ज़्यादा। लंबाई सबसे ज़्यादा फ़र्क़ डालती है — हर एक अक्षर बढ़ाने से तोड़ना कई गुना मुश्किल हो जाता है।'],
+      ['पासफ़्रेज़ क्या होता है?', 'कुछ रैंडम शब्दों को जोड़कर बना पासवर्ड, जैसे "River-Candle-Mango-Tiger-Rocket-Paper-Lotus-Comet7"। यह याद रखने में आसान और 8 शब्दों पर मज़बूत होता है — बशर्ते शब्द आप ख़ुद न चुनें, टूल रैंडम चुने।'],
+      ['Wi-Fi पासवर्ड कैसा रखें?', 'WPA2/WPA3 Wi-Fi के लिए 12–20 अक्षर काफ़ी हैं। मिलते-जुलते अक्षर हटाने वाला विकल्प चालू कर लें ताकि मेहमानों को टाइप करने में दिक़्क़त न हो।'],
+      ['"तोड़ने में कितना समय" कैसे निकलता है?', 'अंदाज़ा है कि हमलावर हर सेकंड 10 अरब अंदाज़े लगा सकता है (चोरी हुए पासवर्ड-डेटाबेस पर तेज़ कंप्यूटर)। असल ख़तरा तब ज़्यादा है जब पासवर्ड आम हो या कहीं और लीक हुआ हो — इसलिए हर जगह अलग पासवर्ड रखें।']],
+    moreH: 'और भी काम के', privacy: 'पासवर्ड आपके फ़ोन में ही बनता है' },
+  en: { brandSub: 'Free tools', title: '🔐 Password Generator — Make a Strong Password', sub: 'Random, strong passwords for email, bank, Wi-Fi or any app, an easy-to-remember passphrase or a PIN — in one tap. The password is made on your phone.', trust: '🔒 Nothing is sent anywhere, nothing is saved',
+    mPw: 'Password', mPhrase: 'Memorable (passphrase)', mPin: 'PIN', copy: 'Copy', copied: '✓ Copied', again: '🔄 New one', len: 'Length', up: 'Capital letters (A–Z)', lo: 'Small letters (a–z)', dg: 'Numbers (0–9)', sy: 'Symbols (!@#$…)', sim: 'Leave out look-alikes (O 0, l 1 I)',
+    words: 'Words', cap: 'Capital first letter', num: 'A number at the end', sep: 'Between words', pinLen: 'Digits', pinNote: 'Don’t use 1234, 0000, your birth date or mobile digits in a PIN. This tool skips such easy PINs for you.', fiveH: '5 more options',
+    s: ['Very weak', 'Weak', 'Okay', 'Strong', 'Very strong'], bits: '{b} bits', crack: 'Rough time to crack: {t}', tUnits: ['seconds', 'minutes', 'hours', 'days', 'years', 'thousands of years', 'over a million years'],
+    checkH: 'Check your password', checkNote: 'Type it — the check runs in your browser; the password goes nowhere and is not saved.', show: 'Show password',
+    hShort: 'Fewer than 12 characters — use at least 12.', hMix: 'Mix capitals, small letters, numbers and symbols.', hCommon: 'This is a very common password — attackers try these first.', hSeq: 'Avoid runs like 123, abc or qwerty.', hRepeat: 'Don’t repeat the same character over and over.', hYear: 'Years and birth dates are easy to guess.', hGood: 'Great! Just don’t reuse it on another site.',
+    tipsH: '6 rules to stay safe', tips: ['Use a different password for every site and app — if one leaks, the rest stay safe.', 'Turn on two-step verification (OTP / authenticator app) wherever you can.', 'Never tell anyone a password, OTP or UPI PIN — banks and companies never ask on the phone.', 'You never need your UPI PIN to receive money — it is only for sending.', 'Save passwords in a password manager (Google Password Manager, iCloud Keychain or a trusted app), not on open paper.', 'Keep your email password the strongest — every "forgot password" link goes there.'],
+    faqH: 'Frequently asked questions', faq: [
+      ['Is this password safe? Is it saved anywhere?', 'It is made on your phone by the browser’s cryptographic random generator (crypto.getRandomValues). It never goes to a server and is not saved. Close the page and it is gone.'],
+      ['How long should a strong password be?', 'At least 12 characters, and 16 or more for bank and email. Length matters most — each extra character makes cracking many times harder.'],
+      ['What is a passphrase?', 'A password made of a few random words, like "River-Candle-Mango-Tiger-Rocket-Paper-Lotus-Comet7". It is easy to remember and strong at 8 words — as long as the tool, not you, picks the words.'],
+      ['What should my Wi-Fi password be like?', 'For WPA2/WPA3 Wi-Fi, 12–20 characters is plenty. Turn on "leave out look-alikes" so guests can type it easily.'],
+      ['How is "time to crack" worked out?', 'It assumes an attacker can try 10 billion guesses a second (a fast computer against a stolen password database). The bigger danger is a common or already-leaked password — so use a different one everywhere.']],
+    moreH: 'More useful tools', privacy: 'Passwords are made on your phone' },
+  hinglish: { brandSub: 'Free tools', title: '🔐 Password Generator — Mazboot Password Banao', sub: 'Email, bank, Wi-Fi ya kisi bhi app ke liye random aur mazboot password, yaad rakhne layak passphrase ya PIN — ek tap mein. Password aapke phone mein hi banta hai.', trust: '🔒 Kuch bhi kahin nahi bheja jaata, kuch save nahi hota',
+    mPw: 'Password', mPhrase: 'Yaad rakhne layak (passphrase)', mPin: 'PIN', copy: 'Copy', copied: '✓ Copy hua', again: '🔄 Naya banao', len: 'Lambai', up: 'Bade akshar (A–Z)', lo: 'Chhote akshar (a–z)', dg: 'Number (0–9)', sy: 'Symbol (!@#$…)', sim: 'Milte-julte akshar hatao (O 0, l 1 I)',
+    words: 'Shabd', cap: 'Har shabd ka pehla akshar bada', num: 'Aakhir mein ek number', sep: 'Shabdon ke beech', pinLen: 'Kitne ank', pinNote: 'PIN mein 1234, 0000, janm-tithi ya mobile number ke ank na rakhein. Ye tool aise aasaan PIN apne aap hata deta hai.', fiveH: 'Aur 5 vikalp',
+    s: ['Bahut kamzor', 'Kamzor', 'Theek-thaak', 'Mazboot', 'Bahut mazboot'], bits: '{b} bit', crack: 'Andaazan todne mein: {t}', tUnits: ['second', 'minute', 'ghante', 'din', 'saal', 'hazaaron saal', 'lakhon saal se zyada'],
+    checkH: 'Apna password check karo', checkNote: 'Type karo — check aapke browser mein hi hota hai, password kahin nahi jaata aur save bhi nahi hota.', show: 'Password dikhao',
+    hShort: '12 se kam akshar hain — kam se kam 12 rakho.', hMix: 'Bade-chhote akshar, number aur symbol milao.', hCommon: 'Ye bahut aam password hai — hacker sabse pehle inhi ko try karte hain.', hSeq: '123, abc, qwerty jaisi lagataar cheezein na rakho.', hRepeat: 'Ek hi akshar baar-baar na dohrao.', hYear: 'Saal ya janm-tithi jaise number aasaani se andaaze mein aa jaate hain.', hGood: 'Badhiya! Bas ise kisi aur site par dobara use na karo.',
+    tipsH: 'Surakshit rehne ke 6 niyam', tips: ['Har site aur app ka alag password rakho — ek leak hua to baaki bache rahein.', 'Jahan ho sake, two-step verification (OTP / authenticator app) on karo.', 'Password, OTP ya UPI PIN kabhi kisi ko na batao — bank ya company kabhi phone par nahi maangti.', 'Paise lene ke liye UPI PIN daalna kabhi zaroori nahi — PIN sirf paise bhejne mein lagta hai.', 'Password manager (Google Password Manager, iCloud Keychain ya bharosemand app) mein save karo, kaagaz par khula na likho.', 'Email ka password sabse mazboot rakho — baaki sab accounts ka "password bhool gaye" usi par aata hai.'],
+    faqH: 'Aksar poochhe jaane wale sawaal', faq: [
+      ['Kya ye password safe hai? Kahin save to nahi hota?', 'Password aapke browser ke cryptographic random generator (crypto.getRandomValues) se phone mein hi banta hai. Na server par jaata hai, na kahin save hota hai. Page band karte hi gayab.'],
+      ['Mazboot password kitna lamba hona chahiye?', 'Kam se kam 12 akshar, aur bank-email ke liye 16 ya zyada. Lambai sabse zyada fark daalti hai — har ek akshar badhane se todna kai guna mushkil ho jaata hai.'],
+      ['Passphrase kya hota hai?', 'Kuch random shabdon ko jodkar bana password, jaise "River-Candle-Mango-Tiger-Rocket-Paper-Lotus-Comet7". Ye yaad rakhne mein aasaan aur 8 shabdon par mazboot hota hai — bas shabd aap khud na chunein, tool random chune.'],
+      ['Wi-Fi password kaisa rakhein?', 'WPA2/WPA3 Wi-Fi ke liye 12–20 akshar kaafi hain. Milte-julte akshar hatane wala option on kar lo taaki mehmaanon ko type karne mein dikkat na ho.'],
+      ['"Todne mein kitna samay" kaise nikalta hai?', 'Andaaza hai ki hacker har second 10 arab andaaze laga sakta hai (chori hue password-database par tez computer). Asli khatra tab zyada hai jab password aam ho ya kahin aur leak hua ho — isliye har jagah alag password rakho.']],
+    moreH: 'Aur bhi kaam ke', privacy: 'Password aapke phone mein hi banta hai' },
+  bn: { brandSub: 'ফ্রি টুলস', title: '🔐 পাসওয়ার্ড জেনারেটর — শক্ত পাসওয়ার্ড বানান', sub: 'ইমেল, ব্যাংক, Wi-Fi বা যেকোনো অ্যাপের জন্য র‍্যান্ডম ও শক্ত পাসওয়ার্ড, মনে রাখার মতো পাসফ্রেজ বা PIN — এক ট্যাপে। পাসওয়ার্ড আপনার ফোনেই তৈরি হয়।', trust: '🔒 কিছুই কোথাও পাঠানো হয় না, কিছুই সেভ হয় না',
+    mPw: 'পাসওয়ার্ড', mPhrase: 'মনে রাখার মতো (পাসফ্রেজ)', mPin: 'PIN', copy: 'কপি', copied: '✓ কপি হয়েছে', again: '🔄 নতুন', len: 'দৈর্ঘ্য', up: 'বড় অক্ষর (A–Z)', lo: 'ছোট অক্ষর (a–z)', dg: 'সংখ্যা (0–9)', sy: 'চিহ্ন (!@#$…)', sim: 'একই রকম দেখতে অক্ষর বাদ (O 0, l 1 I)',
+    words: 'শব্দ', cap: 'প্রতি শব্দের প্রথম অক্ষর বড়', num: 'শেষে একটা সংখ্যা', sep: 'শব্দের মাঝে', pinLen: 'কত অঙ্ক', pinNote: 'PIN-এ 1234, 0000, জন্মতারিখ বা মোবাইল নম্বরের অঙ্ক রাখবেন না। এই টুল এমন সহজ PIN নিজেই বাদ দেয়।', fiveH: 'আরও 5টি বিকল্প',
+    s: ['খুব দুর্বল', 'দুর্বল', 'চলনসই', 'শক্ত', 'খুব শক্ত'], bits: '{b} বিট', crack: 'আন্দাজে ভাঙতে লাগবে: {t}', tUnits: ['সেকেন্ড', 'মিনিট', 'ঘণ্টা', 'দিন', 'বছর', 'হাজার হাজার বছর', 'লক্ষ বছরের বেশি'],
+    checkH: 'নিজের পাসওয়ার্ড যাচাই করুন', checkNote: 'টাইপ করুন — যাচাই আপনার ব্রাউজারেই হয়, পাসওয়ার্ড কোথাও যায় না, সেভও হয় না।', show: 'পাসওয়ার্ড দেখান',
+    hShort: '12-র কম অক্ষর — অন্তত 12 রাখুন।', hMix: 'বড়-ছোট অক্ষর, সংখ্যা আর চিহ্ন মেশান।', hCommon: 'এটা খুব সাধারণ পাসওয়ার্ড — হ্যাকাররা প্রথমে এগুলোই চেষ্টা করে।', hSeq: '123, abc, qwerty-র মতো পরপর জিনিস রাখবেন না।', hRepeat: 'একই অক্ষর বারবার রাখবেন না।', hYear: 'সাল বা জন্মতারিখের মতো সংখ্যা সহজে আন্দাজ করা যায়।', hGood: 'দারুণ! শুধু অন্য সাইটে আবার ব্যবহার করবেন না।',
+    tipsH: 'নিরাপদ থাকার 6টি নিয়ম', tips: ['প্রতিটি সাইট আর অ্যাপে আলাদা পাসওয়ার্ড রাখুন — একটা ফাঁস হলে বাকিগুলো বাঁচবে।', 'যেখানে পারেন টু-স্টেপ ভেরিফিকেশন (OTP / অথেনটিকেটর অ্যাপ) চালু করুন।', 'পাসওয়ার্ড, OTP বা UPI PIN কাউকে বলবেন না — ব্যাংক বা কোম্পানি কখনো ফোনে চায় না।', 'টাকা পেতে কখনো UPI PIN লাগে না — PIN শুধু টাকা পাঠাতে লাগে।', 'পাসওয়ার্ড ম্যানেজারে (Google Password Manager, iCloud Keychain বা বিশ্বস্ত অ্যাপ) সেভ করুন, খোলা কাগজে নয়।', 'ইমেলের পাসওয়ার্ড সবচেয়ে শক্ত রাখুন — বাকি সব অ্যাকাউন্টের "পাসওয়ার্ড ভুলে গেছি" সেখানেই যায়।'],
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন', faq: [
+      ['এই পাসওয়ার্ড কি নিরাপদ? কোথাও সেভ হয়?', 'পাসওয়ার্ড আপনার ব্রাউজারের ক্রিপ্টোগ্রাফিক র‍্যান্ডম জেনারেটর (crypto.getRandomValues) দিয়ে ফোনেই তৈরি হয়। সার্ভারে যায় না, কোথাও সেভ হয় না। পেজ বন্ধ করলেই উধাও।'],
+      ['শক্ত পাসওয়ার্ড কত লম্বা হওয়া উচিত?', 'অন্তত 12 অক্ষর, আর ব্যাংক-ইমেলের জন্য 16 বা তার বেশি। দৈর্ঘ্যই সবচেয়ে বড় ফারাক আনে — প্রতিটা অক্ষর বাড়ালে ভাঙা বহুগুণ কঠিন হয়।'],
+      ['পাসফ্রেজ কী?', 'কয়েকটা র‍্যান্ডম শব্দ জুড়ে তৈরি পাসওয়ার্ড, যেমন "River-Candle-Mango-Tiger-Rocket-Paper-Lotus-Comet7"। মনে রাখা সহজ আর 8টা শব্দে শক্ত — যদি শব্দ আপনি নিজে না বেছে টুল র‍্যান্ডম বাছে।'],
+      ['Wi-Fi পাসওয়ার্ড কেমন রাখব?', 'WPA2/WPA3 Wi-Fi-র জন্য 12–20 অক্ষরই যথেষ্ট। "একই রকম দেখতে অক্ষর বাদ" চালু রাখুন যাতে অতিথিরা সহজে টাইপ করতে পারেন।'],
+      ['"ভাঙতে কত সময়" কীভাবে হিসাব হয়?', 'ধরে নেওয়া হয় হ্যাকার প্রতি সেকেন্ডে 1000 কোটি আন্দাজ করতে পারে (চুরি যাওয়া পাসওয়ার্ড-ডেটাবেসে দ্রুত কম্পিউটার)। আসল বিপদ সাধারণ বা আগে ফাঁস হওয়া পাসওয়ার্ডে — তাই সব জায়গায় আলাদা পাসওয়ার্ড রাখুন।']],
+    moreH: 'আরও কাজের টুলস', privacy: 'পাসওয়ার্ড আপনার ফোনেই তৈরি হয়' },
+};
+
+// 256 short, common English words for passphrases (8 bits each; the default 8 words ≈ 64 bits + a digit)
+const WORDS = ('apple arrow badge baker banjo basket beach berry bison blade blank bloom board boat bonus brave bread brick bridge brush bucket cabin cable camel candle canoe canvas carbon carpet castle cedar chair chalk cherry chess cider cliff cloud clover cobra coffee comet coral cotton crane crown cubic daisy delta denim desert diary dinner dolphin donkey dragon dream drum eagle earth echo elbow ember engine fabric falcon feather fence fiber field flame flute forest fossil fox frost garden garlic giant ginger glove gold grape gravel guitar hammer harbor hazel helmet honey horse island ivory jacket jasmine jelly jungle kettle kingdom kite koala ladder lagoon lamp lantern lemon lily linen lion lizard lobster magnet mango maple marble meadow melon metal mirror monkey moon mosaic mountain mule needle nest noodle ocean olive onion orbit otter owl paddle palace panda paper parrot pebble pencil pepper piano pillow pilot planet plum pocket pony potato prism pumpkin puzzle quartz quill rabbit radar radio rain raven reef ribbon river robin rocket rose ruby saddle salmon sand satin saucer scarf shadow shell silver sketch sled snow socket spark spice spider spoon spring squash stamp star stone storm sugar summit sunset swan table tablet tiger timber toast tomato torch tower tractor tulip tunnel turtle umbrella valley velvet violin volcano wagon walnut water whale wheat willow window winter wizard wolf wool yacht yarn zebra zipper acorn anchor atlas bamboo beacon bell blossom breeze bubble cactus canyon cereal circus copper cricket crystal cupcake dune engine2 fern forge galaxy glacier harvest igloo jewel lemur meteor nectar oasis orchid parade pearl'.split(' ')).filter((w) => /^[a-z]+$/.test(w)).slice(0, 256);
+const SETS = { up: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', lo: 'abcdefghijklmnopqrstuvwxyz', dg: '0123456789', sy: '!@#$%^&*()-_=+[]{};:,.?/' };
+const SIMILAR = /[O0oIl1|`'"]/g;
+const COMMON = ['123456', '123456789', '12345678', 'password', 'qwerty', '12345', '1234567', '111111', '123123', 'abc123', 'password1', '1234567890', '000000', 'iloveyou', 'admin', 'welcome', '654321', 'india123', 'qwerty123', '1q2w3e4r', 'sunshine', 'princess', 'dragon', 'monkey', 'football', 'letmein', 'india@123', 'Password@123', 'krishna', 'sairam', 'omsairam', 'jaishreeram'];
+
+// unbiased random integer in [0, n) using rejection sampling
+const rnd = (n) => { const lim = Math.floor(0x100000000 / n) * n, a = new Uint32Array(1); for (;;) { crypto.getRandomValues(a); if (a[0] < lim) return a[0] % n; } };
+const pick = (s) => s[rnd(s.length)];
+const shuffle = (arr) => { for (let i = arr.length - 1; i > 0; i -= 1) { const j = rnd(i + 1); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
+function makePassword(len, opt) {
+  const sets = Object.keys(SETS).filter((k) => opt[k]).map((k) => (opt.sim ? SETS[k].replace(SIMILAR, '') : SETS[k]));
+  if (!sets.length) return { pw: '', bits: 0 };
+  const all = sets.join('');
+  // one from every chosen set, then the rest from all, then shuffle
+  const chars = sets.map(pick); while (chars.length < len) chars.push(pick(all));
+  return { pw: shuffle(chars).join(''), bits: len * Math.log2(all.length) };
+}
+function makePhrase(n, opt) {
+  const w = []; for (let i = 0; i < n; i += 1) { const x = pick(WORDS); w.push(opt.cap ? x[0].toUpperCase() + x.slice(1) : x); }
+  let pw = w.join(opt.sep), bits = n * Math.log2(WORDS.length);
+  if (opt.num) { pw += String(rnd(10)); bits += Math.log2(10); }
+  return { pw, bits };
+}
+const weakPin = (p) => /^(\d)\1+$/.test(p) || '01234567890'.includes(p) || '98765432109'.includes(p) || /^(19|20)\d\d$/.test(p) || /^(\d\d)\1+$/.test(p);
+function makePin(n) { let p; do { p = Array.from({ length: n }, () => rnd(10)).join(''); } while (weakPin(p)); return { pw: p, bits: n * Math.log2(10) }; }
+
+// strength of a typed password: rough entropy from the character pool, cut for common patterns
+function estimate(p) {
+  if (!p) return { bits: 0, hints: [] };
+  let pool = 0; if (/[a-z]/.test(p)) pool += 26; if (/[A-Z]/.test(p)) pool += 26; if (/\d/.test(p)) pool += 10; if (/[^A-Za-z0-9]/.test(p)) pool += 33;
+  let bits = p.length * Math.log2(Math.max(pool, 1)); const hints = [];
+  const low = p.toLowerCase();
+  if (COMMON.some((c) => low === c.toLowerCase())) { bits = Math.min(bits, 5); hints.push('hCommon'); }
+  if (/(012|123|234|345|456|567|678|789|987|876|765|654|543|432|321|abc|bcd|cde|xyz|qwe|wer|asd|zxc)/i.test(p)) { bits -= 12; hints.push('hSeq'); }
+  if (/(.)\1\1/.test(p)) { bits -= 8; hints.push('hRepeat'); }
+  if (/(19[5-9]\d|20[0-3]\d)/.test(p)) { bits -= 6; hints.push('hYear'); }
+  if (p.length < 12) hints.push('hShort');
+  if (pool < 50) hints.push('hMix');
+  return { bits: Math.max(0, bits), hints };
+}
+const level = (bits) => (bits < 28 ? 0 : bits < 40 ? 1 : bits < 60 ? 2 : bits < 80 ? 3 : 4);
+function crackTime(bits) { // 1e10 guesses a second, average half the space
+  const s = Math.pow(2, bits) / 2 / 1e10;
+  if (s < 60) return [Math.max(1, Math.round(s)), 0];
+  if (s < 3600) return [Math.round(s / 60), 1];
+  if (s < 86400) return [Math.round(s / 3600), 2];
+  if (s < 31557600) return [Math.round(s / 86400), 3];
+  const y = s / 31557600;
+  if (y < 1000) return [Math.round(y), 4];
+  if (y < 1e6) return [null, 5];
+  return [null, 6];
+}
+
+// ---------- UI ----------
+const $ = (id) => document.getElementById(id);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private */ } } };
+const LANGS = ['hi', 'en', 'hinglish', 'bn'];
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const n = (navigator.language || 'hi').toLowerCase(); return n.startsWith('bn') ? 'bn' : n.startsWith('en') ? 'en' : 'hi'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('pg-lang')) ? store.get('pg-lang') : deviceLang();
+let mode = ['pw', 'phrase', 'pin'].includes(params.get('m')) ? params.get('m') : 'pw';
+const t = (k) => (I18N[lang] || I18N.hi)[k];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+const COLORS = ['var(--bad)', 'var(--bad)', 'var(--mid)', 'var(--good)', 'var(--good)'];
+const showStrength = (bits, bar, str) => {
+  const lv = level(bits), [n, u] = crackTime(bits);
+  $(bar).style.width = `${Math.min(100, (bits / 100) * 100)}%`; $(bar).style.background = COLORS[lv];
+  $(str).textContent = `${t('s')[lv]} · ${fill(t('bits'), { b: Math.round(bits) })} · ${fill(t('crack'), { t: `${n != null ? `${n.toLocaleString('en-IN')} ` : ''}${t('tUnits')[u]}` })}`;
+  $(str).style.color = COLORS[lv];
+};
+const gen = () => {
+  if (mode === 'pw') { const o = { up: $('up').checked, lo: $('lo').checked, dg: $('dg').checked, sy: $('sy').checked, sim: $('sim').checked }; return makePassword(+$('len').value, o); }
+  if (mode === 'phrase') return makePhrase(+$('words').value, { cap: $('cap').checked, num: $('num').checked, sep: $('sepSel').value });
+  return makePin(+$('pinLen').value);
+};
+const run = () => {
+  if (mode === 'pw' && !['up', 'lo', 'dg', 'sy'].some((k) => $(k).checked)) $('lo').checked = true;
+  $('lenV').textContent = $('len').value; $('wordsV').textContent = $('words').value;
+  const g = gen(); $('out').textContent = g.pw;
+  // a PIN is guarded by the bank's/phone's try limit, so "time to crack" would mislead — no meter for PINs
+  if (mode === 'pin') { $('bar').style.width = '0'; $('str').textContent = ''; } else showStrength(g.bits, 'bar', 'str');
+  $('list').innerHTML = Array.from({ length: 5 }, () => gen().pw).map((p) => `<li><code>${esc(p)}</code><button type="button" data-cp="${esc(p)}">${esc(t('copy'))}</button></li>`).join('');
+  $('copy').textContent = t('copy');
+};
+const copyText = async (txt, btn) => {
+  try { await navigator.clipboard.writeText(txt); } catch (e) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e2) { /* ignore */ } ta.remove(); }
+  const old = btn.textContent; btn.textContent = t('copied'); setTimeout(() => { btn.textContent = old; }, 1500);
+};
+const setMode = (m) => {
+  mode = m; document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+  $('oPw').classList.toggle('hidden', m !== 'pw'); $('oPhrase').classList.toggle('hidden', m !== 'phrase'); $('oPin').classList.toggle('hidden', m !== 'pin');
+  run();
+};
+$('tabs').addEventListener('click', (e) => { if (e.target.dataset.m) setMode(e.target.dataset.m); });
+['len', 'words'].forEach((id) => $(id).addEventListener('input', run));
+['up', 'lo', 'dg', 'sy', 'sim', 'cap', 'num', 'sepSel', 'pinLen'].forEach((id) => $(id).addEventListener('change', run));
+$('again').addEventListener('click', run);
+$('copy').addEventListener('click', () => copyText($('out').textContent, $('copy')));
+$('list').addEventListener('click', (e) => { if (e.target.dataset.cp != null) copyText(e.target.dataset.cp, e.target); });
+const check = () => {
+  const p = $('chkIn').value, r = estimate(p);
+  if (!p) { $('bar2').style.width = '0'; $('str2').textContent = ''; $('hints').innerHTML = ''; return; }
+  showStrength(r.bits, 'bar2', 'str2');
+  const hs = r.hints.length ? r.hints : (level(r.bits) >= 3 ? ['hGood'] : []);
+  $('hints').innerHTML = hs.map((h) => `<li>${esc(t(h))}</li>`).join('');
+};
+$('chkIn').addEventListener('input', check);
+$('show').addEventListener('change', () => { $('chkIn').type = $('show').checked ? 'text' : 'password'; });
+
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'hi-Latn' : lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('langSel').value = lang;
+  $('tips').innerHTML = t('tips').map((x) => `<li>${esc(x)}</li>`).join('');
+  $('faq').innerHTML = t('faq').map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  $('faq-ld').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  const P = lang === 'hi' ? '' : `/${lang}`;
+  const more = [[`/tools/qr-maker/?lang=${lang}`, '📱 QR code (Wi-Fi)'], [`/tools/unit-converter/?lang=${lang}`, '📏 Unit converter'], [`/tools/word-counter/?lang=${lang}`, '🔢 Word counter'], [`/tools/gst-invoice/?lang=${lang}`, '🧾 GST bill'], [`${P}/full-form/otp/`, 'OTP full form'], [`${P}/sarkari-guide/`, '🏛️ Sarkari guide']];
+  $('more').innerHTML = more.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('');
+  setMode(mode); check();
+};
+$('langSel').addEventListener('change', () => { lang = $('langSel').value; store.set('pg-lang', lang); applyLang(); });
+applyLang();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ---------- self-test: ?selftest ----------
+if (params.has('selftest')) {
+  const out = [], ok = (name, cond, info) => out.push([name, !!cond, info]);
+  ok('256 words, unique', WORDS.length === 256 && new Set(WORDS).size === 256, WORDS.length);
+  const p1 = makePassword(16, { up: 1, lo: 1, dg: 1, sy: 1 });
+  ok('length 16', p1.pw.length === 16, p1.pw);
+  ok('has every set', /[A-Z]/.test(p1.pw) && /[a-z]/.test(p1.pw) && /\d/.test(p1.pw) && /[^A-Za-z0-9]/.test(p1.pw), p1.pw);
+  ok('bits 16 × log2(86)', Math.abs(p1.bits - 16 * Math.log2(86)) < 1e-9, p1.bits);
+  let simOk = true; for (let i = 0; i < 200; i += 1) if (/[O0oIl1|]/.test(makePassword(32, { up: 1, lo: 1, dg: 1, sy: 1, sim: 1 }).pw)) simOk = false;
+  ok('no look-alikes', simOk);
+  ok('digits only', /^\d{12}$/.test(makePassword(12, { dg: 1 }).pw));
+  const ph = makePhrase(6, { cap: true, num: true, sep: '-' });
+  ok('phrase 6 words + digit', /^([A-Z][a-z]+-){5}[A-Z][a-z]+\d$/.test(ph.pw), ph.pw);
+  ok('pin 6, not weak', (() => { for (let i = 0; i < 300; i += 1) { const p = makePin(6).pw; if (p.length !== 6 || weakPin(p)) return false; } return true; })());
+  ok('weak pins caught', ['1234', '0000', '123456', '1990', '121212', '987654'].every(weakPin));
+  // rnd is unbiased-ish: 60k draws of 0..5 within 3% of 10k each
+  const c = [0, 0, 0, 0, 0, 0]; for (let i = 0; i < 60000; i += 1) c[rnd(6)] += 1;
+  ok('rnd uniform', c.every((x) => Math.abs(x - 10000) < 300), c);
+  ok('common is weak', level(estimate('password').bits) === 0 && estimate('India@123').hints.includes('hSeq'));
+  ok('strong check', level(estimate('vK7#pQ2!mZ9@rT4$').bits) >= 3);
+  ok('crack time units', crackTime(20)[1] === 0 && crackTime(100)[1] === 6);
+  const pass = out.filter((r) => r[1]).length;
+  document.title = `selftest ${pass}/${out.length}`;
+  const pre = $('selftest'); pre.classList.remove('hidden');
+  pre.textContent = `selftest ${pass}/${out.length}\n` + out.filter((r) => !r[1]).map((r) => `FAIL ${r[0]}: ${JSON.stringify(r[2])}`).join('\n');
+}
+</script>
+<nav class="ng-more-tools" data-ngc="hi" aria-label="और फ़्री टूल्स" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 और फ़्री टूल्स</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 ज़मीन नाप कन्वर्टर</a><a href="/tools/jaadui-slate/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ जादुई स्लेट</a><a href="/tools/qr-maker/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR कोड मेकर</a><a href="/tools/stylish-name/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/unit-converter/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📏 यूनिट कन्वर्टर</a><a href="/tools/gst-invoice/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🧾 GST बिल / इनवॉइस मेकर</a><a href="/tools/rent-receipt/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🧾 रेंट रसीद मेकर</a><a href="/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">सारे टूल्स →</a></div></nav><nav class="ng-more-tools" data-ngc="en" hidden aria-label="More free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 More free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 Land Unit Converter</a><a href="/tools/jaadui-slate/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ Magic Slate</a><a href="/tools/qr-maker/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR Code Maker</a><a href="/tools/stylish-name/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/unit-converter/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📏 Unit Converter</a><a href="/tools/gst-invoice/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🧾 GST Invoice / Bill Maker</a><a href="/tools/rent-receipt/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🧾 Rent Receipt Maker</a><a href="/en/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">All tools →</a></div></nav><nav class="ng-more-tools" data-ngc="hinglish" hidden aria-label="Aur free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 Aur free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 Zameen Naap Converter</a><a href="/tools/jaadui-slate/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ Jaadui Slate</a><a href="/tools/qr-maker/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR Code Maker</a><a href="/tools/stylish-name/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/unit-converter/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📏 Unit Converter</a><a href="/tools/gst-invoice/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🧾 GST Bill / Invoice Maker</a><a href="/tools/rent-receipt/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🧾 Rent Receipt Maker</a><a href="/hinglish/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">Saare tools →</a></div></nav><nav class="ng-more-tools" data-ngc="bn" hidden aria-label="আরও ফ্রি টুলস" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 আরও ফ্রি টুলস</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 জমির মাপ কনভার্টার</a><a href="/tools/jaadui-slate/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ জাদু স্লেট</a><a href="/tools/qr-maker/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR কোড মেকার</a><a href="/tools/stylish-name/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ স্টাইলিশ নেম মেকার</a><a href="/tools/resume-maker/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 রেজিউমে মেকার</a><a href="/tools/unit-converter/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📏 ইউনিট কনভার্টার</a><a href="/tools/gst-invoice/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🧾 GST বিল / ইনভয়েস মেকার</a><a href="/tools/rent-receipt/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🧾 রেন্ট রসিদ মেকার</a><a href="/bn/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">সব টুলস →</a></div></nav>
+<div class="ngc ngc-bottom" data-ngc="hi"><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>त्योहारों की जानकारी, शुभकामनाएँ और छोटे काम के ऐप्स।</p></div>
+<nav aria-label="टूल्स"><h4>टूल्स</h4><a href="/tools/card-print/">कार्ड प्रिंट (आधार, PAN)</a><a href="/tools/image-compress/">फ़ोटो KB कम करें</a><a href="/tools/pdf-compress/">PDF छोटा करें</a><a href="/tools/passport-photo/">पासपोर्ट फ़ोटो</a><a href="/calculator/">कैलकुलेटर</a><a href="/mausam/">आज का मौसम</a><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a><a href="/creator-guide/">क्रिएटर गाइड</a><a href="/sarkari-guide/">सरकारी गाइड</a><a href="/tools/">सभी टूल्स →</a></nav><nav aria-label="पढ़ाई"><h4>पढ़ाई</h4><a href="/nibandh/">निबंध</a><a href="/tools/jaadui-slate/">जादुई स्लेट</a><a href="/speech/">भाषण</a><a href="/kahani/">कहानियाँ</a><a href="/kids/">बच्चों की पढ़ाई</a><a href="/nuskhe/">घरेलू नुस्खे</a><a href="/surya-namaskar/">सूर्य नमस्कार</a><a href="/pranayam/">प्राणायाम</a></nav><nav aria-label="त्योहार"><h4>त्योहार</h4><a href="/festivals/">सभी त्योहार</a><a href="/calendar/2027/">कैलेंडर 2027</a><a href="/wishes/">शुभकामनाएँ</a><a href="/wish-card/">बधाई कार्ड</a><a href="/aaj/">आज का दिन</a><a href="/ekadashi/">एकादशी कब है</a><a href="/purnima/">पूर्णिमा / अमावस्या</a></nav><nav aria-label="खेल और ऐप"><h4>खेल और ऐप</h4><a href="/games/">ऑनलाइन गेम्स</a><a href="https://desi-games.nextgrade.in/">देसी गेम्स ऐप</a><a href="/apps/">ऐप्स</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/about/">हमारे बारे में</a><a href="/contact/">संपर्क करें</a><a href="/privacy-policy/">प्राइवेसी पॉलिसी</a><a href="/terms/">इस्तेमाल की शर्तें</a><a href="/disclaimer/">डिस्क्लेमर</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="en" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Indian festivals, wishes and small useful apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Compress photo to KB</a><a href="/tools/pdf-compress/">Compress PDF</a><a href="/tools/passport-photo/">Passport photo</a><a href="/en/calculator/">Calculators</a><a href="/en/mausam/">Weather today</a><a href="/en/ghoomne-ki-jagah/">Places to visit</a><a href="/en/creator-guide/">Creator guide</a><a href="/en/sarkari-guide/">Government guides</a><a href="/en/tools/">All tools →</a></nav><nav aria-label="Learning"><h4>Learning</h4><a href="/en/nibandh/">Essays</a><a href="/tools/jaadui-slate/">Magic Slate</a><a href="/en/speech/">Speeches</a><a href="/en/kahani/">Stories</a><a href="/en/kids/">Kids learning</a><a href="/en/nuskhe/">Home remedies</a><a href="/en/surya-namaskar/">Surya Namaskar</a><a href="/en/pranayam/">Pranayama</a></nav><nav aria-label="Festivals"><h4>Festivals</h4><a href="/en/festivals/">All festivals</a><a href="/en/calendar/2027/">Calendar 2027</a><a href="/en/wishes/">Wishes</a><a href="/en/wish-card/">Wish card</a><a href="/en/aaj/">Today</a><a href="/en/ekadashi/">Ekadashi dates</a><a href="/en/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games and apps"><h4>Games and apps</h4><a href="/en/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="/en/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/en/about/">About NextGrade</a><a href="/en/contact/">Contact us</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/en/terms/">Terms of Use</a><a href="/en/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="hinglish" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/hinglish/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Tyoharon ki jaankari, wishes aur chhote kaam ke apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Photo KB kam karo</a><a href="/tools/pdf-compress/">PDF chhota karo</a><a href="/tools/passport-photo/">Passport photo</a><a href="/hinglish/calculator/">Calculators</a><a href="/hinglish/mausam/">Aaj ka mausam</a><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a><a href="/hinglish/creator-guide/">Creator guide</a><a href="/hinglish/sarkari-guide/">Sarkari guide</a><a href="/hinglish/tools/">Sabhi tools →</a></nav><nav aria-label="Padhai"><h4>Padhai</h4><a href="/hinglish/nibandh/">Nibandh</a><a href="/tools/jaadui-slate/">Jaadui Slate</a><a href="/hinglish/speech/">Bhashan</a><a href="/hinglish/kahani/">Kahaniyan</a><a href="/hinglish/kids/">Bachchon ki padhai</a><a href="/hinglish/nuskhe/">Gharelu nuskhe</a><a href="/hinglish/surya-namaskar/">Surya Namaskar</a><a href="/hinglish/pranayam/">Pranayam</a></nav><nav aria-label="Tyohaar"><h4>Tyohaar</h4><a href="/hinglish/festivals/">Sabhi tyohaar</a><a href="/hinglish/calendar/2027/">Calendar 2027</a><a href="/hinglish/wishes/">Wishes</a><a href="/hinglish/wish-card/">Wish card</a><a href="/hinglish/aaj/">Aaj ka din</a><a href="/hinglish/ekadashi/">Ekadashi kab hai</a><a href="/hinglish/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games aur apps"><h4>Games aur apps</h4><a href="/hinglish/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="/hinglish/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/hinglish/about/">NextGrade ke baare mein</a><a href="/hinglish/contact/">Sampark karein</a><a href="/hinglish/privacy-policy/">Privacy Policy (Hinglish mein)</a><a href="/hinglish/terms/">Terms of Use (Hinglish mein)</a><a href="/hinglish/disclaimer/">Disclaimer (Hinglish mein)</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="bn" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/bn/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>উৎসবের কথা, শুভেচ্ছা আর ছোট কাজের অ্যাপ।</p></div>
+<nav aria-label="টুলস"><h4>টুলস</h4><a href="/tools/card-print/">কার্ড প্রিন্ট (আধার, PAN)</a><a href="/tools/image-compress/">ছবি KB কম</a><a href="/tools/pdf-compress/">PDF ছোট করুন</a><a href="/tools/passport-photo/">পাসপোর্ট ছবি</a><a href="/bn/calculator/">ক্যালকুলেটর</a><a href="/bn/mausam/">আজকের আবহাওয়া</a><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a><a href="/bn/creator-guide/">ক্রিয়েটর গাইড</a><a href="/bn/sarkari-guide/">সরকারি গাইড</a><a href="/bn/tools/">সব টুলস →</a></nav><nav aria-label="পড়াশোনা"><h4>পড়াশোনা</h4><a href="/bn/nibandh/">রচনা</a><a href="/tools/jaadui-slate/">জাদু স্লেট</a><a href="/bn/speech/">বক্তৃতা</a><a href="/bn/kahani/">গল্প</a><a href="/bn/kids/">ছোটদের পড়া</a><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a><a href="/bn/pranayam/">প্রাণায়াম</a></nav><nav aria-label="উৎসব"><h4>উৎসব</h4><a href="/bn/festivals/">সব উৎসব</a><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a><a href="/bn/wishes/">শুভেচ্ছা</a><a href="/bn/wish-card/">শুভেচ্ছা কার্ড</a><a href="/bn/aaj/">আজকের দিন</a><a href="/bn/ekadashi/">একাদশী কবে</a><a href="/bn/purnima/">পূর্ণিমা / অমাবস্যা</a></nav><nav aria-label="গেম আর অ্যাপ"><h4>গেম আর অ্যাপ</h4><a href="/bn/games/">অনলাইন গেম</a><a href="https://desi-games.nextgrade.in/">দেশি গেমস অ্যাপ</a><a href="/bn/apps/">অ্যাপ</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/bn/about/">আমাদের কথা</a><a href="/bn/contact/">যোগাযোগ</a><a href="/bn/privacy-policy/">প্রাইভেসি পলিসি</a><a href="/bn/terms/">ব্যবহারের শর্তাবলি</a><a href="/bn/disclaimer/">ডিসক্লেমার</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div>
+<script>(function(){var G={"hi":"hi","en":"en","hinglish":"hinglish","bn":"bn"};function cur(){var q=new URLSearchParams(location.search).get('lang'),h=(document.documentElement.lang||'hi').toLowerCase();if(h==='hi-latn'||q==='hinglish')return 'hinglish';if(h.indexOf('bn')===0)return 'bn';if(h.indexOf('en')===0)return 'en';if(h.indexOf('hi')===0)return 'hi';return G[q]?q:'hi';}
+function apply(){var L=cur();document.querySelectorAll('[data-ngc]').forEach(function(d){d.hidden=d.getAttribute('data-ngc')!==L;});}
+apply();document.addEventListener('DOMContentLoaded',apply);document.querySelectorAll('.ngc .theme-btn').forEach(function(b){b.addEventListener('click',function(){var r=document.documentElement,t=r.getAttribute('data-theme'),d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=d?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('ng-theme',n)}catch(e){}});});new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});var sec=location.pathname.split('/')[1];document.querySelectorAll('.ngc .nav-group').forEach(function(g){if(g.querySelector('a[href$="/'+sec+'/"]'))g.querySelector('summary').setAttribute('aria-current','page');});
+document.querySelectorAll('.ngc .lang-menu a[hreflang]').forEach(function(a){var code={hi:'hi',en:'en','hi-Latn':'hinglish',bn:'bn'}[a.getAttribute('hreflang')];if(!code)return;a.addEventListener('click',function(e){e.preventDefault();var u=new URL(location.href);u.searchParams.set('lang',G[code]||code);location.href=u.toString();});});
+document.querySelectorAll('.ngc .menu-btn').forEach(function(b){var box=b.closest('.ngc');b.addEventListener('click',function(e){e.stopPropagation();var o=!box.classList.contains('menu-open');box.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',String(o));b.textContent=o?'✕':'☰';});});
+document.addEventListener('click',function(e){document.querySelectorAll('.ngc details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});document.querySelectorAll('.ngc.menu-open').forEach(function(box){if(!e.target.closest('.nav')){box.classList.remove('menu-open');var b=box.querySelector('.menu-btn');if(b){b.textContent='☰';b.setAttribute('aria-expanded','false');}}});});})();</script>
+</body>
+</html>

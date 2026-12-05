@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Password Generator — मज़बूत पासवर्ड बनाएँ, फ़्री | NextGrade</title>
+<meta name="description" content="मज़बूत और रैंडम पासवर्ड, याद रखने लायक़ पासफ़्रेज़ और PIN बनाएँ — फ़ोन में ही, कुछ भी कहीं नहीं भेजा जाता। अपना पासवर्ड कितना मज़बूत है, यह भी जाँचें।">
+<meta name="theme-color" content="#5f3dc4">
+<link rel="canonical" href="https://nextgrade.in/tools/password-generator/">
+<meta property="og:title" content="Password Generator — मज़बूत पासवर्ड बनाएँ | NextGrade">
+<meta property="og:description" content="रैंडम पासवर्ड, पासफ़्रेज़ और PIN — फ़ोन में ही बनते हैं, कहीं नहीं भेजे जाते।">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #f3f0ff; --card: #fff; --ink: #1f1640; --muted: #5c5478; --brand: #5f3dc4; --line: #ddd6fe; --soft: #faf8ff; --hl: #ede9fe; --bad: #c92a2a; --mid: #e67700; --good: #2b8a3e; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 820px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input { font: inherit; }
+.langsel, .inp { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); min-width: 0; }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: clamp(24px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.lead { color: var(--muted); margin: 0 0 8px; }
+.trust { display: inline-block; background: #e6fcf5; color: #087f5b; border: 1px solid #96f2d7; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
+.card h2 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: 21px; margin: 0 0 8px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tabs button { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 7px 13px; font-weight: 700; font-size: 14px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.pw { display: flex; gap: 8px; align-items: center; background: var(--hl); border-radius: 12px; padding: 12px 14px; }
+.pw code { flex: 1; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 20px; font-weight: 700; word-break: break-all; }
+.btn { border: 0; background: var(--brand); color: #fff; border-radius: 12px; padding: 10px 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+.chk { display: flex; gap: 8px; align-items: center; font-size: 15px; margin: 6px 0; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; }
+@media (max-width: 520px) { .opts { grid-template-columns: 1fr; } .pw code { font-size: 17px; } }
+.meter { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 10px 0 4px; }
+.meter i { display: block; height: 100%; width: 0; transition: width .2s; }
+.str { font-size: 14px; font-weight: 700; }
+.list { margin: 10px 0 0; padding: 0; list-style: none; }
+.list li { display: flex; gap: 8px; align-items: center; border-bottom: 1px solid var(--line); padding: 6px 0; }
+.list code { flex: 1; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 15px; word-break: break-all; }
+.list button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 4px 9px; cursor: pointer; font-size: 13px; }
+label.f { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 700; color: var(--muted); }
+input[type=range] { width: 100%; accent-color: var(--brand); }
+.note { font-size: 14px; color: var(--muted); }
+details { border-top: 1px solid var(--line); padding: 10px 0; } details:first-of-type { border-top: 0; }
+summary { font-weight: 700; cursor: pointer; }
+ul.tips { padding-left: 20px; margin: 4px 0; } ul.tips li { margin: 4px 0; }
+.hidden { display: none !important; }
+.more { display: flex; flex-wrap: wrap; gap: 8px; } .more a { text-decoration: none; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 7px 13px; font-weight: 600; font-size: 14px; }
+footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px 0 40px; } footer a { color: var(--muted); }
+#selftest { white-space: pre-wrap; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; font-size: 12px; }
+@media (prefers-color-scheme: dark) { :root { --bg: #15112a; --card: #1e1838; --ink: #ece8ff; --muted: #a9a1cc; --line: #352c5e; --soft: #19142f; --hl: #2a2150; } .langsel, .inp, .tabs button, .btn.ghost, .list button, .more a { background: #1e1838; color: var(--ink); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://nextgrade.in/">NextGrade<small data-t="brandSub"></small></a>
+    <select class="langsel" id="langSel" aria-label="Language"><option value="hi">हिंदी</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="bn">বাংলা</option></select>
+  </header>
+  <h1 data-t="title"></h1>
+  <p class="lead" data-t="sub"></p>
+  <span class="trust" data-t="trust"></span>
+  <pre id="selftest" class="hidden"></pre>
+
+  <section class="card">
+    <div class="tabs" id="tabs" role="group">
+      <button type="button" data-m="pw" aria-pressed="true" data-t="mPw"></button>
+      <button type="button" data-m="phrase" aria-pressed="false" data-t="mPhrase"></button>
+      <button type="button" data-m="pin" aria-pressed="false" data-t="mPin"></button>
+    </div>
+    <div class="pw"><code id="out" aria-live="polite"></code><button type="button" class="btn" id="copy" data-t="copy"></button></div>
+    <div class="meter"><i id="bar"></i></div>
+    <div class="str" id="str"></div>
+    <div class="row"><button type="button" class="btn ghost" id="again" data-t="again"></button></div>
+
+    <div id="oPw">
+      <label class="f"><span><span data-t="len"></span>: <b id="lenV"></b></span><input type="range" id="len" min="8" max="64" value="16"></label>
+      <div class="opts">
+        <label class="chk"><input type="checkbox" id="up" checked> <span data-t="up"></span></label>
+        <label class="chk"><input type="checkbox" id="lo" checked> <span data-t="lo"></span></label>
+        <label class="chk"><input type="checkbox" id="dg" checked> <span data-t="dg"></span></label>
+        <label class="chk"><input type="checkbox" id="sy" checked> <span data-t="sy"></span></label>
+        <label class="chk"><input type="checkbox" id="sim"> <span data-t="sim"></span></label>
+      </div>
+    </div>
+    <div id="oPhrase" class="hidden">
+      <label class="f"><span><span data-t="words"></span>: <b id="wordsV"></b></span><input type="range" id="words" min="5" max="12" value="8"></label>
+      <div class="opts">
+        <label class="chk"><input type="checkbox" id="cap" checked> <span data-t="cap"></span></label>
+        <label class="chk"><input type="checkbox" id="num" checked> <span data-t="num"></span></label>
+      </div>
+      <label class="f" style="max-width:220px"><span data-t="sep"></span><select class="inp" id="sepSel"><option value="-">-</option><option value=".">.</option><option value="_">_</option><option value=" ">␣</option></select></label>
+    </div>
+    <div id="oPin" class="hidden">
+      <label class="f" style="max-width:220px"><span data-t="pinLen"></span><select class="inp" id="pinLen"><option>4</option><option selected>6</option><option>8</option></select></label>
+      <p class="note" data-t="pinNote"></p>
+    </div>
+    <h2 style="margin-top:16px" data-t="fiveH"></h2>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <section class="card">
+    <h2 data-t="checkH"></h2>
+    <p class="note" data-t="checkNote"></p>
+    <input class="inp" id="chkIn" type="password" autocomplete="off" spellcheck="false" style="width:100%">
+    <label class="chk"><input type="checkbox" id="show"> <span data-t="show"></span></label>
+    <div class="meter"><i id="bar2"></i></div>
+    <div class="str" id="str2"></div>
+    <ul class="tips" id="hints"></ul>
+  </section>
+
+  <section class="card"><h2 data-t="tipsH"></h2><ul class="tips" id="tips"></ul></section>
+  <section class="card"><h2 data-t="faqH"></h2><div id="faq"></div></section>
+  <section class="card"><h2 data-t="moreH"></h2><div class="more" id="more"></div></section>
+  <footer>© 2026 NextGrade · <span data-t="privacy"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a></footer>
+</div>
+<script type="application/ld+json" id="faq-ld">{}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Password Generator — NextGrade","url":"https://nextgrade.in/tools/password-generator/","applicationCategory":"SecurityApplication","operatingSystem":"Any (web browser)","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script>
+const I18N = {
+  hi: { brandSub: 'फ़्री टूल्स', title: '🔐 पासवर्ड जनरेटर — मज़बूत पासवर्ड बनाएँ', sub: 'ईमेल, बैंक, Wi-Fi या किसी भी ऐप के लिए रैंडम और मज़बूत पासवर्ड, याद रखने लायक़ पासफ़्रेज़ या PIN — एक टैप में। पासवर्ड आपके फ़ोन में ही बनता है।', trust: '🔒 कुछ भी कहीं नहीं भेजा जाता, कुछ भी सेव नहीं होता',
+    mPw: 'पासवर्ड', mPhrase: 'याद रखने लायक़ (पासफ़्रेज़)', mPin: 'PIN', copy: 'कॉपी', copied: '✓ कॉपी हुआ', again: '🔄 नया बनाएँ', len: 'लंबाई', up: 'बड़े अक्षर (A–Z)', lo: 'छोटे अक्षर (a–z)', dg: 'अंक (0–9)', sy: 'चिह्न (!@#$…)', sim: 'मिलते-जुलते अक्षर हटाएँ (O 0, l 1 I)',
+    words: 'शब्द', cap: 'हर शब्द का पहला अक्षर बड़ा', num: 'आख़िर में एक अंक', sep: 'शब्दों के बीच', pinLen: 'कितने अंक', pinNote: 'PIN में 1234, 0000, जन्म-तारीख़ या मोबाइल नंबर के अंक न रखें। यह टूल ऐसे आसान PIN अपने-आप हटा देता है।', fiveH: 'और 5 विकल्प',
+    s: ['बहुत कमज़ोर', 'कमज़ोर', 'ठीक-ठाक', 'मज़बूत', 'बहुत मज़बूत'], bits: '{b} बिट', crack: 'अंदाज़न तोड़ने में: {t}', tUnits: ['सेकंड', 'मिनट', 'घंटे', 'दिन', 'साल', 'हज़ारों साल', 'लाखों साल से ज़्यादा'],
+    checkH: 'अपना पासवर्ड जाँचें', checkNote: 'टाइप करें — जाँच आपके ब्राउज़र में ही होती है, पासवर्ड कहीं नहीं जाता और सेव भी नहीं होता।', show: 'पासवर्ड दिखाएँ',
+    hShort: '12 से कम अक्षर हैं — कम से कम 12 रखें।', hMix: 'बड़े-छोटे अक्षर, अंक और चिह्न मिलाएँ।', hCommon: 'यह बहुत आम पासवर्ड है — हमलावर सबसे पहले इन्हें ही आज़माते हैं।', hSeq: '123, abc, qwerty जैसी लगातार चीज़ें न रखें।', hRepeat: 'एक ही अक्षर बार-बार न दोहराएँ।', hYear: 'साल या जन्म-तारीख़ जैसे अंक आसानी से अंदाज़े में आ जाते हैं।', hGood: 'बढ़िया! बस इसे किसी और साइट पर दोबारा इस्तेमाल न करें।',
+    tipsH: 'सुरक्षित रहने के 6 नियम', tips: ['हर साइट और ऐप का अलग पासवर्ड रखें — एक लीक हुआ तो बाक़ी बचे रहें।', 'जहाँ हो सके, टू-स्टेप वेरिफ़िकेशन (OTP / ऑथेंटिकेटर ऐप) चालू करें।', 'पासवर्ड, OTP या UPI PIN कभी किसी को न बताएँ — बैंक या कंपनी कभी फ़ोन पर नहीं माँगती।', 'पैसे लेने के लिए UPI PIN डालना कभी ज़रूरी नहीं — PIN सिर्फ़ पैसे भेजने में लगता है।', 'पासवर्ड मैनेजर (Google Password Manager, iCloud Keychain या कोई भरोसेमंद ऐप) में सेव करें, काग़ज़ पर खुला न लिखें।', 'ईमेल का पासवर्ड सबसे मज़बूत रखें — बाक़ी सब खातों का "पासवर्ड भूल गए" उसी पर आता है।'],
+    faqH: 'अक्सर पूछे जाने वाले सवाल', faq: [
+      ['क्या यह पासवर्ड सुरक्षित है? कहीं सेव तो नहीं होता?', 'पासवर्ड आपके ब्राउज़र के क्रिप्टोग्राफ़िक रैंडम जनरेटर (crypto.getRandomValues) से फ़ोन में ही बनता है। न सर्वर पर जाता है, न कहीं सेव होता है। पेज बंद करते ही ग़ायब।'],
+      ['मज़बूत पासवर्ड कितना लंबा होना चाहिए?', 'कम से कम 12 अक्षर, और बैंक-ईमेल के लिए 16 या ज़्यादा। लंबाई सबसे ज़्यादा फ़र्क़ डालती है — हर एक अक्षर बढ़ाने से तोड़ना कई गुना मुश्किल हो जाता है।'],
+      ['पासफ़्रेज़ क्या होता है?', 'कुछ रैंडम शब्दों को जोड़कर बना पासवर्ड, जैसे "River-Candle-Mango-Tiger-Rocket-Paper-Lotus-Comet7"। यह याद रखने में आसान और 8 शब्दों पर मज़बूत होता है — बशर्ते शब्द आप ख़ुद न चुनें, टूल रैंडम चुने।'],
+      ['Wi-Fi पासवर्ड कैसा रखें?', 'WPA2/WPA3 Wi-Fi के लिए 12–20 अक्षर काफ़ी हैं। मिलते-जुलते अक्षर हटाने वाला विकल्प चालू कर लें ताकि मेहमानों को टाइप करने में दिक़्क़त न हो।'],
+      ['"तोड़ने में कितना समय" कैसे निकलता है?', 'अंदाज़ा है कि हमलावर हर सेकंड 10 अरब अंदाज़े लगा सकता है (चोरी हुए पासवर्ड-डेटाबेस पर तेज़ कंप्यूटर)। असल ख़तरा तब ज़्यादा है जब पासवर्ड आम हो या कहीं और लीक हुआ हो — इसलिए हर जगह अलग पासवर्ड रखें।']],
+    moreH: 'और भी काम के', privacy: 'पासवर्ड आपके फ़ोन में ही बनता है' },
+  en: { brandSub: 'Free tools', title: '🔐 Password Generator — Make a Strong Password', sub: 'Random, strong passwords for email, bank, Wi-Fi or any app, an easy-to-remember passphrase or a PIN — in one tap. The password is made on your phone.', trust: '🔒 Nothing is sent anywhere, nothing is saved',
+    mPw: 'Password', mPhrase: 'Memorable (passphrase)', mPin: 'PIN', copy: 'Copy', copied: '✓ Copied', again: '🔄 New one', len: 'Length', up: 'Capital letters (A–Z)', lo: 'Small letters (a–z)', dg: 'Numbers (0–9)', sy: 'Symbols (!@#$…)', sim: 'Leave out look-alikes (O 0, l 1 I)',
+    words: 'Words', cap: 'Capital first letter', num: 'A number at the end', sep: 'Between words', pinLen: 'Digits', pinNote: 'Don’t use 1234, 0000, your birth date or mobile digits in a PIN. This tool skips such easy PINs for you.', fiveH: '5 more options',
+    s: ['Very weak', 'Weak', 'Okay', 'Strong', 'Very strong'], bits: '{b} bits', crack: 'Rough time to crack: {t}', tUnits: ['seconds', 'minutes', 'hours', 'days', 'years', 'thousands of years', 'over a million years'],
+    checkH: 'Check your password', checkNote: 'Type it — the check runs in your browser; the password goes nowhere and is not saved.', show: 'Show password',
+    hShort: 'Fewer than 12 characters — use at least 12.', hMix: 'Mix capitals, small letters, numbers and symbols.', hCommon: 'This is a very common password — attackers try these first.', hSeq: 'Avoid runs like 123, abc or qwerty.', hRepeat: 'Don’t repeat the same character over and over.', hYear: 'Years and birth dates are easy to guess.', hGood: 'Great! Just don’t reuse it on another site.',
+    tipsH: '6 rules to stay safe', tips: ['Use a different password for every site and app — if one leaks, the rest stay safe.', 'Turn on two-step verification (OTP / authenticator app) wherever you can.', 'Never tell anyone a password, OTP or UPI PIN — banks and companies never ask on the phone.', 'You never need your UPI PIN to receive money — it is only for sending.', 'Save passwords in a password manager (Google Password Manager, iCloud Keychain or a trusted app), not on open paper.', 'Keep your email password the strongest — every "forgot password" link goes there.'],
+    faqH: 'Frequently asked questions', faq: [
+      ['Is this password safe? Is it saved anywhere?', 'It is made on your phone by the browser’s cryptographic random generator (crypto.getRandomValues). It never goes to a server and is not saved. Close the page and it is gone.'],
+      ['How long should a strong password be?', 'At least 12 characters, and 16 or more for bank and email. Length matters most — each extra character makes cracking many times harder.'],
+      ['What is a passphrase?', 'A password made of a few random words, like "River-Candle-Mango-Tiger-Rocket-Paper-Lotus-Comet7". It is easy to remember and strong at 8 words — as long as the tool, not you, picks the words.'],
+      ['What should my Wi-Fi password be like?', 'For WPA2/WPA3 Wi-Fi, 12–20 characters is plenty. Turn on "leave out look-alikes" so guests can type it easily.'],
+      ['How is "time to crack" worked out?', 'It assumes an attacker can try 10 billion guesses a second (a fast computer against a stolen password database). The bigger danger is a common or already-leaked password — so use a different one everywhere.']],
+    moreH: 'More useful tools', privacy: 'Passwords are made on your phone' },
+  hinglish: { brandSub: 'Free tools', title: '🔐 Password Generator — Mazboot Password Banao', sub: 'Email, bank, Wi-Fi ya kisi bhi app ke liye random aur mazboot password, yaad rakhne layak passphrase ya PIN — ek tap mein. Password aapke phone mein hi banta hai.', trust: '🔒 Kuch bhi kahin nahi bheja jaata, kuch save nahi hota',
+    mPw: 'Password', mPhrase: 'Yaad rakhne layak (passphrase)', mPin: 'PIN', copy: 'Copy', copied: '✓ Copy hua', again: '🔄 Naya banao', len: 'Lambai', up: 'Bade akshar (A–Z)', lo: 'Chhote akshar (a–z)', dg: 'Number (0–9)', sy: 'Symbol (!@#$…)', sim: 'Milte-julte akshar hatao (O 0, l 1 I)',
+    words: 'Shabd', cap: 'Har shabd ka pehla akshar bada', num: 'Aakhir mein ek number', sep: 'Shabdon ke beech', pinLen: 'Kitne ank', pinNote: 'PIN mein 1234, 0000, janm-tithi ya mobile number ke ank na rakhein. Ye tool aise aasaan PIN apne aap hata deta hai.', fiveH: 'Aur 5 vikalp',
+    s: ['Bahut kamzor', 'Kamzor', 'Theek-thaak', 'Mazboot', 'Bahut mazboot'], bits: '{b} bit', crack: 'Andaazan todne mein: {t}', tUnits: ['second', 'minute', 'ghante', 'din', 'saal', 'hazaaron saal', 'lakhon saal se zyada'],
+    checkH: 'Apna password check karo', checkNote: 'Type karo — check aapke browser mein hi hota hai, password kahin nahi jaata aur save bhi nahi hota.', show: 'Password dikhao',
+    hShort: '12 se kam akshar hain — kam se kam 12 rakho.', hMix: 'Bade-chhote akshar, number aur symbol milao.', hCommon: 'Ye bahut aam password hai — hacker sabse pehle inhi ko try karte hain.', hSeq: '123, abc, qwerty jaisi lagataar cheezein na rakho.', hRepeat: 'Ek hi akshar baar-baar na dohrao.', hYear: 'Saal ya janm-tithi jaise number aasaani se andaaze mein aa jaate hain.', hGood: 'Badhiya! Bas ise kisi aur site par dobara use na karo.',
+    tipsH: 'Surakshit rehne ke 6 niyam', tips: ['Har site aur app ka alag password rakho — ek leak hua to baaki bache rahein.', 'Jahan ho sake, two-step verification (OTP / authenticator app) on karo.', 'Password, OTP ya UPI PIN kabhi kisi ko na batao — bank ya company kabhi phone par nahi maangti.', 'Paise lene ke liye UPI PIN daalna kabhi zaroori nahi — PIN sirf paise bhejne mein lagta hai.', 'Password manager (Google Password Manager, iCloud Keychain ya bharosemand app) mein save karo, kaagaz par khula na likho.', 'Email ka password sabse mazboot rakho — baaki sab accounts ka "password bhool gaye" usi par aata hai.'],
+    faqH: 'Aksar poochhe jaane wale sawaal', faq: [
+      ['Kya ye password safe hai? Kahin save to nahi hota?', 'Password aapke browser ke cryptographic random generator (crypto.getRandomValues) se phone mein hi banta hai. Na server par jaata hai, na kahin save hota hai. Page band karte hi gayab.'],
+      ['Mazboot password kitna lamba hona chahiye?', 'Kam se kam 12 akshar, aur bank-email ke liye 16 ya zyada. Lambai sabse zyada fark daalti hai — har ek akshar badhane se todna kai guna mushkil ho jaata hai.'],
+      ['Passphrase kya hota hai?', 'Kuch random shabdon ko jodkar bana password, jaise "River-Candle-Mango-Tiger-Rocket-Paper-Lotus-Comet7". Ye yaad rakhne mein aasaan aur 8 shabdon par mazboot hota hai — bas shabd aap khud na chunein, tool random chune.'],
+      ['Wi-Fi password kaisa rakhein?', 'WPA2/WPA3 Wi-Fi ke liye 12–20 akshar kaafi hain. Milte-julte akshar hatane wala option on kar lo taaki mehmaanon ko type karne mein dikkat na ho.'],
+      ['"Todne mein kitna samay" kaise nikalta hai?', 'Andaaza hai ki hacker har second 10 arab andaaze laga sakta hai (chori hue password-database par tez computer). Asli khatra tab zyada hai jab password aam ho ya kahin aur leak hua ho — isliye har jagah alag password rakho.']],
+    moreH: 'Aur bhi kaam ke', privacy: 'Password aapke phone mein hi banta hai' },
+  bn: { brandSub: 'ফ্রি টুলস', title: '🔐 পাসওয়ার্ড জেনারেটর — শক্ত পাসওয়ার্ড বানান', sub: 'ইমেল, ব্যাংক, Wi-Fi বা যেকোনো অ্যাপের জন্য র‍্যান্ডম ও শক্ত পাসওয়ার্ড, মনে রাখার মতো পাসফ্রেজ বা PIN — এক ট্যাপে। পাসওয়ার্ড আপনার ফোনেই তৈরি হয়।', trust: '🔒 কিছুই কোথাও পাঠানো হয় না, কিছুই সেভ হয় না',
+    mPw: 'পাসওয়ার্ড', mPhrase: 'মনে রাখার মতো (পাসফ্রেজ)', mPin: 'PIN', copy: 'কপি', copied: '✓ কপি হয়েছে', again: '🔄 নতুন', len: 'দৈর্ঘ্য', up: 'বড় অক্ষর (A–Z)', lo: 'ছোট অক্ষর (a–z)', dg: 'সংখ্যা (0–9)', sy: 'চিহ্ন (!@#$…)', sim: 'একই রকম দেখতে অক্ষর বাদ (O 0, l 1 I)',
+    words: 'শব্দ', cap: 'প্রতি শব্দের প্রথম অক্ষর বড়', num: 'শেষে একটা সংখ্যা', sep: 'শব্দের মাঝে', pinLen: 'কত অঙ্ক', pinNote: 'PIN-এ 1234, 0000, জন্মতারিখ বা মোবাইল নম্বরের অঙ্ক রাখবেন না। এই টুল এমন সহজ PIN নিজেই বাদ দেয়।', fiveH: 'আরও 5টি বিকল্প',
+    s: ['খুব দুর্বল', 'দুর্বল', 'চলনসই', 'শক্ত', 'খুব শক্ত'], bits: '{b} বিট', crack: 'আন্দাজে ভাঙতে লাগবে: {t}', tUnits: ['সেকেন্ড', 'মিনিট', 'ঘণ্টা', 'দিন', 'বছর', 'হাজার হাজার বছর', 'লক্ষ বছরের বেশি'],
+    checkH: 'নিজের পাসওয়ার্ড যাচাই করুন', checkNote: 'টাইপ করুন — যাচাই আপনার ব্রাউজারেই হয়, পাসওয়ার্ড কোথাও যায় না, সেভও হয় না।', show: 'পাসওয়ার্ড দেখান',
+    hShort: '12-র কম অক্ষর — অন্তত 12 রাখুন।', hMix: 'বড়-ছোট অক্ষর, সংখ্যা আর চিহ্ন মেশান।', hCommon: 'এটা খুব সাধারণ পাসওয়ার্ড — হ্যাকাররা প্রথমে এগুলোই চেষ্টা করে।', hSeq: '123, abc, qwerty-র মতো পরপর জিনিস রাখবেন না।', hRepeat: 'একই অক্ষর বারবার রাখবেন না।', hYear: 'সাল বা জন্মতারিখের মতো সংখ্যা সহজে আন্দাজ করা যায়।', hGood: 'দারুণ! শুধু অন্য সাইটে আবার ব্যবহার করবেন না।',
+    tipsH: 'নিরাপদ থাকার 6টি নিয়ম', tips: ['প্রতিটি সাইট আর অ্যাপে আলাদা পাসওয়ার্ড রাখুন — একটা ফাঁস হলে বাকিগুলো বাঁচবে।', 'যেখানে পারেন টু-স্টেপ ভেরিফিকেশন (OTP / অথেনটিকেটর অ্যাপ) চালু করুন।', 'পাসওয়ার্ড, OTP বা UPI PIN কাউকে বলবেন না — ব্যাংক বা কোম্পানি কখনো ফোনে চায় না।', 'টাকা পেতে কখনো UPI PIN লাগে না — PIN শুধু টাকা পাঠাতে লাগে।', 'পাসওয়ার্ড ম্যানেজারে (Google Password Manager, iCloud Keychain বা বিশ্বস্ত অ্যাপ) সেভ করুন, খোলা কাগজে নয়।', 'ইমেলের পাসওয়ার্ড সবচেয়ে শক্ত রাখুন — বাকি সব অ্যাকাউন্টের "পাসওয়ার্ড ভুলে গেছি" সেখানেই যায়।'],
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন', faq: [
+      ['এই পাসওয়ার্ড কি নিরাপদ? কোথাও সেভ হয়?', 'পাসওয়ার্ড আপনার ব্রাউজারের ক্রিপ্টোগ্রাফিক র‍্যান্ডম জেনারেটর (crypto.getRandomValues) দিয়ে ফোনেই তৈরি হয়। সার্ভারে যায় না, কোথাও সেভ হয় না। পেজ বন্ধ করলেই উধাও।'],
+      ['শক্ত পাসওয়ার্ড কত লম্বা হওয়া উচিত?', 'অন্তত 12 অক্ষর, আর ব্যাংক-ইমেলের জন্য 16 বা তার বেশি। দৈর্ঘ্যই সবচেয়ে বড় ফারাক আনে — প্রতিটা অক্ষর বাড়ালে ভাঙা বহুগুণ কঠিন হয়।'],
+      ['পাসফ্রেজ কী?', 'কয়েকটা র‍্যান্ডম শব্দ জুড়ে তৈরি পাসওয়ার্ড, যেমন "River-Candle-Mango-Tiger-Rocket-Paper-Lotus-Comet7"। মনে রাখা সহজ আর 8টা শব্দে শক্ত — যদি শব্দ আপনি নিজে না বেছে টুল র‍্যান্ডম বাছে।'],
+      ['Wi-Fi পাসওয়ার্ড কেমন রাখব?', 'WPA2/WPA3 Wi-Fi-র জন্য 12–20 অক্ষরই যথেষ্ট। "একই রকম দেখতে অক্ষর বাদ" চালু রাখুন যাতে অতিথিরা সহজে টাইপ করতে পারেন।'],
+      ['"ভাঙতে কত সময়" কীভাবে হিসাব হয়?', 'ধরে নেওয়া হয় হ্যাকার প্রতি সেকেন্ডে 1000 কোটি আন্দাজ করতে পারে (চুরি যাওয়া পাসওয়ার্ড-ডেটাবেসে দ্রুত কম্পিউটার)। আসল বিপদ সাধারণ বা আগে ফাঁস হওয়া পাসওয়ার্ডে — তাই সব জায়গায় আলাদা পাসওয়ার্ড রাখুন।']],
+    moreH: 'আরও কাজের টুলস', privacy: 'পাসওয়ার্ড আপনার ফোনেই তৈরি হয়' },
+};
+
+// 256 short, common English words for passphrases (8 bits each; the default 8 words ≈ 64 bits + a digit)
+const WORDS = ('apple arrow badge baker banjo basket beach berry bison blade blank bloom board boat bonus brave bread brick bridge brush bucket cabin cable camel candle canoe canvas carbon carpet castle cedar chair chalk cherry chess cider cliff cloud clover cobra coffee comet coral cotton crane crown cubic daisy delta denim desert diary dinner dolphin donkey dragon dream drum eagle earth echo elbow ember engine fabric falcon feather fence fiber field flame flute forest fossil fox frost garden garlic giant ginger glove gold grape gravel guitar hammer harbor hazel helmet honey horse island ivory jacket jasmine jelly jungle kettle kingdom kite koala ladder lagoon lamp lantern lemon lily linen lion lizard lobster magnet mango maple marble meadow melon metal mirror monkey moon mosaic mountain mule needle nest noodle ocean olive onion orbit otter owl paddle palace panda paper parrot pebble pencil pepper piano pillow pilot planet plum pocket pony potato prism pumpkin puzzle quartz quill rabbit radar radio rain raven reef ribbon river robin rocket rose ruby saddle salmon sand satin saucer scarf shadow shell silver sketch sled snow socket spark spice spider spoon spring squash stamp star stone storm sugar summit sunset swan table tablet tiger timber toast tomato torch tower tractor tulip tunnel turtle umbrella valley velvet violin volcano wagon walnut water whale wheat willow window winter wizard wolf wool yacht yarn zebra zipper acorn anchor atlas bamboo beacon bell blossom breeze bubble cactus canyon cereal circus copper cricket crystal cupcake dune engine2 fern forge galaxy glacier harvest igloo jewel lemur meteor nectar oasis orchid parade pearl'.split(' ')).filter((w) => /^[a-z]+$/.test(w)).slice(0, 256);
+const SETS = { up: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', lo: 'abcdefghijklmnopqrstuvwxyz', dg: '0123456789', sy: '!@#$%^&*()-_=+[]{};:,.?/' };
+const SIMILAR = /[O0oIl1|`'"]/g;
+const COMMON = ['123456', '123456789', '12345678', 'password', 'qwerty', '12345', '1234567', '111111', '123123', 'abc123', 'password1', '1234567890', '000000', 'iloveyou', 'admin', 'welcome', '654321', 'india123', 'qwerty123', '1q2w3e4r', 'sunshine', 'princess', 'dragon', 'monkey', 'football', 'letmein', 'india@123', 'Password@123', 'krishna', 'sairam', 'omsairam', 'jaishreeram'];
+
+// unbiased random integer in [0, n) using rejection sampling
+const rnd = (n) => { const lim = Math.floor(0x100000000 / n) * n, a = new Uint32Array(1); for (;;) { crypto.getRandomValues(a); if (a[0] < lim) return a[0] % n; } };
+const pick = (s) => s[rnd(s.length)];
+const shuffle = (arr) => { for (let i = arr.length - 1; i > 0; i -= 1) { const j = rnd(i + 1); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
+function makePassword(len, opt) {
+  const sets = Object.keys(SETS).filter((k) => opt[k]).map((k) => (opt.sim ? SETS[k].replace(SIMILAR, '') : SETS[k]));
+  if (!sets.length) return { pw: '', bits: 0 };
+  const all = sets.join('');
+  // one from every chosen set, then the rest from all, then shuffle
+  const chars = sets.map(pick); while (chars.length < len) chars.push(pick(all));
+  return { pw: shuffle(chars).join(''), bits: len * Math.log2(all.length) };
+}
+function makePhrase(n, opt) {
+  const w = []; for (let i = 0; i < n; i += 1) { const x = pick(WORDS); w.push(opt.cap ? x[0].toUpperCase() + x.slice(1) : x); }
+  let pw = w.join(opt.sep), bits = n * Math.log2(WORDS.length);
+  if (opt.num) { pw += String(rnd(10)); bits += Math.log2(10); }
+  return { pw, bits };
+}
+const weakPin = (p) => /^(\d)\1+$/.test(p) || '01234567890'.includes(p) || '98765432109'.includes(p) || /^(19|20)\d\d$/.test(p) || /^(\d\d)\1+$/.test(p);
+function makePin(n) { let p; do { p = Array.from({ length: n }, () => rnd(10)).join(''); } while (weakPin(p)); return { pw: p, bits: n * Math.log2(10) }; }
+
+// strength of a typed password: rough entropy from the character pool, cut for common patterns
+function estimate(p) {
+  if (!p) return { bits: 0, hints: [] };
+  let pool = 0; if (/[a-z]/.test(p)) pool += 26; if (/[A-Z]/.test(p)) pool += 26; if (/\d/.test(p)) pool += 10; if (/[^A-Za-z0-9]/.test(p)) pool += 33;
+  let bits = p.length * Math.log2(Math.max(pool, 1)); const hints = [];
+  const low = p.toLowerCase();
+  if (COMMON.some((c) => low === c.toLowerCase())) { bits = Math.min(bits, 5); hints.push('hCommon'); }
+  if (/(012|123|234|345|456|567|678|789|987|876|765|654|543|432|321|abc|bcd|cde|xyz|qwe|wer|asd|zxc)/i.test(p)) { bits -= 12; hints.push('hSeq'); }
+  if (/(.)\1\1/.test(p)) { bits -= 8; hints.push('hRepeat'); }
+  if (/(19[5-9]\d|20[0-3]\d)/.test(p)) { bits -= 6; hints.push('hYear'); }
+  if (p.length < 12) hints.push('hShort');
+  if (pool < 50) hints.push('hMix');
+  return { bits: Math.max(0, bits), hints };
+}
+const level = (bits) => (bits < 28 ? 0 : bits < 40 ? 1 : bits < 60 ? 2 : bits < 80 ? 3 : 4);
+function crackTime(bits) { // 1e10 guesses a second, average half the space
+  const s = Math.pow(2, bits) / 2 / 1e10;
+  if (s < 60) return [Math.max(1, Math.round(s)), 0];
+  if (s < 3600) return [Math.round(s / 60), 1];
+  if (s < 86400) return [Math.round(s / 3600), 2];
+  if (s < 31557600) return [Math.round(s / 86400), 3];
+  const y = s / 31557600;
+  if (y < 1000) return [Math.round(y), 4];
+  if (y < 1e6) return [null, 5];
+  return [null, 6];
+}
+
+// ---------- UI ----------
+const $ = (id) => document.getElementById(id);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private */ } } };
+const LANGS = ['hi', 'en', 'hinglish', 'bn'];
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const n = (navigator.language || 'hi').toLowerCase(); return n.startsWith('bn') ? 'bn' : n.startsWith('en') ? 'en' : 'hi'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('pg-lang')) ? store.get('pg-lang') : deviceLang();
+let mode = ['pw', 'phrase', 'pin'].includes(params.get('m')) ? params.get('m') : 'pw';
+const t = (k) => (I18N[lang] || I18N.hi)[k];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+const COLORS = ['var(--bad)', 'var(--bad)', 'var(--mid)', 'var(--good)', 'var(--good)'];
+const showStrength = (bits, bar, str) => {
+  const lv = level(bits), [n, u] = crackTime(bits);
+  $(bar).style.width = `${Math.min(100, (bits / 100) * 100)}%`; $(bar).style.background = COLORS[lv];
+  $(str).textContent = `${t('s')[lv]} · ${fill(t('bits'), { b: Math.round(bits) })} · ${fill(t('crack'), { t: `${n != null ? `${n.toLocaleString('en-IN')} ` : ''}${t('tUnits')[u]}` })}`;
+  $(str).style.color = COLORS[lv];
+};
+const gen = () => {
+  if (mode === 'pw') { const o = { up: $('up').checked, lo: $('lo').checked, dg: $('dg').checked, sy: $('sy').checked, sim: $('sim').checked }; return makePassword(+$('len').value, o); }
+  if (mode === 'phrase') return makePhrase(+$('words').value, { cap: $('cap').checked, num: $('num').checked, sep: $('sepSel').value });
+  return makePin(+$('pinLen').value);
+};
+const run = () => {
+  if (mode === 'pw' && !['up', 'lo', 'dg', 'sy'].some((k) => $(k).checked)) $('lo').checked = true;
+  $('lenV').textContent = $('len').value; $('wordsV').textContent = $('words').value;
+  const g = gen(); $('out').textContent = g.pw;
+  // a PIN is guarded by the bank's/phone's try limit, so "time to crack" would mislead — no meter for PINs
+  if (mode === 'pin') { $('bar').style.width = '0'; $('str').textContent = ''; } else showStrength(g.bits, 'bar', 'str');
+  $('list').innerHTML = Array.from({ length: 5 }, () => gen().pw).map((p) => `<li><code>${esc(p)}</code><button type="button" data-cp="${esc(p)}">${esc(t('copy'))}</button></li>`).join('');
+  $('copy').textContent = t('copy');
+};
+const copyText = async (txt, btn) => {
+  try { await navigator.clipboard.writeText(txt); } catch (e) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e2) { /* ignore */ } ta.remove(); }
+  const old = btn.textContent; btn.textContent = t('copied'); setTimeout(() => { btn.textContent = old; }, 1500);
+};
+const setMode = (m) => {
+  mode = m; document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+  $('oPw').classList.toggle('hidden', m !== 'pw'); $('oPhrase').classList.toggle('hidden', m !== 'phrase'); $('oPin').classList.toggle('hidden', m !== 'pin');
+  run();
+};
+$('tabs').addEventListener('click', (e) => { if (e.target.dataset.m) setMode(e.target.dataset.m); });
+['len', 'words'].forEach((id) => $(id).addEventListener('input', run));
+['up', 'lo', 'dg', 'sy', 'sim', 'cap', 'num', 'sepSel', 'pinLen'].forEach((id) => $(id).addEventListener('change', run));
+$('again').addEventListener('click', run);
+$('copy').addEventListener('click', () => copyText($('out').textContent, $('copy')));
+$('list').addEventListener('click', (e) => { if (e.target.dataset.cp != null) copyText(e.target.dataset.cp, e.target); });
+const check = () => {
+  const p = $('chkIn').value, r = estimate(p);
+  if (!p) { $('bar2').style.width = '0'; $('str2').textContent = ''; $('hints').innerHTML = ''; return; }
+  showStrength(r.bits, 'bar2', 'str2');
+  const hs = r.hints.length ? r.hints : (level(r.bits) >= 3 ? ['hGood'] : []);
+  $('hints').innerHTML = hs.map((h) => `<li>${esc(t(h))}</li>`).join('');
+};
+$('chkIn').addEventListener('input', check);
+$('show').addEventListener('change', () => { $('chkIn').type = $('show').checked ? 'text' : 'password'; });
+
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'hi-Latn' : lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('langSel').value = lang;
+  $('tips').innerHTML = t('tips').map((x) => `<li>${esc(x)}</li>`).join('');
+  $('faq').innerHTML = t('faq').map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  $('faq-ld').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  const P = lang === 'hi' ? '' : `/${lang}`;
+  const more = [[`/tools/qr-maker/?lang=${lang}`, '📱 QR code (Wi-Fi)'], [`/tools/unit-converter/?lang=${lang}`, '📏 Unit converter'], [`/tools/word-counter/?lang=${lang}`, '🔢 Word counter'], [`/tools/gst-invoice/?lang=${lang}`, '🧾 GST bill'], [`${P}/full-form/otp/`, 'OTP full form'], [`${P}/sarkari-guide/`, '🏛️ Sarkari guide']];
+  $('more').innerHTML = more.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('');
+  setMode(mode); check();
+};
+$('langSel').addEventListener('change', () => { lang = $('langSel').value; store.set('pg-lang', lang); applyLang(); });
+applyLang();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ---------- self-test: ?selftest ----------
+if (params.has('selftest')) {
+  const out = [], ok = (name, cond, info) => out.push([name, !!cond, info]);
+  ok('256 words, unique', WORDS.length === 256 && new Set(WORDS).size === 256, WORDS.length);
+  const p1 = makePassword(16, { up: 1, lo: 1, dg: 1, sy: 1 });
+  ok('length 16', p1.pw.length === 16, p1.pw);
+  ok('has every set', /[A-Z]/.test(p1.pw) && /[a-z]/.test(p1.pw) && /\d/.test(p1.pw) && /[^A-Za-z0-9]/.test(p1.pw), p1.pw);
+  ok('bits 16 × log2(86)', Math.abs(p1.bits - 16 * Math.log2(86)) < 1e-9, p1.bits);
+  let simOk = true; for (let i = 0; i < 200; i += 1) if (/[O0oIl1|]/.test(makePassword(32, { up: 1, lo: 1, dg: 1, sy: 1, sim: 1 }).pw)) simOk = false;
+  ok('no look-alikes', simOk);
+  ok('digits only', /^\d{12}$/.test(makePassword(12, { dg: 1 }).pw));
+  const ph = makePhrase(6, { cap: true, num: true, sep: '-' });
+  ok('phrase 6 words + digit', /^([A-Z][a-z]+-){5}[A-Z][a-z]+\d$/.test(ph.pw), ph.pw);
+  ok('pin 6, not weak', (() => { for (let i = 0; i < 300; i += 1) { const p = makePin(6).pw; if (p.length !== 6 || weakPin(p)) return false; } return true; })());
+  ok('weak pins caught', ['1234', '0000', '123456', '1990', '121212', '987654'].every(weakPin));
+  // rnd is unbiased-ish: 60k draws of 0..5 within 3% of 10k each
+  const c = [0, 0, 0, 0, 0, 0]; for (let i = 0; i < 60000; i += 1) c[rnd(6)] += 1;
+  ok('rnd uniform', c.every((x) => Math.abs(x - 10000) < 300), c);
+  ok('common is weak', level(estimate('password').bits) === 0 && estimate('India@123').hints.includes('hSeq'));
+  ok('strong check', level(estimate('vK7#pQ2!mZ9@rT4$').bits) >= 3);
+  ok('crack time units', crackTime(20)[1] === 0 && crackTime(100)[1] === 6);
+  const pass = out.filter((r) => r[1]).length;
+  document.title = `selftest ${pass}/${out.length}`;
+  const pre = $('selftest'); pre.classList.remove('hidden');
+  pre.textContent = `selftest ${pass}/${out.length}\n` + out.filter((r) => !r[1]).map((r) => `FAIL ${r[0]}: ${JSON.stringify(r[2])}`).join('\n');
+}
+</script>
+</body>
+</html>

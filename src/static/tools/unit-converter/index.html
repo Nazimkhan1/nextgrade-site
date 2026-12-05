@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit Converter — फ़ीट-इंच से cm, वज़न, तापमान | NextGrade</title>
+<meta name="description" content="फ़्री यूनिट कन्वर्टर: फ़ीट-इंच से cm, kg से पाउंड, तोला-सेर, °C से °F, गज़-एकड़, लीटर-गैलन, km/h, MB-GB और समय। एक नंबर डालें, सारी इकाइयाँ एक साथ।">
+<meta name="theme-color" content="#0b7285">
+<link rel="canonical" href="https://nextgrade.in/tools/unit-converter/">
+<meta property="og:title" content="Unit Converter — लंबाई, हाइट, वज़न, तापमान, एरिया | NextGrade">
+<meta property="og:description" content="फ़ीट-इंच से cm, kg से पाउंड, तोला-सेर, °C से °F, गज़-एकड़, MB-GB — एक नंबर डालें, सारी इकाइयाँ एक साथ।">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #eef6f7; --card: #fff; --ink: #0f2a30; --muted: #4c6a70; --brand: #0b7285; --line: #cde3e6; --soft: #f5fbfc; --hl: #e3fafc; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input { font: inherit; }
+.langsel, .inp { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); min-width: 0; }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: clamp(24px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.lead { color: var(--muted); margin: 0 0 10px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
+.card h2 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: 21px; margin: 0 0 8px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tabs button { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 7px 12px; font-weight: 700; font-size: 14px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.conv { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: end; }
+.conv label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.conv .inp { width: 100%; }
+.big { font-size: 22px; font-weight: 800; }
+.fld { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); } .fld .inp { width: 100%; }
+.swap { border: 1px solid var(--line); background: var(--soft); border-radius: 12px; padding: 10px 12px; cursor: pointer; font-size: 18px; align-self: end; }
+.out { margin-top: 12px; background: var(--hl); border-radius: 12px; padding: 12px 14px; font-size: 20px; font-weight: 800; word-break: break-word; }
+.out small { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+.hgt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chips button, .more a { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 11px; font-weight: 600; font-size: 13px; cursor: pointer; text-decoration: none; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+td { padding: 7px 4px; border-bottom: 1px solid var(--line); } td:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+tr.on td { background: var(--hl); }
+@media (max-width: 560px) { .conv { grid-template-columns: 1fr; } .swap { justify-self: center; transform: rotate(90deg); } }
+details { border-top: 1px solid var(--line); padding: 10px 0; } details:first-of-type { border-top: 0; }
+summary { font-weight: 700; cursor: pointer; }
+ul.facts { padding-left: 20px; margin: 4px 0; } ul.facts li { margin: 3px 0; }
+.note { font-size: 14px; color: var(--muted); }
+.hidden { display: none !important; }
+.more { display: flex; flex-wrap: wrap; gap: 8px; }
+footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px 0 40px; } footer a { color: var(--muted); }
+#selftest { white-space: pre-wrap; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; font-size: 12px; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0c1a1d; --card: #12262a; --ink: #dff2f4; --muted: #94b4b9; --line: #23444a; --soft: #0f2124; --hl: #163a40; } .langsel, .inp, .tabs button, .chips button, .more a { background: #12262a; color: var(--ink); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://nextgrade.in/">NextGrade<small data-t="brandSub"></small></a>
+    <select class="langsel" id="langSel" aria-label="Language"><option value="hi">हिंदी</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="bn">বাংলা</option></select>
+  </header>
+  <h1 data-t="title"></h1>
+  <p class="lead" data-t="sub"></p>
+  <pre id="selftest" class="hidden"></pre>
+
+  <section class="card">
+    <div class="tabs" id="tabs" role="group"></div>
+    <div id="normal">
+      <label class="fld" style="margin-bottom:10px"><span data-t="value"></span><input class="inp big" id="val" inputmode="decimal" value="1" autocomplete="off"></label>
+      <div class="conv">
+        <label><span data-t="from"></span><select class="inp" id="from"></select></label>
+        <button type="button" class="swap" id="swap" aria-label="swap">⇄</button>
+        <label><span data-t="to"></span><select class="inp" id="to"></select></label>
+      </div>
+    </div>
+    <div id="height" class="hidden">
+      <div class="hgt">
+        <label class="fld"><span data-t="feet"></span><input class="inp big" id="ft" inputmode="numeric" value="5"></label>
+        <label class="fld"><span data-t="inch"></span><input class="inp big" id="in" inputmode="decimal" value="6"></label>
+      </div>
+      <label class="fld" style="margin-top:10px"><span data-t="orCm"></span><input class="inp big" id="cm" inputmode="decimal"></label>
+    </div>
+    <div class="out" id="out" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="card"><h2 id="allH"></h2><table id="all"></table><p class="note" id="catNote"></p></section>
+  <section class="card"><h2 data-t="factsH"></h2><ul class="facts" id="facts"></ul></section>
+  <section class="card"><h2 data-t="faqH"></h2><div id="faq"></div></section>
+  <section class="card"><h2 data-t="moreH"></h2><div class="more" id="more"></div></section>
+  <footer>© 2026 NextGrade · <span data-t="privacy"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a></footer>
+</div>
+<script type="application/ld+json" id="faq-ld">{}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Unit Converter — NextGrade","url":"https://nextgrade.in/tools/unit-converter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script>
+// Factors convert one unit to the category's base unit (m, g, m², L, m/s, byte, s). Temperature is special.
+// tola = 180 grains = 11.6638038 g; seer = 80 tola; maund = 40 seer (same values as /desi-naap/). gaj = 1 yard.
+const L4 = (hi, en, hinglish, bn) => ({ hi, en, hinglish, bn });
+const CATS = {
+  length: { name: L4('लंबाई', 'Length', 'Lambai', 'দৈর্ঘ্য'), base: 'm', def: ['ft', 'm'], units: [
+    ['mm', 0.001, L4('मिलीमीटर (mm)', 'Millimetre (mm)', 'Millimetre (mm)', 'মিলিমিটার (mm)')],
+    ['cm', 0.01, L4('सेंटीमीटर (cm)', 'Centimetre (cm)', 'Centimetre (cm)', 'সেন্টিমিটার (cm)')],
+    ['m', 1, L4('मीटर (m)', 'Metre (m)', 'Metre (m)', 'মিটার (m)')],
+    ['km', 1000, L4('किलोमीटर (km)', 'Kilometre (km)', 'Kilometre (km)', 'কিলোমিটার (km)')],
+    ['in', 0.0254, L4('इंच (in)', 'Inch (in)', 'Inch (in)', 'ইঞ্চি (in)')],
+    ['ft', 0.3048, L4('फ़ीट (ft)', 'Foot (ft)', 'Feet (ft)', 'ফুট (ft)')],
+    ['yd', 0.9144, L4('गज़ / यार्ड (yd)', 'Yard / gaj (yd)', 'Gaj / yard (yd)', 'গজ / ইয়ার্ড (yd)')],
+    ['mi', 1609.344, L4('मील (mile)', 'Mile (mi)', 'Mile', 'মাইল (mile)')],
+  ] },
+  height: { name: L4('हाइट (फ़ीट-इंच)', 'Height (feet-inch)', 'Height (feet-inch)', 'উচ্চতা (ফুট-ইঞ্চি)'), special: true },
+  weight: { name: L4('वज़न', 'Weight', 'Wazan', 'ওজন'), base: 'g', def: ['kg', 'lb'], units: [
+    ['mg', 0.001, L4('मिलीग्राम (mg)', 'Milligram (mg)', 'Milligram (mg)', 'মিলিগ্রাম (mg)')],
+    ['g', 1, L4('ग्राम (g)', 'Gram (g)', 'Gram (g)', 'গ্রাম (g)')],
+    ['kg', 1000, L4('किलो (kg)', 'Kilogram (kg)', 'Kilo (kg)', 'কিলো (kg)')],
+    ['quintal', 100000, L4('क्विंटल (100 kg)', 'Quintal (100 kg)', 'Quintal (100 kg)', 'কুইন্টাল (100 kg)')],
+    ['t', 1000000, L4('टन (1000 kg)', 'Tonne (1000 kg)', 'Ton (1000 kg)', 'টন (1000 kg)')],
+    ['oz', 28.349523125, L4('औंस (oz)', 'Ounce (oz)', 'Ounce (oz)', 'আউন্স (oz)')],
+    ['lb', 453.59237, L4('पाउंड (lb)', 'Pound (lb)', 'Pound (lb)', 'পাউন্ড (lb)')],
+    ['tola', 11.6638038, L4('तोला', 'Tola', 'Tola', 'তোলা / ভরি')],
+    ['seer', 933.104304, L4('सेर (80 तोला)', 'Seer (80 tola)', 'Ser (80 tola)', 'সের (80 তোলা)')],
+    ['maund', 37324.17216, L4('मन (40 सेर)', 'Maund (40 seer)', 'Man (40 ser)', 'মণ (40 সের)')],
+  ] },
+  temp: { name: L4('तापमान', 'Temperature', 'Taapmaan', 'তাপমাত্রা'), def: ['f', 'c'], units: [
+    ['c', 0, L4('सेल्सियस (°C)', 'Celsius (°C)', 'Celsius (°C)', 'সেলসিয়াস (°C)')],
+    ['f', 0, L4('फ़ारेनहाइट (°F)', 'Fahrenheit (°F)', 'Fahrenheit (°F)', 'ফারেনহাইট (°F)')],
+    ['k', 0, L4('केल्विन (K)', 'Kelvin (K)', 'Kelvin (K)', 'কেলভিন (K)')],
+  ] },
+  area: { name: L4('क्षेत्रफल', 'Area', 'Area', 'ক্ষেত্রফল'), base: 'm²', def: ['yd2', 'ft2'], units: [
+    ['cm2', 0.0001, L4('वर्ग सेंटीमीटर', 'Square centimetre', 'Square cm', 'বর্গ সেন্টিমিটার')],
+    ['m2', 1, L4('वर्ग मीटर (sq m)', 'Square metre (sq m)', 'Square metre (sq m)', 'বর্গ মিটার (sq m)')],
+    ['ft2', 0.09290304, L4('वर्ग फ़ीट (sq ft)', 'Square foot (sq ft)', 'Square feet (sq ft)', 'বর্গ ফুট (sq ft)')],
+    ['yd2', 0.83612736, L4('वर्ग गज़ (sq yd)', 'Square yard / gaj (sq yd)', 'Square gaj (sq yd)', 'বর্গ গজ (sq yd)')],
+    ['in2', 0.00064516, L4('वर्ग इंच', 'Square inch', 'Square inch', 'বর্গ ইঞ্চি')],
+    ['acre', 4046.8564224, L4('एकड़', 'Acre', 'Acre', 'একর')],
+    ['ha', 10000, L4('हेक्टेयर', 'Hectare', 'Hectare', 'হেক্টর')],
+    ['km2', 1000000, L4('वर्ग किलोमीटर', 'Square kilometre', 'Square km', 'বর্গ কিলোমিটার')],
+  ] },
+  volume: { name: L4('आयतन / लीटर', 'Volume', 'Volume / litre', 'আয়তন'), base: 'L', def: ['l', 'ml'], units: [
+    ['ml', 0.001, L4('मिलीलीटर (ml)', 'Millilitre (ml)', 'Millilitre (ml)', 'মিলিলিটার (ml)')],
+    ['l', 1, L4('लीटर (L)', 'Litre (L)', 'Litre (L)', 'লিটার (L)')],
+    ['m3', 1000, L4('घन मीटर (m³)', 'Cubic metre (m³)', 'Cubic metre (m³)', 'ঘন মিটার (m³)')],
+    ['ft3', 28.316846592, L4('घन फ़ीट (cu ft)', 'Cubic foot (cu ft)', 'Cubic feet (cu ft)', 'ঘন ফুট (cu ft)')],
+    ['galus', 3.785411784, L4('गैलन (अमेरिकी)', 'Gallon (US)', 'Gallon (US)', 'গ্যালন (US)')],
+    ['galuk', 4.54609, L4('गैलन (ब्रिटिश)', 'Gallon (UK)', 'Gallon (UK)', 'গ্যালন (UK)')],
+    ['cup', 0.2365882365, L4('कप (US)', 'Cup (US)', 'Cup (US)', 'কাপ (US)')],
+    ['floz', 0.0295735295625, L4('फ़्लुइड औंस (US)', 'Fluid ounce (US)', 'Fluid ounce (US)', 'ফ্লুইড আউন্স (US)')],
+  ] },
+  speed: { name: L4('स्पीड', 'Speed', 'Speed', 'গতি'), base: 'm/s', def: ['kmh', 'mph'], units: [
+    ['kmh', 1 / 3.6, L4('किमी/घंटा (km/h)', 'km per hour (km/h)', 'km/h', 'কিমি/ঘণ্টা (km/h)')],
+    ['ms', 1, L4('मीटर/सेकंड (m/s)', 'Metre per second (m/s)', 'm/s', 'মিটার/সেকেন্ড (m/s)')],
+    ['mph', 0.44704, L4('मील/घंटा (mph)', 'Miles per hour (mph)', 'mph', 'মাইল/ঘণ্টা (mph)')],
+    ['knot', 1852 / 3600, L4('नॉट', 'Knot', 'Knot', 'নট')],
+  ] },
+  data: { name: L4('डेटा (MB-GB)', 'Data (MB-GB)', 'Data (MB-GB)', 'ডেটা (MB-GB)'), base: 'byte', def: ['gb', 'mb'], units: [
+    ['bit', 0.125, L4('बिट', 'Bit', 'Bit', 'বিট')],
+    ['b', 1, L4('बाइट (B)', 'Byte (B)', 'Byte (B)', 'বাইট (B)')],
+    ['kb', 1024, L4('किलोबाइट (KB)', 'Kilobyte (KB)', 'KB', 'কিলোবাইট (KB)')],
+    ['mb', 1048576, L4('मेगाबाइट (MB)', 'Megabyte (MB)', 'MB', 'মেগাবাইট (MB)')],
+    ['gb', 1073741824, L4('गीगाबाइट (GB)', 'Gigabyte (GB)', 'GB', 'গিগাবাইট (GB)')],
+    ['tb', 1099511627776, L4('टेराबाइट (TB)', 'Terabyte (TB)', 'TB', 'টেরাবাইট (TB)')],
+  ] },
+  time: { name: L4('समय', 'Time', 'Samay', 'সময়'), base: 's', def: ['h', 'min'], units: [
+    ['sec', 1, L4('सेकंड', 'Second', 'Second', 'সেকেন্ড')],
+    ['min', 60, L4('मिनट', 'Minute', 'Minute', 'মিনিট')],
+    ['h', 3600, L4('घंटा', 'Hour', 'Ghanta', 'ঘণ্টা')],
+    ['day', 86400, L4('दिन', 'Day', 'Din', 'দিন')],
+    ['week', 604800, L4('हफ़्ता', 'Week', 'Hafta', 'সপ্তাহ')],
+    ['year', 31536000, L4('साल (365 दिन)', 'Year (365 days)', 'Saal (365 din)', 'বছর (365 দিন)')],
+  ] },
+};
+// Quick examples per category: [label, value, from, to]
+const CHIPS = {
+  length: [['1 m → ft', 1, 'm', 'ft'], ['1 km → mi', 1, 'km', 'mi'], ['1 gaj → ft', 1, 'yd', 'ft'], ['12 in → cm', 12, 'in', 'cm']],
+  weight: [['1 kg → lb', 1, 'kg', 'lb'], ['10 g → tola', 10, 'g', 'tola'], ['1 tola → g', 1, 'tola', 'g'], ['1 quintal → kg', 1, 'quintal', 'kg']],
+  temp: [['98.6 °F → °C', 98.6, 'f', 'c'], ['37 °C → °F', 37, 'c', 'f'], ['100 °F → °C', 100, 'f', 'c'], ['45 °C → °F', 45, 'c', 'f']],
+  area: [['1 acre → sq ft', 1, 'acre', 'ft2'], ['100 gaj → sq ft', 100, 'yd2', 'ft2'], ['1 ha → acre', 1, 'ha', 'acre'], ['1000 sq ft → sq m', 1000, 'ft2', 'm2']],
+  volume: [['1 L → ml', 1, 'l', 'ml'], ['1 gallon (US) → L', 1, 'galus', 'l'], ['1 m³ → L', 1, 'm3', 'l'], ['1 cup → ml', 1, 'cup', 'ml']],
+  speed: [['100 km/h → mph', 100, 'kmh', 'mph'], ['60 mph → km/h', 60, 'mph', 'kmh'], ['10 m/s → km/h', 10, 'ms', 'kmh']],
+  data: [['1 GB → MB', 1, 'gb', 'mb'], ['1 TB → GB', 1, 'tb', 'gb'], ['500 MB → GB', 500, 'mb', 'gb']],
+  time: [['1 day → h', 1, 'day', 'h'], ['90 min → h', 90, 'min', 'h'], ['1 year → h', 1, 'year', 'h']],
+  height: [["5'0\"", 5, 0], ["5'3\"", 5, 3], ["5'6\"", 5, 6], ["5'8\"", 5, 8], ["6'0\"", 6, 0]],
+};
+const NOTE = {
+  data: L4('यहाँ 1 KB = 1024 बाइट (फ़ोन और Windows इसी तरह गिनते हैं)। हार्ड डिस्क बनाने वाली कंपनियाँ 1 GB = 1000 MB गिनती हैं, इसलिए "1 TB" डिस्क कंप्यूटर में लगभग 931 GB दिखती है।', 'Here 1 KB = 1024 bytes (how phones and Windows count). Disk makers count 1 GB = 1000 MB, so a "1 TB" disk shows about 931 GB on a computer.', 'Yahan 1 KB = 1024 byte (phone aur Windows isi tarah ginte hain). Hard disk companies 1 GB = 1000 MB ginti hain, isliye "1 TB" disk computer mein lagbhag 931 GB dikhti hai.', 'এখানে 1 KB = 1024 বাইট (ফোন আর Windows এভাবে গোনে)। ডিস্ক কোম্পানি 1 GB = 1000 MB ধরে, তাই "1 TB" ডিস্ক কম্পিউটারে প্রায় 931 GB দেখায়।'),
+  weight: L4('तोला = 11.6638 ग्राम (भारत का क़ानूनी नाप); सेर = 80 तोला ≈ 933 ग्राम, मन = 40 सेर ≈ 37.3 किलो। कई सुनार 10 ग्राम को भी "1 तोला" कह देते हैं — बिल ग्राम में लें।', 'Tola = 11.6638 g (India’s legal standard); seer = 80 tola ≈ 933 g, maund = 40 seer ≈ 37.3 kg. Many jewellers call 10 g "1 tola" — always get the bill in grams.', 'Tola = 11.6638 gram (Bharat ka kanooni naap); ser = 80 tola ≈ 933 gram, man = 40 ser ≈ 37.3 kilo. Kai sunar 10 gram ko bhi "1 tola" keh dete hain — bill gram mein lein.', 'তোলা = 11.6638 গ্রাম (ভারতের আইনি মাপ); সের = 80 তোলা ≈ 933 গ্রাম, মণ = 40 সের ≈ 37.3 কিলো। অনেক স্বর্ণকার 10 গ্রামকেও "1 ভরি" বলেন — বিল গ্রামে নিন।'),
+  area: L4('ज़मीन के बीघा, बिस्वा, कट्ठा जैसे नाप राज्य-राज्य में अलग हैं — उनके लिए हमारा ज़मीन नाप कन्वर्टर देखें।', 'Land units such as bigha, biswa and katha differ from state to state — use our land unit converter for those.', 'Zameen ke bigha, biswa, katha jaise naap rajya-rajya mein alag hain — unke liye hamara land converter dekhein.', 'বিঘা, কাঠা, ছটাকের মতো জমির মাপ রাজ্যভেদে আলাদা — সেগুলোর জন্য আমাদের জমির মাপ কনভার্টার দেখুন।'),
+  time: L4('साल = 365 दिन; लीप वर्ष में 366 दिन होते हैं।', 'Year = 365 days; a leap year has 366.', 'Saal = 365 din; leap year mein 366 din hote hain.', 'বছর = 365 দিন; অধিবর্ষে 366 দিন।'),
+};
+
+const I18N = {
+  hi: { brandSub: 'फ़्री टूल्स', title: '📏 यूनिट कन्वर्टर — लंबाई, हाइट, वज़न, तापमान', sub: 'फ़ीट-इंच से cm, किलो से पाउंड, ग्राम से तोला, °F से °C, गज़ से वर्ग फ़ीट, लीटर, km/h, MB-GB और समय — नंबर डालते ही जवाब, और सारी इकाइयाँ एक साथ। बिना इंटरनेट भी चलता है।',
+    value: 'नंबर', from: 'से', to: 'में', feet: 'फ़ीट', inch: 'इंच', orCm: 'या सेंटीमीटर (cm) डालें', allH: '{n} — सारी इकाइयाँ', bad: 'कृपया सही नंबर डालें।',
+    hOut: '{f} फ़ीट {i} इंच = {cm} cm = {m} मीटर', factsH: 'याद रखने लायक़',
+    facts: ['1 इंच = 2.54 cm · 1 फ़ीट = 12 इंच = 30.48 cm · 1 गज़ = 3 फ़ीट = 0.9144 मीटर', '1 मीटर ≈ 3.28 फ़ीट · 1 किलोमीटर ≈ 0.62 मील · 1 मील ≈ 1.61 km', '1 किलो ≈ 2.2 पाउंड · 1 तोला = 11.66 ग्राम · 1 क्विंटल = 100 किलो', '°F = °C × 9/5 + 32 · शरीर का सामान्य तापमान 98.6°F = 37°C', '1 एकड़ = 43,560 वर्ग फ़ीट = 4,840 वर्ग गज़ · 1 वर्ग गज़ = 9 वर्ग फ़ीट', '1 हेक्टेयर ≈ 2.47 एकड़ · 1 घन मीटर = 1000 लीटर'],
+    faqH: 'अक्सर पूछे जाने वाले सवाल', faq: [
+      ['5 फ़ीट 6 इंच कितने सेंटीमीटर होते हैं?', '5 फ़ीट 6 इंच = 66 इंच × 2.54 = 167.64 cm। ऊपर "हाइट" चुनकर कोई भी फ़ीट-इंच डालें या cm से फ़ीट-इंच निकालें।'],
+      ['1 किलो में कितने पाउंड होते हैं?', '1 किलो = 2.2046 पाउंड। उल्टा, 1 पाउंड = 453.6 ग्राम।'],
+      ['°F को °C में कैसे बदलें?', '°C = (°F − 32) × 5/9। जैसे 100°F बुख़ार = (100 − 32) × 5/9 = 37.8°C।'],
+      ['1 गज़ में कितने वर्ग फ़ीट होते हैं?', 'प्लॉट के "गज़" का मतलब वर्ग गज़ होता है: 1 वर्ग गज़ = 9 वर्ग फ़ीट। 100 गज़ का प्लॉट = 900 वर्ग फ़ीट = 83.6 वर्ग मीटर।'],
+      ['1 GB में कितने MB होते हैं?', 'फ़ोन और कंप्यूटर के हिसाब से 1 GB = 1024 MB। मोबाइल डेटा पैक में कंपनियाँ अक्सर 1 GB = 1000 MB गिनती हैं।'],
+      ['क्या मेरे नंबर कहीं भेजे जाते हैं?', 'नहीं। सारा हिसाब आपके फ़ोन/कंप्यूटर के ब्राउज़र में होता है, कुछ भी अपलोड नहीं होता। पेज एक बार खुलने के बाद बिना इंटरनेट भी चलता है।']],
+    moreH: 'और भी काम के', privacy: 'सारा हिसाब आपके फ़ोन में ही होता है' },
+  en: { brandSub: 'Free tools', title: '📏 Unit Converter — Length, Height, Weight, Temperature', sub: 'Feet-inch to cm, kg to pounds, grams to tola, °F to °C, gaj to sq ft, litres, km/h, MB-GB and time — the answer as you type, with every unit side by side. Works offline too.',
+    value: 'Number', from: 'From', to: 'To', feet: 'Feet', inch: 'Inches', orCm: 'or enter centimetres (cm)', allH: '{n} — all units', bad: 'Please enter a valid number.',
+    hOut: '{f} ft {i} in = {cm} cm = {m} m', factsH: 'Worth remembering',
+    facts: ['1 inch = 2.54 cm · 1 foot = 12 inches = 30.48 cm · 1 yard (gaj) = 3 feet = 0.9144 m', '1 metre ≈ 3.28 feet · 1 km ≈ 0.62 miles · 1 mile ≈ 1.61 km', '1 kg ≈ 2.2 pounds · 1 tola = 11.66 g · 1 quintal = 100 kg', '°F = °C × 9/5 + 32 · normal body temperature 98.6°F = 37°C', '1 acre = 43,560 sq ft = 4,840 sq yards · 1 sq yard (gaj) = 9 sq ft', '1 hectare ≈ 2.47 acres · 1 cubic metre = 1000 litres'],
+    faqH: 'Frequently asked questions', faq: [
+      ['How many cm is 5 feet 6 inches?', '5 ft 6 in = 66 inches × 2.54 = 167.64 cm. Pick "Height" above to convert any feet-inch value, or cm back to feet and inches.'],
+      ['How many pounds are in 1 kg?', '1 kg = 2.2046 pounds. The other way, 1 pound = 453.6 g.'],
+      ['How do I convert °F to °C?', '°C = (°F − 32) × 5/9. For example, a 100°F fever = (100 − 32) × 5/9 = 37.8°C.'],
+      ['How many square feet are in 1 gaj?', 'A plot "gaj" means a square yard: 1 sq yard = 9 sq ft. A 100-gaj plot = 900 sq ft = 83.6 sq m.'],
+      ['How many MB are in 1 GB?', 'Phones and computers count 1 GB = 1024 MB. Mobile data packs often count 1 GB = 1000 MB.'],
+      ['Are my numbers sent anywhere?', 'No. Everything is worked out in your browser and nothing is uploaded. Once open, the page works without internet.']],
+    moreH: 'More useful tools', privacy: 'All maths happens on your phone' },
+  hinglish: { brandSub: 'Free tools', title: '📏 Unit Converter — Lambai, Height, Wazan, Taapmaan', sub: 'Feet-inch se cm, kilo se pound, gram se tola, °F se °C, gaj se sq ft, litre, km/h, MB-GB aur samay — number daalte hi jawaab, saari units ek saath. Bina internet bhi chalta hai.',
+    value: 'Number', from: 'Se', to: 'Mein', feet: 'Feet', inch: 'Inch', orCm: 'ya centimetre (cm) daalein', allH: '{n} — saari units', bad: 'Kripya sahi number daalein.',
+    hOut: '{f} feet {i} inch = {cm} cm = {m} metre', factsH: 'Yaad rakhne layak',
+    facts: ['1 inch = 2.54 cm · 1 feet = 12 inch = 30.48 cm · 1 gaj = 3 feet = 0.9144 metre', '1 metre ≈ 3.28 feet · 1 km ≈ 0.62 mile · 1 mile ≈ 1.61 km', '1 kilo ≈ 2.2 pound · 1 tola = 11.66 gram · 1 quintal = 100 kilo', '°F = °C × 9/5 + 32 · sharir ka normal taapmaan 98.6°F = 37°C', '1 acre = 43,560 sq ft = 4,840 sq gaj · 1 sq gaj = 9 sq ft', '1 hectare ≈ 2.47 acre · 1 cubic metre = 1000 litre'],
+    faqH: 'Aksar poochhe jaane wale sawaal', faq: [
+      ['5 feet 6 inch kitne cm hote hain?', '5 feet 6 inch = 66 inch × 2.54 = 167.64 cm. Upar "Height" chunkar koi bhi feet-inch daalein ya cm se feet-inch nikaalein.'],
+      ['1 kilo mein kitne pound hote hain?', '1 kilo = 2.2046 pound. Ulta, 1 pound = 453.6 gram.'],
+      ['°F ko °C mein kaise badlein?', '°C = (°F − 32) × 5/9. Jaise 100°F bukhaar = (100 − 32) × 5/9 = 37.8°C.'],
+      ['1 gaj mein kitne square feet hote hain?', 'Plot ke "gaj" ka matlab square gaj hota hai: 1 sq gaj = 9 sq ft. 100 gaj ka plot = 900 sq ft = 83.6 sq metre.'],
+      ['1 GB mein kitne MB hote hain?', 'Phone aur computer ke hisaab se 1 GB = 1024 MB. Mobile data pack mein companies aksar 1 GB = 1000 MB ginti hain.'],
+      ['Kya mere number kahin bheje jaate hain?', 'Nahi. Saara hisaab aapke phone/computer ke browser mein hota hai, kuch upload nahi hota. Page ek baar khulne ke baad bina internet bhi chalta hai.']],
+    moreH: 'Aur bhi kaam ke', privacy: 'Saara hisaab aapke phone mein hi hota hai' },
+  bn: { brandSub: 'ফ্রি টুলস', title: '📏 ইউনিট কনভার্টার — দৈর্ঘ্য, উচ্চতা, ওজন, তাপমাত্রা', sub: 'ফুট-ইঞ্চি থেকে cm, কিলো থেকে পাউন্ড, গ্রাম থেকে তোলা, °F থেকে °C, গজ থেকে বর্গফুট, লিটার, km/h, MB-GB আর সময় — সংখ্যা দিলেই উত্তর, সব ইউনিট একসঙ্গে। ইন্টারনেট ছাড়াও চলে।',
+    value: 'সংখ্যা', from: 'থেকে', to: 'তে', feet: 'ফুট', inch: 'ইঞ্চি', orCm: 'অথবা সেন্টিমিটার (cm) দিন', allH: '{n} — সব ইউনিট', bad: 'অনুগ্রহ করে সঠিক সংখ্যা দিন।',
+    hOut: '{f} ফুট {i} ইঞ্চি = {cm} cm = {m} মিটার', factsH: 'মনে রাখার মতো',
+    facts: ['1 ইঞ্চি = 2.54 cm · 1 ফুট = 12 ইঞ্চি = 30.48 cm · 1 গজ = 3 ফুট = 0.9144 মিটার', '1 মিটার ≈ 3.28 ফুট · 1 কিমি ≈ 0.62 মাইল · 1 মাইল ≈ 1.61 কিমি', '1 কিলো ≈ 2.2 পাউন্ড · 1 তোলা = 11.66 গ্রাম · 1 কুইন্টাল = 100 কিলো', '°F = °C × 9/5 + 32 · শরীরের স্বাভাবিক তাপমাত্রা 98.6°F = 37°C', '1 একর = 43,560 বর্গফুট = 4,840 বর্গগজ · 1 বর্গগজ = 9 বর্গফুট', '1 হেক্টর ≈ 2.47 একর · 1 ঘনমিটার = 1000 লিটার'],
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন', faq: [
+      ['5 ফুট 6 ইঞ্চি কত সেন্টিমিটার?', '5 ফুট 6 ইঞ্চি = 66 ইঞ্চি × 2.54 = 167.64 cm। ওপরে "উচ্চতা" বেছে যেকোনো ফুট-ইঞ্চি দিন বা cm থেকে ফুট-ইঞ্চি বের করুন।'],
+      ['1 কিলোতে কত পাউন্ড?', '1 কিলো = 2.2046 পাউন্ড। উল্টোভাবে, 1 পাউন্ড = 453.6 গ্রাম।'],
+      ['°F থেকে °C কীভাবে করব?', '°C = (°F − 32) × 5/9। যেমন 100°F জ্বর = (100 − 32) × 5/9 = 37.8°C।'],
+      ['1 গজে কত বর্গফুট?', 'প্লটের "গজ" মানে বর্গগজ: 1 বর্গগজ = 9 বর্গফুট। 100 গজের প্লট = 900 বর্গফুট = 83.6 বর্গমিটার।'],
+      ['1 GB-তে কত MB?', 'ফোন আর কম্পিউটারের হিসাবে 1 GB = 1024 MB। মোবাইল ডেটা প্যাকে কোম্পানি প্রায়ই 1 GB = 1000 MB ধরে।'],
+      ['আমার সংখ্যা কি কোথাও যায়?', 'না। সব হিসাব আপনার ফোন/কম্পিউটারের ব্রাউজারেই হয়, কিছুই আপলোড হয় না। একবার খুললে ইন্টারনেট ছাড়াও চলে।']],
+    moreH: 'আরও কাজের টুলস', privacy: 'সব হিসাব আপনার ফোনেই হয়' },
+};
+
+// ---------- maths ----------
+const toBase = (cat, u, v) => (cat === 'temp' ? (u === 'c' ? v : u === 'f' ? (v - 32) * 5 / 9 : v - 273.15) : v * unitOf(cat, u)[1]);
+const fromBase = (cat, u, b) => (cat === 'temp' ? (u === 'c' ? b : u === 'f' ? b * 9 / 5 + 32 : b + 273.15) : b / unitOf(cat, u)[1]);
+const unitOf = (cat, u) => CATS[cat].units.find((x) => x[0] === u);
+const convert = (cat, from, to, v) => fromBase(cat, to, toBase(cat, from, v));
+const parseNum = (s) => { const t = String(s).replace(/,/g, '').trim(); if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t)) return NaN; return Number(t); };
+// readable number: up to 6 significant digits for small values, Indian grouping for big ones
+const fmt = (x) => {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e15 || a < 1e-6) return x.toExponential(4).replace(/\.?0+e/, 'e');
+  const dp = a >= 1000 ? 2 : a >= 1 ? 4 : Math.min(8, 3 - Math.floor(Math.log10(a)) + 2);
+  return Number(x.toFixed(dp)).toLocaleString('en-IN', { maximumFractionDigits: dp });
+};
+const heightToCm = (ft, inch) => (ft * 12 + inch) * 2.54;
+const cmToHeight = (cm) => { let ti = cm / 2.54, f = Math.floor(ti / 12), i = Math.round((ti - f * 12) * 10) / 10; if (i >= 12) { f += 1; i -= 12; } return [f, i]; };
+
+// ---------- UI ----------
+const $ = (id) => document.getElementById(id);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private */ } } };
+const LANGS = ['hi', 'en', 'hinglish', 'bn'];
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const n = (navigator.language || 'hi').toLowerCase(); return n.startsWith('bn') ? 'bn' : n.startsWith('en') ? 'en' : 'hi'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('uc-lang')) ? store.get('uc-lang') : deviceLang();
+const t = (k) => (I18N[lang] || I18N.hi)[k];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+let cat = CATS[params.get('c')] ? params.get('c') : 'length';
+const uname = (u) => u[2][lang];
+
+const renderTabs = () => { $('tabs').innerHTML = Object.entries(CATS).map(([k, c]) => `<button type="button" data-c="${k}" aria-pressed="${k === cat}">${esc(c.name[lang])}</button>`).join(''); };
+const fillSelects = (from, to) => {
+  const c = CATS[cat]; if (c.special) return;
+  const opts = c.units.map((u) => `<option value="${u[0]}">${esc(uname(u))}</option>`).join('');
+  $('from').innerHTML = opts; $('to').innerHTML = opts;
+  $('from').value = from && unitOf(cat, from) ? from : c.def[0]; $('to').value = to && unitOf(cat, to) ? to : c.def[1];
+};
+const renderChips = () => { $('chips').innerHTML = (CHIPS[cat] || []).map((ch, i) => `<button type="button" data-i="${i}">${esc(ch[0])}</button>`).join(''); };
+const NOTE_LINK = { area: '/tools/land-converter/', weight: '/desi-naap/' };
+const update = () => {
+  const c = CATS[cat];
+  $('normal').classList.toggle('hidden', !!c.special); $('height').classList.toggle('hidden', !c.special);
+  if (c.special) {
+    const ft = parseNum($('ft').value || 0), inch = parseNum($('in').value || 0);
+    if (!isFinite(ft) || !isFinite(inch) || ft < 0 || inch < 0) { $('out').textContent = t('bad'); return; }
+    // typed in cm: keep the user's cm exactly (feet-inch shown rounded to 0.1 inch)
+    const typedCm = document.activeElement === $('cm') ? parseNum($('cm').value) : NaN;
+    const cm = isFinite(typedCm) ? typedCm : heightToCm(ft, inch);
+    $('out').innerHTML = esc(fill(t('hOut'), { f: fmt(ft), i: fmt(inch), cm: fmt(cm), m: fmt(cm / 100) }));
+    if (document.activeElement !== $('cm')) $('cm').value = cm ? Number(cm.toFixed(2)) : '';
+    $('allH').textContent = fill(t('allH'), { n: `${fmt(ft)}' ${fmt(inch)}"` });
+    const rows = [['cm', cm], ['m', cm / 100], ['in', cm / 2.54], ['ft', cm / 30.48]];
+    $('all').innerHTML = rows.map(([u, v]) => `<tr><td>${esc(uname(unitOf('length', u)))}</td><td>${fmt(v)}</td></tr>`).join('');
+    $('catNote').textContent = '';
+    return;
+  }
+  const v = parseNum($('val').value), f = $('from').value, to = $('to').value;
+  if (!isFinite(v)) { $('out').textContent = t('bad'); $('all').innerHTML = ''; return; }
+  const r = convert(cat, f, to, v);
+  $('out').innerHTML = `${esc(fmt(v))} ${esc(uname(unitOf(cat, f)))} = ${esc(fmt(r))} ${esc(uname(unitOf(cat, to)))}`;
+  $('allH').textContent = fill(t('allH'), { n: `${fmt(v)} ${uname(unitOf(cat, f))}` });
+  $('all').innerHTML = c.units.map((u) => `<tr class="${u[0] === to ? 'on' : ''}"><td>${esc(uname(u))}</td><td>${fmt(convert(cat, f, u[0], v))}</td></tr>`).join('');
+  const note = NOTE[cat] ? NOTE[cat][lang] : '';
+  $('catNote').innerHTML = note ? `${esc(note)}${NOTE_LINK[cat] ? ` <a href="${NOTE_LINK[cat]}?lang=${lang}">→</a>` : ''}` : '';
+};
+const setCat = (k, from, to) => { cat = k; renderTabs(); fillSelects(from, to); renderChips(); update(); };
+
+$('tabs').addEventListener('click', (e) => { const k = e.target.dataset.c; if (k) setCat(k); });
+$('chips').addEventListener('click', (e) => {
+  const i = e.target.dataset.i; if (i == null) return; const ch = CHIPS[cat][+i];
+  if (cat === 'height') { $('ft').value = ch[1]; $('in').value = ch[2]; } else { $('val').value = ch[1]; $('from').value = ch[2]; $('to').value = ch[3]; }
+  update();
+});
+['val', 'ft', 'in'].forEach((id) => $(id).addEventListener('input', update));
+['from', 'to'].forEach((id) => $(id).addEventListener('change', update));
+$('swap').addEventListener('click', () => { const a = $('from').value; $('from').value = $('to').value; $('to').value = a; update(); });
+$('cm').addEventListener('input', () => { const cm = parseNum($('cm').value); if (!isFinite(cm) || cm < 0) return; const [f, i] = cmToHeight(cm); $('ft').value = f; $('in').value = i; update(); });
+
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'hi-Latn' : lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('langSel').value = lang;
+  $('facts').innerHTML = t('facts').map((x) => `<li>${esc(x)}</li>`).join('');
+  $('faq').innerHTML = t('faq').map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  $('faq-ld').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  const P = lang === 'hi' ? '' : `/${lang}`;
+  const more = [[`/tools/land-converter/?lang=${lang}`, '🌾 Land converter (bigha)'], [`${P}/desi-naap/`, '⚖️ Tola, ser, man'], [`${P}/calculator/bmi/`, '⚖️ BMI'], [`${P}/calculator/percentage/`, '% Percentage'], [`${P}/number-in-words/`, '🔢 Number in words'], [`${P}/calculator/age/`, '🎂 Age']];
+  $('more').innerHTML = more.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('');
+  const from = $('from').value, to = $('to').value;
+  setCat(cat, from, to);
+};
+$('langSel').addEventListener('change', () => { lang = $('langSel').value; store.set('uc-lang', lang); applyLang(); });
+
+(() => {
+  if (params.get('v') && isFinite(parseNum(params.get('v')))) $('val').value = params.get('v');
+  renderTabs(); fillSelects(params.get('from'), params.get('to'));
+  applyLang();
+})();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ---------- self-test: ?selftest ----------
+if (params.has('selftest')) {
+  const out = [], near = (a, b, tol = 1e-6) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
+  const ok = (name, got, want, tol) => out.push([name, typeof want === 'number' ? near(got, want, tol) : JSON.stringify(got) === JSON.stringify(want), got, want]);
+  ok('1 ft = 30.48 cm', convert('length', 'ft', 'cm', 1), 30.48);
+  ok('1 mi = 1.609344 km', convert('length', 'mi', 'km', 1), 1.609344);
+  ok('1 gaj = 3 ft', convert('length', 'yd', 'ft', 1), 3);
+  ok('5\'6" = 167.64 cm', heightToCm(5, 6), 167.64);
+  ok('170 cm = 5\'7"', cmToHeight(170), [5, 6.9]);
+  ok('152.4 cm = 5\'0"', cmToHeight(152.4), [5, 0]);
+  ok('1 kg = 2.20462 lb', convert('weight', 'kg', 'lb', 1), 2.2046226218, 1e-9);
+  ok('10 g = 0.8574 tola', convert('weight', 'g', 'tola', 10), 0.857353, 1e-5);
+  ok('1 maund = 40 seer', convert('weight', 'maund', 'seer', 1), 40);
+  ok('98.6F = 37C', convert('temp', 'f', 'c', 98.6), 37, 1e-9);
+  ok('-40C = -40F', convert('temp', 'c', 'f', -40), -40);
+  ok('0C = 273.15K', convert('temp', 'c', 'k', 0), 273.15);
+  ok('1 acre = 43560 sq ft', convert('area', 'acre', 'ft2', 1), 43560, 1e-9);
+  ok('1 sq yd = 9 sq ft', convert('area', 'yd2', 'ft2', 1), 9, 1e-9);
+  ok('1 ha = 2.4710538 acre', convert('area', 'ha', 'acre', 1), 2.4710538, 1e-7);
+  ok('1 m3 = 1000 L', convert('volume', 'm3', 'l', 1), 1000);
+  ok('100 km/h = 62.137 mph', convert('speed', 'kmh', 'mph', 100), 62.1371192, 1e-7);
+  ok('1 GB = 1024 MB', convert('data', 'gb', 'mb', 1), 1024);
+  ok('1 day = 24 h', convert('time', 'day', 'h', 1), 24);
+  ok('parse 1,000.5', parseNum('1,000.5'), 1000.5);
+  ok('parse bad', isNaN(parseNum('12abc')), true);
+  ok('fmt 1234567.891', fmt(1234567.891), '12,34,567.89');
+  ok('fmt 0.000123', fmt(0.000123), '0.000123');
+  const pass = out.filter((r) => r[1]).length;
+  document.title = `selftest ${pass}/${out.length}`;
+  const pre = $('selftest'); pre.classList.remove('hidden');
+  pre.textContent = `selftest ${pass}/${out.length}\n` + out.filter((r) => !r[1]).map((r) => `FAIL ${r[0]}: got ${JSON.stringify(r[2])} want ${JSON.stringify(r[3])}`).join('\n');
+}
+</script>
+</body>
+</html>

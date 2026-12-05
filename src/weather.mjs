@@ -46,7 +46,7 @@ export const WT = {
     search: 'शहर का नाम लिखें…', near: '📍 मेरे शहर का मौसम', nearWait: 'आपकी जगह ढूँढ रहे हैं…', nearErr: 'जगह नहीं मिल पाई — नीचे से अपना शहर चुनें।',
     popular: 'बड़े शहर', byState: 'राज्य के हिसाब से शहर', tourH: 'घूमने की जगहें',
     title: (n, en) => `${n} का मौसम आज — ${en} Weather Today, कल और 10 दिन का मौसम | NextGrade`,
-    desc: (n) => `${n} का आज का मौसम: अभी का तापमान, आज-कल बारिश होगी या नहीं, छाता चाहिए या नहीं, घंटेवार और 10 दिन का पूर्वानुमान, सूर्योदय-सूर्यास्त और महीनेवार औसत।`,
+    desc: (n) => `${n} का आज का मौसम और AQI: अभी का तापमान, हवा की क्वालिटी, आज-कल बारिश होगी या नहीं, घंटेवार और 10 दिन का पूर्वानुमान।`,
     h1: (n) => `🌦️ ${n} का मौसम आज`,
     lead: (n, st) => `${n} (${st}) का अभी का मौसम, आज और कल का हाल, और अगले 10 दिन का पूर्वानुमान — हर घंटे अपडेट।`,
     climH: (n) => `${n} का महीनेवार मौसम (औसत)`,
@@ -73,7 +73,7 @@ export const WT = {
     search: 'Sheher ka naam likhein…', near: '📍 Mere sheher ka mausam', nearWait: 'Aapki location dhoondh rahe hain…', nearErr: 'Location nahi mili — neeche se apna sheher chunein.',
     popular: 'Bade sheher', byState: 'State ke hisaab se sheher', tourH: 'Ghoomne ki jagahein',
     title: (n) => `${n} ka Mausam Aaj — ${n} Weather Today, Kal aur 10 Din ka Mausam | NextGrade`,
-    desc: (n) => `${n} ka aaj ka mausam: abhi ka temperature, aaj-kal baarish hogi ya nahi, chhata chahiye ya nahi, hourly aur 10 din ka forecast, sunrise-sunset aur mahine-war average.`,
+    desc: (n) => `${n} ka aaj ka mausam aur AQI: abhi ka temperature, hawa ki quality, aaj-kal baarish hogi ya nahi, hourly aur 10 din ka forecast.`,
     h1: (n) => `🌦️ ${n} ka Mausam Aaj`,
     lead: (n, st) => `${n} (${st}) ka abhi ka mausam, aaj aur kal ka haal, aur agle 10 din ka forecast — har ghante update.`,
     climH: (n) => `${n} ka mahine-war mausam (average)`,
@@ -100,7 +100,7 @@ export const WT = {
     search: 'Type a city name…', near: '📍 Weather where I am', nearWait: 'Finding your location…', nearErr: 'Could not find your location — pick your city below.',
     popular: 'Big cities', byState: 'Cities by state', tourH: 'Travel destinations',
     title: (n) => `${n} Weather Today — Tomorrow, Rain and 10-Day Forecast | NextGrade`,
-    desc: (n) => `${n} weather today: temperature now, will it rain today or tomorrow, umbrella tip, hourly and 10-day forecast, sunrise-sunset and monthly averages.`,
+    desc: (n) => `${n} weather and AQI today: temperature now, air quality, will it rain today or tomorrow, hourly and 10-day forecast, sunrise-sunset.`,
     h1: (n) => `🌦️ ${n} Weather Today`,
     lead: (n, st) => `Current weather in ${n} (${st}), today and tomorrow, and the next 10 days — updated every hour.`,
     climH: (n) => `${n} weather by month (averages)`,
@@ -127,7 +127,7 @@ export const WT = {
     search: 'শহরের নাম লিখুন…', near: '📍 আমার শহরের আবহাওয়া', nearWait: 'আপনার জায়গা খোঁজা হচ্ছে…', nearErr: 'জায়গা পাওয়া গেল না — নিচ থেকে শহর বেছে নিন।',
     popular: 'বড় শহর', byState: 'রাজ্য অনুযায়ী শহর', tourH: 'বেড়ানোর জায়গা',
     title: (n, en) => `${n} — আজকের আবহাওয়া, ${en} Weather Today, কাল ও ১০ দিনের পূর্বাভাস | NextGrade`,
-    desc: (n) => `${n}: আজকের আবহাওয়া, এখনকার তাপমাত্রা, আজ-কাল বৃষ্টি হবে কি না, ছাতা লাগবে কি না, ঘণ্টা ধরে আর ১০ দিনের পূর্বাভাস। সঙ্গে মাস অনুযায়ী গড় তাপমাত্রা আর বৃষ্টি।`,
+    desc: (n) => `${n}: আজকের আবহাওয়া আর AQI — এখনকার তাপমাত্রা, বাতাসের মান, আজ-কাল বৃষ্টি হবে কি না, ঘণ্টা ধরে আর ১০ দিনের পূর্বাভাস।`,
     h1: (n) => `🌦️ ${n} — আজকের আবহাওয়া`,
     lead: (n, st) => `${n} (${st}): এখনকার আবহাওয়া, আজ আর কাল, আর পরের ১০ দিনের পূর্বাভাস — প্রতি ঘণ্টায় আপডেট।`,
     climH: (n) => `${n}: মাস অনুযায়ী আবহাওয়া (গড়)`,
@@ -151,6 +151,34 @@ const km = (a, b) => { const p = Math.PI / 180, x = (b.lon - a.lon) * p * Math.c
 const BIG = ['delhi', 'mumbai', 'kolkata', 'bengaluru', 'chennai', 'hyderabad', 'pune', 'ahmedabad', 'jaipur', 'lucknow', 'patna', 'kanpur', 'varanasi', 'prayagraj', 'bhopal', 'indore', 'nagpur', 'ranchi', 'guwahati', 'bhubaneswar', 'chandigarh', 'dehradun', 'surat', 'siliguri'];
 
 /** Build every weather page. ctx = the helpers from build.mjs. */
+
+// Air quality block on city pages (6 Dec 2026, my-plans TRAFFIC-RESEARCH-2026-12-06 #1): live India AQI from
+// /assets/aqi.js + the CPCB category table as plain text. Health lines follow CPCB's National AQI statements.
+const AQI_RANGES = ['0–50', '51–100', '101–200', '201–300', '301–400', '401–500'];
+const AQI_COL = ['#2b8a3e', '#74b816', '#f59f00', '#e8590c', '#c92a2a', '#7b1e1e'];
+const AQ = {
+  hi: { h: (n) => `${n} का AQI आज — हवा कैसी है`, intro: (n) => `${n} की हवा का हाल (AQI) भारत के राष्ट्रीय वायु गुणवत्ता सूचकांक के हिसाब से — पिछले 24 घंटे के PM2.5 और PM10 के औसत से। सर्दियों में उत्तर भारत में धुंध (स्मॉग) के दिनों में यह सबसे काम का है।`,
+    tH: 'AQI का मतलब (CPCB)', cols: ['AQI', 'श्रेणी', 'सेहत पर असर'], cats: ['अच्छी', 'संतोषजनक', 'मध्यम', 'ख़राब', 'बहुत ख़राब', 'गंभीर'],
+    fx: ['बहुत कम असर', 'संवेदनशील लोगों को हल्की साँस की तकलीफ़', 'फेफड़ों, दमा और दिल के मरीज़ों को साँस में तकलीफ़', 'ज़्यादा देर रहने पर ज़्यादातर लोगों को साँस में तकलीफ़', 'ज़्यादा देर रहने पर साँस की बीमारी', 'स्वस्थ लोगों पर भी असर, बीमार लोगों पर गंभीर असर'] },
+  hinglish: { h: (n) => `${n} ka AQI Aaj — Hawa Kaisi Hai`, intro: (n) => `${n} ki hawa ka haal (AQI) Bharat ke National Air Quality Index ke hisaab se — pichhle 24 ghante ke PM2.5 aur PM10 ke average se. Sardiyon mein North India mein smog ke dinon mein ye sabse kaam ka hai.`,
+    tH: 'AQI ka matlab (CPCB)', cols: ['AQI', 'Shreni', 'Sehat par asar'], cats: ['Achhi', 'Santoshjanak', 'Madhyam', 'Kharab', 'Bahut kharab', 'Gambhir'],
+    fx: ['Bahut kam asar', 'Sensitive logon ko halki saans ki takleef', 'Phephdon, asthma aur dil ke mareezon ko saans mein takleef', 'Zyada der rehne par zyadatar logon ko saans mein takleef', 'Zyada der rehne par saans ki bimaari', 'Swasth logon par bhi asar, bimaar logon par gambhir asar'] },
+  en: { h: (n) => `${n} AQI Today — Air Quality`, intro: (n) => `Air quality in ${n} on India’s National Air Quality Index, worked out from the 24-hour average of PM2.5 and PM10. Most useful on smoggy winter days in north India.`,
+    tH: 'What the AQI means (CPCB)', cols: ['AQI', 'Category', 'Health impact'], cats: ['Good', 'Satisfactory', 'Moderate', 'Poor', 'Very poor', 'Severe'],
+    fx: ['Minimal impact', 'Minor breathing discomfort to sensitive people', 'Breathing discomfort to people with lung disease, asthma and heart disease', 'Breathing discomfort to most people on prolonged exposure', 'Respiratory illness on prolonged exposure', 'Affects healthy people and seriously impacts those with existing diseases'] },
+  bn: { h: (n) => `${n}-এর AQI আজ — বাতাস কেমন`, intro: (n) => `${n}-এর বাতাসের অবস্থা (AQI) ভারতের জাতীয় বায়ু গুণমান সূচক অনুযায়ী — গত 24 ঘণ্টার PM2.5 আর PM10-এর গড় থেকে। শীতে উত্তর ভারতে ধোঁয়াশার দিনে এটাই সবচেয়ে কাজের।`,
+    tH: 'AQI-র মানে (CPCB)', cols: ['AQI', 'শ্রেণি', 'স্বাস্থ্যে প্রভাব'], cats: ['ভালো', 'সন্তোষজনক', 'মাঝারি', 'খারাপ', 'খুব খারাপ', 'গুরুতর'],
+    fx: ['খুব কম প্রভাব', 'সংবেদনশীলদের সামান্য শ্বাসকষ্ট', 'ফুসফুস, হাঁপানি আর হৃদরোগীদের শ্বাসকষ্ট', 'বেশিক্ষণ থাকলে বেশিরভাগ মানুষের শ্বাসকষ্ট', 'বেশিক্ষণ থাকলে শ্বাসযন্ত্রের অসুখ', 'সুস্থ মানুষের ওপরও প্রভাব, রোগীদের গুরুতর ক্ষতি'] },
+};
+const aqiBlock = (code, c, n, esc) => {
+  const A = AQ[code];
+  return `<h2 id="aqi-h">😷 ${esc(A.h(n))}</h2>
+<p>${esc(A.intro(n))}</p>
+<div id="aqi" data-lang="${code}" data-lat="${c.lat}" data-lon="${c.lon}"></div>
+<details class="aqi-t"><summary>${esc(A.tH)}</summary><div class="table-wrap"><table><tr>${A.cols.map((x) => `<th>${esc(x)}</th>`).join('')}</tr>${A.cats.map((k, i) => `<tr><td><span class="aqi-dot" style="background:${AQI_COL[i]}"></span>${AQI_RANGES[i]}</td><td>${esc(k)}</td><td>${esc(A.fx[i])}</td></tr>`).join('')}</table></div></details>`;
+};
+const aqiCss = '<style>.aqi-card{display:flex;gap:14px;align-items:center;border:2px solid;border-radius:16px;padding:12px 14px;margin:8px 0}.aqi-num{min-width:74px;height:74px;border-radius:14px;color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center}.aqi-cat{font-weight:800;font-size:18px}.aqi-pm{font-size:14px;color:var(--muted)}.aqi-tip{margin:6px 0 0}.aqi-nh{font-size:14px;font-weight:700;margin:10px 0 4px}.aqi-row{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px}.aqi-row span{min-width:48px;border-radius:8px;color:#fff;text-align:center;padding:4px 2px;font-size:13px;line-height:1.2}.aqi-row small{display:block;font-size:11px;opacity:.9}.aqi-src{font-size:12px;color:var(--muted)}.aqi-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.aqi-t table{width:100%;font-size:14px}.aqi-t td,.aqi-t th{padding:5px 6px;text-align:left;vertical-align:top}</style>';
+
 export function buildWeather(L, { page, write, P, esc, T, breadcrumbLd, V, LANGS }) {
   const W = WT[L.code], code = L.code;
   const name = (c) => cityName(code, c);
@@ -224,6 +252,7 @@ ${states.map((s) => `<div class="wx-state"><h3>${esc(stateName(code, s))}</h3><u
 <h1>${esc(W.h1(n))}</h1>
 <p class="lead">${esc(st === n ? W.lead(n, '').replace(/ ?\(\)/, '') : W.lead(n, st))}</p>
 <div id="wx" data-mode="city" data-lang="${code}" data-lat="${c.lat}" data-lon="${c.lon}" data-slug="${c.slug}" data-name="${esc(n)}"></div>
+${aqiCss}${aqiBlock(code, c, n, esc)}
 <div class="ad" aria-hidden="true"></div>
 ${TRAVEL[c.slug] ? `<h2>🧳 ${esc(TRAVEL_T[code][0])}</h2><p>${esc(TRAVEL[c.slug][code])} <a href="${P(L, '/ghoomne-ki-jagah/')}">${esc(TRAVEL_T[code][1])}</a></p>` : ''}
 ${aboutP}
@@ -235,7 +264,7 @@ ${sunTable(c)}
 ${faqList.length ? `<h2>${esc(W.faqH)}</h2>${faqList.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}` : ''}
 <p class="wx-src">${esc(W.source)}</p>
 </div>`,
-      scripts: ['/assets/weather.js'],
+      scripts: ['/assets/weather.js', '/assets/aqi.js'],
     }));
   }
 }
