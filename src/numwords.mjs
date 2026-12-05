@@ -76,6 +76,24 @@ const TX = {
 };
 export const NW_NAV = Object.fromEntries(Object.entries(TX).map(([k, v]) => [k, v.nav]));
 
+// Search-shaped titles (6 Dec 2026, GSC 5 Dec): people type "5 lakh", "5 lakhs", "7 lakh 50 thousand in numbers",
+// "পঁচিশ হাজার টাকা" — so amounts from 1 lakh up lead with "5 Lakh = 5,00,000" (+ zeros), and Bengali amounts say টাকা.
+const shortAmt = (n) => { const u = n >= 1e7 ? [1e7, 'Crore', 'करोड़'] : [1e5, 'Lakh', 'लाख']; const v = +(n / u[0]).toFixed(2); return { en: `${v} ${u[1]}`, hi: `${v} ${u[2]}` }; };
+const zerosOf = (n) => (String(n).match(/0+$/) || [''])[0].length;
+const searchTitle = (code, n, f, w, e, intl, b, bd) => {
+  if (n >= 1e5) {
+    const sa = shortAmt(n), z = zerosOf(n);
+    return {
+      hi: [`${sa.hi} = ${f} — ${w} शब्दों में (${z} ज़ीरो) | NextGrade`, `${sa.hi} = ${f} (${z} ज़ीरो)। शब्दों में "${w}", English में "${e}"। चेक पर कैसे लिखें।`],
+      en: [`${sa.en} in Numbers: ${f} — ${e} in Words | NextGrade`, `${sa.en} in numbers is ${f} (${z} zeros). In words: "${e}" (Indian), "${intl}" (international); Hindi "${w}".`],
+      hinglish: [`${sa.en} = ${f} (${z} Zero) — ${e} in Words | NextGrade`, `${sa.en} = ${f} (${z} zero). Shabdon mein "${e}", Hindi mein "${w}". Cheque par kaise likhein.`],
+      bn: [`${bd} টাকা কথায় — ${b} টাকা | ${sa.en} = ${f} | NextGrade`, `${bd} টাকা কথায়: "${b} টাকা"। ${sa.en} = ${f} (${z}টি শূন্য), English-এ "${e}"।`],
+    }[code];
+  }
+  if (n >= 1000 && code === 'bn') return [`${bd} টাকা কথায় — ${b} টাকা | ${f} in Words | NextGrade`, `${bd} টাকা কথায়: "${b} টাকা"। English-এ "${e}", হিন্দিতে "${w}"। চেকে লেখার নিয়ম।`];
+  return null;
+};
+
 export function buildNumberWords(L, { page, write, P, esc, T, breadcrumbLd }) {
   const code = L.code, X = TX[code], hub = '/number-in-words/';
   const css = '<style>.nw-t{width:100%;border-collapse:collapse}.nw-t td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}.nw-t td:first-child{color:var(--muted);font-size:14px;width:38%}.nw-t td b{font-size:17px}.nw-conv{display:flex;gap:8px;flex-wrap:wrap}.nw-conv input{flex:1 1 220px;padding:12px;border-radius:12px;border:2px solid var(--line);font:inherit;font-size:18px;background:var(--surface);color:var(--text)}.nw-out{margin-top:10px}.nw-chq{background:#f8f9fa;border:1px dashed #adb5bd;border-radius:12px;padding:12px 14px;font-family:ui-monospace,monospace;color:#212529}.nw-list a{display:inline-block;margin:3px 6px 3px 0}</style>';
@@ -101,11 +119,11 @@ ${conv}
   }));
   NUMBERS.forEach((n, k) => {
     const f = NW.indianFmt(n), w = NW.hiNum(n), e = NW.enIndian(n), intl = NW.enIntl(n), b = NW.bnNum(n), bd = NW.bnDigits(f), path = `${hub}${n}/`;
-    const more = nwMore(code, n, NW, esc);
+    const more = nwMore(code, n, NW, esc), st = searchTitle(code, n, f, w, e, intl, b, bd);
     const faq = [...X.faq(f, w, e, b), ...more.faq];
     const near = NUMBERS.slice(Math.max(0, k - 5), k + 6).filter((x) => x !== n);
     write(L, path, page(L, {
-      path, title: X.title(f, w, e, intl, b, bd), description: X.desc(f, w, e, intl, b),
+      path, title: (st || [X.title(f, w, e, intl, b, bd)])[0], description: (st || [0, X.desc(f, w, e, intl, b)])[1],
       jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.nav, hub], [f, path]]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
       body: `${css}<div class="wrap narrow article">
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, hub)}">${esc(X.nav)}</a> › ${esc(code === 'bn' ? bd : f)}</p>
