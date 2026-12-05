@@ -183,6 +183,7 @@ const HOME_NEW = [
   ['/rto/', '🚗', { hi: 'RTO कोड — गाड़ी नंबर कहाँ का', en: 'RTO codes — where is a number from', hinglish: 'RTO code — gaadi number kahan ka', bn: 'RTO কোড — গাড়ির নম্বর কোথাকার' }, true],
   ['/desi-naap/1-tola-in-gram/', '⚖️', { hi: '1 तोला कितने ग्राम', en: '1 tola in grams', hinglish: '1 tola kitne gram', bn: '১ ভরি কত গ্রাম' }, true],
   ['/number-in-words/', '🔢', { hi: 'नंबर शब्दों में (चेक)', en: 'Number to words (cheque)', hinglish: 'Number in words', bn: 'সংখ্যা কথায়' }, true],
+  ['/calculator/percentage/', '%', { hi: 'प्रतिशत कैलकुलेटर (GST, छूट, नंबर)', en: 'Percentage calculator (GST, discount, marks)', hinglish: 'Percentage calculator (GST, discount, marks)', bn: 'শতাংশ ক্যালকুলেটর (GST, ছাড়, নম্বর)' }, true],
   ['/aaj/', '☀️', { hi: 'आज का दिन + शुभ प्रभात इमेज', en: 'Today + Good Morning image', hinglish: 'Aaj ka din + Good Morning image', bn: 'আজকের দিন + শুভ সকাল ছবি' }, true],
   ['/pranayam/', '🧘', { hi: 'प्राणायाम — साथ-साथ करें', en: 'Pranayama — breathe along', hinglish: 'Pranayam — saath karo', bn: 'প্রাণায়াম — সঙ্গে করুন' }, true],
   ['/sarkari-guide/', '🏛️', { hi: 'सरकारी गाइड: आधार, PAN, आयुष्मान', en: 'Govt guides: Aadhaar, PAN, Ayushman', hinglish: 'Sarkari guide: Aadhaar, PAN, Ayushman', bn: 'সরকারি গাইড: আধার, PAN, আয়ুষ্মান' }, true],
@@ -1639,6 +1640,12 @@ ${others.length ? `<h2>${esc(U.more)}</h2>\n<div class="grid">${others.map(card)
       const f = (n) => Number(+n.toFixed(2)).toLocaleString('en-IN');
       return `<h2>${esc(x.tableH)}</h2>\n<p>${esc(x.tableNote)}</p>\n<div class="table-wrap"><table class="months"><thead><tr><th>%</th>${nums.map((n) => `<th>${f(n)}</th>`).join('')}</tr></thead><tbody>${pcts.map((p) => `<tr><th>${p}%</th>${nums.map((n) => `<td>${f(p * n / 100)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     };
+    // fraction <-> percent table (5 Dec 2026): common fractions people convert for marks and maths homework
+    const fracTable = (x) => {
+      const fr = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [1, 6], [1, 8], [3, 8], [5, 8], [1, 10], [1, 12], [1, 20], [1, 25], [1, 50]];
+      const r = (v, d) => String(+v.toFixed(d));
+      return `<h2>${esc(x.fracH)}</h2>\n<p>${esc(x.fracNote)}</p>\n<div class="table-wrap"><table class="months"><thead><tr>${x.fracCols.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${fr.map(([a, b]) => `<tr><th>${a}/${b}</th><td>${r(a / b, 4)}</td><td>${r(a / b * 100, 2)}%</td></tr>`).join('')}</tbody></table></div>`;
+    };
     const related = (slugs) => { const r = slugs.map((s) => CALCS.find((o) => o.slug === s)).filter(Boolean); return r.length ? `<p class="chips no-print">${r.map((o) => `<a class="tag" href="${P(L, `/calculator/${o.slug}/`)}">${o.emoji} ${esc(name(o))}</a>`).join(' ')}</p>` : ''; };
     const calcStyle = `<style>.bj-table td,.bj-table th{padding:4px 6px;text-align:left}.bj-table input{padding:4px 5px;font-size:15px}.bj-table td:nth-child(2) input{width:5em}.bj-table td:nth-child(3) input{width:3.1em}.bj-table td:nth-child(4) input{width:4.5em}.bj-table td:first-child{min-width:6.5em}.calc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:.6rem 0}.calc-col{border:1px solid var(--line);border-radius:14px;padding:.6rem .8rem}.calc-col.best{border:2px solid #2f9e44}.calc-col h3{margin:.2rem 0 .4rem;font-size:1.05rem}.calc-verdict{font-size:1.1rem;margin:.4rem 0}.calc-form{display:grid;gap:.9rem;margin:1.1rem 0}.calc-field{display:grid;gap:.3rem}.calc-field span{font-weight:600}.calc-field input::placeholder{color:var(--muted)}.calc-field input,.calc-field select{padding:.6rem .7rem;font-size:1.05rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface);color:var(--text);width:100%}.calc-result{margin-top:1rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--surface);color:var(--text)}.calc-row{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dashed var(--line)}.calc-row:last-child{border-bottom:0}.calc-strong{font-size:1.15rem}.calc-strong b{color:var(--brand)}.calc-note{margin:.6rem 0 0;font-size:.9rem;opacity:.8}.calc-err{color:#c0392b;margin:0}</style>`;
     write(L, '/calculator/', page(L, {
@@ -1679,8 +1686,10 @@ ${paragraphs(x.formula)}
 ${paragraphs(x.example)}
 ${(x.more || []).map((m) => `<h2>${esc(m.h)}</h2>\n${m.list ? `<ul>${m.list.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}${m.p ? paragraphs(m.p) : ''}`).join('\n')}
 ${x.tableH ? pctTable(x) : ''}
+${x.fracH ? fracTable(x) : ''}
 ${['emi', 'sip', 'home-loan', 'loan-eligibility', 'salary'].includes(c.slug) ? hubLinks(L, 'money', ['hi', 'en']) : ''}
 ${c.slug === 'percentage' ? related(['marks-percentage', 'discount', 'gst', 'cgpa-to-percentage', 'simple-interest']) : ''}
+${['marks-percentage', 'discount', 'gst', 'cgpa-to-percentage', 'simple-interest', 'salary'].includes(c.slug) ? related(['percentage']) : ''}
 ${['income-tax', 'salary'].includes(c.slug) ? related(['hra']) : ''}${c.slug === 'hra' ? `${related(['income-tax', 'salary'])}<p class="chips no-print"><a class="tag" href="/tools/rent-receipt/?lang=${L.game}">🧾 ${esc({ hi: 'रेंट रसीद मेकर', en: 'Rent receipt maker', hinglish: 'Rent receipt maker', bn: 'রেন্ট রসিদ মেকার' }[L.code])}</a></p>` : ''}
 <h2>${esc(U.faqH)}</h2>
 ${faqBlock(faq)}

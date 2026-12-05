@@ -111,20 +111,42 @@
     },
     percentage: function () {
       var mode = val('mode') || 'xofy';
+      // labels come as templates ({n}, {p}, {r}) so each language keeps its own word order
+      var T = function (k, d, o) { return S(k, d).replace(/\{(\w)\}/g, function (_, c) { return o[c] != null ? o[c] : ''; }); };
+      var work = function (w) { return row(S('work', 'Working'), w); };
       if (mode === 'xofy') { // X% of Y
         var p = num('p'), y = num('y');
         if (isNaN(p) || isNaN(y)) return err(S('fill', 'Please fill the numbers.'));
-        show(row(S('result', 'Result'), fmt(p) + '% ' + S('of', 'of') + ' ' + fmt(y) + ' = <b>' + fmt(p * y / 100) + '</b>', true));
+        show(row(T('amtT', '{p}% of {n}', { p: fmt(p), n: fmt(y) }), '<b>' + fmt(p * y / 100) + '</b>', true) +
+          work('(' + fmt(p) + ' × ' + fmt(y) + ') ÷ 100 = ' + fmt(p * y / 100)));
       } else if (mode === 'xisy') { // X is what % of Y
         var x = num('x'), yy = num('y2');
         if (isNaN(x) || isNaN(yy) || yy === 0) return err(S('fill', 'Please fill the numbers.'));
-        show(row(S('result', 'Result'), fmt(x) + ' ' + S('isPct', 'is') + ' <b>' + fmt(x / yy * 100) + '%</b> ' + S('of', 'of') + ' ' + fmt(yy), true));
-      } else { // change from A to B
+        show(row(T('isT', '{x} out of {y} as a percent', { x: fmt(x), y: fmt(yy) }), '<b>' + fmt(x / yy * 100) + '%</b>', true) +
+          work('(' + fmt(x) + ' ÷ ' + fmt(yy) + ') × 100 = ' + fmt(x / yy * 100) + '%'));
+      } else if (mode === 'change') { // change from A to B
         var a = num('a'), b = num('b');
         if (isNaN(a) || isNaN(b) || a === 0) return err(S('fill', 'Please fill the numbers.'));
         var ch = (b - a) / a * 100;
         show(row(S('change', 'Change'), '<b>' + (ch >= 0 ? '+' : '') + fmt(ch) + '%</b> ' + (ch >= 0 ? S('up', 'increase') : S('down', 'decrease')), true) +
-          row(S('diff', 'Difference'), (b - a >= 0 ? '+' : '') + fmt(b - a)));
+          row(S('diff', 'Difference'), (b - a >= 0 ? '+' : '') + fmt(b - a)) +
+          work('(' + fmt(b) + ' − ' + fmt(a) + ') ÷ ' + fmt(a) + ' × 100 = ' + fmt(ch) + '%'));
+      } else if (mode === 'addsub') { // N + X% and N − X% together (GST, discount, hike)
+        var n = num('n'), q = num('p2');
+        if (isNaN(n) || isNaN(q)) return err(S('fill', 'Please fill the numbers.'));
+        var part = n * q / 100, o = { n: fmt(n), p: fmt(q) };
+        show(row(T('plusT', '{n} + {p}%', o), '<b>' + fmt(n + part) + '</b>', true) +
+          row(T('minusT', '{n} − {p}%', o), '<b>' + fmt(n - part) + '</b>', true) +
+          row(T('amtT', '{p}% of {n}', o), fmt(part)) +
+          work(fmt(n) + ' × ' + fmt(1 + q / 100, 4).replace(/\.?0+$/, '') + ' = ' + fmt(n + part) + '; ' + fmt(n) + ' × ' + fmt(1 - q / 100, 4).replace(/\.?0+$/, '') + ' = ' + fmt(n - part)));
+      } else { // reverse: R is P% of what? and the value before a P% rise / fall
+        var r = num('r'), pp = num('p3');
+        if (isNaN(r) || isNaN(pp) || pp === 0) return err(S('fill', 'Please fill the numbers.'));
+        var o2 = { r: fmt(r), p: fmt(pp) };
+        var html = row(T('origT', 'Number whose {p}% is {r}', o2), '<b>' + fmt(r * 100 / pp) + '</b>', true) +
+          row(T('upT', 'Before a {p}% increase', o2), fmt(r / (1 + pp / 100)));
+        if (pp < 100) html += row(T('downT', 'Before a {p}% decrease', o2), fmt(r / (1 - pp / 100)));
+        show(html + work(fmt(r) + ' × 100 ÷ ' + fmt(pp) + ' = ' + fmt(r * 100 / pp) + '; ' + fmt(r) + ' ÷ ' + fmt(1 + pp / 100, 4).replace(/\.?0+$/, '') + ' = ' + fmt(r / (1 + pp / 100))));
       }
     },
     emi: function () {
