@@ -167,7 +167,7 @@ const FEST_SEO = {
 
 // ---- New Year: 1 January every year, so everything is worked out from the year
 FEST_SEO['new-year'] = {
-  updated: '2026-12-04',
+  updated: '2026-12-05', // 5 Dec: world new-year times in IST (src/ny-world.mjs)
   vars: (y, code) => {
     const lp = isLeap(y), nly = nextLeap(y), eve = `${y - 1}-12-31`, hny = HINDU_NY[y];
     const LEAP = {

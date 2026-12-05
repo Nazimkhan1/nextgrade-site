@@ -34,6 +34,7 @@ import { FULLFORMS, FF_UI, ffSlug } from './src/fullforms.mjs';
 import { FF_MORE, FF_MORE_H, ffMoreDate } from './src/fullforms-more.mjs';
 import { FF_HINDI } from './src/fullforms-hindi.mjs';
 import { FF_PLUS, FF_PLUS_UI } from './src/fullforms-plus.mjs';
+import { NY_PLACES, NY_UI, nyIST } from './src/ny-world.mjs';
 // "<ABBR> full form in Hindi": label for the definition box + one FAQ (Search Console 30 Nov: "uae full form in hindi", "यूएई का फुल फॉर्म हिंदी में")
 const FF_HI_UI = {
   hi: { l: (a) => `${a} का हिंदी में फुल फॉर्म`, q: (a) => `${a} का हिंदी में फुल फॉर्म क्या है?`, a: (a, f, h) => `हिंदी में ${a} का फुल फॉर्म "${h}" है (अंग्रेज़ी में: ${f})।` },
@@ -903,7 +904,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
     const nd = nextFestivalDate(f.slug, L.code, x.name, todayIST());
     const why = whyFaq(f.slug, L.code);
     const seo = festSeo(f.slug, L.code, nd); // keyword title/desc + extra sections/FAQs from GSC queries (src/festival-seo.mjs)
-    const faq = [...(nd ? [{ q: nd.q, a: nd.a }] : []), ...(seo ? seo.faq : []), ...(why ? [why] : []), ...x.faq];
+    const faq = [...(nd ? [{ q: nd.q, a: nd.a }] : []), ...(seo ? seo.faq : []), ...(f.slug === 'new-year' ? NY_UI.faq[L.code].map(([q, a]) => ({ q, a })) : []), ...(why ? [why] : []), ...x.faq];
     write(
       L,
       path,
@@ -932,6 +933,7 @@ ${NAAM_LIVE && NAAM_OCCASIONS.some((o) => o.slug === f.slug) ? `<div class="btns
 <div class="fact"><b>${esc(F.where)}</b>${esc(x.where)}</div>
 </div>
 ${[...(seo ? seo.sections : []), ...x.sections].map((s) => `<h2>${esc(s.h)}</h2>\n${paragraphs(s.p)}`).join('\n')}
+${f.slug === 'new-year' ? `<h2>🌍 ${esc(NY_UI.h[L.code])}</h2>\n<p>${esc(NY_UI.note[L.code])}</p>\n<div class="table-wrap"><table class="months"><thead><tr><th>${esc(NY_UI.cols[L.code][0])}</th><th>${esc(NY_UI.cols[L.code][1])}</th></tr></thead><tbody>${NY_PLACES.map(([off, n, t]) => `<tr${off === 330 ? ' style="font-weight:700"' : ''}><td>${t && TIME_INDIA_LIVE ? `<a href="${P(L, t)}">${esc(n[L.code])}</a>` : esc(n[L.code])}</td><td>${esc(nyIST(off, L.code))}</td></tr>`).join('')}</tbody></table></div>` : ''}
 ${seo && seo.links ? `<h2>${esc(seo.links.h)}</h2>\n<p class="chips">${seo.links.items.map(([href, label]) => `<a class="tag" href="${href.startsWith('=') ? href.slice(1) : P(L, href)}">${esc(label)}</a>`).join(' ')}</p>` : ''}
 <div class="ad" aria-hidden="true"></div>
 <h2>${esc(F.wishesH(x.name))}</h2>
