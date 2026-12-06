@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case Converter — UPPER, lower, Title Case फ़्री | NextGrade</title>
+<meta name="description" content="English टेक्स्ट को UPPERCASE, lowercase, Title या Sentence case में बदलें; फ़ालतू स्पेस, खाली लाइनें, डुप्लिकेट हटाएँ, A–Z करें। फ़्री, फ़ोन में ही।">
+<meta name="theme-color" content="#1971c2">
+<link rel="canonical" href="https://nextgrade.in/tools/case-converter/">
+<meta property="og:title" content="Case Converter + Text Tools — फ़्री | NextGrade">
+<meta property="og:description" content="UPPER, lower, Title, Sentence case; extra spaces, खाली लाइनें, डुप्लिकेट हटाएँ; sort, find-replace — सब फ़ोन में।">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #e7f5ff; --card: #fff; --ink: #102a43; --muted: #52606d; --brand: #1971c2; --line: #c5dff5; --hl: #d0ebff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input, textarea { font: inherit; }
+.langsel, .inp { padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); min-width: 0; }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: clamp(24px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.lead { color: var(--muted); margin: 0 0 8px; }
+.trust { display: inline-block; background: #e6fcf5; color: #087f5b; border: 1px solid #96f2d7; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
+.card h2 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: 21px; margin: 0 0 8px; }
+.card h3 { font-size: 15px; margin: 12px 0 6px; color: var(--muted); }
+textarea#txt { width: 100%; min-height: 210px; resize: vertical; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font-size: 16px; line-height: 1.5; }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--muted); margin: 6px 0 0; } .stats b { color: var(--ink); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; }
+.bar button { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 10px; padding: 8px 12px; font-weight: 700; font-size: 14px; cursor: pointer; }
+.bar button:hover { background: var(--hl); }
+.bar button.main { background: var(--brand); border-color: var(--brand); color: #fff; }
+.fr { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; }
+@media (max-width: 560px) { .fr { grid-template-columns: 1fr; } }
+label.f { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.chk { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; margin-top: 6px; }
+.msg { min-height: 1.4em; font-size: 14px; font-weight: 700; color: #087f5b; margin-top: 8px; }
+.note { font-size: 14px; color: var(--muted); }
+table.ex { width: 100%; border-collapse: collapse; font-size: 14px; } table.ex td, table.ex th { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: left; vertical-align: top; }
+details { border-top: 1px solid var(--line); padding: 10px 0; } details:first-of-type { border-top: 0; }
+summary { font-weight: 700; cursor: pointer; }
+ul.tips { padding-left: 20px; margin: 4px 0; } ul.tips li { margin: 4px 0; }
+.hidden { display: none !important; }
+.more { display: flex; flex-wrap: wrap; gap: 8px; } .more a { text-decoration: none; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 7px 13px; font-weight: 600; font-size: 14px; }
+footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px 0 40px; } footer a { color: var(--muted); }
+#selftest { white-space: pre-wrap; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; font-size: 12px; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0b1a2a; --card: #11263b; --ink: #e3f0fb; --muted: #9fb3c8; --line: #24425f; --hl: #1a3552; } .langsel, .inp, textarea#txt, .bar button, .more a { background: #11263b; color: var(--ink); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://nextgrade.in/">NextGrade<small data-t="brandSub"></small></a>
+    <select class="langsel" id="langSel" aria-label="Language"><option value="hi">हिंदी</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="bn">বাংলা</option></select>
+  </header>
+  <h1 data-t="title">🔠 Case Converter — UPPER, lower, Title Case</h1>
+  <p class="lead" data-t="sub"></p>
+  <span class="trust" data-t="trust"></span>
+  <pre id="selftest" class="hidden"></pre>
+
+  <section class="card">
+    <textarea id="txt" spellcheck="false" aria-label="Text"></textarea>
+    <div class="stats" id="stats"></div>
+    <h3 data-t="caseH"></h3>
+    <div class="bar">
+      <button type="button" data-op="upper">UPPERCASE</button>
+      <button type="button" data-op="lower">lowercase</button>
+      <button type="button" data-op="title">Title Case</button>
+      <button type="button" data-op="sentence">Sentence case</button>
+      <button type="button" data-op="capword">Capitalize Each Word</button>
+      <button type="button" data-op="swap">sWAP cASE</button>
+    </div>
+    <h3 data-t="cleanH"></h3>
+    <div class="bar">
+      <button type="button" data-op="spaces" data-t="bSpaces"></button>
+      <button type="button" data-op="empty" data-t="bEmpty"></button>
+      <button type="button" data-op="join" data-t="bJoin"></button>
+      <button type="button" data-op="trim" data-t="bTrim"></button>
+    </div>
+    <h3 data-t="linesH"></h3>
+    <div class="bar">
+      <button type="button" data-op="az" data-t="bAz"></button>
+      <button type="button" data-op="za" data-t="bZa"></button>
+      <button type="button" data-op="dedupe" data-t="bDedupe"></button>
+      <button type="button" data-op="reverse" data-t="bReverse"></button>
+      <button type="button" data-op="number" data-t="bNumber"></button>
+    </div>
+    <h3 data-t="frH"></h3>
+    <div class="fr">
+      <label class="f"><span data-t="find"></span><input class="inp" id="fFind" autocomplete="off"></label>
+      <label class="f"><span data-t="repl"></span><input class="inp" id="fRepl" autocomplete="off"></label>
+      <div class="bar"><button type="button" data-op="replace" data-t="bReplace"></button></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="fCase"> <span data-t="matchCase"></span></label>
+    <div class="bar" style="margin-top:14px">
+      <button type="button" class="main" id="copy" data-t="copy"></button>
+      <button type="button" id="undo" data-t="undo"></button>
+      <button type="button" id="dl" data-t="dl"></button>
+      <button type="button" id="clear" data-t="clear"></button>
+    </div>
+    <div class="msg" id="msg" aria-live="polite"></div>
+  </section>
+
+  <section class="card"><h2 data-t="exH"></h2><table class="ex" id="ex"></table><p class="note" data-t="exNote"></p></section>
+  <section class="card"><h2 data-t="useH"></h2><ul class="tips" id="uses"></ul></section>
+  <section class="card"><h2 data-t="faqH"></h2><div id="faq"></div></section>
+  <section class="card"><h2 data-t="moreH"></h2><div class="more" id="more"></div></section>
+  <footer>© 2026 NextGrade · <span data-t="privacy"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a></footer>
+</div>
+<script type="application/ld+json" id="faq-ld">{}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Case Converter — NextGrade","url":"https://nextgrade.in/tools/case-converter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script>
+const SAMPLE = 'my  name is rahul sharma.   i live in lucknow.\n\nTHIS IS A TEST OF THE CASE CONVERTER.';
+const I18N = {
+  hi: { brandSub: 'फ़्री टूल्स', title: '🔠 Case Converter — UPPER, lower, Title Case', sub: 'English टेक्स्ट पेस्ट करें और एक टैप में बड़े/छोटे अक्षर बदलें, फ़ालतू स्पेस व खाली लाइनें हटाएँ, लाइनें A–Z करें या कोई शब्द ढूँढकर बदलें।', trust: '🔒 टेक्स्ट आपके फ़ोन में ही रहता है — कहीं भेजा या सेव नहीं होता',
+    caseH: 'अक्षर (केस) बदलें', cleanH: 'साफ़ करें', linesH: 'लाइनें', frH: 'ढूँढें और बदलें', bSpaces: 'फ़ालतू स्पेस हटाएँ', bEmpty: 'खाली लाइनें हटाएँ', bJoin: 'सब एक लाइन में', bTrim: 'हर लाइन के आगे-पीछे का स्पेस हटाएँ', bAz: 'A → Z', bZa: 'Z → A', bDedupe: 'डुप्लिकेट लाइनें हटाएँ', bReverse: 'उल्टा क्रम', bNumber: '1. 2. 3. नंबर लगाएँ', find: 'ढूँढें', repl: 'इससे बदलें', bReplace: 'सब बदलें', matchCase: 'बड़े-छोटे अक्षर का फ़र्क़ रखें',
+    copy: '📋 कॉपी', copied: '✓ कॉपी हो गया', undo: '↩️ वापस', dl: '⬇️ .txt डाउनलोड', clear: '🗑️ साफ़', done: '✓ हो गया', nothing: 'पहले ऊपर टेक्स्ट लिखें या पेस्ट करें', replaced: '{n} जगह बदला', removedDup: '{n} डुप्लिकेट लाइन हटीं',
+    stats: ['अक्षर', 'बिना स्पेस', 'शब्द', 'लाइनें'],
+    exH: 'कौन-सा केस कैसा दिखता है', exNote: 'हिंदी (देवनागरी) और बांग्ला में बड़े-छोटे अक्षर नहीं होते, इसलिए केस बटन सिर्फ़ English (रोमन) अक्षरों पर असर करते हैं; स्पेस, लाइन और ढूँढें-बदलें हर भाषा में चलते हैं।',
+    exDesc: { upper: 'सारे अक्षर बड़े — नोटिस, हेडिंग, फ़ॉर्म में नाम', lower: 'सारे अक्षर छोटे — ईमेल ID, वेबसाइट पता', title: 'हर ज़रूरी शब्द बड़े अक्षर से; a, an, the, of, in जैसे छोटे शब्द छोटे — किताब/निबंध का शीर्षक', sentence: 'हर वाक्य का पहला अक्षर बड़ा — सामान्य लेखन, पैराग्राफ़', capword: 'हर शब्द का पहला अक्षर बड़ा — नाम, पता', swap: 'बड़े छोटे और छोटे बड़े — CAPS LOCK ग़लती से चालू रह जाए तो' },
+    useH: 'कब काम आता है', uses: ['CAPS LOCK चालू रहकर पूरा पैराग्राफ़ बड़े अक्षरों में टाइप हो गया — Sentence case से एक टैप में ठीक।', 'फ़ॉर्म में नाम बड़े अक्षरों (CAPITAL LETTERS) में भरना हो — UPPERCASE।', 'PDF या WhatsApp से कॉपी किए टेक्स्ट में टूटी लाइनें और दोहरे स्पेस — "फ़ालतू स्पेस हटाएँ" और "सब एक लाइन में"।', 'छात्रों के नाम या सामान की लिस्ट A–Z करनी हो, या दोहराए नाम हटाने हों — लाइन वाले बटन।', 'असाइनमेंट/प्रोजेक्ट का शीर्षक सही ढंग से — Title Case।'],
+    faqH: 'अक्सर पूछे जाने वाले सवाल', faq: [
+      ['Title Case और Capitalize Each Word में क्या फ़र्क़ है?', 'Capitalize Each Word हर शब्द का पहला अक्षर बड़ा करता है। Title Case अंग्रेज़ी शीर्षक के नियम मानता है — a, an, the, and, of, in, on, to जैसे छोटे शब्द बीच में छोटे रहते हैं, पर पहला और आख़िरी शब्द हमेशा बड़े अक्षर से।'],
+      ['क्या यह हिंदी टेक्स्ट पर काम करता है?', 'देवनागरी में बड़े-छोटे अक्षर होते ही नहीं, इसलिए केस बटन हिंदी शब्दों को नहीं बदलते। बाक़ी सब — फ़ालतू स्पेस, खाली लाइनें, sort, डुप्लिकेट हटाना, ढूँढें-बदलें — हिंदी, बांग्ला और उर्दू में भी चलता है।'],
+      ['मेरा टेक्स्ट कहीं सेव होता है?', 'नहीं। सब कुछ आपके ब्राउज़र में होता है, टेक्स्ट किसी सर्वर पर नहीं जाता। पेज बंद करते ही मिट जाता है।'],
+      ['ग़लती से बटन दब गया तो?', '"↩️ वापस" दबाएँ — पिछले 20 बदलाव तक वापस जा सकते हैं।'],
+      ['Sentence case में "I" और नाम?', 'अकेला "i" अपने-आप "I" बन जाता है। पर लोगों और शहरों के नाम टूल नहीं पहचानता — उन्हें बाद में ख़ुद ठीक करें।']],
+    moreH: 'और काम के टूल्स', privacy: 'टेक्स्ट आपके फ़ोन में ही बदलता है' },
+  en: { brandSub: 'Free tools', title: '🔠 Case Converter — UPPER, lower, Title Case', sub: 'Paste text and change it to upper or lower case in one tap, remove extra spaces and empty lines, sort lines A–Z or find and replace a word.', trust: '🔒 Your text stays on your phone — nothing is sent or saved',
+    caseH: 'Change case', cleanH: 'Clean up', linesH: 'Lines', frH: 'Find and replace', bSpaces: 'Remove extra spaces', bEmpty: 'Remove empty lines', bJoin: 'Join into one line', bTrim: 'Trim each line', bAz: 'A → Z', bZa: 'Z → A', bDedupe: 'Remove duplicate lines', bReverse: 'Reverse order', bNumber: 'Number lines 1. 2. 3.', find: 'Find', repl: 'Replace with', bReplace: 'Replace all', matchCase: 'Match case',
+    copy: '📋 Copy', copied: '✓ Copied', undo: '↩️ Undo', dl: '⬇️ Download .txt', clear: '🗑️ Clear', done: '✓ Done', nothing: 'Type or paste some text above first', replaced: 'Replaced {n} times', removedDup: 'Removed {n} duplicate lines',
+    stats: ['Characters', 'Without spaces', 'Words', 'Lines'],
+    exH: 'What each case looks like', exNote: 'Hindi (Devanagari) and Bangla have no capital letters, so the case buttons only change English (Roman) letters; spaces, lines and find-replace work in every language.',
+    exDesc: { upper: 'All capitals — notices, headings, names on forms', lower: 'All small — email IDs, web addresses', title: 'Important words capitalised; short words like a, an, the, of, in stay small — titles of books and essays', sentence: 'First letter of every sentence capital — normal writing', capword: 'First letter of every word capital — names, addresses', swap: 'Capitals become small and small become capitals — when CAPS LOCK was left on' },
+    useH: 'When it helps', uses: ['CAPS LOCK was on and a whole paragraph came out in capitals — fix it with Sentence case in one tap.', 'A form asks for your name in CAPITAL LETTERS — UPPERCASE.', 'Text copied from a PDF or WhatsApp has broken lines and double spaces — "Remove extra spaces" and "Join into one line".', 'Sort a list of student names or items A–Z, or remove repeated names — the line buttons.', 'Write an assignment or project title correctly — Title Case.'],
+    faqH: 'Frequently asked questions', faq: [
+      ['What is the difference between Title Case and Capitalize Each Word?', 'Capitalize Each Word capitalises the first letter of every word. Title Case follows English title rules — short words like a, an, the, and, of, in, on, to stay small in the middle, but the first and last words are always capitalised.'],
+      ['Does it work on Hindi text?', 'Devanagari has no capital letters, so the case buttons leave Hindi words as they are. Everything else — extra spaces, empty lines, sorting, removing duplicates, find and replace — works in Hindi, Bangla and Urdu too.'],
+      ['Is my text saved anywhere?', 'No. Everything happens in your browser and the text never goes to a server. It is gone when you close the page.'],
+      ['What if I press a button by mistake?', 'Press "↩️ Undo" — you can go back up to 20 steps.'],
+      ['What about "I" and names in Sentence case?', 'A lone "i" becomes "I" automatically. The tool cannot recognise names of people and places, so fix those yourself afterwards.']],
+    moreH: 'More handy tools', privacy: 'Your text is changed on your phone' },
+  hinglish: { brandSub: 'Free tools', title: '🔠 Case Converter — UPPER, lower, Title Case', sub: 'English text paste karo aur ek tap mein bade/chhote akshar badlo, faltu space aur khaali lines hatao, lines A–Z karo ya koi shabd dhoondh kar badlo.', trust: '🔒 Text aapke phone mein hi rehta hai — kahin bheja ya save nahi hota',
+    caseH: 'Akshar (case) badlo', cleanH: 'Saaf karo', linesH: 'Lines', frH: 'Dhoondho aur badlo', bSpaces: 'Faltu space hatao', bEmpty: 'Khaali lines hatao', bJoin: 'Sab ek line mein', bTrim: 'Har line ke aage-peeche ka space hatao', bAz: 'A → Z', bZa: 'Z → A', bDedupe: 'Duplicate lines hatao', bReverse: 'Ulta kram', bNumber: '1. 2. 3. number lagao', find: 'Dhoondho', repl: 'Isse badlo', bReplace: 'Sab badlo', matchCase: 'Bade-chhote akshar ka farak rakho',
+    copy: '📋 Copy', copied: '✓ Copy ho gaya', undo: '↩️ Wapas', dl: '⬇️ .txt download', clear: '🗑️ Saaf', done: '✓ Ho gaya', nothing: 'Pehle upar text likho ya paste karo', replaced: '{n} jagah badla', removedDup: '{n} duplicate line hatin',
+    stats: ['Akshar', 'Bina space', 'Shabd', 'Lines'],
+    exH: 'Kaun-sa case kaisa dikhta hai', exNote: 'Hindi (Devanagari) aur Bangla mein bade-chhote akshar nahi hote, isliye case button sirf English (Roman) akshar badalte hain; space, line aur dhoondho-badlo har bhasha mein chalte hain.',
+    exDesc: { upper: 'Saare akshar bade — notice, heading, form mein naam', lower: 'Saare akshar chhote — email ID, website pata', title: 'Har zaroori shabd bade akshar se; a, an, the, of, in jaise chhote shabd chhote — kitaab/nibandh ka title', sentence: 'Har vaakya ka pehla akshar bada — aam likhai', capword: 'Har shabd ka pehla akshar bada — naam, pata', swap: 'Bade chhote aur chhote bade — CAPS LOCK galti se on reh jaaye to' },
+    useH: 'Kab kaam aata hai', uses: ['CAPS LOCK on rehkar poora paragraph bade aksharon mein type ho gaya — Sentence case se ek tap mein theek.', 'Form mein naam CAPITAL LETTERS mein bharna ho — UPPERCASE.', 'PDF ya WhatsApp se copy kiye text mein tooti lines aur double space — "Faltu space hatao" aur "Sab ek line mein".', 'Students ke naam ya saamaan ki list A–Z karni ho, ya dohraaye naam hatane hon — line wale button.', 'Assignment/project ka title sahi dhang se — Title Case.'],
+    faqH: 'Aksar poochhe jaane wale sawaal', faq: [
+      ['Title Case aur Capitalize Each Word mein kya farak hai?', 'Capitalize Each Word har shabd ka pehla akshar bada karta hai. Title Case English title ke niyam maanta hai — a, an, the, and, of, in, on, to jaise chhote shabd beech mein chhote rehte hain, par pehla aur aakhri shabd hamesha bade akshar se.'],
+      ['Kya ye Hindi text par kaam karta hai?', 'Devanagari mein bade-chhote akshar hote hi nahi, isliye case button Hindi shabd nahi badalte. Baaki sab — faltu space, khaali lines, sort, duplicate hatana, dhoondho-badlo — Hindi, Bangla aur Urdu mein bhi chalta hai.'],
+      ['Mera text kahin save hota hai?', 'Nahi. Sab kuch aapke browser mein hota hai, text kisi server par nahi jaata. Page band karte hi mit jaata hai.'],
+      ['Galti se button dab gaya to?', '"↩️ Wapas" dabao — pichhle 20 badlav tak wapas ja sakte ho.'],
+      ['Sentence case mein "I" aur naam?', 'Akela "i" apne aap "I" ban jaata hai. Par logon aur shehron ke naam tool nahi pehchaanta — unhe baad mein khud theek karo.']],
+    moreH: 'Aur kaam ke tools', privacy: 'Text aapke phone mein hi badalta hai' },
+  bn: { brandSub: 'ফ্রি টুলস', title: '🔠 Case Converter — UPPER, lower, Title Case', sub: 'English লেখা পেস্ট করুন আর এক ট্যাপে বড়/ছোট হাতের অক্ষর বদলান, বাড়তি স্পেস ও ফাঁকা লাইন সরান, লাইন A–Z সাজান বা কোনো শব্দ খুঁজে বদলান।', trust: '🔒 লেখা আপনার ফোনেই থাকে — কোথাও পাঠানো বা সেভ হয় না',
+    caseH: 'অক্ষর (কেস) বদলান', cleanH: 'পরিষ্কার করুন', linesH: 'লাইন', frH: 'খুঁজুন ও বদলান', bSpaces: 'বাড়তি স্পেস সরান', bEmpty: 'ফাঁকা লাইন সরান', bJoin: 'সব এক লাইনে', bTrim: 'প্রতি লাইনের আগে-পরের স্পেস সরান', bAz: 'A → Z', bZa: 'Z → A', bDedupe: 'ডুপ্লিকেট লাইন সরান', bReverse: 'উল্টো ক্রম', bNumber: '1. 2. 3. নম্বর দিন', find: 'খুঁজুন', repl: 'এটা দিয়ে বদলান', bReplace: 'সব বদলান', matchCase: 'বড়-ছোট অক্ষরের তফাত রাখুন',
+    copy: '📋 কপি', copied: '✓ কপি হয়েছে', undo: '↩️ আগের অবস্থা', dl: '⬇️ .txt ডাউনলোড', clear: '🗑️ মুছুন', done: '✓ হয়ে গেছে', nothing: 'আগে ওপরে কিছু লিখুন বা পেস্ট করুন', replaced: '{n} জায়গায় বদলানো হল', removedDup: '{n}টি ডুপ্লিকেট লাইন সরানো হল',
+    stats: ['অক্ষর', 'স্পেস ছাড়া', 'শব্দ', 'লাইন'],
+    exH: 'কোন কেস দেখতে কেমন', exNote: 'বাংলা আর হিন্দিতে বড়-ছোট হাতের অক্ষর নেই, তাই কেস বোতাম শুধু English (রোমান) অক্ষর বদলায়; স্পেস, লাইন আর খুঁজুন-বদলান সব ভাষায় চলে।',
+    exDesc: { upper: 'সব অক্ষর বড় — নোটিস, শিরোনাম, ফর্মে নাম', lower: 'সব অক্ষর ছোট — ইমেল ID, ওয়েবসাইটের ঠিকানা', title: 'জরুরি শব্দ বড় অক্ষরে; a, an, the, of, in-এর মতো ছোট শব্দ ছোট — বই/রচনার শিরোনাম', sentence: 'প্রতিটি বাক্যের প্রথম অক্ষর বড় — সাধারণ লেখা', capword: 'প্রতিটি শব্দের প্রথম অক্ষর বড় — নাম, ঠিকানা', swap: 'বড় ছোট আর ছোট বড় — CAPS LOCK ভুল করে চালু থাকলে' },
+    useH: 'কখন কাজে লাগে', uses: ['CAPS LOCK চালু থেকে পুরো অনুচ্ছেদ বড় অক্ষরে টাইপ হয়ে গেছে — Sentence case দিয়ে এক ট্যাপে ঠিক।', 'ফর্মে নাম CAPITAL LETTERS-এ লিখতে হবে — UPPERCASE।', 'PDF বা WhatsApp থেকে কপি করা লেখায় ভাঙা লাইন আর দুটো করে স্পেস — "বাড়তি স্পেস সরান" আর "সব এক লাইনে"।', 'ছাত্রছাত্রীর নাম বা জিনিসের তালিকা A–Z সাজাতে, বা একই নাম বারবার থাকলে সরাতে — লাইনের বোতাম।', 'অ্যাসাইনমেন্ট/প্রজেক্টের শিরোনাম ঠিকভাবে — Title Case।'],
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন', faq: [
+      ['Title Case আর Capitalize Each Word-এ তফাত কী?', 'Capitalize Each Word প্রতিটি শব্দের প্রথম অক্ষর বড় করে। Title Case ইংরেজি শিরোনামের নিয়ম মানে — a, an, the, and, of, in, on, to-এর মতো ছোট শব্দ মাঝখানে ছোট থাকে, কিন্তু প্রথম আর শেষ শব্দ সবসময় বড় অক্ষরে।'],
+      ['বাংলা লেখায় কাজ করে?', 'বাংলায় বড়-ছোট হাতের অক্ষর নেই, তাই কেস বোতাম বাংলা শব্দ বদলায় না। বাকি সব — বাড়তি স্পেস, ফাঁকা লাইন, সাজানো, ডুপ্লিকেট সরানো, খুঁজুন-বদলান — বাংলা, হিন্দি আর উর্দুতেও চলে।'],
+      ['আমার লেখা কোথাও সেভ হয়?', 'না। সব কিছু আপনার ব্রাউজারেই হয়, লেখা কোনো সার্ভারে যায় না। পেজ বন্ধ করলেই মুছে যায়।'],
+      ['ভুল করে বোতাম টিপে ফেললে?', '"↩️ আগের অবস্থা" টিপুন — শেষ 20টি বদল পর্যন্ত ফেরা যায়।'],
+      ['Sentence case-এ "I" আর নাম?', 'একা "i" নিজে থেকেই "I" হয়ে যায়। কিন্তু মানুষ বা জায়গার নাম টুল চিনতে পারে না — সেগুলো পরে নিজে ঠিক করুন।']],
+    moreH: 'আরও কাজের টুলস', privacy: 'লেখা আপনার ফোনেই বদলায়' },
+};
+
+// ---------- text functions (pure, tested in ?selftest) ----------
+const SMALL = new Set('a an the and but or nor for so yet as at by in of off on per to up via vs with from into over'.split(' '));
+const capFirst = (w) => w.replace(/[A-Za-z]/, (c) => c.toUpperCase());
+const OPS = {
+  upper: (s) => s.toUpperCase(),
+  lower: (s) => s.toLowerCase(),
+  capword: (s) => s.toLowerCase().replace(/(^|[\s\-("'“‘/])([a-z])/g, (m, p, c) => p + c.toUpperCase()),
+  // Title Case per line: small words stay lower unless first/last word or right after a colon
+  title: (s) => s.split('\n').map((line) => {
+    const parts = line.toLowerCase().split(/(\s+)/), idx = parts.map((p, i) => (/\S/.test(p) ? i : -1)).filter((i) => i >= 0);
+    return parts.map((p, i) => {
+      if (!/\S/.test(p)) return p;
+      const core = p.replace(/^[^a-z]+|[^a-z]+$/g, ''), first = i === idx[0], last = i === idx[idx.length - 1];
+      const prev = idx[idx.indexOf(i) - 1], afterColon = prev != null && /[:—–]$/.test(parts[prev]);
+      if (!first && !last && !afterColon && SMALL.has(core)) return p;
+      return p.split('-').map(capFirst).join('-');
+    }).join('');
+  }).join('\n'),
+  sentence: (s) => s.toLowerCase().replace(/(^\s*|[.!?।]\s+|\n\s*)([a-z])/g, (m, p, c) => p + c.toUpperCase()).replace(/\bi\b/g, 'I').replace(/\bi'(m|ll|ve|d)\b/g, "I'$1"),
+  swap: (s) => s.replace(/[A-Za-z]/g, (c) => (c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase())),
+  spaces: (s) => s.split('\n').map((l) => l.replace(/[ \t ]+/g, ' ').trim()).join('\n').replace(/\n{3,}/g, '\n\n'),
+  empty: (s) => s.split('\n').filter((l) => l.trim()).join('\n'),
+  join: (s) => s.split(/\n+/).map((l) => l.trim()).filter(Boolean).join(' ').replace(/ {2,}/g, ' '),
+  trim: (s) => s.split('\n').map((l) => l.trim()).join('\n'),
+  az: (s) => s.split('\n').filter((l) => l.trim()).sort(new Intl.Collator(undefined, { sensitivity: 'base', numeric: true }).compare).join('\n'),
+  za: (s) => OPS.az(s).split('\n').reverse().join('\n'),
+  dedupe: (s) => { const seen = new Set(); return s.split('\n').filter((l) => { const k = l.trim().toLowerCase(); if (!k) return true; if (seen.has(k)) return false; seen.add(k); return true; }).join('\n'); },
+  reverse: (s) => s.split('\n').reverse().join('\n'),
+  number: (s) => { let n = 0; return s.split('\n').map((l) => (l.trim() ? `${++n}. ${l.replace(/^\s*\d+[.)]\s*/, '')}` : l)).join('\n'); },
+};
+const replaceAll = (s, find, repl, matchCase) => {
+  if (!find) return { out: s, n: 0 };
+  const re = new RegExp(find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), matchCase ? 'g' : 'gi');
+  let n = 0; const out = s.replace(re, () => { n += 1; return repl; });
+  return { out, n };
+};
+const counts = (s) => ({ ch: [...s].length, ns: [...s.replace(/\s/g, '')].length, w: (s.match(/\S+/g) || []).length, l: s ? s.split('\n').length : 0 });
+
+// ---------- UI ----------
+const $ = (id) => document.getElementById(id);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private */ } } };
+const LANGS = ['hi', 'en', 'hinglish', 'bn'];
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const n = (navigator.language || 'hi').toLowerCase(); return n.startsWith('bn') ? 'bn' : n.startsWith('en') ? 'en' : 'hi'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('cc-lang')) ? store.get('cc-lang') : deviceLang();
+const t = (k) => (I18N[lang] || I18N.hi)[k];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+const hist = [];
+let msgTimer;
+const say = (m) => { $('msg').textContent = m; clearTimeout(msgTimer); msgTimer = setTimeout(() => { $('msg').textContent = ''; }, 2500); };
+const showStats = () => { const c = counts($('txt').value), L = t('stats'); $('stats').innerHTML = [c.ch, c.ns, c.w, c.l].map((v, i) => `<span>${esc(L[i])}: <b>${v.toLocaleString('en-IN')}</b></span>`).join(''); };
+const setText = (v) => { const cur = $('txt').value; if (v === cur) return false; hist.push(cur); if (hist.length > 20) hist.shift(); $('txt').value = v; showStats(); return true; };
+document.querySelectorAll('[data-op]').forEach((b) => b.addEventListener('click', () => {
+  const s = $('txt').value, op = b.dataset.op;
+  if (!s.trim()) { say(t('nothing')); return; }
+  if (op === 'replace') { const r = replaceAll(s, $('fFind').value, $('fRepl').value, $('fCase').checked); setText(r.out); say(fill(t('replaced'), { n: r.n })); return; }
+  const out = OPS[op](s);
+  if (op === 'dedupe') { const n = s.split('\n').length - out.split('\n').length; setText(out); say(fill(t('removedDup'), { n })); return; }
+  setText(out); say(t('done'));
+}));
+$('txt').addEventListener('input', showStats);
+$('undo').addEventListener('click', () => { if (hist.length) { $('txt').value = hist.pop(); showStats(); } });
+$('clear').addEventListener('click', () => { setText(''); $('txt').focus(); });
+$('copy').addEventListener('click', async () => {
+  const s = $('txt').value; if (!s) { say(t('nothing')); return; }
+  try { await navigator.clipboard.writeText(s); } catch (e) { $('txt').select(); try { document.execCommand('copy'); } catch (e2) { /* ignore */ } }
+  say(t('copied'));
+});
+$('dl').addEventListener('click', () => {
+  const s = $('txt').value; if (!s) { say(t('nothing')); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s], { type: 'text/plain;charset=utf-8' })); a.download = 'text.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'hi-Latn' : lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('langSel').value = lang;
+  const ex = 'the story of my life';
+  $('ex').innerHTML = ['upper', 'lower', 'title', 'sentence', 'capword', 'swap'].map((k) => `<tr><td><b>${esc(OPS[k](k === 'swap' ? 'The Story of My Life' : ex))}</b></td><td>${esc(t('exDesc')[k])}</td></tr>`).join('');
+  $('uses').innerHTML = t('uses').map((x) => `<li>${esc(x)}</li>`).join('');
+  $('faq').innerHTML = t('faq').map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  $('faq-ld').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  const more = [[`/tools/word-counter/?lang=${lang}`, '🔢 Word counter'], [`/tools/password-generator/?lang=${lang}`, '🔐 Password generator'], [`/tools/unit-converter/?lang=${lang}`, '📏 Unit converter'], [`/tools/resume-maker/?lang=${lang}`, '📄 Resume maker'], [`/tools/qr-maker/?lang=${lang}`, '📱 QR code']];
+  $('more').innerHTML = more.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('');
+  showStats();
+};
+$('langSel').addEventListener('change', () => { lang = $('langSel').value; store.set('cc-lang', lang); applyLang(); });
+if (!$('txt').value) $('txt').value = SAMPLE;
+applyLang();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ---------- self-test: ?selftest ----------
+if (params.has('selftest')) {
+  const out = [], eq = (name, got, want) => out.push([name, got === want, { got, want }]);
+  eq('upper', OPS.upper('Hello world 1'), 'HELLO WORLD 1');
+  eq('lower', OPS.lower('HeLLo'), 'hello');
+  eq('title small words', OPS.title('the story of my life'), 'The Story of My Life');
+  eq('title last small word', OPS.title('what are you looking for'), 'What Are You Looking For');
+  eq('title after colon', OPS.title('india: a history of the people'), 'India: A History of the People');
+  eq('title hyphen', OPS.title('a well-known fact'), 'A Well-Known Fact');
+  eq('title keeps hindi', OPS.title('नमस्ते india'), 'नमस्ते India');
+  eq('sentence', OPS.sentence('HELLO. how ARE you? i am fine!'), 'Hello. How are you? I am fine!');
+  eq('sentence newline + danda', OPS.sentence('first line\nsecond। third'), 'First line\nSecond। Third');
+  eq('sentence i\'m', OPS.sentence("yes i'm here"), "Yes I'm here");
+  eq('capword', OPS.capword('rahul kumar sharma'), 'Rahul Kumar Sharma');
+  eq('swap', OPS.swap('CAPS lock'), 'caps LOCK');
+  eq('spaces', OPS.spaces('  a   b \t c  \n\n\n\nd '), 'a b c\n\nd');
+  eq('empty lines', OPS.empty('a\n\n \nb'), 'a\nb');
+  eq('join', OPS.join('a\nb\n\n c'), 'a b c');
+  eq('az numeric', OPS.az('item 10\nitem 2\nApple\nbanana'), 'Apple\nbanana\nitem 2\nitem 10');
+  eq('za', OPS.za('a\nc\nb'), 'c\nb\na');
+  eq('dedupe case-insensitive', OPS.dedupe('Ram\nShyam\nram\n\n\nShyam '), 'Ram\nShyam\n\n');
+  eq('reverse', OPS.reverse('1\n2\n3'), '3\n2\n1');
+  eq('number', OPS.number('a\n\nb\n3) c'), '1. a\n\n2. b\n3. c');
+  eq('replace ci', replaceAll('Cat cat CAT', 'cat', 'dog', false).out, 'dog dog dog');
+  eq('replace cs count', replaceAll('Cat cat CAT', 'cat', 'dog', true).n, 1);
+  eq('replace regex chars', replaceAll('a.b.c', '.', '-', true).out, 'a-b-c');
+  eq('counts', JSON.stringify(counts('नमस्ते duniya\nok')), JSON.stringify({ ch: 16, ns: 14, w: 3, l: 2 }));
+  const pass = out.filter((r) => r[1]).length;
+  document.title = `selftest ${pass}/${out.length}`;
+  const pre = $('selftest'); pre.classList.remove('hidden');
+  pre.textContent = `selftest ${pass}/${out.length}\n` + out.filter((r) => !r[1]).map((r) => `FAIL ${r[0]}: ${JSON.stringify(r[2])}`).join('\n');
+}
+</script>
+</body>
+</html>
