@@ -52,7 +52,7 @@ document.querySelectorAll('.share-box:not(.video-share)').forEach((box) => {
 });
 
 // Close the language and menu dropdowns when tapping anywhere else (so only one is open), or on Escape.
-const openMenus = () => document.querySelectorAll('details.lang-menu[open], details.nav-group[open]');
+const openMenus = () => document.querySelectorAll('details.lang-menu[open], details.nav-group[open], details.apps-menu[open]');
 document.addEventListener('click', (e) => {
   openMenus().forEach((d) => { if (!d.contains(e.target)) d.removeAttribute('open'); });
 });

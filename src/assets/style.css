@@ -62,8 +62,19 @@
 .app-btn { position: relative; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border-radius: 50%; text-decoration: none; flex: 0 0 auto; isolation: isolate; }
 .app-btn::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2.5px solid rgba(232, 89, 12, .1); z-index: -2; }
 .app-btn::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(232, 89, 12, 0) 0deg, rgba(232, 89, 12, 0) 70deg, rgba(245, 159, 0, .55) 160deg, rgba(232, 89, 12, .7) 260deg, rgba(214, 51, 108, .75) 355deg, rgba(214, 51, 108, 0) 360deg); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); animation: app-spin 2.6s linear infinite; z-index: -1; }
-.app-btn .app-ico { width: 28px; height: 28px; border-radius: 8px; display: block; box-shadow: 0 1px 3px rgba(20, 26, 64, .35); }
+.app-btn .app-ico { width: 26px; height: 26px; display: block; }
 .app-btn:hover .app-ico { transform: scale(1.08); }
+.apps-menu { position: relative; }
+.apps-menu summary { list-style: none; cursor: pointer; }
+.apps-menu summary::-webkit-details-marker { display: none; }
+.apps-menu[open] summary::after { border-color: rgba(232, 89, 12, .45); }
+.apps-menu ul { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; list-style: none; margin: 0; padding: 6px; width: 270px; max-width: calc(100vw - 24px); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.apps-menu li a { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 10px; color: var(--text); text-decoration: none; }
+.apps-menu li a:hover { background: var(--soft); }
+.apps-menu li .app-ico { width: 40px; height: 40px; flex: 0 0 auto; border-radius: 10px; }
+.apps-menu li span { display: flex; flex-direction: column; line-height: 1.3; }
+.apps-menu li b { font-size: 15px; }
+.apps-menu li small { font-size: 12.5px; color: var(--muted); }
 @keyframes app-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .app-btn::before { animation: none; } }
 .theme-btn .t-sun { display: none; }
@@ -382,7 +393,7 @@ main > .wrap > section > h2:first-child { margin-top: 22px; }
   .head-right { gap: 5px; }
   .lang-menu summary { padding: 6px 9px; gap: 4px; }
   .app-btn { width: 38px; height: 38px; }
-  .app-btn .app-ico { width: 25px; height: 25px; }
+  .app-btn .app-ico { width: 23px; height: 23px; }
   .theme-btn, .menu-btn { width: 36px; height: 36px; }
   .lang-menu summary::after { display: none; }
 }
@@ -390,3 +401,4 @@ main > .wrap > section > h2:first-child { margin-top: 22px; }
   .logo { font-size: 18px; gap: 6px; }
   .logo-mark { width: 30px; height: 30px; }
 }
+@media (max-width: 440px) { .apps-menu ul { position: fixed; top: 62px; left: auto; right: 10px; width: min(300px, calc(100vw - 20px)); } }
