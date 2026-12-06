@@ -28,7 +28,7 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/fonts/css/7d65e4b9b2f2.css">
 <script>try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/style.css?v=mxbpea60">
+<link rel="stylesheet" href="/assets/style.css?v=mxc098i2">
 <meta name="google-adsense-account" content="ca-pub-4135041725422483">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nextgrade.in/en/"},{"@type":"ListItem","position":2,"name":"Application formats","item":"https://nextgrade.in/en/application/"},{"@type":"ListItem","position":3,"name":"TC (transfer certificate) application","item":"https://nextgrade.in/en/application/tc-application/"}]}</script>
@@ -48,23 +48,23 @@
 <div class="ap-bar no-print"><b>Letter language:</b> <button type="button" class="btn btn-ghost" data-ll="hi">हिंदी</button><button type="button" class="btn btn-primary" data-ll="en">English</button></div>
 <h2 class="no-print">Your letter</h2><div id="ap-letter" class="ap-l">To
 The Principal,
-{school},
-{city}.
+[School name],
+[City / place].
 
-Date: {today}
+Date: [date]
 
 Subject: Application for Transfer Certificate (TC)
 
 Respected Sir/Madam,
-I, {name}, son of Mr. {father}, am a student of Class {cls} (Roll No. {roll}) in your school. Due to {reason}, I will not be able to continue my studies here.
+I, [Your name], son of Mr. [Father’s / guardian’s name], am a student of Class [Class] (Roll No. [Roll number]) in your school. Due to [Reason (short)], I will not be able to continue my studies here.
 
 Kindly issue me my Transfer Certificate. No fees or library books are due from me.
 
 Thanking you.
 
 Yours obediently,
-{name}
-Class {cls}, Roll No. {roll}</div>
+[Your name]
+Class [Class], Roll No. [Roll number]</div>
 <div class="ap-bar no-print"><button type="button" class="btn btn-primary" id="ap-copy">📋 Copy</button><button type="button" class="btn btn-ghost" onclick="print()">🖨️ Print</button><button type="button" class="btn btn-ghost" id="ap-wa">📤 WhatsApp</button></div><script>(function(){var TPL={"hi":"सेवा में,\nश्रीमान प्रधानाचार्य महोदय,\n{school},\n{city}।\n\nविषय: स्थानांतरण प्रमाण पत्र (TC) हेतु प्रार्थना पत्र।\n\nमहोदय,\nसविनय निवेदन है कि मैं {name}, ⟦g:पुत्र|पुत्री⟧ श्री {father}, आपके विद्यालय की कक्षा {cls} (रोल नंबर {roll}) ⟦g:का छात्र|की छात्रा⟧ हूँ। {reason} के कारण अब मैं इस विद्यालय में अपनी पढ़ाई जारी नहीं रख ⟦g:पाऊँगा|पाऊँगी⟧।\n\nअतः आपसे प्रार्थना है कि मुझे स्थानांतरण प्रमाण पत्र (TC) देने की कृपा करें। मेरी कोई फ़ीस या पुस्तक विद्यालय की बाक़ी नहीं है।\n\nसधन्यवाद।\n\n⟦g:आपका आज्ञाकारी शिष्य|आपकी आज्ञाकारी शिष्या⟧\n{name}\nकक्षा: {cls}, रोल नंबर: {roll}\nदिनांक: {today}","en":"To\nThe Principal,\n{school},\n{city}.\n\nDate: {today}\n\nSubject: Application for Transfer Certificate (TC)\n\nRespected Sir/Madam,\nI, {name}, ⟦g:son|daughter⟧ of Mr. {father}, am a student of Class {cls} (Roll No. {roll}) in your school. Due to {reason}, I will not be able to continue my studies here.\n\nKindly issue me my Transfer Certificate. No fees or library books are due from me.\n\nThanking you.\n\nYours obediently,\n{name}\nClass {cls}, Roll No. {roll}"},CH=[{"hi":"पिताजी का दूसरे शहर में तबादला होने","en":"my father’s transfer to another city","sh":"","se":""},{"hi":"परिवार के दूसरे शहर में बस जाने","en":"my family moving to another city","sh":"","se":""},{"hi":"आगे की पढ़ाई दूसरे विद्यालय में करने","en":"continuing my studies at another school","sh":"","se":""},{"hi":"घर से विद्यालय की दूरी अधिक होने","en":"the long distance between my home and the school","sh":"","se":""}],BL="__________",CP="Copied!",ll='en',f=document.getElementById('ap-f'),out=document.getElementById('ap-letter'),S={g:0,m:0,p:0,w:0,c:0},chip=-1,chipTxt='';
 function dmy(v){if(!v)return '';var p=v.split('-');return p[2]+'-'+p[1]+'-'+p[0];}
 function sw(t){var r=/⟦(\w):([^⟦⟧]*)⟧/,m;while((m=r.exec(t))){var o=m[2].split('|');t=t.slice(0,m.index)+(o[S[m[1]]]!==undefined?o[S[m[1]]]:o[0])+t.slice(m.index+m[0].length);}return t;}
@@ -84,6 +84,42 @@ document.getElementById('ap-copy').onclick=function(){var s=out.textContent;(nav
 document.getElementById('ap-wa').onclick=function(){location.href='https://wa.me/?text='+encodeURIComponent(out.textContent);};
 vis();render();})();</script>
 <div class="ad no-print" aria-hidden="true"></div>
+<h2>Filled-in sample letter</h2><p class="note">This is an example — use your own name, numbers and dates (fill the form above and the letter is written for you).</p><h3>TC (transfer certificate) application — In English</h3><div class="ap-l" lang="en">To
+The Principal,
+Saraswati Vidya Mandir,
+Lucknow.
+
+Date: 08-01-2027
+
+Subject: Application for Transfer Certificate (TC)
+
+Respected Sir/Madam,
+I, Rahul Sharma, son of Mr. Suresh Sharma, am a student of Class 8 (Roll No. 23) in your school. Due to my father’s transfer to another city, I will not be able to continue my studies here.
+
+Kindly issue me my Transfer Certificate. No fees or library books are due from me.
+
+Thanking you.
+
+Yours obediently,
+Rahul Sharma
+Class 8, Roll No. 23</div><h3>TC (transfer certificate) application — In Hindi (हिंदी में)</h3><div class="ap-l" lang="hi">सेवा में,
+श्रीमान प्रधानाचार्य महोदय,
+सरस्वती विद्या मंदिर,
+लखनऊ।
+
+विषय: स्थानांतरण प्रमाण पत्र (TC) हेतु प्रार्थना पत्र।
+
+महोदय,
+सविनय निवेदन है कि मैं राहुल शर्मा, पुत्र श्री सुरेश शर्मा, आपके विद्यालय की कक्षा 8 (रोल नंबर 23) का छात्र हूँ। पिताजी का दूसरे शहर में तबादला होने के कारण अब मैं इस विद्यालय में अपनी पढ़ाई जारी नहीं रख पाऊँगा।
+
+अतः आपसे प्रार्थना है कि मुझे स्थानांतरण प्रमाण पत्र (TC) देने की कृपा करें। मेरी कोई फ़ीस या पुस्तक विद्यालय की बाक़ी नहीं है।
+
+सधन्यवाद।
+
+आपका आज्ञाकारी शिष्य
+राहुल शर्मा
+कक्षा: 8, रोल नंबर: 23
+दिनांक: 08-01-2027</div>
 <h2>About this letter</h2><p>When a student changes schools, the new school asks for the old school’s Transfer Certificate (TC). It states the class studied up to, that no fees are due and the student’s conduct. You get it by giving the principal a written application.</p><p>Common reasons are a parent’s transfer, the family moving to another city, or further studies at another school. The application can be written by a parent or guardian; for young children that is the usual way.</p><p>If a parent is writing, begin with “I am the father/mother of …, a student of Class … in your school” and end with “Yours faithfully” and the parent’s name. In college, the same letter works for a Migration or Transfer Certificate. Ask the school office whether a character certificate is issued along with the TC, since many new schools ask for both at admission time. Keep two photocopies of the TC; the original usually stays with the new school.</p>
 <h2>Keep in mind</h2><ul><li>The school clears pending fees and library books before issuing a TC.</li><li>Check the date of birth and name spelling on the TC carefully — it follows you everywhere.</li><li>Ask for a copy of the marksheet/report card along with the TC.</li><li>For admission in another state, the TC may need the District Education Officer’s counter-signature.</li></ul>
 
@@ -97,7 +133,7 @@ vis();render();})();</script>
 </div>
 <div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/en/about/">About NextGrade</a><a href="/en/contact/">Contact us</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/en/terms/">Terms of Use</a><a href="/en/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
 </div></footer>
-<script src="/assets/site.js?v=mxbpea60" defer></script>
+<script src="/assets/site.js?v=mxc098i2" defer></script>
 
 </body>
 </html>

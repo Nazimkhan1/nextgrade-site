@@ -42,6 +42,7 @@ export function llmsSections() {
     sec('Islamic duas with Arabic, transliteration and meaning (Quran text from Tanzil, unchanged; Hindi, English, Bengali)', [line('All duas', '/en/dua/'), ...DUA_LIST.map((d) => line(`${d.en} (${d.n} dua${d.n > 1 ? 's' : ''})`, `/en/dua/${d.slug}/`))]),
     sec('Health and morning routine (general wellness, with precautions)', [line('Surya Namaskar — follow-along animated guide', '/en/surya-namaskar/'), line('Pranayama — anulom-vilom, kapalbhati, bhramari, deep breathing (follow-along)', '/en/pranayam/'), line('Winter home remedies (with cautions and when to see a doctor)', '/en/nuskhe/sardi/')]),
     sec('Creator guides', CREATOR.map((g) => line(g.en.h1.replace(/^\S+\s/, ''), `/en/creator-guide/${g.slug}/`))),
+    sec('Valentine Week', [line('Valentine Week 2027 list — Rose Day 7 Feb (Sunday) to Valentine’s Day 14 Feb (Sunday): date, weekday, meaning, gift idea and wishes for each day; 11 Feb is also Vasant Panchami', '/en/valentine-week/')]),
     sec('Festival wishes in more Indian languages', RLANGS.map((l) => line(`${l.en} festival wishes`, `/wishes/${l.slug}/`))),
   ].join('');
 }

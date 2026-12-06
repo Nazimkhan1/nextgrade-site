@@ -28,7 +28,7 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/fonts/css/7d65e4b9b2f2.css">
 <script>try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/style.css?v=mxbpea60">
+<link rel="stylesheet" href="/assets/style.css?v=mxc098i2">
 <meta name="google-adsense-account" content="ca-pub-4135041725422483">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nextgrade.in/en/"},{"@type":"ListItem","position":2,"name":"Application formats","item":"https://nextgrade.in/en/application/"},{"@type":"ListItem","position":3,"name":"Bank account closing application","item":"https://nextgrade.in/en/application/bank-account-close-application/"}]}</script>
@@ -48,24 +48,24 @@
 <div class="ap-bar no-print"><b>Letter language:</b> <button type="button" class="btn btn-ghost" data-ll="hi">हिंदी</button><button type="button" class="btn btn-primary" data-ll="en">English</button></div>
 <h2 class="no-print">Your letter</h2><div id="ap-letter" class="ap-l">To
 The Branch Manager,
-{bank},
-{branch} Branch.
+[Bank name],
+[Branch] Branch.
 
-Date: {today}
+Date: [date]
 
 Subject: Request to close my savings account
 
 Dear Sir/Madam,
-I hold a savings account in your branch, account number {acno}. Due to {reason}, I wish to close this account.
+I hold a savings account in your branch, account number [Account number]. Due to [Reason (short)], I wish to close this account.
 
 Kindly close the account and pay me the balance amount. I am returning the passbook, unused cheque leaves and ATM card with this letter.
 
 Thank you.
 
 Yours faithfully,
-{name}
-A/c No. {acno}
-Address: {address}</div>
+[Your name]
+A/c No. [Account number]
+Address: [Your address]</div>
 <div class="ap-bar no-print"><button type="button" class="btn btn-primary" id="ap-copy">📋 Copy</button><button type="button" class="btn btn-ghost" onclick="print()">🖨️ Print</button><button type="button" class="btn btn-ghost" id="ap-wa">📤 WhatsApp</button></div><script>(function(){var TPL={"hi":"सेवा में,\nशाखा प्रबंधक महोदय,\n{bank},\nशाखा: {branch}।\n\nविषय: बचत खाता बंद करने हेतु आवेदन।\n\nमहोदय,\nनिवेदन है कि मेरा बचत खाता आपकी शाखा में है, जिसकी खाता संख्या {acno} है। {reason} के कारण मैं यह खाता बंद करवाना ⟦g:चाहता|चाहती⟧ हूँ।\n\nकृपया मेरा खाता बंद करके उसमें बची राशि मुझे देने की कृपा करें। पासबुक, बची हुई चेकबुक और ATM कार्ड इस पत्र के साथ जमा कर ⟦g:रहा|रही⟧ हूँ।\n\nसधन्यवाद।\n\nभवदीय,\n{name}\nखाता संख्या: {acno}\nपता: {address}\nदिनांक: {today}","en":"To\nThe Branch Manager,\n{bank},\n{branch} Branch.\n\nDate: {today}\n\nSubject: Request to close my savings account\n\nDear Sir/Madam,\nI hold a savings account in your branch, account number {acno}. Due to {reason}, I wish to close this account.\n\nKindly close the account and pay me the balance amount. I am returning the passbook, unused cheque leaves and ATM card with this letter.\n\nThank you.\n\nYours faithfully,\n{name}\nA/c No. {acno}\nAddress: {address}"},CH=[{"hi":"दूसरे शहर में चले जाने","en":"moving to another city","sh":"","se":""},{"hi":"दूसरे बैंक में खाता होने","en":"having another bank account that I use","sh":"","se":""},{"hi":"खाते का उपयोग न होने","en":"not using this account any more","sh":"","se":""},{"hi":"न्यूनतम बैलेंस रखने में कठिनाई","en":"difficulty in keeping the minimum balance","sh":"","se":""}],BL="__________",CP="Copied!",ll='en',f=document.getElementById('ap-f'),out=document.getElementById('ap-letter'),S={g:0,m:0,p:0,w:0,c:0},chip=-1,chipTxt='';
 function dmy(v){if(!v)return '';var p=v.split('-');return p[2]+'-'+p[1]+'-'+p[0];}
 function sw(t){var r=/⟦(\w):([^⟦⟧]*)⟧/,m;while((m=r.exec(t))){var o=m[2].split('|');t=t.slice(0,m.index)+(o[S[m[1]]]!==undefined?o[S[m[1]]]:o[0])+t.slice(m.index+m[0].length);}return t;}
@@ -85,6 +85,44 @@ document.getElementById('ap-copy').onclick=function(){var s=out.textContent;(nav
 document.getElementById('ap-wa').onclick=function(){location.href='https://wa.me/?text='+encodeURIComponent(out.textContent);};
 vis();render();})();</script>
 <div class="ad no-print" aria-hidden="true"></div>
+<h2>Filled-in sample letter</h2><p class="note">This is an example — use your own name, numbers and dates (fill the form above and the letter is written for you).</p><h3>Bank account closing application — In English</h3><div class="ap-l" lang="en">To
+The Branch Manager,
+State Bank of India,
+Hazratganj, Lucknow Branch.
+
+Date: 08-01-2027
+
+Subject: Request to close my savings account
+
+Dear Sir/Madam,
+I hold a savings account in your branch, account number XXXXXXX4521. Due to moving to another city, I wish to close this account.
+
+Kindly close the account and pay me the balance amount. I am returning the passbook, unused cheque leaves and ATM card with this letter.
+
+Thank you.
+
+Yours faithfully,
+Rahul Sharma
+A/c No. XXXXXXX4521
+Address: 12, Gomti Nagar, Lucknow</div><h3>Bank account closing application — In Hindi (हिंदी में)</h3><div class="ap-l" lang="hi">सेवा में,
+शाखा प्रबंधक महोदय,
+भारतीय स्टेट बैंक,
+शाखा: हज़रतगंज, लखनऊ।
+
+विषय: बचत खाता बंद करने हेतु आवेदन।
+
+महोदय,
+निवेदन है कि मेरा बचत खाता आपकी शाखा में है, जिसकी खाता संख्या XXXXXXX4521 है। दूसरे शहर में चले जाने के कारण मैं यह खाता बंद करवाना चाहता हूँ।
+
+कृपया मेरा खाता बंद करके उसमें बची राशि मुझे देने की कृपा करें। पासबुक, बची हुई चेकबुक और ATM कार्ड इस पत्र के साथ जमा कर रहा हूँ।
+
+सधन्यवाद।
+
+भवदीय,
+राहुल शर्मा
+खाता संख्या: XXXXXXX4521
+पता: 12, गोमती नगर, लखनऊ
+दिनांक: 08-01-2027</div>
 <h2>About this letter</h2><p>An unused account keeps losing money to minimum-balance penalties and yearly card fees, so closing it makes sense. You give a written application (or the bank’s account closure form) at the branch.</p><p>Before closing, check that no EMI, SIP, insurance, gas subsidy or government scheme money is linked to the account — move them to another account first. The balance is paid in cash, by transfer to another account or by demand draft.</p><p>If you want the balance sent to another account, add that account number, bank name and IFSC to the letter. Closing the account of a holder who has died is a different process — it needs the nominee’s or legal heir’s claim, a death certificate and the bank’s claim form. Before you hand over the letter, download or print the last statement of the account; you may need it later for tax records or as proof of old transactions, and it is harder to get once the account is closed.</p>
 <h2>Keep in mind</h2><ul><li>Take the passbook, unused cheque leaves and ATM card — the bank takes them back.</li><li>A joint account needs every holder’s signature.</li><li>Some banks charge a fee if you close within a year of opening.</li><li>Get an acknowledgement of the closure.</li></ul>
 
@@ -98,7 +136,7 @@ vis();render();})();</script>
 </div>
 <div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/en/about/">About NextGrade</a><a href="/en/contact/">Contact us</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/en/terms/">Terms of Use</a><a href="/en/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
 </div></footer>
-<script src="/assets/site.js?v=mxbpea60" defer></script>
+<script src="/assets/site.js?v=mxc098i2" defer></script>
 
 </body>
 </html>

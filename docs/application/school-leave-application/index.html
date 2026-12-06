@@ -28,7 +28,7 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/fonts/css/7d65e4b9b2f2.css">
 <script>try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/style.css?v=mxbpea60">
+<link rel="stylesheet" href="/assets/style.css?v=mxc098i2">
 <meta name="google-adsense-account" content="ca-pub-4135041725422483">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"होम","item":"https://nextgrade.in/"},{"@type":"ListItem","position":2,"name":"एप्लीकेशन फ़ॉर्मेट","item":"https://nextgrade.in/application/"},{"@type":"ListItem","position":3,"name":"स्कूल छुट्टी का प्रार्थना पत्र","item":"https://nextgrade.in/application/school-leave-application/"}]}</script>
@@ -48,22 +48,22 @@
 <div class="ap-bar no-print"><b>पत्र की भाषा:</b> <button type="button" class="btn btn-primary" data-ll="hi">हिंदी</button><button type="button" class="btn btn-ghost" data-ll="en">English</button></div>
 <h2 class="no-print">आपका पत्र</h2><div id="ap-letter" class="ap-l">सेवा में,
 श्रीमान प्रधानाचार्य महोदय,
-{school},
-{city}।
+[स्कूल का नाम],
+[शहर/स्थान]।
 
-विषय: {days} दिन के अवकाश हेतु प्रार्थना पत्र।
+विषय: [कितने] दिन के अवकाश हेतु प्रार्थना पत्र।
 
 महोदय,
-सविनय निवेदन है कि मैं आपके विद्यालय की कक्षा {cls} का छात्र हूँ। {reason} के कारण मैं {from} से {to} तक ({days} दिन) विद्यालय आने में असमर्थ हूँ।
+सविनय निवेदन है कि मैं आपके विद्यालय की कक्षा [कक्षा] का छात्र हूँ। [कारण (छोटे में)] के कारण मैं [छुट्टी कब से] से [छुट्टी कब तक] तक ([कितने] दिन) विद्यालय आने में असमर्थ हूँ।
 
 अतः आपसे प्रार्थना है कि मुझे इन दिनों का अवकाश देने की कृपा करें। इस बीच का छूटा हुआ पाठ मैं सहपाठियों से लेकर पूरा कर लूँगा।
 
 सधन्यवाद।
 
 आपका आज्ञाकारी शिष्य
-नाम: {name}
-कक्षा: {cls}, रोल नंबर: {roll}
-दिनांक: {today}</div>
+नाम: [आपका नाम]
+कक्षा: [कक्षा], रोल नंबर: [रोल नंबर]
+दिनांक: [दिनांक]</div>
 <div class="ap-bar no-print"><button type="button" class="btn btn-primary" id="ap-copy">📋 कॉपी करें</button><button type="button" class="btn btn-ghost" onclick="print()">🖨️ प्रिंट</button><button type="button" class="btn btn-ghost" id="ap-wa">📤 WhatsApp</button></div><script>(function(){var TPL={"hi":"सेवा में,\nश्रीमान प्रधानाचार्य महोदय,\n{school},\n{city}।\n\nविषय: ⟪⟦m:{days} दिन के अवकाश हेतु प्रार्थना पत्र।|बीते दिनों ({days} दिन) के अवकाश हेतु प्रार्थना पत्र।|आधे दिन के अवकाश हेतु प्रार्थना पत्र।⟧⟫\n\nमहोदय,\n⟦p:सविनय निवेदन है कि मैं आपके विद्यालय की कक्षा {cls} ⟦g:का छात्र|की छात्रा⟧ हूँ। {reason} के कारण मैं ⟦m:{from} से {to} तक ({days} दिन) विद्यालय आने में असमर्थ हूँ|{from} से {to} तक ({days} दिन) विद्यालय नहीं आ ⟦g:सका|सकी⟧|{from} को {time} बजे के बाद विद्यालय में नहीं रुक ⟦g:सकूँगा|सकूँगी⟧⟧।\n\nअतः आपसे प्रार्थना है कि मुझे ⟦m:इन दिनों का अवकाश देने|इन दिनों का अवकाश स्वीकृत करने|उस दिन आधे दिन का अवकाश देने⟧ की कृपा करें।⟦m: इस बीच का छूटा हुआ पाठ मैं सहपाठियों से लेकर पूरा कर ⟦g:लूँगा|लूँगी⟧।| छूटा हुआ पाठ मैं सहपाठियों से लेकर पूरा कर ⟦g:लूँगा|लूँगी⟧।|⟧\n\nसधन्यवाद।\n\n⟦g:आपका आज्ञाकारी शिष्य|आपकी आज्ञाकारी शिष्या⟧\nनाम: {name}\nकक्षा: {cls}, रोल नंबर: {roll}\nदिनांक: {today}|सविनय निवेदन है कि ⟦g:मेरा पुत्र|मेरी पुत्री⟧ {name} आपके विद्यालय की कक्षा {cls} (रोल नंबर {roll}) में ⟦g:पढ़ता|पढ़ती⟧ है। {reason} के कारण वह ⟦m:{from} से {to} तक ({days} दिन) विद्यालय नहीं आ ⟦g:सकेगा|सकेगी⟧|{from} से {to} तक ({days} दिन) विद्यालय नहीं आ ⟦g:सका|सकी⟧|{from} को {time} बजे के बाद विद्यालय में नहीं रुक ⟦g:सकेगा|सकेगी⟧⟧।\n\nअतः आपसे प्रार्थना है कि उसे ⟦m:इन दिनों का अवकाश देने|इन दिनों का अवकाश स्वीकृत करने|उस दिन आधे दिन का अवकाश देने⟧ की कृपा करें।\n\nसधन्यवाद।\n\nभवदीय,\n{parent}\n(⟦g:छात्र|छात्रा⟧ {name}, कक्षा {cls} के अभिभावक)\nदिनांक: {today}⟧","en":"To\nThe Principal,\n{school},\n{city}.\n\nDate: {today}\n\nSubject: ⟪⟦m:Application for {days} days’ leave|Application for leave already taken ({days} days)|Application for half-day leave⟧⟫\n\nRespected Sir/Madam,\n⟦p:I am a student of Class {cls} in your school. Due to {reason}, ⟦m:I will not be able to attend school from {from} to {to} ({days} days)|I could not attend school from {from} to {to} ({days} days)|I need to leave school early on {from}, after {time}⟧.\n\nKindly grant me ⟦m:leave for these days. I will complete the missed lessons with the help of my classmates|leave for these days. I will complete the missed lessons with the help of my classmates|half-day leave for that day⟧.\n\nThanking you.\n\nYours obediently,\n{name}\nClass {cls}, Roll No. {roll}|My ⟦g:son|daughter⟧ {name} is a student of Class {cls} (Roll No. {roll}) in your school. Due to {reason}, ⟦g:he|she⟧ ⟦m:will not be able to attend school from {from} to {to} ({days} days)|could not attend school from {from} to {to} ({days} days)|needs to leave school early on {from}, after {time}⟧.\n\nKindly grant ⟦g:him|her⟧ ⟦m:leave for these days|leave for these days|half-day leave for that day⟧.\n\nThanking you.\n\nYours faithfully,\n{parent}\n(Parent of {name}, Class {cls})⟧"},CH=[{"hi":"तेज़ बुख़ार और अस्वस्थता","en":"high fever and ill health","sh":"","se":""},{"hi":"पेट में तेज़ दर्द","en":"a severe stomach ache","sh":"","se":""},{"hi":"चोट लगने","en":"an injury","sh":"","se":""},{"hi":"बड़ी बहन के विवाह","en":"⟦p:my|⟦g:his|her⟧⟧ elder sister’s wedding","sh":"","se":""},{"hi":"बड़े भाई के विवाह","en":"⟦p:my|⟦g:his|her⟧⟧ elder brother’s wedding","sh":"","se":""},{"hi":"घर के ज़रूरी काम से गाँव जाने","en":"urgent work at ⟦p:my|our⟧ native place","sh":"","se":""},{"hi":"घर में धार्मिक कार्यक्रम (पूजा) होने","en":"a religious function at home","sh":"","se":""},{"hi":"परिवार में किसी सदस्य की तबीयत ख़राब होने","en":"the illness of a family member","sh":"","se":""},{"hi":"परिवार में एक सदस्य के निधन","en":"the death of a family member","sh":"शोक अवकाश हेतु प्रार्थना पत्र।","se":"Application for bereavement leave"},{"hi":"डॉक्टर के पास जाँच और इलाज के लिए जाने","en":"a doctor’s appointment","sh":"","se":""},{"hi":"भारी बारिश और जलभराव से रास्ता बंद होने","en":"heavy rain and waterlogging on the way","sh":"","se":""},{"hi":"एक प्रतियोगिता में भाग लेने","en":"taking part in a competition","sh":"प्रतियोगिता में भाग लेने हेतु अवकाश के लिए प्रार्थना पत्र।","se":"Application for leave to take part in a competition"}],BL="__________",CP="कॉपी हो गया!",ll='hi',f=document.getElementById('ap-f'),out=document.getElementById('ap-letter'),S={g:0,m:0,p:0,w:0,c:0},chip=-1,chipTxt='';
 function dmy(v){if(!v)return '';var p=v.split('-');return p[2]+'-'+p[1]+'-'+p[0];}
 function sw(t){var r=/⟦(\w):([^⟦⟧]*)⟧/,m;while((m=r.exec(t))){var o=m[2].split('|');t=t.slice(0,m.index)+(o[S[m[1]]]!==undefined?o[S[m[1]]]:o[0])+t.slice(m.index+m[0].length);}return t;}
@@ -83,6 +83,42 @@ document.getElementById('ap-copy').onclick=function(){var s=out.textContent;(nav
 document.getElementById('ap-wa').onclick=function(){location.href='https://wa.me/?text='+encodeURIComponent(out.textContent);};
 vis();render();})();</script>
 <div class="ad no-print" aria-hidden="true"></div>
+<h2>भरा हुआ नमूना पत्र</h2><p class="note">यह उदाहरण है — नाम, नंबर और तारीख़ अपने भरें (ऊपर के फ़ॉर्म में भरने पर पत्र अपने-आप बनता है)।</p><h3>स्कूल छुट्टी का प्रार्थना पत्र — हिंदी में</h3><div class="ap-l" lang="hi">सेवा में,
+श्रीमान प्रधानाचार्य महोदय,
+सरस्वती विद्या मंदिर,
+लखनऊ।
+
+विषय: 3 दिन के अवकाश हेतु प्रार्थना पत्र।
+
+महोदय,
+सविनय निवेदन है कि मैं आपके विद्यालय की कक्षा 8 का छात्र हूँ। तेज़ बुख़ार और अस्वस्थता के कारण मैं 11-01-2027 से 13-01-2027 तक (3 दिन) विद्यालय आने में असमर्थ हूँ।
+
+अतः आपसे प्रार्थना है कि मुझे इन दिनों का अवकाश देने की कृपा करें। इस बीच का छूटा हुआ पाठ मैं सहपाठियों से लेकर पूरा कर लूँगा।
+
+सधन्यवाद।
+
+आपका आज्ञाकारी शिष्य
+नाम: राहुल शर्मा
+कक्षा: 8, रोल नंबर: 23
+दिनांक: 08-01-2027</div><h3>स्कूल छुट्टी का प्रार्थना पत्र — अंग्रेज़ी (English) में</h3><div class="ap-l" lang="en">To
+The Principal,
+Saraswati Vidya Mandir,
+Lucknow.
+
+Date: 08-01-2027
+
+Subject: Application for 3 days’ leave
+
+Respected Sir/Madam,
+I am a student of Class 8 in your school. Due to high fever and ill health, I will not be able to attend school from 11-01-2027 to 13-01-2027 (3 days).
+
+Kindly grant me leave for these days. I will complete the missed lessons with the help of my classmates.
+
+Thanking you.
+
+Yours obediently,
+Rahul Sharma
+Class 8, Roll No. 23</div>
 <h2>इस पत्र के बारे में</h2><p>स्कूल में छुट्टी लेने के लिए प्रधानाचार्य (Principal) या कक्षा अध्यापक को लिखित प्रार्थना पत्र देना होता है। परीक्षा में भी &quot;छुट्टी के लिए प्रार्थना पत्र लिखिए&quot; सबसे ज़्यादा पूछा जाने वाला पत्र है, इसलिए इसका सही फ़ॉर्मेट जानना ज़रूरी है।</p><p>यह एक औपचारिक पत्र है, इसलिए इसमें क्रम तय होता है: सबसे ऊपर &quot;सेवा में&quot;, फिर पद और स्कूल का पता, उसके बाद विषय, संबोधन (&quot;महोदय/महोदया&quot;), मुख्य बात, धन्यवाद, और आख़िर में &quot;आपका आज्ञाकारी शिष्य/आपकी आज्ञाकारी शिष्या&quot; के साथ नाम, कक्षा और तारीख़।</p><p>इसी पत्र को ज़रूरत के हिसाब से बदल सकते हैं: बहन/भाई की शादी के लिए कारण में &quot;बड़ी बहन के विवाह&quot; लिखें, बीमारी के लिए &quot;तेज़ बुख़ार&quot;, और गाँव जाने के लिए &quot;घर के ज़रूरी काम से गाँव जाने&quot;। अगर छुट्टी पहले ही ले चुके हों, तो &quot;असमर्थ हूँ&quot; की जगह &quot;असमर्थ रहा/रही&quot; लिखें — यानी बीती छुट्टी के लिए माफ़ी का पत्र। आधे दिन की छुट्टी के लिए तारीख़ एक ही रखें और विषय में &quot;आधे दिन का अवकाश&quot; लिखें।</p>
 <h2>ध्यान रखें</h2><ul><li>विषय एक लाइन में साफ़ लिखें — &quot;दो दिन के अवकाश हेतु प्रार्थना पत्र&quot;।</li><li>कितने दिन की छुट्टी और किस तारीख़ से किस तारीख़ तक — दोनों ज़रूर लिखें।</li><li>बीमारी की लंबी छुट्टी हो तो डॉक्टर का पर्चा साथ लगाएँ।</li><li>छोटे बच्चों के पत्र पर माता-पिता के हस्ताक्षर भी कराएँ।</li></ul>
 <h2>कौन-सा कारण कब और कैसे लिखें</h2><ul><li>सच्चा कारण लिखें — शिक्षक को बाद में पता चलने पर भरोसा टूटता है।</li><li>कारण छोटा रखें: एक वाक्यांश काफ़ी है, जैसे “तेज़ बुख़ार” या “बड़ी बहन के विवाह”।</li><li>बीमारी में 3 या ज़्यादा दिन हों तो डॉक्टर का पर्चा साथ लगाएँ।</li><li>शादी या गाँव जाने जैसी पहले से पता छुट्टी के लिए पत्र कुछ दिन पहले दें; बीमारी में लौटकर “बीती छुट्टी” वाला पत्र दें।</li><li>प्रतियोगिता के लिए जा रहे हों तो आयोजक का पत्र या सूचना की कॉपी साथ लगाएँ।</li></ul>
@@ -96,7 +132,7 @@ vis();render();})();</script>
 </div>
 <div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/about/">हमारे बारे में</a><a href="/contact/">संपर्क करें</a><a href="/privacy-policy/">प्राइवेसी पॉलिसी</a><a href="/terms/">इस्तेमाल की शर्तें</a><a href="/disclaimer/">डिस्क्लेमर</a><a href="/sitemap.xml">Sitemap</a></nav></div>
 </div></footer>
-<script src="/assets/site.js?v=mxbpea60" defer></script>
+<script src="/assets/site.js?v=mxc098i2" defer></script>
 
 </body>
 </html>

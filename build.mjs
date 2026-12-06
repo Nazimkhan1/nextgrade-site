@@ -54,6 +54,7 @@ import { buildNamaz } from './src/namaz.mjs';
 import { buildWorldNamaz, worldHubHtml } from './src/world-namaz.mjs';
 import { buildBoardExam } from './src/board-exam.mjs';
 import { buildUpBoard } from './src/up-board.mjs';
+import { buildValentine } from './src/valentine.mjs';
 import { buildApplications, APP_NAV } from './src/application.mjs';
 import { buildCountdown, CD_NAV } from './src/countdown.mjs';
 import { buildChalisa } from './src/hanuman-chalisa.mjs';
@@ -869,6 +870,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
   if (WORLD_NAMAZ_LIVE) buildWorldNamaz(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildBoardExam(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildUpBoard(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
+  buildValentine(L, { page, write, P, esc, T, breadcrumbLd, LANGS }); // 6 Dec 2026: /valentine-week/ (traffic plan #2)
   buildApplications(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildChalisa(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildAarti(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
@@ -967,6 +969,7 @@ ${faqBlock(faq)}
 <h1>${esc(T.wishIndex.h1)}</h1>
 <p class="lead">${esc(T.wishIndex.lead)}</p>
 <div class="grid">${celebrateCards(L)}${wishes.map(wishCard(L)).join('')}${islamicCard(L)}</div>
+<p class="chips"><a class="tag" href="${P(L, '/valentine-week/')}">❤️ ${esc({ hi: 'वैलेंटाइन वीक 2027 लिस्ट', en: 'Valentine Week 2027 list', hinglish: 'Valentine Week 2027 list', bn: 'ভ্যালেন্টাইন সপ্তাহ ২০২৭' }[L.code])}</a></p>
 <h2>🌐 ${esc({ hi: 'दूसरी भारतीय भाषाओं में शुभकामनाएँ', en: 'Wishes in other Indian languages', hinglish: 'Doosri Indian bhashaon mein wishes', bn: 'অন্য ভারতীয় ভাষায় শুভেচ্ছা' }[L.code])}</h2>
 <p class="chips">${RLANGS.map((o) => `<a class="tag" href="/wishes/${o.slug}/" lang="${o.html}">${esc(o.name)} · ${o.en}</a>`).join(' ')}</p>
 <h2>${esc(T.wishIndex.festH)}</h2>

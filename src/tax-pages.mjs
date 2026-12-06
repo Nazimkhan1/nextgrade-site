@@ -36,7 +36,11 @@ function work(v) {
   let be = null; if (n.total > 0) { let lo = 0, hi = 15e5; if (regime(v - 50000 - hi, false).total < n.total) { for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (regime(v - 50000 - m, false).total < n.total) hi = m; else lo = m; } be = Math.ceil(hi / 1000) * 1000; } }
   const rows = []; let prev = 0; for (const [lim, r] of NEW) { const t = n.taxable; if (t > prev) rows.push([prev, Math.min(t, lim), r, (Math.min(t, lim) - prev) * r]); prev = lim; }
   const inHand = (v - n.total - 21600 - 2400) / 12;
-  return { n, o0, o1, be, rows, inHand };
+  // per-salary extras: effective rate, what a ₹1 lakh raise costs in tax, and employer NPS (80CCD(2), up to 14% of basic
+  // in the new regime) assuming basic = 50% of salary
+  const eff = v ? n.total / v * 100 : 0, up = regime(v + 1e5 - 75000, true).total - n.total;
+  const npsAmt = Math.round(v * 0.5 * 0.14), nps = regime(v - 75000 - npsAmt, true).total;
+  return { n, o0, o1, be, rows, inHand, eff, up, npsAmt, nps };
 }
 
 const TX = {
@@ -52,6 +56,8 @@ const TX = {
     be: (b) => b ? `अगर आपकी छूटें (80C, 80D, HRA, होम लोन ब्याज वग़ैरह) कुल मिलाकर लगभग ${b} से ज़्यादा हैं, तो पुरानी व्यवस्था सस्ती पड़ेगी; इससे कम हैं तो नई व्यवस्था।` : 'इस सैलरी पर नई व्यवस्था ही बेहतर है — पुरानी व्यवस्था में आम छूटों के साथ भी टैक्स कम नहीं होता।',
     beH: 'कौन-सी व्यवस्था चुनें',
     inH: 'हाथ में कितनी सैलरी आएगी', inP: (m) => `अगर यह आपकी ग्रॉस सैलरी है और PF ₹1,800 महीना व प्रोफ़ेशनल टैक्स ₹200 महीना कटता है, तो नई व्यवस्था में हाथ में लगभग ${m} महीना आएगा। आपका CTC अलग हो तो इन-हैंड सैलरी कैलकुलेटर से देखें।`, inLink: '💼 इन-हैंड सैलरी कैलकुलेटर →',
+    glH: 'एक नज़र में', gl: (w) => [w.n.total && `कुल सैलरी का ${w.eff.toFixed(1)}% टैक्स में जाता है (नई व्यवस्था)।`, `अगर सैलरी ₹1 लाख और बढ़े, तो टैक्स ${inr(w.up)} बढ़ेगा — यानी बढ़ोतरी में से ${inr(1e5 - w.up)} आपके हाथ में बचेंगे (PF बदलाव छोड़कर)।`],
+    npsH: 'कंपनी NPS से टैक्स कैसे घटता है', nps: (w) => `नई व्यवस्था में भी एक बड़ी छूट बची है: कंपनी (एम्प्लॉयर) आपकी बेसिक सैलरी का 14% तक NPS में डाले, तो वह रकम टैक्स से छूट पाती है (धारा 80CCD(2))। अगर बेसिक सैलरी कुल का 50% है, तो 14% = ${inr(w.npsAmt)} साल। तब टैक्स ${inr(w.n.total)} से घटकर ${inr(w.nps)} रह जाता है — यानी ${inr(w.n.total - w.nps)} की बचत, और पैसा रिटायरमेंट के लिए जमा होता है। यह तभी मिलता है जब कंपनी NPS ऑफ़र करे; अक्सर यह CTC को नए ढंग से बाँटकर होता है, इसलिए HR से पूछें। एम्प्लॉयर के PF + NPS + सुपरएनुएशन का कुल योगदान ₹7.5 लाख साल से ज़्यादा हो तो ऊपर का हिस्सा टैक्स में जुड़ता है।`,
     faqH: 'अक्सर पूछे जाने वाले सवाल',
     faq: (l, w) => [[`₹${l} लाख सैलरी पर नई व्यवस्था में कितना टैक्स है?`, `FY 2026-27 में लगभग ${inr(w.n.total)} (सेस सहित), यानी ${inr(w.n.total / 12)} महीना। ₹75,000 स्टैंडर्ड डिडक्शन के बाद टैक्स लगने वाली आय ${inr(w.n.taxable)} होती है।`], [`₹${l} लाख सैलरी पर पुरानी व्यवस्था में कितना टैक्स है?`, `सिर्फ़ ₹50,000 स्टैंडर्ड डिडक्शन के साथ ${inr(w.o0.total)}; 80C में ₹1.5 लाख और 80D में ₹25,000 की छूट हो तो ${inr(w.o1.total)}।`], ['क्या यह आँकड़ा पक्का है?', `यह FY 2026-27 के नियमों पर अनुमान है (जाँचे गए: ${TAX_CHECKED}), टैक्स सलाह नहीं। कैपिटल गेन जैसी दूसरी आय, ब्याज वग़ैरह जोड़ने पर टैक्स बदल सकता है।`]],
     near: 'दूसरी सैलरी', note: `अनुमान, टैक्स सलाह नहीं — नियम जाँचे गए: ${TAX_CHECKED}।`,
@@ -68,6 +74,8 @@ const TX = {
     be: (b) => b ? `If your deductions (80C, 80D, HRA, home-loan interest and so on) add up to more than about ${b}, the old regime is cheaper; below that, choose the new regime.` : 'At this salary the new regime is the better choice — the old regime does not come out lower even with the usual deductions.',
     beH: 'Which regime should you choose',
     inH: 'Your take-home pay', inP: (m) => `If this is your gross salary, with PF of ₹1,800 and professional tax of ₹200 a month, you take home about ${m} a month under the new regime. If you only know your CTC, use the in-hand salary calculator.`, inLink: '💼 In-hand salary calculator →',
+    glH: 'At a glance', gl: (w) => [w.n.total && `${w.eff.toFixed(1)}% of the total salary goes in tax (new regime).`, `If your salary rises by ₹1 lakh, tax goes up by ${inr(w.up)} — so ${inr(1e5 - w.up)} of the raise reaches you (ignoring any PF change).`],
+    npsH: 'How employer NPS cuts the tax', nps: (w) => `One big deduction still works in the new regime: if your employer puts up to 14% of your basic salary into NPS, that amount is tax-free (section 80CCD(2)). With basic at 50% of salary, 14% is ${inr(w.npsAmt)} a year. Tax then falls from ${inr(w.n.total)} to ${inr(w.nps)} — a saving of ${inr(w.n.total - w.nps)}, and the money builds your retirement fund. It only works if your company offers NPS, usually by restructuring the CTC, so ask HR. If the employer’s PF + NPS + superannuation together exceed ₹7.5 lakh a year, the excess is taxed.`,
     faqH: 'Frequently asked questions',
     faq: (l, w) => [[`How much tax on a ₹${l} lakh salary in the new regime?`, `About ${inr(w.n.total)} for FY 2026-27 including cess, or ${inr(w.n.total / 12)} a month. After the ₹75,000 standard deduction, taxable income is ${inr(w.n.taxable)}.`], [`How much tax on a ₹${l} lakh salary in the old regime?`, `${inr(w.o0.total)} with only the ₹50,000 standard deduction; ${inr(w.o1.total)} if you also claim ₹1.5 lakh under 80C and ₹25,000 under 80D.`], ['Are these figures exact?', `They are estimates under FY 2026-27 rules (checked ${TAX_CHECKED}), not tax advice. Other income such as interest or capital gains changes the tax.`]],
     near: 'Other salaries', note: `Estimate, not tax advice — rules checked ${TAX_CHECKED}.`,
@@ -102,7 +110,9 @@ export function buildTaxPages(L, { page, write, P, esc, T, breadcrumbLd, LANGS }
 <div class="ad" aria-hidden="true"></div>
 <h2>${esc(X.slabH)}</h2><div class="table-wrap"><table class="tx-t"><tr>${X.slabCols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>${slabRows}
 <tr><td colspan="2">${esc(X.slabTotal)}</td><td>${inr(w.n.slab)}</td></tr>${w.n.reb ? `<tr><td colspan="2">${esc(X.reb)}</td><td>− ${inr(w.n.reb)}</td></tr>` : ''}${w.n.sur ? `<tr><td colspan="2">${esc(X.sur)}</td><td>${inr(w.n.sur)}</td></tr>` : ''}<tr><td colspan="2">${esc(X.cess)}</td><td>${inr(w.n.cess)}</td></tr><tr><td colspan="2"><b>${esc(X.total)}</b></td><td><b>${inr(w.n.total)}</b></td></tr></table></div>
+<h2>${esc(X.glH)}</h2><ul>${X.gl(w).filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
 <h2>${esc(X.beH)}</h2><p>${esc(X.be(w.be ? inr(w.be) : null))}</p>
+${w.n.total && w.nps < w.n.total ? `<h2>${esc(X.npsH)}</h2><p>${esc(X.nps(w))}</p>` : ''}
 <h2>${esc(X.inH)}</h2><p>${esc(X.inP(inr(w.inHand)))} <a href="${P(L, '/calculator/salary/')}">${esc(X.inLink)}</a></p>
 <p><a class="btn btn-primary" href="${P(L, '/calculator/income-tax/')}">${esc(X.calc)}</a></p>
 <h2>${esc(X.faqH)}</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}

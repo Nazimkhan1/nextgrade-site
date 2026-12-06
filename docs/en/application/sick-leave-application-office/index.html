@@ -28,7 +28,7 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/fonts/css/7d65e4b9b2f2.css">
 <script>try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/style.css?v=mxbpea60">
+<link rel="stylesheet" href="/assets/style.css?v=mxc098i2">
 <meta name="google-adsense-account" content="ca-pub-4135041725422483">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nextgrade.in/en/"},{"@type":"ListItem","position":2,"name":"Application formats","item":"https://nextgrade.in/en/application/"},{"@type":"ListItem","position":3,"name":"Sick leave application (office)","item":"https://nextgrade.in/en/application/sick-leave-application-office/"}]}</script>
@@ -48,22 +48,22 @@
 <div class="ap-bar no-print"><b>Letter language:</b> <button type="button" class="btn btn-ghost" data-ll="hi">हिंदी</button><button type="button" class="btn btn-primary" data-ll="en">English</button></div>
 <h2 class="no-print">Your letter</h2><div id="ap-letter" class="ap-l">To
 The Manager,
-{company}.
+[Company / office].
 
-Date: {today}
+Date: [date]
 
-Subject: Application for {days} days’ leave
+Subject: Application for [no. of] days’ leave
 
 Dear Sir/Madam,
-I, {name}, {designation} (Employee ID: {empid}), am unable to attend office from {from} to {to} ({days} days) due to {reason}.
+I, [Your name], [Your designation] (Employee ID: [Employee ID]), am unable to attend office from [Leave from] to [Leave till] ([no. of] days) due to [Reason (short)].
 
 I request you to kindly grant me leave for these days. I will be reachable on phone for anything urgent.
 
 Thank you.
 
 Yours sincerely,
-{name}
-{designation}</div>
+[Your name]
+[Your designation]</div>
 <div class="ap-bar no-print"><button type="button" class="btn btn-primary" id="ap-copy">📋 Copy</button><button type="button" class="btn btn-ghost" onclick="print()">🖨️ Print</button><button type="button" class="btn btn-ghost" id="ap-wa">📤 WhatsApp</button></div><script>(function(){var TPL={"hi":"सेवा में,\nप्रबंधक महोदय,\n{company}।\n\nविषय: ⟪⟦w:{days} दिन के अवकाश हेतु आवेदन।|घर से काम (Work from home) की अनुमति हेतु आवेदन।⟧⟫\n\nमहोदय,\nनिवेदन है कि मैं {name}, {designation} (कर्मचारी ID: {empid}), {reason} के कारण {from} से {to} तक ({days} दिन) ⟦w:कार्यालय आने में असमर्थ हूँ|कार्यालय नहीं आ ⟦g:पाऊँगा|पाऊँगी⟧⟧।⟦c:| डॉक्टर का मेडिकल सर्टिफ़िकेट इस आवेदन के साथ संलग्न है।⟧\n\n⟦w:कृपया मुझे इन दिनों का अवकाश स्वीकृत करें। ज़रूरी काम के लिए मैं फ़ोन पर उपलब्ध ⟦g:रहूँगा|रहूँगी⟧।|कृपया मुझे इन दिनों घर से काम करने की अनुमति दें। मैं अपने सभी काम समय पर पूरे ⟦g:करूँगा|करूँगी⟧ और फ़ोन व ईमेल पर उपलब्ध ⟦g:रहूँगा|रहूँगी⟧।⟧\n\nसधन्यवाद।\n\nभवदीय,\n{name}\n{designation}\nदिनांक: {today}","en":"To\nThe Manager,\n{company}.\n\nDate: {today}\n\nSubject: ⟪⟦w:Application for {days} days’ leave|Request to work from home ({days} days)⟧⟫\n\nDear Sir/Madam,\nI, {name}, {designation} (Employee ID: {empid}), ⟦w:am unable to attend office|request permission to work from home⟧ from {from} to {to} ({days} days) due to {reason}.⟦c:| A medical certificate from my doctor is attached.⟧\n\n⟦w:I request you to kindly grant me leave for these days. I will be reachable on phone for anything urgent.|I will complete my work on time and stay reachable on phone and email.⟧\n\nThank you.\n\nYours sincerely,\n{name}\n{designation}"},CH=[{"hi":"तबीयत ख़राब होने","en":"ill health","sh":"","se":""},{"hi":"घर के एक ज़रूरी काम","en":"urgent personal work at home","sh":"","se":""},{"hi":"परिवार में विवाह समारोह","en":"a family wedding","sh":"","se":""},{"hi":"बच्चे की तबीयत ख़राब होने","en":"my child’s illness","sh":"","se":""},{"hi":"डॉक्टर के पास जाँच के लिए जाने","en":"a doctor’s appointment","sh":"","se":""},{"hi":"बैंक और आधार से जुड़े ज़रूरी सरकारी काम","en":"urgent bank and Aadhaar work","sh":"","se":""}],BL="__________",CP="Copied!",ll='en',f=document.getElementById('ap-f'),out=document.getElementById('ap-letter'),S={g:0,m:0,p:0,w:0,c:0},chip=-1,chipTxt='';
 function dmy(v){if(!v)return '';var p=v.split('-');return p[2]+'-'+p[1]+'-'+p[0];}
 function sw(t){var r=/⟦(\w):([^⟦⟧]*)⟧/,m;while((m=r.exec(t))){var o=m[2].split('|');t=t.slice(0,m.index)+(o[S[m[1]]]!==undefined?o[S[m[1]]]:o[0])+t.slice(m.index+m[0].length);}return t;}
@@ -83,6 +83,40 @@ document.getElementById('ap-copy').onclick=function(){var s=out.textContent;(nav
 document.getElementById('ap-wa').onclick=function(){location.href='https://wa.me/?text='+encodeURIComponent(out.textContent);};
 vis();render();})();</script>
 <div class="ad no-print" aria-hidden="true"></div>
+<h2>Filled-in sample letter</h2><p class="note">This is an example — use your own name, numbers and dates (fill the form above and the letter is written for you).</p><h3>Sick leave application (office) — In English</h3><div class="ap-l" lang="en">To
+The Manager,
+Gomti Traders Pvt. Ltd..
+
+Date: 08-01-2027
+
+Subject: Application for 3 days’ leave
+
+Dear Sir/Madam,
+I, Rahul Sharma, Accountant (Employee ID: GT-1045), am unable to attend office from 11-01-2027 to 13-01-2027 (3 days) due to ill health.
+
+I request you to kindly grant me leave for these days. I will be reachable on phone for anything urgent.
+
+Thank you.
+
+Yours sincerely,
+Rahul Sharma
+Accountant</div><h3>Sick leave application (office) — In Hindi (हिंदी में)</h3><div class="ap-l" lang="hi">सेवा में,
+प्रबंधक महोदय,
+गोमती ट्रेडर्स प्रा. लि.।
+
+विषय: 3 दिन के अवकाश हेतु आवेदन।
+
+महोदय,
+निवेदन है कि मैं राहुल शर्मा, अकाउंटेंट (कर्मचारी ID: GT-1045), तबीयत ख़राब होने के कारण 11-01-2027 से 13-01-2027 तक (3 दिन) कार्यालय आने में असमर्थ हूँ।
+
+कृपया मुझे इन दिनों का अवकाश स्वीकृत करें। ज़रूरी काम के लिए मैं फ़ोन पर उपलब्ध रहूँगा।
+
+सधन्यवाद।
+
+भवदीय,
+राहुल शर्मा
+अकाउंटेंट
+दिनांक: 08-01-2027</div>
 <h2>About this letter</h2><p>Office leave is mostly asked for by email or an HR portal, but many government and small offices still take a written letter. Either way keep it short and polite: how many days, from when to when, and who covers your work.</p><p>For sick leave you usually inform by phone or message first and send the application afterwards. Many companies ask for a medical certificate for more than two or three days — check your leave policy.</p><p>The same letter works for urgent personal work or a family function — just change the reason. To ask for work from home instead, replace “unable to attend office” with “request permission to work from home on these days”. For half a day, use one date and mention the time you need to leave. If you are writing an email, put the dates in the subject line, keep the body to three or four lines, and copy your team lead or HR if your company expects it. Reply to any question from your manager quickly so the leave can be approved in time.</p>
 <h2>Keep in mind</h2><ul><li>Use a clear email subject: “Sick leave on 12–13 March”.</li><li>Say in one line who is covering your urgent work.</li><li>Mention how you can be reached.</li><li>Attach a doctor’s certificate for longer leave.</li></ul>
 <h2>Which reason to write, and how</h2><ul><li>For illness, inform by phone or message first and send the application after.</li><li>Give the reason in one line; no need for private details.</li><li>Many companies ask for a medical certificate for sick leave longer than 2–3 days.</li><li>Ask for work from home only when your work can really be done from home.</li></ul>
@@ -96,7 +130,7 @@ vis();render();})();</script>
 </div>
 <div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/en/about/">About NextGrade</a><a href="/en/contact/">Contact us</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/en/terms/">Terms of Use</a><a href="/en/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
 </div></footer>
-<script src="/assets/site.js?v=mxbpea60" defer></script>
+<script src="/assets/site.js?v=mxc098i2" defer></script>
 
 </body>
 </html>

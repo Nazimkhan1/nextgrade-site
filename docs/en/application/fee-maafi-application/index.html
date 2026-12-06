@@ -28,7 +28,7 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/fonts/css/7d65e4b9b2f2.css">
 <script>try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/style.css?v=mxbpea60">
+<link rel="stylesheet" href="/assets/style.css?v=mxc098i2">
 <meta name="google-adsense-account" content="ca-pub-4135041725422483">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nextgrade.in/en/"},{"@type":"ListItem","position":2,"name":"Application formats","item":"https://nextgrade.in/en/application/"},{"@type":"ListItem","position":3,"name":"Fee concession application","item":"https://nextgrade.in/en/application/fee-maafi-application/"}]}</script>
@@ -48,23 +48,23 @@
 <div class="ap-bar no-print"><b>Letter language:</b> <button type="button" class="btn btn-ghost" data-ll="hi">हिंदी</button><button type="button" class="btn btn-primary" data-ll="en">English</button></div>
 <h2 class="no-print">Your letter</h2><div id="ap-letter" class="ap-l">To
 The Principal,
-{school},
-{city}.
+[School name],
+[City / place].
 
-Date: {today}
+Date: [date]
 
 Subject: Application for fee concession
 
 Respected Sir/Madam,
-I, {name}, son of Mr. {father}, am a student of Class {cls} (Roll No. {roll}) in your school. My family’s financial condition is weak; our yearly income is about {income}, which makes it hard to meet both household expenses and my school fees.
+I, [Your name], son of Mr. [Father’s / guardian’s name], am a student of Class [Class] (Roll No. [Roll number]) in your school. My family’s financial condition is weak; our yearly income is about [Family yearly income (approx.)], which makes it hard to meet both household expenses and my school fees.
 
 I am sincere in my studies and will keep working hard for good marks. I humbly request you to grant me a fee concession so that my studies can continue without a break.
 
 Thanking you.
 
 Yours obediently,
-{name}
-Class {cls}, Roll No. {roll}</div>
+[Your name]
+Class [Class], Roll No. [Roll number]</div>
 <div class="ap-bar no-print"><button type="button" class="btn btn-primary" id="ap-copy">📋 Copy</button><button type="button" class="btn btn-ghost" onclick="print()">🖨️ Print</button><button type="button" class="btn btn-ghost" id="ap-wa">📤 WhatsApp</button></div><script>(function(){var TPL={"hi":"सेवा में,\nश्रीमान प्रधानाचार्य महोदय,\n{school},\n{city}।\n\nविषय: फ़ीस माफ़ी हेतु प्रार्थना पत्र।\n\nमहोदय,\nसविनय निवेदन है कि मैं {name}, ⟦g:पुत्र|पुत्री⟧ श्री {father}, आपके विद्यालय की कक्षा {cls} (रोल नंबर {roll}) ⟦g:का छात्र|की छात्रा⟧ हूँ। मेरे परिवार की आर्थिक स्थिति ठीक नहीं है; परिवार की सालाना आय लगभग {income} है, जिससे घर का ख़र्च और मेरी पढ़ाई दोनों चलाना कठिन हो गया है।\n\nमैं पढ़ाई में मन ⟦g:लगाता|लगाती⟧ हूँ और आगे भी अच्छे अंक लाने का प्रयास ⟦g:करूँगा|करूँगी⟧। अतः आपसे प्रार्थना है कि मेरी फ़ीस माफ़ करने की कृपा करें, ताकि मेरी पढ़ाई बिना रुकावट चलती रहे।\n\nसधन्यवाद।\n\n⟦g:आपका आज्ञाकारी शिष्य|आपकी आज्ञाकारी शिष्या⟧\n{name}\nकक्षा: {cls}, रोल नंबर: {roll}\nदिनांक: {today}","en":"To\nThe Principal,\n{school},\n{city}.\n\nDate: {today}\n\nSubject: Application for fee concession\n\nRespected Sir/Madam,\nI, {name}, ⟦g:son|daughter⟧ of Mr. {father}, am a student of Class {cls} (Roll No. {roll}) in your school. My family’s financial condition is weak; our yearly income is about {income}, which makes it hard to meet both household expenses and my school fees.\n\nI am sincere in my studies and will keep working hard for good marks. I humbly request you to grant me a fee concession so that my studies can continue without a break.\n\nThanking you.\n\nYours obediently,\n{name}\nClass {cls}, Roll No. {roll}"},CH=[],BL="__________",CP="Copied!",ll='en',f=document.getElementById('ap-f'),out=document.getElementById('ap-letter'),S={g:0,m:0,p:0,w:0,c:0},chip=-1,chipTxt='';
 function dmy(v){if(!v)return '';var p=v.split('-');return p[2]+'-'+p[1]+'-'+p[0];}
 function sw(t){var r=/⟦(\w):([^⟦⟧]*)⟧/,m;while((m=r.exec(t))){var o=m[2].split('|');t=t.slice(0,m.index)+(o[S[m[1]]]!==undefined?o[S[m[1]]]:o[0])+t.slice(m.index+m[0].length);}return t;}
@@ -84,6 +84,42 @@ document.getElementById('ap-copy').onclick=function(){var s=out.textContent;(nav
 document.getElementById('ap-wa').onclick=function(){location.href='https://wa.me/?text='+encodeURIComponent(out.textContent);};
 vis();render();})();</script>
 <div class="ad no-print" aria-hidden="true"></div>
+<h2>Filled-in sample letter</h2><p class="note">This is an example — use your own name, numbers and dates (fill the form above and the letter is written for you).</p><h3>Fee concession application — In English</h3><div class="ap-l" lang="en">To
+The Principal,
+Saraswati Vidya Mandir,
+Lucknow.
+
+Date: 08-01-2027
+
+Subject: Application for fee concession
+
+Respected Sir/Madam,
+I, Rahul Sharma, son of Mr. Suresh Sharma, am a student of Class 8 (Roll No. 23) in your school. My family’s financial condition is weak; our yearly income is about ₹90,000, which makes it hard to meet both household expenses and my school fees.
+
+I am sincere in my studies and will keep working hard for good marks. I humbly request you to grant me a fee concession so that my studies can continue without a break.
+
+Thanking you.
+
+Yours obediently,
+Rahul Sharma
+Class 8, Roll No. 23</div><h3>Fee concession application — In Hindi (हिंदी में)</h3><div class="ap-l" lang="hi">सेवा में,
+श्रीमान प्रधानाचार्य महोदय,
+सरस्वती विद्या मंदिर,
+लखनऊ।
+
+विषय: फ़ीस माफ़ी हेतु प्रार्थना पत्र।
+
+महोदय,
+सविनय निवेदन है कि मैं राहुल शर्मा, पुत्र श्री सुरेश शर्मा, आपके विद्यालय की कक्षा 8 (रोल नंबर 23) का छात्र हूँ। मेरे परिवार की आर्थिक स्थिति ठीक नहीं है; परिवार की सालाना आय लगभग ₹90,000 है, जिससे घर का ख़र्च और मेरी पढ़ाई दोनों चलाना कठिन हो गया है।
+
+मैं पढ़ाई में मन लगाता हूँ और आगे भी अच्छे अंक लाने का प्रयास करूँगा। अतः आपसे प्रार्थना है कि मेरी फ़ीस माफ़ करने की कृपा करें, ताकि मेरी पढ़ाई बिना रुकावट चलती रहे।
+
+सधन्यवाद।
+
+आपका आज्ञाकारी शिष्य
+राहुल शर्मा
+कक्षा: 8, रोल नंबर: 23
+दिनांक: 08-01-2027</div>
 <h2>About this letter</h2><p>When family income is low or a sudden hardship hits (illness, job loss), a student can request the principal for a full or partial fee concession. Many schools have a trust, scholarship or “freeship” for this.</p><p>Honesty and politeness matter most: state the family situation clearly, mention your effort or good marks, and attach documents like an income certificate. This letter is also a common exam question.</p><p>If you want a partial concession rather than a full waiver, write “partial fee concession” or “waiver of three months’ fees” in the last paragraph. To pay in instalments instead, ask for “permission to deposit the fees in instalments” — many schools agree to that easily. Submit the letter early in the session, before fee deadlines and late fines start, and keep a copy with the school’s receiving stamp. If the school has a scholarship committee, ask when it meets so you can follow up at the right time.</p>
 <h2>Keep in mind</h2><ul><li>Mention good marks or attendance if you have them.</li><li>Attach an income certificate or a BPL/ration card copy.</li><li>Ask the school about government scholarships too.</li><li>Get a parent’s signature on the letter.</li></ul>
 
@@ -97,7 +133,7 @@ vis();render();})();</script>
 </div>
 <div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/en/about/">About NextGrade</a><a href="/en/contact/">Contact us</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/en/terms/">Terms of Use</a><a href="/en/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
 </div></footer>
-<script src="/assets/site.js?v=mxbpea60" defer></script>
+<script src="/assets/site.js?v=mxc098i2" defer></script>
 
 </body>
 </html>

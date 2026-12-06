@@ -28,7 +28,7 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/fonts/css/7d65e4b9b2f2.css">
 <script>try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/style.css?v=mxbpea60">
+<link rel="stylesheet" href="/assets/style.css?v=mxc098i2">
 <meta name="google-adsense-account" content="ca-pub-4135041725422483">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nextgrade.in/en/"},{"@type":"ListItem","position":2,"name":"Application formats","item":"https://nextgrade.in/en/application/"},{"@type":"ListItem","position":3,"name":"Mobile lost application (police)","item":"https://nextgrade.in/en/application/mobile-lost-application/"}]}</script>
@@ -48,24 +48,24 @@
 <div class="ap-bar no-print"><b>Letter language:</b> <button type="button" class="btn btn-ghost" data-ll="hi">हिंदी</button><button type="button" class="btn btn-primary" data-ll="en">English</button></div>
 <h2 class="no-print">Your letter</h2><div id="ap-letter" class="ap-l">To
 The Station House Officer,
-{thana} Police Station.
+[Police station] Police Station.
 
-Date: {today}
+Date: [date]
 
 Subject: Report of a lost mobile phone
 
 Sir/Madam,
-I, {name}, son of Mr. {father}, resident of {address}, lost my mobile phone at {lostplace} on {lostdate}. Its details are:
-Model: {model}
-IMEI number: {imei}
+I, [Your name], son of Mr. [Father’s / guardian’s name], resident of [Your address], lost my mobile phone at [Where lost] on [Date lost]. Its details are:
+Model: [Phone model]
+IMEI number: [IMEI number (on box or bill)]
 
 I could not find it despite searching. Kindly register my complaint and give me a copy so that I can block the SIM and the phone. I will not be responsible for any misuse of the phone.
 
 Thank you.
 
 Yours faithfully,
-{name}
-Mobile (contact): {mobile}</div>
+[Your name]
+Mobile (contact): [Your mobile number]</div>
 <div class="ap-bar no-print"><button type="button" class="btn btn-primary" id="ap-copy">📋 Copy</button><button type="button" class="btn btn-ghost" onclick="print()">🖨️ Print</button><button type="button" class="btn btn-ghost" id="ap-wa">📤 WhatsApp</button></div><script>(function(){var TPL={"hi":"सेवा में,\nश्रीमान थाना प्रभारी महोदय,\nथाना {thana}।\n\nविषय: मोबाइल फ़ोन खो जाने की सूचना हेतु आवेदन।\n\nमहोदय,\nनिवेदन है कि मैं {name}, ⟦g:पुत्र|पुत्री⟧ श्री {father}, निवासी {address} हूँ। दिनांक {lostdate} को {lostplace} में मेरा मोबाइल फ़ोन खो गया है। फ़ोन का विवरण इस प्रकार है:\nमॉडल: {model}\nIMEI नंबर: {imei}\n\nकाफ़ी खोजने पर भी फ़ोन नहीं मिला। कृपया मेरी शिकायत दर्ज करके इसकी प्रति देने की कृपा करें, ताकि मैं सिम और फ़ोन ब्लॉक करवा सकूँ। फ़ोन का कोई ग़लत इस्तेमाल होने पर उसकी ज़िम्मेदारी मेरी नहीं होगी।\n\nसधन्यवाद।\n\nप्रार्थी,\n{name}\nमोबाइल (संपर्क): {mobile}\nदिनांक: {today}","en":"To\nThe Station House Officer,\n{thana} Police Station.\n\nDate: {today}\n\nSubject: Report of a lost mobile phone\n\nSir/Madam,\nI, {name}, ⟦g:son|daughter⟧ of Mr. {father}, resident of {address}, lost my mobile phone at {lostplace} on {lostdate}. Its details are:\nModel: {model}\nIMEI number: {imei}\n\nI could not find it despite searching. Kindly register my complaint and give me a copy so that I can block the SIM and the phone. I will not be responsible for any misuse of the phone.\n\nThank you.\n\nYours faithfully,\n{name}\nMobile (contact): {mobile}"},CH=[],BL="__________",CP="Copied!",ll='en',f=document.getElementById('ap-f'),out=document.getElementById('ap-letter'),S={g:0,m:0,p:0,w:0,c:0},chip=-1,chipTxt='';
 function dmy(v){if(!v)return '';var p=v.split('-');return p[2]+'-'+p[1]+'-'+p[0];}
 function sw(t){var r=/⟦(\w):([^⟦⟧]*)⟧/,m;while((m=r.exec(t))){var o=m[2].split('|');t=t.slice(0,m.index)+(o[S[m[1]]]!==undefined?o[S[m[1]]]:o[0])+t.slice(m.index+m[0].length);}return t;}
@@ -85,6 +85,44 @@ document.getElementById('ap-copy').onclick=function(){var s=out.textContent;(nav
 document.getElementById('ap-wa').onclick=function(){location.href='https://wa.me/?text='+encodeURIComponent(out.textContent);};
 vis();render();})();</script>
 <div class="ad no-print" aria-hidden="true"></div>
+<h2>Filled-in sample letter</h2><p class="note">This is an example — use your own name, numbers and dates (fill the form above and the letter is written for you).</p><h3>Mobile lost application (police) — In English</h3><div class="ap-l" lang="en">To
+The Station House Officer,
+Naka Hindola, Lucknow Police Station.
+
+Date: 08-01-2027
+
+Subject: Report of a lost mobile phone
+
+Sir/Madam,
+I, Rahul Sharma, son of Mr. Suresh Sharma, resident of 12, Gomti Nagar, Lucknow, lost my mobile phone at Charbagh bus stand on 05-01-2027. Its details are:
+Model: Redmi Note 12
+IMEI number: 86XXXXXXXXXX147
+
+I could not find it despite searching. Kindly register my complaint and give me a copy so that I can block the SIM and the phone. I will not be responsible for any misuse of the phone.
+
+Thank you.
+
+Yours faithfully,
+Rahul Sharma
+Mobile (contact): 98XXXXXX10</div><h3>Mobile lost application (police) — In Hindi (हिंदी में)</h3><div class="ap-l" lang="hi">सेवा में,
+श्रीमान थाना प्रभारी महोदय,
+थाना नाका हिंडोला, लखनऊ।
+
+विषय: मोबाइल फ़ोन खो जाने की सूचना हेतु आवेदन।
+
+महोदय,
+निवेदन है कि मैं राहुल शर्मा, पुत्र श्री सुरेश शर्मा, निवासी 12, गोमती नगर, लखनऊ हूँ। दिनांक 05-01-2027 को चारबाग बस स्टैंड में मेरा मोबाइल फ़ोन खो गया है। फ़ोन का विवरण इस प्रकार है:
+मॉडल: Redmi Note 12
+IMEI नंबर: 86XXXXXXXXXX147
+
+काफ़ी खोजने पर भी फ़ोन नहीं मिला। कृपया मेरी शिकायत दर्ज करके इसकी प्रति देने की कृपा करें, ताकि मैं सिम और फ़ोन ब्लॉक करवा सकूँ। फ़ोन का कोई ग़लत इस्तेमाल होने पर उसकी ज़िम्मेदारी मेरी नहीं होगी।
+
+सधन्यवाद।
+
+प्रार्थी,
+राहुल शर्मा
+मोबाइल (संपर्क): 98XXXXXX10
+दिनांक: 08-01-2027</div>
 <h2>About this letter</h2><p>When a phone is lost, first get the SIM blocked (through your operator’s customer care) so the number can’t be misused for OTPs or UPI. Then report to the police — many states let you file a “lost report” online, elsewhere you give a written application at the police station.</p><p>With a copy of the police report, block the phone’s IMEI on the Government of India’s CEIR portal (ceir.gov.in). The phone then won’t work on any network, and you can unblock it there if it is found. The IMEI is printed on the phone’s box and bill.</p><p>If the phone was stolen (snatched or pick-pocketed) rather than lost, write “stolen” instead of “lost”; theft is registered as an FIR. If your wallet, Aadhaar or ATM card went with the phone, list them in the same letter — the report copy then helps you get duplicates.</p>
 <h2>Keep in mind</h2><ul><li>Block the SIM first and get a new SIM with the same number.</li><li>Change UPI/bank app passwords; tell your bank if needed.</li><li>Block the IMEI on ceir.gov.in with the police report copy.</li><li>On Android, try “Find My Device” to locate or erase the phone.</li></ul>
 
@@ -98,7 +136,7 @@ vis();render();})();</script>
 </div>
 <div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/en/about/">About NextGrade</a><a href="/en/contact/">Contact us</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/en/terms/">Terms of Use</a><a href="/en/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
 </div></footer>
-<script src="/assets/site.js?v=mxbpea60" defer></script>
+<script src="/assets/site.js?v=mxc098i2" defer></script>
 
 </body>
 </html>

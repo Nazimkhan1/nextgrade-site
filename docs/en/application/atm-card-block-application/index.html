@@ -28,7 +28,7 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/fonts/css/7d65e4b9b2f2.css">
 <script>try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/style.css?v=mxbpea60">
+<link rel="stylesheet" href="/assets/style.css?v=mxc098i2">
 <meta name="google-adsense-account" content="ca-pub-4135041725422483">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nextgrade.in/en/"},{"@type":"ListItem","position":2,"name":"Application formats","item":"https://nextgrade.in/en/application/"},{"@type":"ListItem","position":3,"name":"ATM card block application","item":"https://nextgrade.in/en/application/atm-card-block-application/"}]}</script>
@@ -48,24 +48,24 @@
 <div class="ap-bar no-print"><b>Letter language:</b> <button type="button" class="btn btn-ghost" data-ll="hi">हिंदी</button><button type="button" class="btn btn-primary" data-ll="en">English</button></div>
 <h2 class="no-print">Your letter</h2><div id="ap-letter" class="ap-l">To
 The Branch Manager,
-{bank},
-{branch} Branch.
+[Bank name],
+[Branch] Branch.
 
-Date: {today}
+Date: [date]
 
 Subject: Request to block my ATM/debit card and issue a new card
 
 Dear Sir/Madam,
-I hold a savings account in your branch, account number {acno}. My ATM/debit card for this account (last four digits {card4}) was lost on {lostdate}.
+I hold a savings account in your branch, account number [Account number]. My ATM/debit card for this account (last four digits [Last 4 digits of card]) was lost on [Date lost].
 
 Please block this card permanently at once and issue me a new card. I will not be responsible for any transaction made with the card after it was lost.
 
 Thank you.
 
 Yours faithfully,
-{name}
-A/c No. {acno}
-Mobile: {mobile}</div>
+[Your name]
+A/c No. [Account number]
+Mobile: [Your mobile number]</div>
 <div class="ap-bar no-print"><button type="button" class="btn btn-primary" id="ap-copy">📋 Copy</button><button type="button" class="btn btn-ghost" onclick="print()">🖨️ Print</button><button type="button" class="btn btn-ghost" id="ap-wa">📤 WhatsApp</button></div><script>(function(){var TPL={"hi":"सेवा में,\nशाखा प्रबंधक महोदय,\n{bank},\nशाखा: {branch}।\n\nविषय: ATM/डेबिट कार्ड ब्लॉक करने एवं नया कार्ड जारी करने हेतु आवेदन।\n\nमहोदय,\nनिवेदन है कि मेरा बचत खाता आपकी शाखा में है, खाता संख्या {acno}। इस खाते का मेरा ATM/डेबिट कार्ड (आख़िरी चार अंक {card4}) दिनांक {lostdate} को खो गया है।\n\nकृपया इस कार्ड को तुरंत स्थायी रूप से ब्लॉक करें और मुझे नया कार्ड जारी करने की कृपा करें। कार्ड खोने के बाद होने वाले किसी भी लेन-देन की ज़िम्मेदारी मेरी नहीं होगी।\n\nसधन्यवाद।\n\nभवदीय,\n{name}\nखाता संख्या: {acno}\nमोबाइल: {mobile}\nदिनांक: {today}","en":"To\nThe Branch Manager,\n{bank},\n{branch} Branch.\n\nDate: {today}\n\nSubject: Request to block my ATM/debit card and issue a new card\n\nDear Sir/Madam,\nI hold a savings account in your branch, account number {acno}. My ATM/debit card for this account (last four digits {card4}) was lost on {lostdate}.\n\nPlease block this card permanently at once and issue me a new card. I will not be responsible for any transaction made with the card after it was lost.\n\nThank you.\n\nYours faithfully,\n{name}\nA/c No. {acno}\nMobile: {mobile}"},CH=[],BL="__________",CP="Copied!",ll='en',f=document.getElementById('ap-f'),out=document.getElementById('ap-letter'),S={g:0,m:0,p:0,w:0,c:0},chip=-1,chipTxt='';
 function dmy(v){if(!v)return '';var p=v.split('-');return p[2]+'-'+p[1]+'-'+p[0];}
 function sw(t){var r=/⟦(\w):([^⟦⟧]*)⟧/,m;while((m=r.exec(t))){var o=m[2].split('|');t=t.slice(0,m.index)+(o[S[m[1]]]!==undefined?o[S[m[1]]]:o[0])+t.slice(m.index+m[0].length);}return t;}
@@ -85,6 +85,44 @@ document.getElementById('ap-copy').onclick=function(){var s=out.textContent;(nav
 document.getElementById('ap-wa').onclick=function(){location.href='https://wa.me/?text='+encodeURIComponent(out.textContent);};
 vis();render();})();</script>
 <div class="ad no-print" aria-hidden="true"></div>
+<h2>Filled-in sample letter</h2><p class="note">This is an example — use your own name, numbers and dates (fill the form above and the letter is written for you).</p><h3>ATM card block application — In English</h3><div class="ap-l" lang="en">To
+The Branch Manager,
+State Bank of India,
+Hazratganj, Lucknow Branch.
+
+Date: 08-01-2027
+
+Subject: Request to block my ATM/debit card and issue a new card
+
+Dear Sir/Madam,
+I hold a savings account in your branch, account number XXXXXXX4521. My ATM/debit card for this account (last four digits 4521) was lost on 05-01-2027.
+
+Please block this card permanently at once and issue me a new card. I will not be responsible for any transaction made with the card after it was lost.
+
+Thank you.
+
+Yours faithfully,
+Rahul Sharma
+A/c No. XXXXXXX4521
+Mobile: 98XXXXXX10</div><h3>ATM card block application — In Hindi (हिंदी में)</h3><div class="ap-l" lang="hi">सेवा में,
+शाखा प्रबंधक महोदय,
+भारतीय स्टेट बैंक,
+शाखा: हज़रतगंज, लखनऊ।
+
+विषय: ATM/डेबिट कार्ड ब्लॉक करने एवं नया कार्ड जारी करने हेतु आवेदन।
+
+महोदय,
+निवेदन है कि मेरा बचत खाता आपकी शाखा में है, खाता संख्या XXXXXXX4521। इस खाते का मेरा ATM/डेबिट कार्ड (आख़िरी चार अंक 4521) दिनांक 05-01-2027 को खो गया है।
+
+कृपया इस कार्ड को तुरंत स्थायी रूप से ब्लॉक करें और मुझे नया कार्ड जारी करने की कृपा करें। कार्ड खोने के बाद होने वाले किसी भी लेन-देन की ज़िम्मेदारी मेरी नहीं होगी।
+
+सधन्यवाद।
+
+भवदीय,
+राहुल शर्मा
+खाता संख्या: XXXXXXX4521
+मोबाइल: 98XXXXXX10
+दिनांक: 08-01-2027</div>
 <h2>About this letter</h2><p>When an ATM or debit card is lost, every minute counts. The fastest way is your bank’s mobile app, net banking or the 24×7 helpline printed on the card — the card is blocked instantly. Many banks also allow blocking by SMS.</p><p>After blocking, a written application at the branch is useful: it creates a record, and you can ask for a new card in the same letter. If any transaction you did not make has happened, report it to the bank at once and on cybercrime.gov.in or the 1930 helpline.</p><p>If the card was stolen rather than lost, write “stolen” instead of “lost” and attach a copy of the police report. If the card is damaged (cracked, chip not working), change the subject to “Request for a replacement ATM card” and say you are returning the old card instead of asking to block it. Keep the acknowledgement the branch gives you, and check your account statement for the next few days. If the new card arrives by post, activate it only through the bank’s own ATM or app and set a fresh PIN.</p>
 <h2>Keep in mind</h2><ul><li>Block the card first, write the application after — don’t wait.</li><li>Write only the last 4 digits of the card number.</li><li>If money was taken without your consent, call 1930 immediately.</li><li>No bank employee ever asks for your PIN or OTP on the phone.</li></ul>
 
@@ -98,7 +136,7 @@ vis();render();})();</script>
 </div>
 <div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/en/about/">About NextGrade</a><a href="/en/contact/">Contact us</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/en/terms/">Terms of Use</a><a href="/en/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
 </div></footer>
-<script src="/assets/site.js?v=mxbpea60" defer></script>
+<script src="/assets/site.js?v=mxc098i2" defer></script>
 
 </body>
 </html>

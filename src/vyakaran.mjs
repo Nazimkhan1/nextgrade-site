@@ -6,144 +6,277 @@
  * Data is "a|b|c|d" lines to keep the file short.
  */
 const VILOM = `अंधकार|प्रकाश|darkness|light
+अग्र|पश्च|front|rear
+अग्रज|अनुज|elder brother|younger brother
+अच्छा|बुरा|good|bad
+अतिवृष्टि|अनावृष्टि|excess rain|lack of rain
+अथ|इति|beginning|end
+अधिकार|कर्तव्य|right|duty
+अनाथ|सनाथ|orphan|one with a guardian
+अनिवार्य|ऐच्छिक|compulsory|optional
 अनुकूल|प्रतिकूल|favourable|unfavourable
+अनुराग|विराग|attachment|detachment
 अपना|पराया|one's own|someone else's
+अपेक्षा|उपेक्षा|expectation|neglect
+अमर|मर्त्य|immortal|mortal
 अमीर|गरीब|rich|poor
 अमृत|विष|nectar|poison
-अच्छा|बुरा|good|bad
-अनाथ|सनाथ|orphan|one with a guardian
 अर्थ|अनर्थ|meaning, sense|harm, nonsense
+अल्प|अधिक|little|much
+आंतरिक|बाह्य|internal|external
 आकाश|पाताल|sky|underworld
 आगे|पीछे|ahead|behind
 आज़ादी|ग़ुलामी|freedom|slavery
+आज्ञा|अवज्ञा|obedience|disobedience
 आदर|अनादर|respect|disrespect
+आदान|प्रदान|taking|giving
 आदि|अंत|beginning|end
+आधुनिक|प्राचीन|modern|ancient
 आय|व्यय|income|expenditure
 आयात|निर्यात|import|export
 आरंभ|समाप्ति|start|finish
+आर्द्र|शुष्क|moist|dry
+आलसी|परिश्रमी|lazy|hard-working
+आवश्यक|अनावश्यक|necessary|unnecessary
 आशा|निराशा|hope|despair
+आसक्त|अनासक्त|attached|unattached
 आस्तिक|नास्तिक|believer|non-believer
+आहार|निराहार|food|fasting
 इच्छा|अनिच्छा|wish|unwillingness
 इधर|उधर|here|there
+इहलोक|परलोक|this world|the next world
+ईमानदार|बेईमान|honest|dishonest
+उग्र|सौम्य|fierce|gentle
 उचित|अनुचित|proper|improper
+उत्कर्ष|अपकर्ष|rise|decline
+उत्कृष्ट|निकृष्ट|excellent|inferior
+उत्तम|अधम|best|lowest
 उत्तर|दक्षिण|north|south
+उत्तीर्ण|अनुत्तीर्ण|passed|failed
 उत्थान|पतन|rise|fall
 उदय|अस्त|rising (of the sun)|setting
 उदार|अनुदार|generous|narrow-minded
+उदास|प्रसन्न|sad|cheerful
 उन्नति|अवनति|progress|decline
 उपकार|अपकार|favour, help|harm
+उपयुक्त|अनुपयुक्त|suitable|unsuitable
+उपयोगी|अनुपयोगी|useful|useless
 उपस्थित|अनुपस्थित|present|absent
+उर्वर|ऊसर|fertile|barren
 ऊँच|नीच|high|low
 ऊपर|नीचे|up|down
+ऋणी|उऋण|indebted|free of debt
 एक|अनेक|one|many
+एकता|अनेकता|unity|diversity
+कटु|मधुर|bitter|sweet
 कठिन|सरल|difficult|easy
 कड़वा|मीठा|bitter|sweet
+कनिष्ठ|ज्येष्ठ|junior|senior
 कम|अधिक|less|more
 कायर|वीर|coward|brave
+कीर्ति|अपकीर्ति|fame|infamy
+कुटिल|सरल|crooked|straightforward
 कृतज्ञ|कृतघ्न|grateful|ungrateful
+कृत्रिम|प्राकृतिक|artificial|natural
+कृपा|कोप|kindness|wrath
 कोमल|कठोर|soft|hard
+क्रय|विक्रय|purchase|sale
 क्रोध|क्षमा|anger|forgiveness
+क्षणिक|शाश्वत|momentary|eternal
+खंडन|मंडन|refuting|supporting
 खरीद|बिक्री|purchase|sale
+खाद्य|अखाद्य|edible|inedible
 खुशी|ग़म|happiness|sorrow
+गमन|आगमन|going|coming
 गर्मी|सर्दी|summer, heat|winter, cold
 गीला|सूखा|wet|dry
 गुण|दोष|virtue|fault
 गुप्त|प्रकट|hidden|revealed
 गुरु|शिष्य|teacher|disciple
+गृहस्थ|संन्यासी|householder|ascetic
 ग्रामीण|शहरी|rural|urban
+ग्राह्य|त्याज्य|acceptable|to be rejected
+चंचल|स्थिर|restless|steady
 चढ़ाव|उतार|ascent|descent
 चतुर|मूर्ख|clever|foolish
+चल|अचल|movable|immovable
+जंगम|स्थावर|moving|fixed
+जटिल|सरल|complex|simple
 जड़|चेतन|lifeless|conscious
 जन्म|मृत्यु|birth|death
 जय|पराजय|victory|defeat
 जल्दी|देर|early, quick|late
+जागरण|निद्रा|waking|sleep
 जीवन|मरण|life|death
+जीवित|मृत|alive|dead
+ज्ञान|अज्ञान|knowledge|ignorance
 झूठ|सच|lie|truth
 ठंडा|गरम|cold|hot
 ठोस|तरल|solid|liquid
+तरुण|वृद्ध|young|old
+तीव्र|मंद|fast|slow
+तृप्त|अतृप्त|satisfied|unsatisfied
+थल|जल|land|water
 थोक|फुटकर|wholesale|retail
+दंड|पुरस्कार|punishment|reward
 दयालु|निर्दयी|kind|cruel
 दाता|याचक|giver|beggar
+दानी|कंजूस|generous|miserly
 दिन|रात|day|night
+दीर्घायु|अल्पायु|long-lived|short-lived
 दुख|सुख|sorrow|happiness
 दुर्लभ|सुलभ|rare|easily available
 दूर|पास|far|near
+दृश्य|अदृश्य|visible|invisible
 देव|दानव|god|demon
+देशी|विदेशी|native|foreign
 धनी|निर्धन|wealthy|poor
 धर्म|अधर्म|righteousness|unrighteousness
+धीर|अधीर|patient|impatient
 धूप|छाँव|sunshine|shade
 नकद|उधार|cash|credit
+नकली|असली|fake|real
 नया|पुराना|new|old
+नर|नारी|man|woman
+नश्वर|अनश्वर|perishable|imperishable
 निंदा|प्रशंसा|criticism|praise
+निकट|दूर|near|far
+निडर|डरपोक|fearless|timid
+निर्दोष|दोषी|innocent|guilty
 निर्माण|विनाश|construction|destruction
 निश्चित|अनिश्चित|certain|uncertain
+नूतन|पुरातन|new|old
+नैतिक|अनैतिक|moral|immoral
 न्याय|अन्याय|justice|injustice
 पक्ष|विपक्ष|for, ruling side|against, opposition
+पठित|अपठित|studied|unseen
 पढ़ा-लिखा|अनपढ़|educated|illiterate
+पराधीन|स्वाधीन|dependent|independent
 पवित्र|अपवित्र|pure|impure
 पाप|पुण्य|sin|virtue
 पूर्ण|अपूर्ण|complete|incomplete
 पूर्व|पश्चिम|east|west
+प्रकृति|विकृति|natural state|distortion
 प्रत्यक्ष|परोक्ष|direct|indirect
+प्रवेश|निकास|entry|exit
 प्रश्न|उत्तर|question|answer
 प्राचीन|नवीन|ancient|modern
+प्रातः|सायं|morning|evening
+प्रारंभिक|अंतिम|initial|final
 प्रेम|घृणा|love|hatred
+बंजर|उपजाऊ|barren|fertile
 बंधन|मुक्ति|bondage|freedom
+बचपन|बुढ़ापा|childhood|old age
 बड़ा|छोटा|big|small
 बलवान|निर्बल|strong|weak
+बाढ़|सूखा|flood|drought
 बाहर|भीतर|outside|inside
 बुद्धिमान|मूर्ख|wise|foolish
+भलाई|बुराई|goodness|evil
 भूत|भविष्य|past|future
+भौतिक|आध्यात्मिक|material|spiritual
 मान|अपमान|honour|insult
+मानव|दानव|human|demon
 मालिक|नौकर|master|servant
 मित्र|शत्रु|friend|enemy
+मिलन|विरह|meeting|separation
+मुख्य|गौण|main|secondary
+मूक|वाचाल|silent|talkative
 मोटा|पतला|fat, thick|thin
 मौखिक|लिखित|oral|written
+मौन|मुखर|silent|vocal
+यथार्थ|कल्पना|reality|imagination
 यश|अपयश|fame|disgrace
+युद्ध|शांति|war|peace
 योग्य|अयोग्य|able|unfit
 रक्षक|भक्षक|protector|destroyer
+राग|द्वेष|love|hatred
 राजा|रंक|king|pauper
 रोगी|निरोगी|sick|healthy
 लघु|दीर्घ|short|long
 लाभ|हानि|profit|loss
+लाभदायक|हानिकारक|beneficial|harmful
+लौकिक|अलौकिक|worldly|otherworldly
+वक्ता|श्रोता|speaker|listener
 वरदान|अभिशाप|boon|curse
+वादी|प्रतिवादी|plaintiff|defendant
 विजय|पराजय|win|defeat
+विद्वान|मूर्ख|learned|foolish
+विधवा|सधवा|widow|married woman
+विधि|निषेध|what is allowed|what is forbidden
 विरोध|समर्थन|opposition|support
+विशाल|लघु|huge|small
 विश्वास|अविश्वास|trust|distrust
+वृद्धि|ह्रास|growth|decline
+वैध|अवैध|legal|illegal
+व्यष्टि|समष्टि|individual|collective
+शांति|अशांति|peace|unrest
 शिक्षित|अशिक्षित|educated|uneducated
 शीत|उष्ण|cold|hot
+शुक्ल|कृष्ण|bright fortnight|dark fortnight
 शुद्ध|अशुद्ध|pure, correct|impure, wrong
 शुभ|अशुभ|auspicious|inauspicious
+शोषक|शोषित|exploiter|exploited
 श्वेत|श्याम|white|black
-शांति|अशांति|peace|unrest
 संक्षेप|विस्तार|brief|detailed
+संतोष|असंतोष|contentment|discontent
+संयोग|वियोग|union|separation
+सकारात्मक|नकारात्मक|positive|negative
 सक्रिय|निष्क्रिय|active|inactive
+सक्षम|अक्षम|capable|incapable
+सगुण|निर्गुण|with attributes|without attributes
+सच्चा|झूठा|truthful|false
+सजल|निर्जल|with water|without water
 सजीव|निर्जीव|living|non-living
 सज्जन|दुर्जन|good person|wicked person
+सत्कार|तिरस्कार|honouring|insulting
 सत्य|असत्य|truth|untruth
 सदाचार|दुराचार|good conduct|misconduct
+सदुपयोग|दुरुपयोग|proper use|misuse
+सपूत|कपूत|worthy son|unworthy son
 सफल|असफल|successful|unsuccessful
+सम|विषम|even|odd
+समर्थ|असमर्थ|able|unable
 सम्मान|अपमान|honour|dishonour
+सम्मुख|विमुख|facing|turned away
 सरस|नीरस|interesting, juicy|dull
+सहयोग|असहयोग|cooperation|non-cooperation
 साकार|निराकार|with form|formless
+साक्षर|निरक्षर|literate|illiterate
+सापेक्ष|निरपेक्ष|relative|absolute
 सामान्य|विशेष|ordinary|special
+सार्थक|निरर्थक|meaningful|meaningless
+सुंदर|कुरूप|beautiful|ugly
+सुकर्म|कुकर्म|good deed|bad deed
 सुगंध|दुर्गंध|fragrance|stink
+सुगम|दुर्गम|easy to reach|hard to reach
+सुपात्र|कुपात्र|deserving|undeserving
 सुबह|शाम|morning|evening
 सुमति|कुमति|good sense|bad sense
 सुर|असुर|god|demon
+सुरक्षित|असुरक्षित|safe|unsafe
+सूक्ष्म|स्थूल|subtle|gross
+सूर्योदय|सूर्यास्त|sunrise|sunset
 सृष्टि|प्रलय|creation|destruction of the world
 सौभाग्य|दुर्भाग्य|good luck|bad luck
-स्थिर|अस्थिर|steady|unsteady
 स्त्री|पुरुष|woman|man
+स्थिर|अस्थिर|steady|unsteady
+स्मरण|विस्मरण|remembering|forgetting
+स्वच्छ|गंदा|clean|dirty
 स्वतंत्र|परतंत्र|independent|dependent
 स्वदेश|विदेश|homeland|foreign land
 स्वर्ग|नरक|heaven|hell
 स्वस्थ|अस्वस्थ|healthy|unwell
+स्वागत|विदाई|welcome|farewell
+स्वाभाविक|अस्वाभाविक|natural|unnatural
 स्वार्थ|परमार्थ|selfishness|selfless good
+स्वावलंबी|परावलंबी|self-reliant|dependent on others
+स्वीकार|अस्वीकार|acceptance|refusal
 हँसना|रोना|to laugh|to cry
 हर्ष|विषाद|joy|grief
 हल्का|भारी|light|heavy
 हार|जीत|defeat|victory
+हिंसा|अहिंसा|violence|non-violence
 हित|अहित|benefit|harm`;
 
 const PARYAY = `अग्नि|आग, अनल, पावक, वह्नि, कृशानु|fire
@@ -443,10 +576,12 @@ const TX = {
     path: '/vilom-shabd/', emoji: '↔️',
     hi: { nav: 'विलोम शब्द', t: `विलोम शब्द (Vilom Shabd) — ${V.length}+ विलोम शब्दों की सूची, अभ्यास के साथ | NextGrade`, d: `${V.length} ज़रूरी विलोम शब्द (उल्टे अर्थ वाले शब्द) — कक्षा 1 से 10 के लिए, आसान सूची, बनाने के नियम और 10 सवालों का अभ्यास क्विज़।`, h1: '↔️ विलोम शब्द', lead: `विलोम शब्द यानी उल्टे अर्थ वाले शब्द — जैसे दिन-रात, सुख-दुख। यहाँ ${V.length} ज़रूरी विलोम शब्द हैं जो स्कूल की परीक्षा में सबसे ज़्यादा पूछे जाते हैं।`, th: ['शब्द', 'विलोम'],
       about: ['विलोम का मतलब है "उल्टा"। जिस शब्द का अर्थ किसी दूसरे शब्द के ठीक उल्टा हो, उसे उसका विलोम शब्द कहते हैं। इन्हें विपरीतार्थक शब्द भी कहा जाता है। विलोम शब्द सीखने से बच्चे का शब्द-भंडार बढ़ता है और वह अपनी बात ज़्यादा साफ़ कह पाता है।', 'हिंदी में कई विलोम शब्द एक छोटा-सा उपसर्ग (शब्द के आगे लगने वाला अंश) जोड़कर बनते हैं: "अ" (सफल-असफल, पूर्ण-अपूर्ण), "अन" (आदर-अनादर, उचित-अनुचित), "नि/निर्" (धन-निर्धन, रोगी-निरोगी), "दुर्/दु" (सज्जन-दुर्जन, सौभाग्य-दुर्भाग्य), "कु" (सुमति-कुमति)। पर बहुत से जोड़े बिल्कुल अलग शब्द होते हैं — जैसे दिन-रात, आय-व्यय, मित्र-शत्रु — इन्हें याद करना पड़ता है।', 'एक ध्यान देने वाली बात: विलोम शब्द हमेशा उसी तरह का शब्द होता है। संज्ञा का विलोम संज्ञा (जय-पराजय), विशेषण का विलोम विशेषण (कठिन-सरल) और क्रिया का विलोम क्रिया (हँसना-रोना) होता है। परीक्षा में "जय" का विलोम "हारना" लिखना ग़लत माना जाएगा, सही है "पराजय"। कुछ शब्दों के एक से ज़्यादा विलोम होते हैं — "उत्तर" का विलोम दिशा के लिए "दक्षिण" और सवाल-जवाब के लिए "प्रश्न"।'],
+      useH: 'वाक्य में प्रयोग', use: ['आय-व्यय: समझदार परिवार अपनी आय से कम व्यय करता है।', 'उदय-अस्त: सूर्य का उदय पूर्व में और अस्त पश्चिम में होता है।', 'जय-पराजय: खेल में जय-पराजय लगी रहती है, खेल भावना बनी रहनी चाहिए।', 'आयात-निर्यात: भारत कच्चा तेल आयात करता है और दवाइयाँ निर्यात करता है।', 'सदुपयोग-दुरुपयोग: मोबाइल का सदुपयोग पढ़ाई में मदद करता है, दुरुपयोग समय बर्बाद करता है।', 'लाभ-हानि: व्यापार में लाभ-हानि दोनों का हिसाब रखना पड़ता है।', 'मान-अपमान: सच्चा साधु मान-अपमान में एक जैसा रहता है।', 'उत्तीर्ण-अनुत्तीर्ण: मेहनत करने वाला छात्र उत्तीर्ण हुआ, आलसी अनुत्तीर्ण रह गया।', 'अतिवृष्टि-अनावृष्टि: अतिवृष्टि से बाढ़ आती है और अनावृष्टि से सूखा पड़ता है।', 'स्वागत-विदाई: शादी में बारात का स्वागत हुआ और सुबह दुल्हन की विदाई हुई।', 'प्रश्न-उत्तर: परीक्षा में हर प्रश्न का उत्तर साफ़ अक्षरों में लिखें।', 'हिंसा-अहिंसा: गांधी जी ने हिंसा का जवाब अहिंसा से देना सिखाया।'],
       howH: 'याद करने के आसान तरीके', how: ['रोज़ 10 जोड़े पढ़ें और फिर नीचे वाला क्विज़ खेलें — 2 हफ़्ते में पूरी सूची याद हो जाएगी।', 'जोड़ों को वाक्य में बोलें: "सुबह स्कूल जाता हूँ, शाम को खेलता हूँ।"', 'उपसर्ग वाले जोड़े (अ, अन, निर्, दुर्) एक साथ याद करें — नियम पकड़ में आ जाता है।'],
       faq: [['विलोम शब्द किसे कहते हैं?', 'जो शब्द किसी दूसरे शब्द का ठीक उल्टा अर्थ बताए, उसे विलोम या विपरीतार्थक शब्द कहते हैं। जैसे: सत्य-असत्य, आदि-अंत।'], ['"आशा" का विलोम क्या है?', '"निराशा"।'], ['"उदय" का विलोम क्या है?', '"अस्त" — जैसे सूर्योदय और सूर्यास्त।'], ['"कृतज्ञ" का विलोम क्या है?', '"कृतघ्न" — यानी जो किसी का उपकार न माने।']] },
     en: { nav: 'Vilom Shabd', t: `Vilom Shabd — ${V.length}+ Hindi Antonyms with English Meaning | NextGrade`, d: `${V.length} important vilom shabd (Hindi antonyms) with English meanings — for classes 1 to 10, with rules to form them and a 10-question practice quiz.`, h1: '↔️ Vilom Shabd — Hindi antonyms', lead: `Vilom shabd are words with opposite meanings, like din–raat (day–night) and sukh–dukh (happiness–sorrow). Here are ${V.length} important pairs with English meanings, the ones school exams ask most.`, th: ['Word', 'Opposite', 'Meaning'],
       about: ['“Vilom” means reverse. A word whose meaning is the exact opposite of another is its vilom shabd; they are also called viprītārthak shabd. Learning them widens a child’s vocabulary and helps express ideas clearly — and they appear in almost every Hindi grammar paper.', 'Many Hindi antonyms are made by adding a small prefix: “a” (safal–asafal, poorn–apoorn), “an” (aadar–anaadar, uchit–anuchit), “nir/ni” (rogi–nirogi), “dur/du” (sajjan–durjan, saubhaagya–durbhaagya) and “ku” (sumati–kumati). Many others are completely different words — din–raat, aay–vyay, mitra–shatru — which simply need to be learned.', 'An antonym is always the same kind of word: a noun pairs with a noun (jay–paraajay), an adjective with an adjective (kathin–saral) and a verb with a verb (hansna–rona). Writing “haarna” as the opposite of “jay” loses marks; the answer is “paraajay”. Some words have more than one opposite — “uttar” is “dakshin” for direction (north–south) but “prashn” for question–answer.'],
+      useH: 'Used in sentences', use: ['आय-व्यय: समझदार परिवार अपनी आय से कम व्यय करता है। (A wise family spends less than it earns.)', 'उदय-अस्त: सूर्य का उदय पूर्व में और अस्त पश्चिम में होता है। (The sun rises in the east and sets in the west.)', 'जय-पराजय: खेल में जय-पराजय लगी रहती है, खेल भावना बनी रहनी चाहिए। (Winning and losing are part of sport; the spirit of the game must remain.)', 'आयात-निर्यात: भारत कच्चा तेल आयात करता है और दवाइयाँ निर्यात करता है। (India imports crude oil and exports medicines.)', 'सदुपयोग-दुरुपयोग: मोबाइल का सदुपयोग पढ़ाई में मदद करता है, दुरुपयोग समय बर्बाद करता है। (Good use of the phone helps studies; misuse wastes time.)', 'लाभ-हानि: व्यापार में लाभ-हानि दोनों का हिसाब रखना पड़ता है। (In business you must keep account of both profit and loss.)', 'मान-अपमान: सच्चा साधु मान-अपमान में एक जैसा रहता है। (A true sage stays the same in honour and insult.)', 'उत्तीर्ण-अनुत्तीर्ण: मेहनत करने वाला छात्र उत्तीर्ण हुआ, आलसी अनुत्तीर्ण रह गया। (The hard-working student passed; the lazy one failed.)', 'अतिवृष्टि-अनावृष्टि: अतिवृष्टि से बाढ़ आती है और अनावृष्टि से सूखा पड़ता है। (Excess rain brings floods; lack of rain brings drought.)', 'स्वागत-विदाई: शादी में बारात का स्वागत हुआ और सुबह दुल्हन की विदाई हुई। (At the wedding the groom’s party was welcomed and in the morning the bride left.)', 'प्रश्न-उत्तर: परीक्षा में हर प्रश्न का उत्तर साफ़ अक्षरों में लिखें। (In the exam, write the answer to every question neatly.)', 'हिंसा-अहिंसा: गांधी जी ने हिंसा का जवाब अहिंसा से देना सिखाया। (Gandhi ji taught us to answer violence with non-violence.)'],
       howH: 'Easy ways to learn them', how: ['Read 10 pairs a day and play the quiz below — the whole list sticks in about two weeks.', 'Use each pair in a sentence: “Subah school jaata hoon, shaam ko khelta hoon.”', 'Learn the prefix pairs (a, an, nir, dur) together — the pattern becomes obvious.'],
       faq: [['What is vilom shabd?', 'A word with the exact opposite meaning of another word, e.g. satya–asatya (truth–untruth), aadi–ant (beginning–end).'], ['What is the vilom of “aasha” (hope)?', '“Niraasha” (despair).'], ['What is the vilom of “uday” (rise)?', '“Ast” (setting) — as in sooryoday and sooryaast.'], ['What is the vilom of “kritagya” (grateful)?', '“Kritaghn” — someone who does not acknowledge help.']] },
   },
@@ -565,6 +700,7 @@ ${Y.about.slice(0, 1).map((p) => `<p>${esc(p)}</p>`).join('')}
 <div class="ad no-print" aria-hidden="true"></div>
 <h2>${esc(U.listH)}</h2>${table}
 ${Y.about.slice(1).map((p) => `<p>${esc(p)}</p>`).join('')}
+${Y.use ? `<h2>${esc(Y.useH)}</h2><ul>${Y.use.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
 <h2>${esc(Y.howH)}</h2><ul>${Y.how.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
 <h2>${esc(U.faqH)}</h2>${Y.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
 <h2 class="no-print">${esc(U.more)}</h2><p class="chips no-print">${others}</p></div>`,
