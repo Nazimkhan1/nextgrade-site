@@ -1,4 +1,6 @@
 import { moreEssays } from './nibandh-more.mjs';
+import { moreEssays2 } from './nibandh-more2.mjs';
+import { moreEssays3 } from './nibandh-more3.mjs';
 /**
  * Essays for school children (/nibandh/<slug>/), written by NextGrade in our own words (no copied text).
  * Each language: 10 lines, a short essay (~100 words, small classes), a long essay with headings (bigger classes), FAQ.
@@ -2312,6 +2314,6 @@ const NIBANDH_UI = {
 };
 
 // 6 Dec 2026: more essays (traffic plan §7) live in their own file
-essays.push(...moreEssays);
+essays.push(...moreEssays, ...moreEssays2, ...moreEssays3);
 
 export { essays, NIBANDH_UI };
