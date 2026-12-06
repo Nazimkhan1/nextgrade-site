@@ -1,0 +1,450 @@
+<!doctype html>
+<html data-prerendered="hi" lang="hi">
+<head>
+<!-- Google Analytics: counts visitors and tool downloads only --><script>(function(){if(!/(^|\.)nextgrade\.in$/.test(location.hostname))return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-NJ43J91EBJ';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-NJ43J91EBJ');var c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{if(this.download){var m=/\.([a-z0-9]{2,5})$/i.exec(this.download);gtag('event','tool_download',{tool_path:location.pathname,file_type:m?m[1].toLowerCase():''});}}catch(e){}return c.apply(this,arguments);};})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Online Timer + Stopwatch — अलार्म के साथ, फ़्री | NextGrade</title>
+<meta name="description" content="ऑनलाइन टाइमर (1, 5, 10, 25 मिनट या अपना समय) अलार्म के साथ, और लैप वाली स्टॉपवॉच। पढ़ाई, परीक्षा की प्रैक्टिस, कसरत और खाना बनाने के लिए।">
+<meta name="theme-color" content="#2b8a3e">
+<link rel="canonical" href="https://nextgrade.in/tools/timer/">
+<meta property="og:title" content="Online Timer + Stopwatch — फ़्री | NextGrade">
+<meta property="og:description" content="अलार्म वाला टाइमर और लैप वाली स्टॉपवॉच — पढ़ाई, परीक्षा प्रैक्टिस और कसरत के लिए।">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #ebfbee; --card: #fff; --ink: #10301a; --muted: #4f6357; --brand: #2b8a3e; --line: #b2f2bb; --hl: #d3f9d8; --alarm: #e03131; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 820px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input { font: inherit; }
+.langsel, .inp { padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); min-width: 0; }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: clamp(24px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.lead { color: var(--muted); margin: 0 0 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
+.card h2 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: 21px; margin: 0 0 8px; }
+.tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.tabs button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 8px 16px; font-weight: 700; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.big { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; font-size: clamp(54px, 17vw, 120px); text-align: center; letter-spacing: -2px; line-height: 1.05; margin: 10px 0; font-variant-numeric: tabular-nums; }
+.big small { font-size: .42em; color: var(--muted); }
+.big.ring { color: var(--alarm); animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+.prog { height: 8px; background: var(--hl); border-radius: 99px; overflow: hidden; } .prog i { display: block; height: 100%; width: 0; background: var(--brand); transition: width .25s linear; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0; }
+.btn { border: 0; background: var(--brand); color: #fff; border-radius: 12px; padding: 12px 20px; font-weight: 800; font-size: 17px; cursor: pointer; min-width: 110px; }
+.btn.ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.btn.stop { background: var(--alarm); }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.presets button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 13px; font-weight: 700; cursor: pointer; }
+.hms { display: flex; gap: 8px; justify-content: center; align-items: end; flex-wrap: wrap; margin-top: 10px; }
+.hms label { display: flex; flex-direction: column; font-size: 13px; font-weight: 700; color: var(--muted); align-items: center; }
+.hms input { width: 78px; text-align: center; font-size: 20px; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; font-size: 14px; margin-top: 8px; }
+.opts label { display: inline-flex; gap: 6px; align-items: center; }
+ol.laps { margin: 8px 0 0; padding-left: 0; list-style: none; font-family: "JetBrains Mono", ui-monospace, monospace; }
+ol.laps li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 6px 4px; font-size: 15px; }
+.note { font-size: 14px; color: var(--muted); text-align: center; }
+details { border-top: 1px solid var(--line); padding: 10px 0; } details:first-of-type { border-top: 0; }
+summary { font-weight: 700; cursor: pointer; }
+ul.tips { padding-left: 20px; margin: 4px 0; } ul.tips li { margin: 4px 0; }
+.hidden { display: none !important; }
+.more { display: flex; flex-wrap: wrap; gap: 8px; } .more a { text-decoration: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 13px; font-weight: 600; font-size: 14px; }
+footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px 0 40px; } footer a { color: var(--muted); }
+#selftest { white-space: pre-wrap; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; font-size: 12px; }
+:fullscreen #main { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; margin: 0; border: 0; border-radius: 0; }
+:fullscreen .big { font-size: 22vw; }
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){ --bg: #0c1f12; --card: #13301c; --ink: #e2f7e6; --muted: #9fbfa8; --line: #24502f; --hl: #1c4027; }:root:not([data-theme=light]) .langsel,:root:not([data-theme=light]) .inp,:root:not([data-theme=light]) .tabs button,:root:not([data-theme=light]) .btn.ghost,:root:not([data-theme=light]) .presets button,:root:not([data-theme=light]) .more a{ background: #13301c; color: var(--ink); } }:root[data-theme=dark]{ --bg: #0c1f12; --card: #13301c; --ink: #e2f7e6; --muted: #9fbfa8; --line: #24502f; --hl: #1c4027; }:root[data-theme=dark] .langsel,:root[data-theme=dark] .inp,:root[data-theme=dark] .tabs button,:root[data-theme=dark] .btn.ghost,:root[data-theme=dark] .presets button,:root[data-theme=dark] .more a{ background: #13301c; color: var(--ink); } 
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script><style id="ngc-css">.ngc{font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.7;color:var(--text);-webkit-text-size-adjust:100%}.ngc *{box-sizing:border-box}.ngc a{color:var(--brand)}.ngc[hidden]{display:none!important}.ngc-top{position:sticky;top:0;z-index:1000}.ngc{width:100%;align-self:stretch;flex:0 0 auto;text-align:left}.ngc .site-head,.ngc .site-foot{display:block;margin:0;justify-content:initial;align-items:initial}.ngc .site-head{position:relative;background:var(--bg);padding:0}.ngc details{background:none;border:0;padding:0;margin:0;border-radius:0;box-shadow:none}.ngc summary{background:none;border:0;margin:0}.ngc ul,.ngc li{margin:0}.ngc h4{font-family:inherit;line-height:1.3}.ngc nav{background:none;border:0;padding:0}.ngc .site-foot{text-align:left}.ngc .theme-btn{display:none}
+.ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  --max: 1080px;
+}
+@media (prefers-color-scheme: dark){.ngc{
+    --bg: #17120e;
+    --surface: #211a14;
+    --text: #f4ebe1;
+    --muted: #b9a998;
+    --line: #3a2f25;
+    --brand: #ff8a4c;
+    --brand-ink: #1b120b;
+    --accent: #b197fc;
+    --soft: #2b2017;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }}
+:root[data-theme="light"] .ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  color-scheme: light;
+}
+:root[data-theme="dark"] .ngc{
+  --bg: #17120e;
+  --surface: #211a14;
+  --text: #f4ebe1;
+  --muted: #b9a998;
+  --line: #3a2f25;
+  --brand: #ff8a4c;
+  --brand-ink: #1b120b;
+  --accent: #b197fc;
+  --soft: #2b2017;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+.ngc .theme-btn{ display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+.ngc .theme-btn:hover{ border-color: var(--brand); }
+.ngc }
+.theme-btn .t-sun{ display: none; }
+:root[data-theme="dark"] .ngc .theme-btn .t-sun{ display: inline; }
+:root[data-theme="dark"] .ngc .theme-btn .t-moon{ display: none; }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ngc .theme-btn .t-sun{ display: inline; }:root:not([data-theme="light"]) .ngc .theme-btn .t-moon{ display: none; }}
+.ngc .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+.ngc .site-head{ position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.ngc .site-head .wrap{ display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+.ngc .logo{ display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+.ngc .logo-mark{ width: 34px; height: 34px; display: block; filter: drop-shadow(0 3px 6px rgba(217, 72, 15, 0.3)); }
+.ngc .logo b{ color: #e8590c; font-weight: 800; }
+.ngc .nav{ display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
+.ngc .nav > a,.ngc .nav-group > summary{ color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.ngc .nav-group > summary{ list-style: none; display: flex; align-items: center; gap: 4px; user-select: none; }
+.ngc .nav-group > summary::-webkit-details-marker{ display: none; }
+.ngc .nav-group > summary::after{ content: '▾'; font-size: 11px; color: var(--muted); transition: transform .15s; }
+.ngc .nav-group[open] > summary::after{ transform: rotate(180deg); }
+.ngc .nav > a:hover,.ngc .nav > a[aria-current="page"],.ngc .nav-group > summary:hover,.ngc .nav-group > summary[aria-current="page"],.ngc .nav-group[open] > summary{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group{ position: relative; }
+.ngc .nav-group ul{ position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; list-style: none; margin: 0; padding: 6px; min-width: 210px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);; max-height: calc(100vh - 90px); overflow-y: auto; overscroll-behavior: contain; }
+.ngc .nav-group li a{ display: block; padding: 9px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.ngc .nav-group li a:hover,.ngc .nav-group li a:focus-visible{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group li a[aria-current="page"]{ color: var(--brand); }
+.ngc .nav-group li:first-child a{ border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; margin-bottom: 4px; }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: column; align-items: flex-start; padding-top: 8px; padding-bottom: 8px; gap: 4px; }.ngc .nav{ margin-left: -10px; }.ngc .nav > a,.ngc .nav-group > summary{ font-size: 14px; padding: 5px 8px; }.ngc .nav-group{ position: static; }.ngc .nav-group ul{ left: 16px; right: 16px; top: 100%; min-width: 0; }.ngc .nav-group li a{ white-space: normal; }}
+.ngc .site-foot{ border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0; font-size: 15px; color: var(--muted); }
+.ngc .site-foot .wrap{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.ngc .site-foot nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+.ngc .site-foot a{ color: var(--muted); }
+.ngc .head-right{ display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.ngc .lang-menu{ position: relative; }
+.ngc .lang-menu summary{ list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); white-space: nowrap; }
+.ngc .lang-menu summary::-webkit-details-marker{ display: none; }
+.ngc .lang-menu summary::after{ content: '▾'; font-size: 12px; color: var(--muted); }
+.ngc .lang-menu[open] summary{ border-color: var(--brand); }
+.ngc .lang-menu ul{ position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; list-style: none; margin: 0; padding: 6px; min-width: 160px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.ngc .lang-menu li a{ display: block; padding: 8px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; }
+.ngc .lang-menu li a:hover{ background: var(--soft); }
+.ngc .lang-menu li a[aria-current="true"]{ color: var(--brand); }
+@media (max-width: 640px){.ngc .site-head .wrap{ position: relative; }.ngc .head-right{ width: 100%; }.ngc .lang-menu{ position: absolute; top: 8px; right: 16px; }}
+.ngc .menu-btn{ display: none; }
+.ngc .site-foot{ background: var(--surface); }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: row; align-items: center; flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; min-height: 56px; }.ngc .head-right{ width: auto; gap: 6px; }.ngc .lang-menu{ position: relative; top: auto; right: auto; }.ngc .menu-btn{ display: grid; place-items: center; width: 42px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 20px; cursor: pointer; }.ngc .nav{ display: none; }.ngc.menu-open .nav{ display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 10px 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(0, 0, 0, .12); max-height: calc(100vh - 56px); overflow-y: auto; }.ngc.menu-open .nav > a,.ngc.menu-open .nav-group > summary{ font-size: 16px; padding: 12px 12px; }.ngc.menu-open .nav-group ul{ position: static; box-shadow: none; border: 0; padding: 0 0 6px 12px; background: transparent;; max-height: none; overflow: visible; }.ngc.menu-open .nav-group li:first-child a{ border-bottom: 0; margin-bottom: 0; }}
+.ngc main > .wrap > section:not([class]){ padding: 10px 0; }
+.ngc main > .wrap > section > h2:first-child{ margin-top: 22px; }
+.ngc .site-foot{ padding: 36px 0 24px; }
+.ngc .site-foot .wrap{ display: block; }
+.ngc .foot-cols{ display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 24px; }
+.ngc .foot-cols h4{ margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--text); }
+.ngc .foot-cols nav{ display: flex; flex-direction: column; gap: 8px; }
+.ngc .foot-cols nav a{ text-decoration: none; }
+.ngc .foot-cols nav a:hover{ color: var(--brand); }
+.ngc .foot-brand .logo{ text-decoration: none; }
+.ngc .foot-brand p{ margin: 10px 0 0; font-size: 14px; line-height: 1.6; max-width: 280px; }
+.ngc .foot-bottom{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
+.ngc .foot-bottom nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 900px){.ngc .foot-cols{ grid-template-columns: 1fr 1fr; }.ngc .foot-brand{ grid-column: 1 / -1; }}
+.ngc .foot-bottom a{ text-decoration: none; }
+.ngc .foot-bottom a:hover{ color: var(--brand); }
+@media (max-width: 440px){.ngc .head-right{ gap: 5px; }.ngc .lang-menu summary{ padding: 6px 9px; gap: 4px; }.ngc .theme-btn,.ngc .menu-btn{ width: 36px; height: 36px; }.ngc .lang-menu summary::after{ display: none; }}
+@media (max-width: 400px){.ngc .logo{ font-size: 18px; gap: 6px; }.ngc .logo-mark{ width: 30px; height: 30px; }}</style><style id="ngc-tool">header:not(.site-head):has(> a.brand):has(> select.langsel){display:none!important}footer:not(.site-foot){display:none!important}header:not(.site-head)>a.brand,header:not(.site-head) select.langsel{display:none!important}:where(h1,h2,h3):not(.ngc *){font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif!important;letter-spacing:-.01em}:where(h1):not(.ngc *){font-weight:800}</style><style id="ngc-colors">@media (prefers-color-scheme: light){:root:root:not([data-theme=dark]){--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#fffaf3!important}}@media (prefers-color-scheme: dark){:root:root:not([data-theme=light]){--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html:not([data-theme=light]),html:not([data-theme=light]) body{background:#17120e!important}}:root:root[data-theme=light]{--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html[data-theme=light],html[data-theme=light] body{background:#fffaf3!important}:root:root[data-theme=dark]{--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html[data-theme=dark],html[data-theme=dark] body{background:#17120e!important}:where(button,select,input,textarea):where(:not(.ngc *)){color:var(--ink,inherit)}</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c79c0e96af3466f826210eb91f124a0"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<div class="ngc ngc-top" data-ngc="hi"><header class="site-head"><div class="wrap">
+<a class="logo" href="/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/">होम</a><details class="nav-group"><summary>कहानियाँ</summary><ul><li><a href="/kahani/">सभी कहानियाँ</a></li><li><a href="/kahani/panchatantra/">पंचतंत्र</a></li><li><a href="/kahani/akbar-birbal/">अकबर-बीरबल</a></li><li><a href="/kahani/tenali-raman/">तेनाली राम</a></li><li><a href="/kahani/jataka/">जातक कथाएँ</a></li><li><a href="/kahani/aesop/">ईसप की कहानियाँ</a></li><li><a href="/kahani/lok-katha/">लोक कथाएँ</a></li></ul></details><details class="nav-group"><summary>पढ़ाई</summary><ul><li><a href="/nibandh/">निबंध</a></li><li><a href="/speech/">भाषण</a></li><li><a href="/paheliyan/">पहेलियाँ</a></li><li><a href="/full-form/">फुल फॉर्म</a></li><li><a href="/naam/">बच्चों के नाम</a></li><li><a href="/vilom-shabd/">विलोम शब्द</a></li><li><a href="/paryayvachi-shabd/">पर्यायवाची शब्द</a></li><li><a href="/muhavare/">मुहावरे</a></li><li><a href="/application/">एप्लीकेशन फ़ॉर्मेट</a></li></ul></details><details class="nav-group"><summary>त्योहार</summary><ul><li><a href="/festivals/">सभी त्योहार</a></li><li><a href="/festivals/2027/">त्योहार 2027 कब है</a></li><li><a href="/kitne-din-baaki/">कितने दिन बाक़ी</a></li><li><a href="/calendar/2027/">कैलेंडर 2027</a></li><li><a href="/holidays/2027/">छुट्टियाँ 2027</a></li><li><a href="/bangla-tarikh/">आज की बांग्ला तारीख़</a></li><li><a href="/wishes/">शुभकामनाएँ</a></li><li><a href="/wish-card/">बधाई कार्ड</a></li><li><a href="/shaadi-card/">शादी कार्ड</a></li><li><a href="/naam-wali-image/">नाम वाली इमेज</a></li><li><a href="/islamic-calendar/">इस्लामी कैलेंडर</a></li></ul></details><details class="nav-group"><summary>गेम्स</summary><ul><li><a href="/games/">सभी गेम्स</a></li><li><a href="/khel/">देसी खेलों के नियम</a></li></ul></details><details class="nav-group"><summary>सीखो-खेलो</summary><ul><li><a href="/kids/">सभी विषय</a></li><li><a href="/kids/ginti/">गिनती 1 से 100</a></li><li><a href="/kids/pahade/">पहाड़े 2 से 20</a></li><li><a href="/kids/abc/">ABC — अंग्रेज़ी अक्षर</a></li><li><a href="/kids/hindi-varnamala/">क-ख-ग — हिंदी वर्णमाला</a></li><li><a href="/kids/barakhadi/">बारहखड़ी (क का कि की)</a></li><li><a href="/kids/matra/">मात्रा वाले शब्द</a></li><li><a href="/kids/bangla-bornomala/">बांग्ला वर्णमाला (অ-আ-ক-খ)</a></li><li><a href="/kids/urdu-haroof/">उर्दू हुरूफ़ (अलिफ़ बे पे)</a></li><li><a href="/tools/jaadui-slate/?lang=hi">जादुई स्लेट</a></li></ul></details><details class="nav-group"><summary>टूल्स</summary><ul><li><a href="/tools/">सभी टूल्स</a></li><li><a href="/tools/card-print/?lang=hi">कार्ड प्रिंट (आधार, PAN)</a></li><li><a href="/calculator/">कैलकुलेटर</a></li><li><a href="/mausam/">मौसम</a></li><li><a href="/sarkari-guide/">सरकारी गाइड</a></li><li><a href="/kaise-karein/">कैसे करें</a></li><li><a href="/number-in-words/">नंबर शब्दों में</a></li><li><a href="/desi-naap/">देसी नाप-तोल</a></li><li><a href="/ghar-banane-ka-kharcha/">घर बनाने का ख़र्च</a></li><li><a href="/solar-calculator/">सोलर कैलकुलेटर</a></li><li><a href="/inverter-calculator/">इन्वर्टर कैलकुलेटर</a></li><li><a href="/rto/">RTO कोड</a></li><li><a href="/time/">दुनिया का समय</a></li><li><a href="/sunrise-sunset/">सूर्योदय-सूर्यास्त तुलना</a></li><li><a href="/currency/">विदेशी मुद्रा → रुपया</a></li><li><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a></li><li><a href="/nuskhe/">घरेलू नुस्खे</a></li><li><a href="/surya-namaskar/">सूर्य नमस्कार</a></li><li><a href="/pranayam/">प्राणायाम</a></li><li><a href="/apps/">ऐप्स</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="भाषा">🌐 <span>हिंदी</span></summary><ul><li><a href="/tools/timer/?lang=hi" hreflang="hi" lang="hi" aria-current="true">हिंदी ✓</a></li><li><a href="/tools/timer/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/timer/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/timer/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><a class="app-btn" href="https://desi-games.nextgrade.in/?utm_source=nextgrade&amp;utm_medium=header" target="_blank" rel="noopener" aria-label="देसी गेम्स ऐप — लूडो, साँप-सीढ़ी और भी" title="देसी गेम्स ऐप — लूडो, साँप-सीढ़ी और भी"><svg class="app-ico" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#141a40"/><g transform="translate(2 2) scale(.9167)"><circle cx="24" cy="24" r="21" stroke="#d9a441" stroke-width="2" fill="none"/><path d="M18 6H30V18H42V30H30V42H18V30H6V18H18V6Z" fill="#f5a524"/><circle cx="24" cy="24" r="5.5" fill="#141a40" stroke="#ffd36b" stroke-width="2"/></g></svg></a><button class="theme-btn" type="button" aria-label="डार्क / लाइट मोड" title="डार्क / लाइट मोड"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="मेनू">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="en" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/en/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/en/">Home</a><details class="nav-group"><summary>Stories</summary><ul><li><a href="/en/kahani/">All stories</a></li><li><a href="/en/kahani/panchatantra/">Panchatantra</a></li><li><a href="/en/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/en/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/en/kahani/jataka/">Jataka Tales</a></li><li><a href="/en/kahani/aesop/">Aesop's Fables</a></li><li><a href="/en/kahani/lok-katha/">Folk Tales</a></li></ul></details><details class="nav-group"><summary>Study</summary><ul><li><a href="/en/nibandh/">Essays</a></li><li><a href="/en/speech/">Speeches</a></li><li><a href="/en/paheliyan/">Riddles</a></li><li><a href="/en/full-form/">Full Forms</a></li><li><a href="/en/naam/">Baby Names</a></li><li><a href="/en/vilom-shabd/">Vilom Shabd</a></li><li><a href="/en/paryayvachi-shabd/">Paryayvachi Shabd</a></li><li><a href="/en/muhavare/">Muhavare</a></li><li><a href="/en/application/">Application formats</a></li></ul></details><details class="nav-group"><summary>Festivals</summary><ul><li><a href="/en/festivals/">All festivals</a></li><li><a href="/en/festivals/2027/">Festival dates 2027</a></li><li><a href="/en/kitne-din-baaki/">Days left</a></li><li><a href="/en/calendar/2027/">Calendar 2027</a></li><li><a href="/en/holidays/2027/">Holidays 2027</a></li><li><a href="/en/bangla-tarikh/">Bangla date today</a></li><li><a href="/en/wishes/">Wishes</a></li><li><a href="/en/wish-card/">Wish Card</a></li><li><a href="/en/shaadi-card/">Shaadi Card</a></li><li><a href="/en/naam-wali-image/">Name on image</a></li><li><a href="/en/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/en/games/">All games</a></li><li><a href="/en/khel/">Rules of desi games</a></li></ul></details><details class="nav-group"><summary>Learn &amp; Play</summary><ul><li><a href="/en/kids/">All topics</a></li><li><a href="/en/kids/ginti/">Numbers 1 to 100</a></li><li><a href="/en/kids/pahade/">Tables 2 to 20</a></li><li><a href="/en/kids/abc/">ABC — Alphabet</a></li><li><a href="/en/kids/hindi-varnamala/">Hindi Alphabet (Varnamala)</a></li><li><a href="/en/kids/barakhadi/">Hindi Barakhadi (Ka Kaa Ki Kee)</a></li><li><a href="/en/kids/matra/">Hindi Matra Words</a></li><li><a href="/en/kids/bangla-bornomala/">Bengali Alphabet (Bornomala)</a></li><li><a href="/en/kids/urdu-haroof/">Urdu Alphabet (Alif Be Pe)</a></li><li><a href="/tools/jaadui-slate/?lang=en">Magic Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/en/tools/">All tools</a></li><li><a href="/tools/card-print/?lang=en">Card print (Aadhaar, PAN)</a></li><li><a href="/en/calculator/">Calculators</a></li><li><a href="/en/mausam/">Weather</a></li><li><a href="/en/sarkari-guide/">Government guides</a></li><li><a href="/en/kaise-karein/">How-to guides</a></li><li><a href="/en/number-in-words/">Number in words</a></li><li><a href="/en/desi-naap/">Desi units</a></li><li><a href="/en/ghar-banane-ka-kharcha/">House construction cost</a></li><li><a href="/en/solar-calculator/">Solar calculator</a></li><li><a href="/en/inverter-calculator/">Inverter calculator</a></li><li><a href="/en/rto/">RTO codes</a></li><li><a href="/en/time/">World time</a></li><li><a href="/en/sunrise-sunset/">Sunrise-sunset compare</a></li><li><a href="/en/currency/">Currency to rupee</a></li><li><a href="/en/ghoomne-ki-jagah/">Places to visit</a></li><li><a href="/en/nuskhe/">Home remedies</a></li><li><a href="/en/surya-namaskar/">Surya Namaskar</a></li><li><a href="/en/pranayam/">Pranayam</a></li><li><a href="/en/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Language">🌐 <span>English</span></summary><ul><li><a href="/tools/timer/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/timer/?lang=en" hreflang="en" lang="en" aria-current="true">English ✓</a></li><li><a href="/tools/timer/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/timer/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><a class="app-btn" href="https://desi-games.nextgrade.in/?utm_source=nextgrade&amp;utm_medium=header" target="_blank" rel="noopener" aria-label="Desi Games app — Ludo, Snakes &amp; Ladders and more" title="Desi Games app — Ludo, Snakes &amp; Ladders and more"><svg class="app-ico" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#141a40"/><g transform="translate(2 2) scale(.9167)"><circle cx="24" cy="24" r="21" stroke="#d9a441" stroke-width="2" fill="none"/><path d="M18 6H30V18H42V30H30V42H18V30H6V18H18V6Z" fill="#f5a524"/><circle cx="24" cy="24" r="5.5" fill="#141a40" stroke="#ffd36b" stroke-width="2"/></g></svg></a><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="hinglish" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/hinglish/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/hinglish/">Home</a><details class="nav-group"><summary>Kahaniyan</summary><ul><li><a href="/hinglish/kahani/">Sabhi kahaniyan</a></li><li><a href="/hinglish/kahani/panchatantra/">Panchatantra</a></li><li><a href="/hinglish/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/hinglish/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/hinglish/kahani/jataka/">Jataka Kathayein</a></li><li><a href="/hinglish/kahani/aesop/">Aesop ki Kahaniyan</a></li><li><a href="/hinglish/kahani/lok-katha/">Lok Kathayein</a></li></ul></details><details class="nav-group"><summary>Padhai</summary><ul><li><a href="/hinglish/nibandh/">Nibandh</a></li><li><a href="/hinglish/speech/">Bhashan</a></li><li><a href="/hinglish/paheliyan/">Paheliyan</a></li><li><a href="/hinglish/full-form/">Full Forms</a></li><li><a href="/hinglish/naam/">Baby Names</a></li></ul></details><details class="nav-group"><summary>Tyohaar</summary><ul><li><a href="/hinglish/festivals/">Sabhi tyohaar</a></li><li><a href="/hinglish/festivals/2027/">Tyohaar 2027 kab hai</a></li><li><a href="/hinglish/kitne-din-baaki/">Kitne din baaki</a></li><li><a href="/hinglish/calendar/2027/">Calendar 2027</a></li><li><a href="/hinglish/holidays/2027/">Chhuttiyan 2027</a></li><li><a href="/hinglish/bangla-tarikh/">Aaj ki Bangla tarikh</a></li><li><a href="/hinglish/wishes/">Wishes</a></li><li><a href="/hinglish/wish-card/">Wish Card</a></li><li><a href="/hinglish/shaadi-card/">Shaadi Card</a></li><li><a href="/hinglish/naam-wali-image/">Naam wali image</a></li><li><a href="/hinglish/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/hinglish/games/">Sabhi games</a></li><li><a href="/hinglish/khel/">Desi khelon ke niyam</a></li></ul></details><details class="nav-group"><summary>Seekho-Khelo</summary><ul><li><a href="/hinglish/kids/">Sabhi topics</a></li><li><a href="/hinglish/kids/ginti/">Ginti 1 se 100</a></li><li><a href="/hinglish/kids/pahade/">Pahade 2 se 20</a></li><li><a href="/hinglish/kids/abc/">ABC Alphabet</a></li><li><a href="/hinglish/kids/hindi-varnamala/">Ka Kha Ga — Hindi Varnamala</a></li><li><a href="/hinglish/kids/barakhadi/">Barakhadi — Ka Kaa Ki Kee</a></li><li><a href="/hinglish/kids/matra/">Matra wale Shabd</a></li><li><a href="/hinglish/kids/bangla-bornomala/">Bangla Bornomala</a></li><li><a href="/hinglish/kids/urdu-haroof/">Urdu Haroof — Alif Be Pe</a></li><li><a href="/tools/jaadui-slate/?lang=hinglish">Jaadui Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/hinglish/tools/">Sabhi tools</a></li><li><a href="/tools/card-print/?lang=hinglish">Card print (Aadhaar, PAN)</a></li><li><a href="/hinglish/calculator/">Calculators</a></li><li><a href="/hinglish/mausam/">Mausam</a></li><li><a href="/hinglish/sarkari-guide/">Sarkari guide</a></li><li><a href="/hinglish/kaise-karein/">Kaise karein</a></li><li><a href="/hinglish/number-in-words/">Number in words</a></li><li><a href="/hinglish/desi-naap/">Desi naap-tol</a></li><li><a href="/hinglish/ghar-banane-ka-kharcha/">Ghar banane ka kharcha</a></li><li><a href="/hinglish/solar-calculator/">Solar calculator</a></li><li><a href="/hinglish/inverter-calculator/">Inverter calculator</a></li><li><a href="/hinglish/rto/">RTO code</a></li><li><a href="/hinglish/time/">Duniya ka time</a></li><li><a href="/hinglish/sunrise-sunset/">Sunrise-sunset tulna</a></li><li><a href="/hinglish/currency/">Videshi currency → Rupaya</a></li><li><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a></li><li><a href="/hinglish/nuskhe/">Gharelu nuskhe</a></li><li><a href="/hinglish/surya-namaskar/">Surya Namaskar</a></li><li><a href="/hinglish/pranayam/">Pranayam</a></li><li><a href="/hinglish/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Bhasha">🌐 <span>Hinglish</span></summary><ul><li><a href="/tools/timer/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/timer/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/timer/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn" aria-current="true">Hinglish ✓</a></li><li><a href="/tools/timer/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><a class="app-btn" href="https://desi-games.nextgrade.in/?utm_source=nextgrade&amp;utm_medium=header" target="_blank" rel="noopener" aria-label="Desi Games app — Ludo, Saanp-Seedhi aur bhi" title="Desi Games app — Ludo, Saanp-Seedhi aur bhi"><svg class="app-ico" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#141a40"/><g transform="translate(2 2) scale(.9167)"><circle cx="24" cy="24" r="21" stroke="#d9a441" stroke-width="2" fill="none"/><path d="M18 6H30V18H42V30H30V42H18V30H6V18H18V6Z" fill="#f5a524"/><circle cx="24" cy="24" r="5.5" fill="#141a40" stroke="#ffd36b" stroke-width="2"/></g></svg></a><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="bn" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/bn/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main"><a href="/bn/">হোম</a><details class="nav-group"><summary>গল্প</summary><ul><li><a href="/bn/kahani/">সব গল্প</a></li><li><a href="/bn/kahani/panchatantra/">পঞ্চতন্ত্র</a></li><li><a href="/bn/kahani/akbar-birbal/">আকবর-বীরবল</a></li><li><a href="/bn/kahani/tenali-raman/">তেনালি রামন</a></li><li><a href="/bn/kahani/jataka/">জাতকের গল্প</a></li><li><a href="/bn/kahani/aesop/">ঈশপের গল্প</a></li><li><a href="/bn/kahani/lok-katha/">লোককথা</a></li></ul></details><details class="nav-group"><summary>পড়াশোনা</summary><ul><li><a href="/bn/nibandh/">রচনা</a></li><li><a href="/bn/speech/">বক্তৃতা</a></li><li><a href="/bn/paheliyan/">ধাঁধা</a></li><li><a href="/bn/full-form/">ফুল ফর্ম</a></li><li><a href="/bn/naam/">শিশুর নাম</a></li></ul></details><details class="nav-group"><summary>উৎসব</summary><ul><li><a href="/bn/festivals/">সব উৎসব</a></li><li><a href="/bn/festivals/2027/">উৎসবের তারিখ 2027</a></li><li><a href="/bn/kitne-din-baaki/">আর কত দিন</a></li><li><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a></li><li><a href="/bn/holidays/2027/">ছুটি 2027</a></li><li><a href="/bn/bangla-tarikh/">আজকের বাংলা তারিখ</a></li><li><a href="/bn/wishes/">শুভেচ্ছা</a></li><li><a href="/bn/wish-card/">উইশ কার্ড</a></li><li><a href="/bn/shaadi-card/">বিয়ের কার্ড</a></li><li><a href="/bn/naam-wali-image/">নামের ছবি</a></li><li><a href="/bn/islamic-calendar/">ইসলামি ক্যালেন্ডার</a></li></ul></details><details class="nav-group"><summary>গেম</summary><ul><li><a href="/bn/games/">সব গেম</a></li><li><a href="/bn/khel/">দেশি খেলার নিয়ম</a></li></ul></details><details class="nav-group"><summary>শেখো-খেলো</summary><ul><li><a href="/bn/kids/">সব বিষয়</a></li><li><a href="/bn/kids/ginti/">সংখ্যা ১ থেকে ১০০ (গণনা)</a></li><li><a href="/bn/kids/pahade/">নামতা ২ থেকে ২০</a></li><li><a href="/bn/kids/abc/">ABC — ইংরেজি বর্ণ</a></li><li><a href="/bn/kids/hindi-varnamala/">হিন্দি বর্ণমালা (ক-খ-গ)</a></li><li><a href="/bn/kids/barakhadi/">হিন্দি বারাখড়ি (ক কা কি কী)</a></li><li><a href="/bn/kids/matra/">হিন্দি মাত্রার শব্দ</a></li><li><a href="/bn/kids/bangla-bornomala/">বাংলা বর্ণমালা — অ আ ক খ</a></li><li><a href="/bn/kids/urdu-haroof/">উর্দু বর্ণমালা (আলিফ বে পে)</a></li><li><a href="/tools/jaadui-slate/?lang=bn">জাদু স্লেট</a></li></ul></details><details class="nav-group"><summary>টুলস</summary><ul><li><a href="/bn/tools/">সব টুলস</a></li><li><a href="/tools/card-print/?lang=bn">কার্ড প্রিন্ট (আধার, PAN)</a></li><li><a href="/bn/calculator/">ক্যালকুলেটর</a></li><li><a href="/bn/mausam/">আবহাওয়া</a></li><li><a href="/bn/sarkari-guide/">সরকারি গাইড</a></li><li><a href="/bn/kaise-karein/">কীভাবে করবেন</a></li><li><a href="/bn/number-in-words/">সংখ্যা কথায়</a></li><li><a href="/bn/desi-naap/">দেশি মাপ-ওজন</a></li><li><a href="/bn/ghar-banane-ka-kharcha/">বাড়ি তৈরির খরচ</a></li><li><a href="/bn/solar-calculator/">সোলার ক্যালকুলেটর</a></li><li><a href="/bn/inverter-calculator/">ইনভার্টার ক্যালকুলেটর</a></li><li><a href="/bn/rto/">RTO কোড</a></li><li><a href="/bn/time/">বিশ্বের সময়</a></li><li><a href="/bn/sunrise-sunset/">সূর্যোদয়-সূর্যাস্ত তুলনা</a></li><li><a href="/bn/currency/">বিদেশি মুদ্রা → টাকা</a></li><li><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a></li><li><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a></li><li><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a></li><li><a href="/bn/pranayam/">প্রাণায়াম</a></li><li><a href="/bn/apps/">অ্যাপ</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="ভাষা">🌐 <span>বাংলা</span></summary><ul><li><a href="/tools/timer/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/timer/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/timer/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/timer/?lang=bn" hreflang="bn" lang="bn" aria-current="true">বাংলা ✓</a></li></ul></details><a class="app-btn" href="https://desi-games.nextgrade.in/?utm_source=nextgrade&amp;utm_medium=header" target="_blank" rel="noopener" aria-label="দেশি গেমস অ্যাপ — লুডো, সাপ-লুডো আরও" title="দেশি গেমস অ্যাপ — লুডো, সাপ-লুডো আরও"><svg class="app-ico" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#141a40"/><g transform="translate(2 2) scale(.9167)"><circle cx="24" cy="24" r="21" stroke="#d9a441" stroke-width="2" fill="none"/><path d="M18 6H30V18H42V30H30V42H18V30H6V18H18V6Z" fill="#f5a524"/><circle cx="24" cy="24" r="5.5" fill="#141a40" stroke="#ffd36b" stroke-width="2"/></g></svg></a><button class="theme-btn" type="button" aria-label="ডার্ক / লাইট মোড" title="ডার্ক / লাইট মোড"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="মেনু">☰</button></div>
+</div></header></div>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://nextgrade.in/">NextGrade<small data-t="brandSub">फ़्री टूल्स</small></a>
+    <select class="langsel" id="langSel" aria-label="Language"><option value="hi">हिंदी</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="bn">বাংলা</option></select>
+  </header>
+  <h1 data-t="title">⏱️ Online Timer + Stopwatch</h1>
+  <p class="lead" data-t="sub">समय चुनें और Start दबाएँ — समय पूरा होते ही अलार्म बजेगा। स्टॉपवॉच में लैप भी गिनें। पढ़ाई, मॉक टेस्ट, कसरत या कुकिंग के लिए।</p>
+  <pre id="selftest" class="hidden"></pre>
+
+  <section class="card" id="main">
+    <div class="tabs" id="tabs" role="group">
+      <button type="button" data-m="timer" aria-pressed="true" data-t="mTimer"></button>
+      <button type="button" data-m="sw" aria-pressed="false" data-t="mSw"></button>
+    </div>
+    <div id="pTimer">
+      <div class="big" id="tOut" aria-live="off">05:00</div>
+      <div class="prog"><i id="tBar"></i></div>
+      <div class="row">
+        <button type="button" class="btn" id="tStart" data-t="start"></button>
+        <button type="button" class="btn ghost" id="tReset" data-t="reset"></button>
+        <button type="button" class="btn ghost" id="fs" data-t="full"></button>
+      </div>
+      <div class="presets" id="presets"><button type="button" data-p="1">1 मिनट</button><button type="button" data-p="2">2 मिनट</button><button type="button" data-p="3">3 मिनट</button><button type="button" data-p="5">5 मिनट</button><button type="button" data-p="10">10 मिनट</button><button type="button" data-p="15">15 मिनट</button><button type="button" data-p="25">25 मिनट</button><button type="button" data-p="30">30 मिनट</button><button type="button" data-p="45">45 मिनट</button><button type="button" data-p="60">1 घंटा</button><button type="button" data-p="90">90 मिनट</button><button type="button" data-p="180">3 घंटा</button></div>
+      <div class="hms">
+        <label><span data-t="hh">घंटे</span><input class="inp" id="hh" type="number" min="0" max="23" value="0" inputmode="numeric"></label>
+        <label><span data-t="mm">मिनट</span><input class="inp" id="mm" type="number" min="0" max="59" value="5" inputmode="numeric"></label>
+        <label><span data-t="ss">सेकंड</span><input class="inp" id="ss" type="number" min="0" max="59" value="0" inputmode="numeric"></label>
+      </div>
+      <div class="opts">
+        <label><input type="checkbox" id="sound" checked> <span data-t="sound">अलार्म की आवाज़</span></label>
+        <label><input type="checkbox" id="half"> <span data-t="half">आधे समय पर एक बीप</span></label>
+      </div>
+    </div>
+    <div id="pSw" class="hidden">
+      <div class="big" id="sOut">00:00<small>.00</small></div>
+      <div class="row">
+        <button type="button" class="btn" id="sStart" data-t="start"></button>
+        <button type="button" class="btn ghost" id="sLap" data-t="lap"></button>
+        <button type="button" class="btn ghost" id="sReset" data-t="reset"></button>
+      </div>
+      <ol class="laps" id="laps"></ol>
+    </div>
+    <p class="note" data-t="keep">टाइमर चलते समय स्क्रीन बंद न हो, इसकी कोशिश यह पेज ख़ुद करता है। फ़ोन साइलेंट पर हो तो आवाज़ नहीं आएगी — तब स्क्रीन लाल होकर चमकेगी और फ़ोन वाइब्रेट करेगा।</p>
+  </section>
+
+  <section class="card"><h2 data-t="useH">कब काम आता है</h2><ul class="tips" id="uses"><li>पढ़ाई का पोमोडोरो: 25 मिनट पढ़ें, 5 मिनट आराम — 4 बार के बाद 15–30 मिनट का लंबा ब्रेक।</li><li>बोर्ड/प्रतियोगी परीक्षा की प्रैक्टिस: 3 घंटे (180 मिनट) का टाइमर लगाकर पूरा पेपर हल करें; "आधे समय पर बीप" से पता चलेगा कि आधा समय बीत गया।</li><li>भाषण या प्रेज़ेंटेशन का रिहर्सल: 2 या 5 मिनट का टाइमर।</li><li>कसरत: प्लैंक, सूर्य नमस्कार के राउंड या दौड़ का समय स्टॉपवॉच और लैप से।</li><li>रसोई: चावल, अंडा या चाय का समय — कुकर की सीटी भूल गए तो भी अलार्म याद दिलाएगा।</li></ul></section>
+  <section class="card"><h2 data-t="faqH">अक्सर पूछे जाने वाले सवाल</h2><div id="faq"><details><summary>क्या टैब बदलने या स्क्रीन बंद होने पर टाइमर चलता रहेगा?</summary><p>टाइमर घड़ी के असली समय से गिनता है, इसलिए दूसरे टैब में जाने पर भी समय सही रहता है। पर फ़ोन की स्क्रीन लॉक हो जाए तो कई फ़ोन ब्राउज़र को रोक देते हैं और अलार्म देर से बज सकता है — लंबे टाइमर के लिए पेज खुला रखें।</p></details><details><summary>अलार्म की आवाज़ नहीं आई?</summary><p>फ़ोन साइलेंट/वाइब्रेट पर न हो और वॉल्यूम ऊपर हो। ब्राउज़र आवाज़ तभी चलाने देता है जब आपने पेज पर कम से कम एक बार टैप किया हो — Start दबाना काफ़ी है।</p></details><details><summary>पोमोडोरो तकनीक क्या है?</summary><p>25 मिनट बिना रुके एक ही काम, फिर 5 मिनट का ब्रेक। ऐसे 4 राउंड के बाद 15–30 मिनट का लंबा ब्रेक। छोटे टुकड़ों में ध्यान बना रहता है और थकान कम होती है।</p></details><details><summary>स्टॉपवॉच कितनी सही है?</summary><p>सेकंड के सौवें हिस्से (0.01 s) तक दिखाती है और घड़ी के असली समय से गिनती है। खेल-कूद के आधिकारिक रिकॉर्ड के लिए नहीं, पर रोज़ के काम और प्रैक्टिस के लिए काफ़ी सटीक है।</p></details><details><summary>क्या इंटरनेट चाहिए?</summary><p>एक बार पेज खुल जाए तो बिना इंटरनेट भी चलता है। होम स्क्रीन पर जोड़कर ऐप की तरह इस्तेमाल कर सकते हैं।</p></details></div></section>
+  <section class="card"><h2 data-t="moreH">और काम के टूल्स</h2><div class="more" id="more"><a href="/surya-namaskar/">🌞 Surya Namaskar</a><a href="/pranayam/">🧘 Pranayam</a><a href="/tools/word-counter/?lang=hi">🔢 Word counter</a><a href="/tools/case-converter/?lang=hi">🔠 Case converter</a><a href="/tools/unit-converter/?lang=hi">📏 Unit converter</a></div></section>
+  <footer>© 2026 NextGrade · <span data-t="privacy">सब कुछ आपके फ़ोन में ही चलता है</span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a></footer>
+</div>
+<script type="application/ld+json" id="faq-ld">{}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Online Timer + Stopwatch — NextGrade","url":"https://nextgrade.in/tools/timer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script>
+const I18N = {
+  hi: { brandSub: 'फ़्री टूल्स', title: '⏱️ ऑनलाइन टाइमर + स्टॉपवॉच', sub: 'समय चुनें और Start दबाएँ — समय पूरा होते ही अलार्म बजेगा। स्टॉपवॉच में लैप भी गिनें। पढ़ाई, मॉक टेस्ट, कसरत या कुकिंग के लिए।',
+    mTimer: '⏳ टाइमर', mSw: '⏱️ स्टॉपवॉच', start: '▶ शुरू', pause: '⏸ रोकें', resume: '▶ जारी', reset: '↺ रीसेट', lap: '🏁 लैप', stopAlarm: '🔕 अलार्म बंद', full: '⛶ बड़ी स्क्रीन', hh: 'घंटे', mm: 'मिनट', ss: 'सेकंड', sound: 'अलार्म की आवाज़', half: 'आधे समय पर एक बीप', min: 'मिनट', hr: 'घंटा', done: 'समय पूरा!',
+    keep: 'टाइमर चलते समय स्क्रीन बंद न हो, इसकी कोशिश यह पेज ख़ुद करता है। फ़ोन साइलेंट पर हो तो आवाज़ नहीं आएगी — तब स्क्रीन लाल होकर चमकेगी और फ़ोन वाइब्रेट करेगा।',
+    useH: 'कब काम आता है', uses: ['पढ़ाई का पोमोडोरो: 25 मिनट पढ़ें, 5 मिनट आराम — 4 बार के बाद 15–30 मिनट का लंबा ब्रेक।', 'बोर्ड/प्रतियोगी परीक्षा की प्रैक्टिस: 3 घंटे (180 मिनट) का टाइमर लगाकर पूरा पेपर हल करें; "आधे समय पर बीप" से पता चलेगा कि आधा समय बीत गया।', 'भाषण या प्रेज़ेंटेशन का रिहर्सल: 2 या 5 मिनट का टाइमर।', 'कसरत: प्लैंक, सूर्य नमस्कार के राउंड या दौड़ का समय स्टॉपवॉच और लैप से।', 'रसोई: चावल, अंडा या चाय का समय — कुकर की सीटी भूल गए तो भी अलार्म याद दिलाएगा।'],
+    faqH: 'अक्सर पूछे जाने वाले सवाल', faq: [
+      ['क्या टैब बदलने या स्क्रीन बंद होने पर टाइमर चलता रहेगा?', 'टाइमर घड़ी के असली समय से गिनता है, इसलिए दूसरे टैब में जाने पर भी समय सही रहता है। पर फ़ोन की स्क्रीन लॉक हो जाए तो कई फ़ोन ब्राउज़र को रोक देते हैं और अलार्म देर से बज सकता है — लंबे टाइमर के लिए पेज खुला रखें।'],
+      ['अलार्म की आवाज़ नहीं आई?', 'फ़ोन साइलेंट/वाइब्रेट पर न हो और वॉल्यूम ऊपर हो। ब्राउज़र आवाज़ तभी चलाने देता है जब आपने पेज पर कम से कम एक बार टैप किया हो — Start दबाना काफ़ी है।'],
+      ['पोमोडोरो तकनीक क्या है?', '25 मिनट बिना रुके एक ही काम, फिर 5 मिनट का ब्रेक। ऐसे 4 राउंड के बाद 15–30 मिनट का लंबा ब्रेक। छोटे टुकड़ों में ध्यान बना रहता है और थकान कम होती है।'],
+      ['स्टॉपवॉच कितनी सही है?', 'सेकंड के सौवें हिस्से (0.01 s) तक दिखाती है और घड़ी के असली समय से गिनती है। खेल-कूद के आधिकारिक रिकॉर्ड के लिए नहीं, पर रोज़ के काम और प्रैक्टिस के लिए काफ़ी सटीक है।'],
+      ['क्या इंटरनेट चाहिए?', 'एक बार पेज खुल जाए तो बिना इंटरनेट भी चलता है। होम स्क्रीन पर जोड़कर ऐप की तरह इस्तेमाल कर सकते हैं।']],
+    moreH: 'और काम के टूल्स', privacy: 'सब कुछ आपके फ़ोन में ही चलता है' },
+  en: { brandSub: 'Free tools', title: '⏱️ Online Timer + Stopwatch', sub: 'Pick a time and press Start — an alarm rings when it is up. Use the stopwatch with laps too. For study sessions, mock tests, workouts or cooking.',
+    mTimer: '⏳ Timer', mSw: '⏱️ Stopwatch', start: '▶ Start', pause: '⏸ Pause', resume: '▶ Resume', reset: '↺ Reset', lap: '🏁 Lap', stopAlarm: '🔕 Stop alarm', full: '⛶ Full screen', hh: 'Hours', mm: 'Minutes', ss: 'Seconds', sound: 'Alarm sound', half: 'One beep at half time', min: 'min', hr: 'hour', done: 'Time is up!',
+    keep: 'While the timer runs, this page tries to keep your screen awake. If the phone is on silent you will not hear the alarm — the screen flashes red and the phone vibrates instead.',
+    useH: 'When it helps', uses: ['Pomodoro study: 25 minutes of focus, 5 minutes of rest — after 4 rounds, a 15–30 minute break.', 'Board or competitive exam practice: set 3 hours (180 minutes) and solve a full paper; the half-time beep tells you when half the time is gone.', 'Rehearse a speech or presentation with a 2 or 5 minute timer.', 'Workouts: time planks, rounds of Surya Namaskar or a run with the stopwatch and laps.', 'Kitchen: rice, eggs or tea — the alarm reminds you even if you miss the cooker whistle.'],
+    faqH: 'Frequently asked questions', faq: [
+      ['Does the timer keep running if I switch tabs or the screen turns off?', 'The timer counts from the real clock, so it stays correct in another tab. But when the phone screen locks, many phones pause the browser and the alarm may ring late — keep the page open for long timers.'],
+      ['I did not hear the alarm?', 'Check the phone is not on silent or vibrate and the volume is up. Browsers only allow sound after you have tapped the page once — pressing Start is enough.'],
+      ['What is the Pomodoro technique?', '25 minutes on one task without a break, then a 5 minute break. After 4 such rounds, take a longer 15–30 minute break. Short blocks keep focus high and tiredness low.'],
+      ['How accurate is the stopwatch?', 'It shows hundredths of a second (0.01 s) and counts from the real clock. Not for official sports records, but accurate enough for daily tasks and practice.'],
+      ['Do I need the internet?', 'Once the page has opened it works offline. Add it to your home screen to use it like an app.']],
+    moreH: 'More handy tools', privacy: 'Everything runs on your phone' },
+  hinglish: { brandSub: 'Free tools', title: '⏱️ Online Timer + Stopwatch', sub: 'Samay chuno aur Start dabao — samay poora hote hi alarm bajega. Stopwatch mein lap bhi gino. Padhai, mock test, exercise ya cooking ke liye.',
+    mTimer: '⏳ Timer', mSw: '⏱️ Stopwatch', start: '▶ Shuru', pause: '⏸ Roko', resume: '▶ Jaari', reset: '↺ Reset', lap: '🏁 Lap', stopAlarm: '🔕 Alarm band', full: '⛶ Badi screen', hh: 'Ghante', mm: 'Minute', ss: 'Second', sound: 'Alarm ki awaaz', half: 'Aadhe samay par ek beep', min: 'min', hr: 'ghanta', done: 'Samay poora!',
+    keep: 'Timer chalte samay screen band na ho, iski koshish ye page khud karta hai. Phone silent par ho to awaaz nahi aayegi — tab screen laal hokar chamkegi aur phone vibrate karega.',
+    useH: 'Kab kaam aata hai', uses: ['Padhai ka Pomodoro: 25 minute padho, 5 minute aaraam — 4 baar ke baad 15–30 minute ka lamba break.', 'Board/competitive exam ki practice: 3 ghante (180 minute) ka timer lagakar poora paper hal karo; "aadhe samay par beep" se pata chalega ki aadha samay beet gaya.', 'Speech ya presentation ki rehearsal: 2 ya 5 minute ka timer.', 'Exercise: plank, Surya Namaskar ke round ya daud ka samay stopwatch aur lap se.', 'Kitchen: chawal, anda ya chai ka samay — cooker ki seeti bhool gaye to bhi alarm yaad dilayega.'],
+    faqH: 'Aksar poochhe jaane wale sawaal', faq: [
+      ['Kya tab badalne ya screen band hone par timer chalta rahega?', 'Timer ghadi ke asli samay se ginta hai, isliye doosre tab mein jaane par bhi samay sahi rehta hai. Par phone ki screen lock ho jaaye to kai phone browser ko rok dete hain aur alarm der se baj sakta hai — lambe timer ke liye page khula rakho.'],
+      ['Alarm ki awaaz nahi aayi?', 'Phone silent/vibrate par na ho aur volume upar ho. Browser awaaz tabhi chalane deta hai jab aapne page par kam se kam ek baar tap kiya ho — Start dabana kaafi hai.'],
+      ['Pomodoro technique kya hai?', '25 minute bina ruke ek hi kaam, phir 5 minute ka break. Aise 4 round ke baad 15–30 minute ka lamba break. Chhote tukdon mein dhyaan bana rehta hai aur thakaan kam hoti hai.'],
+      ['Stopwatch kitni sahi hai?', 'Second ke sauven hisse (0.01 s) tak dikhati hai aur ghadi ke asli samay se ginti hai. Khel ke official record ke liye nahi, par roz ke kaam aur practice ke liye kaafi sahi hai.'],
+      ['Kya internet chahiye?', 'Ek baar page khul jaaye to bina internet bhi chalta hai. Home screen par jodkar app ki tarah use kar sakte ho.']],
+    moreH: 'Aur kaam ke tools', privacy: 'Sab kuch aapke phone mein hi chalta hai' },
+  bn: { brandSub: 'ফ্রি টুলস', title: '⏱️ অনলাইন টাইমার + স্টপওয়াচ', sub: 'সময় বাছুন আর Start টিপুন — সময় শেষ হলেই অ্যালার্ম বাজবে। স্টপওয়াচে ল্যাপও গুনুন। পড়াশোনা, মক টেস্ট, ব্যায়াম বা রান্নার জন্য।',
+    mTimer: '⏳ টাইমার', mSw: '⏱️ স্টপওয়াচ', start: '▶ শুরু', pause: '⏸ থামান', resume: '▶ চালু', reset: '↺ রিসেট', lap: '🏁 ল্যাপ', stopAlarm: '🔕 অ্যালার্ম বন্ধ', full: '⛶ বড় স্ক্রিন', hh: 'ঘণ্টা', mm: 'মিনিট', ss: 'সেকেন্ড', sound: 'অ্যালার্মের আওয়াজ', half: 'অর্ধেক সময়ে একটা বিপ', min: 'মিনিট', hr: 'ঘণ্টা', done: 'সময় শেষ!',
+    keep: 'টাইমার চলার সময় স্ক্রিন যাতে বন্ধ না হয়, এই পেজ নিজেই সে চেষ্টা করে। ফোন সাইলেন্টে থাকলে আওয়াজ হবে না — তখন স্ক্রিন লাল হয়ে জ্বলবে আর ফোন ভাইব্রেট করবে।',
+    useH: 'কখন কাজে লাগে', uses: ['পড়ার পোমোডোরো: 25 মিনিট পড়া, 5 মিনিট বিশ্রাম — 4 বারের পর 15–30 মিনিটের লম্বা বিরতি।', 'মাধ্যমিক/প্রতিযোগিতামূলক পরীক্ষার প্র্যাকটিস: 3 ঘণ্টার (180 মিনিট) টাইমার দিয়ে পুরো প্রশ্নপত্র সমাধান করুন; "অর্ধেক সময়ে বিপ" জানিয়ে দেবে অর্ধেক সময় পেরিয়ে গেছে।', 'বক্তৃতা বা প্রেজেন্টেশনের মহড়া: 2 বা 5 মিনিটের টাইমার।', 'ব্যায়াম: প্ল্যাঙ্ক, সূর্য নমস্কারের রাউন্ড বা দৌড়ের সময় স্টপওয়াচ আর ল্যাপ দিয়ে।', 'রান্নাঘর: ভাত, ডিম বা চায়ের সময় — কুকারের সিটি ভুলে গেলেও অ্যালার্ম মনে করিয়ে দেবে।'],
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন', faq: [
+      ['ট্যাব বদলালে বা স্ক্রিন বন্ধ হলে টাইমার চলবে?', 'টাইমার ঘড়ির আসল সময় থেকে গোনে, তাই অন্য ট্যাবে গেলেও সময় ঠিক থাকে। কিন্তু ফোনের স্ক্রিন লক হলে অনেক ফোন ব্রাউজার থামিয়ে দেয়, অ্যালার্ম দেরিতে বাজতে পারে — লম্বা টাইমারের জন্য পেজ খোলা রাখুন।'],
+      ['অ্যালার্মের আওয়াজ এল না?', 'ফোন সাইলেন্ট/ভাইব্রেটে নেই আর ভলিউম বাড়ানো আছে কিনা দেখুন। পেজে অন্তত একবার ট্যাপ করলে তবেই ব্রাউজার আওয়াজ চালাতে দেয় — Start টেপাই যথেষ্ট।'],
+      ['পোমোডোরো পদ্ধতি কী?', '25 মিনিট না থেমে একটাই কাজ, তারপর 5 মিনিটের বিরতি। এমন 4 রাউন্ডের পর 15–30 মিনিটের লম্বা বিরতি। ছোট ভাগে মনোযোগ থাকে, ক্লান্তি কমে।'],
+      ['স্টপওয়াচ কতটা নির্ভুল?', 'সেকেন্ডের শতভাগ (0.01 s) পর্যন্ত দেখায় আর ঘড়ির আসল সময় থেকে গোনে। খেলার অফিসিয়াল রেকর্ডের জন্য নয়, তবে রোজকার কাজ আর প্র্যাকটিসের জন্য যথেষ্ট নির্ভুল।'],
+      ['ইন্টারনেট লাগবে?', 'একবার পেজ খুলে গেলে ইন্টারনেট ছাড়াও চলে। হোম স্ক্রিনে যোগ করে অ্যাপের মতো ব্যবহার করতে পারেন।']],
+    moreH: 'আরও কাজের টুলস', privacy: 'সব কিছু আপনার ফোনেই চলে' },
+};
+
+// ---------- pure helpers (tested in ?selftest) ----------
+const pad = (n) => String(n).padStart(2, '0');
+// countdown display: H:MM:SS above an hour, else MM:SS; rounds up so "00:00" only shows when time is really up
+const fmtTimer = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return h ? `${h}:${pad(m)}:${pad(x)}` : `${pad(m)}:${pad(x)}`; };
+// stopwatch: [main, hundredths]
+const fmtSw = (ms) => { const cs = Math.floor(ms / 10), s = Math.floor(cs / 100), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return [`${h ? `${h}:${pad(m)}` : pad(m)}:${pad(s % 60)}`, `.${pad(cs % 100)}`]; };
+// "?t=25m", "90s", "1h30m", "10" (minutes) -> ms
+const parseDur = (v) => { if (!v) return 0; v = String(v).trim().toLowerCase(); if (/^\d+(\.\d+)?$/.test(v)) return Math.round(parseFloat(v) * 60000); let ms = 0, ok = false; v.replace(/(\d+(?:\.\d+)?)\s*([hms])/g, (m0, n, u) => { ok = true; ms += parseFloat(n) * (u === 'h' ? 3600000 : u === 'm' ? 60000 : 1000); }); return ok ? Math.round(ms) : 0; };
+const clampHms = (h, m, s) => ((Math.min(23, Math.max(0, h | 0)) * 3600) + (Math.min(59, Math.max(0, m | 0)) * 60) + Math.min(59, Math.max(0, s | 0))) * 1000;
+
+// ---------- UI ----------
+const $ = (id) => document.getElementById(id);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private */ } } };
+const LANGS = ['hi', 'en', 'hinglish', 'bn'];
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const n = (navigator.language || 'hi').toLowerCase(); return n.startsWith('bn') ? 'bn' : n.startsWith('en') ? 'en' : 'hi'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('tm-lang')) ? store.get('tm-lang') : deviceLang();
+const t = (k) => (I18N[lang] || I18N.hi)[k];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const baseTitle = document.title;
+
+// sound: a short beep pattern made with Web Audio (no audio files)
+let ac = null;
+const audio = () => { if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (A) ac = new A(); } if (ac && ac.state === 'suspended') ac.resume(); return ac; };
+const beep = (freq = 880, dur = 0.18, at = 0) => { const c = audio(); if (!c) return; const o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + at; o.type = 'sine'; o.frequency.value = freq; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.4, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); o.connect(g).connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.02); };
+let wake = null;
+const keepAwake = async (on) => { try { if (on && 'wakeLock' in navigator && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } else if (!on && wake) { await wake.release(); wake = null; } } catch (e) { /* not allowed */ } };
+
+// ---- timer ----
+let total = 5 * 60000, left = total, endAt = 0, running = false, ringing = false, halfDone = false, tick = null, ringTimer = null;
+const readInputs = () => clampHms(+$('hh').value, +$('mm').value, +$('ss').value);
+const writeInputs = (ms) => { const s = Math.round(ms / 1000); $('hh').value = Math.floor(s / 3600); $('mm').value = Math.floor((s % 3600) / 60); $('ss').value = s % 60; };
+const paintTimer = () => {
+  $('tOut').textContent = ringing ? '00:00' : fmtTimer(left);
+  $('tBar').style.width = `${total ? Math.min(100, ((total - left) / total) * 100) : 0}%`;
+  $('tStart').textContent = ringing ? t('stopAlarm') : running ? t('pause') : left < total && left > 0 ? t('resume') : t('start');
+  $('tStart').classList.toggle('stop', ringing);
+  document.title = running || ringing ? `${ringing ? '⏰ ' + t('done') : fmtTimer(left)} — Timer` : baseTitle;
+};
+const ring = () => {
+  ringing = true; running = false; clearInterval(tick); $('tOut').classList.add('ring');
+  const once = () => { if ($('sound').checked) { beep(880, 0.2, 0); beep(880, 0.2, 0.3); beep(1175, 0.35, 0.6); } if (navigator.vibrate) navigator.vibrate([300, 150, 300]); };
+  once(); ringTimer = setInterval(once, 1500); setTimeout(() => { if (ringing) stopRing(); }, 60000);
+  paintTimer();
+};
+const stopRing = () => { ringing = false; clearInterval(ringTimer); $('tOut').classList.remove('ring'); left = total; keepAwake(false); paintTimer(); };
+const step = () => { left = endAt - Date.now(); if ($('half').checked && !halfDone && left <= total / 2) { halfDone = true; if ($('sound').checked) beep(660, 0.25); } if (left <= 0) { left = 0; ring(); return; } paintTimer(); };
+const startTimer = () => { audio(); if (left <= 0 || left > total) left = total; if (!total) return; endAt = Date.now() + left; running = true; halfDone = left <= total / 2; clearInterval(tick); tick = setInterval(step, 200); keepAwake(true); paintTimer(); };
+const pauseTimer = () => { running = false; clearInterval(tick); left = Math.max(0, endAt - Date.now()); keepAwake(false); paintTimer(); };
+const setTotal = (ms) => { if (ringing) stopRing(); running = false; clearInterval(tick); total = ms; left = ms; writeInputs(ms); keepAwake(false); paintTimer(); };
+$('tStart').addEventListener('click', () => { if (ringing) stopRing(); else if (running) pauseTimer(); else startTimer(); });
+$('tReset').addEventListener('click', () => setTotal(total));
+['hh', 'mm', 'ss'].forEach((id) => $(id).addEventListener('change', () => setTotal(readInputs())));
+const PRESETS = [1, 2, 3, 5, 10, 15, 25, 30, 45, 60, 90, 180];
+const paintPresets = () => { $('presets').innerHTML = PRESETS.map((m) => `<button type="button" data-p="${m}">${m >= 60 && m % 60 === 0 ? `${m / 60} ${esc(t('hr'))}` : `${m} ${esc(t('min'))}`}</button>`).join(''); };
+$('presets').addEventListener('click', (e) => { const m = e.target.dataset.p; if (m) { setTotal(+m * 60000); startTimer(); } });
+$('fs').addEventListener('click', () => { const el = $('main'); if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); });
+
+// ---- stopwatch ----
+let swStart = 0, swAcc = 0, swRun = false, swTick = null, laps = [];
+const swNow = () => swAcc + (swRun ? Date.now() - swStart : 0);
+const paintSw = () => { const [a, b] = fmtSw(swNow()); $('sOut').innerHTML = `${a}<small>${b}</small>`; $('sStart').textContent = swRun ? t('pause') : swAcc ? t('resume') : t('start'); };
+const paintLaps = () => { let prev = 0; $('laps').innerHTML = laps.map((x, i) => { const d = x - prev; prev = x; return `<li><span>#${i + 1}</span><span>+${fmtSw(d).join('')}</span><span>${fmtSw(x).join('')}</span></li>`; }).reverse().join(''); };
+$('sStart').addEventListener('click', () => { if (swRun) { swAcc += Date.now() - swStart; swRun = false; clearInterval(swTick); keepAwake(false); } else { swStart = Date.now(); swRun = true; swTick = setInterval(paintSw, 47); keepAwake(true); } paintSw(); });
+$('sLap').addEventListener('click', () => { if (swRun) { laps.push(swNow()); paintLaps(); } });
+$('sReset').addEventListener('click', () => { swRun = false; clearInterval(swTick); swAcc = 0; laps = []; paintLaps(); keepAwake(false); paintSw(); });
+
+let mode = params.get('m') === 'sw' ? 'sw' : 'timer';
+const setMode = (m) => { mode = m; document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m))); $('pTimer').classList.toggle('hidden', m !== 'timer'); $('pSw').classList.toggle('hidden', m !== 'sw'); };
+$('tabs').addEventListener('click', (e) => { if (e.target.dataset.m) setMode(e.target.dataset.m); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && (running || swRun)) keepAwake(true); });
+
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'hi-Latn' : lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('langSel').value = lang;
+  $('uses').innerHTML = t('uses').map((x) => `<li>${esc(x)}</li>`).join('');
+  $('faq').innerHTML = t('faq').map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  $('faq-ld').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  const P = lang === 'hi' ? '' : `/${lang}`;
+  const more = [[`${P}/surya-namaskar/`, '🌞 Surya Namaskar'], [`${P}/pranayam/`, '🧘 Pranayam'], [`/tools/word-counter/?lang=${lang}`, '🔢 Word counter'], [`/tools/case-converter/?lang=${lang}`, '🔠 Case converter'], [`/tools/unit-converter/?lang=${lang}`, '📏 Unit converter']];
+  $('more').innerHTML = more.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('');
+  paintPresets(); paintTimer(); paintSw();
+};
+$('langSel').addEventListener('change', () => { lang = $('langSel').value; store.set('tm-lang', lang); applyLang(); });
+const q = parseDur(params.get('t')); if (q > 0 && q < 24 * 3600000) { total = q; left = q; }
+writeInputs(total); setMode(mode); applyLang();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ---------- self-test: ?selftest ----------
+if (params.has('selftest')) {
+  const out = [], eq = (name, got, want) => out.push([name, got === want, { got, want }]);
+  eq('fmt 5 min', fmtTimer(300000), '05:00');
+  eq('fmt rounds up', fmtTimer(59001), '01:00');
+  eq('fmt last ms', fmtTimer(1), '00:01');
+  eq('fmt zero', fmtTimer(0), '00:00');
+  eq('fmt negative', fmtTimer(-500), '00:00');
+  eq('fmt hours', fmtTimer(3 * 3600000), '3:00:00');
+  eq('fmt 90 min', fmtTimer(90 * 60000), '1:30:00');
+  eq('sw', fmtSw(65432).join(''), '01:05.43');
+  eq('sw hour', fmtSw(3723450).join(''), '1:02:03.45');
+  eq('parse 25m', parseDur('25m'), 1500000);
+  eq('parse bare = minutes', parseDur('10'), 600000);
+  eq('parse 1h30m', parseDur('1h30m'), 5400000);
+  eq('parse 90s', parseDur('90s'), 90000);
+  eq('parse junk', parseDur('abc'), 0);
+  eq('clamp', clampHms(1, 75, -3), (3600 + 59 * 60) * 1000);
+  eq('presets sorted', PRESETS.join(), [...PRESETS].sort((a, b) => a - b).join());
+  const pass = out.filter((r) => r[1]).length;
+  document.title = `selftest ${pass}/${out.length}`;
+  const pre = $('selftest'); pre.classList.remove('hidden');
+  pre.textContent = `selftest ${pass}/${out.length}\n` + out.filter((r) => !r[1]).map((r) => `FAIL ${r[0]}: ${JSON.stringify(r[2])}`).join('\n');
+}
+</script>
+<nav class="ng-more-tools" data-ngc="hi" aria-label="और फ़्री टूल्स" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 और फ़्री टूल्स</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 ज़मीन नाप कन्वर्टर</a><a href="/tools/jaadui-slate/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ जादुई स्लेट</a><a href="/tools/qr-maker/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR कोड मेकर</a><a href="/tools/stylish-name/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/password-generator/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 पासवर्ड जनरेटर</a><a href="/tools/case-converter/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔠 Case Converter</a><a href="/tools/unit-converter/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📏 यूनिट कन्वर्टर</a><a href="/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">सारे टूल्स →</a></div></nav><nav class="ng-more-tools" data-ngc="en" hidden aria-label="More free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 More free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 Land Unit Converter</a><a href="/tools/jaadui-slate/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ Magic Slate</a><a href="/tools/qr-maker/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR Code Maker</a><a href="/tools/stylish-name/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/password-generator/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 Password Generator</a><a href="/tools/case-converter/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔠 Case Converter</a><a href="/tools/unit-converter/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📏 Unit Converter</a><a href="/en/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">All tools →</a></div></nav><nav class="ng-more-tools" data-ngc="hinglish" hidden aria-label="Aur free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 Aur free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 Zameen Naap Converter</a><a href="/tools/jaadui-slate/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ Jaadui Slate</a><a href="/tools/qr-maker/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR Code Maker</a><a href="/tools/stylish-name/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/password-generator/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 Password Generator</a><a href="/tools/case-converter/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔠 Case Converter</a><a href="/tools/unit-converter/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📏 Unit Converter</a><a href="/hinglish/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">Saare tools →</a></div></nav><nav class="ng-more-tools" data-ngc="bn" hidden aria-label="আরও ফ্রি টুলস" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 আরও ফ্রি টুলস</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 জমির মাপ কনভার্টার</a><a href="/tools/jaadui-slate/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ জাদু স্লেট</a><a href="/tools/qr-maker/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR কোড মেকার</a><a href="/tools/stylish-name/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ স্টাইলিশ নেম মেকার</a><a href="/tools/resume-maker/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 রেজিউমে মেকার</a><a href="/tools/password-generator/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 পাসওয়ার্ড জেনারেটর</a><a href="/tools/case-converter/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔠 কেস কনভার্টার</a><a href="/tools/unit-converter/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📏 ইউনিট কনভার্টার</a><a href="/bn/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">সব টুলস →</a></div></nav>
+<div class="ngc ngc-bottom" data-ngc="hi"><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>त्योहारों की जानकारी, शुभकामनाएँ और छोटे काम के ऐप्स।</p></div>
+<nav aria-label="टूल्स"><h4>टूल्स</h4><a href="/tools/card-print/">कार्ड प्रिंट (आधार, PAN)</a><a href="/tools/image-compress/">फ़ोटो KB कम करें</a><a href="/tools/pdf-compress/">PDF छोटा करें</a><a href="/tools/passport-photo/">पासपोर्ट फ़ोटो</a><a href="/calculator/">कैलकुलेटर</a><a href="/mausam/">आज का मौसम</a><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a><a href="/creator-guide/">क्रिएटर गाइड</a><a href="/sarkari-guide/">सरकारी गाइड</a><a href="/tools/">सभी टूल्स →</a></nav><nav aria-label="पढ़ाई"><h4>पढ़ाई</h4><a href="/nibandh/">निबंध</a><a href="/tools/jaadui-slate/">जादुई स्लेट</a><a href="/speech/">भाषण</a><a href="/kahani/">कहानियाँ</a><a href="/kids/">बच्चों की पढ़ाई</a><a href="/nuskhe/">घरेलू नुस्खे</a><a href="/surya-namaskar/">सूर्य नमस्कार</a><a href="/pranayam/">प्राणायाम</a></nav><nav aria-label="त्योहार"><h4>त्योहार</h4><a href="/festivals/">सभी त्योहार</a><a href="/calendar/2027/">कैलेंडर 2027</a><a href="/wishes/">शुभकामनाएँ</a><a href="/wish-card/">बधाई कार्ड</a><a href="/aaj/">आज का दिन</a><a href="/ekadashi/">एकादशी कब है</a><a href="/purnima/">पूर्णिमा / अमावस्या</a></nav><nav aria-label="खेल और ऐप"><h4>खेल और ऐप</h4><a href="/games/">ऑनलाइन गेम्स</a><a href="https://desi-games.nextgrade.in/">देसी गेम्स ऐप</a><a href="/apps/">ऐप्स</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/about/">हमारे बारे में</a><a href="/contact/">संपर्क करें</a><a href="/privacy-policy/">प्राइवेसी पॉलिसी</a><a href="/terms/">इस्तेमाल की शर्तें</a><a href="/disclaimer/">डिस्क्लेमर</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="en" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Indian festivals, wishes and small useful apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Compress photo to KB</a><a href="/tools/pdf-compress/">Compress PDF</a><a href="/tools/passport-photo/">Passport photo</a><a href="/en/calculator/">Calculators</a><a href="/en/mausam/">Weather today</a><a href="/en/ghoomne-ki-jagah/">Places to visit</a><a href="/en/creator-guide/">Creator guide</a><a href="/en/sarkari-guide/">Government guides</a><a href="/en/tools/">All tools →</a></nav><nav aria-label="Learning"><h4>Learning</h4><a href="/en/nibandh/">Essays</a><a href="/tools/jaadui-slate/">Magic Slate</a><a href="/en/speech/">Speeches</a><a href="/en/kahani/">Stories</a><a href="/en/kids/">Kids learning</a><a href="/en/nuskhe/">Home remedies</a><a href="/en/surya-namaskar/">Surya Namaskar</a><a href="/en/pranayam/">Pranayama</a></nav><nav aria-label="Festivals"><h4>Festivals</h4><a href="/en/festivals/">All festivals</a><a href="/en/calendar/2027/">Calendar 2027</a><a href="/en/wishes/">Wishes</a><a href="/en/wish-card/">Wish card</a><a href="/en/aaj/">Today</a><a href="/en/ekadashi/">Ekadashi dates</a><a href="/en/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games and apps"><h4>Games and apps</h4><a href="/en/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="/en/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/en/about/">About NextGrade</a><a href="/en/contact/">Contact us</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/en/terms/">Terms of Use</a><a href="/en/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="hinglish" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/hinglish/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Tyoharon ki jaankari, wishes aur chhote kaam ke apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Photo KB kam karo</a><a href="/tools/pdf-compress/">PDF chhota karo</a><a href="/tools/passport-photo/">Passport photo</a><a href="/hinglish/calculator/">Calculators</a><a href="/hinglish/mausam/">Aaj ka mausam</a><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a><a href="/hinglish/creator-guide/">Creator guide</a><a href="/hinglish/sarkari-guide/">Sarkari guide</a><a href="/hinglish/tools/">Sabhi tools →</a></nav><nav aria-label="Padhai"><h4>Padhai</h4><a href="/hinglish/nibandh/">Nibandh</a><a href="/tools/jaadui-slate/">Jaadui Slate</a><a href="/hinglish/speech/">Bhashan</a><a href="/hinglish/kahani/">Kahaniyan</a><a href="/hinglish/kids/">Bachchon ki padhai</a><a href="/hinglish/nuskhe/">Gharelu nuskhe</a><a href="/hinglish/surya-namaskar/">Surya Namaskar</a><a href="/hinglish/pranayam/">Pranayam</a></nav><nav aria-label="Tyohaar"><h4>Tyohaar</h4><a href="/hinglish/festivals/">Sabhi tyohaar</a><a href="/hinglish/calendar/2027/">Calendar 2027</a><a href="/hinglish/wishes/">Wishes</a><a href="/hinglish/wish-card/">Wish card</a><a href="/hinglish/aaj/">Aaj ka din</a><a href="/hinglish/ekadashi/">Ekadashi kab hai</a><a href="/hinglish/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games aur apps"><h4>Games aur apps</h4><a href="/hinglish/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="/hinglish/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/hinglish/about/">NextGrade ke baare mein</a><a href="/hinglish/contact/">Sampark karein</a><a href="/hinglish/privacy-policy/">Privacy Policy (Hinglish mein)</a><a href="/hinglish/terms/">Terms of Use (Hinglish mein)</a><a href="/hinglish/disclaimer/">Disclaimer (Hinglish mein)</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="bn" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/bn/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>উৎসবের কথা, শুভেচ্ছা আর ছোট কাজের অ্যাপ।</p></div>
+<nav aria-label="টুলস"><h4>টুলস</h4><a href="/tools/card-print/">কার্ড প্রিন্ট (আধার, PAN)</a><a href="/tools/image-compress/">ছবি KB কম</a><a href="/tools/pdf-compress/">PDF ছোট করুন</a><a href="/tools/passport-photo/">পাসপোর্ট ছবি</a><a href="/bn/calculator/">ক্যালকুলেটর</a><a href="/bn/mausam/">আজকের আবহাওয়া</a><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a><a href="/bn/creator-guide/">ক্রিয়েটর গাইড</a><a href="/bn/sarkari-guide/">সরকারি গাইড</a><a href="/bn/tools/">সব টুলস →</a></nav><nav aria-label="পড়াশোনা"><h4>পড়াশোনা</h4><a href="/bn/nibandh/">রচনা</a><a href="/tools/jaadui-slate/">জাদু স্লেট</a><a href="/bn/speech/">বক্তৃতা</a><a href="/bn/kahani/">গল্প</a><a href="/bn/kids/">ছোটদের পড়া</a><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a><a href="/bn/pranayam/">প্রাণায়াম</a></nav><nav aria-label="উৎসব"><h4>উৎসব</h4><a href="/bn/festivals/">সব উৎসব</a><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a><a href="/bn/wishes/">শুভেচ্ছা</a><a href="/bn/wish-card/">শুভেচ্ছা কার্ড</a><a href="/bn/aaj/">আজকের দিন</a><a href="/bn/ekadashi/">একাদশী কবে</a><a href="/bn/purnima/">পূর্ণিমা / অমাবস্যা</a></nav><nav aria-label="গেম আর অ্যাপ"><h4>গেম আর অ্যাপ</h4><a href="/bn/games/">অনলাইন গেম</a><a href="https://desi-games.nextgrade.in/">দেশি গেমস অ্যাপ</a><a href="/bn/apps/">অ্যাপ</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/bn/about/">আমাদের কথা</a><a href="/bn/contact/">যোগাযোগ</a><a href="/bn/privacy-policy/">প্রাইভেসি পলিসি</a><a href="/bn/terms/">ব্যবহারের শর্তাবলি</a><a href="/bn/disclaimer/">ডিসক্লেমার</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div>
+<script>(function(){var G={"hi":"hi","en":"en","hinglish":"hinglish","bn":"bn"};function cur(){var q=new URLSearchParams(location.search).get('lang'),h=(document.documentElement.lang||'hi').toLowerCase();if(h==='hi-latn'||q==='hinglish')return 'hinglish';if(h.indexOf('bn')===0)return 'bn';if(h.indexOf('en')===0)return 'en';if(h.indexOf('hi')===0)return 'hi';return G[q]?q:'hi';}
+function apply(){var L=cur();document.querySelectorAll('[data-ngc]').forEach(function(d){d.hidden=d.getAttribute('data-ngc')!==L;});}
+apply();document.addEventListener('DOMContentLoaded',apply);document.querySelectorAll('.ngc .theme-btn').forEach(function(b){b.addEventListener('click',function(){var r=document.documentElement,t=r.getAttribute('data-theme'),d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=d?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('ng-theme',n)}catch(e){}});});new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});var sec=location.pathname.split('/')[1];document.querySelectorAll('.ngc .nav-group').forEach(function(g){if(g.querySelector('a[href$="/'+sec+'/"]'))g.querySelector('summary').setAttribute('aria-current','page');});
+document.querySelectorAll('.ngc .lang-menu a[hreflang]').forEach(function(a){var code={hi:'hi',en:'en','hi-Latn':'hinglish',bn:'bn'}[a.getAttribute('hreflang')];if(!code)return;a.addEventListener('click',function(e){e.preventDefault();var u=new URL(location.href);u.searchParams.set('lang',G[code]||code);location.href=u.toString();});});
+document.querySelectorAll('.ngc .menu-btn').forEach(function(b){var box=b.closest('.ngc');b.addEventListener('click',function(e){e.stopPropagation();var o=!box.classList.contains('menu-open');box.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',String(o));b.textContent=o?'✕':'☰';});});
+document.addEventListener('click',function(e){document.querySelectorAll('.ngc details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});document.querySelectorAll('.ngc.menu-open').forEach(function(box){if(!e.target.closest('.nav')){box.classList.remove('menu-open');var b=box.querySelector('.menu-btn');if(b){b.textContent='☰';b.setAttribute('aria-expanded','false');}}});});})();</script>
+</body>
+</html>

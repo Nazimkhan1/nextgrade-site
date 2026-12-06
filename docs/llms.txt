@@ -306,6 +306,7 @@ All text is written by NextGrade or is public domain (old folk tales retold in o
 - [Festival Photo Frame — New Year, Republic Day, Diwali, Eid, Birthday](https://nextgrade.in/tools/photo-frame/): Add your photo, pick a festival frame — ready for your WhatsApp DP and status. Your photo never leaves your phone.
 - [Resume Maker — Free Resume / CV PDF](https://nextgrade.in/tools/resume-maker/): Fresher, experienced or driver/helper — fill education, experience and skills, pick one of 3 designs and download your resume as a PDF. English or Hindi. Nothing is uploaded.
 - [Password Generator — Strong Password, Passphrase, PIN](https://nextgrade.in/tools/password-generator/): A strong random password, an easy-to-remember passphrase or a PIN in one tap, plus a strength check for your own password. All on your phone, nothing is sent.
+- [Online Timer + Stopwatch — With Alarm](https://nextgrade.in/tools/timer/): Pick 1, 5, 10, 25 minutes or your own time — an alarm rings when it is up. Stopwatch with laps, full screen, half-time beep. For study, mock tests, workouts and cooking.
 - [Case Converter — UPPER, lower, Title Case, Clean Text](https://nextgrade.in/tools/case-converter/): Change English text to UPPERCASE, lowercase, Title or Sentence case in one tap; remove extra spaces, empty lines and duplicates, sort lines A–Z, find and replace. All on your phone.
 - [Unit Converter — Feet-inch to cm, kg, Tola, °C](https://nextgrade.in/tools/unit-converter/): Length, height (feet-inch ↔ cm), weight (with tola and seer), temperature, gaj and acres, litres, km/h, MB-GB and time — every unit at once. Works offline.
 - [GST Invoice / Bill Maker — Free PDF](https://nextgrade.in/tools/gst-invoice/): Fill items, HSN, quantity, rate and GST % — CGST + SGST or IGST and the total in words worked out for you, as an A4 PDF with a UPI QR. Bill of supply too. Nothing is uploaded.
@@ -444,8 +445,8 @@ All text is written by NextGrade or is public domain (old folk tales retold in o
 - [Vilom shabd — 273 Hindi antonym pairs with English meaning](https://nextgrade.in/en/vilom-shabd/)
 - [Paryayvachi shabd — Hindi synonyms of 110 words](https://nextgrade.in/en/paryayvachi-shabd/)
 - [Hindi muhavare — 120 idioms with meaning and example sentence](https://nextgrade.in/en/muhavare/)
-- [Hindi lokoktiyan (proverbs) — 43 with meaning, nearest English proverb and example](https://nextgrade.in/en/lokoktiyan/)
-- [Anekarthi shabd — 37 Hindi words with many meanings](https://nextgrade.in/en/anekarthi-shabd/)
+- [Hindi lokoktiyan (proverbs) — 75 with meaning, nearest English proverb and example](https://nextgrade.in/en/lokoktiyan/)
+- [Anekarthi shabd — 63 Hindi words with many meanings](https://nextgrade.in/en/anekarthi-shabd/)
 - [Anek shabdon ke liye ek shabd — 60 Hindi one-word substitutions](https://nextgrade.in/en/anek-shabdon-ke-liye-ek-shabd/)
 
 ## Devotional texts with meaning (Hindi, English letters + meaning, Bengali script)
