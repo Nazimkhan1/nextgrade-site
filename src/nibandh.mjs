@@ -1,3 +1,4 @@
+import { moreEssays } from './nibandh-more.mjs';
 /**
  * Essays for school children (/nibandh/<slug>/), written by NextGrade in our own words (no copied text).
  * Each language: 10 lines, a short essay (~100 words, small classes), a long essay with headings (bigger classes), FAQ.
@@ -1371,7 +1372,8 @@ const essays = [
   },
   // ---------------------------------------------------------------- Pollution (very high; environment)
   {
-    slug: 'pradushan', emoji: '🏭',
+    slug: 'pradushan', emoji: '🏭', updated: '2026-12-06',
+    links: [['/mausam/delhi/', { hi: '😷 दिल्ली का आज का AQI', en: '😷 Delhi AQI today', hinglish: '😷 Delhi ka aaj ka AQI', bn: '😷 দিল্লির আজকের AQI' }], ['/mausam/', { hi: '🌦️ अपने शहर का मौसम और AQI', en: '🌦️ Weather and AQI for your city', hinglish: '🌦️ Apne shehar ka mausam aur AQI', bn: '🌦️ আপনার শহরের আবহাওয়া আর AQI' }]],
     hi: {
       title: 'प्रदूषण पर निबंध — 10 लाइनें, छोटा और लंबा निबंध (कक्षा 1–10) | NextGrade',
       desc: 'प्रदूषण पर हिंदी निबंध: 10 आसान लाइनें, कक्षा 1–4 के लिए छोटा निबंध और कक्षा 5–10 के लिए शीर्षकों वाला लंबा निबंध — कारण, नुक़सान और उपाय।',
@@ -1400,6 +1402,7 @@ const essays = [
         { h: 'प्रदूषण के कारण', p: ['बढ़ती आबादी, कारख़ाने, लाखों गाड़ियाँ, पेड़ों की अंधाधुंध कटाई, प्लास्टिक का बढ़ता इस्तेमाल और खेतों में पराली जलाना — ये प्रदूषण के मुख्य कारण हैं। हम सुविधा के पीछे भागते हुए प्रकृति का नुक़सान करते जा रहे हैं।'] },
         { h: 'प्रदूषण के नुक़सान', p: ['प्रदूषण हमारी सेहत के लिए बहुत हानिकारक है। गंदी हवा से साँस और फेफड़ों की बीमारियाँ, गंदे पानी से पेट की बीमारियाँ और शोर से बहरापन व तनाव होता है। इससे पशु-पक्षी भी मरते हैं, मौसम बिगड़ता है और धरती का तापमान बढ़ता जा रहा है, जिसे ग्लोबल वार्मिंग कहते हैं।'] },
         { h: 'प्रदूषण रोकने के उपाय', p: ['प्रदूषण रोकने के लिए हमें ज़्यादा से ज़्यादा पेड़ लगाने चाहिए और पेड़ कटने से रोकने चाहिए। गाड़ी की जगह पैदल, साइकिल या बस का इस्तेमाल करें। प्लास्टिक की जगह कपड़े और कागज़ के थैले लें, कूड़ा सही जगह फेंकें और कारख़ानों का गंदा पानी नदियों में जाने से रोकें।'] },
+        { h: 'वायु प्रदूषण और AQI', p: ['सर्दियों में उत्तर भारत के कई शहरों में हवा बहुत ज़हरीली हो जाती है — धुआँ, धूल और कोहरा मिलकर स्मॉग (धुंध) बना देते हैं। हवा कितनी साफ़ या गंदी है, इसे AQI (वायु गुणवत्ता सूचकांक) से नापा जाता है। AQI 0–50 "अच्छी", 101–200 "मध्यम", 201–300 "ख़राब", 301–400 "बहुत ख़राब" और 401–500 "गंभीर" हवा बताता है। यह मुख्य रूप से PM2.5 और PM10 नाम के बहुत बारीक कणों से तय होता है, जो साँस के साथ फेफड़ों तक पहुँच जाते हैं। AQI ख़राब हो तो सुबह की सैर टालें, बाहर N95 मास्क पहनें और बच्चों-बुज़ुर्गों का ख़ास ध्यान रखें।'] },
         { h: 'उपसंहार', p: ['प्रदूषण किसी एक देश या इंसान की नहीं, पूरी मानव जाति की समस्या है। अगर आज हमने ध्यान नहीं दिया, तो आने वाली पीढ़ियों को साफ़ हवा और पानी तक नहीं मिलेगा। इसलिए हम सबको मिलकर पर्यावरण को साफ़ और हरा-भरा रखना चाहिए — यही धरती और हमारी अपनी भलाई है।'] },
       ],
       faq: [
@@ -1436,6 +1439,7 @@ const essays = [
         { h: 'Causes of pollution', p: ['A growing population, factories, millions of vehicles, reckless cutting of trees, the rising use of plastic and the burning of stubble in fields are the main causes of pollution. In our race for comfort, we keep harming nature.'] },
         { h: 'Effects of pollution', p: ['Pollution is very harmful to our health. Dirty air causes diseases of the lungs, dirty water causes stomach illness, and noise causes deafness and stress. Animals and birds also die, the weather changes, and the earth\'s temperature keeps rising, which is called global warming.'] },
         { h: 'Ways to stop pollution', p: ['To stop pollution we should plant as many trees as possible and stop trees from being cut. Walk, cycle or use the bus instead of a private vehicle. Use cloth and paper bags instead of plastic, throw rubbish in the right place, and stop factory waste from going into rivers.'] },
+        { h: 'Air pollution and the AQI', p: ['In winter the air in many north Indian cities turns toxic — smoke, dust and fog combine into smog. How clean or dirty the air is gets measured by the AQI (Air Quality Index). An AQI of 0–50 means “good”, 101–200 “moderate”, 201–300 “poor”, 301–400 “very poor” and 401–500 “severe”. It mostly depends on very fine particles called PM2.5 and PM10, which reach deep into the lungs. When the AQI is poor, skip morning walks, wear an N95 mask outside and take extra care of children and the elderly.'] },
         { h: 'Conclusion', p: ['Pollution is not the problem of one country or person, but of all humankind. If we do not act today, the coming generations will not get even clean air and water. So we must all together keep the environment clean and green — that is the good of the earth and of ourselves.'] },
       ],
       faq: [
@@ -1472,6 +1476,7 @@ const essays = [
         { h: 'Pradushan ke kaaran', p: ['Badhti aabadi, karkhane, laakhon gaadiyan, pedon ki andhadhundh kataai, plastic ka badhta istemal aur kheton mein paraali jalana — ye pradushan ke mukhya kaaran hain. Hum suvidha ke peeche bhaagte hue prakriti ka nuksan karte ja rahe hain.'] },
         { h: 'Pradushan ke nuksan', p: ['Pradushan hamari sehat ke liye bahut haanikarak hai. Gandi hawa se saans aur phephdon ki bimariyan, gande paani se pet ki bimariyan aur shor se bahrapan va tanav hota hai. Isse pashu-pakshi bhi marte hain, mausam bigadta hai aur dharti ka taapmaan badhta ja raha hai, jise global warming kehte hain.'] },
         { h: 'Pradushan rokne ke upay', p: ['Pradushan rokne ke liye humein zyada se zyada ped lagane chahiye aur ped katne se rokne chahiye. Gaadi ki jagah paidal, cycle ya bus ka istemal karein. Plastic ki jagah kapde aur kaagaz ke thaile lein, kooda sahi jagah phenkein aur karkhanon ka ganda paani nadiyon mein jaane se rokein.'] },
+        { h: 'Vayu pradushan aur AQI', p: ['Sardiyon mein Uttar Bharat ke kai shehron mein hawa bahut zehreeli ho jaati hai — dhuan, dhool aur kohra milkar smog bana dete hain. Hawa kitni saaf ya gandi hai, ise AQI (Air Quality Index) se naapa jaata hai. AQI 0–50 "achhi", 101–200 "madhyam", 201–300 "kharab", 301–400 "bahut kharab" aur 401–500 "gambhir" hawa batata hai. Yeh mukhya roop se PM2.5 aur PM10 naam ke bahut baareek kanon se tay hota hai, jo saans ke saath phephdon tak pahunch jaate hain. AQI kharab ho to subah ki sair taalein, bahar N95 mask pehnein aur bachchon-buzurgon ka khaas dhyaan rakhein.'] },
         { h: 'Upsanhaar', p: ['Pradushan kisi ek desh ya insaan ki nahi, poori maanav jaati ki samasya hai. Agar aaj humne dhyan nahi diya, to aane wali peedhiyon ko saaf hawa aur paani tak nahi milega. Isliye hum sabko milkar paryavaran ko saaf aur hara-bhara rakhna chahiye — yahi dharti aur hamari apni bhalai hai.'] },
       ],
       faq: [
@@ -1508,6 +1513,7 @@ const essays = [
         { h: 'দূষণের কারণ', p: ['বাড়তি জনসংখ্যা, কারখানা, লক্ষ লক্ষ গাড়ি, অন্ধভাবে গাছ কাটা, প্লাস্টিকের বাড়তি ব্যবহার আর খেতে নাড়া পোড়ানো — এগুলো দূষণের মূল কারণ। সুবিধার পেছনে ছুটে আমরা প্রকৃতির ক্ষতি করে চলেছি।'] },
         { h: 'দূষণের ক্ষতি', p: ['দূষণ আমাদের স্বাস্থ্যের জন্য খুব ক্ষতিকর। নোংরা বাতাসে ফুসফুসের রোগ, নোংরা জলে পেটের রোগ, আর শব্দে বধিরতা ও চাপ হয়। পশুপাখিও মরে, আবহাওয়া বদলায়, আর পৃথিবীর তাপমাত্রা বাড়তে থাকে, যাকে গ্লোবাল ওয়ার্মিং বলে।'] },
         { h: 'দূষণ রোধের উপায়', p: ['দূষণ রুখতে আমাদের যত বেশি সম্ভব গাছ লাগানো আর গাছ কাটা আটকানো উচিত। নিজের গাড়ির বদলে হেঁটে, সাইকেলে বা বাসে চলুন। প্লাস্টিকের বদলে কাপড় আর কাগজের থলি নিন, আবর্জনা সঠিক জায়গায় ফেলুন, আর কারখানার বর্জ্য জল নদীতে যাওয়া আটকান।'] },
+        { h: 'বায়ুদূষণ আর AQI', p: ['শীতে উত্তর ভারতের অনেক শহরে বাতাস বিষাক্ত হয়ে ওঠে — ধোঁয়া, ধুলো আর কুয়াশা মিলে ধোঁয়াশা (স্মগ) তৈরি হয়। বাতাস কতটা পরিষ্কার বা নোংরা, তা মাপা হয় AQI (বায়ু গুণমান সূচক) দিয়ে। AQI ০–৫০ মানে "ভালো", ১০১–২০০ "মাঝারি", ২০১–৩০০ "খারাপ", ৩০১–৪০০ "খুব খারাপ" আর ৪০১–৫০০ "গুরুতর"। এটি মূলত PM2.5 আর PM10 নামের খুব সূক্ষ্ম কণার ওপর নির্ভর করে, যা শ্বাসের সঙ্গে ফুসফুসে পৌঁছে যায়। AQI খারাপ হলে সকালের হাঁটা বাদ দিন, বাইরে N95 মাস্ক পরুন আর শিশু-বয়স্কদের বিশেষ খেয়াল রাখুন।'] },
         { h: 'উপসংহার', p: ['দূষণ কোনো এক দেশ বা মানুষের নয়, পুরো মানবজাতির সমস্যা। আজ সচেতন না হলে আগামী প্রজন্ম পরিষ্কার বাতাস আর জলও পাবে না। তাই আমাদের সবাইকে মিলে পরিবেশ পরিষ্কার আর সবুজ রাখা উচিত — এটাই পৃথিবী আর আমাদের নিজের মঙ্গল।'] },
       ],
       faq: [
@@ -2304,5 +2310,8 @@ const NIBANDH_UI = {
   hinglish: { hub: 'Nibandh', hubTitle: 'Nibandh — 10 Lines, Chhota aur Lamba Nibandh (Class 1–10) | NextGrade', hubLead: 'School ke bachchon ke liye aasaan nibandh: har nibandh mein 10 lines, chhoti classes ke liye chhota nibandh aur badi classes ke liye headings wala lamba nibandh — hamare apne shabdon mein.', linesH: '10 lines', faqH: 'Aksar poochhe jaane wale sawaal', more: 'Aur nibandh', speeches: '🎤 School ke liye bhashan' },
   bn: { hub: 'রচনা', hubTitle: 'বাংলা রচনা — ১০ লাইন, ছোট ও বড় রচনা (শ্রেণি ১–১০) | NextGrade', hubLead: 'স্কুলের ছাত্রছাত্রীদের জন্য সহজ রচনা: প্রত্যেক রচনায় ১০ লাইন, ছোট ক্লাসের জন্য ছোট রচনা আর উঁচু ক্লাসের জন্য শিরোনাম-সহ বড় রচনা — আমাদের নিজেদের ভাষায়।', linesH: '১০ লাইন', faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন', more: 'আরও রচনা', speeches: '🎤 স্কুলের জন্য বক্তৃতা' },
 };
+
+// 6 Dec 2026: more essays (traffic plan §7) live in their own file
+essays.push(...moreEssays);
 
 export { essays, NIBANDH_UI };
