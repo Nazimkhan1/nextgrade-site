@@ -1,3 +1,4 @@
+import { KIDS_EXTRA2 } from './kids-extra2.mjs';
 // Hand-written "for parents and teachers" text per kids set (26 Nov 2026, after Search Console listed these sets as
 // "Crawled – currently not indexed": every set page carried the same generic how-to). Own words.
 // Shape per set and language: { intro, acts: [3 activity ideas], faq: [[q, a], [q, a]] }.
@@ -46,3 +47,4 @@ export const KIDS_EXTRA = {
     bn: { intro: 'সবজির নাম শিখতে শিখতে বাচ্চারা খাবারেও আগ্রহ পায়। বাজারে বা রান্নাঘরে আসল সবজি দেখিয়ে কার্ডের সঙ্গে মেলান — আলু, পেঁয়াজ, টমেটো, ঢেঁড়স, গাজর। যে সবজি বাচ্চা নিজে চেনে আর ছোঁয়, সেটা খেতে বায়নাও কম করে।', acts: ['বাজারে গেলে বাচ্চাকে ৩টে সবজি চিনে ঝুড়িতে রাখতে দিন।', 'রং দিয়ে বাছো: লাল (টমেটো), সবুজ (ঢেঁড়স, পালং), কমলা (গাজর), সাদা (মুলো)।', 'টবে ধনে বা মেথি বুনুন — এক সপ্তাহে অঙ্কুর দেখা যায়।'], faq: [['বাচ্চাকে সবজি খাওয়ার অভ্যাস কীভাবে করাব?', 'সবজি ধোয়া, বাছার মতো ছোট কাজে সঙ্গে নিন আর একই সবজি নানা ভাবে রেঁধে দিন; জোর করবেন না।'], ['টমেটো ফল না সবজি?', 'উদ্ভিদবিদ্যায় টমেটো ফল, কারণ এতে বীজ থাকে; তবে রান্নায় সবজি হিসেবে ব্যবহার হয়।']] },
   },
 };
+Object.assign(KIDS_EXTRA, KIDS_EXTRA2);

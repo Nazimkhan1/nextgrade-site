@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Random Name Picker — घूमता पहिया, लकी ड्रॉ, फ़्री | NextGrade</title>
+<meta name="description" content="नामों की लिस्ट डालें और पहिया घुमाकर एक या कई नाम चुनें — क्लास, ऑफ़िस या पार्टी का लकी ड्रॉ। रैंडम नंबर और सिक्का उछालना भी। फ़ोन में ही, फ़्री।">
+<meta name="theme-color" content="#e8590c">
+<link rel="canonical" href="https://nextgrade.in/tools/random-picker/">
+<meta property="og:title" content="Random Name Picker — पहिया घुमाओ, नाम चुनो | NextGrade">
+<meta property="og:description" content="लकी ड्रॉ, रैंडम नंबर और सिक्का — क्लास, ऑफ़िस और पार्टी के लिए।">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #fff4e6; --card: #fff; --ink: #2b1a0e; --muted: #6b5446; --brand: #e8590c; --line: #ffd8a8; --hl: #ffe8cc; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 820px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input, textarea { font: inherit; }
+.langsel, .inp { padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); min-width: 0; }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: clamp(24px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.lead { color: var(--muted); margin: 0 0 8px; }
+.trust { display: inline-block; background: #e6fcf5; color: #087f5b; border: 1px solid #96f2d7; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
+.card h2 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: 21px; margin: 0 0 8px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tabs button { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+textarea#names { width: 100%; min-height: 150px; resize: vertical; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font-size: 16px; }
+.wheel-box { position: relative; width: min(340px, 86vw); aspect-ratio: 1; margin: 12px auto 4px; }
+.wheel-box canvas { width: 100%; height: 100%; display: block; }
+.pointer { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 26px solid var(--ink); filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 10px 0; }
+.btn { border: 0; background: var(--brand); color: #fff; border-radius: 12px; padding: 12px 20px; font-weight: 800; font-size: 17px; cursor: pointer; }
+.btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); font-size: 15px; padding: 9px 14px; font-weight: 700; }
+.btn:disabled { opacity: .6; cursor: default; }
+.result { text-align: center; font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: clamp(26px, 8vw, 44px); font-weight: 800; min-height: 1.3em; margin: 6px 0; word-break: break-word; }
+.result.pop { animation: pop .45s ease-out; }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.12); } 100% { transform: scale(1); opacity: 1; } }
+.opts { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; font-size: 14px; }
+.opts label { display: inline-flex; gap: 6px; align-items: center; }
+.nums { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: end; }
+.nums label { display: flex; flex-direction: column; font-size: 13px; font-weight: 700; color: var(--muted); }
+.nums input { width: 110px; text-align: center; font-size: 18px; }
+.coin { width: 140px; height: 140px; margin: 10px auto; border-radius: 50%; display: grid; place-items: center; font-size: 56px; background: radial-gradient(circle at 35% 30%, #ffe066, #f59f00 70%, #e67700); box-shadow: inset 0 -6px 0 rgba(0,0,0,.15), 0 6px 14px rgba(0,0,0,.15); }
+.coin.flip { animation: flip .9s ease-in-out; }
+@keyframes flip { 0% { transform: rotateX(0); } 100% { transform: rotateX(1800deg); } }
+ul.hist { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+ul.hist li { background: var(--hl); border-radius: 999px; padding: 4px 10px; font-size: 14px; }
+.note { font-size: 14px; color: var(--muted); text-align: center; }
+details { border-top: 1px solid var(--line); padding: 10px 0; } details:first-of-type { border-top: 0; }
+summary { font-weight: 700; cursor: pointer; }
+ul.tips { padding-left: 20px; margin: 4px 0; } ul.tips li { margin: 4px 0; }
+.hidden { display: none !important; }
+.more { display: flex; flex-wrap: wrap; gap: 8px; } .more a { text-decoration: none; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 7px 13px; font-weight: 600; font-size: 14px; }
+footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px 0 40px; } footer a { color: var(--muted); }
+#selftest { white-space: pre-wrap; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .result.pop, .coin.flip { animation: none; } }
+@media (prefers-color-scheme: dark) { :root { --bg: #1f140b; --card: #2a1c10; --ink: #fff0e0; --muted: #c9ad95; --line: #5a3a1e; --hl: #3d2714; } .langsel, .inp, textarea#names, .tabs button, .btn.ghost, .more a { background: #2a1c10; color: var(--ink); } .pointer { border-top-color: #fff0e0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://nextgrade.in/">NextGrade<small data-t="brandSub"></small></a>
+    <select class="langsel" id="langSel" aria-label="Language"><option value="hi">हिंदी</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="bn">বাংলা</option></select>
+  </header>
+  <h1 data-t="title">🎡 Random Name Picker</h1>
+  <p class="lead" data-t="sub"></p>
+  <span class="trust" data-t="trust"></span>
+  <pre id="selftest" class="hidden"></pre>
+
+  <section class="card">
+    <div class="tabs" id="tabs" role="group">
+      <button type="button" data-m="names" aria-pressed="true" data-t="mNames"></button>
+      <button type="button" data-m="num" aria-pressed="false" data-t="mNum"></button>
+      <button type="button" data-m="coin" aria-pressed="false" data-t="mCoin"></button>
+    </div>
+
+    <div id="pNames">
+      <label for="names" class="note" style="display:block;text-align:left" data-t="namesL"></label>
+      <textarea id="names" spellcheck="false"></textarea>
+      <div class="wheel-box"><div class="pointer"></div><canvas id="wheel" width="680" height="680" aria-hidden="true"></canvas></div>
+      <div class="result" id="nOut" aria-live="polite"></div>
+      <div class="row">
+        <button type="button" class="btn" id="spin" data-t="spin"></button>
+        <button type="button" class="btn ghost" id="shuffle" data-t="shuffle"></button>
+      </div>
+      <div class="opts">
+        <label><input type="checkbox" id="remove"> <span data-t="remove"></span></label>
+        <label><span data-t="howMany"></span> <select class="inp" id="count"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select></label>
+      </div>
+      <ul class="hist" id="nHist"></ul>
+    </div>
+
+    <div id="pNum" class="hidden">
+      <div class="nums">
+        <label><span data-t="from"></span><input class="inp" id="nMin" type="number" value="1" inputmode="numeric"></label>
+        <label><span data-t="to"></span><input class="inp" id="nMax" type="number" value="100" inputmode="numeric"></label>
+        <label><span data-t="howMany"></span><input class="inp" id="nCount" type="number" value="1" min="1" max="100" inputmode="numeric"></label>
+      </div>
+      <div class="opts" style="margin-top:8px"><label><input type="checkbox" id="noRepeat" checked> <span data-t="noRepeat"></span></label></div>
+      <div class="result" id="numOut" aria-live="polite"></div>
+      <div class="row"><button type="button" class="btn" id="numGo" data-t="pick"></button></div>
+    </div>
+
+    <div id="pCoin" class="hidden">
+      <div class="coin" id="coin">🪙</div>
+      <div class="result" id="coinOut" aria-live="polite"></div>
+      <div class="row"><button type="button" class="btn" id="toss" data-t="toss"></button></div>
+      <p class="note" id="coinCount"></p>
+    </div>
+    <p class="note" data-t="fair"></p>
+  </section>
+
+  <section class="card"><h2 data-t="useH"></h2><ul class="tips" id="uses"></ul></section>
+  <section class="card"><h2 data-t="faqH"></h2><div id="faq"></div></section>
+  <section class="card"><h2 data-t="moreH"></h2><div class="more" id="more"></div></section>
+  <footer>© 2026 NextGrade · <span data-t="privacy"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a></footer>
+</div>
+<script type="application/ld+json" id="faq-ld">{}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Random Name Picker — NextGrade","url":"https://nextgrade.in/tools/random-picker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script>
+const I18N = {
+  hi: { brandSub: 'फ़्री टूल्स', title: '🎡 रैंडम नाम चुनने वाला पहिया', sub: 'नामों की लिस्ट डालें और पहिया घुमाएँ — क्लास में किसकी बारी, ऑफ़िस या पार्टी का लकी ड्रॉ, टीम बनाना। रैंडम नंबर और सिक्का उछालना भी।', trust: '🔒 नाम आपके फ़ोन में ही रहते हैं — कहीं भेजे नहीं जाते',
+    mNames: '🎡 नाम', mNum: '🔢 नंबर', mCoin: '🪙 सिक्का', namesL: 'हर लाइन में एक नाम लिखें या पेस्ट करें', spin: '🎡 घुमाओ', shuffle: '🔀 लिस्ट मिलाओ', remove: 'चुना गया नाम लिस्ट से हटाओ', howMany: 'कितने चुनें', from: 'से', to: 'तक', noRepeat: 'एक नंबर दोबारा न आए', pick: '🎲 नंबर चुनो', toss: '🪙 उछालो', heads: 'हेड (चित)', tails: 'टेल (पट)', tossCount: 'अब तक: हेड {h} · टेल {t}', need: 'कम से कम 2 नाम लिखें', badRange: '"से" वाला नंबर "तक" से छोटा रखें', tooMany: 'इस रेंज में इतने अलग नंबर नहीं हैं', winner: 'चुना गया', fair: 'हर नतीजा आपके ब्राउज़र के सुरक्षित रैंडम जनरेटर (crypto) से निकलता है — किसी का पक्ष नहीं।',
+    sample: 'आरव\nदिया\nकबीर\nसारा\nवीर\nमीरा\nअयान\nइरा',
+    useH: 'कब काम आता है', uses: ['क्लास में किससे सवाल पूछें या किसकी बारी है — बिना पक्षपात के।', 'स्कूल, ऑफ़िस या सोसाइटी के कार्यक्रम में लकी ड्रॉ / इनाम के विजेता चुनना।', 'खेल के लिए टीम बनाना: "लिस्ट मिलाओ" दबाएँ और ऊपर-नीचे आधे-आधे बाँट लें।', 'टॉस: मैच में पहले बैटिंग कौन करेगा — सिक्का उछालें।', 'रैंडम नंबर: रोल नंबर से चुनना, या 1 से 100 का कोई नंबर।'],
+    faqH: 'अक्सर पूछे जाने वाले सवाल', faq: [
+      ['क्या यह सच में रैंडम है?', 'हाँ। नतीजा ब्राउज़र के crypto.getRandomValues से निकलता है और हर नाम का मौक़ा बराबर होता है — पहिये का घूमना सिर्फ़ दिखाने के लिए है।'],
+      ['एक साथ कई विजेता कैसे चुनें?', '"कितने चुनें" में 2, 3, 5 या 10 चुनें — सब अलग-अलग नाम आएँगे। लकी ड्रॉ में "चुना गया नाम हटाओ" भी चालू रखें, ताकि एक नाम दोबारा न आए।'],
+      ['क्या नाम सेव होते हैं?', 'आपकी लिस्ट सिर्फ़ इसी फ़ोन/ब्राउज़र में याद रखी जाती है, ताकि अगली बार दोबारा न लिखनी पड़े। कहीं भेजी नहीं जाती।'],
+      ['क्या इसे पैसे के खेल या सट्टे में इस्तेमाल कर सकते हैं?', 'नहीं — यह क्लास, टीम, खेल और मुफ़्त इनाम वाले लकी ड्रॉ के लिए है। पैसे लगाकर खेले जाने वाले खेलों के लिए नहीं।']],
+    moreH: 'और काम के टूल्स', privacy: 'सब कुछ आपके फ़ोन में ही चलता है' },
+  en: { brandSub: 'Free tools', title: '🎡 Random Name Picker Wheel', sub: 'Type a list of names and spin the wheel — whose turn it is in class, a lucky draw at the office or a party, making teams. Random numbers and a coin toss too.', trust: '🔒 Names stay on your phone — nothing is sent anywhere',
+    mNames: '🎡 Names', mNum: '🔢 Number', mCoin: '🪙 Coin', namesL: 'Type or paste one name per line', spin: '🎡 Spin', shuffle: '🔀 Shuffle list', remove: 'Remove the picked name from the list', howMany: 'How many', from: 'From', to: 'To', noRepeat: 'No repeated numbers', pick: '🎲 Pick a number', toss: '🪙 Toss', heads: 'Heads', tails: 'Tails', tossCount: 'So far: heads {h} · tails {t}', need: 'Type at least 2 names', badRange: 'Keep "From" smaller than "To"', tooMany: 'Not enough different numbers in this range', winner: 'Picked', fair: 'Every result comes from your browser’s secure random generator (crypto) — no favourites.',
+    sample: 'Aarav\nDiya\nKabir\nSara\nVeer\nMeera\nAyaan\nIra',
+    useH: 'When it helps', uses: ['Choosing who answers next or whose turn it is in class — without bias.', 'Picking lucky-draw winners at a school, office or housing-society event.', 'Making teams: press "Shuffle list" and split it into halves.', 'The toss: who bats first in a match — flip the coin.', 'Random numbers: pick by roll number, or any number from 1 to 100.'],
+    faqH: 'Frequently asked questions', faq: [
+      ['Is it really random?', 'Yes. The result comes from the browser’s crypto.getRandomValues and every name has an equal chance — the spinning wheel is just for show.'],
+      ['How do I pick several winners at once?', 'Choose 2, 3, 5 or 10 in "How many" — all names will be different. For a lucky draw also turn on "Remove the picked name" so nobody is picked twice.'],
+      ['Are the names saved?', 'Your list is remembered only on this phone/browser so you don’t have to type it again. It is never sent anywhere.'],
+      ['Can I use it for betting or money games?', 'No — it is for classrooms, teams, games and free-prize lucky draws, not for games played for money.']],
+    moreH: 'More handy tools', privacy: 'Everything runs on your phone' },
+  hinglish: { brandSub: 'Free tools', title: '🎡 Random Naam Chunne Wala Pahiya', sub: 'Naamon ki list daalo aur pahiya ghumao — class mein kiski baari, office ya party ka lucky draw, team banana. Random number aur sikka uchhaalna bhi.', trust: '🔒 Naam aapke phone mein hi rehte hain — kahin bheje nahi jaate',
+    mNames: '🎡 Naam', mNum: '🔢 Number', mCoin: '🪙 Sikka', namesL: 'Har line mein ek naam likho ya paste karo', spin: '🎡 Ghumao', shuffle: '🔀 List milaao', remove: 'Chuna gaya naam list se hatao', howMany: 'Kitne chunein', from: 'Se', to: 'Tak', noRepeat: 'Ek number dobara na aaye', pick: '🎲 Number chuno', toss: '🪙 Uchhaalo', heads: 'Head (chit)', tails: 'Tail (pat)', tossCount: 'Ab tak: head {h} · tail {t}', need: 'Kam se kam 2 naam likho', badRange: '"Se" wala number "tak" se chhota rakho', tooMany: 'Is range mein itne alag number nahi hain', winner: 'Chuna gaya', fair: 'Har nateeja aapke browser ke surakshit random generator (crypto) se nikalta hai — kisi ka paksh nahi.',
+    sample: 'Aarav\nDiya\nKabir\nSara\nVeer\nMeera\nAyaan\nIra',
+    useH: 'Kab kaam aata hai', uses: ['Class mein kisse sawaal poochhein ya kiski baari hai — bina pakshpaat ke.', 'School, office ya society ke function mein lucky draw / inaam ke vijeta chunna.', 'Khel ke liye team banana: "List milaao" dabao aur upar-neeche aadhe-aadhe baant lo.', 'Toss: match mein pehle batting kaun karega — sikka uchhaalo.', 'Random number: roll number se chunna, ya 1 se 100 ka koi number.'],
+    faqH: 'Aksar poochhe jaane wale sawaal', faq: [
+      ['Kya yeh sach mein random hai?', 'Haan. Nateeja browser ke crypto.getRandomValues se nikalta hai aur har naam ka mauka baraabar hota hai — pahiye ka ghoomna sirf dikhaane ke liye hai.'],
+      ['Ek saath kai vijeta kaise chunein?', '"Kitne chunein" mein 2, 3, 5 ya 10 chuno — sab alag-alag naam aayenge. Lucky draw mein "chuna gaya naam hatao" bhi on rakho.'],
+      ['Kya naam save hote hain?', 'Aapki list sirf isi phone/browser mein yaad rakhi jaati hai, taaki agli baar dobara na likhni pade. Kahin bheji nahi jaati.'],
+      ['Kya ise paise ke khel ya satte mein use kar sakte hain?', 'Nahi — yeh class, team, khel aur muft inaam wale lucky draw ke liye hai. Paise laga kar khele jaane wale khelon ke liye nahi.']],
+    moreH: 'Aur kaam ke tools', privacy: 'Sab kuch aapke phone mein hi chalta hai' },
+  bn: { brandSub: 'ফ্রি টুলস', title: '🎡 র‍্যান্ডম নাম বাছার চাকা', sub: 'নামের তালিকা দিন আর চাকা ঘোরান — ক্লাসে কার পালা, অফিস বা পার্টির লাকি ড্র, দল বানানো। র‍্যান্ডম সংখ্যা আর টসও।', trust: '🔒 নাম আপনার ফোনেই থাকে — কোথাও পাঠানো হয় না',
+    mNames: '🎡 নাম', mNum: '🔢 সংখ্যা', mCoin: '🪙 টস', namesL: 'প্রতি লাইনে একটা নাম লিখুন বা পেস্ট করুন', spin: '🎡 ঘোরাও', shuffle: '🔀 তালিকা মেশাও', remove: 'বাছা নাম তালিকা থেকে সরাও', howMany: 'কটা বাছবেন', from: 'থেকে', to: 'পর্যন্ত', noRepeat: 'একই সংখ্যা যেন আবার না আসে', pick: '🎲 সংখ্যা বাছো', toss: '🪙 টস করো', heads: 'হেড', tails: 'টেল', tossCount: 'এখন পর্যন্ত: হেড {h} · টেল {t}', need: 'অন্তত ২টো নাম লিখুন', badRange: '"থেকে"-র সংখ্যা "পর্যন্ত"-র চেয়ে ছোট রাখুন', tooMany: 'এই সীমায় এতগুলো আলাদা সংখ্যা নেই', winner: 'বাছা হল', fair: 'প্রতিটি ফল আপনার ব্রাউজারের নিরাপদ র‍্যান্ডম জেনারেটর (crypto) থেকে — কারও পক্ষ নেই।',
+    sample: 'আরভ\nদিয়া\nকবীর\nসারা\nবীর\nমীরা\nআয়ান\nইরা',
+    useH: 'কখন কাজে লাগে', uses: ['ক্লাসে কাকে প্রশ্ন করবেন বা কার পালা — পক্ষপাত ছাড়া।', 'স্কুল, অফিস বা আবাসনের অনুষ্ঠানে লাকি ড্র / পুরস্কারের বিজেতা বাছা।', 'খেলার দল বানানো: "তালিকা মেশাও" টিপে ওপর-নিচ অর্ধেক অর্ধেক ভাগ করুন।', 'টস: ম্যাচে আগে ব্যাট কে করবে — কয়েন টস করুন।', 'র‍্যান্ডম সংখ্যা: রোল নম্বর দিয়ে বাছা, বা ১ থেকে ১০০-র যে কোনো সংখ্যা।'],
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন', faq: [
+      ['এটা কি সত্যিই র‍্যান্ডম?', 'হ্যাঁ। ফল আসে ব্রাউজারের crypto.getRandomValues থেকে আর প্রতিটি নামের সমান সুযোগ — চাকা ঘোরা শুধু দেখানোর জন্য।'],
+      ['একসঙ্গে কয়েকজন বিজেতা কীভাবে বাছব?', '"কটা বাছবেন"-এ ২, ৩, ৫ বা ১০ বাছুন — সব আলাদা নাম আসবে। লাকি ড্র-তে "বাছা নাম সরাও"-ও চালু রাখুন।'],
+      ['নাম কি সেভ হয়?', 'আপনার তালিকা শুধু এই ফোন/ব্রাউজারে মনে রাখা হয়, যাতে পরের বার আবার লিখতে না হয়। কোথাও পাঠানো হয় না।'],
+      ['এটা কি টাকার খেলা বা জুয়ায় ব্যবহার করা যায়?', 'না — এটা ক্লাস, দল, খেলা আর বিনামূল্যের পুরস্কারের লাকি ড্র-র জন্য, টাকা লাগিয়ে খেলার জন্য নয়।']],
+    moreH: 'আরও কাজের টুলস', privacy: 'সব কিছু আপনার ফোনেই চলে' },
+};
+
+// ---------- pure helpers (tested in ?selftest) ----------
+// unbiased random integer in [0, n) via rejection sampling on crypto random values
+const rnd = (n) => { const lim = Math.floor(0x100000000 / n) * n, a = new Uint32Array(1); for (;;) { crypto.getRandomValues(a); if (a[0] < lim) return a[0] % n; } };
+const parseNames = (s) => s.split(/\r?\n|,/).map((x) => x.trim()).filter(Boolean);
+const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pickK = (arr, k) => shuffle(arr).slice(0, Math.min(k, arr.length));
+// k numbers in [lo, hi]; unique when asked (null if the range is too small)
+const pickNums = (lo, hi, k, unique) => {
+  const span = hi - lo + 1; if (span < 1) return null;
+  if (!unique) return Array.from({ length: k }, () => lo + rnd(span));
+  if (k > span) return null;
+  const seen = new Set(), out = []; while (out.length < k) { const v = lo + rnd(span); if (!seen.has(v)) { seen.add(v); out.push(v); } } return out;
+};
+
+// ---------- UI ----------
+const $ = (id) => document.getElementById(id);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private */ } } };
+const LANGS = ['hi', 'en', 'hinglish', 'bn'];
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const n = (navigator.language || 'hi').toLowerCase(); return n.startsWith('bn') ? 'bn' : n.startsWith('en') ? 'en' : 'hi'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('rp-lang')) ? store.get('rp-lang') : deviceLang();
+const t = (k) => (I18N[lang] || I18N.hi)[k];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLORS = ['#e8590c', '#1c7ed6', '#2b8a3e', '#c2255c', '#f59f00', '#7048e8', '#0c8599', '#e03131'];
+let rot = 0, spinning = false;
+const names = () => parseNames($('names').value);
+const draw = () => {
+  const c = $('wheel'), x = c.getContext('2d'), L = names(), n = Math.max(L.length, 1), R = c.width / 2;
+  x.clearRect(0, 0, c.width, c.height); x.save(); x.translate(R, R); x.rotate(rot);
+  for (let i = 0; i < n; i++) {
+    const a0 = (i / n) * 2 * Math.PI, a1 = ((i + 1) / n) * 2 * Math.PI;
+    x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, R - 6, a0, a1); x.closePath(); x.fillStyle = L.length ? COLORS[i % COLORS.length] : '#ced4da'; x.fill();
+    x.strokeStyle = '#fff'; x.lineWidth = 3; x.stroke();
+    if (L[i]) { x.save(); x.rotate((a0 + a1) / 2); x.fillStyle = '#fff'; x.font = `700 ${Math.max(16, Math.min(34, 360 / n + 10))}px Inter, "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif`; x.textAlign = 'right'; x.textBaseline = 'middle'; const s = L[i].length > 16 ? L[i].slice(0, 15) + '…' : L[i]; x.fillText(s, R - 26, 0); x.restore(); }
+  }
+  x.restore(); x.beginPath(); x.arc(R, R, 30, 0, 2 * Math.PI); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = '#2b1a0e'; x.lineWidth = 4; x.stroke();
+};
+const underPointer = () => { const n = names().length, a = (((-Math.PI / 2 - rot) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI); return names()[Math.floor(a / (2 * Math.PI / n))]; };
+window.__under = underPointer;
+const show = (el, text) => { const o = $(el); o.textContent = text; o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop'); };
+const addHist = (s) => { const li = document.createElement('li'); li.textContent = s; $('nHist').prepend(li); while ($('nHist').children.length > 12) $('nHist').lastChild.remove(); };
+const finishPick = (winners) => {
+  show('nOut', `🎉 ${winners.join(', ')}`); addHist(winners.join(', '));
+  if ($('remove').checked) { const left = names(); winners.forEach((w) => { const i = left.indexOf(w); if (i >= 0) left.splice(i, 1); }); $('names').value = left.join('\n'); store.set('rp-names', $('names').value); draw(); }
+  spinning = false; $('spin').disabled = false;
+};
+$('spin').addEventListener('click', () => {
+  if (spinning) return; const L = names(); if (L.length < 2) { show('nOut', t('need')); return; }
+  const k = Math.min(+$('count').value || 1, L.length), winners = pickK(L, k);
+  if (k > 1 || reduce) { finishPick(winners); return; }
+  // land the pointer (top, -90°) on the winner's slice centre after a few turns
+  const n = L.length, i = L.indexOf(winners[0]), mid = ((i + 0.5) / n) * 2 * Math.PI, target = -Math.PI / 2 - mid;
+  const start = rot, d = (((target - start) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI), end = start + d + 2 * Math.PI * 6, dur = 3600, t0 = performance.now();
+  spinning = true; $('spin').disabled = true; $('nOut').textContent = '…';
+  const step = (now) => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4); rot = start + (end - start) * e; draw(); if (p < 1) requestAnimationFrame(step); else { rot = end % (2 * Math.PI); finishPick(winners); } };
+  requestAnimationFrame(step);
+});
+$('shuffle').addEventListener('click', () => { $('names').value = shuffle(names()).join('\n'); store.set('rp-names', $('names').value); draw(); });
+$('names').addEventListener('input', () => { store.set('rp-names', $('names').value); draw(); });
+$('numGo').addEventListener('click', () => {
+  const lo = Math.round(+$('nMin').value), hi = Math.round(+$('nMax').value), k = Math.max(1, Math.min(100, Math.round(+$('nCount').value || 1)));
+  if (!(hi >= lo)) { show('numOut', t('badRange')); return; }
+  const r = pickNums(lo, hi, k, $('noRepeat').checked); show('numOut', r ? r.join(', ') : t('tooMany'));
+});
+let heads = 0, tails = 0;
+$('toss').addEventListener('click', () => {
+  const h = rnd(2) === 0, c = $('coin'); c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip'); $('toss').disabled = true;
+  setTimeout(() => { if (h) heads++; else tails++; c.textContent = h ? '👑' : '🔢'; show('coinOut', h ? t('heads') : t('tails')); $('coinCount').textContent = t('tossCount').replace('{h}', heads).replace('{t}', tails); $('toss').disabled = false; }, reduce ? 0 : 900);
+});
+let mode = ['names', 'num', 'coin'].includes(params.get('m')) ? params.get('m') : 'names';
+const setMode = (m) => { mode = m; document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m))); $('pNames').classList.toggle('hidden', m !== 'names'); $('pNum').classList.toggle('hidden', m !== 'num'); $('pCoin').classList.toggle('hidden', m !== 'coin'); if (m === 'names') draw(); };
+$('tabs').addEventListener('click', (e) => { if (e.target.dataset.m) setMode(e.target.dataset.m); });
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'hi-Latn' : lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('langSel').value = lang;
+  if (!store.get('rp-names')) $('names').value = t('sample');
+  $('uses').innerHTML = t('uses').map((x) => `<li>${esc(x)}</li>`).join('');
+  $('faq').innerHTML = t('faq').map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  $('faq-ld').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  const more = [[`/tools/timer/?lang=${lang}`, '⏱️ Timer'], [`/tools/password-generator/?lang=${lang}`, '🔐 Password'], [`/tools/case-converter/?lang=${lang}`, '🔠 Case converter'], [`/tools/qr-maker/?lang=${lang}`, '📱 QR code'], ['https://desi-games.nextgrade.in/?utm_source=nextgrade&utm_medium=tool', '🎲 Desi Games']];
+  $('more').innerHTML = more.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('');
+  if (heads + tails) $('coinCount').textContent = t('tossCount').replace('{h}', heads).replace('{t}', tails);
+  setMode(mode);
+};
+$('langSel').addEventListener('change', () => { lang = $('langSel').value; store.set('rp-lang', lang); applyLang(); });
+const saved = store.get('rp-names'); if (saved) $('names').value = saved;
+applyLang();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ---------- self-test: ?selftest ----------
+if (params.has('selftest')) {
+  const out = [], ok = (name, cond, info) => out.push([name, !!cond, info]);
+  ok('parse lines + commas', JSON.stringify(parseNames(' A \n\nB, C\r\nD ')) === '["A","B","C","D"]', parseNames(' A \n\nB, C\r\nD '));
+  const s = shuffle([1, 2, 3, 4, 5, 6]); ok('shuffle keeps items', s.slice().sort().join() === '1,2,3,4,5,6', s);
+  const p = pickK(['a', 'b', 'c', 'd'], 3); ok('pickK unique', p.length === 3 && new Set(p).size === 3, p);
+  ok('pickK caps at list size', pickK(['a', 'b'], 5).length === 2);
+  const u = pickNums(1, 10, 10, true); ok('unique numbers cover range', u.slice().sort((a, b) => a - b).join() === '1,2,3,4,5,6,7,8,9,10', u);
+  ok('too many unique -> null', pickNums(1, 5, 6, true) === null);
+  ok('repeat allowed length', pickNums(1, 3, 20, false).length === 20);
+  ok('negative range', pickNums(-5, -1, 5, true).every((v) => v >= -5 && v <= -1));
+  const c = [0, 0, 0, 0, 0, 0, 0, 0]; for (let i = 0; i < 80000; i++) c[rnd(8)] += 1; ok('rnd uniform (±4%)', c.every((v) => Math.abs(v - 10000) < 400), c);
+  const w = { a: 0, b: 0, c: 0 }; for (let i = 0; i < 30000; i++) w[pickK(['a', 'b', 'c'], 1)[0]] += 1; ok('each name equal chance', Object.values(w).every((v) => Math.abs(v - 10000) < 500), w);
+  const pass = out.filter((r) => r[1]).length;
+  document.title = `selftest ${pass}/${out.length}`;
+  const pre = $('selftest'); pre.classList.remove('hidden');
+  pre.textContent = `selftest ${pass}/${out.length}\n` + out.filter((r) => !r[1]).map((r) => `FAIL ${r[0]}: ${JSON.stringify(r[2])}`).join('\n');
+}
+</script>
+</body>
+</html>
