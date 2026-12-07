@@ -220,6 +220,24 @@
       notes.push(S('newReg', 'Old regime only.'));
       show(html + notes.map(function (n) { return '<p class="calc-note">' + n + '</p>'; }).join(''));
     },
+    zakat: function () {
+      // Nisab: 87.48 g gold (7.5 tola) or 612.36 g silver (52.5 tola) at the rate the user types; zakat 2.5% of net wealth.
+      var z = function (n) { n = num(n); return isNaN(n) || n < 0 ? 0 : n; };
+      var gr = z('grate'), sr = z('srate'), basis = val('basis') || 'silver', k = parseFloat(val('karat') || '22');
+      if ((basis === 'gold' && !gr) || (basis === 'silver' && !sr)) return err(S('fill', 'Please enter today’s gold or silver rate.'));
+      var gv = z('goldg') * gr * k / 24, sv = z('silverg') * sr;
+      var total = gv + sv + z('cash') + z('bank') + z('invest') + z('stock') + z('lent'), debt = Math.min(z('debt'), total), net = total - debt;
+      var nG = 87.48 * gr, nS = 612.36 * sr, nis = basis === 'gold' ? nG : nS, oth = basis === 'gold' ? nS : nG;
+      var due = net >= nis && net > 0 ? net * 0.025 : 0;
+      var html = row(S('due', 'Zakat due (2.5%)'), '₹ ' + fmt(due, 0), true) + row(S('total', 'Total zakatable wealth'), '₹ ' + fmt(total, 0)) +
+        (gv ? row(S('goldv', 'Value of gold'), '₹ ' + fmt(gv, 0)) : '') + (sv ? row(S('silverv', 'Value of silver'), '₹ ' + fmt(sv, 0)) : '') +
+        (debt ? row(S('minus', 'Debts subtracted'), '− ₹ ' + fmt(debt, 0)) : '') + row(S('net', 'Net wealth'), '₹ ' + fmt(net, 0)) + row(S('nisab', 'Nisab'), '₹ ' + fmt(nis, 0));
+      var notes = [due ? S('yes', 'Zakat is due.') : S('notDue', 'Zakat is not due.')];
+      if (oth) notes.push(S('other', 'By the other nisab: {n}').replace('{n}', '₹ ' + fmt(oth, 0)));
+      if (due) notes.push(S('perMonth', '{m} a month').replace('{m}', '₹ ' + fmt(due / 12, 0)));
+      notes.push(S('note', ''));
+      show(html + notes.filter(Boolean).map(function (n) { return '<p class="calc-note">' + n + '</p>'; }).join(''));
+    },
     salary: function () {
       var ctc = num('ctc'); if (isNaN(ctc) || ctc <= 0) return err(S('fill', 'Please enter your yearly CTC.'));
       var bp = parseFloat(val('bp') || '40') / 100, pfm = val('pf') || 'cap', gr = val('gr') === 'yes', reg = val('reg') || 'new';

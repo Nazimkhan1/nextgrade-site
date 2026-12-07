@@ -199,6 +199,7 @@ All text is written by NextGrade or is public domain (old folk tales retold in o
 - [Income Tax Calculator (FY 2026-27)](https://nextgrade.in/en/calculator/income-tax/): Enter your yearly income and see how much tax you pay under the new and the old regime — and which one is cheaper for you.
 - [In-hand Salary Calculator](https://nextgrade.in/en/calculator/salary/): Enter your yearly CTC (cost to company) and see what reaches your bank account every month after PF, professional tax and income tax.
 - [HRA Exemption Calculator (2026-27)](https://nextgrade.in/en/calculator/hra/): Enter your monthly basic, DA, the HRA you get and the rent you pay. See how much HRA is tax-free in the year, how much is taxable — and which limit applied.
+- [Zakat Calculator](https://nextgrade.in/en/calculator/zakat/): Enter your gold and silver, cash, bank balance, investments and business stock, subtract the debts due now — see whether zakat is due on you, and how much.
 - [Age Calculator](https://nextgrade.in/en/calculator/age/): Enter your date of birth to find how many years, months and days old you are — and how many days are left until your next birthday.
 - [Percentage Calculator](https://nextgrade.in/en/calculator/percentage/): Five percentage calculations in one place: X% of a number (10% of 500 = 50), what percent one number is of another, percentage increase or decrease, adding or subtracting X% (GST, discount) and reverse percentage (the original number). Every answer shows the working.
 - [EMI Calculator](https://nextgrade.in/en/calculator/emi/): Enter the loan amount, interest rate and tenure to find your monthly instalment (EMI), total interest and total payment.
@@ -360,6 +361,8 @@ All text is written by NextGrade or is public domain (old folk tales retold in o
 
 - [Electricity bill calculator — units per month from your appliances (fan, AC, geyser, heater, fridge) and the bill at the rate on your own bill; 1 unit = 1 kWh](https://nextgrade.in/en/calculator/bijli-bill/)
 - [Income tax calculator FY 2026-27 — new vs old regime side by side (₹12 lakh rebate, surcharge, cess)](https://nextgrade.in/en/calculator/income-tax/)
+- [New or old tax regime — which to choose: break-even deductions for every salary, worked examples, switching rules](https://nextgrade.in/en/income-tax/new-vs-old-regime/)
+- [Zakat calculator — gold/silver (grams, karat), cash, bank, investments, business stock minus debts; nisab 87.48 g gold or 612.36 g silver at the rate you type; 2.5%](https://nextgrade.in/en/calculator/zakat/)
 - [Tax on every salary from ₹5 lakh to ₹1 crore (FY 2026-27, new vs old regime, slab-wise)](https://nextgrade.in/en/income-tax/)
 - [Loan EMI tables per amount — home loan ₹5 lakh–₹1 crore, personal loan ₹1–10 lakh, by rate and tenure](https://nextgrade.in/en/loan-emi/)
 - [SIP growth per monthly amount — ₹500 to ₹50,000 a month, 5–30 years, 8–15% returns](https://nextgrade.in/en/sip/)

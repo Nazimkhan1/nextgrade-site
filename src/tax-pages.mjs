@@ -90,7 +90,7 @@ export function buildTaxPages(L, { page, write, P, esc, T, breadcrumbLd, LANGS }
   write(L, hub, page(L, {
     path: hub, title: X.hubTitle, description: X.hubDesc, langs,
     jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.nav, hub]])],
-    body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › ${esc(X.nav)}</p><h1>${esc(X.hubH1)}</h1><p class="lead">${esc(X.hubLead)}</p><p><a class="btn btn-primary" href="${P(L, '/calculator/income-tax/')}">${esc(X.calc)}</a></p>
+    body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › ${esc(X.nav)}</p><h1>${esc(X.hubH1)}</h1><p class="lead">${esc(X.hubLead)}</p><p><a class="btn btn-primary" href="${P(L, '/calculator/income-tax/')}">${esc(X.calc)}</a> <a class="btn btn-ghost" href="${P(L, '/income-tax/new-vs-old-regime/')}">${L.code === 'hi' ? '⚖️ नई या पुरानी — कौन-सी चुनें?' : '⚖️ New or old regime — which to choose?'}</a></p>
 <div class="table-wrap"><table class="tx-t"><tr><th>${esc(X.cols[0] || '₹')}</th><th>${esc(X.cols[1])}</th><th>${esc(X.cols[2])}</th></tr>${SALARIES.map((v) => { const w = work(v); return `<tr><td><a href="${P(L, `${hub}${slugOf(v)}/`)}">₹${lakh(v)} ${L.code === 'hi' ? 'लाख' : 'lakh'}</a></td><td>${inr(w.n.total)}</td><td>${inr(w.o0.total)}</td></tr>`; }).join('')}</table></div><p class="note">${esc(X.note)}</p></div>`,
   }));
   SALARIES.forEach((v, i) => {
@@ -111,7 +111,7 @@ export function buildTaxPages(L, { page, write, P, esc, T, breadcrumbLd, LANGS }
 <h2>${esc(X.slabH)}</h2><div class="table-wrap"><table class="tx-t"><tr>${X.slabCols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>${slabRows}
 <tr><td colspan="2">${esc(X.slabTotal)}</td><td>${inr(w.n.slab)}</td></tr>${w.n.reb ? `<tr><td colspan="2">${esc(X.reb)}</td><td>− ${inr(w.n.reb)}</td></tr>` : ''}${w.n.sur ? `<tr><td colspan="2">${esc(X.sur)}</td><td>${inr(w.n.sur)}</td></tr>` : ''}<tr><td colspan="2">${esc(X.cess)}</td><td>${inr(w.n.cess)}</td></tr><tr><td colspan="2"><b>${esc(X.total)}</b></td><td><b>${inr(w.n.total)}</b></td></tr></table></div>
 <h2>${esc(X.glH)}</h2><ul>${X.gl(w).filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-<h2>${esc(X.beH)}</h2><p>${esc(X.be(w.be ? inr(w.be) : null))}</p>
+<h2>${esc(X.beH)}</h2><p>${esc(X.be(w.be ? inr(w.be) : null))} <a href="${P(L, '/income-tax/new-vs-old-regime/')}">${L.code === 'hi' ? 'पूरी तुलना और उदाहरण →' : 'Full comparison and examples →'}</a></p>
 ${w.n.total && w.nps < w.n.total ? `<h2>${esc(X.npsH)}</h2><p>${esc(X.nps(w))}</p>` : ''}
 <h2>${esc(X.inH)}</h2><p>${esc(X.inP(inr(w.inHand)))} <a href="${P(L, '/calculator/salary/')}">${esc(X.inLink)}</a></p>
 <p><a class="btn btn-primary" href="${P(L, '/calculator/income-tax/')}">${esc(X.calc)}</a></p>

@@ -48,6 +48,7 @@ import { rules as allRules, KHEL_UI } from './src/khel.mjs';
 import { LIST_YEAR, DATES, noteText, nextFestivalDate, festivalsInYear, datesRunningOut, fmt, weekday, DATE_TEXT, DATE_FIXED } from './src/festival-dates.mjs';
 import { buildWeather, WT } from './src/weather.mjs';
 import { buildTaxPages, SALARIES } from './src/tax-pages.mjs';
+import { buildRegimeGuide, REGIME_PATH, REGIME_LINK } from './src/tax-regime-guide.mjs';
 import { buildMoneyPages } from './src/money-pages.mjs';
 import { buildRamzan } from './src/ramzan.mjs';
 import { buildNamaz } from './src/namaz.mjs';
@@ -864,6 +865,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
   buildDesiNaap(L, { page, write, P, esc, T, breadcrumbLd });
   buildRto(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildTaxPages(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
+  buildRegimeGuide(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildMoneyPages(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildRamzan(L, { page, write, P, esc, T, breadcrumbLd, LANGS, worldHub: WORLD_NAMAZ_LIVE ? worldHubHtml(L, 'ramzan', P, esc) : '' });
   buildNamaz(L, { page, write, P, esc, T, breadcrumbLd, LANGS, worldHub: WORLD_NAMAZ_LIVE ? worldHubHtml(L, 'namaz', P, esc) : '' });
@@ -1688,7 +1690,7 @@ ${c.fields.map((f) => field(c, f)).join('\n')}
 <button class="btn btn-primary" type="submit">${esc(x.btn)}</button>
 <div class="calc-result" hidden></div>
 </form>
-${c.slug === 'income-tax' && (L.code === 'hi' || L.code === 'en') ? `<p class="chips">${SALARIES.filter((v) => [5e5, 8e5, 10e5, 12e5, 12.75e5, 15e5, 18e5, 20e5, 25e5, 30e5, 50e5].includes(v)).map((v) => `<a class="tag" href="${P(L, `/income-tax/${String(v / 1e5).replace('.', '-')}-lakh-salary/`)}">₹${+(v / 1e5).toFixed(2)} ${L.code === 'hi' ? 'लाख सैलरी पर टैक्स' : 'lakh salary tax'}</a>`).join(' ')} <a class="tag" href="${P(L, '/income-tax/')}">${L.code === 'hi' ? 'सभी सैलरी →' : 'All salaries →'}</a></p>` : ''}
+${c.slug === 'income-tax' && (L.code === 'hi' || L.code === 'en') ? `<p class="chips">${SALARIES.filter((v) => [5e5, 8e5, 10e5, 12e5, 12.75e5, 15e5, 18e5, 20e5, 25e5, 30e5, 50e5].includes(v)).map((v) => `<a class="tag" href="${P(L, `/income-tax/${String(v / 1e5).replace('.', '-')}-lakh-salary/`)}">₹${+(v / 1e5).toFixed(2)} ${L.code === 'hi' ? 'लाख सैलरी पर टैक्स' : 'lakh salary tax'}</a>`).join(' ')} <a class="tag" href="${P(L, '/income-tax/')}">${L.code === 'hi' ? 'सभी सैलरी →' : 'All salaries →'}</a> <a class="tag" href="${P(L, REGIME_PATH)}">${REGIME_LINK[L.code]}</a></p>` : ''}
 <h2>${esc(x.introH)}</h2>
 ${paragraphs(x.intro)}
 <div class="ad no-print" aria-hidden="true"></div>
