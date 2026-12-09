@@ -22,6 +22,15 @@ const apps = [
     descEn: 'Pick a festival, add names, make a greeting card and share it on WhatsApp or download it.',
   },
   {
+    slug: 'nanhe-taare',
+    name: 'Nanhe Taare — नन्हे तारे',
+    url: 'https://nanhe-taare.nextgrade.in/',
+    emoji: '⭐',
+    tag: 'Kids app',
+    desc: '2 से 7 साल के बच्चों के लिए: हिंदी अ आ, ABC, 123, रंग, जानवर, कहानियाँ, गाने और छोटे खेल — हर बटन बोलता है। विज्ञापन नहीं, Install होता है, ऑफ़लाइन चलता है।',
+    descEn: 'For children aged 2 to 7: Hindi अ आ, ABC, 123, colours, animals, stories, songs and small games — every button speaks. No ads, installs and works offline.',
+  },
+  {
     slug: 'desi-games',
     name: 'Desi Games — देसी गेम्स',
     url: 'https://desi-games.nextgrade.in/',
