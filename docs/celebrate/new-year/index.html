@@ -86,7 +86,9 @@
 .ngc .app-btn .app-ico{ width: 28px; height: 28px; display: block; border-radius: 9px; }
 .ngc .app-btn:hover .app-ico{ transform: scale(1.08); }
 .ngc .apps-menu{ position: relative; }
+.ngc .app-new{ position: absolute; top: -5px; right: -7px; background: #e03131; color: #fff; font: 800 8.5px/1 Inter, system-ui, sans-serif; letter-spacing: .03em; padding: 2.5px 4px; border-radius: 6px; border: 1.5px solid var(--bg); pointer-events: none; animation: app-pop 2.4s ease-in-out infinite; }
 @keyframes app-pop { 0%, 80%, 100% { transform: scale(1); } 88% { transform: scale(1.18); } }
+@media (prefers-reduced-motion: reduce){.ngc .app-new{ animation: none; }}
 .ngc .apps-menu summary{ list-style: none; cursor: pointer; }
 .ngc .apps-menu summary::-webkit-details-marker{ display: none; }
 .ngc .apps-menu[open] summary::after{ border-color: rgba(232, 89, 12, .45); }
@@ -181,7 +183,7 @@
   <select class="langsel" id="lang" aria-label="Language / भाषा / ভাষা"><option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option></select>
 </header>
 <div class="show">
-  <canvas id="sky" aria-hidden="true" width="728" height="341"></canvas>
+  <canvas id="sky" aria-hidden="true" width="709" height="322"></canvas>
   <div class="message hidden" id="message" aria-live="polite">
     <div class="top-line" lang="en">✨ 2027 ✨</div>
     <h1 id="title">नया साल मुबारक</h1>

@@ -263,6 +263,13 @@ const BREL_UI = {
   hinglish: { wishesH: (n) => `${n} ke liye Birthday Wishes (Hindi + English)`, wishesNav: 'Wishes', wishesP: 'Har message Hindi aur English dono mein — "Dono copy karein" dabayein aur WhatsApp par bhejein. Naam jodna na bhoolein.', statusH: 'Status ke liye chhoti lines', shayariH: 'Birthday shayari', tipsH: 'Apna message likhne ke tips', cta: 'Naam aur photo ke saath birthday card banayein', otherH: 'Doosre rishton ke liye birthday wishes', allLink: 'Saari birthday wishes', allH: 'Har rishte ke liye alag page (25+ wishes)', more: (n) => `${n} ke liye 25+ aur wishes →` },
   bn: { wishesH: (n) => `${n}-র জন্মদিনের শুভেচ্ছা (হিন্দি + English)`, wishesNav: 'শুভেচ্ছা', wishesP: 'প্রতিটি বার্তা হিন্দি আর English দুটোতেই — "দুটোই কপি করুন" টিপে WhatsApp-এ পাঠান। নাম যোগ করতে ভুলবেন না।', statusH: 'স্ট্যাটাসের জন্য ছোট লাইন', shayariH: 'জন্মদিনের শায়েরি', tipsH: 'নিজের বার্তা লেখার টিপস', cta: 'নাম আর ছবি দিয়ে জন্মদিনের কার্ড বানান', otherH: 'অন্য সম্পর্কের জন্য জন্মদিনের শুভেচ্ছা', allLink: 'সব জন্মদিনের শুভেচ্ছা', allH: 'প্রতিটি সম্পর্কের আলাদা পাতা (২৫+ শুভেচ্ছা)', more: (n) => `${n}-র জন্য আরও ২৫+ শুভেচ্ছা →` },
 };
+// Next steps after copying a wish (9 Dec 2026, GA: ~1.7 views per visitor) — all targets exist in 4 languages
+const BREL_NEXT = {
+  hi: ['जन्मदिन के लिए और', [['/naam-wali-image/birthday/', '🖼️ नाम वाली बर्थडे इमेज'], ['/calculator/age/', '🎂 उम्र कैलकुलेटर — कितने साल, महीने, दिन'], ['/kitne-din-baaki/', '⏳ जन्मदिन में कितने दिन बाक़ी']]],
+  en: ['More for the birthday', [['/naam-wali-image/birthday/', '🖼️ Birthday image with a name'], ['/calculator/age/', '🎂 Age calculator — years, months, days'], ['/kitne-din-baaki/', '⏳ Days left until the birthday']]],
+  hinglish: ['Birthday ke liye aur', [['/naam-wali-image/birthday/', '🖼️ Naam wali birthday image'], ['/calculator/age/', '🎂 Age calculator — kitne saal, mahine, din'], ['/kitne-din-baaki/', '⏳ Birthday mein kitne din baaki']]],
+  bn: ['জন্মদিনের জন্য আরও', [['/naam-wali-image/birthday/', '🖼️ নাম লেখা জন্মদিনের ছবি'], ['/calculator/age/', '🎂 বয়স ক্যালকুলেটর — বছর, মাস, দিন'], ['/kitne-din-baaki/', '⏳ জন্মদিনের আর কত দিন বাকি']]],
+};
 const pairsBlock = (L, slug, name) => {
   const G = PAIRS[slug]; if (!G) return '';
   const [h, p, both] = slug === 'birthday' ? [BDAY_UI[L.code].h, BDAY_UI[L.code].p, BDAY_UI[L.code].both] : PAIR_UI[L.code](name, pairCount(slug));
@@ -1069,6 +1076,7 @@ ${shareBox(L, path, h1, r.pairs[0][L.code === 'en' ? 1 : 0])}
 ${faqBlock(faq)}
 <h2>${esc(U.otherH)}</h2>
 <p class="chips">${BDAY_RELS.filter((o) => o.slug !== r.slug).map((o) => `<a class="tag" href="${P(L, `/wishes/birthday/${o.slug}/`)}">${o.emoji} ${esc(o.name[L.code])}</a>`).join(' ')} <a class="tag" href="${P(L, '/wishes/birthday/')}">🎂 ${esc(U.allLink)}</a></p>
+<h2>${esc(BREL_NEXT[L.code][0])}</h2><p class="chips">${BREL_NEXT[L.code][1].map(([u, t]) => `<a class="tag" href="${P(L, u)}">${esc(t)}</a>`).join(' ')}</p>
 </article>`,
     }));
   });
@@ -2216,12 +2224,28 @@ tools.forEach((t) => {
   if (existsSync(join(OUT, 'tools', t.slug))) walk(join(OUT, 'tools', t.slug));
 });
 
+// Static game pages: the same "more games" block on every game (9 Dec 2026, user: "games ka sara pages dekho" — some
+// games had only a small "Play more games" link). Same tag first, then the rest; skipped if a game already has it.
+{
+  const GH = { hi: '🎮 और गेम खेलें', en: '🎮 More games', hinglish: '🎮 Aur games khelein', bn: '🎮 আরও গেম' };
+  const GA = { hi: 'सारे गेम', en: 'All games', hinglish: 'Saare games', bn: 'সব গেম' };
+  games.forEach((g) => {
+    const f = join(OUT, 'games', g.slug, 'index.html');
+    if (!existsSync(f)) return;
+    let html = readFileSync(f, 'utf8');
+    if (html.includes('ng-more-games')) return;
+    const rel = [...games.filter((x) => x !== g && x.tag === g.tag), ...games.filter((x) => x !== g && x.tag !== g.tag)].slice(0, 10);
+    const nav = LANGS.map((L) => `<nav class="ng-more-games" data-ngc="${L.code}"${L.code === 'hi' ? '' : ' hidden'} aria-label="${esc(GH[L.code].replace(/^\S+\s/, ''))}" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">${esc(GH[L.code])}</h2><div style="display:flex;flex-wrap:wrap;gap:8px">${rel.map((x) => `<a href="/games/${x.slug}/?lang=${L.game}" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">${x.emoji} ${esc(lgame(x, L).name)}</a>`).join('')}<a href="${P(L, '/games/')}" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">${esc(GA[L.code])} →</a></div></nav>`).join('');
+    writeFileSync(f, html.replace(/<\/body>(?![\s\S]*<\/body>)/, `${nav}\n</body>`));
+  });
+}
+
 // Same site header + footer on the app-style pages (tools, games, celebrate) — user 25 Nov: "sab me same header".
 // The exact header/footer markup of the site pages (one copy per language; JS shows the page's language), with the
 // site's header/footer CSS copied and scoped under .ngc so each app keeps its own design. The language menu switches ?lang=.
 {
   const scope = (css) => {
-    const KEEP = /(site-head|\.logo|\.nav\b|nav-group|head-right|lang-menu|menu-btn|site-foot|foot-|\.wrap\b|menu-open|theme-btn|app-btn|apps-menu|app-hisab)/;
+    const KEEP = /(site-head|\.logo|\.nav\b|nav-group|head-right|lang-menu|menu-btn|site-foot|foot-|\.wrap\b|menu-open|theme-btn|app-btn|app-ico|app-new|apps-menu|app-hisab)/;
     const out = [];
     const rule = (sel, body) => {
       if (sel.trim() === ':root') return `.ngc{${body}}`;

@@ -171,7 +171,9 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
 .ngc .app-btn .app-ico{ width: 28px; height: 28px; display: block; border-radius: 9px; }
 .ngc .app-btn:hover .app-ico{ transform: scale(1.08); }
 .ngc .apps-menu{ position: relative; }
+.ngc .app-new{ position: absolute; top: -5px; right: -7px; background: #e03131; color: #fff; font: 800 8.5px/1 Inter, system-ui, sans-serif; letter-spacing: .03em; padding: 2.5px 4px; border-radius: 6px; border: 1.5px solid var(--bg); pointer-events: none; animation: app-pop 2.4s ease-in-out infinite; }
 @keyframes app-pop { 0%, 80%, 100% { transform: scale(1); } 88% { transform: scale(1.18); } }
+@media (prefers-reduced-motion: reduce){.ngc .app-new{ animation: none; }}
 .ngc .apps-menu summary{ list-style: none; cursor: pointer; }
 .ngc .apps-menu summary::-webkit-details-marker{ display: none; }
 .ngc .apps-menu[open] summary::after{ border-color: rgba(232, 89, 12, .45); }
