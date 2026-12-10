@@ -41,7 +41,7 @@ const FIXED = {
   'page:world-namaz': '2026-12-04', // user 4 Dec: "jo bana, usko live karo" (was 2026-12-11); W1 (user 3 Dec: "ok w1 karo"): /namaz-time/ + /ramzan/ for 32 world cities (Gulf, UK, USA, Canada…); next free Friday, ~2 months before Ramzan
   'page:holidays': '2026-12-04', // user 4 Dec: "jo bana, usko live karo" (was 2026-12-08); holiday list for job people (user 2 Dec: "banao pages"); next free Tuesday, peak search Dec–Jan
   // K2: held until Google publishes Year in Search 2026 (early Dec) and the lists in src/year-in-search.mjs are filled — then set the real date
-  'page:year-in-search-2026': '9999-12-31',
+  'page:year-in-search-2026': '2026-12-10', // filled 10 Dec from Google's official list
   // school speeches and essays (about 3–4 weeks before the day)
   'speech:republic-day': '2026-11-24', // 26 Jan — user 24 Nov: live now (teachers and students prepare early)
   'speech:yuva-diwas': '2026-12-04', // user 4 Dec: "jo bana, usko live karo" (was 2026-12-05); 12 Jan National Youth Day (Vivekananda) — school prep starts early

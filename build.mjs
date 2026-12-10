@@ -1897,7 +1897,8 @@ ${related.length ? `<h2 class="no-print">${esc(U.relH)}</h2>\n<ul class="ff-list
 <h1>${esc(Y.h1(YIS_YEAR))}</h1>
 <p class="lead">${esc(Y.lead(YIS_YEAR))}</p>
 ${cats.map((c, i) => `<section class="yis-cat"><h2>${c.emoji} ${esc(Y.cats[c.key])}</h2>
-<ol class="yis-list">${c.items.map((it) => `<li><b>${esc(it.q)}</b><span>${esc(it.note[L.code] || it.note.en)}</span></li>`).join('')}</ol></section>${i === 1 ? '\n<div class="ad no-print" aria-hidden="true"></div>' : ''}`).join('\n')}
+${Y.catIntro && Y.catIntro[c.key] ? `<p>${esc(Y.catIntro[c.key])}</p>` : ''}
+<ol class="yis-list">${c.items.map((it) => `<li><b>${esc(it.q)}</b>${it.note ? `<span>${esc(it.note[L.code] || it.note.en)}</span>` : ''}</li>`).join('')}</ol></section>${i === 1 ? '\n<div class="ad no-print" aria-hidden="true"></div>' : ''}`).join('\n')}
 <h2>${esc(Y.aboutH)}</h2>
 ${Y.about.map((t) => `<p>${esc(t)}</p>`).join('\n')}
 <h2>${esc(Y.readH)}</h2>
