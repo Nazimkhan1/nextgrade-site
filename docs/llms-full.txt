@@ -1,6 +1,6 @@
 # NextGrade — fact sheet
 
-> Plain facts from nextgrade.in pages, refreshed 2026-12-09. Each line names the page with details. Free to quote with a link.
+> Plain facts from nextgrade.in pages, refreshed 2026-12-10. Each line names the page with details. Free to quote with a link.
 
 ## Indian traditional units (1 tola = 180 grains = 11.6638 g)
 
@@ -89,24 +89,24 @@
 
 - Indian system: 1 lakh = 1,00,000 (100 thousand); 10 lakh = 1 million; 1 crore = 1,00,00,000 (10 million); 100 crore = 1 billion — https://nextgrade.in/en/number-in-words/
 
-## Currency in Indian rupees (rates of 2026-12-09, ExchangeRate-API)
+## Currency in Indian rupees (rates of 2026-12-10, ExchangeRate-API)
 
-- 1 USD (US Dollar) = ₹92.67 — https://nextgrade.in/en/currency/usd-to-inr/
-- 1 AED (UAE Dirham) = ₹25.24 — https://nextgrade.in/en/currency/aed-to-inr/
-- 1 SAR (Saudi Riyal) = ₹24.71 — https://nextgrade.in/en/currency/sar-to-inr/
-- 1 QAR (Qatari Riyal) = ₹25.46 — https://nextgrade.in/en/currency/qar-to-inr/
-- 1 KWD (Kuwaiti Dinar) = ₹295.16 — https://nextgrade.in/en/currency/kwd-to-inr/
-- 1 OMR (Omani Rial) = ₹241.02 — https://nextgrade.in/en/currency/omr-to-inr/
-- 1 BHD (Bahraini Dinar) = ₹246.49 — https://nextgrade.in/en/currency/bhd-to-inr/
-- 1 GBP (British Pound) = ₹120.29 — https://nextgrade.in/en/currency/gbp-to-inr/
-- 1 EUR (Euro) = ₹100.46 — https://nextgrade.in/en/currency/eur-to-inr/
-- 1 CAD (Canadian Dollar) = ₹64.90 — https://nextgrade.in/en/currency/cad-to-inr/
-- 1 AUD (Australian Dollar) = ₹60.91 — https://nextgrade.in/en/currency/aud-to-inr/
-- 1 SGD (Singapore Dollar) = ₹71.55 — https://nextgrade.in/en/currency/sgd-to-inr/
-- 1 MYR (Malaysian Ringgit) = ₹22.33 — https://nextgrade.in/en/currency/myr-to-inr/
+- 1 USD (US Dollar) = ₹92.64 — https://nextgrade.in/en/currency/usd-to-inr/
+- 1 AED (UAE Dirham) = ₹25.22 — https://nextgrade.in/en/currency/aed-to-inr/
+- 1 SAR (Saudi Riyal) = ₹24.70 — https://nextgrade.in/en/currency/sar-to-inr/
+- 1 QAR (Qatari Riyal) = ₹25.45 — https://nextgrade.in/en/currency/qar-to-inr/
+- 1 KWD (Kuwaiti Dinar) = ₹294.99 — https://nextgrade.in/en/currency/kwd-to-inr/
+- 1 OMR (Omani Rial) = ₹240.91 — https://nextgrade.in/en/currency/omr-to-inr/
+- 1 BHD (Bahraini Dinar) = ₹246.37 — https://nextgrade.in/en/currency/bhd-to-inr/
+- 1 GBP (British Pound) = ₹120.64 — https://nextgrade.in/en/currency/gbp-to-inr/
+- 1 EUR (Euro) = ₹100.64 — https://nextgrade.in/en/currency/eur-to-inr/
+- 1 CAD (Canadian Dollar) = ₹64.83 — https://nextgrade.in/en/currency/cad-to-inr/
+- 1 AUD (Australian Dollar) = ₹61.08 — https://nextgrade.in/en/currency/aud-to-inr/
+- 1 SGD (Singapore Dollar) = ₹71.58 — https://nextgrade.in/en/currency/sgd-to-inr/
+- 1 MYR (Malaysian Ringgit) = ₹22.38 — https://nextgrade.in/en/currency/myr-to-inr/
 - 1 NPR (Nepalese Rupee) = ₹0.6250 — https://nextgrade.in/en/currency/npr-to-inr/
-- 1 BDT (Bangladeshi Taka) = ₹0.7425 — https://nextgrade.in/en/currency/bdt-to-inr/
-- 1 JPY (Japanese Yen) = ₹0.5758 — https://nextgrade.in/en/currency/jpy-to-inr/
+- 1 BDT (Bangladeshi Taka) = ₹0.7432 — https://nextgrade.in/en/currency/bdt-to-inr/
+- 1 JPY (Japanese Yen) = ₹0.5738 — https://nextgrade.in/en/currency/jpy-to-inr/
 
 ## Time difference from India (IST, UTC+5:30), today
 
