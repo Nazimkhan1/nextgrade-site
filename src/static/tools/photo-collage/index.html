@@ -332,7 +332,7 @@ const applyLang = () => {
   $('tipList').innerHTML = t('tips').map((s) => `<li>${s}</li>`).join('');
   $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
   $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
-  const more = [['/tools/photo-frame/', '🖼️ Photo frame'], ['/tools/image-compress/', '🗜️ Photo KB'], ['/tools/image-resize/', '📐 Resize'], ['/tools/image-crop/', '✂️ Crop'], ['/tools/bg-remover/', '🪄 Background remover'], ['/tools/sticker-maker/', '😀 Sticker maker']];
+  const more = [['/tools/photo-frame/', '🖼️ Photo frame'], ['/tools/image-compress/', '🗜️ Photo KB'], ['/tools/image-resize/', '📐 Resize'], ['/tools/image-crop/', '✂️ Crop'], ['/tools/passport-photo/', '🪪 Passport photo'], ['/tools/sticker-maker/', '😀 Sticker maker']];
   $('more').innerHTML = more.map(([h, n]) => `<a href="${h}?lang=${lang}">${n}</a>`).join('');
   renderSizes();
 };
