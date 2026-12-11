@@ -209,10 +209,8 @@ const ty = (k) => ((TYPES[ctype] || TYPES.aadhaar)[lang] || TYPES[ctype].hi)[k];
 const fill = (v) => (typeof v === 'string' ? v.replace(/\{doc\}/g, ty('name')).replace(/\{pdf\}/g, ty('pdf')).replace(/\{src\}/g, ty('src')) : Array.isArray(v) ? v.map(fill) : v);
 const t = (k) => { const D = I18N[lang] || I18N.hi; if (PAGE_TYPE === 'all' && (k === 'title' || k === 'sub')) return D[k + 'All']; return fill(D[k]); };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-// header spinner while something is being worked on (PDF opening, photo loading, PDF making)
-let busyN = 0;
-const showBusy = (on) => document.querySelectorAll('.ng-busy').forEach((b) => { b.hidden = !on; });
-const busy = async (fn) => { busyN += 1; showBusy(true); try { return await fn(); } finally { busyN -= 1; if (!busyN) showBusy(false); } };
+// header spinner (site header .ng-busy, see build.mjs busyJs): openPdf / makePdf are also called outside event handlers
+const busy = (fn) => (window.ngBusy ? window.ngBusy(fn()) : fn());
 const msg = (txt, kind) => { const m = $('msg'); m.textContent = txt || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); };
 
 const CARD_W = 85.6, CARD_H = 54, AR = CARD_W / CARD_H;   // mm

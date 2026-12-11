@@ -181,7 +181,8 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
   <button class="btn" id="cmpClose" type="button" data-t="close"></button>
 </div>
 
-<script>
+<script>var ngW = (f) => function () { const r = f.apply(this, arguments); return window.ngBusy ? window.ngBusy(r) : r; };
+
 'use strict';
 const PRESETS = [100, 200, 300, 500, 1000];
 // Pages per size (./100kb/ …) for search; the size links point to them.
@@ -383,7 +384,7 @@ const Q_SENSIBLE = 0.4;                   // below this, lower the DPI first whi
 const snap = (d) => LADDER.find((v) => v <= d) || LADDER[LADDER.length - 1];
 const lower = (d) => LADDER.find((v) => v < d);
 
-const openPdf = async (file) => {
+const openPdf = ngW(async (file) => {
   await libs();
   const data = new Uint8Array(await file.arrayBuffer());
   const head = new TextDecoder('latin1').decode(data.subarray(0, 1024));
@@ -400,7 +401,7 @@ const openPdf = async (file) => {
   } catch (err) { doc.destroy(); const e = new Error('pages'); e.code = 'broken'; throw e; }
   if (!dims.length) { doc.destroy(); const e = new Error('empty'); e.code = 'broken'; throw e; }
   return { doc, dims };
-};
+});
 
 // Scanned paper: grey, with the paper pushed to white and the ink darker (much smaller JPEG).
 const toGray = (x, w, h) => {
@@ -412,7 +413,7 @@ const toGray = (x, w, h) => {
   }
   x.putImageData(im, 0, 0);
 };
-const renderPage = async (doc, i, dpi, gray) => {
+const renderPage = ngW(async (doc, i, dpi, gray) => {
   const page = await doc.getPage(i);
   try {
     let sc = dpi / 72; const v1 = page.getViewport({ scale: 1 });
@@ -424,12 +425,12 @@ const renderPage = async (doc, i, dpi, gray) => {
     if (gray) toGray(x, c.width, c.height);
     return c;
   } finally { page.cleanup(); }
-};
+});
 const encode = (c, q) => new Promise((res, rej) => c.toBlob((b) => (b ? b.arrayBuffer().then((a) => res(new Uint8Array(a)), rej) : rej(new Error('encode'))), 'image/jpeg', q));
 
 // One pass at one DPI: every page is drawn once and saved at all qualities still in the race.
 // A quality drops out (and its bytes are freed) as soon as its running total is over the budget.
-const runPass = async (doc, dpi, qs, gray, budget, prog, alive) => {
+const runPass = ngW(async (doc, dpi, qs, gray, budget, prog, alive) => {
   const n = doc.numPages; const low = qs[qs.length - 1];
   const sizes = {}; const bytes = {}; qs.forEach((q) => { sizes[q] = 0; bytes[q] = []; });
   let live = qs.slice();
@@ -448,7 +449,7 @@ const runPass = async (doc, dpi, qs, gray, budget, prog, alive) => {
   }
   qs.forEach((q) => { if (!live.includes(q)) bytes[q] = null; });
   return { dpi, sizes, bytes };
-};
+});
 
 const buildPdf = (pages, dims) => {
   const { jsPDF } = window.jspdf;
@@ -463,7 +464,7 @@ const buildPdf = (pages, dims) => {
 };
 
 // Returns { blob, same, note: ''|'already'|'noGain'|'cantReach'|'lowQ', ok, dpi, q, first (page-1 JPEG) }
-const compressPdf = async (cur, o, onProg, alive) => {
+const compressPdf = ngW(async (cur, o, onProg, alive) => {
   const { doc, file, dims } = cur; const n = doc.numPages; const orig = file.size;
   const maxB = o.kb ? o.kb * 1000 : Infinity; // 1 KB = 1000 bytes here: safe whichever way a form counts
   if (o.kb && orig <= maxB && !o.gray) return { blob: file, same: true, note: 'already', ok: true };
@@ -515,7 +516,7 @@ const compressPdf = async (cur, o, onProg, alive) => {
   const sb = buildPdf(smallest.r.bytes[low], dims);
   if (sb.size >= orig) return { blob: file, same: true, note: o.kb ? 'cantReach' : 'noGain', ok: orig <= maxB };
   return { blob: sb, same: false, note: o.kb && sb.size > maxB ? 'cantReach' : 'lowQ', ok: sb.size <= maxB, dpi: smallest.r.dpi, q: low, first: smallest.r.bytes[low][0] };
-};
+});
 
 // ---------- state
 let cur = null;     // { file, doc, dims, beforeUrl }
@@ -554,7 +555,7 @@ const render = () => {
 const setProg = (p, i, n) => { prog = { p, i, n }; render(); };
 const clearOut = () => { if (out) { if (out.url) URL.revokeObjectURL(out.url); if (out.pvUrl) URL.revokeObjectURL(out.pvUrl); } out = null; };
 
-const runCompress = async () => {
+const runCompress = ngW(async () => {
   if (!cur || !cur.doc) return;
   const token = ++runToken; const alive = () => token === runToken;
   clearOut(); busy = true; prog = null; errCode = ''; render();
@@ -570,9 +571,9 @@ const runCompress = async () => {
     console.warn('compress failed', e); errCode = e.code || 'fail';
   }
   busy = false; render();
-};
+});
 
-const loadFile = async (file) => {
+const loadFile = ngW(async (file) => {
   if (!file) return;
   runToken += 1; clearOut();
   if (cur && cur.doc) cur.doc.destroy();
@@ -588,7 +589,7 @@ const loadFile = async (file) => {
     cur = null; busy = false; errCode = e.code || 'fail'; render(); return;
   }
   await runCompress();
-};
+});
 
 const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
 const shareOut = async () => {
@@ -599,13 +600,13 @@ const shareOut = async () => {
 };
 
 // ---------- before / after (page 1)
-const openCmp = async () => {
+const openCmp = ngW(async () => {
   if (!out || out.same) return;
   if (!cur.beforeUrl) { const c = await renderPage(cur.doc, 1, 110, false); cur.beforeUrl = URL.createObjectURL(new Blob([await encode(c, 0.92)], { type: 'image/jpeg' })); free(c); }
   $('cmpA').src = cur.beforeUrl; $('cmpB').src = out.pvUrl;
   $('cmpCap').textContent = t('cmpCap')(fmtSize(cur.file.size), fmtSize(out.blob.size));
   $('cmpR').value = '50'; setCmp(50); $('modal').classList.remove('hidden');
-};
+});
 const setCmp = (p) => { $('cmpB').style.clipPath = `inset(0 0 0 ${p}%)`; $('cmpLine').style.left = `${p}%`; };
 const closeCmp = () => { $('modal').classList.add('hidden'); };
 
@@ -710,8 +711,8 @@ if (params.has('selftest')) (async () => {
     }
     return new File([d.output('arraybuffer')], `sample-${pages}.pdf`, { type: 'application/pdf' });
   };
-  const countPages = async (blob) => { const d = await window.pdfjsLib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()), isEvalSupported: false, verbosity: 0 }).promise; const n = d.numPages; await d.destroy(); return n; };
-  const runCase = async (name, file, kb, gray, expect) => {
+  const countPages = ngW(async (blob) => { const d = await window.pdfjsLib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()), isEvalSupported: false, verbosity: 0 }).promise; const n = d.numPages; await d.destroy(); return n; });
+  const runCase = ngW(async (name, file, kb, gray, expect) => {
     targetKb = kb; applyChips(); $('gray').checked = gray;
     const t0 = performance.now(); await loadFile(file); const ms = Math.round(performance.now() - t0);
     if (expect === 'error') { check(name, !!errCode, { err: errCode, inKB: +(file.size / 1024).toFixed(1) }); return; }
@@ -725,7 +726,7 @@ if (params.has('selftest')) (async () => {
     if (expect === 'already') good = good && out.same && out.note === 'already';
     if (expect === 'any') good = good && out.ok;
     check(name, good && !$('results').classList.contains('hidden'), info);
-  };
+  });
   try {
     await libs();
     if (params.get('src')) {

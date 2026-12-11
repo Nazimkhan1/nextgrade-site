@@ -175,7 +175,8 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
   <button class="btn" id="cmpClose" type="button" data-t="close"></button>
 </div>
 
-<script>
+<script>var ngW = (f) => function () { const r = f.apply(this, arguments); return window.ngBusy ? window.ngBusy(r) : r; };
+
 'use strict';
 const PRESETS = [20, 50, 100, 200, 500];
 // Pages per size (./20kb/ …) for search; the size table links to them.
@@ -323,11 +324,11 @@ const webpOk = (() => { try { return mk(2, 2).toDataURL('image/webp').startsWith
 if (!webpOk) { $('webpOpt').classList.add('hidden'); fmt = 'jpeg'; }
 
 // ---------- decode (EXIF rotation applied by the browser)
-const decode = async (file) => {
+const decode = ngW(async (file) => {
   if (window.createImageBitmap) { try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { /* fall back */ } }
   const url = URL.createObjectURL(file);
   try { const img = new Image(); img.src = url; await img.decode(); return img; } finally { URL.revokeObjectURL(url); }
-};
+});
 const dims = (s) => [s.naturalWidth || s.width, s.naturalHeight || s.height];
 
 // Halve step by step before the last draw: a big jump down in one draw looks jagged.
@@ -345,14 +346,14 @@ const drawScaled = (src, w, h, bg) => {
 const encode = (c, type, q) => new Promise((r) => c.toBlob(r, type, q));
 
 // JPEG comment (COM) segments after the start marker, to reach a minimum file size. The picture is unchanged.
-const padJpeg = async (blob, target) => {
+const padJpeg = ngW(async (blob, target) => {
   const buf = new Uint8Array(await blob.arrayBuffer());
   let need = target - buf.length; if (need <= 0) return blob;
   const parts = [buf.slice(0, 2)];
   while (need > 0) { const n = Math.min(65533, Math.max(1, need - 4)); const seg = new Uint8Array(n + 4); seg[0] = 0xff; seg[1] = 0xfe; seg[2] = ((n + 2) >> 8) & 0xff; seg[3] = (n + 2) & 0xff; seg.fill(0x20, 4); parts.push(seg); need -= n + 4; }
   parts.push(buf.slice(2));
   return new Blob(parts, { type: 'image/jpeg' });
-};
+});
 
 const Q_HI = 0.92;      // best quality tried
 const Q_MID = 0.7;      // when the px must shrink, keep at least this quality
@@ -361,11 +362,11 @@ const Q_MIN = 0.05;     // last resort when the px must stay
 const MAX_AREA = 16e6;  // iPhone canvas limit is about 16.7 MP
 
 // Returns { blob, w, h, w0, h0, note: ''|'already'|'shrunk'|'capped'|'tooBig'|'padded', ok }
-const compress = async (file, o) => {
+const compress = ngW(async (file, o) => {
   const src = await decode(file);
   try { return await compressSrc(src, file, o); } finally { if (src.close) src.close(); }
-};
-const compressSrc = async (src, file, o) => {
+});
+const compressSrc = ngW(async (src, file, o) => {
   const [w0, h0] = dims(src);
   const type = o.fmt === 'webp' ? 'image/webp' : 'image/jpeg';
   const maxB = o.kb * 1024; const target = maxB - 200; const minB = Math.min(o.minKb * 1024, target);
@@ -408,12 +409,12 @@ const compressSrc = async (src, file, o) => {
   }
   if (minB && type === 'image/jpeg' && best.size < minB) { best = await padJpeg(best, Math.min(minB + 300, maxB - 100)); note = 'padded'; }
   return { blob: best, w: r.w, h: r.h, w0, h0, note, ok: best.size <= maxB };
-};
+});
 
 // ---------- ZIP (stored, no compression: photos are already compressed)
 const CRC = (() => { const tb = new Uint32Array(256); for (let n = 0; n < 256; n += 1) { let c = n; for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; tb[n] = c >>> 0; } return tb; })();
 const crc32 = (u) => { let c = 0xffffffff; for (let i = 0; i < u.length; i += 1) c = CRC[(c ^ u[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
-const makeZip = async (files) => {
+const makeZip = ngW(async (files) => {
   const enc = new TextEncoder(); const parts = []; const central = []; let off = 0;
   const d = new Date(); const dosT = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1); const dosD = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
   for (const f of files) {
@@ -432,7 +433,7 @@ const makeZip = async (files) => {
   const end = new DataView(new ArrayBuffer(22));
   end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, size, true); end.setUint32(16, off, true);
   return new Blob([...parts, ...central, end.buffer], { type: 'application/zip' });
-};
+});
 
 // ---------- items
 let items = []; // { id, file, name, out, url, err, busy }
@@ -469,7 +470,7 @@ const renderTotal = () => {
 };
 const renderAll = () => { items.forEach(renderItem); renderTotal(); };
 
-const processItem = async (it, token) => {
+const processItem = ngW(async (it, token) => {
   it.busy = true; it.err = false; renderItem(it);
   try {
     const out = await compress(it.file, opts());
@@ -478,7 +479,7 @@ const processItem = async (it, token) => {
     it.out = out; it.url = URL.createObjectURL(out.blob);
   } catch (e) { if (token !== runToken) return; it.err = true; it.out = null; }
   it.busy = false; renderItem(it); renderTotal();
-};
+});
 // One photo at a time keeps the phone's memory low.
 let queue = Promise.resolve();
 const run = (list) => { const token = runToken; list.forEach((it) => { it.busy = true; renderItem(it); }); renderTotal(); list.forEach((it) => { queue = queue.then(() => (token === runToken && items.includes(it) ? processItem(it, token) : null)); }); return queue; };

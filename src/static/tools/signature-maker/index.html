@@ -175,7 +175,8 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
   <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/contact/">Contact</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy Policy</a> · <a href="https://nextgrade.in/terms/">Terms</a></footer>
 </div>
 
-<script>
+<script>var ngW = (f) => function () { const r = f.apply(this, arguments); return window.ngBusy ? window.ngBusy(r) : r; };
+
 'use strict';
 const T = {
   hinglish: {
@@ -447,12 +448,12 @@ const photoCanvas = () => {
   x.translate(c.width / 2, c.height / 2); x.rotate((photoRot * Math.PI) / 180); x.drawImage(photo, -w / 2, -h / 2); return c;
 };
 const fromPhoto = () => (photo ? cleanInk(photoCanvas(), Number($('inkLvl').value) / 100, rgb()) : null);
-const decode = async (file) => {
+const decode = ngW(async (file) => {
   if (window.createImageBitmap) { try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { /* fall back */ } }
   const url = URL.createObjectURL(file);
   try { const img = new Image(); img.src = url; await img.decode(); return img; } finally { URL.revokeObjectURL(url); }
-};
-const loadPhoto = async (file) => {
+});
+const loadPhoto = ngW(async (file) => {
   if (!file) return;
   let img; try { img = await decode(file); } catch (e) { toast(t('failed')); return; }
   const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, s = Math.min(1, 1600 / Math.max(w, h));
@@ -460,12 +461,12 @@ const loadPhoto = async (file) => {
   if (img.close) img.close();
   photo = c; photoRot = 0; $('photoOpts').classList.remove('hidden'); $('drop').classList.add('hidden');
   await update();
-};
+});
 
 // ---------- typed name in a handwriting font
-const fontsReady = async (fam) => { try { await document.fonts.load(`80px "${fam}"`, 'Abc'); } catch (e) { /* use what is there */ } };
+const fontsReady = ngW(async (fam) => { try { await document.fonts.load(`80px "${fam}"`, 'Abc'); } catch (e) { /* use what is there */ } });
 const typedName = () => ($('nameIn').value || '').replace(/[^\x20-\x7e -ÿ]/g, '').trim();
-const fromType = async () => {
+const fromType = ngW(async () => {
   const name = typedName(); if (!name) return null;
   const F = FONTS[fontIdx]; await fontsReady(F.fam);
   const fs = Math.round(150 * F.size), font = `${F.fam === 'Dancing Script' ? 600 : 400} ${fs}px "${F.fam}", cursive`;
@@ -473,10 +474,10 @@ const fromType = async () => {
   const c = mk(m.measureText(name).width + fs * 1.2, fs * 2), x = c.getContext('2d');
   x.font = font; x.fillStyle = css(rgb()); x.textBaseline = 'alphabetic'; x.fillText(name, fs * 0.6, fs * 1.35);
   return trimAlpha(c);
-};
+});
 
 // ---------- output
-const getSig = async () => (mode === 'draw' ? fromDraw() : mode === 'photo' ? fromPhoto() : fromType());
+const getSig = ngW(async () => (mode === 'draw' ? fromDraw() : mode === 'photo' ? fromPhoto() : fromType()));
 const exactSize = () => {
   if (!$('exact').checked) return null;
   const w = Math.round(Number($('wIn').value)), h = Math.round(Number($('hIn').value));
@@ -498,7 +499,7 @@ const place = (sig, w, h, bg, fill) => {
 };
 const encode = (c, type, q) => new Promise((r) => c.toBlob(r, type, q));
 const MAX_SIDE = 1000;
-const build = async () => {
+const build = ngW(async () => {
   const sig = await getSig(); if (!sig) return null;
   const ex = exactSize(); let w, h;
   if (ex) [w, h] = ex; else { const s = Math.min(1, MAX_SIDE / Math.max(sig.width, sig.height)); w = Math.max(1, Math.round(sig.width * s)); h = Math.max(1, Math.round(sig.height * s)); }
@@ -519,10 +520,10 @@ const build = async () => {
   }
   if (maxKb && jpg.size > maxKb * 1024) ok = false;
   return { png, jpg, w, h, jw, jh, ok, maxKb };
-};
+});
 
 let out = null; let outUrl = ''; let token = 0; let timer = 0;
-const update = async () => {
+const update = ngW(async () => {
   const my = ++token; const r = await build(); if (my !== token) return r;
   out = r; if (outUrl) URL.revokeObjectURL(outUrl); outUrl = '';
   const pv = $('preview');
@@ -534,7 +535,7 @@ const update = async () => {
   $('outInfo').classList.toggle('bad', !!r && !r.ok);
   ['dlPng', 'dlJpg', 'shareBtn'].forEach((id) => { $(id).disabled = !r; });
   return r;
-};
+});
 function later() { clearTimeout(timer); timer = setTimeout(update, 220); }
 const fileBase = () => `signature-${out.w}x${out.h}`;
 const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast(t('saved')); };

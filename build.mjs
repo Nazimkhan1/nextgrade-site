@@ -2320,6 +2320,10 @@ tools.forEach((t) => {
     return [L.code, { head: html.match(/<header class="site-head">[\s\S]*?<\/header>/)[0], foot: html.match(/<footer class="site-foot">[\s\S]*?<\/footer>/)[0] }];
   }));
   const top = LANGS.map((L) => `<div class="ngc ngc-top" data-ngc="${L.code}"${L.code === 'hi' ? '' : ' hidden'}>${parts[L.code].head}</div>`).join('');
+  // Tools: header spinner (user 11 Dec: same on every tool). A tool wraps its work functions with ngW(), which hands their
+  // promise to window.ngBusy(promise): .ng-busy shows until all of them settle, only after 150 ms (no flicker).
+  const busyJs = `<script>(function(){var n=0,t=0;function show(o){document.querySelectorAll('.ng-busy').forEach(function(b){b.hidden=!o;});}
+window.ngBusy=function(p){if(!p||typeof p.then!=='function')return p;n++;if(!t)t=setTimeout(function(){t=0;if(n)show(true);},150);var done=function(){n--;if(!n){if(t){clearTimeout(t);t=0;}show(false);}};p.then(done,done);return p;};})();</script>`;
   const BUSY = { hi: 'काम चल रहा है…', en: 'Working…', hinglish: 'Kaam chal raha hai…', bn: 'কাজ চলছে…' };
   const toolTop = LANGS.map((L) => `<div class="ngc ngc-top" data-ngc="${L.code}"${L.code === 'hi' ? '' : ' hidden'}>${parts[L.code].head.replace('<div class="head-right">', `<div class="head-right"><span class="ng-busy" role="status" aria-label="${BUSY[L.code]}" title="${BUSY[L.code]}" hidden></span>`)}</div>`).join('');
   const bottom = LANGS.map((L) => `<div class="ngc ngc-bottom" data-ngc="${L.code}"${L.code === 'hi' ? '' : ' hidden'}>${parts[L.code].foot}</div>`).join('');
@@ -2417,7 +2421,7 @@ document.addEventListener('click',function(e){document.querySelectorAll('.ngc de
       const ttl = g(/<title>([^<]*)<\/title>/i), dsc = g(/<meta\s+name="description"\s+content="([^"]*)"/i), can = g(/<link\s+rel="canonical"\s+href="([^"]*)"/i) || `${SITE}${url}`;
       if (ttl) html = html.replace('</head>', `<meta property="og:type" content="website">\n<meta property="og:site_name" content="${NAME}">\n<meta property="og:title" content="${ttl}">\n${dsc ? `<meta property="og:description" content="${dsc}">\n` : ''}<meta property="og:url" content="${can}">\n<meta property="og:image" content="https://nextgrade.in/og-image.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n</head>`);
     }
-    html = html.replace('</head>', `${css}${isTool ? toolCss + toolColors(html) : isGame ? toolCss + gameColors(html) : ''}\n</head>`).replace(/<body([^>]*)>/, `<body$1>\n${fix(isTool ? toolTop : top)}`).replace(/<\/body>(?![\s\S]*<\/body>)/, `${fix(bottom)}\n${js}\n</body>`);
+    html = html.replace('</head>', `${css}${isTool ? toolCss + busyJs + toolColors(html) : isGame ? toolCss + gameColors(html) : ''}\n</head>`).replace(/<body([^>]*)>/, `<body$1>\n${fix(isTool ? toolTop : top)}`).replace(/<\/body>(?![\s\S]*<\/body>)/, `${fix(bottom)}\n${js}\n</body>`);
     writeFileSync(f, html);
   });
   ['tools', 'games', 'celebrate'].forEach((d) => { if (existsSync(join(OUT, d))) walk(join(OUT, d), d); });

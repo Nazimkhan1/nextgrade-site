@@ -210,7 +210,8 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
   <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/contact/">Contact</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy Policy</a> · <a href="https://nextgrade.in/terms/">Terms</a></footer>
 </div>
 
-<script>
+<script>var ngW = (f) => function () { const r = f.apply(this, arguments); return window.ngBusy ? window.ngBusy(r) : r; };
+
 'use strict';
 const T = {
   hinglish: {
@@ -409,21 +410,21 @@ const isPdf = (f) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name || ''
 const isImg = (f) => (f.type || '').startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|heic|heif|avif)$/i.test(f.name || '');
 const fail = (code) => { const e = new Error(code); e.code = code; return e; };
 // pdf-lib cannot write a locked PDF correctly, so a locked one is refused with a friendly message.
-const openPdf = async (bytes) => {
+const openPdf = ngW(async (bytes) => {
   try { return await PDFLib.PDFDocument.load(bytes, { updateMetadata: false }); } catch (e) { throw fail(/encrypt/i.test(String(e && e.message)) ? 'locked' : 'bad'); }
-};
+});
 // pdf.js only draws the small page pictures. isEvalSupported:false keeps fonts from running generated code.
 const jsOpen = (bytes) => window.pdfjsLib.getDocument({ data: bytes.slice(0), isEvalSupported: false }).promise;
-const drawPage = async (jsDoc, i, box) => {
+const drawPage = ngW(async (jsDoc, i, box) => {
   const p = await jsDoc.getPage(i + 1);
   const v0 = p.getViewport({ scale: 1 });
   const vp = p.getViewport({ scale: Math.min(3, (box * Math.min(2, window.devicePixelRatio || 1)) / Math.max(v0.width, v0.height)) });
   const c = mk(vp.width, vp.height); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
   await p.render({ canvasContext: x, viewport: vp }).promise; p.cleanup();
   return c;
-};
+});
 const stamp = (doc) => { doc.setProducer('NextGrade Tools'); doc.setCreator('NextGrade Tools'); };
-const saveDoc = async (doc) => new Blob([await doc.save()], { type: 'application/pdf' });
+const saveDoc = ngW(async (doc) => new Blob([await doc.save()], { type: 'application/pdf' }));
 const deg = (a) => ((Math.round(a / 90) * 90) % 360 + 360) % 360;
 
 // ---------- photos as pages (JPG/PNG bytes go in as they are; nothing is re-compressed)
@@ -446,12 +447,12 @@ const jpegOrientation = (b) => {
   }
   return 1;
 };
-const decode = async (file) => {
+const decode = ngW(async (file) => {
   if (window.createImageBitmap) { try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { /* fall back */ } }
   const url = URL.createObjectURL(file);
   try { const img = new Image(); img.src = url; await img.decode(); return img; } finally { URL.revokeObjectURL(url); }
-};
-const embedImage = async (out, file) => {
+});
+const embedImage = ngW(async (out, file) => {
   const b = new Uint8Array(await file.arrayBuffer());
   if (b[0] === 0xff && b[1] === 0xd8) {
     const o = jpegOrientation(b);
@@ -468,7 +469,7 @@ const embedImage = async (out, file) => {
     const jb = await encode(c, 'image/jpeg', 0.92);
     return { img: await out.embedJpg(new Uint8Array(await jb.arrayBuffer())), o: 1 };
   } finally { if (src.close) src.close(); }
-};
+});
 // A4 (595×842 pt, turned to suit the photo, small margin) or a page the photo's shape. EXIF turns 3/6/8 are done in the PDF.
 const addImagePage = (out, img, o, a4) => {
   const side = o === 6 || o === 8; const dw = side ? img.height : img.width; const dh = side ? img.width : img.height;
@@ -485,7 +486,7 @@ const addImagePage = (out, img, o, a4) => {
 // ---------- ZIP (stored, no compression: PDFs are already compressed)
 const CRC = (() => { const tb = new Uint32Array(256); for (let n = 0; n < 256; n += 1) { let c = n; for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; tb[n] = c >>> 0; } return tb; })();
 const crc32 = (u) => { let c = 0xffffffff; for (let i = 0; i < u.length; i += 1) c = CRC[(c ^ u[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
-const makeZip = async (files) => {
+const makeZip = ngW(async (files) => {
   const enc = new TextEncoder(); const parts = []; const central = []; let off = 0;
   const d = new Date(); const dosT = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1); const dosD = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
   for (const f of files) {
@@ -504,7 +505,7 @@ const makeZip = async (files) => {
   const end = new DataView(new ArrayBuffer(22));
   end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, size, true); end.setUint32(16, off, true);
   return new Blob([...parts, ...central, end.buffer], { type: 'application/zip' });
-};
+});
 
 // ---------- result (one per mode)
 const res = { merge: null, split: null }; // { blob, name, ext, pages, files?, kind: 'pdf'|'zip' }
@@ -559,7 +560,7 @@ const renderMerge = () => {
   $('mergeBtn').disabled = !g.length;
 };
 const mergeChanged = () => { if (res.merge) { res.merge = null; renderRes(); } renderMerge(); };
-const addMerge = async (files) => {
+const addMerge = ngW(async (files) => {
   const list = [...files];
   if (!list.length) return;
   try { await libs(); } catch (e) { return; }
@@ -576,11 +577,11 @@ const addMerge = async (files) => {
     } else toast(t('skipped')(f.name || '?'));
   }
   mergeChanged();
-};
+});
 const moveItem = (i, dir) => { const j = i + dir; if (j < 0 || j >= items.length) return; [items[i], items[j]] = [items[j], items[i]]; mergeChanged(); };
 const removeItem = (i) => { const [it] = items.splice(i, 1); if (it && it.url) URL.revokeObjectURL(it.url); mergeChanged(); };
 const clearMerge = () => { items.forEach((it) => it.url && URL.revokeObjectURL(it.url)); items = []; mergeChanged(); };
-const doMerge = async () => {
+const doMerge = ngW(async () => {
   const g = goodItems();
   if (!g.length) return;
   if (g.length < 2 && g[0].kind === 'pdf') { toast(t('needMore')); return; }
@@ -601,7 +602,7 @@ const doMerge = async () => {
     const blob = await saveDoc(out);
     setRes({ kind: 'pdf', blob, pages: out.getPageCount(), name: g.length === 1 ? baseName(g[0].name) : 'merged', ext: 'pdf' });
   } catch (e) { toast(t('failed')); renderMerge(); } finally { busy(btn, false, t('mergeBtn')(goodItems().length)); }
-};
+});
 
 // Drag to reorder (pointer events, so it works with a finger as well as a mouse).
 let drag = null;
@@ -696,7 +697,7 @@ const syncSel = (fromInput) => {
   $('zipBtn').textContent = t('zipBtn');
   document.querySelector(`input[name=act][value=${act}]`).checked = true;
 };
-const loadSplit = async (file) => {
+const loadSplit = ngW(async (file) => {
   if (!file) return;
   if (!isPdf(file)) { toast(t('notPdf')); return; }
   try { await libs(); } catch (e) { return; }
@@ -716,20 +717,20 @@ const loadSplit = async (file) => {
   $('sDrop').classList.add('hidden'); $('sWork').classList.remove('hidden');
   $('sName').textContent = S.name; $('sMeta').textContent = `${t('pagesN')(S.n)} · ${fmtSize(file.size)}`;
   renderGrid();
-};
+});
 // Pages that go into the new file(s). For the ZIP, "keep" with nothing chosen means every page.
 const keptIdx = (forZip) => {
   if (act === 'delete') return allIdx().filter((i) => !S.sel.has(i));
   if (S.sel.size) return selList();
   return forZip || S.rot.some(Boolean) ? allIdx() : [];
 };
-const buildPdf = async (idx) => {
+const buildPdf = ngW(async (idx) => {
   const out = await PDFLib.PDFDocument.create(); stamp(out);
   const pages = await out.copyPages(S.doc, idx);
   pages.forEach((p, k) => { const r = S.rot[idx[k]]; if (r) p.setRotation(PDFLib.degrees(deg(p.getRotation().angle + r))); out.addPage(p); });
   return { blob: await saveDoc(out), pages: out.getPageCount() };
-};
-const doMake = async () => {
+});
+const doMake = ngW(async () => {
   if (!S.doc) return;
   const idx = keptIdx(false);
   if (!idx.length) { toast(act === 'delete' && S.sel.size ? t('allDel') : t('noSel')); return; }
@@ -739,8 +740,8 @@ const doMake = async () => {
     const name = act === 'delete' ? `${b}-edited` : S.sel.size && idx.length < S.n ? `${b}-pages-${toRange(idx).replace(/, /g, '_')}`.slice(0, 60) : `${b}-rotated`;
     setRes({ kind: 'pdf', blob: r.blob, pages: r.pages, name, ext: 'pdf' });
   } catch (e) { toast(t('failed')); } finally { busy(btn, false, act === 'delete' ? t('makeDel') : t('makeKeep')); }
-};
-const doZip = async () => {
+});
+const doZip = ngW(async () => {
   if (!S.doc) return;
   const idx = keptIdx(true);
   if (!idx.length) { toast(t('allDel')); return; }
@@ -751,7 +752,7 @@ const doZip = async () => {
     const zip = await makeZip(files);
     setRes({ kind: 'zip', blob: zip, files, pages: files.length, name: `${b}-pages`, ext: 'zip' });
   } catch (e) { toast(t('failed')); } finally { busy(btn, false, t('zipBtn')); }
-};
+});
 $('grid').addEventListener('click', (e) => {
   const pg = e.target.closest('.pg'); if (!pg) return; const i = Number(pg.dataset.i);
   if (e.target.closest('[data-rot]')) { S.rot[i] = (S.rot[i] + 90) % 360; } else if (S.sel.has(i)) S.sel.delete(i); else S.sel.add(i);
@@ -854,7 +855,7 @@ if (params.has('selftest')) {
     try {
       await libs();
       ok('libraries load from ./lib', !!window.PDFLib && !!window.pdfjsLib, `pdf-lib + pdf.js ${window.pdfjsLib.version}`);
-      const mkPdf = async (tag, n, size) => { const d = await PDFLib.PDFDocument.create(); const f = await d.embedFont(PDFLib.StandardFonts.Helvetica); for (let i = 1; i <= n; i += 1) d.addPage(size).drawText(`${tag}${i}`, { x: 30, y: 60, size: 48, font: f }); return new File([await d.save()], `${tag}.pdf`, { type: 'application/pdf' }); };
+      const mkPdf = ngW(async (tag, n, size) => { const d = await PDFLib.PDFDocument.create(); const f = await d.embedFont(PDFLib.StandardFonts.Helvetica); for (let i = 1; i <= n; i += 1) d.addPage(size).drawText(`${tag}${i}`, { x: 30, y: 60, size: 48, font: f }); return new File([await d.save()], `${tag}.pdf`, { type: 'application/pdf' }); });
       const A = await mkPdf('A', 3, [300, 400]); const B = await mkPdf('B', 2, [400, 300]); const C = await mkPdf('C', 1, [300, 400]);
       const texts = async (blob) => { const d = await jsOpen(new Uint8Array(await blob.arrayBuffer())); const o = []; for (let i = 1; i <= d.numPages; i += 1) { const tc = await (await d.getPage(i)).getTextContent(); o.push(tc.items.map((x) => x.str).join('').trim()); } d.destroy(); return o; };
       const pagesOf = async (blob) => (await PDFLib.PDFDocument.load(new Uint8Array(await blob.arrayBuffer()))).getPageCount();

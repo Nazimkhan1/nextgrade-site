@@ -145,7 +145,8 @@ footer a { color: var(--muted); margin-right: 12px; }
   </footer>
 </div>
 
-<script>
+<script>var ngW = (f) => function () { const r = f.apply(this, arguments); return window.ngBusy ? window.ngBusy(r) : r; };
+
 (() => {
   'use strict';
   const SITE = 'https://nextgrade.in/tools/photo-frame/';
@@ -498,7 +499,7 @@ footer a { color: var(--muted); margin-right: 12px; }
   // ---------- photo: read on the phone only
   const loadImage = (src) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
   let objUrl = null;
-  const setPhoto = async (file) => {
+  const setPhoto = ngW(async (file) => {
     if (!file || !/^image\//.test(file.type)) return;
     if (objUrl) URL.revokeObjectURL(objUrl);
     objUrl = URL.createObjectURL(file); // stays in this tab; nothing is uploaded
@@ -511,7 +512,7 @@ footer a { color: var(--muted); margin-right: 12px; }
       setTimeout(() => $('dragHint').classList.add('hidden'), 3500);
       draw();
     } catch (e) { /* not an image the browser can read */ }
-  };
+  });
   $('pick').addEventListener('click', () => $('file').click());
   $('file').addEventListener('change', (e) => setPhoto(e.target.files && e.target.files[0]));
 

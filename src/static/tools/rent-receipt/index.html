@@ -113,7 +113,8 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px
 </div>
 <script type="application/ld+json" id="faq-ld">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"रेंट रसीद किस काम आती है?","acceptedAnswer":{"@type":"Answer","text":"नौकरी करने वाले किरायेदार HRA (House Rent Allowance) पर टैक्स की छूट लेने के लिए कंपनी को किराया रसीदें देते हैं। कंपनी इन्हीं के आधार पर TDS कम काटती है।"}},{"@type":"Question","name":"मकान मालिक का PAN कब ज़रूरी है?","acceptedAnswer":{"@type":"Answer","text":"जब साल भर का किराया ₹1,00,000 से ज़्यादा हो (यानी लगभग ₹8,334 महीने से ऊपर) — यह आयकर विभाग का नियम है। मकान मालिक के पास PAN न हो तो उनसे लिखित घोषणा लेकर दें।"}},{"@type":"Question","name":"रेवेन्यू स्टाम्प लगाना ज़रूरी है क्या?","acceptedAnswer":{"@type":"Answer","text":"नकद (कैश) में ₹5,000 से ज़्यादा की रसीद पर ₹1 का रेवेन्यू स्टाम्प लगाकर मकान मालिक उस पर साइन करते हैं — यह आम चलन है। UPI, बैंक ट्रांसफ़र या चेक से दिए किराये पर आमतौर पर स्टाम्प नहीं माँगा जाता। अपनी कंपनी के नियम एक बार पूछ लें।"}},{"@type":"Question","name":"नई टैक्स व्यवस्था (new regime) में HRA की छूट मिलती है?","acceptedAnswer":{"@type":"Answer","text":"नहीं। HRA की छूट सिर्फ़ पुरानी टैक्स व्यवस्था (old regime) चुनने पर मिलती है। नई व्यवस्था में रसीद देने की ज़रूरत नहीं पड़ती, फिर भी कई कंपनियाँ रिकॉर्ड के लिए माँगती हैं।"}},{"@type":"Question","name":"माता-पिता को किराया देकर HRA ले सकते हैं?","acceptedAnswer":{"@type":"Answer","text":"हाँ, अगर मकान माता-पिता के नाम है और आप सच में हर महीने किराया देते हैं (बेहतर है बैंक/UPI से)। माता-पिता को यह किराया अपनी आमदनी में दिखाना होता है। पति/पत्नी को किराया देने पर HRA आमतौर पर नहीं माना जाता।"}},{"@type":"Question","name":"क्या मेरी जानकारी कहीं जाती है?","acceptedAnswer":{"@type":"Answer","text":"नहीं। रसीद आपके फ़ोन/कंप्यूटर के ब्राउज़र में ही बनती है। भरी हुई जानकारी सिर्फ़ इसी डिवाइस में रहती है ताकि अगली बार दोबारा न भरनी पड़े — \"सब मिटाएँ\" से हटा सकते हैं।"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rent Receipt Maker — NextGrade","url":"https://nextgrade.in/tools/rent-receipt/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
-<script>
+<script>var ngW = (f) => function () { const r = f.apply(this, arguments); return window.ngBusy ? window.ngBusy(r) : r; };
+
 const I18N = {
   hi: { brandSub: 'फ़्री टूल्स', title: '🧾 रेंट रसीद मेकर — किराया रसीद PDF (HRA के लिए)', sub: 'किरायेदार, मकान मालिक, किराया और महीने भरें — पूरे साल की किराया रसीदें एक PDF में तैयार, एक पेज पर 3 रसीद। मकान मालिक का PAN, रेवेन्यू स्टाम्प की जगह और साइन भी।', trust: '🔒 सब कुछ आपके फ़ोन में — कुछ भी अपलोड नहीं होता',
     s1: '1. कौन किसको किराया दे रहा है', tenant: 'किरायेदार का नाम (आपका नाम)', landlord: 'मकान मालिक का नाम', pan: 'मकान मालिक का PAN (अगर हो)', addr: 'किराये के मकान का पूरा पता',
@@ -320,6 +321,7 @@ async function makePdf() {
   }
   return new Blob([await pdf.save()], { type: 'application/pdf' });
 }
+makePdf = ngW(makePdf);
 const fileName = () => { const v = readForm(); return `rent-receipt-${(v.tenant || 'tenant').replace(/[^\wऀ-ॿ]+/g, '-').toLowerCase()}-${v.from}-to-${v.to}.pdf`; };
 $('dlPdf').addEventListener('click', async () => {
   if (!receipts.length) { $('msg').textContent = t('needAll'); return; }

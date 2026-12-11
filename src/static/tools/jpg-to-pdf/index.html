@@ -195,7 +195,8 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
   <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/contact/">Contact</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy Policy</a> · <a href="https://nextgrade.in/terms/">Terms</a></footer>
 </div>
 
-<script>
+<script>var ngW = (f) => function () { const r = f.apply(this, arguments); return window.ngBusy ? window.ngBusy(r) : r; };
+
 'use strict';
 // Sub-pages (./photo-to-pdf/ …) for search; the links section points to them.
 const SUBPAGES = ['photo-to-pdf', 'pdf-under-100kb', 'pdf-under-200kb'];
@@ -382,11 +383,11 @@ const opts = () => ({ ...opt, margin: Number(opt.margin), gray: $('gray').checke
 // ---------- photos: decoded once, EXIF direction applied, scaled down, kept as a JPEG blob (low memory)
 const MAX_SIDE = 2000;  // ~240 dpi on A4: sharp text, safe for phone memory
 const BASE_Q = 0.92;
-const decode = async (file) => {
+const decode = ngW(async (file) => {
   if (window.createImageBitmap) { try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { /* fall back */ } }
   const url = URL.createObjectURL(file);
   try { const img = new Image(); img.src = url; await img.decode(); return img; } finally { URL.revokeObjectURL(url); }
-};
+});
 const dims = (s) => [s.naturalWidth || s.width, s.naturalHeight || s.height];
 // Halve step by step before the last draw: a big jump down in one draw looks jagged.
 const drawScaled = (src, w, h) => {
@@ -404,7 +405,7 @@ const drawScaled = (src, w, h) => {
 };
 const encode = (c, type, q) => new Promise((r) => c.toBlob(r, type, q));
 
-const loadPhoto = async (file) => {
+const loadPhoto = ngW(async (file) => {
   const src = await decode(file);
   try {
     const [w0, h0] = dims(src);
@@ -418,7 +419,7 @@ const loadPhoto = async (file) => {
     c.width = c.height = 0; tc.width = tc.height = 0;
     return r;
   } finally { if (src.close) src.close(); }
-};
+});
 
 // ---------- page layout (PDF points: 72 per inch)
 const SIZES = { a4: [595.28, 841.89], letter: [612, 792] };
@@ -434,7 +435,7 @@ const layout = (iw, ih, o) => {
 };
 
 // One photo → canvas ready for the PDF: rotated, cropped for "fill", scaled by s, grey if asked.
-const prep = async (it, s, o) => {
+const prep = ngW(async (it, s, o) => {
   const bmp = await decode(it.base);
   try {
     const [rw, rh] = rotDims(it);
@@ -464,7 +465,7 @@ const prep = async (it, s, o) => {
     }
     return { c, L };
   } finally { if (bmp.close) bmp.close(); }
-};
+});
 
 // ---------- jsPDF, loaded only when the first PDF is made (also cached for offline by sw.js)
 let libP = null;
@@ -477,7 +478,7 @@ const loadLib = () => {
 };
 
 // Every page picture as a JPEG at quality q and scale s → { pages: [{ bytes, blob, L, iw, ih }], sum, q, s }
-const encodeAll = async (list, o, q, s, cache) => {
+const encodeAll = ngW(async (list, o, q, s, cache) => {
   const pages = []; let sum = 0;
   for (const it of list) {
     let pc = cache && cache.get(it.id);
@@ -490,7 +491,7 @@ const encodeAll = async (list, o, q, s, cache) => {
     await tick();
   }
   return { pages, sum, q, s };
-};
+});
 // JPEGs → PDF (the pictures go in as they are, so the PDF is their sum plus a small fixed overhead)
 // → { blob, pages, first, q, s } (first: page 1 picture + layout for the preview)
 const pdfFrom = (enc) => {
@@ -518,7 +519,7 @@ const CACHE_AREA = 24e6; // keep prepared pictures between tries when they fit i
 
 // Best PDF within the limit: highest quality first, then smaller px only if needed. → { blob, pages, first, q, s, ok, note }
 // The search measures the JPEGs (fast); the PDF itself is built once at the end and checked.
-const buildPdf = async (o, progress) => {
+const buildPdf = ngW(async (o, progress) => {
   await loadLib();
   const list = items.filter((it) => it.base && !it.err);
   const area = list.reduce((a, it) => a + it.w * it.h, 0);
@@ -534,11 +535,11 @@ const buildPdf = async (o, progress) => {
     const r0 = pdfFrom(e0); overhead = r0.blob.size - e0.sum;
     if (!limit || r0.blob.size <= limit) return { ...r0, ok: true, note: '' };
     // real PDF for the chosen JPEGs; if it is somehow still over, step the quality down a little
-    const finish = async (e, note) => {
+    const finish = ngW(async (e, note) => {
       let r = pdfFrom(e);
       for (let i = 0; i < 4 && r.blob.size > limit && e.q > 0.15; i += 1) { e = await at(e.q - 0.05, e.s); r = pdfFrom(e); }
       return { ...r, ok: r.blob.size <= limit, note: r.blob.size <= limit ? note : 'nTooBig' };
-    };
+    });
     // 1) same px, lower quality
     let e = await at(Q_FLOOR, 1);
     if (e.size <= limit) {
@@ -568,7 +569,7 @@ const buildPdf = async (o, progress) => {
     for (let i = 0; i < 3; i += 1) { const q = (lo + hi) / 2; const t2 = await at(q, okS); if (t2.size <= limit) { best = t2; lo = q; } else hi = q; }
     return finish(best, 'nShrunk');
   } finally { if (cache) cache.forEach((pc) => { pc.c.width = pc.c.height = 0; }); }
-};
+});
 
 // ---------- items
 let items = []; // { id, file, name, base, w, h, w0, h0, thumbUrl, rot, err, busy }
@@ -612,7 +613,7 @@ const move = (it, to) => { const from = items.indexOf(it); if (from < 0 || to < 
 // ---------- make the PDF
 let building = false; let lastError = null; let stepHook = null; // self test only
 const pdfName = () => (($('fname').value || '').trim().replace(/\.pdf$/i, '').replace(/[^\p{L}\p{N}_\- ]+/gu, '').replace(/\s+/g, '-').slice(0, 60) || 'photos') + '.pdf';
-const make = async () => {
+const make = ngW(async () => {
   if (building) return null;
   if (!items.some((it) => it.base)) { toast(items.some((it) => !it.base && !it.err) ? t('stillLoading') : t('needPhoto')); return null; }
   if (items.some((it) => !it.base && !it.err)) { toast(t('stillLoading')); await loadQueue; }
@@ -629,13 +630,13 @@ const make = async () => {
     toast(e && e.message === 'lib' ? t('libFail') : t('pdfFail'));
     return null;
   } finally { building = false; btn.disabled = false; btn.textContent = t('makeBtn'); }
-};
+});
 const resultNote = () => {
   if (!result) return '';
   if (result.note) return t(result.note)(result.kb);
   return result.kb ? t('nUnder')(result.kb) : '';
 };
-const showResult = async () => {
+const showResult = ngW(async () => {
   if (!result) return;
   $('out').classList.remove('hidden'); $('stale').classList.add('hidden');
   $('outInfo').textContent = t('outInfo')(result.pages, fmtSize(result.blob.size)); $('outInfo').className = `big${result.ok ? '' : ' bad'}`;
@@ -647,7 +648,7 @@ const showResult = async () => {
   try { const b = await decode(f.blob); x.drawImage(b, f.x * k, f.y * k, f.w * k, f.h * k); if (b.close) b.close(); } catch (e) { /* preview only */ }
   if (!result.ok) return;
   $('out').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-};
+});
 
 const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
 const sharePdf = async () => {

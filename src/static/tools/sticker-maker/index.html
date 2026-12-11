@@ -216,7 +216,8 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
   <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/contact/">Contact</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy Policy</a> · <a href="https://nextgrade.in/terms/">Terms</a></footer>
 </div>
 
-<script>
+<script>var ngW = (f) => function () { const r = f.apply(this, arguments); return window.ngBusy ? window.ngBusy(r) : r; };
+
 'use strict';
 // Sub-pages (./text-sticker/) set window.SM_PAGE = { mode, base, slug, T: { lang: { title, sub, art, faq } } } before this script.
 const PAGE = window.SM_PAGE || null;
@@ -428,11 +429,11 @@ let toastTimer = 0;
 const toast = (msg) => { let el = document.querySelector('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); } el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), 3200); };
 const busy = (msg) => { $('busy').classList.toggle('hidden', !msg); $('busyText').textContent = msg || ''; };
 // Synchronous encode (toDataURL): small 512 px canvases, and the bytes stay at hand for the ZIP writer.
-const encode = async (c, type, q) => {
+const encode = ngW(async (c, type, q) => {
   const u = c.toDataURL(type, q); const bin = atob(u.slice(u.indexOf(',') + 1)); const a = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i += 1) a[i] = bin.charCodeAt(i);
   const b = new Blob([a], { type: u.slice(5, u.indexOf(';')) }); b.u8 = a; return b;
-};
+});
 // Safari cannot encode WebP (it hands back PNG): then stickers are saved as PNG and the page says so.
 const WEBP_OK = (() => { try { return mk(2, 2).toDataURL('image/webp').startsWith('data:image/webp'); } catch (e) { return false; } })();
 
@@ -571,7 +572,7 @@ const buildSticker = (cut, o, caps, maxUp = 4) => {
   return out;
 };
 // WebP under 100 KB: best quality that fits (binary search). PNG when the browser cannot make WebP.
-const encodeSticker = async (c) => {
+const encodeSticker = ngW(async (c) => {
   if (!WEBP_OK) { const b = await encode(c, 'image/png'); return { blob: b, ext: 'png', q: 1, ok: b.size <= LIMIT }; }
   const hi = 0.92; const top = await encode(c, 'image/webp', hi);
   if (top.size <= TARGET) return { blob: top, ext: 'webp', q: hi, ok: true };
@@ -580,7 +581,7 @@ const encodeSticker = async (c) => {
   let best = floor; let bestQ = lo; let h = hi;
   for (let i = 0; i < 7; i += 1) { const q = (lo + h) / 2; const b = await encode(c, 'image/webp', q); if (b.size <= TARGET) { best = b; bestQ = q; lo = q; } else h = q; }
   return { blob: best, ext: 'webp', q: Math.round(bestQ * 100) / 100, ok: true };
-};
+});
 
 // ---------- settings from the controls
 const S = () => ({
@@ -589,12 +590,12 @@ const S = () => ({
   size: Number($('capSize').value), top: $('capTop').value, bottom: $('capBot').value,
   text: $('txt').value, bubble: $('bubbleOn').checked, bubbleColor: $('bubbleColor').value,
 });
-const textBlock = async (text, o, size, maxW, ratio, bubble) => {
+const textBlock = ngW(async (text, o, size, maxW, ratio, bubble) => {
   const f = fontStack(o.font, text); await Promise.all(f.ids.map(loadFont));
   const lines = wrapLines(text, `${size}px ${f.css}`, size, maxW, ratio);
   return lines.length ? renderText(lines, size, f.css, o, bubble) : null;
-};
-const textSticker = async (o) => {
+});
+const textSticker = ngW(async (o) => {
   const text = o.text.trim() || t('defText');
   let size = 200;
   let block = await textBlock(text, o, size, 0, 2.6, o.bubble);
@@ -603,13 +604,13 @@ const textSticker = async (o) => {
   const k = b ? Math.min(inner / b.w, inner / b.h) : 1;
   if (k > 1.05) { size = Math.min(700, Math.round(size * k)); block = await textBlock(text, o, size, 0, 2.6, o.bubble); }
   return buildSticker(block, o, null, 1.2);
-};
-const photoSticker = async (o) => {
+});
+const photoSticker = ngW(async (o) => {
   const caps = {};
   const maxW = OUT - 2 * MARGIN - 2 * (o.outline ? o.thick : 0);
   for (const k of ['top', 'bottom']) { const s = o[k].trim(); if (s) caps[k] = await textBlock(s, o, o.size, maxW, 0, false); }
   return buildSticker(cutout(), o, caps);
-};
+});
 let mode = PAGE && PAGE.mode === 'text' ? 'text' : 'photo';
 const current = async () => { const o = S(); if (mode === 'text') return textSticker(o); return img ? photoSticker(o) : null; };
 
@@ -629,13 +630,13 @@ const getSeg = () => {
   }
   return segP;
 };
-const segmentAt = async (source, nx, ny) => {
+const segmentAt = ngW(async (source, nx, ny) => {
   const seg = await getSeg();
   let out = null;
   seg.segment(source, { keypoint: { x: nx, y: ny } }, (res) => { const m = res.confidenceMasks[0]; out = { keep: Float32Array.from(m.getAsFloat32Array()), mw: m.width, mh: m.height }; });
   if (!out) throw new Error('no mask');
   return out;
-};
+});
 const confToMask = (r, w, h) => {
   const small = mk(r.mw, r.mh); const sx = ctx2d(small); const id = sx.createImageData(r.mw, r.mh);
   for (let i = 0; i < r.mw * r.mh; i += 1) { const c = r.keep[i]; const a = c <= 0.35 ? 0 : c >= 0.65 ? 1 : (c - 0.35) / 0.3; id.data[i * 4] = 255; id.data[i * 4 + 1] = 255; id.data[i * 4 + 2] = 255; id.data[i * 4 + 3] = Math.round(a * 255); }
@@ -672,7 +673,7 @@ const drawStage = () => {
   taps.forEach((p) => { x.beginPath(); x.arc(p.x * W, p.y * H, r, 0, Math.PI * 2); x.fillStyle = p.mode === 'cut' ? '#e03131' : '#2f9e44'; x.fill(); x.lineWidth = Math.max(2, r / 3); x.strokeStyle = '#fff'; x.stroke(); });
 };
 const fullMask = () => { const m = mk(W, H); const x = ctx2d(m); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); return m; };
-const onTap = async (nx, ny) => {
+const onTap = ngW(async (nx, ny) => {
   if (segBusy || !img) return; segBusy = true;
   busy(segReady ? t('working') : t('loading'));
   try {
@@ -688,12 +689,12 @@ const onTap = async (nx, ny) => {
     taps.push({ x: nx, y: ny, mode: tapMode });
     cutCache = null; drawStage(); schedule();
   } catch (e) { console.warn('segment', e); toast(t('mlFail')); } finally { busy(''); segBusy = false; }
-};
-const decode = async (file) => {
+});
+const decode = ngW(async (file) => {
   if (window.createImageBitmap) { try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { /* fall back */ } }
   const url = URL.createObjectURL(file);
   try { const im = new Image(); im.src = url; await im.decode(); return im; } finally { URL.revokeObjectURL(url); }
-};
+});
 const useImage = (src, autoTap = true) => {
   const w0 = src.naturalWidth || src.width; const h0 = src.naturalHeight || src.height;
   const r = Math.min(1, MAX_SIDE / Math.max(w0, h0)); W = Math.max(1, Math.round(w0 * r)); H = Math.max(1, Math.round(h0 * r));
@@ -702,7 +703,7 @@ const useImage = (src, autoTap = true) => {
   setMode('photo'); drawStage(); schedule();
   if (autoTap) onTap(0.5, 0.5);
 };
-const onFile = async (f) => { if (!f) return; try { useImage(await decode(f)); } catch (e) { console.warn(e); toast(t('failed')); } };
+const onFile = ngW(async (f) => { if (!f) return; try { useImage(await decode(f)); } catch (e) { console.warn(e); toast(t('failed')); } });
 
 // ---------- preview
 let pending = false; let renderTok = 0;
@@ -720,7 +721,7 @@ const schedule = () => {
 
 // ---------- tray (in memory only)
 let tray = []; let trayN = 0;
-const addCurrent = async () => {
+const addCurrent = ngW(async () => {
   const c = await current(); if (!c) return null;
   const r = await encodeSticker(c);
   trayN += 1;
@@ -728,7 +729,7 @@ const addCurrent = async () => {
   tray.push(it); renderTray();
   $('addInfo').textContent = r.ok ? (r.ext === 'webp' ? t('added')(fmtSize(r.blob.size)) : t('addedPng')(fmtSize(r.blob.size))) : t('tooBig');
   return it;
-};
+});
 const renderTray = () => {
   $('trayCard').classList.toggle('hidden', !tray.length);
   $('pngWarn').classList.toggle('hidden', WEBP_OK);
@@ -739,7 +740,7 @@ const renderTray = () => {
 // ---------- ZIP (stored, no compression: WebP is already compressed)
 const CRC = (() => { const tb = new Uint32Array(256); for (let n = 0; n < 256; n += 1) { let c = n; for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; tb[n] = c >>> 0; } return tb; })();
 const crc32 = (u) => { let c = 0xffffffff; for (let i = 0; i < u.length; i += 1) c = CRC[(c ^ u[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
-const zipBytes = async (files) => {
+const zipBytes = ngW(async (files) => {
   const enc = new TextEncoder(); const parts = []; const central = []; let off = 0;
   const d = new Date(); const dosT = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1); const dosD = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
   for (const f of files) {
@@ -760,8 +761,8 @@ const zipBytes = async (files) => {
   const all = [...parts, ...central, end.buffer].map((p) => (p instanceof Uint8Array ? p : new Uint8Array(p)));
   const z = new Uint8Array(all.reduce((n, p) => n + p.length, 0)); let o = 0; for (const p of all) { z.set(p, o); o += p.length; }
   return z;
-};
-const makeZip = async (files) => new Blob([await zipBytes(files)], { type: 'application/zip' });
+});
+const makeZip = ngW(async (files) => new Blob([await zipBytes(files)], { type: 'application/zip' }));
 const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
 const shareFiles = async (list) => {
   const fl = list.map((f) => new File([f.blob], f.name, { type: f.blob.type }));

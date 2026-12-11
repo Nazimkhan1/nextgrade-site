@@ -145,7 +145,8 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
   <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/contact/">Contact</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy Policy</a> · <a href="https://nextgrade.in/terms/">Terms</a></footer>
 </div>
 
-<script type="module">
+<script type="module">var ngW = (f) => function () { const r = f.apply(this, arguments); return window.ngBusy ? window.ngBusy(r) : r; };
+
 import { FilesetResolver, ImageSegmenter, FaceLandmarker } from './lib/vision_bundle.mjs';
 
 const WASM = new URL('./lib/wasm', location.href).href; // MediaPipe tasks-vision 0.10.14 (Apache-2.0), kept in this folder
@@ -267,13 +268,13 @@ let vision = null, hairSeg = null, faceLm = null;
 let img = null, W = 0, H = 0, hairMask = null, face = null;
 let shade = 'none', strength = 0.6, beard = 'none', mous = 'none', faceShade = 'black', density = 0.75, split = 0.5, tab = 'colour';
 
-const getVision = async () => { if (!vision) vision = await FilesetResolver.forVisionTasks(WASM); return vision; };
-const withFallback = async (Cls, opts) => { const v = await getVision(); return Cls.createFromOptions(v, { ...opts, baseOptions: { ...opts.baseOptions, delegate: 'GPU' } }).catch(() => Cls.createFromOptions(v, { ...opts, baseOptions: { ...opts.baseOptions, delegate: 'CPU' } })); };
-const getHair = async () => { if (!hairSeg) hairSeg = await withFallback(ImageSegmenter, { baseOptions: { modelAssetPath: MODEL_HAIR }, runningMode: 'IMAGE', outputCategoryMask: false, outputConfidenceMasks: true }); return hairSeg; };
-const getFace = async () => { if (!faceLm) faceLm = await withFallback(FaceLandmarker, { baseOptions: { modelAssetPath: MODEL_FACE }, runningMode: 'IMAGE', numFaces: 1 }); return faceLm; };
+const getVision = ngW(async () => { if (!vision) vision = await FilesetResolver.forVisionTasks(WASM); return vision; });
+const withFallback = ngW(async (Cls, opts) => { const v = await getVision(); return Cls.createFromOptions(v, { ...opts, baseOptions: { ...opts.baseOptions, delegate: 'GPU' } }).catch(() => Cls.createFromOptions(v, { ...opts, baseOptions: { ...opts.baseOptions, delegate: 'CPU' } })); });
+const getHair = ngW(async () => { if (!hairSeg) hairSeg = await withFallback(ImageSegmenter, { baseOptions: { modelAssetPath: MODEL_HAIR }, runningMode: 'IMAGE', outputCategoryMask: false, outputConfidenceMasks: true }); return hairSeg; });
+const getFace = ngW(async () => { if (!faceLm) faceLm = await withFallback(FaceLandmarker, { baseOptions: { modelAssetPath: MODEL_FACE }, runningMode: 'IMAGE', numFaces: 1 }); return faceLm; });
 
 // ---------- analysis (once per photo)
-const analyse = async () => {
+const analyse = ngW(async () => {
   busy(hairSeg ? t('working') : t('loading'));
   const [hs, fl] = await Promise.all([getHair(), getFace()]);
   busy(t('working'));
@@ -295,7 +296,7 @@ const analyse = async () => {
   $('noFace').classList.toggle('hidden', Boolean(face) || tab === 'colour');
   drawStyles();
   render();
-};
+});
 
 // ---------- hair colour
 const colourLayer = (hex, alpha) => {
@@ -482,7 +483,7 @@ $('resetBtn').addEventListener('click', () => { shade = 'none'; beard = 'none'; 
 // ---------- load
 const loadBitmap = (file) => new Promise((resolve, reject) => { const url = URL.createObjectURL(file); const im = new Image(); im.onload = () => { URL.revokeObjectURL(url); resolve(im); }; im.onerror = () => { URL.revokeObjectURL(url); reject(new Error('load')); }; im.src = url; });
 const fail = (err) => { busy(''); console.error(err); toast(t('failed')); };
-const useImage = async (im) => {
+const useImage = ngW(async (im) => {
   const w0 = im.naturalWidth || im.width, h0 = im.naturalHeight || im.height, k = Math.min(1, MAX_SIDE / Math.max(w0, h0));
   W = Math.round(w0 * k); H = Math.round(h0 * k);
   img = mk(W, H); img.getContext('2d').drawImage(im, 0, 0, W, H);
@@ -490,7 +491,7 @@ const useImage = async (im) => {
   $('pickCard').classList.add('hidden'); $('editor').classList.remove('hidden');
   render();
   await analyse();
-};
+});
 const onFile = (f) => { if (f) loadBitmap(f).then(useImage).catch(fail); };
 $('pickBtn').addEventListener('click', (e) => { e.stopPropagation(); $('file').click(); });
 $('camBtn').addEventListener('click', (e) => { e.stopPropagation(); $('cam').click(); });

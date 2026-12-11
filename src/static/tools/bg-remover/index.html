@@ -158,7 +158,8 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
   <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/contact/">Contact</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy Policy</a> · <a href="https://nextgrade.in/terms/">Terms</a></footer>
 </div>
 
-<script type="module">
+<script type="module">var ngW = (f) => function () { const r = f.apply(this, arguments); return window.ngBusy ? window.ngBusy(r) : r; };
+
 import { FilesetResolver, ImageSegmenter, InteractiveSegmenter } from './lib/vision_bundle.mjs';
 
 const WASM = new URL('./lib/wasm', location.href).href; // MediaPipe tasks-vision 0.10.14 (Apache-2.0), kept in this folder
@@ -290,17 +291,17 @@ let bg = '#ffffff', bgImg = null;
 let mode = 'person', brush = 'off', soft = 2, comparing = false;
 const undoStack = [];
 
-const getVision = async () => {
+const getVision = ngW(async () => {
   if (!vision) vision = await FilesetResolver.forVisionTasks(WASM);
   return vision;
-};
-const createWithFallback = async (Cls, path, extra) => {
+});
+const createWithFallback = ngW(async (Cls, path, extra) => {
   const v = await getVision();
   const opts = (delegate) => ({ baseOptions: { modelAssetPath: path, delegate }, outputCategoryMask: false, outputConfidenceMasks: true, ...extra });
   return Cls.createFromOptions(v, opts('GPU')).catch(() => Cls.createFromOptions(v, opts('CPU')));
-};
-const getPersonSeg = async () => { if (!personSeg) personSeg = await createWithFallback(ImageSegmenter, MODEL_PERSON, { runningMode: 'IMAGE' }); return personSeg; };
-const getObjectSeg = async () => { if (!objectSeg) objectSeg = await createWithFallback(InteractiveSegmenter, MODEL_OBJECT, {}); return objectSeg; };
+});
+const getPersonSeg = ngW(async () => { if (!personSeg) personSeg = await createWithFallback(ImageSegmenter, MODEL_PERSON, { runningMode: 'IMAGE' }); return personSeg; });
+const getObjectSeg = ngW(async () => { if (!objectSeg) objectSeg = await createWithFallback(InteractiveSegmenter, MODEL_OBJECT, {}); return objectSeg; });
 
 // confidence (0..1, mw x mh) -> full-res mask canvas
 const maskFromConfidence = (data, mw, mh) => {
@@ -353,7 +354,7 @@ const mainBlobBox = ({ keep, mw, mh }) => {
   if (!best || best.n < mw * mh * 0.002) return null;
   return { x0: best.x0 / mw, y0: best.y0 / mh, x1: (best.x1 + 1) / mw, y1: (best.y1 + 1) / mh };
 };
-const runPerson = async () => {
+const runPerson = ngW(async () => {
   busy(personSeg ? t('working') : t('loading'));
   const seg = await getPersonSeg();
   busy(t('working'));
@@ -412,9 +413,9 @@ const runPerson = async () => {
   mask = mk(W, H);
   const mx = mask.getContext('2d'); mx.imageSmoothingQuality = 'high'; mx.drawImage(am, cx0, cy0, cw, ch);
   busy(''); render();
-};
+});
 
-const runObject = async (nx, ny) => {
+const runObject = ngW(async (nx, ny) => {
   busy(objectSeg ? t('working') : t('loading'));
   const seg = await getObjectSeg();
   busy(t('working'));
@@ -427,7 +428,7 @@ const runObject = async (nx, ny) => {
   pushUndo();
   mask = maskFromConfidence(out.keep, out.mw, out.mh);
   busy(''); render();
-};
+});
 
 // ---------- compositing
 const softMask = () => {
@@ -548,7 +549,7 @@ const loadBitmap = (file) => new Promise((resolve, reject) => {
   im.src = url;
 });
 const fail = (err) => { busy(''); console.error(err); toast(t('failed')); };
-const useImage = async (im) => {
+const useImage = ngW(async (im) => {
   const r = Math.min(1, MAX_SIDE / Math.max(im.naturalWidth || im.width, im.naturalHeight || im.height));
   W = Math.round((im.naturalWidth || im.width) * r); H = Math.round((im.naturalHeight || im.height) * r);
   img = mk(W, H); img.getContext('2d').drawImage(im, 0, 0, W, H);
@@ -557,7 +558,7 @@ const useImage = async (im) => {
   $('sizeInfo').textContent = t('sizeInfo')(W, H);
   render();
   if (mode === 'person') await runPerson(); else toast(t('tapFirst'));
-};
+});
 const onFile = (f) => { if (!f) return; loadBitmap(f).then(useImage).catch(fail); };
 $('pickBtn').addEventListener('click', (e) => { e.stopPropagation(); $('file').click(); });
 $('camBtn').addEventListener('click', (e) => { e.stopPropagation(); $('cam').click(); });

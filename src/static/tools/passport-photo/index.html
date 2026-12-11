@@ -145,7 +145,8 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
 </div>
 
 <script src="lib/jspdf.umd.min.js"></script>
-<script type="module">
+<script type="module">var ngW = (f) => function () { const r = f.apply(this, arguments); return window.ngBusy ? window.ngBusy(r) : r; };
+
 import { FilesetResolver, ImageSegmenter, FaceLandmarker } from './lib/vision_bundle.mjs';
 
 const WASM = new URL('./lib/wasm', location.href).href; // MediaPipe tasks-vision 0.10.14 (Apache-2.0), kept in this folder
@@ -294,10 +295,10 @@ let img = null, W = 0, H = 0, cutout = null, head = null;
 let sizeId = 'p35', bg = '#ffffff', zoom = 1, offX = 0, offY = 0;
 const size = () => { const s = SIZES.find((x) => x.id === sizeId); if (s.id === 'custom') return { ...s, w: Number($('cw').value) || 35, h: Number($('ch').value) || 45 }; return s; };
 
-const getVision = async () => { if (!vision) vision = await FilesetResolver.forVisionTasks(WASM); return vision; };
-const withFallback = async (Cls, opts) => { const v = await getVision(); return Cls.createFromOptions(v, { ...opts, baseOptions: { ...opts.baseOptions, delegate: 'GPU' } }).catch(() => Cls.createFromOptions(v, { ...opts, baseOptions: { ...opts.baseOptions, delegate: 'CPU' } })); };
-const getPerson = async () => { if (!personSeg) personSeg = await withFallback(ImageSegmenter, { baseOptions: { modelAssetPath: MODEL_PERSON }, runningMode: 'IMAGE', outputCategoryMask: false, outputConfidenceMasks: true }); return personSeg; };
-const getFace = async () => { if (!faceLm) faceLm = await withFallback(FaceLandmarker, { baseOptions: { modelAssetPath: MODEL_FACE }, runningMode: 'IMAGE', numFaces: 1 }); return faceLm; };
+const getVision = ngW(async () => { if (!vision) vision = await FilesetResolver.forVisionTasks(WASM); return vision; });
+const withFallback = ngW(async (Cls, opts) => { const v = await getVision(); return Cls.createFromOptions(v, { ...opts, baseOptions: { ...opts.baseOptions, delegate: 'GPU' } }).catch(() => Cls.createFromOptions(v, { ...opts, baseOptions: { ...opts.baseOptions, delegate: 'CPU' } })); });
+const getPerson = ngW(async () => { if (!personSeg) personSeg = await withFallback(ImageSegmenter, { baseOptions: { modelAssetPath: MODEL_PERSON }, runningMode: 'IMAGE', outputCategoryMask: false, outputConfidenceMasks: true }); return personSeg; });
+const getFace = ngW(async () => { if (!faceLm) faceLm = await withFallback(FaceLandmarker, { baseOptions: { modelAssetPath: MODEL_FACE }, runningMode: 'IMAGE', numFaces: 1 }); return faceLm; });
 
 // ---------- person cut-out: model mask (background class 0) -> soft alpha, main blob only
 const personMask = (seg) => {
@@ -326,7 +327,7 @@ const personMask = (seg) => {
   return m;
 };
 
-const analyse = async () => {
+const analyse = ngW(async () => {
   busy(personSeg ? t('working') : t('loading'));
   const [ps, fl] = await Promise.all([getPerson(), getFace()]);
   busy(t('working')); await new Promise((r) => setTimeout(r, 30));
@@ -344,7 +345,7 @@ const analyse = async () => {
   } else head = null;
   $('noFace').classList.toggle('hidden', Boolean(head));
   busy(''); zoom = 1; offX = 0; offY = 0; $('zoom').value = 100; render();
-};
+});
 
 // ---------- the photo at print resolution
 const cropBox = () => {
@@ -395,13 +396,13 @@ $('bgs').addEventListener('click', (e) => { const b = e.target.closest('button')
 const blobOf = (c, q) => new Promise((r) => c.toBlob(r, 'image/jpeg', q));
 const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 600); toast(t('saved')); };
 const stamp = () => new Date().toISOString().slice(0, 10);
-const digitalPhoto = async () => {
+const digitalPhoto = ngW(async () => {
   const limit = Number($('kb').value) * 1024;
   const steps = limit ? [[0.92, 1], [0.85, 1], [0.75, 1], [0.65, 1], [0.55, 0.85], [0.5, 0.7], [0.45, 0.6], [0.4, 0.5], [0.35, 0.42], [0.3, 0.35]] : [[0.95, 1]];
   let out = null;
   for (const [q, sc] of steps) { const c = photo(sc); const b = await blobOf(c, q); out = { b, w: c.width, h: c.height }; if (!limit || b.size <= limit) break; }
   return out;
-};
+});
 $('dlPhoto').addEventListener('click', async () => {
   if (!img) return;
   const r = await digitalPhoto(), lim = Number($('kb').value), kb = Math.round(r.b.size / 1024);
@@ -446,14 +447,14 @@ $('shareBtn').addEventListener('click', async () => {
 // ---------- load
 const loadBitmap = (file) => new Promise((resolve, reject) => { const url = URL.createObjectURL(file); const im = new Image(); im.onload = () => { URL.revokeObjectURL(url); resolve(im); }; im.onerror = () => { URL.revokeObjectURL(url); reject(new Error('load')); }; im.src = url; });
 const fail = (err) => { busy(''); console.error(err); toast(t('failed')); };
-const useImage = async (im) => {
+const useImage = ngW(async (im) => {
   const w0 = im.naturalWidth || im.width, h0 = im.naturalHeight || im.height, k = Math.min(1, MAX_SIDE / Math.max(w0, h0));
   W = Math.round(w0 * k); H = Math.round(h0 * k);
   img = mk(W, H); img.getContext('2d').drawImage(im, 0, 0, W, H);
   cutout = null; head = null;
   $('pickCard').classList.add('hidden'); $('editor').classList.remove('hidden');
   render(); await analyse();
-};
+});
 const onFile = (f) => { if (f) loadBitmap(f).then(useImage).catch(fail); };
 $('pickBtn').addEventListener('click', (e) => { e.stopPropagation(); $('file').click(); });
 $('camBtn').addEventListener('click', (e) => { e.stopPropagation(); $('cam').click(); });

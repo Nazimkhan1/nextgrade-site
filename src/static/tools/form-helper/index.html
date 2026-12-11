@@ -165,7 +165,8 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
   <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/contact/">Contact</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy Policy</a> · <a href="https://nextgrade.in/terms/">Terms</a></footer>
 </div>
 
-<script>
+<script>var ngW = (f) => function () { const r = f.apply(this, arguments); return window.ngBusy ? window.ngBusy(r) : r; };
+
 'use strict';
 // Exam presets: pixel size and KB range as the forms usually ask for them. Each one can be edited, because notices change.
 // photo/sign/thumb/decl = [width px, height px, min KB, max KB, note]
@@ -354,7 +355,7 @@ const setPreset = () => {
 
 // ---------- loading a picture
 const MAX_SIDE = 2000;
-const loadFile = async (file) => {
+const loadFile = ngW(async (file) => {
   if (!file) return;
   try {
     let bmp;
@@ -368,7 +369,7 @@ const loadFile = async (file) => {
     $('pick').classList.add('hidden'); $('editor').classList.remove('hidden');
     rebuild(true);
   } catch (e) { toast(t('failed')); }
-};
+});
 
 // ---------- processing
 const rotated = () => {
@@ -512,15 +513,15 @@ const draw = () => {
 // ---------- JPEG within a KB range
 const toBlob = (c, q) => new Promise((r) => c.toBlob(r, 'image/jpeg', q));
 // Adds a JPEG comment (COM) segment right after the start marker, to reach a minimum file size. The picture is unchanged.
-const padJpeg = async (blob, target) => {
+const padJpeg = ngW(async (blob, target) => {
   const buf = new Uint8Array(await blob.arrayBuffer());
   let need = target - buf.length; if (need <= 0) return blob;
   const parts = [buf.slice(0, 2)];
   while (need > 0) { const n = Math.min(65533, Math.max(1, need - 4)); const seg = new Uint8Array(n + 4); seg[0] = 0xff; seg[1] = 0xfe; seg[2] = ((n + 2) >> 8) & 0xff; seg[3] = (n + 2) & 0xff; seg.fill(0x20, 4); parts.push(seg); need -= n + 4; }
   parts.push(buf.slice(2));
   return new Blob(parts, { type: 'image/jpeg' });
-};
-const makeOut = async () => {
+});
+const makeOut = ngW(async () => {
   const sp = spec();
   if (sp.w < 50 || sp.h < 50 || sp.w > 3000 || sp.h > 3000) { toast(t('badSize')); return null; }
   const c = mk(sp.w, sp.h); render(c.getContext('2d'), sp.w, sp.h);
@@ -534,7 +535,7 @@ const makeOut = async () => {
   let padded = false;
   if (best.size < minB && best.size <= maxB) { const p = await padJpeg(best, Math.min(minB, maxB)); padded = p.size !== best.size; best = p; }
   return { b: best, w: sp.w, h: sp.h, q: bestQ, padded, ok: best.size <= sp.max * 1024 && best.size >= sp.min * 1024 };
-};
+});
 const fileName = () => `${examId}-${kind}-${spec().w}x${spec().h}.jpg`;
 const showOut = (r) => {
   const kb = Math.round(r.b.size / 1024), sp = spec();
