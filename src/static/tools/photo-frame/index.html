@@ -75,6 +75,7 @@ footer a { color: var(--muted); margin-right: 12px; }
 .ad { min-height: 100px; margin: 20px 0; }
 .hidden { display: none !important; }
 </style>
+<script type="application/ld+json" id="faqLd">{}</script>
 </head>
 <body>
 <div class="wrap">
@@ -133,6 +134,13 @@ footer a { color: var(--muted); margin-right: 12px; }
     <p data-i18n="privText2"></p>
   </section>
 
+  <section>
+    <h2 data-i18n="useTitle"></h2>
+    <ul id="useList"></ul>
+    <h2 data-i18n="probTitle"></h2>
+    <ul id="probList"></ul>
+  </section>
+
   <section class="faq">
     <h2 data-i18n="faqTitle"></h2>
     <div class="card2" id="faqList"></div>
@@ -176,8 +184,9 @@ footer a { color: var(--muted); margin-right: 12px; }
       privTitle: 'Aapki photo, aapke phone mein',
       privText: 'Yeh tool aapke browser ke andar hi photo ko frame mein jodta hai. Photo kisi server par upload nahi hoti, hum use dekh ya save nahi kar sakte. Internet sirf page aur fonts khulne ke liye chahiye.',
       privText2: 'Saare frames NextGrade ne khud banaye hain. Kisi aur ki photo bina poochhe frame mein lagakar mat bhejiye.',
+      useTitle: "Kab kaam aata hai", uses: ["Diwali, Eid, Holi, Christmas ya naye saal par WhatsApp status aur DP lagani ho.", "26 January ya 15 August par desh-bhakti wala frame lagana ho.", "Kisi apne ke janmdin par unki photo frame mein laga kar bhejni ho.", "School, society ya dukaan ke group mein tyohaar ki badhai bhejni ho."], probTitle: "Sahi size kaun-sa chunein", probs: ["Post (chaukor) — 1080 × 1080 pixel; WhatsApp DP, Instagram aur Facebook post ke liye.", "Status / Story — 1080 × 1920 pixel; WhatsApp status aur Instagram story ke liye, poori screen bharti hai.", "Photo JPG mein save hoti hai, isliye halki rehti hai aur jaldi bhejti hai."],
       faqTitle: 'Sawal-jawab',
-      faq: [['Kya yeh free hai?', 'Haan, poori tarah free. Koi watermark-hatane ka paisa nahi, koi login nahi.'], ['Photo kahan save hoti hai?', 'Download dabane par aapke phone ki gallery ya Downloads folder mein. Share dabane par seedha WhatsApp ya kisi bhi app mein bhej sakte ho.'], ['Photo dhundhli kyun lag rahi hai?', 'Bahut chhoti photo ko zyada zoom karne se dhundhli lagti hai. Achhi roshni wali, poori size ki photo chuniye aur zoom kam rakhiye.'], ['iPhone par download kaise karein?', '“Share” dabaiye aur “Save Image” chuniye — photo gallery mein aa jayegi.']],
+      faq: [['Kya yeh free hai?', 'Haan, poori tarah free. Koi watermark-hatane ka paisa nahi, koi login nahi.'], ['Photo kahan save hoti hai?', 'Download dabane par aapke phone ki gallery ya Downloads folder mein. Share dabane par seedha WhatsApp ya kisi bhi app mein bhej sakte ho.'], ['Photo dhundhli kyun lag rahi hai?', 'Bahut chhoti photo ko zyada zoom karne se dhundhli lagti hai. Achhi roshni wali, poori size ki photo chuniye aur zoom kam rakhiye.'], ['iPhone par download kaise karein?', '“Share” dabaiye aur “Save Image” chuniye — photo gallery mein aa jayegi.'], ["Ek se zyada log photo mein hon to?", "Group photo bhi chalti hai — zoom kam rakho aur photo ko khiska kar sabke chehre gole mein le aao."], ["Badhai ka text kitna lamba ho sakta hai?", "40 akshar tak, aur naam 30 akshar tak — taaki frame par saaf padha jaaye."]],
       festLink: 'Tyohaaron ki jaankari →', wishLink: 'Naam ke saath badhaai sandesh →',
     },
     hi: {
@@ -200,8 +209,9 @@ footer a { color: var(--muted); margin-right: 12px; }
       privTitle: 'आपकी फ़ोटो, आपके फ़ोन में',
       privText: 'यह टूल आपके ब्राउज़र के अंदर ही फ़ोटो को फ़्रेम में जोड़ता है। फ़ोटो किसी सर्वर पर अपलोड नहीं होती, हम उसे देख या सेव नहीं कर सकते। इंटरनेट सिर्फ़ पेज और फ़ॉन्ट खुलने के लिए चाहिए।',
       privText2: 'सारे फ़्रेम NextGrade ने ख़ुद बनाए हैं। किसी और की फ़ोटो बिना पूछे फ़्रेम में लगाकर मत भेजिए।',
+      useTitle: "कब काम आता है", uses: ["दिवाली, ईद, होली, क्रिसमस या नए साल पर WhatsApp स्टेटस और DP लगानी हो।", "26 जनवरी या 15 अगस्त पर देशभक्ति वाला फ़्रेम लगाना हो।", "किसी अपने के जन्मदिन पर उनकी फ़ोटो फ़्रेम में लगाकर भेजनी हो।", "स्कूल, सोसाइटी या दुकान के ग्रुप में त्योहार की बधाई भेजनी हो।"], probTitle: "सही साइज़ कौन-सा चुनें", probs: ["पोस्ट (चौकोर) — 1080 × 1080 पिक्सेल; WhatsApp DP, Instagram और Facebook पोस्ट के लिए।", "स्टेटस / स्टोरी — 1080 × 1920 पिक्सेल; WhatsApp स्टेटस और Instagram स्टोरी के लिए, पूरी स्क्रीन भरती है।", "फ़ोटो JPG में सेव होती है, इसलिए हल्की रहती है और जल्दी भेजी जाती है।"],
       faqTitle: 'सवाल-जवाब',
-      faq: [['क्या यह मुफ़्त है?', 'हाँ, पूरी तरह मुफ़्त। कोई वॉटरमार्क हटाने का पैसा नहीं, कोई लॉगिन नहीं।'], ['फ़ोटो कहाँ सेव होती है?', 'डाउनलोड दबाने पर आपके फ़ोन की गैलरी या Downloads फ़ोल्डर में। शेयर दबाने पर सीधे WhatsApp या किसी भी ऐप में भेज सकते हो।'], ['फ़ोटो धुँधली क्यों लग रही है?', 'बहुत छोटी फ़ोटो को ज़्यादा ज़ूम करने से धुँधली लगती है। अच्छी रोशनी वाली, पूरी साइज़ की फ़ोटो चुनिए और ज़ूम कम रखिए।'], ['iPhone पर डाउनलोड कैसे करें?', '“शेयर” दबाइए और “Save Image” चुनिए — फ़ोटो गैलरी में आ जाएगी।']],
+      faq: [['क्या यह मुफ़्त है?', 'हाँ, पूरी तरह मुफ़्त। कोई वॉटरमार्क हटाने का पैसा नहीं, कोई लॉगिन नहीं।'], ['फ़ोटो कहाँ सेव होती है?', 'डाउनलोड दबाने पर आपके फ़ोन की गैलरी या Downloads फ़ोल्डर में। शेयर दबाने पर सीधे WhatsApp या किसी भी ऐप में भेज सकते हो।'], ['फ़ोटो धुँधली क्यों लग रही है?', 'बहुत छोटी फ़ोटो को ज़्यादा ज़ूम करने से धुँधली लगती है। अच्छी रोशनी वाली, पूरी साइज़ की फ़ोटो चुनिए और ज़ूम कम रखिए।'], ['iPhone पर डाउनलोड कैसे करें?', '“शेयर” दबाइए और “Save Image” चुनिए — फ़ोटो गैलरी में आ जाएगी।'], ["फ़ोटो में एक से ज़्यादा लोग हों तो?", "ग्रुप फ़ोटो भी चलती है — ज़ूम कम रखें और फ़ोटो को खिसकाकर सबके चेहरे गोले में ले आएँ।"], ["बधाई का टेक्स्ट कितना लंबा हो सकता है?", "40 अक्षर तक, और नाम 30 अक्षर तक — ताकि फ़्रेम पर साफ़ पढ़ा जाए।"]],
       festLink: 'त्योहारों की जानकारी →', wishLink: 'नाम के साथ बधाई संदेश →',
     },
     en: {
@@ -224,8 +234,9 @@ footer a { color: var(--muted); margin-right: 12px; }
       privTitle: 'Your photo stays on your phone',
       privText: 'This tool joins your photo and the frame inside your browser. The photo is never uploaded to any server, so we can neither see nor keep it. The internet is only needed to open the page and its fonts.',
       privText2: 'All frames are drawn by NextGrade. Please don\'t put someone else\'s photo in a frame and share it without asking them.',
+      useTitle: "When it helps", uses: ["A WhatsApp status or profile picture for Diwali, Eid, Holi, Christmas or New Year.", "A patriotic frame for 26 January or 15 August.", "Sending a loved one their own photo in a birthday frame.", "Festival greetings for a school, housing-society or shop group."], probTitle: "Which size to choose", probs: ["Post (square) — 1080 × 1080 pixels; for a WhatsApp DP, Instagram or Facebook post.", "Status / Story — 1080 × 1920 pixels; fills the full screen in a WhatsApp status or Instagram story.", "The photo is saved as a JPG, so it stays light and sends quickly."],
       faqTitle: 'Questions and answers',
-      faq: [['Is it free?', 'Yes, completely free. No paid watermark removal, no login.'], ['Where is the photo saved?', 'Download saves it to your phone\'s gallery or Downloads folder. Share sends it straight to WhatsApp or any other app.'], ['Why does my photo look blurry?', 'A very small photo zoomed in a lot looks blurry. Choose a well-lit, full-size photo and keep the zoom low.'], ['How do I save it on an iPhone?', 'Tap “Share” and choose “Save Image” — the photo goes to your gallery.']],
+      faq: [['Is it free?', 'Yes, completely free. No paid watermark removal, no login.'], ['Where is the photo saved?', 'Download saves it to your phone\'s gallery or Downloads folder. Share sends it straight to WhatsApp or any other app.'], ['Why does my photo look blurry?', 'A very small photo zoomed in a lot looks blurry. Choose a well-lit, full-size photo and keep the zoom low.'], ['How do I save it on an iPhone?', 'Tap “Share” and choose “Save Image” — the photo goes to your gallery.'], ["What if there are several people in the photo?", "Group photos work too — keep the zoom low and drag the photo so every face fits in the circle."], ["How long can the greeting be?", "Up to 40 characters, and the name up to 30 — so it reads clearly on the frame."]],
       festLink: 'About the festivals →', wishLink: 'Greetings with your name →',
     },
     bn: {
@@ -248,8 +259,9 @@ footer a { color: var(--muted); margin-right: 12px; }
       privTitle: 'তোমার ছবি তোমার ফোনেই',
       privText: 'এই টুল তোমার ব্রাউজারের ভেতরেই ছবি আর ফ্রেম জোড়ে। ছবি কোনো সার্ভারে আপলোড হয় না, আমরা দেখতে বা রাখতে পারি না। ইন্টারনেট শুধু পেজ আর ফন্ট খোলার জন্য লাগে।',
       privText2: 'সব ফ্রেম NextGrade নিজে এঁকেছে। অন্যের ছবি না জিজ্ঞেস করে ফ্রেমে বসিয়ে পাঠিও না।',
+      useTitle: "কখন কাজে লাগে", uses: ["দিওয়ালি, ঈদ, হোলি, বড়দিন বা নববর্ষে WhatsApp স্ট্যাটাস আর DP দিতে হলে।", "২৬ জানুয়ারি বা ১৫ আগস্টে দেশাত্মবোধক ফ্রেম লাগাতে হলে।", "কাছের কারও জন্মদিনে তার ছবি ফ্রেমে বসিয়ে পাঠাতে হলে।", "স্কুল, সোসাইটি বা দোকানের গ্রুপে উৎসবের শুভেচ্ছা পাঠাতে হলে।"], probTitle: "কোন সাইজ বাছবে", probs: ["পোস্ট (চৌকো) — 1080 × 1080 পিক্সেল; WhatsApp DP, Instagram আর Facebook পোস্টের জন্য।", "স্ট্যাটাস / স্টোরি — 1080 × 1920 পিক্সেল; WhatsApp স্ট্যাটাস আর Instagram স্টোরিতে পুরো স্ক্রিন ভরে।", "ছবি JPG-তে সেভ হয়, তাই হালকা থাকে আর তাড়াতাড়ি পাঠানো যায়।"],
       faqTitle: 'প্রশ্ন-উত্তর',
-      faq: [['এটা কি বিনামূল্যে?', 'হ্যাঁ, পুরোপুরি বিনামূল্যে। ওয়াটারমার্ক সরাতে টাকা লাগে না, লগইনও নেই।'], ['ছবি কোথায় সেভ হয়?', 'ডাউনলোড টিপলে ফোনের গ্যালারি বা Downloads ফোল্ডারে। শেয়ার টিপলে সোজা WhatsApp বা অন্য অ্যাপে পাঠানো যায়।'], ['ছবি ঝাপসা লাগছে কেন?', 'খুব ছোট ছবি বেশি জুম করলে ঝাপসা লাগে। ভালো আলোয় তোলা, পুরো সাইজের ছবি বাছো আর জুম কম রাখো।'], ['iPhone-এ কীভাবে সেভ করব?', '“Share” টিপে “Save Image” বাছো — ছবি গ্যালারিতে চলে যাবে।']],
+      faq: [['এটা কি বিনামূল্যে?', 'হ্যাঁ, পুরোপুরি বিনামূল্যে। ওয়াটারমার্ক সরাতে টাকা লাগে না, লগইনও নেই।'], ['ছবি কোথায় সেভ হয়?', 'ডাউনলোড টিপলে ফোনের গ্যালারি বা Downloads ফোল্ডারে। শেয়ার টিপলে সোজা WhatsApp বা অন্য অ্যাপে পাঠানো যায়।'], ['ছবি ঝাপসা লাগছে কেন?', 'খুব ছোট ছবি বেশি জুম করলে ঝাপসা লাগে। ভালো আলোয় তোলা, পুরো সাইজের ছবি বাছো আর জুম কম রাখো।'], ['iPhone-এ কীভাবে সেভ করব?', '“Share” টিপে “Save Image” বাছো — ছবি গ্যালারিতে চলে যাবে।'], ["ছবিতে একাধিক লোক থাকলে?", "গ্রুপ ছবিও চলে — জুম কম রাখো আর ছবি সরিয়ে সবার মুখ বৃত্তের মধ্যে আনো।"], ["শুভেচ্ছার লেখা কত লম্বা হতে পারে?", "৪০ অক্ষর পর্যন্ত, আর নাম ৩০ অক্ষর পর্যন্ত — যাতে ফ্রেমে পরিষ্কার পড়া যায়।"]],
       festLink: 'উৎসবের তথ্য →', wishLink: 'নাম দিয়ে শুভেচ্ছা বার্তা →',
     },
   };
@@ -296,6 +308,9 @@ footer a { color: var(--muted); margin-right: 12px; }
     document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
     $('pick').textContent = st.img ? t('change') : t('pick');
     $('howList').innerHTML = t('how').map((li) => `<li>${li}</li>`).join('');
+    $('useList').innerHTML = t('uses').map((x) => `<li>${x}</li>`).join('');
+    $('probList').innerHTML = t('probs').map((x) => `<li>${x}</li>`).join('');
+    $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q.replace(/<[^>]+>/g, ''), acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
     $('faqList').innerHTML = t('faq').map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('');
     const p = PREFIX[lang];
     $('home').href = `https://nextgrade.in${p}/`;
