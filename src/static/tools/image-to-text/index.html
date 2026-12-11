@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Image to Text — फ़ोटो से टेक्स्ट निकालें (हिंदी, English, বাংলা OCR) | NextGrade Tools</title>
+<meta name="description" content="Free image to text (OCR) for Hindi, English and Bangla: pick a photo or screenshot and copy the text out of it. Works on your phone; the photo is never uploaded.">
+<meta name="theme-color" content="#5f3dc4">
+<link rel="canonical" href="https://nextgrade.in/tools/image-to-text/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NextGrade">
+<meta property="og:title" content="Image to Text — फ़ोटो से हिंदी / English टेक्स्ट निकालें">
+<meta property="og:description" content="Photo ya screenshot daalo, usmein likha text copy karo. Hindi, English aur Bangla. Photo upload nahi hoti.">
+<meta property="og:url" content="https://nextgrade.in/tools/image-to-text/">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Image to Text (Hindi, English, Bangla OCR) — NextGrade","url":"https://nextgrade.in/tools/image-to-text/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script type="application/ld+json" id="faqLd">{}</script>
+<style>
+:root { --bg: #f3f0ff; --card: #fff; --ink: #1f1640; --muted: #5c5478; --brand: #5f3dc4; --brand2: #7950f2; --line: #dcd3fb; --soft: #f8f6ff; --ok: #2b8a3e; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input, textarea { font: inherit; }
+.langsel { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(26px, 6vw, 36px); line-height: 1.15; margin: 4px 0; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: #ebfbee; border: 1px solid #b2f2bb; color: #1b5e20; border-radius: 12px; padding: 8px 12px; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: 0 4px 18px rgba(95, 61, 196, 0.08); }
+.lbl { font-weight: 700; margin: 0 0 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-weight: 700; cursor: pointer; color: var(--ink); }
+.chip.on { background: linear-gradient(90deg, var(--brand), var(--brand2)); color: #fff; border-color: transparent; }
+.hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.drop { margin-top: 14px; border: 2px dashed #9775fa; border-radius: 16px; padding: 24px 16px; text-align: center; background: var(--soft); cursor: pointer; }
+.drop.over { background: #e5dbff; }
+.drop b { display: block; font-size: 18px; margin-bottom: 4px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; text-decoration: none; }
+.btn-main { background: linear-gradient(90deg, var(--brand), var(--brand2)); color: #fff; border: 0; }
+.btn-ok { background: var(--ok); color: #fff; border: 0; }
+.btn-sm { padding: 7px 10px; font-size: 13.5px; border-radius: 10px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.prog { margin-top: 14px; }
+.bar { height: 10px; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--brand), var(--brand2)); transition: width .2s; }
+.ptxt { font-size: 14px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+.out { margin-top: 14px; }
+.out textarea { width: 100%; min-height: 260px; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #fffefc; color: var(--ink); font-size: 16px; line-height: 1.6; resize: vertical; }
+.thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.thumbs img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+.stat { font-size: 13px; color: var(--muted); }
+.err { color: var(--warn); font-weight: 600; font-size: 14px; }
+.hidden { display: none !important; }
+section.info { margin: 26px 0; }
+section.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 0 0 6px; }
+section.info li { margin: 4px 0; }
+details.faq { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+.more { display: flex; flex-wrap: wrap; gap: 8px; }
+.more a { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14px; }
+footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top: 1px solid var(--line); margin-top: 24px; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 600; z-index: 30; max-width: 92vw; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://nextgrade.in/tools/">🔤 NextGrade Tools<small data-t="brandSub"></small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hi">हिंदी</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+  <div class="privacy">🔒 <span data-t="privacy"></span></div>
+
+  <div class="card">
+    <p class="lbl" data-t="readH"></p>
+    <div class="chips" id="ocrLangs">
+      <button class="chip" type="button" data-l="hin+eng" data-t="lHinEng"></button>
+      <button class="chip" type="button" data-l="eng" data-t="lEng"></button>
+      <button class="chip" type="button" data-l="ben+eng" data-t="lBenEng"></button>
+    </div>
+    <p class="hint" data-t="readHint"></p>
+
+    <div class="drop" id="drop" role="button" tabindex="0">
+      <b data-t="pickTitle"></b>
+      <span class="hint" data-t="pickHint"></span>
+      <div class="row" style="justify-content:center;margin-top:12px">
+        <button class="btn btn-main" id="pickBtn" type="button" data-t="pickBtn"></button>
+        <button class="btn" id="camBtn" type="button" data-t="camBtn"></button>
+      </div>
+    </div>
+    <input type="file" id="file" accept="image/*" multiple hidden>
+    <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+
+    <div class="prog hidden" id="prog"><div class="bar"><i id="barFill"></i></div><div class="ptxt" id="ptxt"></div></div>
+    <p class="err hidden" id="err" role="alert"></p>
+
+    <div class="out hidden" id="out">
+      <div class="thumbs" id="thumbs"></div>
+      <label class="lbl" for="text" data-t="resH"></label>
+      <textarea id="text" spellcheck="false"></textarea>
+      <div class="stat" id="stat"></div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn btn-ok" id="copyBtn" type="button" data-t="copy"></button>
+        <button class="btn" id="txtBtn" type="button" data-t="dlTxt"></button>
+        <button class="btn" id="shareBtn" type="button" data-t="share"></button>
+        <button class="btn" id="clearBtn" type="button" data-t="clear"></button>
+      </div>
+      <p class="hint" data-t="checkNote"></p>
+    </div>
+  </div>
+
+  <section class="info"><h2 data-t="aboutH"></h2><div id="about"></div></section>
+  <section class="info"><h2 data-t="howH"></h2><ol id="howList"></ol></section>
+  <section class="info"><h2 data-t="useH"></h2><ul id="useList"></ul></section>
+  <section class="info"><h2 data-t="tipsH"></h2><ul id="tipList"></ul></section>
+  <section class="info"><h2 data-t="probH"></h2><ul id="probList"></ul></section>
+  <section class="info"><h2 data-t="faqH"></h2><div id="faqList"></div></section>
+  <section class="info"><h2 data-t="privH"></h2><p data-t="privText"></p></section>
+  <section class="info"><h2 data-t="moreH"></h2><div class="more" id="more"></div></section>
+  <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/contact/">Contact</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy Policy</a> · <a href="https://nextgrade.in/terms/">Terms</a></footer>
+</div>
+
+<script>var ngW = (f) => function () { const r = f.apply(this, arguments); return window.ngBusy ? window.ngBusy(r) : r; };
+
+'use strict';
+const T = {
+  hi: {
+    brandSub: 'फ़्री · फ़ोटो फ़ोन से बाहर नहीं जाती', title: 'फ़ोटो से टेक्स्ट निकालें — Image to Text (हिंदी, English, বাংলা)',
+    sub: 'फ़ोटो, स्क्रीनशॉट या स्कैन किए पेज में लिखा टेक्स्ट पढ़कर अलग कर देता है — फिर कॉपी करें, बदलें या .txt फ़ाइल में सेव करें।',
+    privacy: 'आपकी फ़ोटो कहीं अपलोड नहीं होती। टेक्स्ट आपके फ़ोन/ब्राउज़र में ही पढ़ा जाता है।',
+    readH: 'फ़ोटो में कौन-सी भाषा लिखी है?', lHinEng: 'हिंदी + English', lEng: 'सिर्फ़ English', lBenEng: 'বাংলা + English',
+    readHint: 'पहली बार उस भाषा की पढ़ने वाली फ़ाइल (1.5–3 MB) डाउनलोड होती है; उसके बाद इसी ब्राउज़र में तुरंत चलता है।',
+    pickTitle: 'फ़ोटो चुनें — एक या कई', pickHint: 'JPG, PNG, WebP, स्क्रीनशॉट। कई फ़ोटो चुनें तो सबका टेक्स्ट एक के नीचे एक आता है।', pickBtn: '🖼️ गैलरी से चुनें', camBtn: '📸 कैमरे से लें',
+    loadingLib: 'पढ़ने का टूल खुल रहा है…', loadingLang: 'भाषा की फ़ाइल आ रही है…', reading: (i, n, p) => `फ़ोटो ${i}/${n} पढ़ी जा रही है… ${p}%`, done: '✅ हो गया',
+    resH: 'निकला हुआ टेक्स्ट (यहीं ठीक कर सकते हैं)', copy: '📋 कॉपी करें', copied: '✅ कॉपी हो गया', dlTxt: '⬇️ .txt सेव करें', share: '📲 शेयर', clear: '🗑️ साफ़ करें',
+    stat: (w, c) => `${w} शब्द · ${c} अक्षर`, checkNote: 'मशीन से पढ़ा टेक्स्ट है — नाम, नंबर और मात्राएँ एक बार ज़रूर जाँच लें।',
+    noText: 'इस फ़ोटो में कोई टेक्स्ट नहीं मिला। साफ़, सीधी और पास से ली गई फ़ोटो आज़माएँ।', failed: 'यह फ़ाइल नहीं खुल पाई। iPhone की HEIC फ़ोटो हो तो उसका स्क्रीनशॉट लेकर डालें।', netErr: 'भाषा की फ़ाइल डाउनलोड नहीं हो पाई — इंटरनेट देखकर दोबारा कोशिश करें।', saved: '✅ फ़ाइल सेव हो गई',
+    aboutH: 'Image to Text (OCR) क्या है?',
+    about: ['OCR यानी Optical Character Recognition — फ़ोटो में छपे अक्षरों को पहचानकर उन्हें असली टेक्स्ट में बदलना। फ़ोटो में लिखा टेक्स्ट आप कॉपी नहीं कर सकते; OCR के बाद वही टेक्स्ट WhatsApp, Word, ईमेल या किसी फ़ॉर्म में चिपकाया जा सकता है, और उसमें खोज (search) भी हो सकती है।', 'यह टूल खुले स्रोत वाले Tesseract इंजन से चलता है, जो आपके ब्राउज़र के अंदर ही काम करता है। हिंदी (देवनागरी), अंग्रेज़ी और बांग्ला — तीनों के छपे हुए अक्षर पढ़ता है, और एक ही फ़ोटो में हिंदी-अंग्रेज़ी मिली हो तो भी। साफ़ छपे पन्ने, किताब, नोटिस, बिल और स्क्रीनशॉट पर यह सबसे अच्छा काम करता है; हाथ की लिखावट ठीक से नहीं पढ़ पाता।'],
+    howH: 'कैसे इस्तेमाल करें', how: ['ऊपर फ़ोटो की भाषा चुनें — हिंदी वाले पेज के लिए <b>हिंदी + English</b>।', '<b>गैलरी से चुनें</b> या <b>कैमरे से लें</b>। स्क्रीनशॉट को सीधे पेस्ट (Ctrl+V) भी कर सकते हैं।', 'कुछ सेकंड रुकें — पट्टी में दिखता है कितना पढ़ा गया।', 'नीचे के बॉक्स में टेक्स्ट आ जाएगा; ग़लती हो तो वहीं ठीक कर लें।', '<b>कॉपी करें</b>, <b>.txt सेव करें</b> या <b>शेयर</b> करें।'],
+    useH: 'कब काम आता है', uses: ['किताब या गाइड के पन्ने की फ़ोटो से नोट्स बनाने हों — दोबारा टाइप किए बिना।', 'सरकारी नोटिस, सर्कुलर या अख़बार की कटिंग का टेक्स्ट WhatsApp पर भेजना हो।', 'स्क्रीनशॉट में आया मैसेज, पता या नंबर कॉपी करना हो।', 'पुराने छपे डॉक्यूमेंट को Word या Google Docs में बदलना हो।', 'बिल या रसीद से रक़म और तारीख़ उठानी हो।'],
+    tipsH: 'अच्छे नतीजे के लिए', tips: ['फ़ोटो सीधी और पास से लें — पूरा पेज फ़्रेम में हो, पर किनारे पर ख़ाली जगह कम हो।', 'अच्छी रोशनी रखें; परछाईं और चमक (glare) से अक्षर छूट जाते हैं।', 'धुँधली फ़ोटो की जगह दोबारा फ़ोटो लें — ज़ूम करके ली गई फ़ोटो अक्सर धुँधली होती है।', 'पेज टेढ़ा या मुड़ा हो तो पहले <a href="/tools/doc-scanner/">डॉक्यूमेंट स्कैनर</a> से सीधा करें।', 'सही भाषा चुनें: सिर्फ़ अंग्रेज़ी पेज पर "सिर्फ़ English" ज़्यादा सटीक है।', 'बहुत छोटे अक्षर हों तो पेज के आधे-आधे हिस्से की दो फ़ोटो लें।'],
+    probH: 'आम दिक़्क़तें और हल', probs: ['<b>मात्राएँ ग़लत आईं:</b> फ़ोटो धुँधली या छोटी है — पास से, अच्छी रोशनी में दोबारा लें।', '<b>टेक्स्ट उल्टा-पुल्टा क्रम में:</b> दो कॉलम वाले पेज (जैसे अख़बार) में एक-एक कॉलम की अलग फ़ोटो लें।', '<b>कुछ नहीं निकला:</b> फ़ोटो में लिखावट हाथ की है या बहुत सजावटी फ़ॉन्ट है — ऐसे अक्षर OCR ठीक से नहीं पढ़ता।', '<b>पहली बार बहुत देर लगी:</b> भाषा की फ़ाइल डाउनलोड हो रही थी; अगली बार तुरंत चलेगा।', '<b>PDF से टेक्स्ट चाहिए:</b> पहले <a href="/tools/pdf-to-jpg/">PDF → JPG</a> से पेज की फ़ोटो बनाएँ, फिर यहाँ डालें।'],
+    faqH: 'अक्सर पूछे जाने वाले सवाल', faq: [['क्या यह हिंदी फ़ोटो से टेक्स्ट निकालता है?', 'हाँ। "हिंदी + English" चुनें — देवनागरी में छपा हिंदी टेक्स्ट और बीच में आए अंग्रेज़ी शब्द, दोनों पढ़े जाते हैं।'], ['क्या मेरी फ़ोटो किसी सर्वर पर जाती है?', 'नहीं। फ़ोटो आपके फ़ोन/ब्राउज़र में ही पढ़ी जाती है। इंटरनेट सिर्फ़ पेज और भाषा की फ़ाइल पहली बार लाने के लिए चाहिए।'], ['क्या हाथ से लिखा टेक्स्ट पढ़ सकता है?', 'साफ़ और अलग-अलग लिखे बड़े अक्षर कभी-कभी पढ़ लेता है, पर आम लिखावट नहीं। यह छपे हुए टेक्स्ट के लिए बना है।'], ['कितना सही होता है?', 'साफ़ छपे पेज पर ज़्यादातर शब्द सही आते हैं; धुँधली, टेढ़ी या कम रोशनी वाली फ़ोटो में ग़लतियाँ बढ़ जाती हैं। नाम और नंबर हमेशा एक बार जाँच लें।'], ['क्या एक साथ कई फ़ोटो डाल सकते हैं?', 'हाँ, कई फ़ोटो चुनें — हर फ़ोटो का टेक्स्ट क्रम से एक के नीचे एक आता है।'], ['क्या यह मुफ़्त है?', 'हाँ, पूरी तरह मुफ़्त — कोई लॉगिन, कोई सीमा या वॉटरमार्क नहीं।']],
+    privH: 'आपकी फ़ोटो, आपके पास', privText: 'फ़ोटो पढ़ने का सारा काम आपके फ़ोन या कंप्यूटर के ब्राउज़र में होता है। फ़ोटो और टेक्स्ट किसी सर्वर पर नहीं भेजे जाते और हम उन्हें देख नहीं सकते। भाषा की फ़ाइल आपके ब्राउज़र में रख ली जाती है ताकि अगली बार डाउनलोड न करनी पड़े।',
+    moreH: 'और काम के टूल्स', footer: 'फ़्री टूल · कुछ भी अपलोड नहीं होता',
+  },
+  en: {
+    brandSub: 'Free · the photo never leaves your phone', title: 'Image to Text — copy text from a photo (Hindi, English, Bangla OCR)',
+    sub: 'Reads the text in a photo, screenshot or scanned page and gives it to you as plain text — copy it, edit it or save it as a .txt file.',
+    privacy: 'Your photo is never uploaded. The text is read inside your phone/browser.',
+    readH: 'Which language is written in the photo?', lHinEng: 'हिंदी + English', lEng: 'English only', lBenEng: 'বাংলা + English',
+    readHint: 'The first time, that language’s reading file (1.5–3 MB) downloads; after that it runs straight away in this browser.',
+    pickTitle: 'Choose photos — one or many', pickHint: 'JPG, PNG, WebP, screenshots. With several photos, their text comes one below the other.', pickBtn: '🖼️ From gallery', camBtn: '📸 Take a photo',
+    loadingLib: 'Opening the reader…', loadingLang: 'Getting the language file…', reading: (i, n, p) => `Reading photo ${i}/${n}… ${p}%`, done: '✅ Done',
+    resH: 'Text found (you can fix it here)', copy: '📋 Copy', copied: '✅ Copied', dlTxt: '⬇️ Save .txt', share: '📲 Share', clear: '🗑️ Clear',
+    stat: (w, c) => `${w} words · ${c} characters`, checkNote: 'This text was read by a machine — check names, numbers and spellings once.',
+    noText: 'No text was found in this photo. Try a sharp, straight photo taken closer.', failed: 'This file could not be opened. If it is an iPhone HEIC photo, take a screenshot of it and use that.', netErr: 'The language file could not be downloaded — check the internet and try again.', saved: '✅ File saved',
+    aboutH: 'What is Image to Text (OCR)?',
+    about: ['OCR — Optical Character Recognition — recognises the letters printed in a photo and turns them into real text. You cannot copy text out of a photo; after OCR the same text can be pasted into WhatsApp, Word, an email or a form, and searched.', 'This tool runs the open-source Tesseract engine inside your browser. It reads printed Hindi (Devanagari), English and Bangla, including a photo that mixes Hindi and English. It works best on clearly printed pages, books, notices, bills and screenshots; it cannot read handwriting reliably.'],
+    howH: 'How to use it', how: ['Choose the photo’s language at the top — <b>हिंदी + English</b> for a Hindi page.', 'Tap <b>From gallery</b> or <b>Take a photo</b>. You can also paste a screenshot (Ctrl+V).', 'Wait a few seconds — the bar shows how much has been read.', 'The text appears in the box below; fix any mistakes right there.', '<b>Copy</b>, <b>Save .txt</b> or <b>Share</b> it.'],
+    useH: 'When it helps', uses: ['Making notes from a photo of a book or guide page — without retyping.', 'Sending the text of a government notice, circular or newspaper cutting on WhatsApp.', 'Copying a message, address or number that is inside a screenshot.', 'Turning an old printed document into Word or Google Docs.', 'Picking the amount and date out of a bill or receipt.'],
+    tipsH: 'For best results', tips: ['Take the photo straight and close — the whole page in the frame, with little empty border.', 'Use good light; shadows and glare make letters disappear.', 'Retake a blurry photo instead of using it — zoomed-in photos are often blurry.', 'If the page is tilted or curled, straighten it first with the <a href="/tools/doc-scanner/">Document scanner</a>.', 'Pick the right language: “English only” is more accurate on an English-only page.', 'If the letters are very small, take two photos, each of half the page.'],
+    probH: 'Common problems and fixes', probs: ['<b>Matras or letters are wrong:</b> the photo is blurry or small — retake it closer, in good light.', '<b>Text comes out in a jumbled order:</b> on two-column pages (like newspapers), photograph one column at a time.', '<b>Nothing was found:</b> the writing is by hand or in a very decorative font — OCR does not read those well.', '<b>The first run was slow:</b> the language file was downloading; next time it is instant.', '<b>Need text from a PDF:</b> make page images with <a href="/tools/pdf-to-jpg/">PDF → JPG</a> first, then add them here.'],
+    faqH: 'Frequently asked questions', faq: [['Can it get text from a Hindi photo?', 'Yes. Choose “हिंदी + English” — printed Devanagari Hindi and any English words in between are both read.'], ['Does my photo go to a server?', 'No. The photo is read inside your phone/browser. The internet is only needed the first time, to load the page and the language file.'], ['Can it read handwriting?', 'Sometimes clear, separate capital-style letters, but not everyday handwriting. It is made for printed text.'], ['How accurate is it?', 'On a clearly printed page most words come out right; blurry, tilted or dim photos give more mistakes. Always check names and numbers once.'], ['Can I add several photos at once?', 'Yes — choose several, and each photo’s text comes in order, one below the other.'], ['Is it free?', 'Yes, completely free — no login, no limit, no watermark.']],
+    privH: 'Your photo stays with you', privText: 'All the reading happens in your phone’s or computer’s browser. Photos and text are not sent to any server, and we cannot see them. The language file is kept in your browser so it does not have to download again.',
+    moreH: 'More handy tools', footer: 'Free tool · nothing is uploaded',
+  },
+  hinglish: {
+    brandSub: 'Free · photo phone se bahar nahi jaati', title: 'Photo se text nikalo — Image to Text (Hindi, English, Bangla)',
+    sub: 'Photo, screenshot ya scan kiye page mein likha text padh kar alag kar deta hai — phir copy karo, badlo ya .txt file mein save karo.',
+    privacy: 'Aapki photo kahin upload nahi hoti. Text aapke phone/browser mein hi padha jaata hai.',
+    readH: 'Photo mein kaun-si bhasha likhi hai?', lHinEng: 'हिंदी + English', lEng: 'Sirf English', lBenEng: 'বাংলা + English',
+    readHint: 'Pehli baar us bhasha ki padhne wali file (1.5–3 MB) download hoti hai; uske baad isi browser mein turant chalta hai.',
+    pickTitle: 'Photo chuno — ek ya kai', pickHint: 'JPG, PNG, WebP, screenshot. Kai photo chuno to sabka text ek ke neeche ek aata hai.', pickBtn: '🖼️ Gallery se chuno', camBtn: '📸 Camera se lo',
+    loadingLib: 'Padhne ka tool khul raha hai…', loadingLang: 'Bhasha ki file aa rahi hai…', reading: (i, n, p) => `Photo ${i}/${n} padhi ja rahi hai… ${p}%`, done: '✅ Ho gaya',
+    resH: 'Nikla hua text (yahin theek kar sakte ho)', copy: '📋 Copy karo', copied: '✅ Copy ho gaya', dlTxt: '⬇️ .txt save karo', share: '📲 Share', clear: '🗑️ Saaf karo',
+    stat: (w, c) => `${w} shabd · ${c} akshar`, checkNote: 'Machine se padha text hai — naam, number aur matra ek baar zaroor jaanch lo.',
+    noText: 'Is photo mein koi text nahi mila. Saaf, seedhi aur paas se li gayi photo try karo.', failed: 'Yeh file nahi khul payi. iPhone ki HEIC photo ho to uska screenshot lekar daalo.', netErr: 'Bhasha ki file download nahi ho payi — internet dekh kar dobara koshish karo.', saved: '✅ File save ho gayi',
+    aboutH: 'Image to Text (OCR) kya hai?',
+    about: ['OCR yaani Optical Character Recognition — photo mein chhape akshar pehchaan kar unhe asli text mein badalna. Photo mein likha text aap copy nahi kar sakte; OCR ke baad wahi text WhatsApp, Word, email ya kisi form mein chipkaya ja sakta hai, aur usmein search bhi ho sakti hai.', 'Yeh tool open-source Tesseract engine se chalta hai, jo aapke browser ke andar hi kaam karta hai. Hindi (Devanagari), English aur Bangla — teeno ke chhape akshar padhta hai, aur ek hi photo mein Hindi-English mili ho to bhi. Saaf chhape panne, kitaab, notice, bill aur screenshot par yeh sabse achha kaam karta hai; haath ki likhawat theek se nahi padh paata.'],
+    howH: 'Kaise istemaal karein', how: ['Upar photo ki bhasha chuno — Hindi wale page ke liye <b>हिंदी + English</b>.', '<b>Gallery se chuno</b> ya <b>Camera se lo</b>. Screenshot ko seedha paste (Ctrl+V) bhi kar sakte ho.', 'Kuch second ruko — patti mein dikhta hai kitna padha gaya.', 'Neeche ke box mein text aa jaayega; galti ho to wahin theek kar lo.', '<b>Copy karo</b>, <b>.txt save karo</b> ya <b>Share</b> karo.'],
+    useH: 'Kab kaam aata hai', uses: ['Kitaab ya guide ke panne ki photo se notes banane hon — dobara type kiye bina.', 'Sarkari notice, circular ya akhbaar ki katting ka text WhatsApp par bhejna ho.', 'Screenshot mein aaya message, pata ya number copy karna ho.', 'Purane chhape document ko Word ya Google Docs mein badalna ho.', 'Bill ya raseed se rakam aur tareekh uthani ho.'],
+    tipsH: 'Achhe nateeje ke liye', tips: ['Photo seedhi aur paas se lo — poora page frame mein ho, par kinaare par khaali jagah kam ho.', 'Achhi roshni rakho; parchhai aur chamak (glare) se akshar chhoot jaate hain.', 'Dhundhli photo ki jagah dobara photo lo — zoom karke li gayi photo aksar dhundhli hoti hai.', 'Page tedha ya muda ho to pehle <a href="/tools/doc-scanner/">Document scanner</a> se seedha karo.', 'Sahi bhasha chuno: sirf English page par "Sirf English" zyada sahi hai.', 'Bahut chhote akshar hon to page ke aadhe-aadhe hisse ki do photo lo.'],
+    probH: 'Aam dikkatein aur hal', probs: ['<b>Matra galat aayi:</b> photo dhundhli ya chhoti hai — paas se, achhi roshni mein dobara lo.', '<b>Text ulta-pulta kram mein:</b> do column wale page (jaise akhbaar) mein ek-ek column ki alag photo lo.', '<b>Kuch nahi nikla:</b> photo mein likhawat haath ki hai ya bahut sajawati font hai — aise akshar OCR theek se nahi padhta.', '<b>Pehli baar bahut der lagi:</b> bhasha ki file download ho rahi thi; agli baar turant chalega.', '<b>PDF se text chahiye:</b> pehle <a href="/tools/pdf-to-jpg/">PDF → JPG</a> se page ki photo banao, phir yahan daalo.'],
+    faqH: 'Aksar poochhe jaane wale sawaal', faq: [['Kya yeh Hindi photo se text nikaalta hai?', 'Haan. "हिंदी + English" chuno — Devanagari mein chhapa Hindi text aur beech mein aaye English shabd, dono padhe jaate hain.'], ['Kya meri photo kisi server par jaati hai?', 'Nahi. Photo aapke phone/browser mein hi padhi jaati hai. Internet sirf page aur bhasha ki file pehli baar laane ke liye chahiye.'], ['Kya haath se likha text padh sakta hai?', 'Saaf aur alag-alag likhe bade akshar kabhi-kabhi padh leta hai, par aam likhawat nahi. Yeh chhape hue text ke liye bana hai.'], ['Kitna sahi hota hai?', 'Saaf chhape page par zyadatar shabd sahi aate hain; dhundhli, tedhi ya kam roshni wali photo mein galtiyan badh jaati hain. Naam aur number hamesha ek baar jaanch lo.'], ['Kya ek saath kai photo daal sakte hain?', 'Haan, kai photo chuno — har photo ka text kram se ek ke neeche ek aata hai.'], ['Kya yeh free hai?', 'Haan, poori tarah free — koi login, koi limit ya watermark nahi.']],
+    privH: 'Aapki photo, aapke paas', privText: 'Photo padhne ka saara kaam aapke phone ya computer ke browser mein hota hai. Photo aur text kisi server par nahi bheje jaate aur hum unhe dekh nahi sakte. Bhasha ki file aapke browser mein rakh li jaati hai taaki agli baar download na karni pade.',
+    moreH: 'Aur kaam ke tools', footer: 'Free tool · kuch bhi upload nahi hota',
+  },
+  bn: {
+    brandSub: 'ফ্রি · ছবি ফোনের বাইরে যায় না', title: 'ছবি থেকে লেখা বের করো — Image to Text (বাংলা, হিন্দি, English)',
+    sub: 'ছবি, স্ক্রিনশট বা স্ক্যান করা পাতায় লেখা অংশ পড়ে আলাদা করে দেয় — তারপর কপি করো, বদলাও বা .txt ফাইলে সেভ করো।',
+    privacy: 'তোমার ছবি কোথাও আপলোড হয় না। লেখা তোমার ফোন/ব্রাউজারেই পড়া হয়।',
+    readH: 'ছবিতে কোন ভাষায় লেখা?', lHinEng: 'हिंदी + English', lEng: 'শুধু English', lBenEng: 'বাংলা + English',
+    readHint: 'প্রথমবার সেই ভাষার পড়ার ফাইল (1.5–3 MB) নামে; তারপর এই ব্রাউজারে সঙ্গে সঙ্গে চলে।',
+    pickTitle: 'ছবি বাছো — একটা বা অনেক', pickHint: 'JPG, PNG, WebP, স্ক্রিনশট। অনেক ছবি বাছলে সবার লেখা একটার নিচে আরেকটা আসে।', pickBtn: '🖼️ গ্যালারি থেকে', camBtn: '📸 ক্যামেরায় তোলো',
+    loadingLib: 'পড়ার টুল খুলছে…', loadingLang: 'ভাষার ফাইল আসছে…', reading: (i, n, p) => `ছবি ${i}/${n} পড়া হচ্ছে… ${p}%`, done: '✅ হয়ে গেছে',
+    resH: 'পাওয়া লেখা (এখানেই ঠিক করা যায়)', copy: '📋 কপি করো', copied: '✅ কপি হয়েছে', dlTxt: '⬇️ .txt সেভ করো', share: '📲 শেয়ার', clear: '🗑️ মুছে ফেলো',
+    stat: (w, c) => `${w} শব্দ · ${c} অক্ষর`, checkNote: 'মেশিনে পড়া লেখা — নাম, নম্বর আর বানান একবার মিলিয়ে নাও।',
+    noText: 'এই ছবিতে কোনো লেখা পাওয়া যায়নি। পরিষ্কার, সোজা আর কাছ থেকে তোলা ছবি দাও।', failed: 'এই ফাইল খোলা গেল না। iPhone-এর HEIC ছবি হলে তার স্ক্রিনশট নিয়ে দাও।', netErr: 'ভাষার ফাইল নামানো গেল না — ইন্টারনেট দেখে আবার চেষ্টা করো।', saved: '✅ ফাইল সেভ হয়েছে',
+    aboutH: 'Image to Text (OCR) কী?',
+    about: ['OCR মানে Optical Character Recognition — ছবিতে ছাপা অক্ষর চিনে সেগুলোকে আসল লেখায় বদলানো। ছবির লেখা কপি করা যায় না; OCR-এর পরে সেই লেখা WhatsApp, Word, ইমেল বা কোনো ফর্মে বসানো যায়, আর তাতে খোঁজাও যায়।', 'এই টুল ওপেন-সোর্স Tesseract ইঞ্জিনে তোমার ব্রাউজারের ভেতরেই চলে। বাংলা, হিন্দি (দেবনাগরী) আর ইংরেজি — তিনটের ছাপা অক্ষর পড়ে, এক ছবিতে বাংলা-ইংরেজি মেশানো থাকলেও। পরিষ্কার ছাপা পাতা, বই, নোটিস, বিল আর স্ক্রিনশটে সবচেয়ে ভালো কাজ করে; হাতের লেখা ঠিকমতো পড়তে পারে না।'],
+    howH: 'কীভাবে ব্যবহার করবে', how: ['ওপরে ছবির ভাষা বাছো — বাংলা পাতার জন্য <b>বাংলা + English</b>।', '<b>গ্যালারি থেকে</b> বাছো বা <b>ক্যামেরায় তোলো</b>। স্ক্রিনশট সরাসরি পেস্টও (Ctrl+V) করা যায়।', 'কয়েক সেকেন্ড অপেক্ষা করো — বারে দেখায় কতটা পড়া হলো।', 'নিচের বক্সে লেখা আসবে; ভুল থাকলে সেখানেই ঠিক করো।', '<b>কপি করো</b>, <b>.txt সেভ করো</b> বা <b>শেয়ার</b> করো।'],
+    useH: 'কখন কাজে লাগে', uses: ['বই বা গাইডের পাতার ছবি থেকে নোট বানাতে — আবার টাইপ না করে।', 'সরকারি নোটিস, সার্কুলার বা খবরের কাগজের কাটিংয়ের লেখা WhatsApp-এ পাঠাতে।', 'স্ক্রিনশটে থাকা মেসেজ, ঠিকানা বা নম্বর কপি করতে।', 'পুরোনো ছাপা ডকুমেন্ট Word বা Google Docs-এ আনতে।', 'বিল বা রসিদ থেকে টাকার অঙ্ক আর তারিখ তুলতে।'],
+    tipsH: 'ভালো ফলের জন্য', tips: ['ছবি সোজা আর কাছ থেকে তোলো — পুরো পাতা ফ্রেমে থাকুক, ধারে ফাঁকা জায়গা কম।', 'ভালো আলো রাখো; ছায়া আর চকচকে আলোয় অক্ষর হারিয়ে যায়।', 'ঝাপসা ছবির বদলে আবার তোলো — জুম করে তোলা ছবি প্রায়ই ঝাপসা হয়।', 'পাতা বাঁকা বা ভাঁজ হলে আগে <a href="/tools/doc-scanner/">ডকুমেন্ট স্ক্যানার</a> দিয়ে সোজা করো।', 'ঠিক ভাষা বাছো: শুধু ইংরেজি পাতায় “শুধু English” বেশি নির্ভুল।', 'অক্ষর খুব ছোট হলে পাতার অর্ধেক-অর্ধেক করে দুটো ছবি তোলো।'],
+    probH: 'সাধারণ সমস্যা ও সমাধান', probs: ['<b>কার-চিহ্ন বা অক্ষর ভুল:</b> ছবি ঝাপসা বা ছোট — কাছ থেকে, ভালো আলোয় আবার তোলো।', '<b>লেখার ক্রম এলোমেলো:</b> দুই কলামের পাতায় (যেমন খবরের কাগজ) একেকটা কলামের আলাদা ছবি তোলো।', '<b>কিছুই পাওয়া গেল না:</b> লেখা হাতের বা খুব সাজানো ফন্টের — OCR এগুলো ভালো পড়ে না।', '<b>প্রথমবার অনেক দেরি হলো:</b> ভাষার ফাইল নামছিল; পরেরবার সঙ্গে সঙ্গে চলবে।', '<b>PDF থেকে লেখা চাই:</b> আগে <a href="/tools/pdf-to-jpg/">PDF → JPG</a> দিয়ে পাতার ছবি বানাও, তারপর এখানে দাও।'],
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন', faq: [['বাংলা ছবি থেকে লেখা বের করা যায়?', 'হ্যাঁ। “বাংলা + English” বাছো — ছাপা বাংলা আর মাঝে থাকা ইংরেজি শব্দ, দুটোই পড়া হয়।'], ['আমার ছবি কি কোনো সার্ভারে যায়?', 'না। ছবি তোমার ফোন/ব্রাউজারেই পড়া হয়। ইন্টারনেট শুধু প্রথমবার পাতা আর ভাষার ফাইল আনতে লাগে।'], ['হাতের লেখা পড়তে পারে?', 'পরিষ্কার, আলাদা করে লেখা বড় অক্ষর কখনো কখনো পারে, কিন্তু সাধারণ হাতের লেখা নয়। এটা ছাপা লেখার জন্য তৈরি।'], ['কতটা নির্ভুল?', 'পরিষ্কার ছাপা পাতায় বেশিরভাগ শব্দ ঠিক আসে; ঝাপসা, বাঁকা বা কম আলোর ছবিতে ভুল বাড়ে। নাম আর নম্বর সবসময় একবার মিলিয়ে নাও।'], ['একসঙ্গে অনেক ছবি দেওয়া যায়?', 'হ্যাঁ, কয়েকটা বাছো — প্রতিটা ছবির লেখা ক্রমে একটার নিচে আরেকটা আসে।'], ['এটা কি বিনামূল্যে?', 'হ্যাঁ, পুরোপুরি বিনামূল্যে — লগইন, সীমা বা ওয়াটারমার্ক নেই।']],
+    privH: 'তোমার ছবি তোমার কাছেই', privText: 'ছবি পড়ার সব কাজ তোমার ফোন বা কম্পিউটারের ব্রাউজারে হয়। ছবি আর লেখা কোনো সার্ভারে পাঠানো হয় না, আমরা দেখতেও পাই না। ভাষার ফাইল তোমার ব্রাউজারে রেখে দেওয়া হয়, যাতে পরেরবার আবার নামাতে না হয়।',
+    moreH: 'আরও কাজের টুলস', footer: 'ফ্রি টুল · কিছুই আপলোড হয় না',
+  },
+};
+
+// ---------- helpers
+const $ = (id) => document.getElementById(id);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const LANGS = ['hi', 'en', 'hinglish', 'bn'];
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('ocr-lang')) ? store.get('ocr-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const strip = (s) => String(s).replace(/<[^>]+>/g, '');
+let toastTimer = 0;
+const toast = (msg) => { let el = document.querySelector('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); } el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), 3000); };
+const OCR_LANGS = ['hin+eng', 'eng', 'ben+eng'];
+let ocrLang = OCR_LANGS.includes(store.get('ocr-read')) ? store.get('ocr-read') : lang === 'bn' ? 'ben+eng' : lang === 'en' ? 'eng' : 'hin+eng';
+
+// ---------- engine (Tesseract.js 5, self-hosted in ./lib; LSTM-only core + "best_int" language data)
+const LIB = new URL('lib/', location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '')).href;
+let libP = null; let worker = null; let workerLang = '';
+const loadLib = () => libP || (libP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = `${LIB}tesseract.min.js`; s.onload = res; s.onerror = () => { libP = null; rej(new Error('lib')); }; document.head.appendChild(s); }));
+let progressCb = null;
+const getWorker = ngW(async (langs) => {
+  await loadLib();
+  if (worker && workerLang === langs) return worker;
+  if (worker) { await worker.terminate(); worker = null; }
+  setProg(2, t('loadingLang'));
+  worker = await Tesseract.createWorker(langs.split('+'), 1, {
+    workerPath: `${LIB}worker.min.js`, corePath: `${LIB}core/`, langPath: `${LIB}lang`,
+    logger: (m) => { if (progressCb) progressCb(m); },
+  });
+  workerLang = langs;
+  return worker;
+});
+
+// Photos larger than this are scaled down first (phone memory); small ones are scaled up a little, which helps Tesseract.
+const MAX_SIDE = 3000; const MIN_SIDE = 1000;
+const toCanvas = ngW(async (file) => {
+  let src;
+  if (window.createImageBitmap) { try { src = await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { src = null; } }
+  if (!src) { const url = URL.createObjectURL(file); try { const img = new Image(); img.src = url; await img.decode(); src = img; } finally { URL.revokeObjectURL(url); } }
+  const w0 = src.naturalWidth || src.width; const h0 = src.naturalHeight || src.height; const big = Math.max(w0, h0);
+  const s = big > MAX_SIDE ? MAX_SIDE / big : big < MIN_SIDE ? Math.min(2, MIN_SIDE / big) : 1;
+  const c = document.createElement('canvas'); c.width = Math.round(w0 * s); c.height = Math.round(h0 * s);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, c.width, c.height);
+  if (src.close) src.close();
+  return c;
+});
+
+// ---------- UI state
+let busy = false; let thumbs = [];
+const setProg = (p, msg) => { $('prog').classList.remove('hidden'); $('barFill').style.width = `${Math.max(0, Math.min(100, p))}%`; $('ptxt').textContent = msg; };
+const showErr = (msg) => { $('err').textContent = msg; $('err').classList.toggle('hidden', !msg); };
+const updateStat = () => { const v = $('text').value.trim(); $('stat').textContent = v ? t('stat')(v.split(/\s+/).length, v.replace(/\s/g, '').length) : ''; };
+// Tesseract puts a space between Devanagari/Bengali letters at times and leaves runs of blank lines: tidy both.
+const tidy = (s) => s.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+
+const readFiles = ngW(async (files) => {
+  const list = [...files].filter((f) => f && (f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(f.name || '')));
+  if (!list.length || busy) return;
+  busy = true; showErr(''); setControls();
+  const parts = []; const n = list.length; let failedAny = false;
+  try {
+    setProg(1, t('loadingLib'));
+    const w = await getWorker(ocrLang);
+    for (let i = 0; i < n; i += 1) {
+      progressCb = (m) => { if (m.status === 'recognizing text') setProg(Math.round(((i + m.progress) / n) * 100), t('reading')(i + 1, n, Math.round(m.progress * 100))); };
+      setProg(Math.round((i / n) * 100), t('reading')(i + 1, n, 0));
+      let c;
+      try { c = await toCanvas(list[i]); } catch (e) { failedAny = true; continue; }
+      const url = c.toDataURL('image/jpeg', 0.6); thumbs.push(url);
+      const { data } = await w.recognize(c);
+      const txt = tidy(data.text || '');
+      if (txt) parts.push(n > 1 ? `— ${i + 1} —\n${txt}` : txt);
+    }
+    progressCb = null;
+    const prev = $('text').value.trim();
+    const add = parts.join('\n\n');
+    $('text').value = prev && add ? `${prev}\n\n${add}` : prev || add;
+    $('thumbs').innerHTML = thumbs.map((u) => `<img src="${u}" alt="">`).join('');
+    $('out').classList.toggle('hidden', !$('text').value.trim() && !thumbs.length);
+    updateStat();
+    setProg(100, t('done'));
+    if (!parts.length) showErr(failedAny ? t('failed') : t('noText'));
+    else if (failedAny) showErr(t('failed'));
+  } catch (e) {
+    progressCb = null; $('prog').classList.add('hidden');
+    showErr(String(e && e.message || e).match(/lib|fetch|network|traineddata|Failed/i) ? t('netErr') : t('failed'));
+    if (worker) { try { await worker.terminate(); } catch (e2) { /* gone */ } worker = null; workerLang = ''; }
+  }
+  busy = false; setControls();
+});
+
+const setControls = () => { ['pickBtn', 'camBtn'].forEach((id) => { $(id).disabled = busy; }); $('drop').style.opacity = busy ? '.6' : ''; };
+const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+
+// ---------- language / text
+const applyChips = () => document.querySelectorAll('#ocrLangs .chip').forEach((b) => b.classList.toggle('on', b.dataset.l === ocrLang));
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'hi-Latn' : lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('langSel').value = lang;
+  $('about').innerHTML = t('about').map((p) => `<p>${p}</p>`).join('');
+  $('howList').innerHTML = t('how').map((s) => `<li>${s}</li>`).join('');
+  $('useList').innerHTML = t('uses').map((s) => `<li>${s}</li>`).join('');
+  $('tipList').innerHTML = t('tips').map((s) => `<li>${s}</li>`).join('');
+  $('probList').innerHTML = t('probs').map((s) => `<li>${s}</li>`).join('');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
+  const more = [['/tools/doc-scanner/', '📄 Doc scanner'], ['/tools/pdf-to-jpg/', '🖼️ PDF → JPG'], ['/tools/hindi-typing/', '⌨️ Hindi typing'], ['/tools/voice-typing/', '🎤 Voice typing'], ['/tools/krutidev/', '🔤 Krutidev ↔ Unicode'], ['/tools/word-counter/', '🔢 Word counter']];
+  $('more').innerHTML = more.map(([h, n]) => `<a href="${h}?lang=${lang}">${n}</a>`).join('');
+  applyChips(); updateStat();
+};
+
+// ---------- events
+$('langSel').addEventListener('change', (e) => { lang = e.target.value; store.set('ocr-lang', lang); applyLang(); });
+$('ocrLangs').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b || busy) return; ocrLang = b.dataset.l; store.set('ocr-read', ocrLang); applyChips(); });
+$('pickBtn').addEventListener('click', (e) => { e.stopPropagation(); $('file').click(); });
+$('camBtn').addEventListener('click', (e) => { e.stopPropagation(); $('cam').click(); });
+$('drop').addEventListener('click', () => { if (!busy) $('file').click(); });
+$('drop').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!busy) $('file').click(); } });
+$('drop').addEventListener('dragover', (e) => { e.preventDefault(); $('drop').classList.add('over'); });
+$('drop').addEventListener('dragleave', () => $('drop').classList.remove('over'));
+$('drop').addEventListener('drop', (e) => { e.preventDefault(); $('drop').classList.remove('over'); readFiles(e.dataTransfer.files); });
+document.addEventListener('paste', (e) => { if (e.target === $('text')) return; const f = [...(e.clipboardData ? e.clipboardData.files : [])]; if (f.length) readFiles(f); });
+$('file').addEventListener('change', (e) => { readFiles(e.target.files); e.target.value = ''; });
+$('cam').addEventListener('change', (e) => { readFiles(e.target.files); e.target.value = ''; });
+$('text').addEventListener('input', updateStat);
+$('copyBtn').addEventListener('click', async () => {
+  const v = $('text').value; if (!v) return;
+  try { await navigator.clipboard.writeText(v); } catch (e) { $('text').select(); document.execCommand('copy'); }
+  toast(t('copied'));
+});
+$('txtBtn').addEventListener('click', () => { const v = $('text').value; if (!v) return; download(new Blob([v], { type: 'text/plain;charset=utf-8' }), 'image-text.txt'); toast(t('saved')); });
+$('shareBtn').addEventListener('click', async () => {
+  const v = $('text').value; if (!v) return;
+  if (navigator.share) { try { await navigator.share({ text: v }); } catch (e) { /* cancelled */ } return; }
+  try { await navigator.clipboard.writeText(v); toast(t('copied')); } catch (e) { /* no clipboard */ }
+});
+$('clearBtn').addEventListener('click', () => { if (busy) return; $('text').value = ''; thumbs = []; $('thumbs').innerHTML = ''; $('out').classList.add('hidden'); $('prog').classList.add('hidden'); showErr(''); updateStat(); });
+
+// ---------- start
+$('year').textContent = new Date().getFullYear();
+applyLang();
+
+// test hook (local headless tests only)
+window.__ocr = { read: async (urls) => { const files = await Promise.all(urls.map(async (u, i) => { const b = await (await fetch(u)).blob(); return new File([b], `p${i}.png`, { type: b.type }); })); await readFiles(files); return $('text').value; }, setRead: (l) => { ocrLang = l; applyChips(); } };
+</script>
+</body>
+</html>
