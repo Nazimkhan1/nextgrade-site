@@ -385,8 +385,25 @@ const SPEECH = { hi: 'hi-IN', en: 'en-IN', hinglish: 'en-IN', bn: 'bn-IN' };
 // Facts on these pages must be re-checked every January (TASK.md).
 const TITLE_YEAR = Math.max(2026, new Date(Date.now() + 5.5 * 36e5).getUTCFullYear());
 const freshYear = (t) => t.replace(/\(2026\)/g, `(${TITLE_YEAR})`).replace(/(Surya Ghar|सूर्य घर|সূর্য ঘর) 2026\)/g, `$1 ${TITLE_YEAR})`);
+// AdSense said no on 10 Dec 2026: "insufficient content / content quality". About 5,000 of our 10,400 pages were
+// one template with only the city or number changed (weather, number in words, namaz time, Ramzan; RTO in Hinglish
+// and Bangla), and they brought ~1% of search clicks (GSC, 3 months to 9 Dec). Those pages stay up and linked from
+// their hub, but get noindex and leave the sitemap. Pages Google already shows (src/keep-index.json, from that GSC
+// export) keep indexing. RTO in Hindi/English brings ~40% of clicks, so it stays.
+const THIN_SECS = ['mausam', 'number-in-words', 'namaz-time', 'ramzan'];
+const THIN_LANG_SECS = { rto: ['hinglish', 'bn'] };
+const KEEP_INDEX = new Set(JSON.parse(readFileSync(new URL('./src/keep-index.json', import.meta.url), 'utf8')));
+const thinTemplate = (L, path) => {
+  const m = /^\/([^/]+)\/[^/]+\/$/.exec(path);
+  if (!m || !(THIN_SECS.includes(m[1]) || (THIN_LANG_SECS[m[1]] || []).includes(L.code))) return false;
+  return !KEEP_INDEX.has(P(L, path));
+};
+// Until AdSense approves the site: no ad code on RTO code pages either. They stay indexed (≈40% of search clicks)
+// but are one template per code, and AdSense says "don't place the ad code on auto-generated pages". Remove after approval.
+const NO_AD_RE = /^\/rto\/[^/]+\/$/;
 function page(L, { path, title, description, body, jsonLd = [], scripts = [], langs = LANGS, extraFonts = '', noindex = false, altLangs = langs, ogImage = OG_BY_PATH[path] }) {
   const T = ui[L.code];
+  noindex = noindex || thinTemplate(L, path);
   title = freshYear(title);
   if (L.prefix) body = body.replace(/href="\/(privacy-policy|terms|disclaimer)\/"/g, `href="${L.prefix}/$1/"`); // policy pages exist in every language
   const img = ogImage ? `${SITE}${ogImage}` : 'https://nextgrade.in/og-image.jpg', imgH = ogImage ? 675 : 630; // own 16:9 image where we have one (src/og-cards.mjs)
@@ -433,7 +450,7 @@ ${alternates}
 <script>try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="/assets/style.css?v=${V}">
 <meta name="google-adsense-account" content="${ADSENSE}">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}" crossorigin="anonymous"></script>
+${noindex || NO_AD_RE.test(path) ? '' : `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}" crossorigin="anonymous"></script>`}
 ${ld}
 </head>
 <body>
@@ -1580,7 +1597,7 @@ ${x.long.map((s) => `<h3>${esc(s.h)}</h3>\n${paragraphs(s.p)}`).join('\n')}
 <p class="sp-tools no-print"><button class="btn btn-ghost sp-listen" type="button" data-target="nb-long">${esc(SU.listen)}</button></p></section>
 <h2>${esc(U.faqH)}</h2>
 ${faqBlock(faq)}
-${e.links ? `<p class="chips no-print">${e.links.map(([h, n]) => `<a class="tag" href="${P(L, h)}">${esc(n[L.code])}</a>`).join(' ')}</p>` : ''}
+${e.links ? `<p class="chips no-print">${e.links.map(([h, n]) => `<a class="tag" href="${L.code === 'hinglish' && ['/navratri/', '/tiranga-niyam/'].includes(h) ? h : P(L, h)}">${esc(n[L.code])}</a>`).join(' ')}</p>` : ''}
 ${others.length ? `<h2 class="no-print">${esc(U.more)}</h2>\n<div class="grid no-print">${others.map(card).join('')}</div>` : ''}
 </article>`,
       }));
