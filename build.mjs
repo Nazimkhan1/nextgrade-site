@@ -2320,6 +2320,8 @@ tools.forEach((t) => {
     return [L.code, { head: html.match(/<header class="site-head">[\s\S]*?<\/header>/)[0], foot: html.match(/<footer class="site-foot">[\s\S]*?<\/footer>/)[0] }];
   }));
   const top = LANGS.map((L) => `<div class="ngc ngc-top" data-ngc="${L.code}"${L.code === 'hi' ? '' : ' hidden'}>${parts[L.code].head}</div>`).join('');
+  const BUSY = { hi: 'काम चल रहा है…', en: 'Working…', hinglish: 'Kaam chal raha hai…', bn: 'কাজ চলছে…' };
+  const toolTop = LANGS.map((L) => `<div class="ngc ngc-top" data-ngc="${L.code}"${L.code === 'hi' ? '' : ' hidden'}>${parts[L.code].head.replace('<div class="head-right">', `<div class="head-right"><span class="ng-busy" role="status" aria-label="${BUSY[L.code]}" title="${BUSY[L.code]}" hidden></span>`)}</div>`).join('');
   const bottom = LANGS.map((L) => `<div class="ngc ngc-bottom" data-ngc="${L.code}"${L.code === 'hi' ? '' : ' hidden'}>${parts[L.code].foot}</div>`).join('');
   const GAME = Object.fromEntries(LANGS.map((L) => [L.code, L.game]));
   const js = `<script>(function(){var G=${JSON.stringify(GAME)};function cur(){var q=new URLSearchParams(location.search).get('lang'),h=(document.documentElement.lang||'hi').toLowerCase();if(h==='hi-latn'||q==='hinglish')return 'hinglish';if(h.indexOf('bn')===0)return 'bn';if(h.indexOf('en')===0)return 'en';if(h.indexOf('hi')===0)return 'hi';return G[q]?q:'hi';}
@@ -2337,7 +2339,10 @@ document.addEventListener('click',function(e){document.querySelectorAll('.ngc de
     + 'footer:not(.site-foot){display:none!important}'
     + 'header:not(.site-head)>a.brand,header:not(.site-head) select.langsel{display:none!important}'
     + ':where(h1,h2,h3):not(.ngc *){font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif!important;letter-spacing:-.01em}'
-    + ':where(h1):not(.ngc *){font-weight:800}</style>';
+    + ':where(h1):not(.ngc *){font-weight:800}'
+    // processing spinner in the site header (user 11 Dec): a tool shows it with document.querySelectorAll('.ng-busy') while it works
+    + '.ng-busy{width:22px;height:22px;border:3px solid #eadfce;border-top-color:#e8590c;border-radius:50%;animation:ngbusy .8s linear infinite;flex:none;align-self:center;margin-right:4px}'
+    + '.ng-busy[hidden]{display:none!important}@keyframes ngbusy{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.ng-busy{animation-duration:2.4s}}</style>';
   // One colour scheme for every tool (user 1 Dec: "orange karo"): each tool keeps its layout but its colour variables
   // (--bg, --brand, --line…) take the site's values. Tools drawn on a dark background (--gold: Bijoy, Krutidev, Photo
   // frame, Stylish name) get the light site palette too, so their text stays readable. Phone dark mode is left alone.
@@ -2412,7 +2417,7 @@ document.addEventListener('click',function(e){document.querySelectorAll('.ngc de
       const ttl = g(/<title>([^<]*)<\/title>/i), dsc = g(/<meta\s+name="description"\s+content="([^"]*)"/i), can = g(/<link\s+rel="canonical"\s+href="([^"]*)"/i) || `${SITE}${url}`;
       if (ttl) html = html.replace('</head>', `<meta property="og:type" content="website">\n<meta property="og:site_name" content="${NAME}">\n<meta property="og:title" content="${ttl}">\n${dsc ? `<meta property="og:description" content="${dsc}">\n` : ''}<meta property="og:url" content="${can}">\n<meta property="og:image" content="https://nextgrade.in/og-image.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n</head>`);
     }
-    html = html.replace('</head>', `${css}${isTool ? toolCss + toolColors(html) : isGame ? toolCss + gameColors(html) : ''}\n</head>`).replace(/<body([^>]*)>/, `<body$1>\n${fix(top)}`).replace(/<\/body>(?![\s\S]*<\/body>)/, `${fix(bottom)}\n${js}\n</body>`);
+    html = html.replace('</head>', `${css}${isTool ? toolCss + toolColors(html) : isGame ? toolCss + gameColors(html) : ''}\n</head>`).replace(/<body([^>]*)>/, `<body$1>\n${fix(isTool ? toolTop : top)}`).replace(/<\/body>(?![\s\S]*<\/body>)/, `${fix(bottom)}\n${js}\n</body>`);
     writeFileSync(f, html);
   });
   ['tools', 'games', 'celebrate'].forEach((d) => { if (existsSync(join(OUT, d))) walk(join(OUT, d), d); });

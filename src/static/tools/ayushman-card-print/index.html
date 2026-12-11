@@ -25,11 +25,6 @@ body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto San
 .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
 header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
 .brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
-.busy { width: 24px; height: 24px; border: 3px solid var(--line); border-top-color: var(--brand); border-radius: 50%; animation: spin .8s linear infinite; flex: none; }
-.busy[hidden] { display: none; }
-@keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .busy { animation-duration: 2.4s; } }
-.hright { display: flex; align-items: center; gap: 10px; }
 .brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
 select, button, input { font: inherit; }
 .langsel, .inp { padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
@@ -75,7 +70,7 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px
 <div class="wrap">
   <header>
     <a class="brand" href="https://nextgrade.in/">NextGrade<small data-t="brandSub"></small></a>
-    <span class="hright"><span class="busy" id="busy" role="status" aria-label="Processing…" hidden></span><select class="langsel" id="langSel" aria-label="Language"><option value="hi">हिंदी</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="bn">বাংলা</option></select></span>
+    <select class="langsel" id="langSel" aria-label="Language"><option value="hi">हिंदी</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="bn">বাংলা</option></select>
   </header>
   <h1 data-t="title"></h1>
   <p class="lead" data-t="sub"></p>
@@ -216,7 +211,8 @@ const t = (k) => { const D = I18N[lang] || I18N.hi; if (PAGE_TYPE === 'all' && (
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // header spinner while something is being worked on (PDF opening, photo loading, PDF making)
 let busyN = 0;
-const busy = async (fn) => { busyN += 1; $('busy').hidden = false; try { return await fn(); } finally { busyN -= 1; if (!busyN) $('busy').hidden = true; } };
+const showBusy = (on) => document.querySelectorAll('.ng-busy').forEach((b) => { b.hidden = !on; });
+const busy = async (fn) => { busyN += 1; showBusy(true); try { return await fn(); } finally { busyN -= 1; if (!busyN) showBusy(false); } };
 const msg = (txt, kind) => { const m = $('msg'); m.textContent = txt || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); };
 
 const CARD_W = 85.6, CARD_H = 54, AR = CARD_W / CARD_H;   // mm
