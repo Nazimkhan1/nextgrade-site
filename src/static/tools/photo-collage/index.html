@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photo Collage Maker — कई फ़ोटो एक फ़्रेम में जोड़ें (Free, बिना वॉटरमार्क) | NextGrade Tools</title>
+<meta name="description" content="Free photo collage maker: join 2 to 9 photos in one picture, pick a layout, gap, rounded corners and background, for a WhatsApp status, Instagram post or print. Runs on your phone; nothing is uploaded, no watermark.">
+<meta name="theme-color" content="#c2255c">
+<link rel="canonical" href="https://nextgrade.in/tools/photo-collage/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NextGrade">
+<meta property="og:title" content="Photo Collage Maker — कई फ़ोटो एक फ़्रेम में">
+<meta property="og:description" content="2 से 9 फ़ोटो एक तस्वीर में — लेआउट, गैप, गोल कोने और बैकग्राउंड चुनें। फ़ोटो अपलोड नहीं होती, कोई वॉटरमार्क नहीं।">
+<meta property="og:url" content="https://nextgrade.in/tools/photo-collage/">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Photo Collage Maker — NextGrade","url":"https://nextgrade.in/tools/photo-collage/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script type="application/ld+json" id="faqLd">{}</script>
+<style>
+:root { --bg: #fff0f6; --card: #fff; --ink: #3b0d22; --muted: #7a4a5e; --brand: #c2255c; --brand2: #e64980; --line: #fcc2d7; --soft: #fff5f9; --ok: #2b8a3e; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input { font: inherit; }
+.langsel { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(26px, 6vw, 36px); line-height: 1.15; margin: 4px 0; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: #ebfbee; border: 1px solid #b2f2bb; color: #1b5e20; border-radius: 12px; padding: 8px 12px; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: 0 4px 18px rgba(194, 37, 92, 0.08); }
+.studio { display: grid; gap: 14px; }
+@media (min-width: 860px) { .studio { grid-template-columns: 1fr 340px; align-items: start; } }
+.stage { background: repeating-conic-gradient(#f3d9e3 0 25%, #fff 0 50%) 50% / 18px 18px; border-radius: 12px; padding: 8px; display: flex; justify-content: center; }
+#cv { max-width: 100%; max-height: 72vh; height: auto; border-radius: 6px; box-shadow: 0 6px 22px rgba(60, 10, 30, .18); touch-action: none; cursor: grab; background: #fff; }
+.lbl { font-weight: 700; margin: 12px 0 6px; font-size: 14px; }
+.lbl:first-child { margin-top: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-weight: 700; font-size: 13.5px; cursor: pointer; color: var(--ink); }
+.chip.on { background: linear-gradient(90deg, var(--brand), var(--brand2)); color: #fff; border-color: transparent; }
+.lays { display: flex; flex-wrap: wrap; gap: 6px; }
+.lays button { padding: 3px; border: 2px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; line-height: 0; }
+.lays button.on { border-color: var(--brand); }
+.sw { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); cursor: pointer; padding: 0; }
+.sw.on { box-shadow: 0 0 0 3px var(--brand); }
+input[type=range] { width: 100%; accent-color: var(--brand); }
+input[type=text] { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; }
+.btn-main { background: linear-gradient(90deg, var(--brand), var(--brand2)); color: #fff; border: 0; }
+.btn-wa { background: #25d366; color: #fff; border: 0; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.drop { border: 2px dashed #f783ac; border-radius: 16px; padding: 22px 16px; text-align: center; background: var(--soft); cursor: pointer; }
+.drop b { display: block; font-size: 18px; margin-bottom: 4px; }
+.hidden { display: none !important; }
+section.info { margin: 26px 0; }
+section.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 0 0 6px; }
+section.info li { margin: 4px 0; }
+details.faq { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+.more { display: flex; flex-wrap: wrap; gap: 8px; }
+.more a { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14px; }
+footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top: 1px solid var(--line); margin-top: 24px; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 600; z-index: 30; max-width: 92vw; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://nextgrade.in/tools/">🧩 NextGrade Tools<small data-t="brandSub"></small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hi">हिंदी</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+  <div class="privacy">🔒 <span data-t="privacy"></span></div>
+
+  <div class="card">
+    <div class="drop" id="drop" role="button" tabindex="0">
+      <b data-t="pickTitle"></b>
+      <span class="hint" data-t="pickHint"></span>
+      <div class="row" style="justify-content:center"><button class="btn btn-main" id="pickBtn" type="button" data-t="pickBtn"></button></div>
+    </div>
+    <input type="file" id="file" accept="image/*" multiple hidden>
+
+    <div class="studio hidden" id="studio">
+      <div>
+        <div class="stage"><canvas id="cv" width="1080" height="1080"></canvas></div>
+        <p class="hint" data-t="dragHint"></p>
+      </div>
+      <div>
+        <p class="lbl" data-t="layoutH"></p><div class="lays" id="lays"></div>
+        <p class="lbl" data-t="sizeH"></p>
+        <div class="chips" id="sizes"></div>
+        <p class="lbl"><span data-t="gapH"></span> <span id="gapV"></span></p><input type="range" id="gap" min="0" max="60" value="16">
+        <p class="lbl"><span data-t="roundH"></span> <span id="roundV"></span></p><input type="range" id="round" min="0" max="80" value="12">
+        <p class="lbl" data-t="bgH"></p><div class="chips" id="bgs"></div>
+        <p class="lbl" data-t="capH"></p><input type="text" id="cap" maxlength="60">
+        <div class="row">
+          <button class="btn" id="addBtn" type="button" data-t="add"></button>
+          <button class="btn" id="shuffleBtn" type="button" data-t="shuffle"></button>
+          <button class="btn" id="clearBtn" type="button" data-t="clear"></button>
+        </div>
+        <div class="row">
+          <button class="btn btn-main" id="dlBtn" type="button" data-t="dl"></button>
+          <button class="btn btn-wa" id="shareBtn" type="button" data-t="share"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="info"><h2 data-t="aboutH"></h2><div id="about"></div></section>
+  <section class="info"><h2 data-t="howH"></h2><ol id="howList"></ol></section>
+  <section class="info"><h2 data-t="sizesH"></h2><ul id="sizeList"></ul></section>
+  <section class="info"><h2 data-t="tipsH"></h2><ul id="tipList"></ul></section>
+  <section class="info"><h2 data-t="faqH"></h2><div id="faqList"></div></section>
+  <section class="info"><h2 data-t="privH"></h2><p data-t="privText"></p></section>
+  <section class="info"><h2 data-t="moreH"></h2><div class="more" id="more"></div></section>
+  <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/contact/">Contact</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy Policy</a> · <a href="https://nextgrade.in/terms/">Terms</a></footer>
+</div>
+
+<script>var ngW = (f) => function () { const r = f.apply(this, arguments); return window.ngBusy ? window.ngBusy(r) : r; };
+
+'use strict';
+const T = {
+  hi: {
+    brandSub: 'फ़्री · फ़ोटो फ़ोन से बाहर नहीं जाती', title: 'फ़ोटो कोलाज मेकर — कई फ़ोटो एक तस्वीर में',
+    sub: '2 से 9 फ़ोटो चुनें, लेआउट चुनें और एक सुंदर कोलाज बनाएँ — WhatsApp स्टेटस, Instagram पोस्ट या प्रिंट के लिए। कोई वॉटरमार्क नहीं।',
+    privacy: 'आपकी फ़ोटो कहीं अपलोड नहीं होती। कोलाज आपके फ़ोन/ब्राउज़र में ही बनता है।',
+    pickTitle: 'फ़ोटो चुनें — 2 से 9 तक', pickHint: 'गैलरी से एक साथ कई फ़ोटो चुनें। बाद में और जोड़ भी सकते हैं।', pickBtn: '🖼️ गैलरी से चुनें',
+    dragHint: 'हर डिब्बे में फ़ोटो को उँगली से खिसकाकर सही हिस्सा दिखाएँ। दो डिब्बों की फ़ोटो बदलनी हो तो एक को दबाकर दूसरे पर छोड़ें।',
+    layoutH: 'लेआउट', sizeH: 'साइज़', gapH: 'फ़ोटो के बीच जगह', roundH: 'गोल कोने', bgH: 'बैकग्राउंड रंग', capH: 'नीचे लिखावट (ज़रूरी नहीं)',
+    sizes: { sq: '◻ पोस्ट 1:1', story: '▯ स्टेटस 9:16', wide: '▭ 4:3', a4: '📄 A4 प्रिंट' },
+    add: '➕ फ़ोटो जोड़ें', shuffle: '🔀 क्रम बदलें', clear: '🗑️ नया', dl: '⬇️ डाउनलोड (JPG)', share: '📲 WhatsApp / शेयर', saved: '✅ फ़ोटो सेव हो गई', max: 'एक कोलाज में ज़्यादा से ज़्यादा 9 फ़ोटो।', failed: 'कुछ फ़ोटो नहीं खुलीं — iPhone की HEIC फ़ोटो हो तो उसका स्क्रीनशॉट डालें।',
+    aboutH: 'फ़ोटो कोलाज क्या है और कब बनाएँ?',
+    about: ['कोलाज यानी कई फ़ोटो को एक ही तस्वीर में सजाकर जोड़ना। शादी, जन्मदिन, घूमने की यादें या त्योहार की कई फ़ोटो अलग-अलग भेजने की जगह एक कोलाज भेजना आसान होता है — WhatsApp स्टेटस में एक ही बार में सब दिख जाती हैं और गैलरी भी साफ़ रहती है।', 'इस टूल में 2 से 9 फ़ोटो के लिए कई लेआउट हैं — बराबर ग्रिड, एक बड़ी और बाक़ी छोटी, पंक्तियों या कॉलम में। फ़ोटो के बीच की जगह, गोल कोने और बैकग्राउंड का रंग बदल सकते हैं और नीचे एक लाइन लिख सकते हैं। सब कुछ आपके फ़ोन में बनता है, कोई लॉगिन या वॉटरमार्क नहीं।'],
+    howH: 'कोलाज कैसे बनाएँ', how: ['<b>गैलरी से चुनें</b> दबाएँ और 2 से 9 फ़ोटो एक साथ चुनें।', 'दाईं ओर से <b>लेआउट</b> चुनें — छोटे चित्र में दिखता है कि फ़ोटो कैसे लगेंगी।', 'हर डिब्बे में फ़ोटो को उँगली से खिसकाएँ ताकि चेहरा या ज़रूरी हिस्सा बीच में आए। किसी फ़ोटो को दूसरे डिब्बे पर खींचकर छोड़ें तो दोनों की जगह बदल जाती है।', '<b>साइज़</b>, बीच की जगह, गोल कोने और बैकग्राउंड रंग अपनी पसंद से रखें।', '<b>डाउनलोड</b> करें या सीधे <b>WhatsApp / शेयर</b> करें।'],
+    sizesH: 'कौन-सा साइज़ कहाँ के लिए', sizeRows: ['<b>पोस्ट 1:1</b> — 1080 × 1080 पिक्सेल: Instagram, Facebook पोस्ट और WhatsApp DP।', '<b>स्टेटस 9:16</b> — 1080 × 1920 पिक्सेल: WhatsApp स्टेटस, Instagram स्टोरी और Reels कवर; पूरी स्क्रीन भरता है।', '<b>4:3</b> — 1600 × 1200 पिक्सेल: फ़ोन की आम फ़ोटो जैसा, एल्बम और स्लाइड के लिए।', '<b>A4 प्रिंट</b> — 1654 × 2339 पिक्सेल (लगभग 200 dpi): स्कूल प्रोजेक्ट, नोटिस बोर्ड या फ़ोटो प्रिंट के लिए।'],
+    tipsH: 'अच्छे कोलाज के लिए सुझाव', tips: ['एक जैसी रोशनी और रंग वाली फ़ोटो साथ रखें — कोलाज ज़्यादा सुंदर दिखता है।', 'सबसे अच्छी फ़ोटो को बड़े डिब्बे वाले लेआउट में पहले स्थान पर रखें।', 'स्टेटस के लिए 9:16 चुनें, वरना ऊपर-नीचे काली पट्टियाँ आती हैं।', 'चेहरे वाली फ़ोटो में ज़्यादा गोल कोने और थोड़ी जगह अच्छी लगती है; डॉक्यूमेंट या स्क्रीनशॉट में जगह 0 रखें।', 'प्रिंट के लिए A4 चुनें और साफ़, बड़ी फ़ोटो इस्तेमाल करें।'],
+    faqH: 'अक्सर पूछे जाने वाले सवाल', faq: [['क्या यह फ़ोटो कोलाज मेकर मुफ़्त है?', 'हाँ, पूरी तरह मुफ़्त — कोई लॉगिन नहीं, कोई वॉटरमार्क नहीं।'], ['एक कोलाज में कितनी फ़ोटो लगा सकते हैं?', '2 से 9 तक। हर संख्या के लिए अलग-अलग लेआउट मिलते हैं।'], ['क्या मेरी फ़ोटो कहीं अपलोड होती है?', 'नहीं। फ़ोटो आपके फ़ोन/ब्राउज़र में ही जोड़ी जाती हैं; किसी सर्वर पर नहीं जातीं।'], ['फ़ोटो का कोई हिस्सा कट क्यों रहा है?', 'हर डिब्बे का आकार तय है, इसलिए फ़ोटो उसे भरने के लिए थोड़ी कटती है। फ़ोटो को खिसकाकर ज़रूरी हिस्सा दिखाएँ, या ऐसा लेआउट चुनें जिसका डिब्बा फ़ोटो जैसा लंबा या चौड़ा हो।'], ['कोलाज किस फ़ॉर्मेट में सेव होता है?', 'JPG में, अच्छी क्वालिटी पर — गैलरी या Downloads में मिलता है।']],
+    privH: 'आपकी फ़ोटो, आपके पास', privText: 'कोलाज बनाने का सारा काम आपके फ़ोन या कंप्यूटर के ब्राउज़र में होता है। फ़ोटो किसी सर्वर पर नहीं भेजी जातीं, हम उन्हें देख या सेव नहीं कर सकते। पेज बंद करते ही सब मिट जाता है।',
+    moreH: 'और फ़ोटो टूल्स', footer: 'फ़्री टूल · कुछ भी अपलोड नहीं होता',
+  },
+  en: {
+    brandSub: 'Free · photos never leave your phone', title: 'Photo Collage Maker — many photos in one picture',
+    sub: 'Choose 2 to 9 photos, pick a layout and make a neat collage — for a WhatsApp status, an Instagram post or print. No watermark.',
+    privacy: 'Your photos are never uploaded. The collage is made inside your phone/browser.',
+    pickTitle: 'Choose photos — 2 to 9', pickHint: 'Pick several photos at once from the gallery. You can add more later.', pickBtn: '🖼️ From gallery',
+    dragHint: 'Drag a photo inside its box to show the right part. To swap two photos, press one and drop it on the other.',
+    layoutH: 'Layout', sizeH: 'Size', gapH: 'Space between photos', roundH: 'Rounded corners', bgH: 'Background colour', capH: 'Caption at the bottom (optional)',
+    sizes: { sq: '◻ Post 1:1', story: '▯ Status 9:16', wide: '▭ 4:3', a4: '📄 A4 print' },
+    add: '➕ Add photos', shuffle: '🔀 Shuffle', clear: '🗑️ New', dl: '⬇️ Download (JPG)', share: '📲 WhatsApp / Share', saved: '✅ Photo saved', max: 'At most 9 photos in one collage.', failed: 'Some photos would not open — for an iPhone HEIC photo, use a screenshot of it.',
+    aboutH: 'What is a photo collage and when to make one?',
+    about: ['A collage arranges several photos together in one picture. Instead of sending many wedding, birthday, trip or festival photos one by one, a single collage is easier — it shows everything at once in a WhatsApp status and keeps the chat tidy.', 'This tool has several layouts for 2 to 9 photos — even grids, one big photo with smaller ones, rows or columns. You can change the space between photos, the rounded corners and the background colour, and add a line of text at the bottom. Everything is made on your phone, with no login and no watermark.'],
+    howH: 'How to make a collage', how: ['Tap <b>From gallery</b> and choose 2 to 9 photos at once.', 'Pick a <b>layout</b> on the right — the small preview shows how the photos will sit.', 'Drag each photo inside its box so the face or key part is centred. Drag a photo onto another box to swap the two.', 'Set the <b>size</b>, space, rounded corners and background colour you like.', '<b>Download</b> it or send it straight to <b>WhatsApp / Share</b>.'],
+    sizesH: 'Which size for what', sizeRows: ['<b>Post 1:1</b> — 1080 × 1080 pixels: Instagram and Facebook posts and a WhatsApp DP.', '<b>Status 9:16</b> — 1080 × 1920 pixels: WhatsApp status, Instagram story and Reels cover; fills the full screen.', '<b>4:3</b> — 1600 × 1200 pixels: the shape of a normal phone photo, for albums and slides.', '<b>A4 print</b> — 1654 × 2339 pixels (about 200 dpi): school projects, notice boards or photo prints.'],
+    tipsH: 'Tips for a good collage', tips: ['Put photos with similar light and colours together — the collage looks better.', 'Put your best photo first, in a layout with one big box.', 'Use 9:16 for a status, or black bars appear above and below.', 'Faces look good with more rounded corners and a little space; for documents or screenshots keep the space at 0.', 'For printing choose A4 and use sharp, large photos.'],
+    faqH: 'Frequently asked questions', faq: [['Is this photo collage maker free?', 'Yes, completely free — no login and no watermark.'], ['How many photos can one collage have?', '2 to 9. Each number of photos has its own layouts.'], ['Are my photos uploaded anywhere?', 'No. The photos are joined inside your phone/browser; they never go to a server.'], ['Why is part of a photo cut off?', 'Each box has a fixed shape, so the photo is trimmed a little to fill it. Drag the photo to show the part you need, or pick a layout whose box matches the photo’s shape.'], ['What format is the collage saved in?', 'JPG at good quality — you will find it in your gallery or Downloads.']],
+    privH: 'Your photos stay with you', privText: 'All of the collage work happens in your phone’s or computer’s browser. Photos are not sent to any server, and we cannot see or keep them. Closing the page clears everything.',
+    moreH: 'More photo tools', footer: 'Free tool · nothing is uploaded',
+  },
+  hinglish: {
+    brandSub: 'Free · photo phone se bahar nahi jaati', title: 'Photo Collage Maker — kai photo ek tasveer mein',
+    sub: '2 se 9 photo chuno, layout chuno aur ek sundar collage banao — WhatsApp status, Instagram post ya print ke liye. Koi watermark nahi.',
+    privacy: 'Aapki photo kahin upload nahi hoti. Collage aapke phone/browser mein hi banta hai.',
+    pickTitle: 'Photo chuno — 2 se 9 tak', pickHint: 'Gallery se ek saath kai photo chuno. Baad mein aur jod bhi sakte ho.', pickBtn: '🖼️ Gallery se chuno',
+    dragHint: 'Har dibbe mein photo ko ungli se khiska kar sahi hissa dikhao. Do dibbon ki photo badalni ho to ek ko daba kar doosre par chhodo.',
+    layoutH: 'Layout', sizeH: 'Size', gapH: 'Photo ke beech jagah', roundH: 'Gol kone', bgH: 'Background rang', capH: 'Neeche likhawat (zaroori nahi)',
+    sizes: { sq: '◻ Post 1:1', story: '▯ Status 9:16', wide: '▭ 4:3', a4: '📄 A4 print' },
+    add: '➕ Photo jodo', shuffle: '🔀 Kram badlo', clear: '🗑️ Naya', dl: '⬇️ Download (JPG)', share: '📲 WhatsApp / Share', saved: '✅ Photo save ho gayi', max: 'Ek collage mein zyada se zyada 9 photo.', failed: 'Kuch photo nahi khuli — iPhone ki HEIC photo ho to uska screenshot daalo.',
+    aboutH: 'Photo collage kya hai aur kab banayein?',
+    about: ['Collage yaani kai photo ko ek hi tasveer mein saja kar jodna. Shaadi, janmdin, ghoomne ki yaadein ya tyohaar ki kai photo alag-alag bhejne ki jagah ek collage bhejna aasaan hota hai — WhatsApp status mein ek hi baar mein sab dikh jaati hain aur chat bhi saaf rehti hai.', 'Is tool mein 2 se 9 photo ke liye kai layout hain — barabar grid, ek badi aur baaki chhoti, panktiyon ya column mein. Photo ke beech ki jagah, gol kone aur background ka rang badal sakte ho aur neeche ek line likh sakte ho. Sab kuch aapke phone mein banta hai, koi login ya watermark nahi.'],
+    howH: 'Collage kaise banayein', how: ['<b>Gallery se chuno</b> dabao aur 2 se 9 photo ek saath chuno.', 'Daayin taraf se <b>layout</b> chuno — chhote chitra mein dikhta hai photo kaise lagengi.', 'Har dibbe mein photo ko ungli se khiskao taaki chehra ya zaroori hissa beech mein aaye. Kisi photo ko doosre dibbe par kheench kar chhodo to dono ki jagah badal jaati hai.', '<b>Size</b>, beech ki jagah, gol kone aur background rang apni pasand se rakho.', '<b>Download</b> karo ya seedha <b>WhatsApp / Share</b> karo.'],
+    sizesH: 'Kaun-sa size kahan ke liye', sizeRows: ['<b>Post 1:1</b> — 1080 × 1080 pixel: Instagram, Facebook post aur WhatsApp DP.', '<b>Status 9:16</b> — 1080 × 1920 pixel: WhatsApp status, Instagram story aur Reels cover; poori screen bharta hai.', '<b>4:3</b> — 1600 × 1200 pixel: phone ki aam photo jaisa, album aur slide ke liye.', '<b>A4 print</b> — 1654 × 2339 pixel (lagbhag 200 dpi): school project, notice board ya photo print ke liye.'],
+    tipsH: 'Achhe collage ke liye sujhav', tips: ['Ek jaisi roshni aur rang wali photo saath rakho — collage zyada sundar dikhta hai.', 'Sabse achhi photo ko bade dibbe wale layout mein pehle sthaan par rakho.', 'Status ke liye 9:16 chuno, warna upar-neeche kaali pattiyan aati hain.', 'Chehre wali photo mein zyada gol kone aur thodi jagah achhi lagti hai; document ya screenshot mein jagah 0 rakho.', 'Print ke liye A4 chuno aur saaf, badi photo istemaal karo.'],
+    faqH: 'Aksar poochhe jaane wale sawaal', faq: [['Kya yeh photo collage maker free hai?', 'Haan, poori tarah free — koi login nahi, koi watermark nahi.'], ['Ek collage mein kitni photo laga sakte hain?', '2 se 9 tak. Har sankhya ke liye alag-alag layout milte hain.'], ['Kya meri photo kahin upload hoti hai?', 'Nahi. Photo aapke phone/browser mein hi jodi jaati hain; kisi server par nahi jaati.'], ['Photo ka koi hissa kat kyun raha hai?', 'Har dibbe ka aakaar tay hai, isliye photo use bharne ke liye thodi katti hai. Photo ko khiska kar zaroori hissa dikhao, ya aisa layout chuno jiska dibba photo jaisa lamba ya chauda ho.'], ['Collage kis format mein save hota hai?', 'JPG mein, achhi quality par — gallery ya Downloads mein milta hai.']],
+    privH: 'Aapki photo, aapke paas', privText: 'Collage banane ka saara kaam aapke phone ya computer ke browser mein hota hai. Photo kisi server par nahi bheji jaati, hum unhe dekh ya save nahi kar sakte. Page band karte hi sab mit jaata hai.',
+    moreH: 'Aur photo tools', footer: 'Free tool · kuch bhi upload nahi hota',
+  },
+  bn: {
+    brandSub: 'ফ্রি · ছবি ফোনের বাইরে যায় না', title: 'ফটো কোলাজ মেকার — অনেক ছবি এক ছবিতে',
+    sub: '২ থেকে ৯টা ছবি বাছো, লেআউট বাছো আর সুন্দর কোলাজ বানাও — WhatsApp স্ট্যাটাস, Instagram পোস্ট বা প্রিন্টের জন্য। কোনো ওয়াটারমার্ক নেই।',
+    privacy: 'তোমার ছবি কোথাও আপলোড হয় না। কোলাজ তোমার ফোন/ব্রাউজারেই তৈরি হয়।',
+    pickTitle: 'ছবি বাছো — ২ থেকে ৯টা', pickHint: 'গ্যালারি থেকে একসঙ্গে অনেক ছবি বাছো। পরে আরও যোগ করা যায়।', pickBtn: '🖼️ গ্যালারি থেকে',
+    dragHint: 'প্রতিটা বক্সে আঙুল দিয়ে ছবি সরিয়ে ঠিক অংশটা দেখাও। দুটো ছবির জায়গা বদলাতে একটা চেপে অন্যটার ওপর ছাড়ো।',
+    layoutH: 'লেআউট', sizeH: 'সাইজ', gapH: 'ছবির মাঝে ফাঁক', roundH: 'গোল কোণ', bgH: 'পটভূমির রং', capH: 'নিচে লেখা (দরকার নেই)',
+    sizes: { sq: '◻ পোস্ট 1:1', story: '▯ স্ট্যাটাস 9:16', wide: '▭ 4:3', a4: '📄 A4 প্রিন্ট' },
+    add: '➕ ছবি যোগ করো', shuffle: '🔀 ক্রম বদলাও', clear: '🗑️ নতুন', dl: '⬇️ ডাউনলোড (JPG)', share: '📲 WhatsApp / শেয়ার', saved: '✅ ছবি সেভ হয়েছে', max: 'এক কোলাজে বড়জোর ৯টা ছবি।', failed: 'কিছু ছবি খোলেনি — iPhone-এর HEIC ছবি হলে তার স্ক্রিনশট দাও।',
+    aboutH: 'ফটো কোলাজ কী, কখন বানাবে?',
+    about: ['কোলাজ মানে কয়েকটা ছবি সাজিয়ে একটা ছবিতে জোড়া। বিয়ে, জন্মদিন, বেড়ানো বা উৎসবের অনেক ছবি একটা একটা করে না পাঠিয়ে একটা কোলাজ পাঠানো সহজ — WhatsApp স্ট্যাটাসে একবারেই সব দেখা যায়, চ্যাটও পরিষ্কার থাকে।', 'এই টুলে ২ থেকে ৯টা ছবির জন্য অনেক লেআউট আছে — সমান গ্রিড, একটা বড় আর বাকিগুলো ছোট, সারি বা কলামে। ছবির মাঝের ফাঁক, গোল কোণ আর পটভূমির রং বদলানো যায়, নিচে এক লাইন লেখাও যায়। সবকিছু তোমার ফোনেই তৈরি হয়, লগইন বা ওয়াটারমার্ক নেই।'],
+    howH: 'কোলাজ কীভাবে বানাবে', how: ['<b>গ্যালারি থেকে</b> টিপে একসঙ্গে ২ থেকে ৯টা ছবি বাছো।', 'ডান দিক থেকে <b>লেআউট</b> বাছো — ছোট ছবিতে দেখায় ছবিগুলো কীভাবে বসবে।', 'প্রতিটা বক্সে ছবি আঙুল দিয়ে সরাও যাতে মুখ বা দরকারি অংশ মাঝখানে আসে। একটা ছবি টেনে অন্য বক্সে ছাড়লে দুটোর জায়গা বদলে যায়।', '<b>সাইজ</b>, ফাঁক, গোল কোণ আর পটভূমির রং পছন্দমতো রাখো।', '<b>ডাউনলোড</b> করো বা সরাসরি <b>WhatsApp / শেয়ার</b> করো।'],
+    sizesH: 'কোন সাইজ কীসের জন্য', sizeRows: ['<b>পোস্ট 1:1</b> — 1080 × 1080 পিক্সেল: Instagram, Facebook পোস্ট আর WhatsApp DP।', '<b>স্ট্যাটাস 9:16</b> — 1080 × 1920 পিক্সেল: WhatsApp স্ট্যাটাস, Instagram স্টোরি আর Reels কভার; পুরো স্ক্রিন ভরে।', '<b>4:3</b> — 1600 × 1200 পিক্সেল: ফোনের সাধারণ ছবির মতো, অ্যালবাম আর স্লাইডের জন্য।', '<b>A4 প্রিন্ট</b> — 1654 × 2339 পিক্সেল (প্রায় 200 dpi): স্কুল প্রজেক্ট, নোটিস বোর্ড বা ছবি প্রিন্টের জন্য।'],
+    tipsH: 'ভালো কোলাজের পরামর্শ', tips: ['একই রকম আলো আর রঙের ছবি পাশাপাশি রাখো — কোলাজ বেশি সুন্দর লাগে।', 'সবচেয়ে ভালো ছবিটা বড় বক্সের লেআউটে প্রথমে রাখো।', 'স্ট্যাটাসের জন্য 9:16 বাছো, নইলে ওপরে-নিচে কালো পট্টি আসে।', 'মুখের ছবিতে বেশি গোল কোণ আর একটু ফাঁক ভালো লাগে; ডকুমেন্ট বা স্ক্রিনশটে ফাঁক 0 রাখো।', 'প্রিন্টের জন্য A4 বাছো আর পরিষ্কার, বড় ছবি দাও।'],
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন', faq: [['এই ফটো কোলাজ মেকার কি বিনামূল্যে?', 'হ্যাঁ, পুরোপুরি বিনামূল্যে — লগইন নেই, ওয়াটারমার্কও নেই।'], ['এক কোলাজে কটা ছবি দেওয়া যায়?', '২ থেকে ৯টা। প্রতিটা সংখ্যার জন্য আলাদা লেআউট আছে।'], ['আমার ছবি কি কোথাও আপলোড হয়?', 'না। ছবিগুলো তোমার ফোন/ব্রাউজারেই জোড়া হয়; কোনো সার্ভারে যায় না।'], ['ছবির কিছু অংশ কেটে যাচ্ছে কেন?', 'প্রতিটা বক্সের মাপ ঠিক করা, তাই ভরাতে ছবি একটু কাটে। ছবি সরিয়ে দরকারি অংশ দেখাও, বা এমন লেআউট বাছো যার বক্স ছবির মতো লম্বা বা চওড়া।'], ['কোলাজ কোন ফরম্যাটে সেভ হয়?', 'JPG-তে, ভালো কোয়ালিটিতে — গ্যালারি বা Downloads-এ পাবে।']],
+    privH: 'তোমার ছবি তোমার কাছেই', privText: 'কোলাজ বানানোর সব কাজ তোমার ফোন বা কম্পিউটারের ব্রাউজারে হয়। ছবি কোনো সার্ভারে পাঠানো হয় না, আমরা দেখতে বা রাখতে পারি না। পাতা বন্ধ করলেই সব মুছে যায়।',
+    moreH: 'আরও ছবির টুলস', footer: 'ফ্রি টুল · কিছুই আপলোড হয় না',
+  },
+};
+
+// ---------- helpers
+const $ = (id) => document.getElementById(id);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const LANGS = ['hi', 'en', 'hinglish', 'bn'];
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('pc-lang')) ? store.get('pc-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const strip = (s) => String(s).replace(/<[^>]+>/g, '');
+let toastTimer = 0;
+const toast = (msg) => { let el = document.querySelector('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); } el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), 3000); };
+
+// ---------- layouts: rows of photo counts (e.g. [1, 2] = one photo on top, two below); "cols" turns rows into columns.
+const PART = { 1: [[1]], 2: [[2], [1, 1]], 3: [[3], [1, 2], [2, 1]], 4: [[2, 2], [1, 3], [3, 1], [4]], 5: [[2, 3], [3, 2], [1, 2, 2]], 6: [[3, 3], [2, 2, 2], [1, 2, 3]], 7: [[3, 4], [2, 3, 2], [3, 1, 3]], 8: [[4, 4], [3, 2, 3], [2, 2, 2, 2]], 9: [[3, 3, 3], [2, 3, 4], [4, 1, 4]] };
+// The column version of some layouts draws the same boxes as another one (e.g. 3×3): keep each shape once.
+const layoutsFor = (n) => { const out = []; const seen = new Set(); (PART[n] || []).forEach((rows) => [false, true].forEach((cols) => { const lay = { rows, cols }; const key = rectsOf(lay).map((r) => r.map((v) => v.toFixed(3)).join(',')).sort().join('|'); if (!seen.has(key)) { seen.add(key); out.push(lay); } })); return out; };
+// Unit rects [x, y, w, h] for a layout, before gaps.
+function rectsOf(lay) { const R = []; const nr = lay.rows.length; lay.rows.forEach((k, r) => { for (let i = 0; i < k; i += 1) R.push(lay.cols ? [r / nr, i / k, 1 / nr, 1 / k] : [i / k, r / nr, 1 / k, 1 / nr]); }); return R; };
+
+const SIZES = { sq: [1080, 1080], story: [1080, 1920], wide: [1600, 1200], a4: [1654, 2339] };
+const BGS = ['#ffffff', '#000000', '#fff4e6', '#ffdeeb', '#d0ebff', '#d3f9d8', '#f3d9fa'];
+
+// ---------- state
+let photos = []; // { img, w, h, ox, oy } — ox/oy: 0..1 position of the visible window inside the photo
+let layIdx = 0; let size = store.get('pc-size') in SIZES ? store.get('pc-size') : 'sq'; let bg = BGS[0];
+const cv = $('cv'); const g = cv.getContext('2d');
+let cells = []; // pixel rects of the current draw, for hit-testing
+
+const decode = ngW(async (file) => {
+  if (window.createImageBitmap) { try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { /* fall back */ } }
+  const url = URL.createObjectURL(file); try { const im = new Image(); im.src = url; await im.decode(); return im; } finally { URL.revokeObjectURL(url); }
+});
+// Keep at most ~2000 px per photo: enough for A4 at 200 dpi, light on phone memory.
+const shrink = (src) => { const w = src.naturalWidth || src.width; const h = src.naturalHeight || src.height; const s = Math.min(1, 2000 / Math.max(w, h)); if (s === 1) return { img: src, w, h }; const c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s); c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); if (src.close) src.close(); return { img: c, w: c.width, h: c.height }; };
+
+const addFiles = ngW(async (files) => {
+  const list = [...files].filter((f) => f && (f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(f.name || '')));
+  if (!list.length) return;
+  let failed = false;
+  for (const f of list) {
+    if (photos.length >= 9) { toast(t('max')); break; }
+    try { const p = shrink(await decode(f)); photos.push({ ...p, ox: 0.5, oy: 0.5 }); } catch (e) { failed = true; }
+  }
+  if (failed) toast(t('failed'));
+  layIdx = 0; $('studio').classList.toggle('hidden', !photos.length); $('drop').classList.toggle('hidden', !!photos.length);
+  renderLays(); draw();
+});
+
+const roundRect = (x, y, w, h, r) => { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); };
+const draw = () => {
+  const [W, H0] = SIZES[size]; const cap = $('cap').value.trim(); const capH = cap ? Math.round(W * 0.09) : 0; const H = H0;
+  cv.width = W; cv.height = H;
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  if (!photos.length) return;
+  const lay = layoutsFor(photos.length)[layIdx] || layoutsFor(photos.length)[0];
+  const scale = W / 1080; const gap = Math.round(+$('gap').value * scale); const rad = Math.round(+$('round').value * scale);
+  const aw = W - gap; const ah = H - capH - gap;
+  cells = rectsOf(lay).map(([x, y, w, h]) => [Math.round(gap + x * aw), Math.round(gap + y * ah), Math.round(w * aw - gap), Math.round(h * ah - gap)]);
+  cells.forEach(([x, y, w, h], i) => {
+    const p = photos[i]; if (!p || w < 2 || h < 2) return;
+    const s = Math.max(w / p.w, h / p.h); const sw = w / s; const sh = h / s;
+    const sx = (p.w - sw) * p.ox; const sy = (p.h - sh) * p.oy;
+    g.save(); roundRect(x, y, w, h, Math.min(rad, w / 2, h / 2)); g.clip(); g.drawImage(p.img, sx, sy, sw, sh, x, y, w, h); g.restore();
+  });
+  if (cap) {
+    const dark = parseInt(bg.slice(1, 3), 16) * 0.3 + parseInt(bg.slice(3, 5), 16) * 0.59 + parseInt(bg.slice(5, 7), 16) * 0.11 < 128;
+    g.fillStyle = dark ? '#fff' : '#3b0d22'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    let fs = Math.round(capH * 0.5); g.font = `700 ${fs}px "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif`;
+    while (g.measureText(cap).width > W - 2 * gap - 20 && fs > 12) { fs -= 2; g.font = `700 ${fs}px "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif`; }
+    g.fillText(cap, W / 2, H - capH / 2 - gap / 2);
+  }
+};
+
+const renderLays = () => {
+  const L = layoutsFor(photos.length || 1);
+  $('lays').innerHTML = '';
+  L.forEach((lay, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = i === layIdx ? 'on' : ''; b.setAttribute('aria-label', `Layout ${i + 1}`);
+    const c = document.createElement('canvas'); c.width = 44; c.height = 44; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 44, 44);
+    rectsOf(lay).forEach(([rx, ry, rw, rh]) => { x.fillStyle = '#e64980'; x.fillRect(2 + rx * 40 + 1, 2 + ry * 40 + 1, rw * 40 - 2, rh * 40 - 2); });
+    b.appendChild(c); b.onclick = () => { layIdx = i; renderLays(); draw(); }; $('lays').appendChild(b);
+  });
+};
+const renderSizes = () => { $('sizes').innerHTML = Object.keys(SIZES).map((k) => `<button class="chip${k === size ? ' on' : ''}" type="button" data-s="${k}">${t('sizes')[k]}</button>`).join(''); };
+const renderBgs = () => { $('bgs').innerHTML = BGS.map((c) => `<button class="sw${c === bg ? ' on' : ''}" type="button" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join(''); };
+
+// ---------- drag to pan inside a box; drop on another box to swap
+const toCanvasXY = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * (cv.width / r.width), (e.clientY - r.top) * (cv.height / r.height)]; };
+const hit = (x, y) => cells.findIndex(([cx, cy, w, h]) => x >= cx && x <= cx + w && y >= cy && y <= cy + h);
+let drag = null;
+cv.addEventListener('pointerdown', (e) => { const [x, y] = toCanvasXY(e); const i = hit(x, y); if (i < 0 || !photos[i]) return; cv.setPointerCapture(e.pointerId); drag = { i, x, y, ox: photos[i].ox, oy: photos[i].oy }; cv.style.cursor = 'grabbing'; });
+cv.addEventListener('pointermove', (e) => {
+  if (!drag) return; const [x, y] = toCanvasXY(e); const p = photos[drag.i]; const [, , w, h] = cells[drag.i];
+  const s = Math.max(w / p.w, h / p.h); const freeX = p.w * s - w; const freeY = p.h * s - h;
+  if (freeX > 0) p.ox = Math.min(1, Math.max(0, drag.ox - (x - drag.x) / freeX));
+  if (freeY > 0) p.oy = Math.min(1, Math.max(0, drag.oy - (y - drag.y) / freeY));
+  draw();
+});
+const endDrag = (e) => {
+  if (!drag) return; const [x, y] = toCanvasXY(e); const j = hit(x, y); const d = drag; drag = null; cv.style.cursor = '';
+  if (j >= 0 && j !== d.i && photos[j]) { photos[d.i].ox = d.ox; photos[d.i].oy = d.oy; [photos[d.i], photos[j]] = [photos[j], photos[d.i]]; draw(); }
+};
+cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', () => { drag = null; });
+
+// ---------- output
+const blobOf = () => new Promise((r) => { draw(); cv.toBlob(r, 'image/jpeg', 0.92); });
+const fileName = () => `collage-${size}-${photos.length}.jpg`;
+const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+const doDownload = ngW(async () => { if (!photos.length) return; download(await blobOf(), fileName()); toast(t('saved')); });
+const doShare = ngW(async () => {
+  if (!photos.length) return; const b = await blobOf(); const f = new File([b], fileName(), { type: 'image/jpeg' });
+  if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch (e) { /* cancelled */ } return; }
+  download(b, fileName()); toast(t('saved'));
+});
+
+// ---------- language
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'hi-Latn' : lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('langSel').value = lang;
+  $('about').innerHTML = t('about').map((p) => `<p>${p}</p>`).join('');
+  $('howList').innerHTML = t('how').map((s) => `<li>${s}</li>`).join('');
+  $('sizeList').innerHTML = t('sizeRows').map((s) => `<li>${s}</li>`).join('');
+  $('tipList').innerHTML = t('tips').map((s) => `<li>${s}</li>`).join('');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
+  const more = [['/tools/photo-frame/', '🖼️ Photo frame'], ['/tools/image-compress/', '🗜️ Photo KB'], ['/tools/image-resize/', '📐 Resize'], ['/tools/image-crop/', '✂️ Crop'], ['/tools/bg-remover/', '🪄 Background remover'], ['/tools/sticker-maker/', '😀 Sticker maker']];
+  $('more').innerHTML = more.map(([h, n]) => `<a href="${h}?lang=${lang}">${n}</a>`).join('');
+  renderSizes();
+};
+
+// ---------- events
+$('langSel').addEventListener('change', (e) => { lang = e.target.value; store.set('pc-lang', lang); applyLang(); });
+$('pickBtn').addEventListener('click', (e) => { e.stopPropagation(); $('file').click(); });
+$('drop').addEventListener('click', () => $('file').click());
+$('drop').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
+$('drop').addEventListener('dragover', (e) => e.preventDefault());
+$('drop').addEventListener('drop', (e) => { e.preventDefault(); addFiles(e.dataTransfer.files); });
+$('file').addEventListener('change', (e) => { addFiles(e.target.files); e.target.value = ''; });
+$('addBtn').addEventListener('click', () => $('file').click());
+$('shuffleBtn').addEventListener('click', () => { for (let i = photos.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [photos[i], photos[j]] = [photos[j], photos[i]]; } draw(); });
+$('clearBtn').addEventListener('click', () => { photos.forEach((p) => p.img.close && p.img.close()); photos = []; $('studio').classList.add('hidden'); $('drop').classList.remove('hidden'); $('cap').value = ''; });
+$('sizes').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; size = b.dataset.s; store.set('pc-size', size); renderSizes(); draw(); });
+$('bgs').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b) return; bg = b.dataset.c; renderBgs(); draw(); });
+['gap', 'round'].forEach((id) => $(id).addEventListener('input', () => { $(`${id}V`).textContent = $(id).value; draw(); }));
+$('cap').addEventListener('input', draw);
+$('dlBtn').addEventListener('click', doDownload);
+$('shareBtn').addEventListener('click', doShare);
+
+// ---------- start
+$('year').textContent = new Date().getFullYear();
+$('gapV').textContent = $('gap').value; $('roundV').textContent = $('round').value;
+renderBgs(); applyLang(); renderLays();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+
+// test hook (local headless tests only)
+window.__pc = { add: async (urls) => { const files = await Promise.all(urls.map(async (u, i) => { const b = await (await fetch(u)).blob(); return new File([b], `p${i}.png`, { type: b.type }); })); await addFiles(files); }, state: () => ({ n: photos.length, lays: layoutsFor(photos.length).length, cells: cells.length, w: cv.width, h: cv.height }), setLay: (i) => { layIdx = i; renderLays(); draw(); }, setSize: (s) => { size = s; draw(); }, blob: async () => (await blobOf()).size };
+</script>
+</body>
+</html>
