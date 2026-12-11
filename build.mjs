@@ -400,7 +400,8 @@ const thinTemplate = (L, path) => {
 };
 // Until AdSense approves the site: no ad code on RTO code pages either. They stay indexed (≈40% of search clicks)
 // but are one template per code, and AdSense says "don't place the ad code on auto-generated pages". Remove after approval.
-const NO_AD_RE = /^\/rto\/[^/]+\/$/;
+// Kids pages (/kids/…) never carry ads: they are made for children (AdSense child-directed rules, COPPA).
+const NO_AD_RE = /^\/rto\/[^/]+\/$|^\/kids\//;
 function page(L, { path, title, description, body, jsonLd = [], scripts = [], langs = LANGS, extraFonts = '', noindex = false, altLangs = langs, ogImage = OG_BY_PATH[path] }) {
   const T = ui[L.code];
   noindex = noindex || thinTemplate(L, path);
@@ -2494,4 +2495,29 @@ if (!process.env.NO_PRERENDER) await (await import('./scripts/prerender.mjs')).d
   });
   walk(OUT);
   console.log(`Fonts: ${swapped} links now self-hosted${missing.size ? `; NOT in src/static/fonts/map.json (run scripts/vendor-fonts.py): ${[...missing].join(' | ')}` : ''}`);
+}
+
+// AdSense review (Dec 2026): ad code only on pages with real text. A page whose main content has fewer than
+// AD_MIN_WORDS words keeps its index status but loses the ad script ("don't place the ad code on pages with
+// little to no original content"). Runs last, after tools are prerendered, so their added text counts.
+{
+  const AD_MIN_WORDS = 400;
+  const AD_TAG = /<script async src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=[^"]+" crossorigin="anonymous"><\/script>\n?/;
+  const words = (h) => {
+    const m = /<main[^>]*>([\s\S]*)<\/main>/.exec(h);
+    const t = (m ? m[1] : h).replace(/<(script|style|nav|header|footer)\b[^>]*>[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
+    return t.split(/\s+/).filter(Boolean).length;
+  };
+  let kept = 0, dropped = 0;
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).forEach((e) => {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) return walk(p);
+    if (!e.name.endsWith('.html')) return;
+    const h = readFileSync(p, 'utf8');
+    if (!AD_TAG.test(h)) return;
+    if (words(h) >= AD_MIN_WORDS) { kept++; return; }
+    writeFileSync(p, h.replace(AD_TAG, '')); dropped++;
+  });
+  walk(OUT);
+  console.log(`Ads: on ${kept} pages; removed from ${dropped} pages with < ${AD_MIN_WORDS} words`);
 }
