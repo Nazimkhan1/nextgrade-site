@@ -50,6 +50,10 @@ ${tools ? `<h2>Photo and document tools</h2>
 <p>Our tools, apps and games are free and provided "as is", without warranty. Your files are processed on your own device; keep your own copies and backups of anything important.</p>
 <h2>Acceptable use</h2>
 <p>Do not use our tools to create cards, messages or documents that are abusive, hateful, misleading or illegal. Documents such as rent receipts, salary slips or biodata must contain true information — never use them to deceive anyone or for fraud. You are responsible for what you create and share.</p>
+<h2>Advertising and other websites</h2>
+<p>NextGrade is free because some pages show ads from Google AdSense. Ads are marked as ads and are chosen by Google, not by us; we never let an ad change what a page says. Pages made for children do not show ads. Our pages link to other websites (for example government portals) only to help you; we are not responsible for their content or privacy practices.</p>
+<h2>Law</h2>
+<p>These terms are governed by the laws of India.</p>
 <h2>Changes and contact</h2>
 <p>We may change these terms at any time; the date at the top shows the latest version. Questions: <a href="mailto:${email}">${email}</a>.</p>`,
     },
@@ -108,6 +112,10 @@ ${tools ? `<h2>फ़ोटो और डॉक्यूमेंट टूल�
 <p>हमारे टूल्स, ऐप्स और गेम्स मुफ़्त हैं और "जैसे हैं वैसे" दिए जाते हैं, बिना किसी वारंटी के। आपकी फ़ाइलें आपके ही डिवाइस पर प्रोसेस होती हैं; ज़रूरी चीज़ों की कॉपी और बैकअप ख़ुद रखें।</p>
 <h2>सही इस्तेमाल</h2>
 <p>हमारे टूल्स से अपमानजनक, नफ़रत फैलाने वाले, गुमराह करने वाले या गैरक़ानूनी कार्ड, संदेश या डॉक्यूमेंट न बनाएँ। किराया रसीद, सैलरी स्लिप या बायोडाटा जैसे डॉक्यूमेंट में सही जानकारी ही भरें — किसी को धोखा देने या फ़्रॉड के लिए कभी इस्तेमाल न करें। आप जो बनाते और शेयर करते हैं, उसकी ज़िम्मेदारी आपकी है।</p>
+<h2>विज्ञापन और दूसरी वेबसाइटें</h2>
+<p>NextGrade मुफ़्त है, क्योंकि कुछ पेजों पर Google AdSense के विज्ञापन दिखते हैं। विज्ञापन Google चुनता है, हम नहीं; किसी विज्ञापन की वजह से पेज की जानकारी नहीं बदलती। बच्चों के लिए बने पेजों पर विज्ञापन नहीं दिखते। हमारे पेज दूसरी वेबसाइटों (जैसे सरकारी पोर्टल) से केवल आपकी मदद के लिए जुड़ते हैं; उनकी सामग्री या निजता नियमों की ज़िम्मेदारी हमारी नहीं है।</p>
+<h2>कानून</h2>
+<p>ये शर्तें भारत के कानूनों के अनुसार हैं।</p>
 <h2>बदलाव और संपर्क</h2>
 <p>हम ये शर्तें कभी भी बदल सकते हैं; ऊपर लिखी तारीख़ नया वर्ज़न बताती है। सवाल: <a href="mailto:${email}">${email}</a>।</p>`,
     },
@@ -166,6 +174,10 @@ ${tools ? `<h2>Photo aur document tools</h2>
 <p>Hamare tools, apps aur games free hain aur "jaise hain waise" diye jaate hain, bina kisi warranty ke. Aapki files aapke hi device par process hoti hain; zaroori cheezon ki copy aur backup khud rakhein.</p>
 <h2>Sahi istemaal</h2>
 <p>Hamare tools se apmaanjanak, nafrat failaane wale, gumraah karne wale ya gair-kanooni card, message ya document na banayein. Kiraya raseed, salary slip ya biodata jaise documents mein sahi jaankari hi bharein — kisi ko dhokha dene ya fraud ke liye kabhi use na karein. Aap jo banate aur share karte hain, uski zimmedari aapki hai.</p>
+<h2>Vigyapan aur doosri websites</h2>
+<p>NextGrade free hai, kyunki kuchh pages par Google AdSense ke vigyapan dikhte hain. Vigyapan Google chunta hai, hum nahi; kisi vigyapan ki wajah se page ki jaankari nahi badalti. Bachchon ke liye bane pages par vigyapan nahi dikhte. Hamare pages doosri websites (jaise sarkari portal) se sirf aapki madad ke liye jude hain; unke content ya privacy niyamon ki zimmedari hamari nahi hai.</p>
+<h2>Kanoon</h2>
+<p>Ye sharten Bharat ke kanoonon ke anusaar hain.</p>
 <h2>Badlaav aur sampark</h2>
 <p>Hum ye shartein kabhi bhi badal sakte hain; upar likhi tareekh naya version batati hai. Sawaal: <a href="mailto:${email}">${email}</a>.</p>`,
     },
@@ -224,6 +236,10 @@ ${tools ? `<h2>ছবি আর ডকুমেন্ট টুলস</h2>
 <p>আমাদের টুলস, অ্যাপ আর গেম ফ্রি আর "যেমন আছে তেমন" দেওয়া হয়, কোনো ওয়ারেন্টি ছাড়া। তোমার ফাইল তোমার নিজের ডিভাইসেই প্রসেস হয়; দরকারি জিনিসের কপি আর ব্যাকআপ নিজে রাখো।</p>
 <h2>সঠিক ব্যবহার</h2>
 <p>আমাদের টুল দিয়ে অপমানজনক, ঘৃণা ছড়ানো, বিভ্রান্তিকর বা বেআইনি কার্ড, বার্তা বা ডকুমেন্ট বানিও না। ভাড়ার রসিদ, স্যালারি স্লিপ বা বায়োডাটার মতো ডকুমেন্টে শুধু সত্যি তথ্য দাও — কাউকে ঠকাতে বা জালিয়াতির জন্য কখনো ব্যবহার কোরো না। তুমি যা বানাও আর শেয়ার করো, তার দায়িত্ব তোমার।</p>
+<h2>বিজ্ঞাপন আর অন্য ওয়েবসাইট</h2>
+<p>NextGrade ফ্রি, কারণ কিছু পেজে Google AdSense-এর বিজ্ঞাপন দেখানো হয়। বিজ্ঞাপন বেছে নেয় Google, আমরা নই; কোনো বিজ্ঞাপনের জন্য পেজের তথ্য বদলায় না। ছোটদের জন্য তৈরি পেজে বিজ্ঞাপন দেখানো হয় না। আমাদের পেজ অন্য ওয়েবসাইটে (যেমন সরকারি পোর্টাল) শুধু তোমার সুবিধার জন্য লিংক করে; সেগুলোর বিষয়বস্তু বা গোপনীয়তা নীতির দায় আমাদের নয়।</p>
+<h2>আইন</h2>
+<p>এই শর্তাবলি ভারতের আইন অনুযায়ী।</p>
 <h2>পরিবর্তন আর যোগাযোগ</h2>
 <p>আমরা যে কোনো সময় এই শর্ত বদলাতে পারি; ওপরের তারিখ নতুন সংস্করণ দেখায়। প্রশ্ন: <a href="mailto:${email}">${email}</a>।</p>`,
     },
