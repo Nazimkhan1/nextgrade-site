@@ -17,7 +17,7 @@
 <meta name="google-adsense-account" content="ca-pub-4135041725422483">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Marriage Biodata Maker","url":"https://nextgrade.in/tools/marriage-biodata/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Marriage biodata mein kya-kya likhna chahiye?","acceptedAnswer":{"@type":"Answer","text":"Naam, janm tithi, janm samay aur sthan, height, dharm/jaati/gotra, padhai, naukri, parivaar (pita, mata, bhai-behan) aur sampark. Jo jaankari na deni ho, use khaali chhod dein."}},{"@type":"Question","name":"Kya meri photo ya details kahin upload hoti hain?","acceptedAnswer":{"@type":"Answer","text":"Nahi. Biodata aapke phone ke browser mein hi banta hai; photo aur details kisi server par nahi jaati."}},{"@type":"Question","name":"Biodata PDF kaise banayein?","acceptedAnswer":{"@type":"Answer","text":"PDF button dabayein aur print window mein 'Save as PDF' chunein. Image ke liye Download JPG dabayein."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Marriage biodata mein kya-kya likhna chahiye?","acceptedAnswer":{"@type":"Answer","text":"Naam, janm tithi, janm samay aur sthan, height, dharm/jaati/gotra, padhai, naukri, parivaar (pita, mata, bhai-behan) aur sampark. Jo jaankari na deni ho, use khaali chhod dein — woh line biodata mein nahi aati."}},{"@type":"Question","name":"Kya meri photo ya details kahin upload hoti hain?","acceptedAnswer":{"@type":"Answer","text":"Nahi. Biodata aapke phone ke browser mein hi banta hai; photo aur details kisi server par nahi jaati. Agli baar ke liye woh sirf isi phone ke browser mein save rehti hain — 'Clear' dabane par mit jaati hain."}},{"@type":"Question","name":"Biodata Hindi mein banega ya English mein?","acceptedAnswer":{"@type":"Answer","text":"Dono — aur Bangla mein bhi. Upar 'Language' se chunein; labels aur headings usi bhasha mein aa jaate hain. Details aap kisi bhi bhasha mein likh sakte hain."}},{"@type":"Question","name":"Biodata PDF kaise banayein?","acceptedAnswer":{"@type":"Answer","text":"'PDF / Print' dabayein aur print window mein 'Save as PDF' chunein — A4 size ka PDF banega. Sirf image chahiye to 'Download JPG' dabayein."}},{"@type":"Question","name":"Biodata ka size kya hota hai, print achha aayega?","acceptedAnswer":{"@type":"Answer","text":"Image 1240 × 1754 pixel ki banti hai — yani A4 kaagaz ka naap. Ghar ke printer ya cyber cafe se A4 par saaf print ho jaata hai."}},{"@type":"Question","name":"Kya biodata par koi watermark aata hai?","acceptedAnswer":{"@type":"Answer","text":"Neeche chhote akshar mein sirf tool ka pata (nextgrade.in/tools/marriage-biodata) likha aata hai. Baaki poora page aapki details ka hota hai, koi bada logo nahi."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
@@ -36,7 +36,7 @@ textarea{min-height:60px;resize:vertical}
 .sw{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}.sw.on{box-shadow:0 0 0 3px var(--brand)}
 canvas{width:100%;height:auto;border-radius:10px;box-shadow:0 6px 24px rgba(60,20,10,.18);background:#fff}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.btn{border:0;border-radius:12px;padding:12px 16px;font:800 .95rem "Baloo 2",system-ui;cursor:pointer;background:var(--brand);color:#fff}.btn.g2{background:#25d366}.btn.gh{background:#fff;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand)}
-.note{font-size:.8rem;color:var(--muted)}.faq h3{font-size:1rem;margin:12px 0 2px}.faq p{margin:0;color:var(--muted)}
+.note{font-size:.8rem;color:var(--muted)}.guide h2{margin-top:18px}.guide h3{font-size:1rem;margin:12px 0 2px}.guide p,.guide li{color:#4a3428;line-height:1.6}.guide li{margin:4px 0}
 #printImg{display:none}@media print{body *{visibility:hidden}#printImg,#printImg *{visibility:visible}#printImg{display:block;position:fixed;inset:0;width:100%;height:auto}@page{size:A4;margin:0}}
 </style>
 </head>
@@ -81,12 +81,42 @@ canvas{width:100%;height:auto;border-radius:10px;box-shadow:0 6px 24px rgba(60,2
     <div class="acts"><button class="btn" id="dl">⬇️ Download JPG</button><button class="btn g2" id="share">📤 WhatsApp / Share</button><button class="btn gh" id="pdf">🖨️ PDF / Print</button><button class="btn gh" id="clear">🗑️ Clear</button></div>
     <p class="note">PDF ke liye "PDF / Print" dabakar <b>Save as PDF</b> chunein.</p>
   </div>
-  <div class="box faq"><h2>❓ Aksar poochhe jaane wale sawaal</h2>
-    <h3>Marriage biodata mein kya-kya likhna chahiye?</h3><p>Naam, janm tithi, janm samay aur sthan, height, dharm/jaati/gotra, padhai, naukri, parivaar (pita, mata, bhai-behan) aur sampark. Jo jaankari na deni ho, use khaali chhod dein.</p>
-    <h3>Kya meri photo ya details kahin upload hoti hain?</h3><p>Nahi. Biodata aapke phone ke browser mein hi banta hai; photo aur details kisi server par nahi jaati.</p>
-    <h3>Biodata Hindi mein banega ya English mein?</h3><p>Dono — aur Bangla mein bhi. Upar "Language" se chunein; labels usi bhasha mein aa jaate hain, aap details kisi bhi bhasha mein likh sakte hain.</p>
-    <h3>Achhe biodata ke liye tips</h3><p>Saaf, haal ki photo lagayein; sirf sach aur zaroori baatein likhein; phone number wahi dein jis par parivaar baat kar sake. Shaadi ka card bhi chahiye? Hamara <a href="/shaadi-card/">Shaadi Card Maker</a> dekhein.</p>
-  </div>
+</section>
+<section class="box guide" style="grid-column:1/-1">
+  <h2>📝 Marriage biodata kya hota hai?</h2>
+  <p>Shaadi ki baat aage badhane ke liye ladka ya ladki aur unke parivaar ki jaankari ek page par likhi jaati hai — isi ko marriage biodata (shaadi ka bayodata) kehte hain. Rishta dekhne wale parivaar sabse pehle yahi page dekhte hain, isliye ye saaf, sach aur padhne mein aasaan hona chahiye. Aam taur par biodata WhatsApp par photo ki tarah ya A4 kaagaz par print karke diya jaata hai.</p>
+  <p>Is tool mein aap form bharte hain aur dayin taraf preview turant badalta hai. Chhe design hain (Maroon-Gold, Rose, Royal Blue, Green, Purple aur Classic black-white), upar ki pankti ke liye aath vikalp (Shree Ganeshaya Namah, Om, Radhe Krishna, Jai Mata Di, Bismillah, Ik Onkar, God is Love ya kuch nahi), aur labels Hindi, English ya Bangla mein.</p>
+  <h2>🪜 Biodata kaise banayein — 5 kadam</h2>
+  <ol>
+    <li><b>Bhasha aur design chunein.</b> Jis bhasha mein parivaar padhta hai, wahi rakhein. Design kabhi bhi badal sakte hain, details nahi mitengi.</li>
+    <li><b>Photo lagayein.</b> Haal ki, saaf roshni wali photo; chehra aur kandhe dikhein. Photo apne aap biodata ke dayin kone mein fit ho jaati hai.</li>
+    <li><b>Vyaktigat jaankari bharein.</b> Naam, janm tithi, samay, sthan, height, dharm, jaati, gotra, rashi, manglik. Kundli milaane wale parivaar janm samay aur sthan zaroor poochhte hain.</li>
+    <li><b>Padhai, kaam aur parivaar.</b> Degree, naukri ya business, aur pita-mata ke naam aur kaam; bhai-behan ek line mein (jaise "1 bada bhai — vivahit, Pune").</li>
+    <li><b>Sampark aur download.</b> Pata aur mobile number bharein, phir Download JPG, WhatsApp / Share ya PDF / Print dabayein.</li>
+  </ol>
+  <h2>✅ Achhe biodata ke liye tips</h2>
+  <ul>
+    <li>Sirf sach likhein — height, aamdani ya padhai badha-chadha kar likhne se baad mein bharosa toot-ta hai.</li>
+    <li>Choti lines rakhein. Bahut lambi baatein likhne par neeche ke section page mein nahi samaate, isliye "Anya rishtedaar" jaise khaane chhote rakhein.</li>
+    <li>Wahi phone number dein jis par parivaar ka koi bada baat kar sake; "Sampark vyakti" mein unka naam likhein.</li>
+    <li>Aamdani batana zaroori nahi — khaali chhodne par woh line biodata mein nahi aati.</li>
+    <li>Bhejne se pehle preview ko zoom karke ek baar spelling aur tareekh jaanch lein.</li>
+  </ul>
+  <h2>⚠️ Aam dikkatein aur hal</h2>
+  <ul>
+    <li><b>Hindi akshar toote dikhein:</b> page poora load hone dein; font aate hi preview apne aap theek ho jaata hai.</li>
+    <li><b>Share button se WhatsApp nahi khula:</b> kuch browser (khaaskar computer par) file share nahi karte — tab JPG download ho jaati hai, use WhatsApp mein attach karein.</li>
+    <li><b>PDF mein khaali page:</b> print window mein page size A4 aur "Margins: None" rakhein.</li>
+    <li><b>Purani details dikh rahi hain:</b> ye isi phone mein save thi; naya biodata banana ho to "Clear" dabayein.</li>
+  </ul>
+  <h2>❓ Aksar poochhe jaane wale sawaal</h2>
+  <h3>Marriage biodata mein kya-kya likhna chahiye?</h3><p>Naam, janm tithi, janm samay aur sthan, height, dharm/jaati/gotra, padhai, naukri, parivaar (pita, mata, bhai-behan) aur sampark. Jo jaankari na deni ho, use khaali chhod dein — woh line biodata mein nahi aati.</p>
+  <h3>Kya meri photo ya details kahin upload hoti hain?</h3><p>Nahi. Biodata aapke phone ke browser mein hi banta hai; photo aur details kisi server par nahi jaati. Agli baar ke liye woh sirf isi phone ke browser mein save rehti hain — 'Clear' dabane par mit jaati hain.</p>
+  <h3>Biodata Hindi mein banega ya English mein?</h3><p>Dono — aur Bangla mein bhi. Upar 'Language' se chunein; labels aur headings usi bhasha mein aa jaate hain. Details aap kisi bhi bhasha mein likh sakte hain.</p>
+  <h3>Biodata PDF kaise banayein?</h3><p>'PDF / Print' dabayein aur print window mein 'Save as PDF' chunein — A4 size ka PDF banega. Sirf image chahiye to 'Download JPG' dabayein.</p>
+  <h3>Biodata ka size kya hota hai, print achha aayega?</h3><p>Image 1240 × 1754 pixel ki banti hai — yani A4 kaagaz ka naap. Ghar ke printer ya cyber cafe se A4 par saaf print ho jaata hai.</p>
+  <h3>Kya biodata par koi watermark aata hai?</h3><p>Neeche chhote akshar mein sirf tool ka pata (nextgrade.in/tools/marriage-biodata) likha aata hai. Baaki poora page aapki details ka hota hai, koi bada logo nahi.</p>
+  <p>Shaadi ka card bhi chahiye? Hamara <a href="/shaadi-card/">Shaadi Card Maker</a> dekhein.</p>
 </section>
 </main>
 <img id="printImg" alt="">
