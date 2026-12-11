@@ -25,6 +25,11 @@ body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto San
 .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
 header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
 .brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.busy { width: 24px; height: 24px; border: 3px solid var(--line); border-top-color: var(--brand); border-radius: 50%; animation: spin .8s linear infinite; flex: none; }
+.busy[hidden] { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .busy { animation-duration: 2.4s; } }
+.hright { display: flex; align-items: center; gap: 10px; }
 .brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
 select, button, input { font: inherit; }
 .langsel, .inp { padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
@@ -70,7 +75,7 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px
 <div class="wrap">
   <header>
     <a class="brand" href="https://nextgrade.in/">NextGrade<small data-t="brandSub"></small></a>
-    <select class="langsel" id="langSel" aria-label="Language"><option value="hi">हिंदी</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="bn">বাংলা</option></select>
+    <span class="hright"><span class="busy" id="busy" role="status" aria-label="Processing…" hidden></span><select class="langsel" id="langSel" aria-label="Language"><option value="hi">हिंदी</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="bn">বাংলা</option></select></span>
   </header>
   <h1 data-t="title"></h1>
   <p class="lead" data-t="sub"></p>
@@ -209,6 +214,9 @@ const ty = (k) => ((TYPES[ctype] || TYPES.aadhaar)[lang] || TYPES[ctype].hi)[k];
 const fill = (v) => (typeof v === 'string' ? v.replace(/\{doc\}/g, ty('name')).replace(/\{pdf\}/g, ty('pdf')).replace(/\{src\}/g, ty('src')) : Array.isArray(v) ? v.map(fill) : v);
 const t = (k) => { const D = I18N[lang] || I18N.hi; if (PAGE_TYPE === 'all' && (k === 'title' || k === 'sub')) return D[k + 'All']; return fill(D[k]); };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// header spinner while something is being worked on (PDF opening, photo loading, PDF making)
+let busyN = 0;
+const busy = async (fn) => { busyN += 1; $('busy').hidden = false; try { return await fn(); } finally { busyN -= 1; if (!busyN) $('busy').hidden = true; } };
 const msg = (txt, kind) => { const m = $('msg'); m.textContent = txt || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); };
 
 const CARD_W = 85.6, CARD_H = 54, AR = CARD_W / CARD_H;   // mm
@@ -237,7 +245,8 @@ $('pdfFile').addEventListener('change', async (e) => {
 });
 $('openPdf').addEventListener('click', openPdf);
 $('pwd').addEventListener('keydown', (e) => { if (e.key === 'Enter') openPdf(); });
-async function openPdf() {
+function openPdf() { return busy(openPdf0); }
+async function openPdf0() {
   if (!pdfBytes) { $('pdfFile').click(); return; }
   msg(t('loading'));
   try {
@@ -265,7 +274,7 @@ async function openPdf() {
 const loadImg = (file) => new Promise((res, rej) => { const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); const k = Math.min(1, 3000 / Math.max(img.naturalWidth, img.naturalHeight)); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src); res(c); }; img.onerror = rej; img.src = URL.createObjectURL(file); });
 ['front', 'back'].forEach((side) => $(side + 'File').addEventListener('change', async (e) => {
   const f = e.target.files[0]; if (!f) return;
-  const c = await loadImg(f);
+  const c = await busy(() => loadImg(f));
   queue = queue.filter((q) => q.side !== side); queue.push({ img: c, side, guess: [0.05, 0.2, 0.9] });
   queue.sort((a, b) => (a.side === 'front' ? -1 : 1));
   msg(t('ready'), 'ok'); nextCrop();
@@ -368,7 +377,8 @@ $('dlPng').addEventListener('click', () => {
   const c = document.createElement('canvas'); c.width = PX(A4W); c.height = PX(A4H); drawSheet(c, c.width / A4W);
   c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'card-print-A4.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png');
 });
-async function makePdf() {
+const makePdf = () => busy(makePdf0);
+async function makePdf0() {
   const { PDFDocument } = await pdflib(), pdf = await PDFDocument.create(), MM = 72 / 25.4;
   const page = pdf.addPage([A4W * MM, A4H * MM]);
   const c = document.createElement('canvas'); c.width = PX(A4W); c.height = PX(A4H); drawSheet(c, c.width / A4W);
