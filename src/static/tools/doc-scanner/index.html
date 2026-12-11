@@ -70,10 +70,13 @@ label.f { display: block; font-size: 13px; color: var(--muted); margin-bottom: 3
 .spin { width: 34px; height: 34px; border-radius: 50%; border: 4px solid #99e9f2; border-top-color: var(--brand); animation: sp 0.9s linear infinite; }
 @keyframes sp { to { transform: rotate(360deg); } }
 section.info { margin: 26px 0; }
+details.faq { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
 section.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: 22px; margin: 0 0 6px; }
 footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top: 1px solid var(--line); margin-top: 24px; }
 .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #14303a; color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 600; z-index: 50; }
 </style>
+<script type="application/ld+json" id="faqLd">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do my documents go to any server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Scanning, filters and making the PDF all happen inside your phone/browser. Nothing is uploaded or saved."}}, {"@type": "Question", "name": "How do I make a PDF smaller than 200 KB?", "acceptedAnswer": {"@type": "Answer", "text": "Choose 200 KB as the size limit. For the smallest file use the Black & White filter — it is the best choice for text pages."}}, {"@type": "Question", "name": "Can I put several pages in one PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Scan them one by one or pick several photos from the gallery at once; all pages join into one PDF."}}, {"@type": "Question", "name": "Can I get JPG images instead?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose JPG as the format and every page becomes a separate image, which many forms accept."}}]}</script>
 </head>
 <body>
 <div class="wrap">
@@ -133,8 +136,12 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
     <p class="hint" data-t="limitHint"></p>
   </div>
 
+  <section class="info"><h2 data-t="aboutH"></h2><div id="aboutText"></div></section>
+  <section class="info"><h2 data-t="whenH"></h2><ul id="whenList"></ul></section>
   <section class="info"><h2 data-t="howH"></h2><ol id="howList"></ol></section>
   <section class="info"><h2 data-t="tipsH"></h2><ul id="tipList"></ul></section>
+  <section class="info"><h2 data-t="probH"></h2><ul id="probList"></ul></section>
+  <section class="info"><h2 data-t="faqH"></h2><div id="faqList"></div></section>
   <section class="info"><h2 data-t="privH"></h2><p data-t="privText"></p></section>
   <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/contact/">Contact</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy Policy</a> · <a href="https://nextgrade.in/terms/">Terms</a></footer>
 </div>
@@ -185,6 +192,14 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
       howH: 'Kaise use karein', how: ['<b>Camera se scan</b> karo ya <b>gallery se photo jodo</b> (kai ek saath).', 'Page ke kone <b>apne aap</b> dhunde jaate hain. Galat ho to <b>neele gole kheench</b> ke theek karo, phir <b>Theek hai</b>.', 'Filter chuno: <b>Magic colour</b> (saaf aur chamkila), <b>Black & White</b> (sabse chhoti file), Grey ya Original.', 'Aur pages jodo, kram badlo (◀ ▶), ghumao ya hatao.', 'Size limit chuno (jaise 200 KB) aur <b>PDF download</b> karo ya share karo.'],
       tipsH: 'Saaf scan ke liye', tips: ['Document ko gehre rang ki surface par rakho (table, bedsheet) — kone aasaani se milte hain.', 'Din ki roshni ya tube light; flash se chamak aa sakti hai.', 'Phone document ke seedha upar rakho, poora page frame mein aaye.', 'Sarkari form: aksar PDF 200 KB se kam maangte hain — Black & White + 200 KB chuno.'],
       privH: 'Aapke documents, aapke paas', privText: 'Yeh scanner aapke phone/browser mein hi chalta hai. Aapke documents kisi server par nahi jaate, kahin save nahi hote, aur hum unhe dekh bhi nahi sakte. Page band karte hi sab mit jaata hai.',
+      aboutH: "Yeh tool kya karta hai?",
+      about: ["Online form, scholarship, bank KYC ya naukri ki application mein aksar marksheet, certificate, Aadhaar ya fee receipt ki <b>scan copy</b> maangi jaati hai — aur woh bhi PDF mein, ek tay KB se kam. Har baar cyber cafe jaana mehenga aur mushkil hai. Yeh tool aapke phone ke camera ko hi scanner bana deta hai.", "Photo kheenchte hi page ke kone dhundh kar tedha page seedha kar diya jaata hai, aur filter se kaagaz safed aur likhawat saaf ho jaati hai. Kai pages ek hi PDF mein jud jaate hain, A4 size mein ya document jitne size mein, aur aap 50 KB se 2 MB tak ki limit chun sakte hain."],
+      whenH: "Kab kaam aata hai?",
+      when: ["Admission, scholarship ya sarkari naukri ka form jo documents ki PDF 100 ya 200 KB se kam maangta hai.", "Bank, insurance ya mobile company ko KYC ke liye ID aur address proof bhejna.", "Office mein bill, receipt ya signed letter ki copy email karna.", "School ka homework, notes ya assignment teacher ko WhatsApp par PDF mein bhejna.", "Zaroori kaagazon (registry, bill, warranty card) ki digital copy sambhaal kar rakhna."],
+      probH: "Aam dikkatein aur unka hal",
+      probs: ["<b>Kone galat pakde gaye:</b> neele gole kheench kar page ke asli kono par rakho, phir \"Theek hai\" dabao.", "<b>PDF limit se badi ban rahi hai:</b> Black & White filter lagao aur size limit chuno — yahi sabse chhoti file banata hai.", "<b>Likhawat dhundhli hai:</b> phone ko hilne mat do, achchhi roshni mein, page ke theek upar se photo lo. Flash se chamak aaye to flash band karo.", "<b>Page ulta aa gaya:</b> us page par ghumaane ka button dabao, ya kram ◀ ▶ se badlo.", "<b>Camera nahi khula:</b> browser ko camera ki permission do, ya gallery se pehle se kheenchi photo jodo."],
+      faqH: "Aksar pooche jaane wale sawaal",
+      faq: [["Kya mere documents kisi server par jaate hain?", "Nahi. Scan, filter aur PDF banana sab aapke phone/browser ke andar hota hai. Kuch upload ya save nahi hota."], ["PDF ko 200 KB se kam kaise karein?", "Size limit mein 200 KB chuno. Sabse chhoti file ke liye Black & White filter lagao — text waale pages ke liye yahi sabse achchha hai."], ["Kya ek PDF mein kai pages jod sakte hain?", "Haan. Ek-ek karke scan karo ya gallery se kai photos ek saath chuno; sab pages ek hi PDF mein judenge."], ["Kya isse JPG bhi mil sakti hai?", "Haan. Format mein JPG chuno to har page alag photo ban jaata hai, jo kai forms mein upload hoti hai."]],
       footer: 'Free tool · document upload nahi hote',
     },
     hi: {
@@ -205,6 +220,14 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
       howH: 'कैसे इस्तेमाल करें', how: ['<b>कैमरे से स्कैन</b> करो या <b>गैलरी से फ़ोटो जोड़ो</b> (कई एक साथ)।', 'पेज के कोने <b>अपने आप</b> ढूँढे जाते हैं। गलत हों तो <b>नीले गोले खींचकर</b> ठीक करो, फिर <b>ठीक है</b>।', 'फ़िल्टर चुनो: <b>मैजिक कलर</b> (साफ़ और चमकीला), <b>ब्लैक एंड व्हाइट</b> (सबसे छोटी फ़ाइल), ग्रे या ओरिजिनल।', 'और पेज जोड़ो, क्रम बदलो (◀ ▶), घुमाओ या हटाओ।', 'साइज़ लिमिट चुनो (जैसे 200 KB) और <b>PDF डाउनलोड</b> करो या शेयर करो।'],
       tipsH: 'साफ़ स्कैन के लिए', tips: ['डॉक्यूमेंट को गहरे रंग की सतह पर रखो (टेबल, चादर) — कोने आसानी से मिलते हैं।', 'दिन की रोशनी या ट्यूबलाइट; फ़्लैश से चमक आ सकती है।', 'फ़ोन डॉक्यूमेंट के सीधे ऊपर रखो, पूरा पेज फ़्रेम में आए।', 'सरकारी फ़ॉर्म: अक्सर PDF 200 KB से कम माँगते हैं — ब्लैक एंड व्हाइट + 200 KB चुनो।'],
       privH: 'आपके डॉक्यूमेंट, आपके पास', privText: 'यह स्कैनर आपके फ़ोन/ब्राउज़र में ही चलता है। आपके डॉक्यूमेंट किसी सर्वर पर नहीं जाते, कहीं सेव नहीं होते, और हम उन्हें देख भी नहीं सकते। पेज बंद करते ही सब मिट जाता है।',
+      aboutH: "यह टूल क्या करता है?",
+      about: ["ऑनलाइन फ़ॉर्म, स्कॉलरशिप, बैंक KYC या नौकरी की अर्ज़ी में अक्सर मार्कशीट, सर्टिफ़िकेट, आधार या फ़ीस रसीद की <b>स्कैन कॉपी</b> माँगी जाती है — और वह भी PDF में, एक तय KB से कम। हर बार साइबर कैफ़े जाना महँगा और मुश्किल है। यह टूल आपके फ़ोन के कैमरे को ही स्कैनर बना देता है।", "फ़ोटो खींचते ही पेज के कोने ढूँढकर टेढ़ा पेज सीधा कर दिया जाता है, और फ़िल्टर से काग़ज़ सफ़ेद और लिखावट साफ़ हो जाती है। कई पेज एक ही PDF में जुड़ जाते हैं, A4 साइज़ में या डॉक्यूमेंट जितने साइज़ में, और आप 50 KB से 2 MB तक की लिमिट चुन सकते हैं।"],
+      whenH: "कब काम आता है?",
+      when: ["एडमिशन, स्कॉलरशिप या सरकारी नौकरी का फ़ॉर्म जो डॉक्यूमेंट की PDF 100 या 200 KB से कम माँगता है।", "बैंक, बीमा या मोबाइल कंपनी को KYC के लिए आईडी और पते का प्रमाण भेजना।", "ऑफ़िस में बिल, रसीद या साइन किए पत्र की कॉपी ईमेल करना।", "स्कूल का होमवर्क, नोट्स या असाइनमेंट टीचर को WhatsApp पर PDF में भेजना।", "ज़रूरी काग़ज़ों (रजिस्ट्री, बिल, वारंटी कार्ड) की डिजिटल कॉपी सँभालकर रखना।"],
+      probH: "आम दिक़्क़तें और उनका हल",
+      probs: ["<b>कोने ग़लत पकड़े गए:</b> नीले गोले खींचकर पेज के असली कोनों पर रखो, फिर \"ठीक है\" दबाओ।", "<b>PDF लिमिट से बड़ी बन रही है:</b> Black & White फ़िल्टर लगाओ और साइज़ लिमिट चुनो — यही सबसे छोटी फ़ाइल बनाता है।", "<b>लिखावट धुँधली है:</b> फ़ोन को हिलने मत दो, अच्छी रोशनी में, पेज के ठीक ऊपर से फ़ोटो लो। फ़्लैश से चमक आए तो फ़्लैश बंद करो।", "<b>पेज उल्टा आ गया:</b> उस पेज पर घुमाने का बटन दबाओ, या क्रम ◀ ▶ से बदलो।", "<b>कैमरा नहीं खुला:</b> ब्राउज़र को कैमरे की अनुमति दो, या गैलरी से पहले से खींची फ़ोटो जोड़ो।"],
+      faqH: "अक्सर पूछे जाने वाले सवाल",
+      faq: [["क्या मेरे डॉक्यूमेंट किसी सर्वर पर जाते हैं?", "नहीं। स्कैन, फ़िल्टर और PDF बनाना सब आपके फ़ोन/ब्राउज़र के अंदर होता है। कुछ अपलोड या सेव नहीं होता।"], ["PDF को 200 KB से कम कैसे करें?", "साइज़ लिमिट में 200 KB चुनो। सबसे छोटी फ़ाइल के लिए Black & White फ़िल्टर लगाओ — टेक्स्ट वाले पेजों के लिए यही सबसे अच्छा है।"], ["क्या एक PDF में कई पेज जोड़ सकते हैं?", "हाँ। एक-एक करके स्कैन करो या गैलरी से कई फ़ोटो एक साथ चुनो; सब पेज एक ही PDF में जुड़ेंगे।"], ["क्या इससे JPG भी मिल सकती है?", "हाँ। फ़ॉर्मेट में JPG चुनो तो हर पेज अलग फ़ोटो बन जाता है, जो कई फ़ॉर्म में अपलोड होती है।"]],
       footer: 'मुफ़्त टूल · डॉक्यूमेंट अपलोड नहीं होते',
     },
     en: {
@@ -225,6 +248,14 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
       howH: 'How to use', how: ['<b>Scan with the camera</b> or <b>add photos from the gallery</b> (several at once).', 'The page corners are found <b>automatically</b>. If they are off, <b>drag the blue circles</b>, then tap <b>Done</b>.', 'Pick a filter: <b>Magic colour</b> (clean and bright), <b>Black & White</b> (smallest file), Grey or Original.', 'Add more pages, reorder (◀ ▶), rotate or delete.', 'Choose a size limit (e.g. 200 KB) and <b>download the PDF</b> or share it.'],
       tipsH: 'For a clean scan', tips: ['Put the document on a dark surface (table, bedsheet): the corners are found easily.', 'Daylight or tube light; flash can cause glare.', 'Hold the phone straight above the document with the whole page in the frame.', 'Government forms often want a PDF under 200 KB: choose Black & White + 200 KB.'],
       privH: 'Your documents stay with you', privText: 'This scanner runs inside your phone/browser. Your documents are not sent to any server, not saved anywhere, and we cannot see them. Closing the page clears everything.',
+      aboutH: "What does this tool do?",
+      about: ["Online forms, scholarships, bank KYC and job applications often ask for a <b>scanned copy</b> of a marksheet, certificate, Aadhaar or fee receipt — as a PDF, under a fixed size in KB. Going to a cyber café every time is costly and slow. This tool turns your phone's camera into a scanner.", "As soon as you take a photo, the page corners are found and a tilted page is straightened, and a filter makes the paper white and the writing clear. Several pages join into one PDF, at A4 size or the document's own size, and you can choose a limit from 50 KB to 2 MB."],
+      whenH: "When is it useful?",
+      when: ["Admission, scholarship or government job forms that want document PDFs under 100 or 200 KB.", "Sending ID and address proof to a bank, insurer or mobile company for KYC.", "Emailing a copy of a bill, receipt or signed letter at work.", "Sending homework, notes or an assignment to a teacher as a PDF on WhatsApp.", "Keeping digital copies of important papers (property papers, bills, warranty cards)."],
+      probH: "Common problems and fixes",
+      probs: ["<b>The corners were picked wrongly:</b> drag the blue circles onto the real corners of the page, then tap \"OK\".", "<b>The PDF is bigger than the limit:</b> use the Black & White filter and choose a size limit — that makes the smallest file.", "<b>The writing is blurry:</b> keep the phone steady, use good light and shoot from straight above the page. If the flash causes glare, turn it off.", "<b>A page came out upside down:</b> tap the rotate button on that page, or change the order with ◀ ▶.", "<b>The camera did not open:</b> allow camera access in the browser, or add photos you already took from the gallery."],
+      faqH: "Frequently asked questions",
+      faq: [["Do my documents go to any server?", "No. Scanning, filters and making the PDF all happen inside your phone/browser. Nothing is uploaded or saved."], ["How do I make a PDF smaller than 200 KB?", "Choose 200 KB as the size limit. For the smallest file use the Black & White filter — it is the best choice for text pages."], ["Can I put several pages in one PDF?", "Yes. Scan them one by one or pick several photos from the gallery at once; all pages join into one PDF."], ["Can I get JPG images instead?", "Yes. Choose JPG as the format and every page becomes a separate image, which many forms accept."]],
       footer: 'Free tool · no document upload',
     },
     bn: {
@@ -245,6 +276,14 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
       howH: 'কীভাবে ব্যবহার করবে', how: ['<b>ক্যামেরায় স্ক্যান</b> করো বা <b>গ্যালারি থেকে ছবি যোগ</b> করো (একসঙ্গে অনেক)।', 'পাতার কোণ <b>নিজে থেকেই</b> খোঁজা হয়। ভুল হলে <b>নীল গোল টেনে</b> ঠিক করো, তারপর <b>ঠিক আছে</b>।', 'ফিল্টার বাছো: <b>ম্যাজিক কালার</b> (পরিষ্কার, উজ্জ্বল), <b>সাদা-কালো</b> (সবচেয়ে ছোট ফাইল), ধূসর বা আসল।', 'আরও পাতা যোগ করো, ক্রম বদলাও (◀ ▶), ঘোরাও বা মোছো।', 'মাপের সীমা বাছো (যেমন 200 KB) আর <b>PDF ডাউনলোড</b> করো বা শেয়ার করো।'],
       tipsH: 'পরিষ্কার স্ক্যানের জন্য', tips: ['ডকুমেন্ট গাঢ় রঙের জায়গায় রাখো (টেবিল, চাদর) — কোণ সহজে পাওয়া যায়।', 'দিনের আলো বা টিউবলাইট; ফ্ল্যাশে ঝলক আসতে পারে।', 'ফোন ডকুমেন্টের ঠিক ওপরে রাখো, পুরো পাতা ফ্রেমে আসুক।', 'সরকারি ফর্ম প্রায়ই 200 KB-র কম PDF চায় — সাদা-কালো + 200 KB বাছো।'],
       privH: 'তোমার ডকুমেন্ট তোমার কাছেই', privText: 'এই স্ক্যানার তোমার ফোন/ব্রাউজারের ভেতরেই চলে। তোমার ডকুমেন্ট কোনো সার্ভারে যায় না, কোথাও সেভ হয় না, আমরা দেখতেও পাই না। পেজ বন্ধ করলেই সব মুছে যায়।',
+      aboutH: "এই টুল কী করে?",
+      about: ["অনলাইন ফর্ম, স্কলারশিপ, ব্যাংকের KYC বা চাকরির আবেদনে প্রায়ই মার্কশিট, সার্টিফিকেট, আধার বা ফি-র রসিদের <b>স্ক্যান কপি</b> চাওয়া হয় — তাও PDF-এ, নির্দিষ্ট KB-র কম। প্রতিবার সাইবার ক্যাফেতে যাওয়া খরচের আর ঝামেলার। এই টুল তোমার ফোনের ক্যামেরাকেই স্ক্যানার বানিয়ে দেয়।", "ছবি তুললেই পাতার কোণ খুঁজে বাঁকা পাতা সোজা করে দেওয়া হয়, আর ফিল্টারে কাগজ সাদা আর লেখা পরিষ্কার হয়। অনেক পাতা একটা PDF-এ জুড়ে যায়, A4 মাপে বা ডকুমেন্টের নিজের মাপে, আর 50 KB থেকে 2 MB পর্যন্ত সীমা বাছা যায়।"],
+      whenH: "কখন কাজে লাগে?",
+      when: ["ভর্তি, স্কলারশিপ বা সরকারি চাকরির ফর্ম, যেখানে ডকুমেন্টের PDF 100 বা 200 KB-র কম চায়।", "KYC-র জন্য ব্যাংক, বিমা বা মোবাইল কোম্পানিকে পরিচয় আর ঠিকানার প্রমাণ পাঠানো।", "অফিসে বিল, রসিদ বা সই করা চিঠির কপি ইমেল করা।", "স্কুলের হোমওয়ার্ক, নোট বা অ্যাসাইনমেন্ট WhatsApp-এ PDF করে শিক্ষককে পাঠানো।", "দরকারি কাগজের (দলিল, বিল, ওয়ারেন্টি কার্ড) ডিজিটাল কপি রেখে দেওয়া।"],
+      probH: "সাধারণ সমস্যা আর সমাধান",
+      probs: ["<b>কোণ ভুল ধরা হয়েছে:</b> নীল গোলগুলো টেনে পাতার আসল কোণে রাখো, তারপর \"ঠিক আছে\" টেপো।", "<b>PDF সীমার চেয়ে বড় হচ্ছে:</b> সাদা-কালো ফিল্টার দাও আর সাইজ সীমা বাছো — এতেই সবচেয়ে ছোট ফাইল হয়।", "<b>লেখা ঝাপসা:</b> ফোন স্থির রাখো, ভালো আলোয় পাতার ঠিক উপর থেকে ছবি তোলো। ফ্ল্যাশে ঝলক এলে ফ্ল্যাশ বন্ধ করো।", "<b>পাতা উল্টো এসেছে:</b> সেই পাতায় ঘোরানোর বোতাম টেপো, বা ◀ ▶ দিয়ে ক্রম বদলাও।", "<b>ক্যামেরা খুলল না:</b> ব্রাউজারকে ক্যামেরার অনুমতি দাও, বা গ্যালারি থেকে আগে তোলা ছবি জোড়ো।"],
+      faqH: "প্রায়ই জিজ্ঞাসিত প্রশ্ন",
+      faq: [["আমার ডকুমেন্ট কি কোনো সার্ভারে যায়?", "না। স্ক্যান, ফিল্টার আর PDF বানানো সব তোমার ফোন/ব্রাউজারের ভেতরেই হয়। কিছুই আপলোড বা সেভ হয় না।"], ["PDF 200 KB-র কম কীভাবে করব?", "সাইজ সীমায় 200 KB বাছো। সবচেয়ে ছোট ফাইলের জন্য সাদা-কালো ফিল্টার দাও — লেখার পাতার জন্য এটাই সেরা।"], ["এক PDF-এ কি অনেক পাতা জোড়া যায়?", "হ্যাঁ। একে একে স্ক্যান করো বা গ্যালারি থেকে একসঙ্গে অনেক ছবি বাছো; সব পাতা একটা PDF-এ জুড়বে।"], ["এতে কি JPG-ও পাওয়া যায়?", "হ্যাঁ। ফরম্যাটে JPG বাছলে প্রতিটি পাতা আলাদা ছবি হয়, যা অনেক ফর্মে আপলোড হয়।"]],
       footer: 'বিনামূল্যের টুল · ডকুমেন্ট আপলোড হয় না',
     },
   };
@@ -592,6 +631,11 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
     document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
     $('howList').innerHTML = t('how').map((x) => `<li>${x}</li>`).join('');
     $('tipList').innerHTML = t('tips').map((x) => `<li>${x}</li>`).join('');
+    $('aboutText').innerHTML = t('about').map((x) => `<p>${x}</p>`).join('');
+    $('whenList').innerHTML = t('when').map((x) => `<li>${x}</li>`).join('');
+    $('probList').innerHTML = t('probs').map((x) => `<li>${x}</li>`).join('');
+    $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+    $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q.replace(/<[^>]+>/g, ''), acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
     $('fname').placeholder = `scan-${today()}`;
     renderPages();
   };

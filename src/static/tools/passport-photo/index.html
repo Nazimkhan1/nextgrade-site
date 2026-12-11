@@ -59,10 +59,13 @@ input[type=range] { width: 100%; }
 .result { font-weight: 700; font-size: 14px; margin-top: 6px; color: var(--ok); }
 .hidden { display: none !important; }
 section.info { margin: 26px 0; }
+details.faq { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
 section.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: 22px; margin: 0 0 6px; }
 footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top: 1px solid var(--line); margin-top: 24px; }
 .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #14243a; color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 600; z-index: 20; }
 </style>
+<script type="application/ld+json" id="faqLd">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the size of a passport size photo?", "acceptedAnswer": {"@type": "Answer", "text": "In India, 3.5×4.5 cm (35×45 mm) is usually called passport size. The US visa asks for 2×2 inches. Every form states its own size — follow that."}}, {"@type": "Question", "name": "Does my photo go to any server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Removing the background and sizing the photo both happen inside your phone/browser. The photo is not uploaded or saved anywhere."}}, {"@type": "Question", "name": "White or blue background — which should I pick?", "acceptedAnswer": {"@type": "Answer", "text": "Whatever the form or notice says. Most forms and visas want a white or light background; some ID cards use blue."}}, {"@type": "Question", "name": "How many photos fit on a 4×6 sheet?", "acceptedAnswer": {"@type": "Answer", "text": "Six 3.5×4.5 cm photos (2 × 3), with gaps for cutting, fit on one 4×6 inch sheet, which any photo shop can print easily."}}]}</script>
 </head>
 <body>
 <div class="wrap">
@@ -131,8 +134,12 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
     </div>
   </div>
 
+  <section class="info"><h2 data-t="aboutH"></h2><div id="aboutText"></div></section>
+  <section class="info"><h2 data-t="whenH"></h2><ul id="whenList"></ul></section>
   <section class="info"><h2 data-t="howH"></h2><ol id="howList"></ol></section>
   <section class="info"><h2 data-t="tipsH"></h2><ul id="tipList"></ul></section>
+  <section class="info"><h2 data-t="probH"></h2><ul id="probList"></ul></section>
+  <section class="info"><h2 data-t="faqH"></h2><div id="faqList"></div></section>
   <section class="info"><h2 data-t="privH"></h2><p data-t="privText"></p></section>
   <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/about/">About</a> · <a href="https://nextgrade.in/contact/">Contact</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy Policy</a> · <a href="https://nextgrade.in/terms/">Terms</a></footer>
 </div>
@@ -175,6 +182,14 @@ const T = {
     howH: 'Kaise banayein', how: ['<b>Photo chuno</b> ya <b>photo lo</b> — seedha chehra, kandhe tak.', 'Background apne aap hat kar <b>safed</b> ho jaata hai aur chehra beech mein set ho jaata hai.', '<b>Size</b> chuno (3.5×4.5 cm, 2×2 inch, stamp ya apna) aur background ka rang.', 'Zaroorat ho to photo khiskao ya chhota-bada karo.', 'Form ke liye <b>digital photo</b> (KB limit ke saath) ya print ke liye <b>4×6 sheet / A4 PDF</b> download karo — kisi bhi photo dukaan par print karwa lo.'],
     tipsH: 'Achhi passport photo ke liye', tips: ['Seedha camera ki taraf dekho, muh band, chehra saaf dikhe.', 'Chashma, topi ya chehre par baal na ho (jab tak form allow na kare).', 'Din ki roshni, chehre par parchhai nahi.', '4×6 sheet ko photo paper par "actual size / 100%" par print karwao, "fit to page" nahi.'],
     privH: 'Aapki photo, aapke paas', privText: 'Yeh tool AI model ek baar download karke aapke phone/browser mein hi chalata hai. Aapki photo kisi server par nahi jaati, kahin save nahi hoti, aur hum use dekh bhi nahi sakte. Page band karte hi sab mit jaata hai.',
+    aboutH: "Yeh tool kya karta hai?",
+    about: ["Exam form, naukri ki application, college admission, visa ya naya ID card — lagbhag har jagah ek <b>passport size photo</b> maangi jaati hai. Aksar photo dukaan tak jaana padta hai, ya ghar ki photo ka background aur size form ke hisaab se nahi hota. Yeh tool aapki apni photo se, phone par hi, sahi size aur safed ya neele background wali photo bana deta hai.", "Do tarah ki photo milti hai: online form mein upload ke liye <b>digital photo</b> (jitni KB form maange utni), aur chhapwane ke liye <b>4×6 inch sheet</b> ya A4 PDF, jismein ek saath kai photos hoti hain. 4×6 sheet kisi bhi photo studio ya print shop par kuch rupayon mein chhap jaati hai."],
+    whenH: "Kab kaam aata hai?",
+    when: ["Sarkari naukri ya entrance exam ka online form, jismein photo ka size aur KB (jaise 20–50 KB) tay hota hai.", "School, college ya coaching admission aur scholarship form.", "Visa application — kai deshon ko 35×45 mm photo chahiye, aur America ke visa ko 2×2 inch, safed background ke saath.", "Bank khaata, SIM, gas connection, office ID card ya library card.", "Bharat ka passport: photo Passport Seva Kendra par hi kheenchi jaati hai, isliye wahan aam taur par apni photo nahi le jaani padti — par baaki kaamon ke liye yeh photo kaam aati hai."],
+    probH: "Aam dikkatein aur unka hal",
+    probs: ["<b>Form \"photo bahut badi hai\" bolta hai:</b> digital photo banate waqt form ki KB limit daalo. Phir bhi bade ho to Image Compressor se KB kam karo.", "<b>Background ke kinaare saaf nahi aaye:</b> saadi deewar ke saamne, achchhi roshni mein dobara photo lo. Baal khule hon to kinaare thode kachche aa sakte hain.", "<b>Chehra tedha ya chhota dikh raha hai:</b> photo ko khiskao aur zoom karo, taaki sar ka upar wala hissa aur thodi dono saaf dikhein.", "<b>Print mein photo chhoti-badi aayi:</b> printer mein \"Actual size / 100%\" chuno, \"Fit to page\" nahi.", "<b>Pehli baar tool dheere khula:</b> AI model ek baar download hota hai (kuch MB). Uske baad agli baar jaldi chalta hai."],
+    faqH: "Aksar pooche jaane wale sawaal",
+    faq: [["Passport size photo ka size kya hota hai?", "Bharat mein aam taur par 3.5×4.5 cm (35×45 mm) ko passport size kehte hain. America ka visa 2×2 inch maangta hai. Har form apna size likhta hai, wahi maanein."], ["Kya meri photo kisi server par jaati hai?", "Nahi. Background hatana aur size banana sab aapke phone/browser ke andar hota hai. Photo kahin upload ya save nahi hoti."], ["Safed ya neela background — kaun sa chunein?", "Jo form ya notice mein likha ho. Zyadatar forms aur visa safed ya halka background maangte hain; kuch ID cards neela lete hain."], ["4×6 sheet mein kitni photos aati hain?", "3.5×4.5 cm size ki 6 photos (2 × 3) ek 4×6 inch sheet mein, kaatne ki jagah ke saath, aa jaati hain, jo photo dukaan par aasaani se chhap jaati hai."]],
     footer: 'Free tool · photo upload nahi hoti',
   },
   hi: {
@@ -194,6 +209,14 @@ const T = {
     howH: 'कैसे बनाएँ', how: ['<b>फ़ोटो चुनो</b> या <b>फ़ोटो लो</b> — सीधा चेहरा, कंधे तक।', 'बैकग्राउंड अपने आप हटकर <b>सफ़ेद</b> हो जाता है और चेहरा बीच में सेट हो जाता है।', '<b>साइज़</b> चुनो (3.5×4.5 cm, 2×2 इंच, स्टाम्प या अपना) और बैकग्राउंड का रंग।', 'ज़रूरत हो तो फ़ोटो खिसकाओ या छोटा-बड़ा करो।', 'फ़ॉर्म के लिए <b>डिजिटल फ़ोटो</b> (KB लिमिट के साथ) या प्रिंट के लिए <b>4×6 शीट / A4 PDF</b> डाउनलोड करो — किसी भी फ़ोटो दुकान पर प्रिंट करवा लो।'],
     tipsH: 'अच्छी पासपोर्ट फ़ोटो के लिए', tips: ['सीधे कैमरे की तरफ़ देखो, मुँह बंद, चेहरा साफ़ दिखे।', 'चश्मा, टोपी या चेहरे पर बाल न हों (जब तक फ़ॉर्म अनुमति न दे)।', 'दिन की रोशनी, चेहरे पर परछाईं नहीं।', '4×6 शीट को फ़ोटो पेपर पर "actual size / 100%" पर प्रिंट करवाओ, "fit to page" नहीं।'],
     privH: 'आपकी फ़ोटो, आपके पास', privText: 'यह टूल AI मॉडल एक बार डाउनलोड करके आपके फ़ोन/ब्राउज़र में ही चलाता है। आपकी फ़ोटो किसी सर्वर पर नहीं जाती, कहीं सेव नहीं होती, और हम उसे देख भी नहीं सकते। पेज बंद करते ही सब मिट जाता है।',
+    aboutH: "यह टूल क्या करता है?",
+    about: ["परीक्षा का फ़ॉर्म, नौकरी की अर्ज़ी, कॉलेज एडमिशन, वीज़ा या नया आईडी कार्ड — लगभग हर जगह एक <b>पासपोर्ट साइज़ फ़ोटो</b> माँगी जाती है। अक्सर फ़ोटो की दुकान तक जाना पड़ता है, या घर की फ़ोटो का बैकग्राउंड और साइज़ फ़ॉर्म के हिसाब से नहीं होता। यह टूल आपकी अपनी फ़ोटो से, फ़ोन पर ही, सही साइज़ और सफ़ेद या नीले बैकग्राउंड वाली फ़ोटो बना देता है।", "दो तरह की फ़ोटो मिलती है: ऑनलाइन फ़ॉर्म में अपलोड के लिए <b>डिजिटल फ़ोटो</b> (जितने KB फ़ॉर्म माँगे उतनी), और छपवाने के लिए <b>4×6 इंच शीट</b> या A4 PDF, जिसमें एक साथ कई फ़ोटो होती हैं। 4×6 शीट किसी भी फ़ोटो स्टूडियो या प्रिंट शॉप पर कुछ रुपयों में छप जाती है।"],
+    whenH: "कब काम आता है?",
+    when: ["सरकारी नौकरी या प्रवेश परीक्षा का ऑनलाइन फ़ॉर्म, जिसमें फ़ोटो का साइज़ और KB (जैसे 20–50 KB) तय होता है।", "स्कूल, कॉलेज या कोचिंग एडमिशन और स्कॉलरशिप फ़ॉर्म।", "वीज़ा आवेदन — कई देशों को 35×45 mm फ़ोटो चाहिए, और अमेरिका के वीज़ा को सफ़ेद बैकग्राउंड के साथ 2×2 इंच।", "बैंक खाता, सिम, गैस कनेक्शन, ऑफ़िस आईडी कार्ड या लाइब्रेरी कार्ड।", "भारत का पासपोर्ट: फ़ोटो पासपोर्ट सेवा केंद्र पर ही खींची जाती है, इसलिए वहाँ आम तौर पर अपनी फ़ोटो नहीं ले जानी पड़ती — पर बाक़ी कामों के लिए यह फ़ोटो काम आती है।"],
+    probH: "आम दिक़्क़तें और उनका हल",
+    probs: ["<b>फ़ॉर्म \"फ़ोटो बहुत बड़ी है\" कहता है:</b> डिजिटल फ़ोटो बनाते समय फ़ॉर्म की KB लिमिट डालो। फिर भी बड़ी हो तो इमेज कंप्रेसर से KB कम करो।", "<b>बैकग्राउंड के किनारे साफ़ नहीं आए:</b> सादी दीवार के सामने, अच्छी रोशनी में दोबारा फ़ोटो लो। बाल खुले हों तो किनारे थोड़े कच्चे आ सकते हैं।", "<b>चेहरा टेढ़ा या छोटा दिख रहा है:</b> फ़ोटो को खिसकाओ और ज़ूम करो, ताकि सिर का ऊपरी हिस्सा और ठोड़ी दोनों साफ़ दिखें।", "<b>प्रिंट में फ़ोटो छोटी-बड़ी आई:</b> प्रिंटर में \"Actual size / 100%\" चुनो, \"Fit to page\" नहीं।", "<b>पहली बार टूल धीरे खुला:</b> AI मॉडल एक बार डाउनलोड होता है (कुछ MB)। उसके बाद अगली बार जल्दी चलता है।"],
+    faqH: "अक्सर पूछे जाने वाले सवाल",
+    faq: [["पासपोर्ट साइज़ फ़ोटो का साइज़ क्या होता है?", "भारत में आम तौर पर 3.5×4.5 cm (35×45 mm) को पासपोर्ट साइज़ कहते हैं। अमेरिका का वीज़ा 2×2 इंच माँगता है। हर फ़ॉर्म अपना साइज़ लिखता है, वही मानें।"], ["क्या मेरी फ़ोटो किसी सर्वर पर जाती है?", "नहीं। बैकग्राउंड हटाना और साइज़ बनाना सब आपके फ़ोन/ब्राउज़र के अंदर होता है। फ़ोटो कहीं अपलोड या सेव नहीं होती।"], ["सफ़ेद या नीला बैकग्राउंड — कौन सा चुनें?", "जो फ़ॉर्म या नोटिस में लिखा हो। ज़्यादातर फ़ॉर्म और वीज़ा सफ़ेद या हल्का बैकग्राउंड माँगते हैं; कुछ आईडी कार्ड नीला लेते हैं।"], ["4×6 शीट में कितनी फ़ोटो आती हैं?", "3.5×4.5 cm साइज़ की 6 फ़ोटो (2 × 3) एक 4×6 इंच शीट में, काटने की जगह के साथ, आ जाती हैं, जो फ़ोटो की दुकान पर आसानी से छप जाती है।"]],
     footer: 'मुफ़्त टूल · फ़ोटो अपलोड नहीं होती',
   },
   en: {
@@ -213,6 +236,14 @@ const T = {
     howH: 'How to make it', how: ['<b>Choose a photo</b> or <b>take one</b> — face straight on, down to the shoulders.', 'The background is removed and turned <b>white</b>, and the face is centred automatically.', 'Pick a <b>size</b> (3.5×4.5 cm, 2×2 inch, stamp or custom) and a background colour.', 'Move or resize the photo if needed.', 'Download a <b>digital photo</b> for forms (with a KB limit) or a <b>4×6 sheet / A4 PDF</b> for printing — any photo shop can print it.'],
     tipsH: 'For a good passport photo', tips: ['Look straight at the camera, mouth closed, face clearly visible.', 'No glasses, cap or hair over the face (unless the form allows it).', 'Daylight, no shadows on the face.', 'Print the 4×6 sheet on photo paper at "actual size / 100%", not "fit to page".'],
     privH: 'Your photo stays with you', privText: 'This tool downloads the AI model once and runs it inside your phone/browser. Your photo is not sent to any server, not saved anywhere, and we cannot see it. Closing the page clears everything.',
+    aboutH: "What does this tool do?",
+    about: ["Exam forms, job applications, college admissions, visas and new ID cards — almost everywhere asks for a <b>passport size photo</b>. Usually that means a trip to a photo shop, or a photo from home whose background and size do not match the form. This tool turns your own photo, right on your phone, into one with the right size and a white or blue background.", "You get two kinds of output: a <b>digital photo</b> to upload in online forms (as many KB as the form allows), and a <b>4×6 inch sheet</b> or A4 PDF with several copies for printing. Any photo studio or print shop can print a 4×6 sheet for a few rupees."],
+    whenH: "When is it useful?",
+    when: ["Online forms for government jobs or entrance exams, where the photo size and KB (for example 20–50 KB) are fixed.", "School, college or coaching admissions and scholarship forms.", "Visa applications — many countries want a 35×45 mm photo, and the US visa needs 2×2 inches on a white background.", "Bank accounts, SIM cards, gas connections, office ID cards or library cards.", "Indian passport: the photo is taken at the Passport Seva Kendra itself, so you usually do not need to bring one there — but this photo covers everything else."],
+    probH: "Common problems and fixes",
+    probs: ["<b>The form says \"photo too large\":</b> enter the form's KB limit when making the digital photo. If it is still too big, reduce the KB with the Image Compressor.", "<b>Background edges are not clean:</b> take the photo again in good light against a plain wall. Loose hair can leave slightly rough edges.", "<b>The face looks tilted or small:</b> move and zoom the photo so that both the top of the head and the chin are clearly visible.", "<b>Printed photos come out the wrong size:</b> choose \"Actual size / 100%\" in the print settings, not \"Fit to page\".", "<b>The tool was slow the first time:</b> the AI model downloads once (a few MB). After that it opens quickly."],
+    faqH: "Frequently asked questions",
+    faq: [["What is the size of a passport size photo?", "In India, 3.5×4.5 cm (35×45 mm) is usually called passport size. The US visa asks for 2×2 inches. Every form states its own size — follow that."], ["Does my photo go to any server?", "No. Removing the background and sizing the photo both happen inside your phone/browser. The photo is not uploaded or saved anywhere."], ["White or blue background — which should I pick?", "Whatever the form or notice says. Most forms and visas want a white or light background; some ID cards use blue."], ["How many photos fit on a 4×6 sheet?", "Six 3.5×4.5 cm photos (2 × 3), with gaps for cutting, fit on one 4×6 inch sheet, which any photo shop can print easily."]],
     footer: 'Free tool · no photo upload',
   },
   bn: {
@@ -232,6 +263,14 @@ const T = {
     howH: 'কীভাবে বানাবে', how: ['<b>ছবি বাছো</b> বা <b>ছবি তোলো</b> — সোজা মুখ, কাঁধ পর্যন্ত।', 'ব্যাকগ্রাউন্ড নিজে থেকেই সরে <b>সাদা</b> হয়, মুখ মাঝখানে বসে যায়।', '<b>সাইজ</b> বাছো (3.5×4.5 cm, 2×2 ইঞ্চি, স্ট্যাম্প বা নিজের) আর ব্যাকগ্রাউন্ডের রং।', 'দরকার হলে ছবি সরাও বা ছোট-বড় করো।', 'ফর্মের জন্য <b>ডিজিটাল ছবি</b> (KB সীমা সহ) বা প্রিন্টের জন্য <b>4×6 শিট / A4 PDF</b> ডাউনলোড করো — যেকোনো ফটো দোকানে প্রিন্ট করাও।'],
     tipsH: 'ভালো পাসপোর্ট ছবির জন্য', tips: ['সোজা ক্যামেরার দিকে তাকাও, মুখ বন্ধ, মুখ পরিষ্কার।', 'চশমা, টুপি বা মুখে চুল নয় (ফর্ম না চাইলে)।', 'দিনের আলো, মুখে ছায়া নয়।', '4×6 শিট ফটো পেপারে "actual size / 100%"-এ প্রিন্ট করাও, "fit to page" নয়।'],
     privH: 'তোমার ছবি তোমার কাছেই', privText: 'এই টুল AI মডেল একবার ডাউনলোড করে তোমার ফোন/ব্রাউজারের ভেতরেই চালায়। তোমার ছবি কোনো সার্ভারে যায় না, কোথাও সেভ হয় না, আমরা দেখতেও পাই না। পেজ বন্ধ করলেই সব মুছে যায়।',
+    aboutH: "এই টুল কী করে?",
+    about: ["পরীক্ষার ফর্ম, চাকরির আবেদন, কলেজে ভর্তি, ভিসা বা নতুন আইডি কার্ড — প্রায় সব জায়গায় একটা <b>পাসপোর্ট সাইজ ছবি</b> লাগে। প্রায়ই ফটো দোকানে যেতে হয়, বা বাড়ির ছবির ব্যাকগ্রাউন্ড আর মাপ ফর্মের সঙ্গে মেলে না। এই টুল তোমার নিজের ছবি থেকে, ফোনেই, সঠিক মাপ আর সাদা বা নীল ব্যাকগ্রাউন্ডের ছবি বানিয়ে দেয়।", "দু-রকম ছবি পাবে: অনলাইন ফর্মে আপলোডের জন্য <b>ডিজিটাল ছবি</b> (ফর্ম যত KB চায়), আর ছাপানোর জন্য <b>4×6 ইঞ্চি শিট</b> বা A4 PDF, যাতে একসঙ্গে অনেক ছবি থাকে। যেকোনো ফটো স্টুডিও বা প্রিন্ট দোকানে কয়েক টাকায় 4×6 শিট ছাপা যায়।"],
+    whenH: "কখন কাজে লাগে?",
+    when: ["সরকারি চাকরি বা প্রবেশিকা পরীক্ষার অনলাইন ফর্ম, যেখানে ছবির মাপ আর KB (যেমন 20–50 KB) ঠিক করা থাকে।", "স্কুল, কলেজ বা কোচিং-এ ভর্তি আর স্কলারশিপ ফর্ম।", "ভিসার আবেদন — অনেক দেশ 35×45 mm ছবি চায়, আর আমেরিকার ভিসায় সাদা ব্যাকগ্রাউন্ডে 2×2 ইঞ্চি।", "ব্যাংক অ্যাকাউন্ট, সিম, গ্যাস সংযোগ, অফিসের আইডি কার্ড বা লাইব্রেরি কার্ড।", "ভারতের পাসপোর্ট: ছবি পাসপোর্ট সেবা কেন্দ্রেই তোলা হয়, তাই সেখানে সাধারণত নিজের ছবি নিতে হয় না — কিন্তু বাকি সব কাজে এই ছবি লাগে।"],
+    probH: "সাধারণ সমস্যা আর সমাধান",
+    probs: ["<b>ফর্ম বলছে \"ছবি খুব বড়\":</b> ডিজিটাল ছবি বানানোর সময় ফর্মের KB সীমা দাও। তবুও বড় হলে ইমেজ কম্প্রেসরে KB কমাও।", "<b>ব্যাকগ্রাউন্ডের কিনারা পরিষ্কার নয়:</b> ভালো আলোয় সাদা দেওয়ালের সামনে আবার ছবি তোলো। খোলা চুলে কিনারা একটু অসমান হতে পারে।", "<b>মুখ বাঁকা বা ছোট দেখাচ্ছে:</b> ছবি সরাও আর জুম করো, যাতে মাথার উপরের অংশ আর থুতনি দুটোই পরিষ্কার দেখা যায়।", "<b>প্রিন্টে ছবির মাপ ভুল এল:</b> প্রিন্টারে \"Actual size / 100%\" বাছো, \"Fit to page\" নয়।", "<b>প্রথমবার টুল ধীরে খুলল:</b> AI মডেল একবার ডাউনলোড হয় (কয়েক MB)। তারপর থেকে দ্রুত চলে।"],
+    faqH: "প্রায়ই জিজ্ঞাসিত প্রশ্ন",
+    faq: [["পাসপোর্ট সাইজ ছবির মাপ কত?", "ভারতে সাধারণত 3.5×4.5 cm (35×45 mm)-কে পাসপোর্ট সাইজ বলে। আমেরিকার ভিসা 2×2 ইঞ্চি চায়। প্রতিটি ফর্ম নিজের মাপ লেখে, সেটাই মানো।"], ["আমার ছবি কি কোনো সার্ভারে যায়?", "না। ব্যাকগ্রাউন্ড সরানো আর মাপ বানানো সব তোমার ফোন/ব্রাউজারের ভেতরেই হয়। ছবি কোথাও আপলোড বা সেভ হয় না।"], ["সাদা না নীল ব্যাকগ্রাউন্ড — কোনটা বাছব?", "ফর্ম বা নোটিসে যা লেখা আছে। বেশির ভাগ ফর্ম আর ভিসা সাদা বা হালকা ব্যাকগ্রাউন্ড চায়; কিছু আইডি কার্ড নীল নেয়।"], ["4×6 শিটে কটা ছবি আসে?", "3.5×4.5 cm মাপের ৬টা ছবি (2 × 3), কাটার জায়গা রেখে, একটা 4×6 ইঞ্চি শিটে আসে, যা যেকোনো ফটো দোকানে সহজে ছাপা যায়।"]],
     footer: 'বিনামূল্যের টুল · ছবি আপলোড হয় না',
   },
 };
@@ -430,6 +469,11 @@ const applyLang = () => {
   document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
   $('howList').innerHTML = t('how').map((x) => `<li>${x}</li>`).join('');
   $('tipList').innerHTML = t('tips').map((x) => `<li>${x}</li>`).join('');
+  $('aboutText').innerHTML = t('about').map((x) => `<p>${x}</p>`).join('');
+  $('whenList').innerHTML = t('when').map((x) => `<li>${x}</li>`).join('');
+  $('probList').innerHTML = t('probs').map((x) => `<li>${x}</li>`).join('');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q.replace(/<[^>]+>/g, ''), acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
   drawSizes(); render();
 };
 $('lang').addEventListener('change', (e) => { lang = e.target.value; store.set('pp-lang', lang); applyLang(); });
