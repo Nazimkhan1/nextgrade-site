@@ -80,6 +80,7 @@ import { buildCreatorGuide } from './src/creator-guide.mjs';
 import { buildTithi } from './src/tithi-pages.mjs';
 import { buildHolidays, HOLIDAYS_NAV, holidayYear } from './src/holidays.mjs';
 import { aboutPage } from './src/about.mjs';
+import { NIBANDH_GUIDE } from './src/nibandh-guide.mjs';
 import { POLICY } from './src/policies.mjs';
 import { buildSarkari, SARKARI_NAV } from './src/sarkari-guide.mjs';
 import { buildKaise, KAISE_NAV, KAISE_LIST, kaiseLinks } from './src/kaise-karein.mjs';
@@ -1574,9 +1575,30 @@ ${sp.rel ? `<p class="chips no-print">${sp.rel.filter(([, n]) => n[L.code]).map(
 <h1>✍️ ${esc(U.hub)}</h1>
 <p class="lead">${esc(U.hubLead)}</p>
 <div class="grid">${ESSAYS.map(card).join('')}</div>
+<p><a class="btn" href="${P(L, '/nibandh/kaise-likhen/')}">${esc(NIBANDH_GUIDE[L.code].h1)} →</a></p>
 ${SPEECHES.length ? `<p><a class="btn btn-ghost" href="${P(L, '/speech/')}">${esc(U.speeches)}</a></p>` : ''}
 </div>`,
     }));
+    // Guide: how to write an essay (/nibandh/kaise-likhen/, src/nibandh-guide.mjs)
+    {
+      const G = NIBANDH_GUIDE[L.code], gpath = '/nibandh/kaise-likhen/', gfaq = G.faq.map(([q, a]) => ({ q, a }));
+      write(L, gpath, page(L, {
+        path: gpath, title: G.title, description: G.desc,
+        jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [U.hub, '/nibandh/'], [G.crumb, gpath]]), articleLd(L, G.crumb, gpath), faqLd(gfaq)],
+        body: `<article class="wrap narrow article">
+<p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/nibandh/')}">${esc(U.hub)}</a> › ${esc(G.crumb)}</p>
+<h1>${esc(G.h1)}</h1>
+<p class="lead">${esc(G.lead)}</p>
+${G.sections.map((x, i) => `<h2>${i + 1}. ${esc(x.h)}</h2>\n${paragraphs(x.p)}${i === 2 ? '\n<div class="ad no-print" aria-hidden="true"></div>' : ''}`).join('\n')}
+<h2>${esc(G.outlineH)}</h2>
+<ol>${G.outline.map((l) => `<li>${esc(l)}</li>`).join('')}</ol>
+<h2>${esc(U.faqH)}</h2>
+${faqBlock(gfaq)}
+<h2 class="no-print">${esc(G.examplesH)}</h2>
+<div class="grid no-print">${ESSAYS.slice(-8).map(card).join('')}</div>
+</article>`,
+      }));
+    }
     ESSAYS.forEach((e) => {
       const x = e[L.code], path = `/nibandh/${e.slug}/`, faq = x.faq.map(([q, a]) => ({ q, a }));
       const block = (id, h, inner) => `<section class="sp-block" id="${id}"><h2>${esc(h)}</h2>${inner}<p class="sp-tools no-print"><button class="btn btn-ghost sp-listen" type="button" data-target="${id}">${esc(SU.listen)}</button></p></section>`;
