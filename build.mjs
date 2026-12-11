@@ -1598,7 +1598,7 @@ ${x.long.map((s) => `<h3>${esc(s.h)}</h3>\n${paragraphs(s.p)}`).join('\n')}
 <p class="sp-tools no-print"><button class="btn btn-ghost sp-listen" type="button" data-target="nb-long">${esc(SU.listen)}</button></p></section>
 <h2>${esc(U.faqH)}</h2>
 ${faqBlock(faq)}
-${e.links ? `<p class="chips no-print">${e.links.map(([h, n]) => `<a class="tag" href="${L.code === 'hinglish' && ['/navratri/', '/tiranga-niyam/'].includes(h) ? h : P(L, h)}">${esc(n[L.code])}</a>`).join(' ')}</p>` : ''}
+${e.links ? `<p class="chips no-print">${e.links.map(([h, n]) => `<a class="tag" href="${L.code === 'hinglish' && ['/navratri/', '/tiranga-niyam/', '/rashtragan/jana-gana-mana/'].includes(h) ? h : P(L, h)}">${esc(n[L.code])}</a>`).join(' ')}</p>` : ''}
 ${others.length ? `<h2 class="no-print">${esc(U.more)}</h2>\n<div class="grid no-print">${others.map(card).join('')}</div>` : ''}
 </article>`,
       }));
