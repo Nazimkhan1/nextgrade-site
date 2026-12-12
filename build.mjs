@@ -887,7 +887,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
   buildCreatorGuide(L, { page, write, P, esc, T, breadcrumbLd });
   buildTithi(L, { page, write, P, esc, T, breadcrumbLd });
   if (HOLIDAYS_LIVE) buildHolidays(L, { page, write, P, esc, T, breadcrumbLd, today: todayIST(), festYear: LIST_YEAR, calYear: CAL_YEAR });
-  buildSarkari(L, { page, write, P, esc, T, breadcrumbLd });
+  buildSarkari(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildKaise(L, { page, write, P, esc, T, breadcrumbLd }); // how-to guides that lead to the tools (2 Dec 2026)
   buildPranayam(L, { page, write, P, esc, T, breadcrumbLd });
   buildNumberWords(L, { page, write, P, esc, T, breadcrumbLd });
