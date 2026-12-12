@@ -151,6 +151,61 @@ export const HUB_EXTRA = {
       ['রেট কখন আপডেট হয়?', 'প্রতিদিন সকালে একবার। পাতায় লেখা থাকে রেটটি কোন তারিখের।'],
     ] },
   },
+
+  'number-in-words': {
+    hi: { h: 'चेक और फ़ॉर्म पर रक़म शब्दों में कैसे लिखें', paras: [
+      'भारत में बड़ी संख्याएँ लाख और करोड़ में गिनी जाती हैं: 1,00,000 = एक लाख, 10,00,000 = दस लाख, 1,00,00,000 = एक करोड़। अंग्रेज़ी की अंतरराष्ट्रीय गिनती में यही 1 मिलियन = 10 लाख और 1 बिलियन = 100 करोड़ होता है। भारतीय चेक, बैंक फ़ॉर्म और सरकारी काग़ज़ों पर रक़म भारतीय गिनती (lakh/crore) में लिखी जाती है।',
+      'चेक पर रक़म शब्दों में लिखते समय "Rupees" के ठीक बाद से लिखना शुरू करें, बीच में जगह न छोड़ें, और आख़िर में "Only" लिखकर बची हुई जगह पर लाइन खींच दें, ताकि कोई और शब्द न जोड़ सके। उदाहरण: ₹25,500 के लिए "Rupees Twenty Five Thousand Five Hundred Only"। अंकों वाले खाने में भी ₹ के ठीक बाद "25,500/-" लिखें।',
+      'चेक पर काट-छाँट या ओवरराइटिंग न करें। CTS चेक पर तारीख़ के अलावा कोई सुधार हो तो बैंक चेक लौटा सकता है; गलती हो जाए तो नया चेक लिखना ही सुरक्षित है। शब्दों और अंकों की रक़म अलग-अलग हो, तो भी चेक लौट सकता है।',
+    ], h2: 'हिंदी गिनती में ये संख्याएँ अक्सर गलत लिखी जाती हैं', list: [
+      '29 उनतीस, 39 उनतालीस, 49 उनचास, 59 उनसठ, 69 उनहत्तर: "उन" का मतलब है अगली दहाई से एक कम।',
+      '79 उन्यासी, 89 नवासी, 99 निन्यानवे।',
+      '45 पैंतालीस, 55 पचपन, 65 पैंसठ, 75 पचहत्तर, 85 पचासी, 95 पचानवे।',
+    ], faq: [
+      ['चेक पर "Only" लिखना ज़रूरी है?', 'नियम से ज़रूरी नहीं, पर बैंक और जानकार यही सलाह देते हैं, ताकि रक़म के बाद कोई कुछ जोड़ न सके।'],
+      ['पैसे (दशमलव) कैसे लिखें?', 'जैसे ₹1,250.50 के लिए "Rupees One Thousand Two Hundred Fifty and Paise Fifty Only"। ऊपर के बॉक्स में दशमलव वाली संख्या भी डाल सकते हैं।'],
+      ['लाख को "Lac" लिखें या "Lakh"?', 'दोनों चलते हैं, पर आजकल "Lakh" ज़्यादा साफ़ और आम माना जाता है।'],
+    ] },
+    en: { h: 'How to write an amount in words on a cheque or form', paras: [
+      'In India large numbers are counted in lakh and crore: 1,00,000 = one lakh, 10,00,000 = ten lakh, 1,00,00,000 = one crore. In the international system the same 1 million = 10 lakh and 1 billion = 100 crore. Indian cheques, bank forms and government papers use the Indian system.',
+      'On a cheque, start writing the amount right after the word "Rupees" with no gap, end with "Only", and draw a line through any space left, so that nobody can add words. Example: for ₹25,500 write "Rupees Twenty Five Thousand Five Hundred Only". In the figures box, write "25,500/-" right after the ₹ sign.',
+      'Do not overwrite or cut anything on a cheque. On CTS cheques, any correction other than the date can make the bank return it; if you make a mistake, writing a fresh cheque is the safe choice. A cheque can also be returned if the amount in words and in figures do not match.',
+    ], h2: 'Common mistakes when writing numbers in words', list: [
+      'Forty, not "fourty"; ninety, nineteen and ninth keep the "e" except in ninth.',
+      'Write "One Lakh Twenty Five Thousand" (1,25,000), not "One Hundred Twenty Five Thousand", on Indian bank documents.',
+      'Hyphens are used in international style (twenty-five); Indian cheques usually skip them. Both are accepted.',
+    ], faq: [
+      ['Is writing "Only" required?', 'It is not a legal rule, but banks advise it so that nobody can add to the amount.'],
+      ['How do I write paise?', 'For ₹1,250.50 write "Rupees One Thousand Two Hundred Fifty and Paise Fifty Only". The box above accepts decimals too.'],
+      ['"Lac" or "Lakh"?', 'Both are seen, but "Lakh" is clearer and more common today.'],
+    ] },
+    hinglish: { h: 'Cheque aur form par rakam shabdon mein kaise likhein', paras: [
+      'Bharat mein badi sankhyaayein lakh aur crore mein gini jaati hain: 1,00,000 = ek lakh, 10,00,000 = das lakh, 1,00,00,000 = ek crore. International ginti mein yahi 1 million = 10 lakh aur 1 billion = 100 crore hota hai. Indian cheque, bank form aur sarkari kaagazon par rakam Indian ginti (lakh/crore) mein likhi jaati hai.',
+      'Cheque par rakam shabdon mein likhte waqt "Rupees" ke theek baad se likhna shuru karein, beech mein jagah na chhodein, aur aakhir mein "Only" likh kar bachi jagah par line kheench dein, taaki koi aur shabd na jod sake. Example: ₹25,500 ke liye "Rupees Twenty Five Thousand Five Hundred Only". Ankon wale khaane mein bhi ₹ ke theek baad "25,500/-" likhein.',
+      'Cheque par kaat-chhaant ya overwriting na karein. CTS cheque par date ke alawa koi sudhaar ho to bank cheque lauta sakta hai; galti ho jaaye to naya cheque likhna hi safe hai. Shabdon aur ankon ki rakam alag ho, to bhi cheque laut sakta hai.',
+    ], h2: 'Hindi ginti mein yeh sankhyaayein aksar galat likhi jaati hain', list: [
+      '29 untees, 39 untaalees, 49 unchaas, 59 unsath, 69 unhattar: "un" ka matlab hai agli dahaai se ek kam.',
+      '79 unyaasi, 89 navaasi, 99 ninyaanve.',
+      '45 paintaalees, 55 pachpan, 65 painsath, 75 pachhattar, 85 pachaasi, 95 pachaanve.',
+    ], faq: [
+      ['Cheque par "Only" likhna zaroori hai?', 'Niyam se zaroori nahi, par bank yahi salaah dete hain, taaki rakam ke baad koi kuch jod na sake.'],
+      ['Paise (decimal) kaise likhein?', 'Jaise ₹1,250.50 ke liye "Rupees One Thousand Two Hundred Fifty and Paise Fifty Only". Upar ke box mein decimal wali sankhya bhi daal sakte hain.'],
+      ['"Lac" likhein ya "Lakh"?', 'Dono chalte hain, par aajkal "Lakh" zyada saaf aur aam maana jaata hai.'],
+    ] },
+    bn: { h: 'চেক আর ফর্মে টাকার অঙ্ক কথায় কীভাবে লিখবেন', paras: [
+      'ভারতে বড় সংখ্যা গোনা হয় লাখ আর কোটিতে: ১,০০,০০০ = এক লাখ, ১০,০০,০০০ = দশ লাখ, ১,০০,০০,০০০ = এক কোটি। আন্তর্জাতিক হিসাবে ১ মিলিয়ন = ১০ লাখ আর ১ বিলিয়ন = ১০০ কোটি। ভারতীয় চেক, ব্যাংকের ফর্ম আর সরকারি কাগজে অঙ্ক লেখা হয় ভারতীয় হিসাবে (lakh/crore)।',
+      'চেকে অঙ্ক কথায় লেখার সময় "Rupees" শব্দের ঠিক পর থেকে লিখুন, মাঝে ফাঁক রাখবেন না, শেষে "Only" লিখে বাকি জায়গায় দাগ টেনে দিন, যাতে কেউ কিছু জুড়তে না পারে। উদাহরণ: ₹25,500-এর জন্য "Rupees Twenty Five Thousand Five Hundred Only"। সংখ্যার ঘরে ₹ চিহ্নের ঠিক পরে "25,500/-" লিখুন।',
+      'চেকে কাটাকুটি বা ওভাররাইটিং করবেন না। CTS চেকে তারিখ ছাড়া অন্য কোনো সংশোধন থাকলে ব্যাংক চেক ফেরত দিতে পারে; ভুল হলে নতুন চেক লেখাই নিরাপদ। কথায় আর সংখ্যায় লেখা অঙ্ক না মিললেও চেক ফেরত আসতে পারে।',
+    ], h2: 'বাংলায় যে সংখ্যাগুলো প্রায়ই ভুল লেখা হয়', list: [
+      '২৯ ঊনত্রিশ, ৩৯ ঊনচল্লিশ, ৪৯ ঊনপঞ্চাশ, ৫৯ ঊনষাট, ৬৯ ঊনসত্তর: "ঊন" মানে পরের দশকের চেয়ে এক কম।',
+      '৭৯ ঊনআশি, ৮৯ ঊননব্বই, ৯৯ নিরানব্বই।',
+      '৪৫ পঁয়তাল্লিশ, ৫৫ পঞ্চান্ন, ৬৫ পঁয়ষট্টি, ৭৫ পঁচাত্তর, ৮৫ পঁচাশি, ৯৫ পঁচানব্বই।',
+    ], faq: [
+      ['চেকে "Only" লেখা কি বাধ্যতামূলক?', 'আইনত নয়, তবে ব্যাংক এটাই পরামর্শ দেয়, যাতে অঙ্কের পরে কেউ কিছু জুড়তে না পারে।'],
+      ['পয়সা (দশমিক) কীভাবে লিখব?', 'যেমন ₹1,250.50-এর জন্য "Rupees One Thousand Two Hundred Fifty and Paise Fifty Only"। ওপরের বাক্সে দশমিক সংখ্যাও লেখা যায়।'],
+      ['"Lac" না "Lakh"?', 'দুটোই চলে, তবে এখন "Lakh" বেশি পরিষ্কার আর বেশি চলিত।'],
+    ] },
+  },
 };
 export const hubExtraHtml = (key, code, esc) => {
   const x = HUB_EXTRA[key] && HUB_EXTRA[key][code]; if (!x) return '';

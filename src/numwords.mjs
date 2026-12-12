@@ -1,3 +1,4 @@
+import { hubExtraHtml } from './hub-extra.mjs';
 import { nwMore } from './numwords-more.mjs';
 /**
  * Number in words (26 Nov 2026, high-traffic plan): Indian (lakh/crore) and international English, Hindi and Bengali,
@@ -114,6 +115,7 @@ ${conv}
 <div class="ad" aria-hidden="true"></div>
 <h2>${esc(X.bigH)}</h2><p class="nw-list">${NUMBERS.filter((n) => n > 100).map(link).join(' ')}</p>
 <h2>${esc(X.smallH)}</h2><p class="nw-list">${NUMBERS.filter((n) => n <= 100).map(link).join(' ')}</p>
+${hubExtraHtml('number-in-words', code, esc)}
 </div>`,
     scripts: ['/assets/numwords.js', '/assets/numwords-ui.js'],
   }));
