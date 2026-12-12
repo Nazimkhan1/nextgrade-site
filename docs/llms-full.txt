@@ -1,6 +1,6 @@
 # NextGrade — fact sheet
 
-> Plain facts from nextgrade.in pages, refreshed 2026-12-11. Each line names the page with details. Free to quote with a link.
+> Plain facts from nextgrade.in pages, refreshed 2026-12-12. Each line names the page with details. Free to quote with a link.
 
 ## Indian traditional units (1 tola = 180 grains = 11.6638 g)
 
@@ -31,7 +31,23 @@
 - How to use DigiLocker: Where — digilocker.gov.in or the DigiLocker app; Fee — Free; You need — Mobile number + Aadhaar; Why — Official documents on your phone, valid like originals. Official site: https://www.digilocker.gov.in/ — https://nextgrade.in/en/sarkari-guide/digilocker/
 - How to check PM Kisan status and do eKYC: Where — pmkisan.gov.in → Farmers Corner, or the PM-KISAN mobile app; Money — ₹6,000 a year — three instalments of ₹2,000 into an Aadhaar-seeded bank account; You need — eKYC done + bank account seeded with Aadhaar + land records on the portal; Next instalment — Dates are announced on pmkisan.gov.in — don't trust guesswork in the news. Official site: https://pmkisan.gov.in/ — https://nextgrade.in/en/sarkari-guide/pm-kisan-status-ekyc/
 - How to withdraw PF online: Where — EPFO member portal (unifiedportal-mem.epfindia.gov.in) — with UAN and password; You need — Active UAN + Aadhaar, PAN and an Aadhaar-seeded bank account (KYC); Fee — None — EPFO's online service is free; Helpline — 14470 / 1800-118-005 (EPFO). Official site: https://unifiedportal-mem.epfindia.gov.in/memberinterface/ — https://nextgrade.in/en/sarkari-guide/pf-withdrawal-online/
+- Vehicle Ownership Transfer (change the name on the RC): Where — Vahan portal (parivahan.gov.in) → your state → Transfer of Ownership; Forms — Form 29 (seller’s notice) + Form 30 (transfer application); Time limit — Sale within the state: report in 14 days; to another state: 45 days; the buyer applies within 30 days; Fee — Depends on the state and vehicle — shown on the portal. Official site: https://parivahan.gov.in/parivahan/ — https://nextgrade.in/en/sarkari-guide/vehicle-ownership-transfer/
 - How to apply for a learner licence (LL) online: Where — sarathi.parivahan.gov.in (via parivahan.gov.in) — choose your state; Age — Gearless two-wheeler up to 50cc: 16 (with parent consent); other vehicles: 18 — as shown on the portal; Fee — Shown on the portal for your state; Validity — LL valid 6 months; permanent DL test after 30 days and before the LL expires. Official site: https://sarathi.parivahan.gov.in/ — https://nextgrade.in/en/sarkari-guide/learner-licence-apply/
+- How to get the FASTag Annual Pass: Fee — ₹3,000 (launch price; the current fee is shown in the app); Validity — 1 year or 200 toll crossings, whichever is first; For — Private car/jeep/van with an active FASTag; Where to buy — Rajmargyatra app or the NHAI website. Official site: https://nhai.gov.in/ — https://nextgrade.in/en/sarkari-guide/fastag-annual-pass/
+- How to block a lost or stolen mobile: Where — sancharsaathi.gov.in → Block Your Lost/Stolen Mobile (or the Sanchar Saathi app); Needed first — Police complaint number + a new SIM with the same number; Fee — Free; If found — Unblock on the same portal with the Request ID. Official site: https://www.sancharsaathi.gov.in/ — https://nextgrade.in/en/sarkari-guide/lost-phone-block/
+- How to report online fraud (1930): Right away — Call 1930 (24 hours); Online — cybercrime.gov.in → Report Cyber Crime; Also — Call your bank to block card/UPI/net banking; Fee — Free. Official site: https://cybercrime.gov.in/ — https://nextgrade.in/en/sarkari-guide/cyber-fraud-complaint/
+- How to get back money sent to the wrong UPI: First step — "Raise dispute / Help" on that transaction in your UPI app; Failed transaction — Money usually returns by itself by the next working day; Not solved — Bank → NPCI → after 30 days, RBI Ombudsman (cms.rbi.org.in); Fraud — Call 1930. Official site: https://www.npci.org.in/ — https://nextgrade.in/en/sarkari-guide/upi-wrong-transfer/
+- How to check and pay an e-challan: Where — echallan.parivahan.gov.in; Search by — Challan number, vehicle number or DL number; Payment — Online (card, UPI, net banking); Court challan — vcourts.gov.in (virtual court) or Lok Adalat. Official site: https://echallan.parivahan.gov.in/ — https://nextgrade.in/en/sarkari-guide/e-challan-check-pay/
+- How to renew a driving licence: Where — sarathi.parivahan.gov.in → state → Apply for DL Renewal; When — From 1 year before expiry; late fee if delayed; Age 40+ — Medical certificate from a doctor (Form 1A); Fee — Depends on the state — shown on the portal. Official site: https://sarathi.parivahan.gov.in/sarathiservice/stateSelection.do — https://nextgrade.in/en/sarkari-guide/driving-licence-renewal/
+- How to get a birth certificate: Where — crsorgi.gov.in (or your state’s birth-death portal / municipality / panchayat); Free — Within 21 days of birth; 21 days to 1 year — Late fee + affidavit + permission of the officer; After 1 year — Order of the District Magistrate/SDM. Official site: https://crsorgi.gov.in/ — https://nextgrade.in/en/sarkari-guide/birth-certificate-online/
+- How to create an ABHA card (health ID): Where — abha.abdm.gov.in or the ABHA app; With — Aadhaar OTP (easiest) or driving licence; Fee — Free; You get — 14-digit ABHA number + ABHA address (like name@abdm). Official site: https://abha.abdm.gov.in/ — https://nextgrade.in/en/sarkari-guide/abha-card/
+- How to activate UAN and check your PF balance: Where — EPFO member portal → Activate UAN (or the UMANG app); Needed — UAN, Aadhaar, Aadhaar-linked mobile; Fee — Free; Balance — Missed call 9966044425 · SMS 7738299899. Official site: https://unifiedportal-mem.epfindia.gov.in/memberinterface/ — https://nextgrade.in/en/sarkari-guide/uan-activate/
+- How to check how many SIMs are in my name: Where — sancharsaathi.gov.in → Know Your Mobile Connections (or the Sanchar Saathi app); Needed — Any one active mobile number of yours (for OTP); Fee — Free; Unknown number — Report it as "Not my number". Official site: https://www.sancharsaathi.gov.in/ — https://nextgrade.in/en/sarkari-guide/sim-cards-on-my-name/
+- Lost driving licence: how to get a duplicate DL: Where — sarathi.parivahan.gov.in → state → Services on DL → Issue of Duplicate DL; Lost/stolen — Many states need a copy of the police report (lost report/FIR); Fee — Depends on the state — on the portal; Meanwhile — The DigiLocker/mParivahan DL is valid. Official site: https://sarathi.parivahan.gov.in/sarathiservice/stateSelection.do — https://nextgrade.in/en/sarkari-guide/duplicate-driving-licence/
+- How to lock Aadhaar biometrics: Where — myaadhaar.uidai.gov.in → Lock/Unlock Biometrics (or the Aadhaar app); Needed — Mobile linked to Aadhaar (OTP); Fee — Free; Temporary unlock — For a few minutes, then locks again. Official site: https://myaadhaar.uidai.gov.in/ — https://nextgrade.in/en/sarkari-guide/aadhaar-biometric-lock/
+- How to correct a PAN card: Where — Protean (NSDL) or UTIITSL PAN website; Application — Changes or Correction in existing PAN Data / Reprint; Method — Aadhaar e-KYC + e-Sign (paperless); Fee — A small fee — shown on the portal. Official site: https://www.protean-tinpan.com/ — https://nextgrade.in/en/sarkari-guide/pan-card-correction/
+- How to check your income tax refund status: Where — incometax.gov.in → login → e-File → Income Tax Returns → View Filed Returns; First condition — Return e-verified (within 30 days); Bank account — Pre-validated under Profile → My Bank Account; If it fails — Services → Refund Reissue. Official site: https://www.incometax.gov.in/iec/foportal/ — https://nextgrade.in/en/sarkari-guide/income-tax-refund-status/
+- How to check your name in the voter list: Where — electoralsearch.eci.gov.in (or the Voter Helpline app); Search by — EPIC (voter ID) number, name and address, or mobile number; You get — Assembly, part number, serial number, polling station; Helpline — 1950. Official site: https://electoralsearch.eci.gov.in/ — https://nextgrade.in/en/sarkari-guide/voter-list-name-check/
 
 ## Forms: PDF size, photo KB, signature, passport photo
 
@@ -89,24 +105,24 @@
 
 - Indian system: 1 lakh = 1,00,000 (100 thousand); 10 lakh = 1 million; 1 crore = 1,00,00,000 (10 million); 100 crore = 1 billion — https://nextgrade.in/en/number-in-words/
 
-## Currency in Indian rupees (rates of 2026-12-11, ExchangeRate-API)
+## Currency in Indian rupees (rates of 2026-12-12, ExchangeRate-API)
 
-- 1 USD (US Dollar) = ₹92.84 — https://nextgrade.in/en/currency/usd-to-inr/
-- 1 AED (UAE Dirham) = ₹25.28 — https://nextgrade.in/en/currency/aed-to-inr/
-- 1 SAR (Saudi Riyal) = ₹24.76 — https://nextgrade.in/en/currency/sar-to-inr/
-- 1 QAR (Qatari Riyal) = ₹25.50 — https://nextgrade.in/en/currency/qar-to-inr/
-- 1 KWD (Kuwaiti Dinar) = ₹296.30 — https://nextgrade.in/en/currency/kwd-to-inr/
-- 1 OMR (Omani Rial) = ₹241.43 — https://nextgrade.in/en/currency/omr-to-inr/
-- 1 BHD (Bahraini Dinar) = ₹246.91 — https://nextgrade.in/en/currency/bhd-to-inr/
-- 1 GBP (British Pound) = ₹120.38 — https://nextgrade.in/en/currency/gbp-to-inr/
-- 1 EUR (Euro) = ₹100.39 — https://nextgrade.in/en/currency/eur-to-inr/
-- 1 CAD (Canadian Dollar) = ₹64.63 — https://nextgrade.in/en/currency/cad-to-inr/
-- 1 AUD (Australian Dollar) = ₹60.68 — https://nextgrade.in/en/currency/aud-to-inr/
-- 1 SGD (Singapore Dollar) = ₹71.63 — https://nextgrade.in/en/currency/sgd-to-inr/
-- 1 MYR (Malaysian Ringgit) = ₹22.37 — https://nextgrade.in/en/currency/myr-to-inr/
+- 1 USD (US Dollar) = ₹92.58 — https://nextgrade.in/en/currency/usd-to-inr/
+- 1 AED (UAE Dirham) = ₹25.21 — https://nextgrade.in/en/currency/aed-to-inr/
+- 1 SAR (Saudi Riyal) = ₹24.69 — https://nextgrade.in/en/currency/sar-to-inr/
+- 1 QAR (Qatari Riyal) = ₹25.43 — https://nextgrade.in/en/currency/qar-to-inr/
+- 1 KWD (Kuwaiti Dinar) = ₹295.77 — https://nextgrade.in/en/currency/kwd-to-inr/
+- 1 OMR (Omani Rial) = ₹240.79 — https://nextgrade.in/en/currency/omr-to-inr/
+- 1 BHD (Bahraini Dinar) = ₹246.18 — https://nextgrade.in/en/currency/bhd-to-inr/
+- 1 GBP (British Pound) = ₹119.66 — https://nextgrade.in/en/currency/gbp-to-inr/
+- 1 EUR (Euro) = ₹99.92 — https://nextgrade.in/en/currency/eur-to-inr/
+- 1 CAD (Canadian Dollar) = ₹64.40 — https://nextgrade.in/en/currency/cad-to-inr/
+- 1 AUD (Australian Dollar) = ₹60.43 — https://nextgrade.in/en/currency/aud-to-inr/
+- 1 SGD (Singapore Dollar) = ₹71.35 — https://nextgrade.in/en/currency/sgd-to-inr/
+- 1 MYR (Malaysian Ringgit) = ₹22.19 — https://nextgrade.in/en/currency/myr-to-inr/
 - 1 NPR (Nepalese Rupee) = ₹0.6250 — https://nextgrade.in/en/currency/npr-to-inr/
 - 1 BDT (Bangladeshi Taka) = ₹0.7446 — https://nextgrade.in/en/currency/bdt-to-inr/
-- 1 JPY (Japanese Yen) = ₹0.5748 — https://nextgrade.in/en/currency/jpy-to-inr/
+- 1 JPY (Japanese Yen) = ₹0.5735 — https://nextgrade.in/en/currency/jpy-to-inr/
 
 ## Time difference from India (IST, UTC+5:30), today
 
