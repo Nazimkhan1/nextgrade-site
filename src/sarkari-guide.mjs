@@ -4,6 +4,7 @@
  * portal". NextGrade is not a government site — said on every page (AdSense: no impersonation).
  */
 import { G2 } from './sarkari-more.mjs';
+import { G3 } from './sarkari-more2.mjs';
 export const CHECKED = '2026-11-26';
 // [slug, emoji, official links per step, { lang: { title, desc, h1, quick: [[label, value]], docs[], steps: [[h, body, fields[]]], status, reject[], faq[[q,a]] } }]
 export const GUIDES_LIST = [];
@@ -146,5 +147,5 @@ ${x.steps.map(([h, b, f], i) => `<section class="sg-step"><h3><span class="n">${
     }));
   }
 }
-G.push(...G2);
+G.push(...G2, ...G3);
 GUIDES_LIST.push(...G);
