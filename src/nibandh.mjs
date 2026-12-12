@@ -9,6 +9,7 @@ import { moreEssays8 } from './nibandh-more8.mjs';
 import { moreEssays9 } from './nibandh-more9.mjs';
 import { moreEssays10 } from './nibandh-more10.mjs';
 import { moreEssays11 } from './nibandh-more11.mjs';
+import { moreEssays12 } from './nibandh-more12.mjs';
 /**
  * Essays for school children (/nibandh/<slug>/), written by NextGrade in our own words (no copied text).
  * Each language: 10 lines, a short essay (~100 words, small classes), a long essay with headings (bigger classes), FAQ.
@@ -2322,6 +2323,6 @@ const NIBANDH_UI = {
 };
 
 // 6 Dec 2026: more essays (traffic plan §7) live in their own file
-essays.push(...moreEssays, ...moreEssays2, ...moreEssays3, ...moreEssays4, ...moreEssays5, ...moreEssays6, ...moreEssays7, ...moreEssays8, ...moreEssays9, ...moreEssays10, ...moreEssays11);
+essays.push(...moreEssays, ...moreEssays2, ...moreEssays3, ...moreEssays4, ...moreEssays5, ...moreEssays6, ...moreEssays7, ...moreEssays8, ...moreEssays9, ...moreEssays10, ...moreEssays11, ...moreEssays12);
 
 export { essays, NIBANDH_UI };
