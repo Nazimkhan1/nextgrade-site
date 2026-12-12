@@ -1,3 +1,4 @@
+import { hubExtraHtml } from './hub-extra.mjs';
 /**
  * Amount pages (27 Nov 2026, traffic research #3): people search exact amounts — "20 lakh home loan EMI",
  * "5000 SIP for 10 years" — and big calculator sites have one page per tool, not per amount. Each page here is
@@ -88,7 +89,7 @@ export function buildMoneyPages(L, { page, write, P, esc, T, breadcrumbLd, LANGS
     body: `${css}<div class="wrap narrow article">${crumbs([[X.emiNav]])}<h1>${esc(X.emiHubH)}</h1><p class="lead">${esc(X.emiHubL)}</p>
 <h2>🏠 Home loan</h2><p class="chips">${HOME.map((v) => tag(`${eHub}${slugH(v)}/`, `₹${lk(v)} ${X.lakh}`)).join(' ')}</p>
 <h2>👤 Personal loan</h2><p class="chips">${PERS.map((v) => tag(`${eHub}${slugP(v)}/`, `₹${lk(v)} ${X.lakh}`)).join(' ')}</p>
-<p><a class="btn btn-primary" href="${P(L, '/calculator/emi/')}">${esc(X.calc)}</a></p><p class="note">${esc(X.note)}</p></div>`,
+<p><a class="btn btn-primary" href="${P(L, '/calculator/emi/')}">${esc(X.calc)}</a></p><p class="note">${esc(X.note)}</p>${hubExtraHtml('loan-emi', L.code, esc)}</div>`,
   }));
   const loanPage = (v, home) => {
     const R = home ? HR : PR, Ts = home ? HT : PT, r0 = home ? 8.5 : 13, t0 = home ? 20 : 3, l = lk(v);

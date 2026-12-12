@@ -1,3 +1,4 @@
+import { EDITORIAL } from './editorial.mjs';
 // About page (user 3 Dec 2026: "about us page ka content thora badhiya kar do").
 // Home-page layout: hero box with badges + live counts as tiles, then why we built it, our principles,
 // how we check facts, and the older sections from src/i18n/ui.mjs (data, what you'll find, how we write, ads).
@@ -198,7 +199,7 @@ ${sec('team', `<h2>${esc(X.ownerH)}</h2><div class="card ab-owner"><span class="
 </div>
 ${sec('principles', `<h2>${esc(X.prinH)}</h2><div class="grid ab-prin">${X.prin.map(([e, h, p]) => `<div class="card"><span class="emoji" aria-hidden="true">${e}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div>`)}
 <div class="narrow ab-col">
-${sec('check', `<h2>${esc(X.checkH)}</h2><ul class="ab-check">${X.check.map((p) => `<li>${p}</li>`).join('')}<li>${X.aiNote}</li></ul>`)}
+${sec('check', `<h2>${esc(X.checkH)}</h2><ul class="ab-check">${X.check.map((p) => `<li>${p}</li>`).join('')}<li>${X.aiNote}</li></ul><p><a href="${P(L, '/editorial-policy/')}">${esc(EDITORIAL[L.code].footer)} →</a></p>`)}
 ${sec('write', old.write)}
 ${sec('data', old.data)}
 ${sec('find', old.find)}

@@ -1,3 +1,4 @@
+import { hubExtraHtml } from './hub-extra.mjs';
 /**
  * World time + currency to rupee (plan R3, 26 Nov 2026 — families with someone in the Gulf / abroad):
  * /time/<place>/ live clocks (Intl time zones, DST handled), /currency/<code>-to-inr/ with daily rates.
@@ -156,7 +157,7 @@ ${(() => { const Q = TZQ[code], u = dst ? `${utcTxt(jan)} / ${utcTxt(jul)}` : ut
     path: cHub, title: X.cHubTitle, description: X.cHubDesc, jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.cNav, cHub]])],
     body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › ${esc(X.cNav)}</p><h1>${esc(X.cHubH1)}</h1>
 <table class="wt-t">${CURRENCIES.map(([c, fl, n]) => `<tr><td>${fl} <a href="${cLink(c)}">${esc(n[code])} (${c})</a></td><td><b>₹${fmtR(fx.rates[c])}</b></td></tr>`).join('')}</table>
-<p class="note">${esc(X.rateNote(dateTxt))} <a href="https://www.exchangerate-api.com" rel="noopener">${X.attr}</a></p><div class="ad" aria-hidden="true"></div><p><a class="btn btn-ghost" href="${P(L, tHub)}">${esc(X.tNav)} →</a></p></div>`,
+<p class="note">${esc(X.rateNote(dateTxt))} <a href="https://www.exchangerate-api.com" rel="noopener">${X.attr}</a></p><div class="ad" aria-hidden="true"></div>${hubExtraHtml('currency', code, esc)}<p><a class="btn btn-ghost" href="${P(L, tHub)}">${esc(X.tNav)} →</a></p></div>`,
   }));
   for (const [c, fl, n] of CURRENCIES) {
     const N = n[code], r = fx.rates[c], v = fmtR(r), path = `${cHub}${c.toLowerCase()}-to-inr/`;

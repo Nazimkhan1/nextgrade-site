@@ -80,6 +80,7 @@ import { buildCreatorGuide } from './src/creator-guide.mjs';
 import { buildTithi } from './src/tithi-pages.mjs';
 import { buildHolidays, HOLIDAYS_NAV, holidayYear } from './src/holidays.mjs';
 import { aboutPage } from './src/about.mjs';
+import { editorialPage, EDITORIAL } from './src/editorial.mjs';
 import { NIBANDH_GUIDE } from './src/nibandh-guide.mjs';
 import { POLICY } from './src/policies.mjs';
 import { buildSarkari, SARKARI_NAV } from './src/sarkari-guide.mjs';
@@ -468,7 +469,7 @@ ${body}
 <div class="foot-brand"><a class="logo" href="${P(L, '/')}"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>${esc(T.footer)}</p></div>
 ${FOOT_COLS.map(([h, items]) => `<nav aria-label="${esc(h[L.code])}"><h4>${esc(h[L.code])}</h4>${items.map(([href, n, perLang]) => `<a href="${perLang === false ? href : P(L, href)}">${esc(n[L.code])}</a>`).join('')}</nav>`).join('')}
 </div>
-<div class="foot-bottom"><span>© ${new Date().getFullYear()} ${NAME} · nextgrade.in</span><nav aria-label="Footer"><a href="${P(L, '/about/')}">${esc(T.about.title)}</a><a href="${P(L, '/contact/')}">${esc(T.contact.title)}</a><a href="${P(L, '/privacy-policy/')}">${esc(POLICY[L.code].privacy.title)}</a><a href="${P(L, '/terms/')}">${esc(POLICY[L.code].terms.title)}</a><a href="${P(L, '/disclaimer/')}">${esc(POLICY[L.code].disclaimer.title)}</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+<div class="foot-bottom"><span>© ${new Date().getFullYear()} ${NAME} · nextgrade.in</span><nav aria-label="Footer"><a href="${P(L, '/about/')}">${esc(T.about.title)}</a><a href="${P(L, '/contact/')}">${esc(T.contact.title)}</a><a href="${P(L, '/editorial-policy/')}">${esc((EDITORIAL[L.code] || EDITORIAL.en).footer)}</a><a href="${P(L, '/privacy-policy/')}">${esc(POLICY[L.code].privacy.title)}</a><a href="${P(L, '/terms/')}">${esc(POLICY[L.code].terms.title)}</a><a href="${P(L, '/disclaimer/')}">${esc(POLICY[L.code].disclaimer.title)}</a><a href="/sitemap.xml">Sitemap</a></nav></div>
 </div></footer>
 <script src="/assets/site.js?v=${V}" defer></script>
 ${scripts.map((s) => `<script src="${s}?v=${V}" defer></script>`).join('\n')}
@@ -2090,6 +2091,10 @@ ${faqBlock(H.faq)}
   {
     const A = aboutPage(L, { T, P, esc, site: SITE, email: CONTACT, counts: { tools: tools.length, calc: CALCS.length, stories: stories.length, study: ESSAYS.length + SPEECHES.length, fest: festivals.length, games: games.length } });
     write(L, '/about/', page(L, { path: '/about/', title: `${T.about.title} | ${NAME}`, description: T.about.desc, jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [T.about.title, '/about/']]), A.jsonLd], body: A.body }));
+  }
+  {
+    const E = editorialPage(L, { P, esc, T });
+    write(L, '/editorial-policy/', page(L, { path: '/editorial-policy/', title: `${E.title} | ${NAME}`, description: E.desc, jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [E.title, '/editorial-policy/']])], body: E.body }));
   }
   [
     ['/contact/', T.contact, T.contact.html(CONTACT)],

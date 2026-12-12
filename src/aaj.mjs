@@ -1,3 +1,4 @@
+import { hubExtraHtml } from './hub-extra.mjs';
 /**
  * /aaj/ — "Aaj ka din" (plan item P2, 26 Nov 2026): today's date, tithi, festival, sunrise/sunset, a suvichar, and a
  * Good-Morning image made in the browser (src/assets/aaj.js) to share on WhatsApp status. Rebuilt every morning by the
@@ -80,6 +81,7 @@ export function buildAaj(L, { page, write, P, esc, T, breadcrumbLd, festName }) 
 <div class="ad" aria-hidden="true"></div>
 <h2>${esc(A.weekH)}</h2><div class="table-wrap"><table class="aj-wk"><tr>${A.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>${days.slice(0, 7).map((d) => `<tr><td><b>${esc(d.short)}</b></td><td>${esc(d.tithi)}</td><td>${esc(d.fest.join(', '))}</td></tr>`).join('')}</table></div>
 <p class="note">${esc(A.note)}</p>
+${hubExtraHtml('aaj', code, esc)}
 <h2>${esc(A.more)}</h2><p class="chips"><a class="tag" href="${P(L, '/ekadashi/')}">🙏 Ekadashi</a> <a class="tag" href="${P(L, '/purnima/')}">🌕 Purnima</a> <a class="tag" href="${P(L, '/festivals/')}">🪔 ${esc(T.nav.festivals)}</a> <a class="tag" href="${P(L, '/surya-namaskar/')}">☀️ Surya Namaskar</a> <a class="tag" href="${P(L, '/mausam/')}">🌦️ Mausam</a></p>
 </div>`,
     scripts: ['/assets/aaj.js'],

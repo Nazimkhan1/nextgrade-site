@@ -19,6 +19,138 @@ export const HUB_EXTRA = {
     hinglish: { h: 'Achhi shubhkaamna kaise likhein', paras: ['Sabse achhi shubhkaamna woh hai jisme paane wale ka naam aur koi chhoti-si apni baat ho. Taiyaar message achhi shuruaat hai, par usme ek line jod do — "pichhle saal tumhari madad ke liye shukriya" ya "is baar Diwali saath manayenge" — to card dil se lagta hai.'], h2: 'Chhote sujhaav', list: ['Naam ki spelling theek se check kar lo — galat naam sabse pehle dikhta hai.', 'Buzurgon ke liye aadar wale shabd (aap, aashirvaad) aur doston ke liye halke-phulke shabd chuno.', 'Tyohaar ke din subah bhejo; bahut lamba message na likho — 2–3 lines kaafi hain.', 'Group mein bhejne se pehle dekh lo ki message sabke liye theek hai.'], faq: [['Kya card banane ke paise lagte hain?', 'Nahi, card banana, download karna aur share karna free hai.'], ['Kya mera naam ya message kahin save hota hai?', 'Nahi, card aapke phone ya computer pe hi banta hai; kuch bhi hamare paas nahi aata.']] },
     bn: { h: 'ভালো শুভেচ্ছা কীভাবে লিখবেন', paras: ['সবচেয়ে ভালো শুভেচ্ছা সেটাই যাতে প্রাপকের নাম আর নিজের একটা ছোট কথা থাকে। তৈরি বার্তা ভালো শুরু, কিন্তু তাতে একটা লাইন জুড়ুন — "গত বছর তোমার সাহায্যের জন্য ধন্যবাদ" বা "এবার পুজো একসঙ্গে কাটাব" — তাহলে কার্ডটা মন থেকে লাগে।'], h2: 'ছোট পরামর্শ', list: ['নামের বানান ঠিক করে দেখে নিন — ভুল নাম সবার আগে চোখে পড়ে।', 'বড়দের জন্য সম্মানের শব্দ (আপনি, আশীর্বাদ) আর বন্ধুদের জন্য হালকা শব্দ বাছুন।', 'উৎসবের দিন সকালে পাঠান; খুব লম্বা লিখবেন না — ২–৩ লাইনই যথেষ্ট।', 'গ্রুপে পাঠানোর আগে দেখে নিন বার্তাটা সবার জন্য ঠিক কিনা।'], faq: [['কার্ড বানাতে কি টাকা লাগে?', 'না, কার্ড বানানো, ডাউনলোড আর শেয়ার করা বিনামূল্যে।'], ['আমার নাম বা বার্তা কি কোথাও সেভ হয়?', 'না, কার্ড আপনার ফোন বা কম্পিউটারেই তৈরি হয়; আমাদের কাছে কিছুই আসে না।']] },
   },
+
+  // AdSense push A2 (13 Dec 2026): thin hubs from the SEO audit (thin_lt150) get real text.
+  'loan-emi': {
+    hi: { h: 'EMI कैसे निकलती है — एक आसान उदाहरण', paras: [
+      'EMI (Equated Monthly Instalment) वह तय रक़म है जो आप हर महीने बैंक को देते हैं। इसमें दो हिस्से होते हैं: ब्याज और मूलधन। शुरू के सालों में EMI का बड़ा हिस्सा ब्याज में जाता है, और जैसे-जैसे बकाया घटता है, मूलधन का हिस्सा बढ़ता जाता है। EMI इस सूत्र से निकलती है: EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), जहाँ P लोन की रक़म, r महीने की ब्याज दर (सालाना दर ÷ 12 ÷ 100) और n महीनों की गिनती है।',
+      'उदाहरण: ₹10 लाख का होम लोन 9% सालाना ब्याज पर 20 साल के लिए लें, तो EMI लगभग ₹8,997 बनती है। 20 साल में आप कुल लगभग ₹21.6 लाख चुकाएँगे, यानी ब्याज लगभग ₹11.6 लाख। वही लोन 15 साल में चुकाएँ, तो EMI बढ़कर लगभग ₹10,143 हो जाती है, पर कुल ब्याज घटकर लगभग ₹8.3 लाख रह जाता है। यानी अवधि छोटी रखने से हर महीने थोड़ा ज़्यादा देना पड़ता है, लेकिन कुल मिलाकर लाखों बचते हैं।',
+      'ऊपर हर रक़म का अलग पेज है, जिसमें कई ब्याज दरों और अवधियों पर EMI की पूरी टेबल, कुल ब्याज और लोन के लिए ज़रूरी आय दी गई है। अपनी सटीक रक़म के लिए EMI कैलकुलेटर इस्तेमाल करें।',
+    ], h2: 'लोन लेने से पहले ये बातें देखें', list: [
+      'बैंक आम तौर पर देखते हैं कि आपकी सारी EMI मिलाकर हाथ में आने वाली सैलरी के लगभग 40–50% से ज़्यादा न हों।',
+      'सिर्फ़ ब्याज दर नहीं, प्रोसेसिंग फ़ीस, बीमा और दूसरे चार्ज भी जोड़कर तुलना करें।',
+      'फ़्लोटिंग दर वाले लोन की EMI या अवधि रेपो रेट बदलने पर बदल सकती है; बैंक का पत्र ध्यान से पढ़ें।',
+      'बीच में कुछ रक़म जमा (प्रीपेमेंट) करने से कुल ब्याज काफ़ी घटता है। व्यक्तिगत फ़्लोटिंग होम लोन पर RBI के नियम से प्रीपेमेंट पेनल्टी नहीं लगती।',
+    ], faq: [
+      ['क्या EMI पूरे लोन में एक जैसी रहती है?', 'फ़िक्स्ड दर पर हाँ। फ़्लोटिंग दर पर ब्याज बदलने से बैंक EMI या अवधि बदल सकता है।'],
+      ['पर्सनल लोन की EMI ज़्यादा क्यों होती है?', 'पर्सनल लोन पर ब्याज (लगभग 11–16% या ज़्यादा) होम लोन से ऊँचा होता है और अवधि छोटी (1–5 साल) होती है। जैसे ₹3 लाख 13% पर 3 साल: EMI लगभग ₹10,108।'],
+      ['ये आँकड़े पक्के हैं?', 'ये गणित से निकाले गए अनुमान हैं। असली EMI बैंक की दर, फ़ीस और आपकी प्रोफ़ाइल पर निर्भर करती है; अंतिम आँकड़ा बैंक के sanction letter से लें।'],
+    ] },
+    en: { h: 'How an EMI is worked out — a simple example', paras: [
+      'An EMI (Equated Monthly Instalment) is the fixed amount you pay the bank every month. It has two parts: interest and principal. In the early years most of the EMI goes to interest; as the balance falls, more of it goes to principal. The formula is EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), where P is the loan amount, r the monthly rate (yearly rate ÷ 12 ÷ 100) and n the number of months.',
+      'Example: a ₹10 lakh home loan at 9% a year for 20 years has an EMI of about ₹8,997. Over 20 years you pay about ₹21.6 lakh in all, so about ₹11.6 lakh is interest. Repay the same loan in 15 years and the EMI rises to about ₹10,143, but total interest falls to about ₹8.3 lakh. A shorter term costs a little more each month and saves lakhs overall.',
+      'Each amount above has its own page with a full EMI table at several rates and terms, the total interest, and the income a bank usually expects. For your exact numbers, use the EMI calculator.',
+    ], h2: 'Check these before you take a loan', list: [
+      'Banks usually want all your EMIs together to stay within about 40–50% of your take-home pay.',
+      'Compare the full cost, not only the rate: processing fee, insurance and other charges add up.',
+      'On a floating-rate loan the EMI or the term can change when the repo rate changes; read the bank’s letters.',
+      'Part-prepayments cut total interest a lot. Under RBI rules, individuals pay no prepayment penalty on floating-rate home loans.',
+    ], faq: [
+      ['Does the EMI stay the same for the whole loan?', 'On a fixed rate, yes. On a floating rate the bank may change the EMI or the term when the rate changes.'],
+      ['Why is a personal loan EMI higher?', 'Personal loans cost more (roughly 11–16% or higher) and run for a short time (1–5 years). For example ₹3 lakh at 13% for 3 years: EMI about ₹10,108.'],
+      ['Are these numbers exact?', 'They are worked out with the standard formula. Your real EMI depends on the bank’s rate, fees and your profile; take the final figure from the sanction letter.'],
+    ] },
+  },
+  aaj: {
+    hi: { h: 'इस पेज पर तिथि कैसे निकाली जाती है', paras: [
+      'हिंदू पंचांग में दिन की तिथि सूर्योदय के समय चल रही तिथि से मानी जाती है। तिथि चंद्रमा और सूर्य के बीच की दूरी से बनती है: हर 12 अंश पर एक तिथि बदलती है, इसलिए एक तिथि लगभग 19 से 26 घंटे की होती है और कभी-कभी एक ही दिन में दो तिथियाँ आ जाती हैं या एक तिथि छूट जाती है।',
+      'यह पेज हर दिन नई दिल्ली के सूर्योदय के समय सूर्य और चंद्रमा की स्थिति खगोल-गणित से निकालता है, और लाहिड़ी अयनांश लेकर महीना, पक्ष (शुक्ल/कृष्ण) और तिथि बताता है। सूर्योदय-सूर्यास्त भी नई दिल्ली के हैं। आपके शहर में सूर्योदय कुछ मिनट आगे-पीछे होता है, इसलिए किसी-किसी दिन वहाँ की तिथि अलग हो सकती है।',
+      'आज का विचार और "सुप्रभात" फ़ोटो रोज़ बदलते हैं। फ़ोटो पर अपना नाम लिखकर WhatsApp पर भेज सकते हैं; फ़ोटो आपके फ़ोन में ही बनती है।',
+    ], h2: 'इस पेज का इस्तेमाल', list: [
+      'आज की तिथि, आज का त्योहार और अगला बड़ा त्योहार एक नज़र में देखें।',
+      'नीचे की टेबल में अगले 7 दिन की तिथियाँ हैं, व्रत-उपवास की योजना के लिए।',
+      'एकादशी, पूर्णिमा और त्योहारों के अलग पेजों पर पूरी सूची और विधि है।',
+    ], faq: [
+      ['मेरे कैलेंडर में तिथि अलग क्यों है?', 'पंचांग अलग-अलग शहर के सूर्योदय और अलग गणना-पद्धति से बनते हैं। व्रत-पूजा के लिए अपने इलाक़े के पंचांग या पुजारी की बात मानें।'],
+      ['पेज कितनी बार अपडेट होता है?', 'हर दिन सुबह (भारतीय समय) नई तारीख़ के साथ।'],
+    ] },
+    en: { h: 'How the tithi on this page is worked out', paras: [
+      'In the Hindu calendar a day takes the tithi that is running at sunrise. A tithi comes from the angle between the Moon and the Sun: every 12 degrees is one tithi, so a tithi lasts about 19 to 26 hours, and sometimes two tithis fall in one day or one is skipped.',
+      'Each day this page calculates the positions of the Sun and Moon at sunrise in New Delhi and, using the Lahiri ayanamsa, gives the month, the paksha (Shukla or Krishna) and the tithi. Sunrise and sunset are for New Delhi too. Sunrise in your city is a few minutes earlier or later, so on some days the tithi there can differ.',
+      'The thought of the day and the "Good morning" image change every day. You can add your name to the image and share it on WhatsApp; the image is made on your own phone.',
+    ], h2: 'Using this page', list: [
+      'See today’s tithi, today’s festival and the next big festival at a glance.',
+      'The table lists the tithis of the next 7 days, to plan a fast or a puja.',
+      'Ekadashi, Purnima and festival pages have full lists and how to observe them.',
+    ], faq: [
+      ['Why is the tithi in my calendar different?', 'Panchangs use the sunrise of different cities and slightly different methods. For a fast or puja, follow your local panchang or priest.'],
+      ['How often is the page updated?', 'Every morning (India time), with the new date.'],
+    ] },
+    hinglish: { h: 'Is page par tithi kaise nikaali jaati hai', paras: [
+      'Hindu panchang mein din ki tithi sooryoday ke waqt chal rahi tithi se maani jaati hai. Tithi chandrama aur sooraj ke beech ki doori se banti hai: har 12 ansh par ek tithi badalti hai, isliye ek tithi lagbhag 19 se 26 ghante ki hoti hai, aur kabhi ek hi din mein do tithiyan aa jaati hain ya ek tithi chhoot jaati hai.',
+      'Yeh page har din New Delhi ke sooryoday ke waqt sooraj aur chaand ki sthiti khagol-ganit se nikaalta hai, aur Lahiri ayanamsa lekar mahina, paksh (Shukla/Krishna) aur tithi batata hai. Sooryoday-sooryast bhi New Delhi ke hain. Aapke shehar mein sooryoday kuch minute aage-peeche hota hai, isliye kisi-kisi din wahan ki tithi alag ho sakti hai.',
+      'Aaj ka vichaar aur "Good morning" photo roz badalte hain. Photo par apna naam likh kar WhatsApp par bhej sakte hain; photo aapke phone mein hi banti hai.',
+    ], h2: 'Is page ka istemaal', list: [
+      'Aaj ki tithi, aaj ka tyohaar aur agla bada tyohaar ek nazar mein dekhein.',
+      'Neeche ki table mein agle 7 din ki tithiyan hain, vrat-upvaas ki planning ke liye.',
+      'Ekadashi, Purnima aur tyohaaron ke alag pages par poori list aur vidhi hai.',
+    ], faq: [
+      ['Mere calendar mein tithi alag kyun hai?', 'Panchang alag-alag shehar ke sooryoday aur alag ganana se bante hain. Vrat-pooja ke liye apne ilaake ke panchang ya pujari ki baat maanein.'],
+      ['Page kitni baar update hota hai?', 'Har din subah (Bharat ke samay) nayi date ke saath.'],
+    ] },
+    bn: { h: 'এই পাতায় তিথি কীভাবে বের করা হয়', paras: [
+      'হিন্দু পঞ্জিকায় সূর্যোদয়ের সময় যে তিথি চলছে, সেটাই সেই দিনের তিথি। তিথি তৈরি হয় চাঁদ আর সূর্যের মধ্যের কৌণিক দূরত্ব থেকে: প্রতি ১২ ডিগ্রিতে একটি তিথি বদলায়, তাই একটি তিথি মোটামুটি ১৯ থেকে ২৬ ঘণ্টার হয়, আর কখনও এক দিনে দুটি তিথি পড়ে বা একটি তিথি বাদ যায়।',
+      'এই পাতা প্রতিদিন নয়াদিল্লির সূর্যোদয়ের সময় সূর্য আর চাঁদের অবস্থান জ্যোতির্গণিতে হিসাব করে, আর লাহিড়ী অয়নাংশ ধরে মাস, পক্ষ (শুক্ল/কৃষ্ণ) ও তিথি দেখায়। সূর্যোদয়-সূর্যাস্তও নয়াদিল্লির। আপনার শহরে সূর্যোদয় কয়েক মিনিট আগে-পরে হয়, তাই কোনো কোনো দিন সেখানকার তিথি আলাদা হতে পারে। বাংলা পঞ্জিকার মাস-গণনাও আলাদা, তাই বাংলা তারিখের জন্য আমাদের বাংলা তারিখের পাতা দেখুন।',
+      'আজকের ভাবনা আর "সুপ্রভাত" ছবি প্রতিদিন বদলায়। ছবিতে নিজের নাম লিখে WhatsApp-এ পাঠাতে পারেন; ছবি আপনার ফোনেই তৈরি হয়।',
+    ], h2: 'এই পাতা কীভাবে ব্যবহার করবেন', list: [
+      'আজকের তিথি, আজকের উৎসব আর পরের বড় উৎসব এক নজরে দেখুন।',
+      'নিচের টেবিলে পরের ৭ দিনের তিথি আছে, ব্রত-উপবাসের পরিকল্পনার জন্য।',
+      'একাদশী, পূর্ণিমা আর উৎসবের আলাদা পাতায় পুরো তালিকা ও নিয়ম আছে।',
+    ], faq: [
+      ['আমার ক্যালেন্ডারের তিথি আলাদা কেন?', 'পঞ্জিকাগুলি আলাদা শহরের সূর্যোদয় আর একটু আলাদা হিসাব-পদ্ধতিতে তৈরি। ব্রত বা পুজোর জন্য নিজের এলাকার পঞ্জিকা বা পুরোহিতের কথা মানুন।'],
+      ['পাতাটি কতবার আপডেট হয়?', 'প্রতিদিন সকালে (ভারতের সময়), নতুন তারিখ নিয়ে।'],
+    ] },
+  },
+  currency: {
+    hi: { h: 'ये रेट कहाँ से आते हैं, और आपको कितने रुपये मिलेंगे', paras: [
+      'इस पेज पर हर विदेशी मुद्रा का एक यूनिट कितने भारतीय रुपये के बराबर है, वह दिखाया गया है। ये रेट हर सुबह ExchangeRate-API से लिए जाते हैं, जो बाज़ार के बीच वाले (मिड-मार्केट) रेट होते हैं, यानी ख़रीद और बिक्री के रेट के बीच का भाव।',
+      'जब आप बैंक, मनी-एक्सचेंज या कोई ऐप से पैसे बदलते या भारत भेजते हैं, तो वे इस रेट से थोड़ा कम रेट देते हैं और ऊपर से फ़ीस भी ले सकते हैं। इसलिए हाथ में आने वाले रुपये कुछ कम होते हैं। उदाहरण: अगर 1 दिरहम का रेट ₹25.20 है और ऐप ₹24.90 देता है, तो 1,000 दिरहम भेजने पर ₹25,200 की जगह ₹24,900 मिलेंगे, यानी ₹300 का अंतर, फ़ीस अलग।',
+      'खाड़ी देशों (UAE, सऊदी, क़तर, कुवैत, ओमान, बहरीन) से घर पैसे भेजने वाले परिवार सबसे ज़्यादा ये रेट देखते हैं, इसलिए वे मुद्राएँ सबसे ऊपर हैं। हर मुद्रा के पेज पर अलग-अलग रक़म (जैसे 100, 500, 1,000) के रुपये भी दिए गए हैं।',
+    ], h2: 'पैसे भेजने से पहले', list: [
+      'दो-तीन सेवाओं का "आपको कुल कितने रुपये मिलेंगे" वाला आँकड़ा मिलाएँ, सिर्फ़ फ़ीस नहीं।',
+      'रेट दिन भर बदलता रहता है; भेजते समय सेवा का दिखाया रेट ही मान्य होता है।',
+      'सिर्फ़ RBI से अनुमति प्राप्त बैंक या मनी-ट्रांसफ़र सेवा का ही इस्तेमाल करें।',
+    ], faq: [
+      ['यह रेट बैंक के रेट से अलग क्यों है?', 'यह मिड-मार्केट रेट है। बैंक इसमें अपना मार्जिन जोड़ते हैं, इसलिए उनका ख़रीद-बिक्री रेट थोड़ा अलग होता है।'],
+      ['रेट कब अपडेट होता है?', 'हर सुबह एक बार। पेज पर "रेट इस तारीख़ का" लिखा होता है।'],
+    ] },
+    en: { h: 'Where these rates come from, and how many rupees you really get', paras: [
+      'This page shows how many Indian rupees one unit of each foreign currency is worth. The rates are taken every morning from ExchangeRate-API and are mid-market rates: the middle point between the buying and selling price.',
+      'When you change money or send it to India through a bank, an exchange house or an app, they give a slightly lower rate than this and may also charge a fee, so the rupees that arrive are a little fewer. Example: if 1 dirham is ₹25.20 here and an app offers ₹24.90, sending 1,000 dirhams brings ₹24,900 instead of ₹25,200 — ₹300 less, before any fee.',
+      'Families sending money home from the Gulf (UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain) check these rates the most, so those currencies are at the top. Each currency page also lists the rupees for common amounts such as 100, 500 and 1,000.',
+    ], h2: 'Before you send money', list: [
+      'Compare the "recipient gets" amount at two or three services, not only the fee.',
+      'Rates move during the day; the rate shown by the service at the time you send is the one that counts.',
+      'Use only banks and money-transfer services authorised by the RBI.',
+    ], faq: [
+      ['Why is this rate different from my bank’s?', 'It is the mid-market rate. Banks add their own margin, so their buying and selling rates differ a little.'],
+      ['When is the rate updated?', 'Once every morning. The page says which date the rate is from.'],
+    ] },
+    hinglish: { h: 'Yeh rate kahan se aate hain, aur aapko kitne rupaye milenge', paras: [
+      'Is page par har videshi currency ki ek unit kitne Indian rupaye ke barabar hai, woh dikhaya gaya hai. Yeh rate har subah ExchangeRate-API se liye jaate hain, jo mid-market rate hote hain, yaani khareed aur bikri ke rate ke beech ka bhaav.',
+      'Jab aap bank, money exchange ya kisi app se paise badalte ya India bhejte hain, to woh is rate se thoda kam rate dete hain aur upar se fee bhi le sakte hain. Isliye haath mein aane wale rupaye kuch kam hote hain. Example: agar 1 dirham ka rate ₹25.20 hai aur app ₹24.90 deta hai, to 1,000 dirham bhejne par ₹25,200 ki jagah ₹24,900 milenge, yaani ₹300 ka fark, fee alag.',
+      'Khaadi deshon (UAE, Saudi, Qatar, Kuwait, Oman, Bahrain) se ghar paise bhejne wale parivaar sabse zyada yeh rate dekhte hain, isliye woh currencies sabse upar hain. Har currency ke page par alag-alag rakam (jaise 100, 500, 1,000) ke rupaye bhi diye gaye hain.',
+    ], h2: 'Paise bhejne se pehle', list: [
+      'Do-teen services ka "aapko kul kitne rupaye milenge" wala aankda milaayein, sirf fee nahi.',
+      'Rate din bhar badalta rehta hai; bhejte waqt service ka dikhaya rate hi maanya hota hai.',
+      'Sirf RBI se authorised bank ya money-transfer service ka hi istemaal karein.',
+    ], faq: [
+      ['Yeh rate bank ke rate se alag kyun hai?', 'Yeh mid-market rate hai. Bank isme apna margin jodte hain, isliye unka khareed-bikri rate thoda alag hota hai.'],
+      ['Rate kab update hota hai?', 'Har subah ek baar. Page par "rate is date ka" likha hota hai.'],
+    ] },
+    bn: { h: 'এই রেট কোথা থেকে আসে, আর আপনি আসলে কত টাকা পাবেন', paras: [
+      'এই পাতায় প্রতিটি বিদেশি মুদ্রার এক একক কত ভারতীয় টাকার সমান, তা দেখানো আছে। রেটগুলি প্রতিদিন সকালে ExchangeRate-API থেকে নেওয়া হয়; এগুলি মিড-মার্কেট রেট, অর্থাৎ কেনা আর বেচার দামের মাঝামাঝি।',
+      'ব্যাংক, মানি এক্সচেঞ্জ বা কোনো অ্যাপ দিয়ে টাকা বদলালে বা ভারতে পাঠালে তারা এর চেয়ে একটু কম রেট দেয়, আর ফি-ও নিতে পারে। তাই হাতে আসা টাকা কিছুটা কম হয়। উদাহরণ: এখানে ১ দিরহাম ₹25.20 আর অ্যাপ দিচ্ছে ₹24.90 হলে, ১,০০০ দিরহাম পাঠালে ₹25,200-এর বদলে ₹24,900 পৌঁছবে, অর্থাৎ ₹300 কম, ফি আলাদা।',
+      'উপসাগরীয় দেশগুলি (UAE, সৌদি আরব, কাতার, কুয়েত, ওমান, বাহরাইন) থেকে বাড়িতে টাকা পাঠানো পরিবার এই রেট সবচেয়ে বেশি দেখে, তাই সেই মুদ্রাগুলি ওপরে। প্রতিটি মুদ্রার পাতায় ১০০, ৫০০, ১,০০০-এর মতো সাধারণ অঙ্কের টাকার হিসাবও আছে।',
+    ], h2: 'টাকা পাঠানোর আগে', list: [
+      'শুধু ফি নয়, দু-তিনটি পরিষেবার "প্রাপক মোট কত পাবেন" অঙ্কটা মিলিয়ে দেখুন।',
+      'রেট সারা দিন বদলায়; পাঠানোর সময় পরিষেবা যে রেট দেখায়, সেটাই গণ্য হয়।',
+      'শুধু RBI-অনুমোদিত ব্যাংক বা মানি-ট্রান্সফার পরিষেবা ব্যবহার করুন।',
+    ], faq: [
+      ['এই রেট আমার ব্যাংকের রেট থেকে আলাদা কেন?', 'এটা মিড-মার্কেট রেট। ব্যাংক এতে নিজের মার্জিন যোগ করে, তাই তাদের কেনা-বেচার রেট একটু আলাদা হয়।'],
+      ['রেট কখন আপডেট হয়?', 'প্রতিদিন সকালে একবার। পাতায় লেখা থাকে রেটটি কোন তারিখের।'],
+    ] },
+  },
 };
 export const hubExtraHtml = (key, code, esc) => {
   const x = HUB_EXTRA[key] && HUB_EXTRA[key][code]; if (!x) return '';
