@@ -206,6 +206,35 @@ export const HUB_EXTRA = {
       ['"Lac" না "Lakh"?', 'দুটোই চলে, তবে এখন "Lakh" বেশি পরিষ্কার আর বেশি চলিত।'],
     ] },
   },
+
+  'income-tax': {
+    hi: { h: 'सैलरी पर टैक्स कैसे निकलता है — नई व्यवस्था के स्लैब (टैक्स वर्ष 2026-27)', paras: [
+      '1 अप्रैल 2026 से 31 मार्च 2027 की कमाई पर टैक्स नई या पुरानी, किसी एक व्यवस्था से लगता है। नई व्यवस्था अपने आप लागू होती है। बजट 2026 (1 फ़रवरी 2026) ने व्यक्तिगत टैक्स के स्लैब, रिबेट और स्टैंडर्ड डिडक्शन वही रखे जो 2025-26 में थे, और 1 अप्रैल 2026 से नया Income-tax Act, 2025 लागू हुआ।',
+      'नई व्यवस्था के स्लैब: ₹4 लाख तक 0%, ₹4–8 लाख 5%, ₹8–12 लाख 10%, ₹12–16 लाख 15%, ₹16–20 लाख 20%, ₹20–24 लाख 25% और ₹24 लाख से ऊपर 30%। सैलरी से पहले ₹75,000 का स्टैंडर्ड डिडक्शन घटता है। जिनकी टैक्स वाली आय ₹12 लाख तक है, उनका पूरा टैक्स रिबेट (धारा 87A वाली छूट) से माफ़ हो जाता है, इसलिए ₹12.75 लाख तक की सैलरी पर टैक्स शून्य है। ₹12 लाख से थोड़ा ऊपर "मार्जिनल रिलीफ़" मिलता है: टैक्स, ₹12 लाख से ऊपर की आय से ज़्यादा नहीं होता। हर टैक्स पर 4% हेल्थ एंड एजुकेशन सेस जुड़ता है।',
+      'उदाहरण, ₹15 लाख सैलरी: ₹75,000 घटाकर टैक्स वाली आय ₹14.25 लाख। ₹4–8 लाख पर 5% = ₹20,000, ₹8–12 लाख पर 10% = ₹40,000, बाक़ी ₹2.25 लाख पर 15% = ₹33,750। कुल ₹93,750, और 4% सेस जोड़कर ₹97,500 साल का, यानी लगभग ₹8,125 महीना। ऊपर की टेबल में यही आँकड़ा है।',
+    ], h2: 'पुरानी व्यवस्था कब सस्ती पड़ती है', list: [
+      'पुरानी व्यवस्था के स्लैब: ₹2.5 लाख तक 0%, ₹2.5–5 लाख 5%, ₹5–10 लाख 20%, ₹10 लाख से ऊपर 30%; स्टैंडर्ड डिडक्शन ₹50,000।',
+      'इसमें 80C, 80D, HRA, होम-लोन ब्याज, NPS जैसी छूटें मिलती हैं, जो नई व्यवस्था में ज़्यादातर नहीं मिलतीं।',
+      'आम तौर पर पुरानी व्यवस्था तभी सस्ती है जब कुल छूटें ₹5–8 लाख से ज़्यादा हों। अपने आँकड़े "नई या पुरानी व्यवस्था" गाइड में मिलाएँ।',
+    ], faq: [
+      ['क्या ₹12 लाख की सैलरी पर टैक्स लगेगा?', 'नई व्यवस्था में नहीं। ₹75,000 घटाकर आय ₹11.25 लाख बचती है, जिस पर पूरा रिबेट मिलता है।'],
+      ['व्यवस्था कब चुननी होती है?', 'नौकरी वाले हर साल रिटर्न भरते समय चुन सकते हैं; साल की शुरुआत में कंपनी (employer) को भी बताना होता है ताकि TDS सही कटे। बिज़नेस आय वालों के लिए बदलने के नियम सख़्त हैं।'],
+      ['ये आँकड़े पक्के हैं?', 'ये आयकर नियमों से निकाले गए अनुमान हैं (60 साल से कम उम्र वालों के लिए)। अंतिम टैक्स आपकी पूरी आय और छूटों पर निर्भर है; incometax.gov.in या टैक्स सलाहकार से मिलाएँ।'],
+    ] },
+    en: { h: 'How tax on salary is worked out — new regime slabs (tax year 2026-27)', paras: [
+      'Income earned from 1 April 2026 to 31 March 2027 is taxed under either the new or the old regime; the new one applies by default. Budget 2026 (1 February 2026) kept the personal slabs, rebate and standard deduction of 2025-26, and the new Income-tax Act, 2025 took effect on 1 April 2026.',
+      'New regime slabs: up to ₹4 lakh 0%, ₹4–8 lakh 5%, ₹8–12 lakh 10%, ₹12–16 lakh 15%, ₹16–20 lakh 20%, ₹20–24 lakh 25% and above ₹24 lakh 30%. A ₹75,000 standard deduction comes off salary first. If taxable income is ₹12 lakh or less, the whole tax is cancelled by the rebate (the section 87A relief), so a salary up to ₹12.75 lakh pays no tax. Just above ₹12 lakh, marginal relief applies: the tax cannot be more than the income above ₹12 lakh. A 4% health and education cess is added to all tax.',
+      'Example, ₹15 lakh salary: minus ₹75,000 gives taxable income of ₹14.25 lakh. 5% on ₹4–8 lakh = ₹20,000, 10% on ₹8–12 lakh = ₹40,000, 15% on the remaining ₹2.25 lakh = ₹33,750. Total ₹93,750; with 4% cess, ₹97,500 a year, about ₹8,125 a month — the same figure as in the table above.',
+    ], h2: 'When the old regime is cheaper', list: [
+      'Old regime slabs: up to ₹2.5 lakh 0%, ₹2.5–5 lakh 5%, ₹5–10 lakh 20%, above ₹10 lakh 30%; standard deduction ₹50,000.',
+      'It allows 80C, 80D, HRA, home-loan interest, NPS and other deductions, most of which the new regime does not.',
+      'Usually the old regime wins only when total deductions exceed about ₹5–8 lakh. Check your own numbers in the "new or old regime" guide.',
+    ], faq: [
+      ['Is there tax on a ₹12 lakh salary?', 'Not in the new regime. After ₹75,000 is deducted, ₹11.25 lakh remains, and the rebate covers all of it.'],
+      ['When do I choose the regime?', 'Salaried people can choose every year when filing the return; tell your employer at the start of the year too, so TDS is right. Rules for switching are stricter for business income.'],
+      ['Are these numbers exact?', 'They are estimates worked out from the income-tax rules, for people below 60. Your final tax depends on all your income and deductions; confirm on incometax.gov.in or with a tax adviser.'],
+    ] },
+  },
 };
 export const hubExtraHtml = (key, code, esc) => {
   const x = HUB_EXTRA[key] && HUB_EXTRA[key][code]; if (!x) return '';

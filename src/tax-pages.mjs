@@ -1,3 +1,4 @@
+import { hubExtraHtml } from './hub-extra.mjs';
 /**
  * "Tax on ₹X lakh salary" pages (27 Nov 2026): /income-tax/ + /income-tax/<x>-lakh-salary/ in Hindi and English.
  * People search exactly this ("15 lakh salary par kitna tax", "tax on 20 lakh salary new regime"). Every page is
@@ -91,7 +92,7 @@ export function buildTaxPages(L, { page, write, P, esc, T, breadcrumbLd, LANGS }
     path: hub, title: X.hubTitle, description: X.hubDesc, langs,
     jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.nav, hub]])],
     body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › ${esc(X.nav)}</p><h1>${esc(X.hubH1)}</h1><p class="lead">${esc(X.hubLead)}</p><p><a class="btn btn-primary" href="${P(L, '/calculator/income-tax/')}">${esc(X.calc)}</a> <a class="btn btn-ghost" href="${P(L, '/income-tax/new-vs-old-regime/')}">${L.code === 'hi' ? '⚖️ नई या पुरानी — कौन-सी चुनें?' : '⚖️ New or old regime — which to choose?'}</a></p>
-<div class="table-wrap"><table class="tx-t"><tr><th>${esc(X.cols[0] || '₹')}</th><th>${esc(X.cols[1])}</th><th>${esc(X.cols[2])}</th></tr>${SALARIES.map((v) => { const w = work(v); return `<tr><td><a href="${P(L, `${hub}${slugOf(v)}/`)}">₹${lakh(v)} ${L.code === 'hi' ? 'लाख' : 'lakh'}</a></td><td>${inr(w.n.total)}</td><td>${inr(w.o0.total)}</td></tr>`; }).join('')}</table></div><p class="note">${esc(X.note)}</p></div>`,
+<div class="table-wrap"><table class="tx-t"><tr><th>${esc(X.cols[0] || '₹')}</th><th>${esc(X.cols[1])}</th><th>${esc(X.cols[2])}</th></tr>${SALARIES.map((v) => { const w = work(v); return `<tr><td><a href="${P(L, `${hub}${slugOf(v)}/`)}">₹${lakh(v)} ${L.code === 'hi' ? 'लाख' : 'lakh'}</a></td><td>${inr(w.n.total)}</td><td>${inr(w.o0.total)}</td></tr>`; }).join('')}</table></div><p class="note">${esc(X.note)}</p>${hubExtraHtml('income-tax', L.code, esc)}</div>`,
   }));
   SALARIES.forEach((v, i) => {
     const w = work(v), l = lakh(v), path = `${hub}${slugOf(v)}/`, faq = X.faq(l, w);
