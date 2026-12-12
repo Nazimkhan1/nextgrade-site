@@ -420,7 +420,9 @@ function page(L, { path, title, description, body, jsonLd = [], scripts = [], la
   const switcher = langs.length > 1
     ? `<details class="lang-menu"><summary aria-label="${T.langLabel}">🌐 <span>${ui[L.code].langName}</span></summary><ul>${langs.map((l) => `<li><a href="${P(l, path)}" hreflang="${l.hreflang}" lang="${l.html}"${l.code === L.code ? ' aria-current="true"' : ''}>${ui[l.code].langName}${l.code === L.code ? ' ✓' : ''}</a></li>`).join('')}</ul></details>`
     : '';
-  const alternates = altLangs.length > 1 ? [...altLangs.map((l) => `<link rel="alternate" hreflang="${l.hreflang}" href="${SITE}${P(l, path)}">`), `<link rel="alternate" hreflang="x-default" href="${SITE}${path}">`].join('\n') : '';
+  // hreflang only between indexable versions (audit 13 Dec: 252 links pointed to noindex pages).
+  const altOk = noindex ? [] : altLangs.filter((l) => !thinTemplate(l, path));
+  const alternates = altOk.length > 1 ? [...altOk.map((l) => `<link rel="alternate" hreflang="${l.hreflang}" href="${SITE}${P(l, path)}">`), ...(altOk.some((l) => l.code === 'hi') ? [`<link rel="alternate" hreflang="x-default" href="${SITE}${path}">`] : [])].join('\n') : '';
   const ld = [...jsonLd, ...(ogImage ? [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, url, image: { '@type': 'ImageObject', url: img, width: 1200, height: 675 } }] : [])].map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   const fonts = `family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700${L.code === 'bn' ? '&family=Noto+Sans+Bengali:wght@400;600;700' : ''}${extraFonts}&display=swap`;
   return `<!doctype html>
