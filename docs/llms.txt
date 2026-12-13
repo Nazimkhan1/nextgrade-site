@@ -382,6 +382,7 @@ All text is written by NextGrade or is public domain (old folk tales retold in o
 - [Purnima dates](https://nextgrade.in/en/purnima/)
 - [Amavasya dates](https://nextgrade.in/en/amavasya/)
 - [Currency to Indian rupee — today’s rates (16 currencies)](https://nextgrade.in/en/currency/)
+- [Currency compare — any two of 150+ countries (e.g. Indian rupee in Nepal, Dubai, USA), live rate in the browser](https://nextgrade.in/en/currency/compare/)
 - [World time now — 17 places with difference from India](https://nextgrade.in/en/time/)
 
 ## Government services, step by step (with official links)
