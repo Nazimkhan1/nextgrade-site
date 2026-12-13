@@ -401,6 +401,7 @@ All text is written by NextGrade or is public domain (old folk tales retold in o
 - [How to correct a PAN card](https://nextgrade.in/en/sarkari-guide/pan-card-correction/): Where: Protean (NSDL) or UTIITSL PAN website; Application: Changes or Correction in existing PAN Data / Reprint; Method: Aadhaar e-KYC + e-Sign (paperless); Fee: A small fee — shown on the portal
 - [How to check your income tax refund status](https://nextgrade.in/en/sarkari-guide/income-tax-refund-status/): Where: incometax.gov.in → login → e-File → Income Tax Returns → View Filed Returns; First condition: Return e-verified (within 30 days); Bank account: Pre-validated under Profile → My Bank Account; If it fails: Services → Refund Reissue
 - [How to check your name in the voter list](https://nextgrade.in/en/sarkari-guide/voter-list-name-check/): Where: electoralsearch.eci.gov.in (or the Voter Helpline app); Search by: EPIC (voter ID) number, name and address, or mobile number; You get: Assembly, part number, serial number, polling station; Helpline: 1950
+- [How to file a belated ITR — 31 December 2026 is the last chance](https://nextgrade.in/en/sarkari-guide/itr-belated-return/): Last date: 31 December 2026 (AY 2026-27); Late fee (234F): ₹5,000; ₹1,000 if total income is up to ₹5 lakh; Interest (234A): 1% a month on unpaid tax; Tax regime: New regime only; After that: ITR-U (25%–70% extra tax)
 
 ## How-to guides for forms (with free tools that do not upload your file)
 
@@ -494,6 +495,7 @@ All text is written by NextGrade or is public domain (old folk tales retold in o
 ## Board exams 2027
 
 - [UP Board (UPMSP) 2027 time table — High School and Intermediate, 5–24 Feb 2027, shifts 8:30–11:45 and 2:00–5:15 (official notice 12 Oct 2026)](https://nextgrade.in/en/board-exam/up-board-2027/)
+- [Bihar Board (BSEB) 2027 time table — Inter 1–12 Feb, Matric 17–26 Feb 2027, shifts 9:30–12:45 and 2:00–5:15, practicals and admit card dates](https://nextgrade.in/en/board-exam/bihar-board-2027/)
 
 ## Hindi grammar for school (with English meanings and practice quiz)
 

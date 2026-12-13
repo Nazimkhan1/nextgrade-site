@@ -1,6 +1,6 @@
 # NextGrade — fact sheet
 
-> Plain facts from nextgrade.in pages, refreshed 2026-12-12. Each line names the page with details. Free to quote with a link.
+> Plain facts from nextgrade.in pages, refreshed 2026-12-13. Each line names the page with details. Free to quote with a link.
 
 ## Indian traditional units (1 tola = 180 grains = 11.6638 g)
 
@@ -48,6 +48,7 @@
 - How to correct a PAN card: Where — Protean (NSDL) or UTIITSL PAN website; Application — Changes or Correction in existing PAN Data / Reprint; Method — Aadhaar e-KYC + e-Sign (paperless); Fee — A small fee — shown on the portal. Official site: https://www.protean-tinpan.com/ — https://nextgrade.in/en/sarkari-guide/pan-card-correction/
 - How to check your income tax refund status: Where — incometax.gov.in → login → e-File → Income Tax Returns → View Filed Returns; First condition — Return e-verified (within 30 days); Bank account — Pre-validated under Profile → My Bank Account; If it fails — Services → Refund Reissue. Official site: https://www.incometax.gov.in/iec/foportal/ — https://nextgrade.in/en/sarkari-guide/income-tax-refund-status/
 - How to check your name in the voter list: Where — electoralsearch.eci.gov.in (or the Voter Helpline app); Search by — EPIC (voter ID) number, name and address, or mobile number; You get — Assembly, part number, serial number, polling station; Helpline — 1950. Official site: https://electoralsearch.eci.gov.in/ — https://nextgrade.in/en/sarkari-guide/voter-list-name-check/
+- How to file a belated ITR — 31 December 2026 is the last chance: Last date — 31 December 2026 (AY 2026-27); Late fee (234F) — ₹5,000; ₹1,000 if total income is up to ₹5 lakh; Interest (234A) — 1% a month on unpaid tax; Tax regime — New regime only; After that — ITR-U (25%–70% extra tax). Official site: https://www.incometax.gov.in/iec/foportal/ — https://nextgrade.in/en/sarkari-guide/itr-belated-return/
 
 ## Forms: PDF size, photo KB, signature, passport photo
 
@@ -105,23 +106,23 @@
 
 - Indian system: 1 lakh = 1,00,000 (100 thousand); 10 lakh = 1 million; 1 crore = 1,00,00,000 (10 million); 100 crore = 1 billion — https://nextgrade.in/en/number-in-words/
 
-## Currency in Indian rupees (rates of 2026-12-12, ExchangeRate-API)
+## Currency in Indian rupees (rates of 2026-12-13, ExchangeRate-API)
 
-- 1 USD (US Dollar) = ₹92.58 — https://nextgrade.in/en/currency/usd-to-inr/
-- 1 AED (UAE Dirham) = ₹25.21 — https://nextgrade.in/en/currency/aed-to-inr/
-- 1 SAR (Saudi Riyal) = ₹24.69 — https://nextgrade.in/en/currency/sar-to-inr/
+- 1 USD (US Dollar) = ₹92.55 — https://nextgrade.in/en/currency/usd-to-inr/
+- 1 AED (UAE Dirham) = ₹25.20 — https://nextgrade.in/en/currency/aed-to-inr/
+- 1 SAR (Saudi Riyal) = ₹24.68 — https://nextgrade.in/en/currency/sar-to-inr/
 - 1 QAR (Qatari Riyal) = ₹25.43 — https://nextgrade.in/en/currency/qar-to-inr/
-- 1 KWD (Kuwaiti Dinar) = ₹295.77 — https://nextgrade.in/en/currency/kwd-to-inr/
-- 1 OMR (Omani Rial) = ₹240.79 — https://nextgrade.in/en/currency/omr-to-inr/
-- 1 BHD (Bahraini Dinar) = ₹246.18 — https://nextgrade.in/en/currency/bhd-to-inr/
-- 1 GBP (British Pound) = ₹119.66 — https://nextgrade.in/en/currency/gbp-to-inr/
-- 1 EUR (Euro) = ₹99.92 — https://nextgrade.in/en/currency/eur-to-inr/
-- 1 CAD (Canadian Dollar) = ₹64.40 — https://nextgrade.in/en/currency/cad-to-inr/
+- 1 KWD (Kuwaiti Dinar) = ₹296.03 — https://nextgrade.in/en/currency/kwd-to-inr/
+- 1 OMR (Omani Rial) = ₹240.73 — https://nextgrade.in/en/currency/omr-to-inr/
+- 1 BHD (Bahraini Dinar) = ₹246.12 — https://nextgrade.in/en/currency/bhd-to-inr/
+- 1 GBP (British Pound) = ₹119.70 — https://nextgrade.in/en/currency/gbp-to-inr/
+- 1 EUR (Euro) = ₹99.96 — https://nextgrade.in/en/currency/eur-to-inr/
+- 1 CAD (Canadian Dollar) = ₹64.41 — https://nextgrade.in/en/currency/cad-to-inr/
 - 1 AUD (Australian Dollar) = ₹60.43 — https://nextgrade.in/en/currency/aud-to-inr/
 - 1 SGD (Singapore Dollar) = ₹71.35 — https://nextgrade.in/en/currency/sgd-to-inr/
-- 1 MYR (Malaysian Ringgit) = ₹22.19 — https://nextgrade.in/en/currency/myr-to-inr/
+- 1 MYR (Malaysian Ringgit) = ₹22.20 — https://nextgrade.in/en/currency/myr-to-inr/
 - 1 NPR (Nepalese Rupee) = ₹0.6250 — https://nextgrade.in/en/currency/npr-to-inr/
-- 1 BDT (Bangladeshi Taka) = ₹0.7446 — https://nextgrade.in/en/currency/bdt-to-inr/
+- 1 BDT (Bangladeshi Taka) = ₹0.7445 — https://nextgrade.in/en/currency/bdt-to-inr/
 - 1 JPY (Japanese Yen) = ₹0.5735 — https://nextgrade.in/en/currency/jpy-to-inr/
 
 ## Time difference from India (IST, UTC+5:30), today
