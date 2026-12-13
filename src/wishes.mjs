@@ -3,7 +3,10 @@
  * Each entry becomes /wishes/<slug>/ and a choice in the Wish Card Maker.
  * `greetHi` / `greetEn` finish the sentence "<name> ki taraf se aapko …".
  */
+import { WISHES_JAN } from './wishes-jan.mjs';
+
 const wishes = [
+  ...WISHES_JAN,
   // 5 Dec 2026: Christmas wishes (GSC 2 Dec: /festivals/christmas/ 906 impr pos 8.3, 0 clicks). Seasonal: move down after New Year.
   // card: uses the Christmas festival card in the Wish Card Maker, so the maker has no second Christmas choice.
   {

@@ -55,6 +55,7 @@ import { buildNamaz } from './src/namaz.mjs';
 import { buildWorldNamaz, worldHubHtml } from './src/world-namaz.mjs';
 import { buildBoardExam } from './src/board-exam.mjs';
 import { buildUpBoard } from './src/up-board.mjs';
+import { buildBiharBoard } from './src/bihar-board.mjs';
 import { buildValentine } from './src/valentine.mjs';
 import { buildApplications, APP_NAV } from './src/application.mjs';
 import { buildCountdown, CD_NAV } from './src/countdown.mjs';
@@ -90,6 +91,7 @@ import { buildAaj, AAJ_NAV } from './src/aaj.mjs';
 import { GROUPS as BDAY, UI as BDAY_UI } from './src/birthday-pairs.mjs';
 import { RELS as BDAY_RELS } from './src/birthday-relations.mjs';
 import { PAIRS, PAIR_UI, pairCount, WISH_TITLES } from './src/wish-pairs.mjs';
+import { DESC_JAN, WISH_LINKS_JAN } from './src/wishes-jan.mjs';
 import { buildNumberWords, browserScript as nwScript, NW_NAV } from './src/numwords.mjs';
 import { buildDesiNaap, DN_NAV } from './src/desi-naap.mjs';
 import { buildRto, RTO_NAV } from './src/rto.mjs';
@@ -901,6 +903,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
   if (WORLD_NAMAZ_LIVE) buildWorldNamaz(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildBoardExam(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildUpBoard(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
+  buildBiharBoard(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildValentine(L, { page, write, P, esc, T, breadcrumbLd, LANGS }); // 6 Dec 2026: /valentine-week/ (traffic plan #2)
   buildApplications(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildChalisa(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
@@ -973,6 +976,7 @@ ${seo && seo.links ? `<h2>${esc(seo.links.h)}</h2>\n<p class="chips">${seo.links
 <ul class="wish-list">${wishItems(L, x.wishes)}</ul>
 <h2>${esc(F.wishes2H(x.name))}</h2>
 <ul class="wish-list">${wishItems(L, x.wishes2)}</ul>
+${(() => { const w = wishes.find((o) => o.card === f.slug && WISH_TITLES[o.slug]); return w ? `<div class="btns"><a class="btn btn-primary" href="${P(L, `/wishes/${w.slug}/`)}">${w.emoji} ${esc(WISH_TITLES[w.slug][L.code].split(' — ')[0])} →</a></div>` : ''; })()}
 ${pairsBlock(L, f.slug, x.name)}
 ${shareBox(L, path, F.shareTitle(x.name), x.wishes[0])}
 <div class="cta"><p>${esc(F.cta(x.name))}</p><a class="btn btn-primary" href="${P(L, `/wish-card/?f=${f.slug}`)}">${esc(T.home.btnCard)}</a></div>
@@ -1033,7 +1037,7 @@ ${faqBlock(faq)}
       page(L, {
         path,
         title: wishTitle || W.title(x.name, x.alt),
-        description: w.slug === 'birthday' ? BDAY_DESC[L.code] : w.slug === 'anniversary' ? ANNIV_DESC[L.code] : w.slug === 'happy-new-year' ? NY_WISH_DESC[L.code] : w.slug === 'merry-christmas' ? XMAS_WISH_DESC[L.code] : W.desc(x.name),
+        description: w.slug === 'birthday' ? BDAY_DESC[L.code] : w.slug === 'anniversary' ? ANNIV_DESC[L.code] : w.slug === 'happy-new-year' ? NY_WISH_DESC[L.code] : w.slug === 'merry-christmas' ? XMAS_WISH_DESC[L.code] : DESC_JAN[w.slug] ? DESC_JAN[w.slug][L.code] : W.desc(x.name),
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [T.nav.wishes, '/wishes/'], [x.name, path]]), articleLd(L, `${x.name} (${x.alt})`, path), faqLd(x.faq)],
         body: `<article class="wrap narrow article">
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/wishes/')}">${esc(T.nav.wishes)}</a> › ${esc(x.name)}</p>
@@ -1048,6 +1052,7 @@ ${w.card ? celebrateButton(L, 'festival', w.card) : celebrateButton(L, 'wish', w
 ${pairsBlock(L, w.slug, x.name)}
 <h2>${esc(W.wishes2H(x.name))}</h2>
 <ul class="wish-list">${wishItems(L, x.wishes2)}</ul>
+${WISH_LINKS_JAN[w.slug] ? `<h2>${esc(WISH_LINKS_JAN[w.slug][L.code][0])}</h2>\n<p class="chips">${WISH_LINKS_JAN[w.slug][L.code][1].map(([h, t]) => `<a class="tag" href="${h.startsWith('=') ? h.slice(1) : P(L, h)}">${esc(t)}</a>`).join(' ')}</p>` : ''}
 ${shareBox(L, path, x.greet, x.wishes[0])}
 <div class="cta"><p>${esc(W.cta(x.name))}</p><a class="btn btn-primary" href="${P(L, `/wish-card/?f=${w.card || w.slug}`)}">${esc(T.home.btnCard)}</a></div>
 <h2>${esc(W.aboutH(x.name))}</h2>
@@ -2182,6 +2187,7 @@ const lastmodBase = (url) => {
   if (/^\/naam\/(boy|girl)\/[a-z]\/$/.test(path)) return '2026-11-28'; // more names + per-letter block (src/naam-more.mjs)
   if (['/speech/', '/wish-card/', '/nuskhe/'].includes(path) || /^\/naam\/(boy|girl)\//.test(path)) return '2026-11-26';
   { const kd = path.match(/^\/kids\/([^/]+)\/$/); if (kd && KIDS_EXTRA[kd[1]]) return '2026-11-26'; }
+  if (path === '/wishes/happy-republic-day/' || path === '/wishes/happy-pongal/') return '2026-12-13'; // new pages, 60+ / 50+ wishes
   if (path === '/wishes/merry-christmas/') return '2026-12-05'; // new page, 60+ wishes
   if (path === '/wishes/happy-new-year/') return '2026-12-04'; // new page, 100+ wishes
   if (path === '/wishes/anniversary/') return '2026-12-04'; // romantic wishes for wife/husband, shayari, status; more text + FAQ (earlier: beti-damad, bua-fufa…)

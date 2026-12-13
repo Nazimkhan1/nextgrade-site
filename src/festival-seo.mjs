@@ -328,7 +328,7 @@ FEST_SEO['makar-sankranti'] = {
         ],
       },
     ],
-    links: { h: 'संक्रांति से जुड़े पेज', items: [['/wishes/makar-sankranti/', 'मकर संक्रांति की शुभकामनाएँ'], ['/games/patang/', '🪁 पतंग उड़ाओ — गेम'], ['/festivals/lohri/', 'लोहड़ी'], ['/festivals/pongal/', 'पोंगल']] },
+    links: { h: 'संक्रांति से जुड़े पेज', items: [['/wishes/makar-sankranti/', 'मकर संक्रांति की शुभकामनाएँ'], ['/games/patang/', '🪁 पतंग उड़ाओ — गेम'], ['/festivals/lohri/', 'लोहड़ी'], ['/festivals/pongal/', 'पोंगल'], ['/wishes/happy-pongal/', '🍚 पोंगल की 50+ शुभकामनाएँ']] },
     faq: [
       { q: 'मकर संक्रांति {Y} में 14 को है या 15 को?', a: 'ज़्यादातर पंचांगों के अनुसार {DATE}, {WD} को। सूर्य मकर राशि में सूर्यास्त के बाद आए तो स्नान-दान और पुण्य काल अगले दिन की सुबह होता है; कुछ राज्यों की छुट्टी सूची में अलग तारीख़ हो सकती है।' },
       { q: 'पहले मकर संक्रांति 14 जनवरी को होती थी, अब 15 को क्यों?', a: 'सूर्य के मकर राशि में आने का समय हर साल थोड़ा आगे खिसकता है — लगभग 70 साल में एक दिन। इसलिए जो त्योहार 19वीं सदी में 12–13 जनवरी को और बीसवीं सदी में ज़्यादातर 14 जनवरी को पड़ता था, वह अब कई सालों में 15 जनवरी को पड़ता है।' },
@@ -355,7 +355,7 @@ FEST_SEO['makar-sankranti'] = {
         ],
       },
     ],
-    links: { h: 'More for Sankranti', items: [['/wishes/makar-sankranti/', 'Makar Sankranti wishes'], ['/games/patang/', '🪁 Kite flying game'], ['/festivals/lohri/', 'Lohri'], ['/festivals/pongal/', 'Pongal']] },
+    links: { h: 'More for Sankranti', items: [['/wishes/makar-sankranti/', 'Makar Sankranti wishes'], ['/games/patang/', '🪁 Kite flying game'], ['/festivals/lohri/', 'Lohri'], ['/festivals/pongal/', 'Pongal'], ['/wishes/happy-pongal/', '🍚 50+ Pongal wishes']] },
     faq: [
       { q: 'Is Makar Sankranti {Y} on 14 or 15 January?', a: 'On {WD}, {DATE} according to most panchangs. When the Sun enters Makar after sunset, the holy bath, charity and punya kaal are on the next morning; some state holiday lists may give another date.' },
       { q: 'Makar Sankranti used to be on 14 January — why is it on 15 January now?', a: 'The moment the Sun enters Makar moves slowly later — about one day every 70 years. So a festival that fell on 12–13 January in the 19th century and mostly on 14 January in the 20th now falls on 15 January in many years.' },
@@ -382,7 +382,7 @@ FEST_SEO['makar-sankranti'] = {
         ],
       },
     ],
-    links: { h: 'Sankranti se jude pages', items: [['/wishes/makar-sankranti/', 'Makar Sankranti wishes'], ['/games/patang/', '🪁 Patang udao — game'], ['/festivals/lohri/', 'Lohri'], ['/festivals/pongal/', 'Pongal']] },
+    links: { h: 'Sankranti se jude pages', items: [['/wishes/makar-sankranti/', 'Makar Sankranti wishes'], ['/games/patang/', '🪁 Patang udao — game'], ['/festivals/lohri/', 'Lohri'], ['/festivals/pongal/', 'Pongal'], ['/wishes/happy-pongal/', '🍚 50+ Pongal wishes']] },
     faq: [
       { q: 'Makar Sankranti {Y} mein 14 ko hai ya 15 ko?', a: 'Zyadatar panchang ke hisaab se {DATE}, {WD} ko. Suraj Makar rashi mein suryast ke baad aaye to snaan-daan aur punya kaal agle din ki subah hota hai; kuch rajyon ki chhutti list mein alag tareekh ho sakti hai.' },
       { q: 'Pehle Makar Sankranti 14 January ko hoti thi, ab 15 ko kyun?', a: 'Suraj ke Makar rashi mein aane ka samay har saal thoda aage khisakta hai — lagbhag 70 saal mein ek din. Isliye jo tyohar 19vin sadi mein 12–13 January ko aur beesvin sadi mein zyadatar 14 January ko padta tha, woh ab kai saalon mein 15 January ko padta hai.' },
@@ -409,7 +409,7 @@ FEST_SEO['makar-sankranti'] = {
         ],
       },
     ],
-    links: { h: 'সংক্রান্তির আরও পাতা', items: [['/wishes/makar-sankranti/', 'মকর সংক্রান্তির শুভেচ্ছা'], ['/games/patang/', '🪁 ঘুড়ি ওড়াও — গেম'], ['/festivals/lohri/', 'লোহরি'], ['/festivals/pongal/', 'পোঙ্গল']] },
+    links: { h: 'সংক্রান্তির আরও পাতা', items: [['/wishes/makar-sankranti/', 'মকর সংক্রান্তির শুভেচ্ছা'], ['/games/patang/', '🪁 ঘুড়ি ওড়াও — গেম'], ['/festivals/lohri/', 'লোহরি'], ['/festivals/pongal/', 'পোঙ্গল'], ['/wishes/happy-pongal/', '🍚 পোঙ্গলের ৫০+ শুভেচ্ছা']] },
     faq: [
       { q: 'মকর সংক্রান্তি {Y} কি 14 না 15 জানুয়ারি?', a: 'বেশিরভাগ পঞ্জিকা অনুযায়ী {DATE}, {WD}। সূর্য সূর্যাস্তের পরে মকর রাশিতে ঢুকলে স্নান-দান আর পুণ্যকাল পরের দিন সকালে; কয়েকটি রাজ্যের ছুটির তালিকায় অন্য তারিখ থাকতে পারে।' },
       { q: 'আগে মকর সংক্রান্তি 14 জানুয়ারি হত, এখন 15 কেন?', a: 'সূর্যের মকর রাশিতে ঢোকার সময় প্রতি বছর একটু পিছোয় — প্রায় 70 বছরে এক দিন। তাই যে উৎসব উনিশ শতকে 12–13 জানুয়ারি আর বিংশ শতাব্দীতে বেশিরভাগ 14 জানুয়ারি পড়ত, তা এখন অনেক বছরে 15 জানুয়ারি পড়ে।' },
@@ -581,7 +581,7 @@ FEST_SEO['republic-day'] = {
         ],
       },
     ],
-    links: { h: 'स्कूल और घर के लिए', items: [['/speech/republic-day/', '🎤 गणतंत्र दिवस पर भाषण'], ['/nibandh/gantantra-diwas/', '📝 गणतंत्र दिवस पर निबंध'], ['/26-january-quiz/', '❓ 26 जनवरी क्विज़'], ['/26-january-slogan/', '📣 26 जनवरी के नारे'], ['/tiranga-niyam/', '🇮🇳 तिरंगा फहराने के नियम'], ['/games/parade-ki-taal/', '🥁 परेड की ताल — गेम']] },
+    links: { h: 'स्कूल और घर के लिए', items: [['/wishes/happy-republic-day/', '🇮🇳 गणतंत्र दिवस की 60+ शुभकामनाएँ हिंदी और English में'], ['/speech/republic-day/', '🎤 गणतंत्र दिवस पर भाषण'], ['/nibandh/gantantra-diwas/', '📝 गणतंत्र दिवस पर निबंध'], ['/26-january-quiz/', '❓ 26 जनवरी क्विज़'], ['/26-january-slogan/', '📣 26 जनवरी के नारे'], ['/tiranga-niyam/', '🇮🇳 तिरंगा फहराने के नियम'], ['/games/parade-ki-taal/', '🥁 परेड की ताल — गेम']] },
     faq: [
       { q: '{Y} में कौन सा गणतंत्र दिवस है?', a: '{ORD}। पहला गणतंत्र दिवस 26 जनवरी 1950 को मना था, इसलिए 26 जनवरी {Y} ({WD}) को {ORD} गणतंत्र दिवस है।' },
       { q: 'बीटिंग रिट्रीट {Y} कब है?', a: '29 जनवरी {Y}, {BRWD} की शाम, नई दिल्ली के विजय चौक पर। इसी के साथ गणतंत्र दिवस के समारोह ख़त्म होते हैं।' },
@@ -608,7 +608,7 @@ FEST_SEO['republic-day'] = {
         ],
       },
     ],
-    links: { h: 'For school and home', items: [['/speech/republic-day/', '🎤 Republic Day speech'], ['/nibandh/gantantra-diwas/', '📝 Republic Day essay'], ['/26-january-quiz/', '❓ 26 January quiz'], ['/26-january-slogan/', '📣 26 January slogans'], ['/tiranga-niyam/', '🇮🇳 Flag code rules'], ['/games/parade-ki-taal/', '🥁 Parade ki Taal — game']] },
+    links: { h: 'For school and home', items: [['/wishes/happy-republic-day/', '🇮🇳 60+ Republic Day wishes in Hindi and English'], ['/speech/republic-day/', '🎤 Republic Day speech'], ['/nibandh/gantantra-diwas/', '📝 Republic Day essay'], ['/26-january-quiz/', '❓ 26 January quiz'], ['/26-january-slogan/', '📣 26 January slogans'], ['/tiranga-niyam/', '🇮🇳 Flag code rules'], ['/games/parade-ki-taal/', '🥁 Parade ki Taal — game']] },
     faq: [
       { q: 'Which Republic Day is it in {Y}?', a: 'The {ORD}. The first Republic Day was 26 January 1950, so 26 January {Y} ({WD}) is the {ORD} Republic Day.' },
       { q: 'When is Beating Retreat {Y}?', a: 'On the evening of {BRWD}, 29 January {Y}, at Vijay Chowk in New Delhi. It closes the Republic Day celebrations.' },
@@ -635,7 +635,7 @@ FEST_SEO['republic-day'] = {
         ],
       },
     ],
-    links: { h: 'School aur ghar ke liye', items: [['/speech/republic-day/', '🎤 Republic Day speech'], ['/nibandh/gantantra-diwas/', '📝 Gantantra Diwas nibandh'], ['=/26-january-quiz/', '❓ 26 January quiz (Hindi)'], ['=/26-january-slogan/', '📣 26 January slogans (Hindi)'], ['=/tiranga-niyam/', '🇮🇳 Tiranga fehraane ke niyam (Hindi)'], ['/games/parade-ki-taal/', '🥁 Parade ki Taal — game']] },
+    links: { h: 'School aur ghar ke liye', items: [['/wishes/happy-republic-day/', '🇮🇳 60+ Republic Day wishes Hindi aur English mein'], ['/speech/republic-day/', '🎤 Republic Day speech'], ['/nibandh/gantantra-diwas/', '📝 Gantantra Diwas nibandh'], ['=/26-january-quiz/', '❓ 26 January quiz (Hindi)'], ['=/26-january-slogan/', '📣 26 January slogans (Hindi)'], ['=/tiranga-niyam/', '🇮🇳 Tiranga fehraane ke niyam (Hindi)'], ['/games/parade-ki-taal/', '🥁 Parade ki Taal — game']] },
     faq: [
       { q: '{Y} mein kaun sa Gantantra Diwas hai?', a: '{ORD}. Pehla Gantantra Diwas 26 January 1950 ko mana tha, isliye 26 January {Y} ({WD}) ko {ORD} Gantantra Diwas hai.' },
       { q: 'Beating Retreat {Y} kab hai?', a: '29 January {Y}, {BRWD} ki shaam, New Delhi ke Vijay Chowk par. Isi ke saath Gantantra Diwas ke samaroh khatam hote hain.' },
@@ -662,7 +662,7 @@ FEST_SEO['republic-day'] = {
         ],
       },
     ],
-    links: { h: 'স্কুল আর বাড়ির জন্য', items: [['/speech/republic-day/', '🎤 প্রজাতন্ত্র দিবসের বক্তৃতা'], ['/nibandh/gantantra-diwas/', '📝 প্রজাতন্ত্র দিবসের রচনা'], ['/26-january-quiz/', '❓ 26 জানুয়ারি কুইজ'], ['/26-january-slogan/', '📣 26 জানুয়ারির স্লোগান'], ['/tiranga-niyam/', '🇮🇳 পতাকা ওড়ানোর নিয়ম'], ['/games/parade-ki-taal/', '🥁 প্যারেড কি তাল — গেম']] },
+    links: { h: 'স্কুল আর বাড়ির জন্য', items: [['/wishes/happy-republic-day/', '🇮🇳 প্রজাতন্ত্র দিবসের ৬০+ শুভেচ্ছা'], ['/speech/republic-day/', '🎤 প্রজাতন্ত্র দিবসের বক্তৃতা'], ['/nibandh/gantantra-diwas/', '📝 প্রজাতন্ত্র দিবসের রচনা'], ['/26-january-quiz/', '❓ 26 জানুয়ারি কুইজ'], ['/26-january-slogan/', '📣 26 জানুয়ারির স্লোগান'], ['/tiranga-niyam/', '🇮🇳 পতাকা ওড়ানোর নিয়ম'], ['/games/parade-ki-taal/', '🥁 প্যারেড কি তাল — গেম']] },
     faq: [
       { q: '{Y}-এ কততম প্রজাতন্ত্র দিবস?', a: '{ORD}। প্রথম প্রজাতন্ত্র দিবস ছিল 26 জানুয়ারি 1950, তাই 26 জানুয়ারি {Y} ({WD}) {ORD} প্রজাতন্ত্র দিবস।' },
       { q: 'বিটিং রিট্রিট {Y} কবে?', a: '29 জানুয়ারি {Y}, {BRWD} সন্ধ্যায়, নয়াদিল্লির বিজয় চকে। এর সঙ্গেই প্রজাতন্ত্র দিবসের উৎসব শেষ হয়।' },

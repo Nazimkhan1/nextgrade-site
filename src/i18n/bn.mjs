@@ -1,3 +1,4 @@
+import { WISHES_JAN_I18N } from '../wishes-jan.mjs';
 /**
  * Bengali (বাংলা) content. Keys match the slugs in src/festivals.mjs and
  * src/wishes.mjs. The second wish list on each page is the English list from
@@ -989,4 +990,5 @@ const apps = {
   'wish-card': { desc: 'উৎসব বেছে নাও, নাম লেখো, সুন্দর শুভেচ্ছা কার্ড বানাও আর WhatsApp-এ পাঠাও বা ডাউনলোড করো।', tag: 'ফ্রি টুল' },
 };
 
+Object.assign(wishes, WISHES_JAN_I18N.bn);
 export { festivals, wishes, games, apps };

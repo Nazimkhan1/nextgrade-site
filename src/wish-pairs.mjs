@@ -5,6 +5,7 @@
  */
 import { GROUPS as BIRTHDAY } from './birthday-pairs.mjs';
 import { PAIRS2 } from './wish-pairs2.mjs';
+import { PAIRS_JAN, TITLES_JAN } from './wishes-jan.mjs';
 
 const H = (hi, en, hinglish, bn) => ({ hi, en, hinglish, bn });
 export const PAIRS = {
@@ -410,7 +411,7 @@ export const PAIRS = {
     ]],
   ],
 };
-Object.assign(PAIRS, PAIRS2);
+Object.assign(PAIRS, PAIRS2, PAIRS_JAN);
 const COUNT = (slug) => PAIRS[slug].reduce((n, g) => n + g[2].length, 0);
 export const PAIR_UI = {
   hi: (name, n) => [`${name} — हिंदी और English में (${n}+)`, 'हर शुभकामना हिंदी और English दोनों में — जो भाषा पसंद हो वही कॉपी करें:', 'दोनों कॉपी करें'],
@@ -421,6 +422,7 @@ export const PAIR_UI = {
 export const pairCount = COUNT;
 // new titles for wish pages (birthday title stays in build.mjs)
 export const WISH_TITLES = {
+  ...TITLES_JAN,
   'merry-christmas': { hi: 'मेरी क्रिसमस की शुभकामनाएँ 2026 — 60+ हिंदी और English में, शायरी और स्टेटस | NextGrade', en: 'Merry Christmas Wishes 2026 in Hindi and English — 60+ for Friends, Family, Boss | NextGrade', hinglish: 'Merry Christmas Wishes 2026 in Hindi English — 60+ Shayari, Status, Dost, Family ke liye | NextGrade', bn: 'মেরি ক্রিসমাস শুভেচ্ছা ২০২৬ — ৬০+ হিন্দি আর English-এ, শায়েরি আর স্ট্যাটাস | NextGrade' },
   'happy-new-year': { hi: 'हैप्पी न्यू ईयर 2027 की शुभकामनाएँ — 100+ हिंदी और English में, शायरी और स्टेटस | NextGrade', en: 'Happy New Year 2027 Wishes in Hindi and English — 100+ for Wife, Family, Friends, Boss | NextGrade', hinglish: 'Happy New Year 2027 Wishes in Hindi English — 100+ Shayari, Status, Wife, Dost, Boss ke liye | NextGrade', bn: 'হ্যাপি নিউ ইয়ার ২০২৭ শুভেচ্ছা — ১০০+ হিন্দি আর English-এ, শায়েরি ও স্ট্যাটাস | NextGrade' },
   anniversary: { hi: 'शादी की सालगिरह की शुभकामनाएँ — 65+ रोमांटिक, पति-पत्नी, माँ-पापा के लिए (हिंदी + English) | NextGrade', en: 'Marriage Anniversary Wishes in Hindi and English — 65+ Romantic, for Wife, Husband, Parents | NextGrade', hinglish: 'Marriage Anniversary Wishes in Hindi English — 65+ Romantic, Wife, Husband, Maa-Papa, Beti-Damad ke liye | NextGrade', bn: 'বিবাহবার্ষিকীর শুভেচ্ছা — ৬৫+ রোমান্টিক, স্বামী-স্ত্রী, মা-বাবার জন্য | NextGrade' },

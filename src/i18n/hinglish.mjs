@@ -1,3 +1,4 @@
+import { WISHES_JAN_I18N } from '../wishes-jan.mjs';
 /**
  * Hinglish (Hindi in Roman letters) content. Keys match the slugs in
  * src/festivals.mjs and src/wishes.mjs. The second wish list on each page is
@@ -1006,4 +1007,5 @@ const apps = {
   'wish-card': { desc: 'Tyohar chuno, naam likho, sundar greeting card banao aur WhatsApp pe bhejo ya download karo.' },
 };
 
+Object.assign(wishes, WISHES_JAN_I18N.hinglish);
 export { festivals, wishes, games, apps };

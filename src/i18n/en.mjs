@@ -1,3 +1,4 @@
+import { WISHES_JAN_I18N } from '../wishes-jan.mjs';
 /**
  * English content. Festival/wish keys match the slugs in src/festivals.mjs and
  * src/wishes.mjs. The English wish lists there (wishesEn) are reused and the
@@ -756,4 +757,5 @@ const apps = {
   'wish-card': { desc: 'Pick a festival, add names, make a beautiful greeting card and send it on WhatsApp or download it.', tag: 'Free tool' },
 };
 
+Object.assign(wishes, WISHES_JAN_I18N.en);
 export { festivals, wishes, games, apps };
