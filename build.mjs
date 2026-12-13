@@ -89,7 +89,9 @@ import { buildKaise, KAISE_NAV, KAISE_LIST, kaiseLinks } from './src/kaise-karei
 import { buildPranayam, PRANAYAM_NAV } from './src/pranayam.mjs';
 import { buildAaj, AAJ_NAV } from './src/aaj.mjs';
 import { GROUPS as BDAY, UI as BDAY_UI } from './src/birthday-pairs.mjs';
-import { RELS as BDAY_RELS } from './src/birthday-relations.mjs';
+import { RELS as BDAY_RELS1 } from './src/birthday-relations.mjs';
+import { RELS2 as BDAY_RELS2 } from './src/birthday-relations2.mjs';
+const BDAY_RELS = [...BDAY_RELS1, ...BDAY_RELS2]; // part 2 (13 Dec 2026): bhabhi, jiju, dada-dadi, nana-nani, teacher
 import { ARELS as ANNIV_RELS } from './src/anniversary-relations.mjs';
 import { PAIRS, PAIR_UI, pairCount, WISH_TITLES } from './src/wish-pairs.mjs';
 import { DESC_JAN, WISH_LINKS_JAN } from './src/wishes-jan.mjs';
@@ -1201,7 +1203,7 @@ ${faqBlock(faq)}
 <div class="table-wrap"><table class="months"><tbody>${islamic.upcoming.map((u) => `<tr><td>${esc(u[L.code])}</td><td><b>${esc(u.date[L.code])}</b></td></tr>`).join('')}</tbody></table></div>
 <p class="note">${esc(I.upcomingNote)}</p>
 <h2>${esc(I.linksH)}</h2>
-<div class="btns"><a class="btn btn-primary" href="/celebrate/jumma-mubarak/?lang=${L.code}">🕌 ${esc(I.jumma)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/rajab-mubarak/')}">🌙 ${esc(I.rajab)}</a><a class="btn btn-ghost" href="${P(L, '/festivals/eid-ul-fitr/')}">${esc(I.eid)}</a></div>
+<div class="btns"><a class="btn btn-primary" href="/celebrate/jumma-mubarak/?lang=${L.code}">🕌 ${esc(I.jumma)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/rajab-mubarak/')}">🌙 ${esc(I.rajab)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/shaban-mubarak/')}">🌙 ${esc(I.shaban)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/shab-e-barat/')}">🕯️ ${esc(I.barat)}</a><a class="btn btn-ghost" href="${P(L, '/festivals/eid-ul-fitr/')}">${esc(I.eid)}</a></div>
 ${hubLinks(L, 'islamic', ['hi', 'en', 'bn'])}
 </article>`,
     }),

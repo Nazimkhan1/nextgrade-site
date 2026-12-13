@@ -639,6 +639,38 @@ const wishes = {
       { q: 'When will Rajab begin?', a: 'When the moon is sighted. In 2026 it is expected around 10-11 December — check the exact date with your mosque.' },
     ],
   },
+  'shaban-mubarak': {
+    name: 'Shaban Mubarak',
+    greet: 'Shaban Mubarak',
+    intro: 'Sha\'ban is the eighth month of the Islamic calendar, after Rajab and just before Ramadan. When the Sha\'ban moon is sighted, people wish each other "Shaban Mubarak" and begin preparing for Ramadan. In 2027, Sha\'ban is expected to begin around 9-10 January.',
+    about: [
+      'Sha\'ban is seen as the month of getting ready for Ramadan. Hadith report that, apart from Ramadan, the Prophet ﷺ fasted most in Sha\'ban (narrated by Aisha in Sahih al-Bukhari and Sahih Muslim). So many people keep a few voluntary fasts this month to prepare themselves for Ramadan.',
+      'Many Muslims, especially in India, Pakistan and Bangladesh, observe the 15th night of this month as Shab-e-Barat, with prayer, Quran recitation and asking forgiveness. Schools of thought hold different views about this night, so respect each other\'s ways.',
+      'The days before Ramadan are a good time to make up missed fasts, clean the home and the heart, plan help for people in need and build a daily habit of prayer and reading. When you send a Shaban Mubarak message, pray that Allah lets everyone reach Ramadan in good health.',
+    ],
+    faq: [
+      { q: 'Which month is Sha\'ban?', a: 'Sha\'ban is the eighth month of the Islamic (Hijri) calendar, after Rajab and before Ramadan.' },
+      { q: 'When will Sha\'ban 2027 begin?', a: 'When the moon is sighted. Sha\'ban 1448 AH is expected to begin around 9-10 January 2027 — check the exact date with your mosque or local moon-sighting committee.' },
+      { q: 'What do people do in Sha\'ban?', a: 'Many keep voluntary fasts, make up missed fasts, read more Quran and get the home and heart ready for Ramadan.' },
+      { q: 'When is Shab-e-Barat?', a: 'On the night of 15 Sha\'ban — in 2027 around 22-24 January, depending on the moon. An Islamic date begins at sunset, so the night starts the evening before.' },
+    ],
+  },
+  'shab-e-barat': {
+    name: 'Shab-e-Barat Mubarak',
+    greet: 'Shab-e-Barat Mubarak',
+    intro: 'Shab-e-Barat is the night of 15 Sha\'ban, which many Muslims in India, Pakistan and Bangladesh spend in prayer, repentance and asking forgiveness. In 2027 it is expected around 22-24 January, depending on the moon.',
+    about: [
+      '"Shab" means night and "Barat" is usually understood as release or forgiveness. In Arabic it is called Laylat al-Nisf min Sha\'ban, the night of the middle of Sha\'ban. On this night many people offer voluntary prayers, recite the Quran, ask forgiveness for their sins and pray for relatives who have passed away.',
+      'In many homes it is a tradition to make and share halwa, visit the graveyard to recite Fatiha, and fast the next day (15 Sha\'ban). Scholars differ on special worship for this night — some see it as special, others advise worship as on any night. So ask a scholar you trust and respect other views.',
+      'Avoid noise, crackers and fireworks on this night — it is a night of calm and prayer. When sending a Shab-e-Barat message, asking forgiveness and asking to be remembered in duas is a lovely tradition.',
+    ],
+    faq: [
+      { q: 'When is Shab-e-Barat 2027?', a: 'On the night of 15 Sha\'ban. In 2027 it is expected around 22-24 January — the exact date depends on the moon, so check with your mosque.' },
+      { q: 'What do people do on Shab-e-Barat?', a: 'Many offer voluntary prayers, recite the Quran, repent and pray for those who have passed away; many homes make halwa and fast the next day. Practices differ between schools of thought.' },
+      { q: 'What does Shab-e-Barat mean?', a: '"Shab" means night and "Barat" means release or forgiveness — the night of forgiveness. In Arabic it is Laylat al-Nisf min Sha\'ban.' },
+      { q: 'What message should I send on Shab-e-Barat?', a: 'A short, sincere one — a dua, a request for forgiveness and to be remembered in prayers. For example: "If I have hurt you, please forgive me, and remember me in your duas. Shab-e-Barat Mubarak."' },
+    ],
+  },
   'jumma-mubarak': {
     name: 'Jumma Mubarak',
     greet: 'Jumma Mubarak',

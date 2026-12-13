@@ -833,6 +833,52 @@ const wishes = {
       { q: 'Rajab kab shuru hoga?', a: 'Chaand dikhne pe. 2026 mein ye lagbhag 10-11 December ko shuru hone ka andaaza hai — sahi tareekh apni masjid se poochho.' },
     ],
   },
+  'shaban-mubarak': {
+    name: 'Shaban Mubarak',
+    greet: 'Shaban ka mubarak mahina',
+    intro: 'Shaban Islami calendar ka aathvaan mahina hai, jo Rajab ke baad aur Ramzan se theek pehle aata hai. Shaban ka chaand dikhte hi log ek-doosre ko "Shaban Mubarak" kehte hain aur Ramzan ki taiyaari shuru kar dete hain. 2027 mein Shaban lagbhag 9-10 January se shuru hone ka andaaza hai.',
+    about: [
+      'Shaban ko Ramzan ki taiyaari ka mahina maana jaata hai. Hadeeson mein aata hai ki Paigambar ﷺ Ramzan ke alawa sabse zyada nafl roze Shaban mein rakhte the (Sahih Bukhari aur Sahih Muslim mein Hazrat Aisha ki riwaayat). Isliye bahut se log is mahine kuch roze rakhkar Ramzan ke liye khud ko taiyaar karte hain.',
+      'Is mahine ki 15vin raat ko bahut se Musalmaan, khaas taur pe Bharat, Pakistan aur Bangladesh mein, Shab-e-Barat ke roop mein manate hain — ibaadat, Quran ki tilaawat aur maafi ki dua ke saath. Alag-alag maslakon mein is raat ke baare mein raay alag hai, isliye har ek ke tareeke ka ehtaraam karo.',
+      'Ramzan se pehle ke ye din chhoote hue roze poore karne, ghar aur dil ki safaai karne, zaroorat-mandon ki madad ki planning karne aur roz ki ibaadat ki aadat daalne ke liye achhe hain. Shaban Mubarak ka message bhejte waqt dua karo ki Allah sabko Ramzan tak sehat ke saath pahunchaye.',
+    ],
+    wishes: [
+      'Shaban Mubarak! Allah hamein sehat aur imaan ke saath Ramzan tak pahunchaye. Aameen.',
+      'Shaban ka chaand mubarak ho! Ye mahina aapke ghar mein barkat aur sukoon laaye.',
+      'Ramzan kareeb hai — Allah hamein iski taiyaari ki taufeeq de. Shaban Mubarak!',
+      'Is mubarak mahine mein Allah aapki har nek dua qubool kare. Shaban Mubarak.',
+      'Shaban mein hamein bhi apni duaon mein yaad rakhiyega. Aapko aur ghar waalon ko Shaban Mubarak!',
+    ],
+    faq: [
+      { q: 'Shaban kaun sa mahina hai?', a: 'Shaban Islami (Hijri) calendar ka aathvaan mahina hai, jo Rajab ke baad aur Ramzan se pehle aata hai.' },
+      { q: 'Shaban 2027 kab shuru hoga?', a: 'Chaand dikhne pe. Andaaza hai ki Shaban 1448 Hijri lagbhag 9-10 January 2027 ko shuru hoga — sahi tareekh apni masjid ya ilaake ki Ruet-e-Hilal committee se poochho.' },
+      { q: 'Shaban mein kya karna chahiye?', a: 'Bahut se log nafl roze rakhte hain, chhoote roze poore karte hain, Quran padhne ki aadat badhaate hain aur Ramzan ke liye ghar aur dil dono taiyaar karte hain.' },
+      { q: 'Shab-e-Barat kab hai?', a: 'Shaban ki 15vin raat ko, yaani 2027 mein lagbhag 22-24 January ke beech, chaand ke hisaab se. Islami tareekh Maghrib se badalti hai, isliye raat ek shaam pehle shuru hoti hai.' },
+    ],
+  },
+  'shab-e-barat': {
+    name: 'Shab-e-Barat Mubarak',
+    greet: 'Shab-e-Barat ki mubarakbaad',
+    intro: 'Shab-e-Barat Shaban mahine ki 15vin raat hai, jise Bharat, Pakistan aur Bangladesh mein bahut se Musalmaan ibaadat, tauba aur maafi ki dua ki raat ke roop mein manate hain. 2027 mein ye raat lagbhag 22-24 January ke beech padne ka andaaza hai, chaand ke hisaab se.',
+    about: [
+      '"Shab" ka matlab raat hai aur "Barat" ko aam taur pe chhutkaara ya maafi ke matlab mein liya jaata hai. Arabi mein ise Laylatun-Nisf min Shaban (Shaban ke beech ki raat) kaha jaata hai. Is raat bahut se log nafl namaz padhte hain, Quran ki tilaawat karte hain, apne gunaahon ki maafi maangte hain aur apne guzar chuke rishtedaaron ke liye dua karte hain.',
+      'Kai gharon mein is din halwa banaane aur baantne, qabristan jaakar Fatiha padhne aur agle din (15 Shaban) roza rakhne ki parampara hai. Ulema ke beech is raat ki khaas ibaadaton ko lekar alag-alag raay hai — kuch ise khaas maante hain, kuch aam raaton jaisi ibaadat ki salaah dete hain. Isliye apne maslak ke aalim se poochho aur doosron ki raay ka ehtaraam karo.',
+      'Is raat shor-sharaaba, pataakhe ya aatishbaazi se bacho — ye sukoon aur dua ki raat hai. Shab-e-Barat ka message bhejte waqt maafi maangna aur dua mein yaad rakhne ki guzaarish karna ek pyaari parampara hai.',
+    ],
+    wishes: [
+      'Shab-e-Barat Mubarak! Allah hamare gunaah maaf kare aur hamein nek raaste pe chalaaye. Aameen.',
+      'Is mubarak raat mein Allah aapki har dua qubool kare. Shab-e-Barat Mubarak.',
+      'Agar mujhse koi galti hui ho to maaf kar dijiye, aur duaon mein yaad rakhiyega. Shab-e-Barat Mubarak.',
+      'Allah hamare marhoom rishtedaaron ki magfirat kare aur ham sabko Ramzan tak pahunchaye.',
+      'Maafi, rehmat aur sukoon ki ye raat aapke ghar mein barkat laaye. Shab-e-Barat Mubarak!',
+    ],
+    faq: [
+      { q: 'Shab-e-Barat kab hai?', a: 'Shaban ki 15vin raat ko. 2027 mein ye lagbhag 22-24 January ke beech padne ka andaaza hai — sahi tareekh chaand dikhne pe tay hoti hai, apni masjid se poochho.' },
+      { q: 'Shab-e-Barat mein kya karte hain?', a: 'Bahut se log nafl namaz, Quran ki tilaawat, tauba aur marhoomon ke liye dua karte hain; kai gharon mein halwa banta hai aur agle din roza rakha jaata hai. Tareeke maslak ke hisaab se alag hain.' },
+      { q: 'Shab-e-Barat ka matlab kya hai?', a: '"Shab" yaani raat aur "Barat" yaani chhutkaara ya maafi — maafi ki raat. Arabi mein ise Laylatun-Nisf min Shaban kehte hain.' },
+      { q: 'Shab-e-Barat par kya message bhejein?', a: 'Chhota aur sachcha message — dua, maafi aur yaad rakhne ki guzaarish. Jaise: "Koi galti hui ho to maaf karein, duaon mein yaad rakhein. Shab-e-Barat Mubarak."' },
+    ],
+  },
   'jumma-mubarak': {
     name: 'Jumma Mubarak',
     greet: 'Jumma Mubarak',

@@ -105,7 +105,7 @@ export const ARELS = [
     ),
   },
   {
-    slug: 'mummy-papa', emoji: '👨‍👩‍👧', group: 'parents',
+    slug: 'mummy-papa', emoji: '👪', group: 'parents',
     name: L4('मम्मी-पापा', 'Parents', 'Mummy-Papa', 'বাবা-মা'),
     title: L4('मम्मी-पापा की शादी की सालगिरह की शुभकामनाएँ — 25+ हिंदी और English विश | NextGrade', 'Anniversary Wishes for Parents in Hindi and English — 25+ Messages for Mummy-Papa | NextGrade', 'Mummy-Papa ke liye Anniversary Wishes — 25+ Hindi aur English Messages | NextGrade', 'বাবা-মায়ের বিবাহবার্ষিকীর শুভেচ্ছা — হিন্দি আর English-এ ২৫+ বার্তা | NextGrade'),
     desc: L4('मम्मी-पापा की शादी की सालगिरह पर भेजने के लिए 25+ दिल छू लेने वाली शुभकामनाएँ, हर एक हिंदी और English में — साथ में स्टेटस, शायरी और मनाने के आसान तरीके।', '25+ heart-touching anniversary wishes for your parents, each in Hindi and English — plus status lines, shayari and easy ways to celebrate their day.', 'Mummy-papa ki anniversary par bhejne ke liye 25+ dil chhoo lene wali wishes, har ek Hindi aur English mein — saath mein status, shayari aur manane ke aasaan tareeke.', 'বাবা-মায়ের বিবাহবার্ষিকীতে পাঠানোর জন্য ২৫+ মন ছুঁয়ে যাওয়া শুভেচ্ছা, প্রতিটি হিন্দি আর English-এ — সঙ্গে স্ট্যাটাস, শায়েরি আর দিনটা পালনের সহজ উপায়।'),
