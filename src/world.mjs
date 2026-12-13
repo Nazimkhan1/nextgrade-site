@@ -1,4 +1,5 @@
 import { hubExtraHtml } from './hub-extra.mjs';
+import { COMPARE_LINK } from './currency-compare.mjs';
 /**
  * World time + currency to rupee (plan R3, 26 Nov 2026 — families with someone in the Gulf / abroad):
  * /time/<place>/ live clocks (Intl time zones, DST handled), /currency/<code>-to-inr/ with daily rates.
@@ -157,7 +158,7 @@ ${(() => { const Q = TZQ[code], u = dst ? `${utcTxt(jan)} / ${utcTxt(jul)}` : ut
     path: cHub, title: X.cHubTitle, description: X.cHubDesc, jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.cNav, cHub]])],
     body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › ${esc(X.cNav)}</p><h1>${esc(X.cHubH1)}</h1>
 <table class="wt-t">${CURRENCIES.map(([c, fl, n]) => `<tr><td>${fl} <a href="${cLink(c)}">${esc(n[code])} (${c})</a></td><td><b>₹${fmtR(fx.rates[c])}</b></td></tr>`).join('')}</table>
-<p class="note">${esc(X.rateNote(dateTxt))} <a href="https://www.exchangerate-api.com" rel="noopener">${X.attr}</a></p><div class="ad" aria-hidden="true"></div>${hubExtraHtml('currency', code, esc)}<p><a class="btn btn-ghost" href="${P(L, tHub)}">${esc(X.tNav)} →</a></p></div>`,
+<p class="note">${esc(X.rateNote(dateTxt))} <a href="https://www.exchangerate-api.com" rel="noopener">${X.attr}</a></p><p><a class="btn btn-primary" href="${P(L, '/currency/compare/')}">${esc(COMPARE_LINK[code])}</a></p><div class="ad" aria-hidden="true"></div>${hubExtraHtml('currency', code, esc)}<p><a class="btn btn-ghost" href="${P(L, tHub)}">${esc(X.tNav)} →</a></p></div>`,
   }));
   for (const [c, fl, n] of CURRENCIES) {
     const N = n[code], r = fx.rates[c], v = fmtR(r), path = `${cHub}${c.toLowerCase()}-to-inr/`;
@@ -175,7 +176,7 @@ ${(() => { const Q = TZQ[code], u = dst ? `${utcTxt(jan)} / ${utcTxt(jul)}` : ut
 <h2>${esc(X.cTableH(c))}</h2><table class="wt-t">${amts.map((m) => `<tr><td>${new Intl.NumberFormat('en-IN').format(m)} ${c}</td><td><b>₹${fmtR(m * r)}</b></td></tr>`).join('')}</table>
 <div class="ad" aria-hidden="true"></div>
 <h2>${esc(X.revH(c))}</h2><table class="wt-t">${rev.map((m) => `<tr><td>₹${new Intl.NumberFormat('en-IN').format(m)}</td><td><b>${fmtR(m / r)} ${c}</b></td></tr>`).join('')}</table>
-<h2>${esc(X.sendH)}</h2><ul>${X.send.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+<h2>${esc(X.sendH)}</h2><ul>${X.send.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p><a class="btn btn-ghost" href="${P(L, `/currency/compare/?from=${c === 'EUR' ? 'DE' : c.slice(0, 2)}&amp;to=IN&amp;amt=1`)}">${esc(COMPARE_LINK[code])}</a></p>
 <h2>${esc(X.others)}</h2><p class="chips">${place ? `<a class="tag" href="${tLink(place[0])}">${esc(X.timeL)}</a> ` : ''}${CURRENCIES.filter((x) => x[0] !== c).map(([c2, f2]) => `<a class="tag" href="${cLink(c2)}">${f2} ${c2}</a>`).join(' ')}</p></div>`,
     }));
   }

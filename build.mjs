@@ -99,6 +99,7 @@ import { buildNumberWords, browserScript as nwScript, NW_NAV } from './src/numwo
 import { buildDesiNaap, DN_NAV } from './src/desi-naap.mjs';
 import { buildRto, RTO_NAV } from './src/rto.mjs';
 import { buildWorld, loadRates, WORLD_NAV } from './src/world.mjs';
+import { buildCurrencyCompare, loadAllRates } from './src/currency-compare.mjs';
 import { midnightWidget } from './src/call-india.mjs';
 import { buildSunCompare, SC_NAV } from './src/sun-compare.mjs';
 import { buildConstruction, CC_NAV } from './src/construction.mjs';
@@ -106,6 +107,7 @@ import { buildSolar, SOLAR_NAV, INV_NAV } from './src/solar.mjs';
 import { buildBanglaTarikh, BT_NAV } from './src/bangla-tarikh.mjs';
 import { llmsSections, llmsFull } from './src/llms-extra.mjs';
 const FX = await loadRates(); // daily currency rates (cached in src/fx-cache.json)
+const FX_ALL = await loadAllRates(); // all currencies vs USD for /currency/compare/ (cached in src/fx-all-cache.json)
 import { CAL_YEAR, MONTH_SLUGS as SLUG_M, NATIONAL, HOLIDAY_SLUGS, WDS, CT, hijriStarts } from './src/calendar.mjs';
 import { MONTH_MORE, MONTH_MORE_H } from './src/calendar-more.mjs';
 import { KIDS_EXTRA, KIDS_EXTRA_H } from './src/kids-extra.mjs';
@@ -935,6 +937,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
   buildNavratri(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildVyakaran(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildWorld(L, { page, write, P, esc, T, breadcrumbLd, fx: FX, indiaLive: TIME_INDIA_LIVE });
+  buildCurrencyCompare(L, { page, write, P, esc, T, breadcrumbLd, faqLd, fxAll: FX_ALL }); // 13 Dec 2026: any two countries
   buildSunCompare(L, { page, write, P, esc, T, breadcrumbLd });
   buildConstruction(L, { page, write, P, esc, T, breadcrumbLd });
   buildSolar(L, { page, write, P, esc, T, breadcrumbLd });
