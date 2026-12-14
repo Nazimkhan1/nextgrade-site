@@ -4,6 +4,7 @@
  */
 import { RTO } from './rto-data.mjs';
 import { CITIES } from './weather-cities.mjs';
+import { RTO_HI } from './rto-hi-names.mjs';
 import { stateName } from './weather.mjs';
 
 const slug = (c) => c.toLowerCase();
@@ -14,6 +15,11 @@ const cityFor = (r) => { const t = `${r[3]} ${r[4]}`.toLowerCase(); return CITIE
 
 // "UP-65" → "UP 65" (how people type it; GSC 3 Dec: "up 65 district name", "mh 61 which city", "... kahan ka number hai")
 const sp = (c) => c.replace('-', ' ');
+// Hindi pages, Hindi-belt states (GSC 14 Dec: Hindi RTO pages 265k impressions at pos 7–10, 0.09% CTR; people type
+// "यूपी 16 कहां का है"): title/h1/answer use the searcher's words and the place in Devanagari (src/rto-hi-names.mjs)
+const DEV = { UP: 'यूपी', RJ: 'आरजे', MP: 'एमपी', BR: 'बीआर', UK: 'यूके', JH: 'जेएच', CG: 'सीजी', DL: 'डीएल', HR: 'एचआर', HP: 'एचपी' };
+const devCode = (c) => { const [a, b] = c.split('-'); return DEV[a] ? `${DEV[a]} ${b}` : ''; };
+const hiPlace = (c) => { const h = RTO_HI[c]; return h ? (h[1] && !h[0].includes(h[1]) ? `${h[0]} (${h[1]})` : h[0]) : ''; };
 const clip = (t) => (t.length <= 158 ? t : `${t.slice(0, 155).replace(/[\s,;:।.]+[^\s]*$/, '')}…`);
 const TX = {
   hi: { nav: 'RTO कोड', faqH: 'अक्सर पूछे जाने वाले सवाल', faqMore: (c, office, area, sn, n, same) => [
@@ -77,14 +83,15 @@ export function buildRto(L, { page, write, P, esc, T, breadcrumbLd, LANGS }) {
     const sn = stName(r), path = `${hub}${slug(c)}/`, list = byState[sc], k = list.indexOf(r);
     const near = list.slice(Math.max(0, k - 6), k + 7).filter((x) => x !== r), city = cityFor(r);
     const same = list.filter((x) => x !== r && (x[3] === office0 || (area0 && x[4] === area0))).map((x) => x[0]);
-    const faq = [[X.h1(c).replace(/^\S+\s/, ''), X.ans(c, office, sn, d)], ...X.faqMore(c, office, area, sn, list.length, same)];
+    const dc = devCode(c), hp = hiPlace(c), hiOk = code === 'hi' && dc && hp;
+    const faq = [hiOk ? [`${dc} कहां का नंबर है?`, `${c} (${dc}) ${hp} का नंबर है — ${sn}। RTO ऑफ़िस: ${office}${d ? ` (${d})` : ''}।`] : [X.h1(c).replace(/^\S+\s/, ''), X.ans(c, office, sn, d)], ...X.faqMore(c, office, area, sn, list.length, same)];
     write(L, path, page(L, {
-      path, langs, title: ((o) => (d && X.title(c, `${o} (${d})`, sn).length <= 70) || (d && X.title(c, o, sn).length > 70) ? X.title(c, `${o} (${d})`, sn) : X.title(c, o, sn))(office.replace(/\s*\(.*?\)\s*/g, ' ').trim()), description: X.desc(c, office, sn, area, same),
+      path, langs, title: hiOk ? `${dc} कहां का है? ${c} = ${hp}, ${sn} RTO | NextGrade` : ((o) => (d && X.title(c, `${o} (${d})`, sn).length <= 70) || (d && X.title(c, o, sn).length > 70) ? X.title(c, `${o} (${d})`, sn) : X.title(c, o, sn))(office.replace(/\s*\(.*?\)\s*/g, ' ').trim()), description: hiOk ? clip(`${dc} कहां का नंबर है? ${c} (${sp(c)}) = ${hp} RTO, ${sn} — ऑफ़िस: ${office}.${same.length ? ` इसी ऑफ़िस के दूसरे कोड: ${same.join(', ')}।` : ''} गाड़ी की जानकारी कैसे निकालें।`) : X.desc(c, office, sn, area, same),
       jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.nav, hub], [sn, `${hub}${sc.toLowerCase()}/`], [c, path]]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
       body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, hub)}">${esc(X.nav)}</a> › <a href="${P(L, `${hub}${sc.toLowerCase()}/`)}">${esc(sn)}</a> › ${esc(c)}</p>
-<h1>${esc(X.h1(c))}</h1><p class="rt-ans">${esc(X.ans(c, office, sn, d))}</p>
+<h1>${esc(hiOk ? `🚗 ${dc} (${c}) कहां का नंबर है?` : X.h1(c))}</h1><p class="rt-ans">${esc(hiOk ? `${dc} कहां का है? ${c} = ${hp}, ${sn}। RTO ऑफ़िस: ${office}${d ? ` (${d})` : ''}।` : X.ans(c, office, sn, d))}</p>
 <table class="rt-t"><tr><td>${esc(X.officeL)}</td><td>${esc(office)}</td></tr>${area ? `<tr><td>${esc(X.areaL)}</td><td>${esc(area)}</td></tr>` : ''}<tr><td>${esc(X.stateL)}</td><td>${esc(sn)} (${esc(sc)})</td></tr>${note ? `<tr><td>${esc(X.noteL)}</td><td>${esc(note)}</td></tr>` : ''}${same.length ? `<tr><td>${esc(code === 'hi' ? 'इसी ऑफ़िस के दूसरे कोड' : 'Other codes, same office')}</td><td>${same.map((x) => `<a href="${P(L, `${hub}${slug(x)}/`)}">${esc(x)}</a>`).join(', ')}</td></tr>` : ''}<tr><td>${esc(code === 'hi' ? 'नंबर ऐसे दिखता है' : 'Number looks like')}</td><td>${esc(sp(c))} AB 1234</td></tr></table>
-<p class="note">${esc(code === 'hi' ? 'ऐसे भी खोजा जाता है' : 'Also searched as')}: ${esc(c.replace('-', ''))} · ${esc(sp(c))} · ${esc(c)} · ${esc(sp(c))} ${esc(code === 'hi' ? 'kahan ka number hai' : 'district name')}</p>
+<p class="note">${esc(code === 'hi' ? 'ऐसे भी खोजा जाता है' : 'Also searched as')}: ${esc(c.replace('-', ''))} · ${esc(sp(c))} · ${esc(c)} · ${esc(sp(c))} ${esc(code === 'hi' ? 'kahan ka number hai' : 'district name')}${hiOk ? ` · ${esc(dc)} कहां का है · ${esc(dc)} किस ज़िले का नंबर है` : ''}</p>
 ${city ? `<p><a class="tag" href="${P(L, `/mausam/${city.slug}/`)}">${esc(X.weatherL(code === 'hi' ? city.hi : city.en))}</a></p>` : ''}
 <div class="ad" aria-hidden="true"></div>
 <h2>${esc(X.plateH)}</h2><ul>${X.plate(c).map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p>${esc(X.vahan)}</p>
