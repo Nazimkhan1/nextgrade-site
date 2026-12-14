@@ -81,6 +81,9 @@ const TX = {
     more: 'আরও দেখুন', links: [['/nibandh/vasant-panchami/', '🌼 সরস্বতী পুজো রচনা'], ['/wishes/anniversary/', '💑 বিবাহবার্ষিকীর শুভেচ্ছা'], ['/wishes/birthday/', '🎂 জন্মদিনের শুভেচ্ছা'], ['/wish-card/', '💌 নাম দিয়ে কার্ড বানান']] },
 };
 
+// each day's own wishes page (14 Dec 2026, plan my-plans/traffic/PLAN-15-PAGES-2026-12-14.md, src/wishes-valentine.mjs); no Kiss Day page
+const VSLUG = { 7: 'rose-day', 8: 'propose-day', 9: 'chocolate-day', 10: 'teddy-day', 11: 'promise-day', 12: 'hug-day', 14: 'happy-valentines-day' };
+const MORE_W = { hi: (n) => `${n} की 30+ शुभकामनाएँ →`, en: (n) => `30+ ${n} wishes →`, hinglish: (n) => `${n} ki 30+ wishes →`, bn: (n) => `${n}-র ৩০+ শুভেচ্ছা →` };
 export function buildValentine(L, { page, write, P, esc, T, breadcrumbLd, LANGS }) {
   const code = L.code, X = TX[code]; if (!X) return;
   const path = '/valentine-week/', langs = LANGS.filter((l) => TX[l.code]);
@@ -90,7 +93,7 @@ export function buildValentine(L, { page, write, P, esc, T, breadcrumbLd, LANGS 
   const table = `<div class="table-wrap"><table class="vw-t months"><tr>${X.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>${DAYS.map(([d, e, n]) => `<tr><td><a href="#d${d}">${num(d)} ${esc(MON[code])}</a></td><td>${esc(WD[code][wdOf(d)])}</td><td>${e} <b>${esc(n[code])}</b></td></tr>`).join('')}</table></div>`;
   const days = DAYS.map(([d, e, n, mean, gift, ws]) => `<section class="vw-day" id="d${d}"><h2>${e} ${esc(n[code])} <span class="when">· ${num(d)} ${esc(MON[code])} ${num(YEAR)}, ${esc(WD[code][wdOf(d)])}</span></h2>
 <p><b>${esc(X.mean)}:</b> ${esc(mean[code])}</p><p><b>🎁 ${esc(X.gift)}:</b> ${esc(gift[code])}</p>
-<ul>${ws.map((w) => { const [a, b] = w[code]; return `<li><span>${esc(a)}<br><i>${esc(b)}</i></span><button class="copy" type="button" data-copy="${esc(a)}" data-done="${esc(X.copied)}">${esc(X.copy)}</button></li>`; }).join('')}</ul></section>`).join('\n');
+<ul>${ws.map((w) => { const [a, b] = w[code]; return `<li><span>${esc(a)}<br><i>${esc(b)}</i></span><button class="copy" type="button" data-copy="${esc(a)}" data-done="${esc(X.copied)}">${esc(X.copy)}</button></li>`; }).join('')}</ul>${VSLUG[d] ? `<p class="no-print"><a class="btn btn-ghost" href="${P(L, `/wishes/${VSLUG[d]}/`)}">${e} ${esc(MORE_W[code](n[code]))}</a></p>` : ''}</section>`).join('\n');
   write(L, path, page(L, {
     path, title: X.t, description: X.d, langs,
     jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [T.nav.wishes, '/wishes/'], [X.nav, path]]), faqLd],

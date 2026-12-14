@@ -4,9 +4,13 @@
  * `greetHi` / `greetEn` finish the sentence "<name> ki taraf se aapko …".
  */
 import { WISHES_JAN } from './wishes-jan.mjs';
+import { WISHES_VAL } from './wishes-valentine.mjs';
+import { WISHES_JAN2 } from './wishes-jan2.mjs';
 
 const wishes = [
   ...WISHES_JAN,
+  ...WISHES_VAL, // 14 Dec 2026, my-plans/traffic/PLAN-15-PAGES-2026-12-14.md
+  ...WISHES_JAN2, // 14 Dec 2026, my-plans/traffic/PLAN-15-PAGES-2026-12-14.md
   // 5 Dec 2026: Christmas wishes (GSC 2 Dec: /festivals/christmas/ 906 impr pos 8.3, 0 clicks). Seasonal: move down after New Year.
   // card: uses the Christmas festival card in the Wish Card Maker, so the maker has no second Christmas choice.
   {

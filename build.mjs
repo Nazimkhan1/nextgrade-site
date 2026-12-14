@@ -91,10 +91,16 @@ import { buildAaj, AAJ_NAV } from './src/aaj.mjs';
 import { GROUPS as BDAY, UI as BDAY_UI } from './src/birthday-pairs.mjs';
 import { RELS as BDAY_RELS1 } from './src/birthday-relations.mjs';
 import { RELS2 as BDAY_RELS2 } from './src/birthday-relations2.mjs';
-const BDAY_RELS = [...BDAY_RELS1, ...BDAY_RELS2]; // part 2 (13 Dec 2026): bhabhi, jiju, dada-dadi, nana-nani, teacher
+import { RELS3 as BDAY_RELS3 } from './src/birthday-relations3.mjs';
+const BDAY_RELS = [...BDAY_RELS1, ...BDAY_RELS2, ...BDAY_RELS3]; // part 2 (13 Dec 2026): bhabhi, jiju, dada-dadi, nana-nani, teacher; part 3 (14 Dec): boss, saas-sasur, baby
 import { ARELS as ANNIV_RELS } from './src/anniversary-relations.mjs';
 import { PAIRS, PAIR_UI, pairCount, WISH_TITLES } from './src/wish-pairs.mjs';
-import { DESC_JAN, WISH_LINKS_JAN } from './src/wishes-jan.mjs';
+import { DESC_JAN as DESC_J1, WISH_LINKS_JAN as LINKS_J1 } from './src/wishes-jan.mjs';
+const DESC_JAN = { ...DESC_J1 }, WISH_LINKS_JAN = { ...LINKS_J1 }; // + later wish modules (14 Dec)
+import { DESC_JAN2, WISH_LINKS_JAN2 } from './src/wishes-jan2.mjs';
+Object.assign(DESC_JAN, DESC_JAN2); Object.assign(WISH_LINKS_JAN, WISH_LINKS_JAN2);
+import { DESC_VAL, WISH_LINKS_VAL } from './src/wishes-valentine.mjs';
+Object.assign(DESC_JAN, DESC_VAL); Object.assign(WISH_LINKS_JAN, WISH_LINKS_VAL);
 import { buildNumberWords, browserScript as nwScript, NW_NAV } from './src/numwords.mjs';
 import { buildDesiNaap, DN_NAV } from './src/desi-naap.mjs';
 import { buildRto, RTO_NAV } from './src/rto.mjs';
@@ -995,7 +1001,7 @@ ${seo && seo.links ? `<h2>${esc(seo.links.h)}</h2>\n<p class="chips">${seo.links
 <ul class="wish-list">${wishItems(L, x.wishes)}</ul>
 <h2>${esc(F.wishes2H(x.name))}</h2>
 <ul class="wish-list">${wishItems(L, x.wishes2)}</ul>
-${(() => { const w = wishes.find((o) => o.card === f.slug && WISH_TITLES[o.slug]); return w ? `<div class="btns"><a class="btn btn-primary" href="${P(L, `/wishes/${w.slug}/`)}">${w.emoji} ${esc(WISH_TITLES[w.slug][L.code].split(' — ')[0])} →</a></div>` : ''; })()}
+${(() => { const w = wishes.find((o) => (o.card === f.slug || o.slug === `happy-${f.slug}`) && WISH_TITLES[o.slug]); return w ? `<div class="btns"><a class="btn btn-primary" href="${P(L, `/wishes/${w.slug}/`)}">${w.emoji} ${esc(WISH_TITLES[w.slug][L.code].split(' — ')[0])} →</a></div>` : ''; })()}
 ${pairsBlock(L, f.slug, x.name)}
 ${shareBox(L, path, F.shareTitle(x.name), x.wishes[0])}
 <div class="cta"><p>${esc(F.cta(x.name))}</p><a class="btn btn-primary" href="${P(L, `/wish-card/?f=${f.slug}`)}">${esc(T.home.btnCard)}</a></div>
@@ -1206,7 +1212,7 @@ ${faqBlock(faq)}
 <div class="table-wrap"><table class="months"><tbody>${islamic.upcoming.map((u) => `<tr><td>${esc(u[L.code])}</td><td><b>${esc(u.date[L.code])}</b></td></tr>`).join('')}</tbody></table></div>
 <p class="note">${esc(I.upcomingNote)}</p>
 <h2>${esc(I.linksH)}</h2>
-<div class="btns"><a class="btn btn-primary" href="/celebrate/jumma-mubarak/?lang=${L.code}">🕌 ${esc(I.jumma)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/rajab-mubarak/')}">🌙 ${esc(I.rajab)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/shaban-mubarak/')}">🌙 ${esc(I.shaban)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/shab-e-barat/')}">🕯️ ${esc(I.barat)}</a><a class="btn btn-ghost" href="${P(L, '/festivals/eid-ul-fitr/')}">${esc(I.eid)}</a></div>
+<div class="btns"><a class="btn btn-primary" href="/celebrate/jumma-mubarak/?lang=${L.code}">🕌 ${esc(I.jumma)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/rajab-mubarak/')}">🌙 ${esc(I.rajab)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/shaban-mubarak/')}">🌙 ${esc(I.shaban)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/shab-e-barat/')}">🕯️ ${esc(I.barat)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/shab-e-meraj/')}">✨ ${esc(I.meraj)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/ramzan-mubarak/')}">🌙 ${esc(I.ramzan)}</a><a class="btn btn-ghost" href="${P(L, '/festivals/eid-ul-fitr/')}">${esc(I.eid)}</a></div>
 ${hubLinks(L, 'islamic', ['hi', 'en', 'bn'])}
 </article>`,
     }),
@@ -2247,6 +2253,7 @@ const lastmodBase = (url) => {
   if (/^\/naam\/(boy|girl)\/[a-z]\/$/.test(path)) return '2026-11-28'; // more names + per-letter block (src/naam-more.mjs)
   if (['/speech/', '/wish-card/', '/nuskhe/'].includes(path) || /^\/naam\/(boy|girl)\//.test(path)) return '2026-11-26';
   { const kd = path.match(/^\/kids\/([^/]+)\/$/); if (kd && KIDS_EXTRA[kd[1]]) return '2026-11-26'; }
+  if (/^\/wishes\/(shab-e-meraj|happy-guru-gobind-singh-jayanti|happy-vasant-panchami|happy-maha-shivratri|ramzan-mubarak|rose-day|propose-day|chocolate-day|teddy-day|promise-day|hug-day|happy-valentines-day|birthday\/(boss|saas-sasur|baby))\/$/.test(path) || path === '/valentine-week/' || path === '/islamic-calendar/') return '2026-12-14'; // 15 new pages (my-plans/traffic/PLAN-15-PAGES-2026-12-14.md) + pages that now link to them
   if (path === '/wishes/happy-republic-day/' || path === '/wishes/happy-pongal/') return '2026-12-13'; // new pages, 60+ / 50+ wishes
   if (path === '/wishes/merry-christmas/') return '2026-12-05'; // new page, 60+ wishes
   if (path === '/wishes/happy-new-year/') return '2026-12-04'; // new page, 100+ wishes

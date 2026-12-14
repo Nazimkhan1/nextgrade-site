@@ -107,7 +107,7 @@ const text = {
     todayLabel: 'आज', approx: 'यह तारीख़ उम्म-उल-क़ुरा कैलेंडर से निकाली गई है। चाँद दिखने के हिसाब से भारत में तारीख़ अक्सर एक दिन बाद होती है — सही तारीख़ अपनी मस्जिद या स्थानीय कमेटी से ज़रूर पूछें।',
     thisMonth: 'इस महीने का मतलब', monthsH: '12 इस्लामी महीने और उनके मतलब', cols: ['#', 'महीना', 'अरबी', 'मतलब', 'ख़ास दिन'],
     factsH: 'इस्लामी कैलेंडर की कुछ पुरानी और दिलचस्प बातें', upcomingH: 'आने वाली इस्लामी तारीख़ें (लगभग)', upcomingNote: 'सभी तारीख़ें अंदाज़न हैं और चाँद दिखने पर 1-2 दिन आगे-पीछे हो सकती हैं।',
-    linksH: 'शुभकामनाएँ भेजें', jumma: 'जुम्मा मुबारक की शुभकामनाएँ', rajab: 'रजब मुबारक की शुभकामनाएँ', shaban: 'शाबान मुबारक की शुभकामनाएँ', barat: 'शब-ए-बरात मुबारक', eid: 'ईद-उल-फ़ित्र की जानकारी',
+    linksH: 'शुभकामनाएँ भेजें', jumma: 'जुम्मा मुबारक की शुभकामनाएँ', rajab: 'रजब मुबारक की शुभकामनाएँ', shaban: 'शाबान मुबारक की शुभकामनाएँ', barat: 'शब-ए-बरात मुबारक', meraj: 'शब-ए-मेराज मुबारक', ramzan: 'रमज़ान मुबारक की शुभकामनाएँ', eid: 'ईद-उल-फ़ित्र की जानकारी',
     ah: 'हिजरी',
   },
   en: {
@@ -117,7 +117,7 @@ const text = {
     todayLabel: 'Today', approx: 'This date is worked out with the Umm al-Qura calendar. With local moon sighting, the date in India is often one day behind — always check with your mosque or local committee.',
     thisMonth: 'What this month\'s name means', monthsH: 'The 12 Islamic months and their meanings', cols: ['#', 'Month', 'Arabic', 'Meaning', 'Special days'],
     factsH: 'Old and interesting facts about the Islamic calendar', upcomingH: 'Upcoming Islamic dates (approximate)', upcomingNote: 'All dates are approximate and can move by 1-2 days depending on the moon sighting.',
-    linksH: 'Send wishes', jumma: 'Jumma Mubarak wishes', rajab: 'Rajab Mubarak wishes', shaban: 'Shaban Mubarak wishes', barat: 'Shab-e-Barat Mubarak', eid: 'About Eid ul-Fitr',
+    linksH: 'Send wishes', jumma: 'Jumma Mubarak wishes', rajab: 'Rajab Mubarak wishes', shaban: 'Shaban Mubarak wishes', barat: 'Shab-e-Barat Mubarak', meraj: 'Shab-e-Meraj Mubarak', ramzan: 'Ramzan Mubarak wishes', eid: 'About Eid ul-Fitr',
     ah: 'AH',
   },
   hinglish: {
@@ -127,7 +127,7 @@ const text = {
     todayLabel: 'Aaj', approx: 'Ye tareekh Umm-ul-Qura calendar se nikaali gayi hai. Chaand dikhne ke hisaab se Bharat mein tareekh aksar ek din baad hoti hai — sahi tareekh apni masjid ya local committee se zaroor poochhein.',
     thisMonth: 'Is mahine ka matlab', monthsH: '12 Islami mahine aur unke matlab', cols: ['#', 'Mahina', 'Arabic', 'Matlab', 'Khaas din'],
     factsH: 'Islami calendar ki kuch purani aur dilchasp baatein', upcomingH: 'Aane wali Islami tareekhein (lagbhag)', upcomingNote: 'Saari tareekhein andaazan hain aur chaand dikhne pe 1-2 din aage-peeche ho sakti hain.',
-    linksH: 'Wishes bhejo', jumma: 'Jumma Mubarak wishes', rajab: 'Rajab Mubarak wishes', shaban: 'Shaban Mubarak wishes', barat: 'Shab-e-Barat Mubarak', eid: 'Eid ul-Fitr ki jaankari',
+    linksH: 'Wishes bhejo', jumma: 'Jumma Mubarak wishes', rajab: 'Rajab Mubarak wishes', shaban: 'Shaban Mubarak wishes', barat: 'Shab-e-Barat Mubarak', meraj: 'Shab-e-Meraj Mubarak', ramzan: 'Ramzan Mubarak wishes', eid: 'Eid ul-Fitr ki jaankari',
     ah: 'Hijri',
   },
   bn: {
@@ -137,7 +137,7 @@ const text = {
     todayLabel: 'আজ', approx: 'এই তারিখ উম্মুল কুরা ক্যালেন্ডার থেকে বের করা। স্থানীয় চাঁদ দেখার হিসাবে ভারতে তারিখ প্রায়ই এক দিন পিছিয়ে থাকে — সঠিক তারিখ নিজের মসজিদ বা স্থানীয় কমিটি থেকে জেনে নিও।',
     thisMonth: 'এই মাসের নামের অর্থ', monthsH: '১২টি ইসলামি মাস আর তাদের অর্থ', cols: ['#', 'মাস', 'আরবি', 'অর্থ', 'বিশেষ দিন'],
     factsH: 'ইসলামি ক্যালেন্ডারের কিছু পুরনো আর মজার তথ্য', upcomingH: 'আসন্ন ইসলামি তারিখ (আনুমানিক)', upcomingNote: 'সব তারিখ আনুমানিক, চাঁদ দেখার ওপর ১-২ দিন আগে-পরে হতে পারে।',
-    linksH: 'শুভেচ্ছা পাঠাও', jumma: 'জুম্মা মুবারকের শুভেচ্ছা', rajab: 'রজব মুবারকের শুভেচ্ছা', shaban: 'শাবান মুবারকের শুভেচ্ছা', barat: 'শবে বরাত মুবারক', eid: 'ঈদ-উল-ফিতরের কথা',
+    linksH: 'শুভেচ্ছা পাঠাও', jumma: 'জুম্মা মুবারকের শুভেচ্ছা', rajab: 'রজব মুবারকের শুভেচ্ছা', shaban: 'শাবান মুবারকের শুভেচ্ছা', barat: 'শবে বরাত মুবারক', meraj: 'শবে মেরাজ মুবারক', ramzan: 'রমজান মুবারকের শুভেচ্ছা', eid: 'ঈদ-উল-ফিতরের কথা',
     ah: 'হিজরি',
   },
 };

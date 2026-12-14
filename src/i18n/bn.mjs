@@ -1,4 +1,6 @@
 import { WISHES_JAN_I18N } from '../wishes-jan.mjs';
+import { WISHES_VAL_I18N } from '../wishes-valentine.mjs';
+import { WISHES_JAN2_I18N } from '../wishes-jan2.mjs';
 /**
  * Bengali (বাংলা) content. Keys match the slugs in src/festivals.mjs and
  * src/wishes.mjs. The second wish list on each page is the English list from
@@ -1035,4 +1037,6 @@ const apps = {
 };
 
 Object.assign(wishes, WISHES_JAN_I18N.bn);
+Object.assign(wishes, WISHES_VAL_I18N.bn);
+Object.assign(wishes, WISHES_JAN2_I18N.bn);
 export { festivals, wishes, games, apps };

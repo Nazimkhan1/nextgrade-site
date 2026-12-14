@@ -6,6 +6,8 @@
 import { GROUPS as BIRTHDAY } from './birthday-pairs.mjs';
 import { PAIRS2 } from './wish-pairs2.mjs';
 import { PAIRS_JAN, TITLES_JAN } from './wishes-jan.mjs';
+import { PAIRS_VAL, TITLES_VAL } from './wishes-valentine.mjs';
+import { PAIRS_JAN2, TITLES_JAN2 } from './wishes-jan2.mjs';
 import { PAIRS_ISLAMIC, TITLES_ISLAMIC } from './wish-pairs-islamic.mjs';
 
 const H = (hi, en, hinglish, bn) => ({ hi, en, hinglish, bn });
@@ -412,7 +414,7 @@ export const PAIRS = {
     ]],
   ],
 };
-Object.assign(PAIRS, PAIRS2, PAIRS_JAN, PAIRS_ISLAMIC);
+Object.assign(PAIRS, PAIRS2, PAIRS_JAN, PAIRS_JAN2, PAIRS_VAL, PAIRS_ISLAMIC);
 const COUNT = (slug) => PAIRS[slug].reduce((n, g) => n + g[2].length, 0);
 export const PAIR_UI = {
   hi: (name, n) => [`${name} — हिंदी और English में (${n}+)`, 'हर शुभकामना हिंदी और English दोनों में — जो भाषा पसंद हो वही कॉपी करें:', 'दोनों कॉपी करें'],
@@ -424,6 +426,8 @@ export const pairCount = COUNT;
 // new titles for wish pages (birthday title stays in build.mjs)
 export const WISH_TITLES = {
   ...TITLES_JAN,
+  ...TITLES_VAL,
+  ...TITLES_JAN2,
   ...TITLES_ISLAMIC,
   'merry-christmas': { hi: 'मेरी क्रिसमस की शुभकामनाएँ 2026 — 60+ हिंदी और English में, शायरी और स्टेटस | NextGrade', en: 'Merry Christmas Wishes 2026 in Hindi and English — 60+ for Friends, Family, Boss | NextGrade', hinglish: 'Merry Christmas Wishes 2026 in Hindi English — 60+ Shayari, Status, Dost, Family ke liye | NextGrade', bn: 'মেরি ক্রিসমাস শুভেচ্ছা ২০২৬ — ৬০+ হিন্দি আর English-এ, শায়েরি আর স্ট্যাটাস | NextGrade' },
   'happy-new-year': { hi: 'हैप्पी न्यू ईयर 2027 की शुभकामनाएँ — 100+ हिंदी और English में, शायरी और स्टेटस | NextGrade', en: 'Happy New Year 2027 Wishes in Hindi and English — 100+ for Wife, Family, Friends, Boss | NextGrade', hinglish: 'Happy New Year 2027 Wishes in Hindi English — 100+ Shayari, Status, Wife, Dost, Boss ke liye | NextGrade', bn: 'হ্যাপি নিউ ইয়ার ২০২৭ শুভেচ্ছা — ১০০+ হিন্দি আর English-এ, শায়েরি ও স্ট্যাটাস | NextGrade' },
