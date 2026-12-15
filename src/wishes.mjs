@@ -23,14 +23,14 @@ const wishes = [
     greetEn: 'a very Merry Christmas',
     colors: ['#2b8a3e', '#c92a2a'],
     introHi:
-      'क्रिसमस 2026 शुक्रवार, 25 दिसंबर को है, और क्रिसमस ईव 24 दिसंबर (गुरुवार) की रात। यहाँ 60+ नई क्रिसमस शुभकामनाएँ हैं — दोस्तों, परिवार, पति-पत्नी, बच्चों, बॉस-ऑफ़िस, ग्राहकों और टीचर्स के लिए, साथ में आशीर्वाद वाले संदेश, मज़ेदार मैसेज, शायरी और छोटे स्टेटस। हर संदेश हिंदी और English दोनों में है।',
+      'क्रिसमस 2026 शुक्रवार, 25 दिसंबर को है, और क्रिसमस ईव 24 दिसंबर (गुरुवार) की रात। यहाँ 120+ नई क्रिसमस शुभकामनाएँ हैं — दोस्तों, परिवार, पति-पत्नी, बच्चों, बॉस-ऑफ़िस, ग्राहकों और टीचर्स के लिए, साथ में आशीर्वाद वाले संदेश, मज़ेदार मैसेज, शायरी और छोटे स्टेटस। हर संदेश हिंदी और English दोनों में है।',
     aboutHi: [
       'भारत में क्रिसमस सिर्फ़ ईसाई परिवारों का नहीं, सबका त्योहार बन गया है — स्कूलों में सांता आते हैं, बाज़ार सितारों और लाइटों से सजते हैं और घर-घर केक कटता है। इसलिए "मेरी क्रिसमस" का संदेश हर दोस्त, पड़ोसी और साथी को भेजा जा सकता है।',
       'ईसाई दोस्तों और परिवारों के लिए यह प्रभु यीशु के जन्म का पावन दिन है। उन्हें भेजने के लिए "आशीर्वाद वाली शुभकामनाएँ" वाला हिस्सा चुनें; बच्चों के लिए सांता वाले संदेश, और ऑफ़िस में छोटे, आदर वाले शब्द अच्छे रहते हैं।',
       'क्रिसमस से नए साल तक का हफ़्ता शुभकामनाओं का हफ़्ता है। चाहें तो एक ही संदेश में दोनों भेजें — नीचे "क्रिसमस + नया साल" वाले संदेश देखें। नाम वाला कार्ड या एनिमेटेड विश बनाने के लिए "अपना विश बनाएं" बटन दबाएँ।',
     ],
     aboutEn:
-      'Christmas 2026 is on Friday, 25 December, with Christmas Eve on the night of Thursday, 24 December. This page has 60+ original Christmas wishes in Hindi and English: for friends, family and parents, your partner, children (Santa messages), boss and colleagues, customers and teachers, plus messages with blessings, funny lines, shayari and short status lines.',
+      'Christmas 2026 is on Friday, 25 December, with Christmas Eve on the night of Thursday, 24 December. This page has 120+ original Christmas wishes in Hindi and English: for friends, family and parents, your partner, children (Santa messages), boss and colleagues, customers and teachers, plus messages with blessings, funny lines, shayari and short status lines.',
     wishesHi: [
       'मेरी क्रिसमस! यह त्योहार आपके घर प्यार, शांति और ढेर सारी ख़ुशियाँ लेकर आए।',
       'क्रिसमस की रोशनी आपके जीवन के हर कोने को जगमग कर दे। मेरी क्रिसमस!',

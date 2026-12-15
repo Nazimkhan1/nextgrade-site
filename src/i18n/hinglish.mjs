@@ -733,7 +733,7 @@ const wishes = {
   'merry-christmas': {
     name: 'Merry Christmas',
     greet: 'Christmas ki haardik shubhkamnayein',
-    intro: 'Christmas 2026 Shukravaar, 25 December ko hai, aur Christmas Eve 24 December (Guruvaar) ki raat. Yahan 60+ nayi Christmas wishes hain — doston, family, pati-patni, bachchon, boss-office, customers aur teachers ke liye, saath mein aashirwaad wale messages, funny messages, shayari aur chhote status. Har message Hindi aur English dono mein hai.',
+    intro: 'Christmas 2026 Shukravaar, 25 December ko hai, aur Christmas Eve 24 December (Guruvaar) ki raat. Yahan 120+ nayi Christmas wishes hain — doston, family, pati-patni, bachchon, boss-office, customers aur teachers ke liye, saath mein aashirwaad wale messages, funny messages, shayari aur chhote status. Har message Hindi aur English dono mein hai.',
     about: [
       'India mein Christmas ab sabka tyohaar hai — schools mein Santa aate hain, bazaar sitaron aur lights se sajte hain aur ghar-ghar cake katta hai. Isliye "Merry Christmas" ka message har dost, padosi aur colleague ko bheja ja sakta hai.',
       'Christian doston aur parivaaron ke liye yeh Prabhu Yeshu ke janm ka paavan din hai. Unke liye "Aashirwaad wali wishes" chuno; bachchon ke liye Santa wale messages, aur office mein chhote, aadar wale shabd achhe rehte hain.',

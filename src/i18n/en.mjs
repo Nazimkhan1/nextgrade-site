@@ -568,7 +568,7 @@ const wishes = {
   'merry-christmas': {
     name: 'Merry Christmas',
     greet: 'a very Merry Christmas',
-    intro: 'Christmas 2026 is on Friday, 25 December, and Christmas Eve is the night of Thursday, 24 December. Here are 60+ fresh Christmas wishes for friends, family and parents, your partner, children, boss and colleagues, customers and teachers, plus blessings, funny messages, shayari and short status lines — every one in Hindi and English.',
+    intro: 'Christmas 2026 is on Friday, 25 December, and Christmas Eve is the night of Thursday, 24 December. Here are 120+ fresh Christmas wishes for friends, family and parents, your partner, children, boss and colleagues, customers and teachers, plus blessings, funny messages, shayari and short status lines — every one in Hindi and English.',
     about: [
       'In India, Christmas has become everyone’s festival — Santa visits schools, markets glow with stars and lights, and cakes are cut in homes of every faith. So a “Merry Christmas” message can go to every friend, neighbour and colleague.',
       'For Christian friends and families it is the holy day of the birth of Jesus. For them, pick from “With blessings”; for children, the Santa messages; and at work, keep it short and respectful.',
