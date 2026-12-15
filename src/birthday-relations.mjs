@@ -108,8 +108,8 @@ export const RELS = [
   {
     slug: 'bhai', emoji: '👦', group: 'bhai',
     name: L4('भाई', 'Brother', 'Bhai', 'ভাই'),
-    title: L4('भाई के लिए जन्मदिन की शुभकामनाएँ — 25+ हिंदी और English बर्थडे विश (मज़ेदार और इमोशनल) | NextGrade', 'Birthday Wishes for Brother in Hindi and English — 25+ Funny and Emotional Messages | NextGrade', 'Bhai ke liye Birthday Wishes — 25+ Hindi aur English (Funny aur Emotional) | NextGrade', 'ভাইয়ের জন্মদিনের শুভেচ্ছা — হিন্দি আর English-এ ২৫+ মজার ও আবেগের বার্তা | NextGrade'),
-    desc: L4('बड़े और छोटे भाई के लिए 25+ जन्मदिन की शुभकामनाएँ, हर एक हिंदी और English में — मज़ेदार, इमोशनल, स्टेटस लाइनें और शायरी।', '25+ birthday wishes for an elder or younger brother, each in Hindi and English — funny, emotional, status lines and shayari.', 'Bade aur chhote bhai ke liye 25+ birthday wishes, har ek Hindi aur English mein — funny, emotional, status lines aur shayari.', 'বড় আর ছোট ভাইয়ের জন্য ২৫+ জন্মদিনের শুভেচ্ছা, প্রতিটি হিন্দি আর English-এ — মজার, আবেগের, স্ট্যাটাস আর শায়েরি।'),
+    title: L4('भाई को जन्मदिन की हार्दिक शुभकामनाएँ — 50+ हिंदी और English बर्थडे विश (बड़े भाई, छोटे भाई, मज़ेदार) | NextGrade', 'Birthday Wishes for Brother in Hindi and English — 50+ for Elder and Younger Brother, Funny and Emotional | NextGrade', 'Bhai ko Janamdin ki Hardik Shubhkamnaye — 50+ Hindi aur English Birthday Wishes (Bade Bhai, Chhote Bhai, Funny) | NextGrade', 'ভাইয়ের জন্মদিনের শুভেচ্ছা — হিন্দি আর English-এ ৫০+ (দাদা, ছোট ভাই, মজার) | NextGrade'),
+    desc: L4('बड़े और छोटे भाई के लिए 50+ जन्मदिन की शुभकामनाएँ, हर एक हिंदी और English में — मज़ेदार, इमोशनल, स्टेटस लाइनें और शायरी।', '50+ birthday wishes for an elder or younger brother, each in Hindi and English — funny, emotional, status lines and shayari.', 'Bade aur chhote bhai ke liye 50+ birthday wishes, har ek Hindi aur English mein — funny, emotional, status lines aur shayari.', 'বড় আর ছোট ভাইয়ের জন্য ৫০+ জন্মদিনের শুভেচ্ছা, প্রতিটি হিন্দি আর English-এ — মজার, আবেগের, স্ট্যাটাস আর শায়েরি।'),
     intro: L4('भाई के साथ रिश्ता झगड़े और प्यार दोनों का होता है। यहाँ बड़े भैया और छोटे भाई दोनों के लिए संदेश हैं — थोड़ी मस्ती वाले भी और दिल से निकले भी।', 'A brother is someone you fight with and love the most. Here are messages for both an elder and a younger brother — some fun, some from the heart.', 'Bhai ke saath rishta jhagde aur pyaar dono ka hota hai. Yahan bade bhaiya aur chhote bhai dono ke liye messages hain — thodi masti wale bhi aur dil se nikle bhi.', 'ভাইয়ের সঙ্গে সম্পর্কে ঝগড়া আর ভালোবাসা দুটোই থাকে। এখানে দাদা আর ছোট ভাই দুজনের জন্যই বার্তা — কিছু মজার, কিছু মন থেকে।'),
     pairs: [
       ['भैया, आप मेरे बड़े भाई कम और दूसरे पापा ज़्यादा हैं। जन्मदिन मुबारक हो!', 'Bhaiya, you are less of an elder brother and more of a second father. Happy birthday!'],
@@ -129,6 +129,43 @@ export const RELS = [
       ['भैया, आपकी हर सलाह ने मुझे सही रास्ता दिखाया। हैप्पी बर्थडे, लव यू!', 'Bhaiya, every piece of your advice showed me the right path. Happy birthday, love you!'],
       ['तू जितना ग़ुस्सा करता है, उससे ज़्यादा परवाह करता है — यह मुझे पता है। जन्मदिन मुबारक भाई!', 'You care even more than you get angry — I know that. Happy birthday, brother!'],
     ],
+    // 15 Dec 2026 (W1, GSC: "janamdin ki hardik shubhkamnaye bhai" 300+ imp, "happy birthday bhaiya", "heart touching … brother")
+    extra: [
+      ['bade', L4('🙏 बड़े भाई / भैया के लिए (हार्दिक शुभकामनाएँ)', '🙏 For an elder brother (Bhaiya)', '🙏 Bade bhai / Bhaiya ke liye (hardik shubhkamnayein)', '🙏 দাদার জন্য'), [
+        ['भैया को जन्मदिन की हार्दिक शुभकामनाएँ! आप हमेशा स्वस्थ रहें और यूँ ही परिवार का सहारा बने रहें।', 'Heartiest birthday wishes to Bhaiya! May you always stay healthy and remain the support of our family.'],
+        ['बड़े भाई, आपने हमेशा पहले हमारे बारे में सोचा। आज का दिन सिर्फ़ आपका है।', 'Big brother, you always thought of us first. Today belongs only to you.'],
+        ['भैया, आपकी डाँट में भी प्यार छुपा होता है। जन्मदिन मुबारक हो!', 'Bhaiya, even your scolding hides love. Happy birthday!'],
+        ['आप जैसा बड़ा भाई मिलना भगवान का आशीर्वाद है। जन्मदिन की बहुत-बहुत बधाई!', 'Having an elder brother like you is a blessing from God. Many happy returns!'],
+        ['भैया, आपके कंधे पर सिर रखते ही हर ग़म छोटा लगने लगता है। हैप्पी बर्थडे!', 'Bhaiya, every sorrow feels small the moment I lean on your shoulder. Happy birthday!'],
+        ['घर की हर ज़िम्मेदारी हँसते-हँसते उठाने वाले मेरे भैया को जन्मदिन की शुभकामनाएँ।', 'Birthday wishes to my Bhaiya, who carries every family responsibility with a smile.'],
+        ['भैया, मेहनत और ईमानदारी मैंने आपसे ही सीखी। भगवान आपको लंबी उम्र दे।', 'Bhaiya, I learned hard work and honesty from you. May God give you a long life.'],
+        ['भैया और भाभी को ढेर सारा प्यार — भैया, जन्मदिन मुबारक!', 'Lots of love to Bhaiya and Bhabhi — happy birthday, Bhaiya!'],
+      ]],
+      ['chhote', L4('🧒 छोटे भाई के लिए', '🧒 For a younger brother', '🧒 Chhote bhai ke liye', '🧒 ছোট ভাইয়ের জন্য'), [
+        ['मेरे छोटे भाई को जन्मदिन मुबारक! तू हमेशा आगे बढ़े, मैं हमेशा तेरे साथ हूँ।', 'Happy birthday to my little brother! Keep moving ahead — I am always with you.'],
+        ['छोटू, तू कब इतना बड़ा हो गया, पता ही नहीं चला। हैप्पी बर्थडे!', 'Chhotu, I never noticed when you grew up so much. Happy birthday!'],
+        ['तेरी पढ़ाई, तेरे सपने, तेरी हर जीत — सब में मेरी दुआ तेरे साथ है। जन्मदिन मुबारक!', 'Your studies, your dreams, every win of yours — my prayers are with you in all of them. Happy birthday!'],
+        ['छोटे भाई, तेरी मासूम हँसी इस घर की जान है। ऐसे ही मुस्कुराता रह।', 'Little brother, your innocent laugh is the life of this home. Keep smiling like this.'],
+        ['तुझे डाँटने का हक़ सिर्फ़ मेरा है — और तुझे सबसे ज़्यादा प्यार करने का भी। हैप्पी बर्थडे!', 'Only I have the right to scold you — and to love you the most. Happy birthday!'],
+        ['मेरे छोटे शेर को जन्मदिन की ढेर सारी शुभकामनाएँ! 🦁', 'Lots of birthday wishes to my little lion! 🦁'],
+      ]],
+      ['emotional', L4('❤️ दिल छू लेने वाली (इमोशनल) शुभकामनाएँ', '❤️ Heart-touching (emotional) wishes', '❤️ Dil chhoo lene wali (emotional) wishes', '❤️ মন ছুঁয়ে যাওয়া শুভেচ্ছা'), [
+        ['भाई, जब सब ख़िलाफ़ थे, तब तू मेरे साथ खड़ा था। ये एहसान दिल में हमेशा रहेगा। जन्मदिन मुबारक।', 'Brother, when everyone was against me, you stood by me. That kindness will stay in my heart forever. Happy birthday.'],
+        ['हमने साथ बचपन जिया, साथ बड़े हुए — भगवान करे बुढ़ापा भी साथ हँसते हुए कटे।', 'We lived our childhood together and grew up together — may we grow old laughing together too.'],
+        ['माँ-पापा के बाद अगर किसी पर पूरा भरोसा है, तो वो तू है, भाई। हैप्पी बर्थडे!', 'After Maa and Papa, if I trust anyone completely, it is you, brother. Happy birthday!'],
+        ['तेरी एक मुस्कान मेरे लिए सबसे बड़ी ख़ुशी है। हैप्पी बर्थडे मेरे भाई।', 'One smile of yours is my biggest joy. Happy birthday, my brother.'],
+        ['ज़िंदगी में कितने भी लोग आएँ, भाई की जगह कोई नहीं ले सकता।', 'However many people come into our life, no one can take a brother\'s place.'],
+        ['भाई, तू सिर्फ़ भाई नहीं, मेरा हौसला है। जन्मदिन की दिल से बधाई।', 'Brother, you are not just a brother, you are my courage. Heartfelt birthday wishes.'],
+      ]],
+      ['funny', L4('😄 मज़ेदार (फ़नी) शुभकामनाएँ', '😄 Funny wishes', '😄 Funny wishes', '😄 মজার শুভেচ্ছা'), [
+        ['भाई, आज तेरा बर्थडे है, तो रिमोट आज तेरा — कल से फिर मेरा! 😜', 'Brother, it is your birthday, so the remote is yours today — from tomorrow it is mine again! 😜'],
+        ['केक काटने से पहले याद रख — सबसे बड़ा टुकड़ा मेरा है! 🍰', 'Before you cut the cake, remember — the biggest piece is mine! 🍰'],
+        ['एक साल और बड़ा हो गया, पर अक़्ल अब भी वहीं की वहीं! 😂 हैप्पी बर्थडे भाई', 'One more year older, but the brains are still in the same place! 😂 Happy birthday, bro'],
+        ['तू मम्मी का लाडला है, फिर भी आज मेरा फ़ेवरेट है... सिर्फ़ आज के लिए! 😄', 'You are Mummy\'s favourite, and still my favourite today... just for today! 😄'],
+        ['भाई, गिफ़्ट में मेरी दुआएँ ले ले — पैसे अगले महीने! 😅', 'Brother, take my blessings as your gift — the money comes next month! 😅'],
+        ['जन्मदिन मुबारक भाई! आज तो कम से कम अपना कमरा साफ़ कर ले 😂', 'Happy birthday, bro! At least clean your room today 😂'],
+      ]],
+    ],
     status: [
       ['मेरा भाई, मेरी जान। हैप्पी बर्थडे ब्रो! 🎂', 'My brother, my life. Happy birthday, bro! 🎂'],
       ['दुनिया का सबसे बेस्ट भाई — बस मेरे पास है। 😎', 'The best brother in the world — and he is mine. 😎'],
@@ -139,6 +176,9 @@ export const RELS = [
       ['भाई का साथ हो तो हर राह आसान है,\nवो मेरी ताक़त, वो मेरी पहचान है।', 'With a brother beside you every road is easy; he is my strength, he is my identity.'],
       ['लड़ते भी हैं, रूठते भी हैं,\nपर एक-दूसरे के बिना रहते भी नहीं।', 'We fight and we sulk, but we cannot live without each other.'],
       ['ख़ुदा से माँगी जो दुआ, वो क़बूल हुई,\nतेरे जैसे भाई की मुझे सौग़ात मिली।', 'The prayer I made was answered — I was gifted a brother like you.'],
+      ['तेरे जैसा भाई हो तो ग़म भी हार जाते हैं,\nतेरे साथ के लम्हे सबसे ख़ास बन जाते हैं।', 'With a brother like you even sorrows give up; moments with you become the most special.'],
+      ['बचपन की शरारतें, वो लड़ाई, वो प्यार,\nमुबारक हो भाई तुझे जन्मदिन बार-बार।', 'Childhood pranks, those fights, that love — happy birthday to you again and again, brother.'],
+      ['भाई तू है तो हर मुश्किल आसान है,\nतेरी हँसी ही मेरे घर की शान है।', 'With you, brother, every hardship is easy; your laughter is the pride of my home.'],
     ],
     tips: L4(
       ['बड़े भाई के लिए आदर और धन्यवाद, छोटे भाई के लिए प्यार और थोड़ी चुटकी — टोन रिश्ते के हिसाब से रखें।', 'बचपन की कोई शरारत या मज़ेदार याद जोड़ें, संदेश तुरंत अपना लगेगा।', 'भाई अगर दूर है, तो संदेश के साथ पुरानी फ़ोटो या वीडियो कॉल ज़रूर करें।'],
@@ -147,10 +187,10 @@ export const RELS = [
       ['দাদার জন্য শ্রদ্ধা আর ধন্যবাদ, ছোট ভাইয়ের জন্য ভালোবাসা আর একটু খুনসুটি — সম্পর্ক বুঝে লিখুন।', 'ছোটবেলার কোনো দুষ্টুমি বা মজার স্মৃতি যোগ করুন, বার্তা নিজের মনে হবে।', 'ভাই দূরে থাকলে বার্তার সঙ্গে পুরোনো ছবি পাঠান বা ভিডিও কল করুন।'],
     ),
     faq: L4(
-      [['भाई को जन्मदिन पर क्या लिखें?', 'बड़े भाई को: "भैया, आप मेरे दूसरे पापा जैसे हैं, जन्मदिन मुबारक!" छोटे भाई को: "तू कितना भी बड़ा हो जाए, मेरे लिए वही शरारती बच्चा है, हैप्पी बर्थडे!"'], ['भाई के जन्मदिन पर मज़ेदार विश कैसे लिखें?', 'उसकी कोई आदत पकड़ें — कपड़े चुराना, देर से उठना, खाने का शौक़ — और प्यार से चुटकी लें। अंत में एक दिल वाली लाइन ज़रूर जोड़ें।']],
-      [['What should I write to my brother on his birthday?', 'For an elder brother: "Bhaiya, you are like a second father to me — happy birthday!" For a younger one: "However big you grow, you are still my naughty little brother — happy birthday!"'], ['How do I write a funny birthday wish for my brother?', 'Pick one of his habits — borrowing your clothes, sleeping late, loving food — and tease him gently. End with one line from the heart.']],
-      [['Bhai ko birthday par kya likhein?', 'Bade bhai ko: "Bhaiya, aap mere doosre papa jaise hain, happy birthday!" Chhote bhai ko: "Tu kitna bhi bada ho jaaye, mere liye wahi shararti bachcha hai, happy birthday!"'], ['Bhai ke birthday par funny wish kaise likhein?', 'Uski koi aadat pakdein — kapde churana, der se uthna, khane ka shauk — aur pyaar se chutki lein. Ant mein ek dil wali line zaroor jodein.']],
-      [['ভাইকে জন্মদিনে কী লিখব?', 'দাদাকে: "দাদা, তুমি আমার দ্বিতীয় বাবার মতো, শুভ জন্মদিন!" ছোট ভাইকে: "তুই যত বড়ই হোস, আমার কাছে সেই দুষ্টু ছোট্টটাই — শুভ জন্মদিন!"'], ['ভাইয়ের জন্য মজার শুভেচ্ছা কীভাবে লিখব?', 'ওর কোনো অভ্যাস ধরুন — জামা নেওয়া, দেরিতে ওঠা, খাওয়ার শখ — আর ভালোবেসে খোঁচা দিন। শেষে মন থেকে একটা লাইন যোগ করুন।']],
+      [['बड़े भाई को जन्मदिन की हार्दिक शुभकामनाएँ कैसे दें?', 'आदर और धन्यवाद के साथ, जैसे: "भैया को जन्मदिन की हार्दिक शुभकामनाएँ! आप हमेशा स्वस्थ रहें और यूँ ही परिवार का सहारा बने रहें।" ऊपर "बड़े भाई / भैया के लिए" हिस्से में ऐसी 8 शुभकामनाएँ हैं।'], ['भाई को जन्मदिन पर क्या लिखें?', 'बड़े भाई को: "भैया, आप मेरे दूसरे पापा जैसे हैं, जन्मदिन मुबारक!" छोटे भाई को: "तू कितना भी बड़ा हो जाए, मेरे लिए वही शरारती बच्चा है, हैप्पी बर्थडे!"'], ['भाई के जन्मदिन पर मज़ेदार विश कैसे लिखें?', 'उसकी कोई आदत पकड़ें — कपड़े चुराना, देर से उठना, खाने का शौक़ — और प्यार से चुटकी लें। अंत में एक दिल वाली लाइन ज़रूर जोड़ें।']],
+      [['How do I send heartiest birthday wishes to an elder brother?', 'With respect and thanks, for example: "Heartiest birthday wishes to Bhaiya! May you always stay healthy and remain the support of our family." The "For an elder brother (Bhaiya)" part above has 8 such wishes in Hindi and English.'], ['What should I write to my brother on his birthday?', 'For an elder brother: "Bhaiya, you are like a second father to me — happy birthday!" For a younger one: "However big you grow, you are still my naughty little brother — happy birthday!"'], ['How do I write a funny birthday wish for my brother?', 'Pick one of his habits — borrowing your clothes, sleeping late, loving food — and tease him gently. End with one line from the heart.']],
+      [['Bade bhai ko janamdin ki hardik shubhkamnaye kaise dein?', 'Aadar aur thank you ke saath, jaise: "Bhaiya ko janamdin ki hardik shubhkamnayein! Aap hamesha swasth rahein aur yun hi parivaar ka sahara bane rahein." Upar "Bade bhai / Bhaiya ke liye" hisse mein aisi 8 wishes hain.'], ['Bhai ko birthday par kya likhein?', 'Bade bhai ko: "Bhaiya, aap mere doosre papa jaise hain, happy birthday!" Chhote bhai ko: "Tu kitna bhi bada ho jaaye, mere liye wahi shararti bachcha hai, happy birthday!"'], ['Bhai ke birthday par funny wish kaise likhein?', 'Uski koi aadat pakdein — kapde churana, der se uthna, khane ka shauk — aur pyaar se chutki lein. Ant mein ek dil wali line zaroor jodein.']],
+      [['দাদাকে জন্মদিনের আন্তরিক শুভেচ্ছা কীভাবে জানাব?', 'শ্রদ্ধা আর ধন্যবাদ দিয়ে, যেমন: "দাদা, জন্মদিনের আন্তরিক শুভেচ্ছা! তুমি সবসময় সুস্থ থাকো আর এভাবেই পরিবারের ভরসা হয়ে থাকো।" ওপরে "দাদার জন্য" অংশে এমন ৮টি শুভেচ্ছা আছে।'], ['ভাইকে জন্মদিনে কী লিখব?', 'দাদাকে: "দাদা, তুমি আমার দ্বিতীয় বাবার মতো, শুভ জন্মদিন!" ছোট ভাইকে: "তুই যত বড়ই হোস, আমার কাছে সেই দুষ্টু ছোট্টটাই — শুভ জন্মদিন!"'], ['ভাইয়ের জন্য মজার শুভেচ্ছা কীভাবে লিখব?', 'ওর কোনো অভ্যাস ধরুন — জামা নেওয়া, দেরিতে ওঠা, খাওয়ার শখ — আর ভালোবেসে খোঁচা দিন। শেষে মন থেকে একটা লাইন যোগ করুন।']],
     ),
   },
   {

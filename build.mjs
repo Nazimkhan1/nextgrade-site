@@ -1098,8 +1098,8 @@ ${faqBlock(x.faq)}
     const U = BREL_UI[L.code], name = r.name[L.code], path = `/wishes/birthday/${r.slug}/`;
     const bx = lw(wishes.find((w) => w.slug === 'birthday'), L);
     const fromMain = (BDAY.find(([k]) => k === r.group) || [null, null, []])[2];
-    const pairLi = ([a, b]) => `<li><span>${esc(a)}<br><i style="color:var(--muted)">${esc(b)}</i></span><button class="copy" type="button" data-copy="${esc(`${a}\n${b}`)}" data-done="${esc(ui[L.code].copied)}">${esc(BDAY_UI[L.code].both)}</button></li>`;
-    const shayariLi = ([a, b]) => `<li><span style="white-space:pre-line">${esc(a)}<br><i style="color:var(--muted)">${esc(b)}</i></span><button class="copy" type="button" data-copy="${esc(a)}" data-done="${esc(ui[L.code].copied)}">${esc(ui[L.code].copy)}</button></li>`;
+    const pairLi = ([a, b]) => `<li><span>${esc(a)}<br><i style="color:var(--muted)">${esc(b)}</i></span><span class="wl-acts"><button class="copy" type="button" data-copy="${esc(`${a}\n${b}`)}" data-done="${esc(ui[L.code].copied)}">${esc(BDAY_UI[L.code].both)}</button><button class="copy wa" type="button" data-wa>WhatsApp</button></span></li>`;
+    const shayariLi = ([a, b]) => `<li><span style="white-space:pre-line">${esc(a)}<br><i style="color:var(--muted)">${esc(b)}</i></span><span class="wl-acts"><button class="copy" type="button" data-copy="${esc(a)}" data-done="${esc(ui[L.code].copied)}">${esc(ui[L.code].copy)}</button><button class="copy wa" type="button" data-wa>WhatsApp</button></span></li>`;
     const faq = r.faq[L.code].map(([q, a]) => ({ q, a }));
     const h1 = r.title[L.code].split(' — ')[0];
     write(L, path, page(L, {
@@ -1111,10 +1111,11 @@ ${fromBanner(L, bx.greet, r.emoji)}
 <h1>${r.emoji} ${esc(h1)}</h1>
 <p class="lead">${esc(r.intro[L.code])}</p>
 ${celebrateButton(L, 'wish', 'birthday')}
-<p class="chips"><a class="tag" href="#br-wishes">${esc(U.wishesNav)}</a> <a class="tag" href="#br-status">${esc(U.statusH)}</a> <a class="tag" href="#br-shayari">${esc(U.shayariH)}</a> <a class="tag" href="#br-tips">${esc(U.tipsH)}</a></p>
+<p class="chips"><a class="tag" href="#br-wishes">${esc(U.wishesNav)}</a> ${(r.extra || []).map(([k, h]) => `<a class="tag" href="#br-${k}">${esc(h[L.code])}</a> `).join('')}<a class="tag" href="#br-status">${esc(U.statusH)}</a> <a class="tag" href="#br-shayari">${esc(U.shayariH)}</a> <a class="tag" href="#br-tips">${esc(U.tipsH)}</a></p>
 <h2 id="br-wishes">${esc(U.wishesH(name))}</h2>
 <p>${esc(U.wishesP)}</p>
 <ul class="wish-list">${[...r.pairs, ...fromMain].map(pairLi).join('')}</ul>
+${(r.extra || []).map(([k, h, list]) => `<h3 id="br-${k}">${esc(h[L.code])}</h3><ul class="wish-list">${list.map(pairLi).join('')}</ul>`).join('')}
 <div class="ad" aria-hidden="true"></div>
 <h2 id="br-status">${esc(U.statusH)}</h2>
 <ul class="wish-list">${r.status.map(pairLi).join('')}</ul>
@@ -1139,8 +1140,8 @@ ${faqBlock(faq)}
     const U = AREL_UI[L.code], name = r.name[L.code], path = `/wishes/anniversary/${r.slug}/`;
     const bx = lw(wishes.find((w) => w.slug === 'anniversary'), L);
     const fromMain = ((PAIRS.anniversary || []).find(([k]) => k === r.group) || [null, null, []])[2];
-    const pairLi = ([a, b]) => `<li><span>${esc(a)}<br><i style="color:var(--muted)">${esc(b)}</i></span><button class="copy" type="button" data-copy="${esc(`${a}\n${b}`)}" data-done="${esc(ui[L.code].copied)}">${esc(BDAY_UI[L.code].both)}</button></li>`;
-    const shayariLi = ([a, b]) => `<li><span style="white-space:pre-line">${esc(a)}<br><i style="color:var(--muted)">${esc(b)}</i></span><button class="copy" type="button" data-copy="${esc(a)}" data-done="${esc(ui[L.code].copied)}">${esc(ui[L.code].copy)}</button></li>`;
+    const pairLi = ([a, b]) => `<li><span>${esc(a)}<br><i style="color:var(--muted)">${esc(b)}</i></span><span class="wl-acts"><button class="copy" type="button" data-copy="${esc(`${a}\n${b}`)}" data-done="${esc(ui[L.code].copied)}">${esc(BDAY_UI[L.code].both)}</button><button class="copy wa" type="button" data-wa>WhatsApp</button></span></li>`;
+    const shayariLi = ([a, b]) => `<li><span style="white-space:pre-line">${esc(a)}<br><i style="color:var(--muted)">${esc(b)}</i></span><span class="wl-acts"><button class="copy" type="button" data-copy="${esc(a)}" data-done="${esc(ui[L.code].copied)}">${esc(ui[L.code].copy)}</button><button class="copy wa" type="button" data-wa>WhatsApp</button></span></li>`;
     const faq = r.faq[L.code].map(([q, a]) => ({ q, a }));
     const h1 = r.title[L.code].split(' — ')[0];
     write(L, path, page(L, {
@@ -1152,10 +1153,11 @@ ${fromBanner(L, bx.greet, r.emoji)}
 <h1>${r.emoji} ${esc(h1)}</h1>
 <p class="lead">${esc(r.intro[L.code])}</p>
 ${celebrateButton(L, 'wish', 'anniversary')}
-<p class="chips"><a class="tag" href="#br-wishes">${esc(U.wishesNav)}</a> <a class="tag" href="#br-status">${esc(U.statusH)}</a> <a class="tag" href="#br-shayari">${esc(U.shayariH)}</a> <a class="tag" href="#br-tips">${esc(U.tipsH)}</a></p>
+<p class="chips"><a class="tag" href="#br-wishes">${esc(U.wishesNav)}</a> ${(r.extra || []).map(([k, h]) => `<a class="tag" href="#br-${k}">${esc(h[L.code])}</a> `).join('')}<a class="tag" href="#br-status">${esc(U.statusH)}</a> <a class="tag" href="#br-shayari">${esc(U.shayariH)}</a> <a class="tag" href="#br-tips">${esc(U.tipsH)}</a></p>
 <h2 id="br-wishes">${esc(U.wishesH(name))}</h2>
 <p>${esc(U.wishesP)}</p>
 <ul class="wish-list">${[...r.pairs, ...fromMain].map(pairLi).join('')}</ul>
+${(r.extra || []).map(([k, h, list]) => `<h3 id="br-${k}">${esc(h[L.code])}</h3><ul class="wish-list">${list.map(pairLi).join('')}</ul>`).join('')}
 <div class="ad" aria-hidden="true"></div>
 <h2 id="br-status">${esc(U.statusH)}</h2>
 <ul class="wish-list">${r.status.map(pairLi).join('')}</ul>
