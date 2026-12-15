@@ -5,6 +5,7 @@
 import { RTO } from './rto-data.mjs';
 import { CITIES } from './weather-cities.mjs';
 import { RTO_HI } from './rto-hi-names.mjs';
+import { STATE_GUIDE } from './rto-state-guides.mjs';
 import { stateName } from './weather.mjs';
 
 const slug = (c) => c.toLowerCase();
@@ -64,13 +65,16 @@ export function buildRto(L, { page, write, P, esc, T, breadcrumbLd, LANGS }) {
   const codeLinks = code === 'hi' || code === 'en';
   for (const s of STATES) {
     const list = byState[s], sn = stateName(code, list[0][2]), path = `${hub}${s.toLowerCase()}/`;
+    // AdSense A5 (15 Dec 2026): state-specific guide, hi + en, top 12 states by GSC impressions (src/rto-state-guides.mjs)
+    const gd = STATE_GUIDE[s] && STATE_GUIDE[s][code], GL = code === 'hi' ? { steps: 'ज़रूरी काम, एक-एक करके', docs: 'आम तौर पर लगने वाले कागज़', mist: 'लोग ये ग़लतियाँ करते हैं', faq: 'अक्सर पूछे जाने वाले सवाल', links: 'सरकारी वेबसाइटें', checked: 'आख़िरी बार जाँचा' } : { steps: 'Common tasks, step by step', docs: 'Documents usually needed', mist: 'Mistakes people make', faq: 'Frequently asked questions', links: 'Official websites', checked: 'Last checked' };
+    const guide = gd ? `<section class="rt-guide"><h2>${esc(gd.h)}</h2>${gd.paras.map((t) => `<p>${esc(t)}</p>`).join('')}<h3>${esc(GL.steps)}</h3>${gd.steps.map(([h, t]) => `<p><b>${esc(h)}:</b> ${esc(t)}</p>`).join('')}<h3>${esc(GL.docs)}</h3><ul>${gd.docs.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><h3>${esc(GL.mist)}</h3><ul>${gd.mistakes.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><h3>${esc(GL.faq)}</h3>${gd.faq.map(([q, a]) => `<h4>${esc(q)}</h4><p>${esc(a)}</p>`).join('')}<h3>${esc(GL.links)}</h3><ul>${gd.links.map(([u, t]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(t)}</a></li>`).join('')}</ul><p class="note">${esc(GL.checked)}: ${esc(STATE_GUIDE[s].checked)}</p></section>` : '';
     write(L, path, page(L, {
       path, title: X.stTitle(sn, s), description: X.stDesc(sn, s, list.length),
-      jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.nav, hub], [sn, path]])],
+      jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.nav, hub], [sn, path]]), ...(gd ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: gd.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [])],
       body: `${css}<div class="wrap article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, hub)}">${esc(X.nav)}</a> › ${esc(sn)}</p>
 <h1>${esc(X.stH1(sn, s))}</h1>${search}
-<div class="table-wrap"><table class="rt-t"><tr>${X.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>${list.map((r) => `<tr><td>${codeLinks ? `<a href="${P(L, `${hub}${slug(r[0])}/`)}">${esc(r[0])}</a>` : esc(r[0])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}${r[5] ? `<br><small style="color:var(--muted)">${esc(r[5])}</small>` : ''}</td></tr>`).join('')}</table></div>
-<div class="ad" aria-hidden="true"></div>${more}<h2>${esc(X.statesH)}</h2><p class="chips">${stLinks}</p><p class="note">${esc(X.src)}</p></div>`,
+<div class="table-wrap"><table class="rt-t"><tr>${X.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>${list.map((r) => `<tr><td>${codeLinks ? `<a href="${P(L, `${hub}${slug(r[0])}/`)}">${esc(r[0])}</a>` : esc(r[0])}</td><td>${code === 'hi' && RTO_HI[r[0]] ? `${esc(RTO_HI[r[0]][0])}<br><small style="color:var(--muted)">${esc(r[3])}</small>` : esc(r[3])}</td><td>${esc(r[4])}${r[5] ? `<br><small style="color:var(--muted)">${esc(r[5])}</small>` : ''}</td></tr>`).join('')}</table></div>
+<div class="ad" aria-hidden="true"></div>${guide}${more}<h2>${esc(X.statesH)}</h2><p class="chips">${stLinks}</p><p class="note">${esc(X.src)}</p></div>`,
     }));
   }
   if (!codeLinks) return;

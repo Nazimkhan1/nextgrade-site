@@ -6,6 +6,7 @@
 import { G2 } from './sarkari-more.mjs';
 import { G3 } from './sarkari-more2.mjs';
 import { G4 } from './sarkari-more3.mjs';
+import { G5 } from './sarkari-more4.mjs'; // 15 Dec 2026: RTE admission (AdSense A7)
 export const CHECKED = '2026-11-26';
 // [slug, emoji, official links per step, { lang: { title, desc, h1, quick: [[label, value]], docs[], steps: [[h, body, fields[]]], status, reject[], faq[[q,a]] } }]
 export const GUIDES_LIST = [];
@@ -148,5 +149,5 @@ ${x.steps.map(([h, b, f], i) => `<section class="sg-step"><h3><span class="n">${
     }));
   }
 }
-G.push(...G2, ...G3, ...G4);
+G.push(...G2, ...G3, ...G4, ...G5);
 GUIDES_LIST.push(...G);
