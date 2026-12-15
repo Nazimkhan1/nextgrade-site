@@ -196,8 +196,8 @@ export const RELS = [
   {
     slug: 'behen', emoji: '👧', group: 'behen',
     name: L4('बहन', 'Sister', 'Behen', 'বোন'),
-    title: L4('बहन के लिए जन्मदिन की शुभकामनाएँ — 25+ हिंदी और English बर्थडे विश (दीदी और छोटी बहन) | NextGrade', 'Birthday Wishes for Sister in Hindi and English — 25+ Messages for Didi and Little Sister | NextGrade', 'Behen ke liye Birthday Wishes — 25+ Hindi aur English (Didi aur Chhoti Behen) | NextGrade', 'বোনের জন্মদিনের শুভেচ্ছা — হিন্দি আর English-এ ২৫+ বার্তা (দিদি আর ছোট বোন) | NextGrade'),
-    desc: L4('दीदी और छोटी बहन के लिए 25+ जन्मदिन की शुभकामनाएँ, हर एक हिंदी और English में — प्यारे, मज़ेदार और इमोशनल संदेश, स्टेटस और शायरी।', '25+ birthday wishes for an elder sister (Didi) or a little sister, each in Hindi and English — sweet, funny and emotional, plus status lines and shayari.', 'Didi aur chhoti behen ke liye 25+ birthday wishes, har ek Hindi aur English mein — pyaare, funny aur emotional messages, status aur shayari.', 'দিদি আর ছোট বোনের জন্য ২৫+ জন্মদিনের শুভেচ্ছা, প্রতিটি হিন্দি আর English-এ — মিষ্টি, মজার আর আবেগের বার্তা, স্ট্যাটাস আর শায়েরি।'),
+    title: L4('बहन के लिए जन्मदिन की शुभकामनाएँ — 50+ हिंदी और English बर्थडे विश (दीदी और छोटी बहन) | NextGrade', 'Birthday Wishes for Sister in Hindi and English — 50+ Messages for Didi and Little Sister | NextGrade', 'Behen ke liye Birthday Wishes — 50+ Hindi aur English (Didi aur Chhoti Behen) | NextGrade', 'বোনের জন্মদিনের শুভেচ্ছা — হিন্দি আর English-এ ৫০+ বার্তা (দিদি আর ছোট বোন) | NextGrade'),
+    desc: L4('दीदी और छोटी बहन के लिए 50+ जन्मदिन की शुभकामनाएँ, हर एक हिंदी और English में — प्यारे, मज़ेदार और इमोशनल संदेश, स्टेटस और शायरी।', '50+ birthday wishes for an elder sister (Didi) or a little sister, each in Hindi and English — sweet, funny and emotional, plus status lines and shayari.', 'Didi aur chhoti behen ke liye 50+ birthday wishes, har ek Hindi aur English mein — pyaare, funny aur emotional messages, status aur shayari.', 'দিদি আর ছোট বোনের জন্য ৫০+ জন্মদিনের শুভেচ্ছা, প্রতিটি হিন্দি আর English-এ — মিষ্টি, মজার আর আবেগের বার্তা, স্ট্যাটাস আর শায়েরি।'),
     intro: L4('बहन घर की रौनक भी है और सबसे बड़ी राज़दार भी। यहाँ दीदी और छोटी बहन दोनों के लिए संदेश हैं — कॉपी करें, नाम जोड़ें और रात 12 बजे सबसे पहले भेजें।', 'A sister is the life of the house and the keeper of all your secrets. Here are messages for both Didi and a little sister — copy one, add her name and be the first to send it at midnight.', 'Behen ghar ki raunak bhi hai aur sabse badi raazdaar bhi. Yahan Didi aur chhoti behen dono ke liye messages hain — copy karein, naam jodein aur raat 12 baje sabse pehle bhejein.', 'বোন বাড়ির প্রাণ আর সব গোপন কথার সঙ্গী। এখানে দিদি আর ছোট বোন দুজনের জন্যই বার্তা — কপি করুন, নাম যোগ করুন আর রাত ১২টায় সবার আগে পাঠান।'),
     pairs: [
       ['दीदी, आप मेरी बहन भी हैं और दूसरी माँ भी। जन्मदिन मुबारक हो!', 'Didi, you are my sister and my second mother. Happy birthday!'],
@@ -217,6 +217,49 @@ export const RELS = [
       ['मेरी बहन, मेरी बेस्ट फ़्रेंड। आज का दिन सिर्फ़ तेरे नाम — हैप्पी बर्थडे!', 'My sister, my best friend. Today is all yours — happy birthday!'],
       ['तू सुंदर है, समझदार है और थोड़ी ड्रामेबाज़ भी — हैप्पी बर्थडे मेरी क्वीन! 👑', 'You are beautiful, smart and a little dramatic — happy birthday, my queen! 👑'],
     ],
+    // 15 Dec 2026 (W1, GSC: "sister birthday wishes in hindi english" 825 imp, "छोटी बहन को जन्मदिन की शुभकामनाएं", "didi ke liye", "… 2 line")
+    extra: [
+      ['didi', L4('🙏 बड़ी बहन / दीदी के लिए', '🙏 For an elder sister (Didi)', '🙏 Badi behen / Didi ke liye', '🙏 দিদির জন্য'), [
+        ['दीदी को जन्मदिन की हार्दिक शुभकामनाएँ! आप हमेशा ऐसे ही मुस्कुराती रहें।', 'Heartiest birthday wishes to Didi! May you always keep smiling like this.'],
+        ['दीदी, आपने हर मुश्किल में माँ की तरह मेरा ख़याल रखा। जन्मदिन मुबारक हो!', 'Didi, you looked after me like a mother in every hard time. Happy birthday!'],
+        ['मेरी प्यारी दीदी, आपकी डाँट भी मीठी लगती है। हैप्पी बर्थडे!', 'My dear Didi, even your scolding feels sweet. Happy birthday!'],
+        ['दीदी, आप घर की वो रौशनी हैं जो कभी कम नहीं होती। जन्मदिन की बहुत-बहुत बधाई!', 'Didi, you are the light of our home that never dims. Many happy returns!'],
+        ['आपसे ही मैंने हिम्मत और समझदारी सीखी, दीदी। भगवान आपको हर ख़ुशी दे।', 'I learned courage and good sense from you, Didi. May God give you every happiness.'],
+        ['ससुराल में भी आप हमारी सबसे प्यारी दीदी ही रहेंगी। जन्मदिन मुबारक!', 'Even in your in-laws\' home you will always be our dearest Didi. Happy birthday!'],
+        ['दीदी, आपका आशीर्वाद मेरे साथ है तो कोई डर नहीं। हैप्पी बर्थडे!', 'Didi, with your blessing beside me I fear nothing. Happy birthday!'],
+      ]],
+      ['chhoti', L4('🧒 छोटी बहन के लिए', '🧒 For a little sister', '🧒 Chhoti behen ke liye', '🧒 ছোট বোনের জন্য'), [
+        ['मेरी छोटी बहन को जन्मदिन की ढेर सारी शुभकामनाएँ! तू हमेशा ऐसे ही चहकती रह।', 'Lots of birthday wishes to my little sister! Keep chirping like this always.'],
+        ['मेरी गुड़िया, तू कब इतनी बड़ी हो गई, पता ही नहीं चला। हैप्पी बर्थडे!', 'My little doll, I never noticed when you grew up so much. Happy birthday!'],
+        ['छोटी, तेरी हर ज़िद पूरी करना मुझे अच्छा लगता है — आज तो ख़ास तौर पर! जन्मदिन मुबारक।', 'Little one, I love fulfilling every one of your demands — especially today! Happy birthday.'],
+        ['तेरी पढ़ाई, तेरे सपने, तेरी हर उड़ान — सब में मैं तेरे साथ हूँ। हैप्पी बर्थडे छोटी!', 'Your studies, your dreams, every flight of yours — I am with you in all of them. Happy birthday, little one!'],
+        ['मेरी नन्ही परी, तू इस घर की सबसे प्यारी मुस्कान है। जन्मदिन मुबारक!', 'My little angel, you are the sweetest smile of this home. Happy birthday!'],
+        ['तुझे चिढ़ाने का हक़ सिर्फ़ मेरा है, और तेरी हिफ़ाज़त का भी। हैप्पी बर्थडे बहना!', 'Only I have the right to tease you — and to protect you too. Happy birthday, sis!'],
+        ['छोटी बहन, तू मेरी सबसे प्यारी दोस्त है। तेरा हर दिन आज जैसा ख़ास हो।', 'Little sister, you are my dearest friend. May every day of yours be as special as today.'],
+      ]],
+      ['two-line', L4('✌️ 2 लाइन वाली शुभकामनाएँ', '✌️ 2-line wishes', '✌️ 2 line wali wishes', '✌️ ২ লাইনের শুভেচ্ছা'), [
+        ['बहन है तो बचपन है, बहन है तो रौनक़ है।\nहैप्पी बर्थडे मेरी प्यारी बहन!', 'With a sister there is childhood, with a sister there is joy.\nHappy birthday, my dear sister!'],
+        ['तेरी हँसी मेरी दुआ, तेरी ख़ुशी मेरी जीत।\nजन्मदिन मुबारक बहना!', 'Your smile is my prayer, your joy is my win.\nHappy birthday, sis!'],
+        ['रिश्ता प्यार का, साथ उम्र भर का।\nहैप्पी बर्थडे बहन!', 'A bond of love, together for life.\nHappy birthday, sister!'],
+        ['दुनिया की सबसे प्यारी बहन मेरे पास है।\nजन्मदिन की ढेर सारी शुभकामनाएँ!', 'The sweetest sister in the world is mine.\nLots of birthday wishes!'],
+        ['केक, मोमबत्ती और तेरी मुस्कान —\nआज का दिन तेरे नाम, मेरी जान!', 'Cake, candles and your smile —\ntoday is all yours, my dear!'],
+        ['तू पास हो या दूर, दिल के सबसे क़रीब है।\nहैप्पी बर्थडे बहन!', 'Near or far, you are closest to my heart.\nHappy birthday, sister!'],
+      ]],
+      ['emotional', L4('❤️ दिल छू लेने वाली (इमोशनल) शुभकामनाएँ', '❤️ Heart-touching (emotional) wishes', '❤️ Dil chhoo lene wali (emotional) wishes', '❤️ মন ছুঁয়ে যাওয়া শুভেচ্ছা'), [
+        ['बहन, जब कोई नहीं समझता था, तब तूने बिना कहे सब समझ लिया। जन्मदिन मुबारक।', 'Sister, when no one understood me, you understood everything without a word. Happy birthday.'],
+        ['माँ के बाद अगर किसी ने इतना प्यार दिया, तो वो तू है। हैप्पी बर्थडे बहन।', 'After Maa, if anyone gave me so much love, it is you. Happy birthday, sister.'],
+        ['हम बड़े हो गए, घर बदल गए, पर हमारा रिश्ता वैसा ही है। जन्मदिन की दिल से बधाई।', 'We grew up and our homes changed, but our bond is still the same. Heartfelt birthday wishes.'],
+        ['तेरी आँखों में कभी आँसू न आएँ, और आएँ तो सिर्फ़ ख़ुशी के।', 'May your eyes never see tears — and if they do, only tears of joy.'],
+        ['बहन होना भगवान का सबसे सुंदर तोहफ़ा है, और मुझे सबसे अच्छा तोहफ़ा मिला।', 'A sister is God\'s most beautiful gift, and I got the best one.'],
+      ]],
+      ['funny', L4('😄 मज़ेदार (फ़नी) शुभकामनाएँ', '😄 Funny wishes', '😄 Funny wishes', '😄 মজার শুভেচ্ছা'), [
+        ['हैप्पी बर्थडे बहन! आज तेरी हर बात मानूँगा/मानूँगी… सिर्फ़ आज के लिए! 😜', 'Happy birthday, sis! I will do everything you say today… only today! 😜'],
+        ['मेकअप का सामान बढ़ता जा रहा है, और उम्र भी! 😂 हैप्पी बर्थडे', 'Your makeup kit keeps growing, and so does your age! 😂 Happy birthday'],
+        ['घर की असली बॉस को जन्मदिन मुबारक — पापा भी तुझसे डरते हैं! 😄', 'Happy birthday to the real boss of the house — even Papa is scared of you! 😄'],
+        ['आज केक का सबसे बड़ा टुकड़ा तेरा, कल से फिर मेरा! 🍰', 'The biggest slice of cake is yours today — from tomorrow it is mine again! 🍰'],
+        ['ड्रामा क्वीन को जन्मदिन की बधाई — आज तो ड्रामा भी माफ़! 👑', 'Happy birthday to the drama queen — today even the drama is forgiven! 👑'],
+      ]],
+    ],
     status: [
       ['मेरी बहन, मेरी जान — हैप्पी बर्थडे! 🎂💕', 'My sister, my life — happy birthday! 🎂💕'],
       ['घर की रौनक का आज जन्मदिन है! 🌸', 'It is the birthday of the one who lights up our home! 🌸'],
@@ -227,6 +270,9 @@ export const RELS = [
       ['बहन की हँसी में घर की ख़ुशी है,\nउसके बिना हर ख़ुशी अधूरी है।', 'A sister\'s laughter is the joy of the home; without her every joy is incomplete.'],
       ['लड़ाई भी तुझसे, प्यार भी तुझसे,\nमेरी हर दुआ में बस तेरा नाम आए।', 'I fight with you and I love you; may your name be in every prayer of mine.'],
       ['तू चाँद-सी चमके, फूलों-सी महके,\nबहना तेरा जन्मदिन यूँ ही हर साल चहके।', 'May you shine like the moon and bloom like flowers; sister, may your birthday sparkle like this every year.'],
+      ['बहन का प्यार किसी दुआ से कम नहीं,\nउसके बिना घर में कोई रौनक़ नहीं।', 'A sister\'s love is no less than a prayer; without her the home has no joy.'],
+      ['तेरी हँसी से महकता है मेरा आँगन,\nजन्मदिन मुबारक हो मेरी प्यारी बहन।', 'My courtyard blooms with your laughter — happy birthday, my dear sister.'],
+      ['छोटी-छोटी बातों पे लड़ना, फिर ख़ुद ही मान जाना,\nबहन तेरे जैसा कोई नहीं ज़माना।', 'Fighting over little things and then making up on our own — sister, there is no one like you in the world.'],
     ],
     tips: L4(
       ['दीदी के लिए आदर और धन्यवाद, छोटी बहन के लिए प्यार और लाड़ — रिश्ते के हिसाब से शब्द चुनें।', 'कोई साझा याद लिखें — राखी, बचपन का खेल, या कोई राज़ जो सिर्फ़ आप दोनों जानते हैं।', 'संदेश के साथ नाम वाली इमेज या फ़ोटो फ़्रेम भेजें — बहनें इसे स्टेटस पर लगाना पसंद करती हैं।'],
@@ -235,10 +281,10 @@ export const RELS = [
       ['দিদির জন্য শ্রদ্ধা আর ধন্যবাদ, ছোট বোনের জন্য আদর — সম্পর্ক বুঝে শব্দ বাছুন।', 'একটা যৌথ স্মৃতি লিখুন — রাখি, ছোটবেলার খেলা বা এমন কোনো গোপন কথা যা শুধু আপনারা দুজন জানেন।', 'বার্তার সঙ্গে নাম লেখা ছবি বা ফটো ফ্রেম পাঠান — বোনেরা এটা স্ট্যাটাসে দিতে ভালোবাসে।'],
     ),
     faq: L4(
-      [['बहन को जन्मदिन पर क्या लिखें?', 'दीदी को: "दीदी, आप मेरी दूसरी माँ जैसी हैं, जन्मदिन मुबारक!" छोटी बहन को: "तेरी हँसी से घर में रौनक है, हैप्पी बर्थडे मेरी गुड़िया!"'], ['बहन के जन्मदिन पर क्या तोहफ़ा दें?', 'उसकी पसंद की किताब, घड़ी या बैग, नाम वाला कप, या साथ में मूवी और खाना — सबसे अच्छा तोहफ़ा आपका समय है।']],
-      [['What should I write to my sister on her birthday?', 'For Didi: "Didi, you are like a second mother to me — happy birthday!" For a little sister: "Your laughter lights up our home — happy birthday, my doll!"'], ['What gift can I give my sister?', 'A book she likes, a watch or bag, a mug with her name, or a movie and dinner together — your time is the best gift.']],
-      [['Behen ko birthday par kya likhein?', 'Didi ko: "Didi, aap meri doosri maa jaisi hain, happy birthday!" Chhoti behen ko: "Teri hansi se ghar mein raunak hai, happy birthday meri gudiya!"'], ['Behen ke birthday par kya gift dein?', 'Uski pasand ki kitaab, ghadi ya bag, naam wala mug, ya saath mein movie aur khana — sabse achha gift aapka samay hai.']],
-      [['বোনকে জন্মদিনে কী লিখব?', 'দিদিকে: "দিদি, তুমি আমার দ্বিতীয় মায়ের মতো, শুভ জন্মদিন!" ছোট বোনকে: "তোর হাসিতেই বাড়ি আলো হয়ে থাকে, শুভ জন্মদিন আমার পুতুল!"'], ['বোনকে জন্মদিনে কী উপহার দেব?', 'ওর পছন্দের বই, ঘড়ি বা ব্যাগ, নাম লেখা মগ, বা একসঙ্গে সিনেমা আর খাওয়া — সবচেয়ে ভালো উপহার আপনার সময়।']],
+      [['छोटी बहन को जन्मदिन की शुभकामनाएँ कैसे दें?', 'प्यार और थोड़ी मस्ती के साथ, जैसे: "मेरी गुड़िया, तू कब इतनी बड़ी हो गई, पता ही नहीं चला। हैप्पी बर्थडे!" ऊपर "छोटी बहन के लिए" और "बड़ी बहन / दीदी के लिए" हिस्सों में हिंदी और English दोनों में ऐसी शुभकामनाएँ हैं।'], ['बहन को जन्मदिन पर क्या लिखें?', 'दीदी को: "दीदी, आप मेरी दूसरी माँ जैसी हैं, जन्मदिन मुबारक!" छोटी बहन को: "तेरी हँसी से घर में रौनक है, हैप्पी बर्थडे मेरी गुड़िया!"'], ['बहन के जन्मदिन पर क्या तोहफ़ा दें?', 'उसकी पसंद की किताब, घड़ी या बैग, नाम वाला कप, या साथ में मूवी और खाना — सबसे अच्छा तोहफ़ा आपका समय है।']],
+      [['What is a good birthday wish for a little sister?', 'Something loving with a little fun, for example: "My little doll, I never noticed when you grew up so much. Happy birthday!" The "For a little sister" and "For an elder sister (Didi)" parts above have more, each in Hindi and English.'], ['What should I write to my sister on her birthday?', 'For Didi: "Didi, you are like a second mother to me — happy birthday!" For a little sister: "Your laughter lights up our home — happy birthday, my doll!"'], ['What gift can I give my sister?', 'A book she likes, a watch or bag, a mug with her name, or a movie and dinner together — your time is the best gift.']],
+      [['Chhoti behen ko birthday wish kaise karein?', 'Pyaar aur thodi masti ke saath, jaise: "Meri gudiya, tu kab itni badi ho gayi, pata hi nahi chala. Happy birthday!" Upar "Chhoti behen ke liye" aur "Badi behen / Didi ke liye" hisson mein Hindi aur English dono mein aisi wishes hain.'], ['Behen ko birthday par kya likhein?', 'Didi ko: "Didi, aap meri doosri maa jaisi hain, happy birthday!" Chhoti behen ko: "Teri hansi se ghar mein raunak hai, happy birthday meri gudiya!"'], ['Behen ke birthday par kya gift dein?', 'Uski pasand ki kitaab, ghadi ya bag, naam wala mug, ya saath mein movie aur khana — sabse achha gift aapka samay hai.']],
+      [['ছোট বোনকে জন্মদিনে কী লিখব?', 'ভালোবাসা আর একটু মজা মিশিয়ে, যেমন: "আমার ছোট্ট পুতুল, তুই কবে এত বড় হয়ে গেলি, টেরই পেলাম না। শুভ জন্মদিন!" ওপরে "ছোট বোনের জন্য" আর "দিদির জন্য" অংশে হিন্দি আর English-এ এমন আরও শুভেচ্ছা আছে।'], ['বোনকে জন্মদিনে কী লিখব?', 'দিদিকে: "দিদি, তুমি আমার দ্বিতীয় মায়ের মতো, শুভ জন্মদিন!" ছোট বোনকে: "তোর হাসিতেই বাড়ি আলো হয়ে থাকে, শুভ জন্মদিন আমার পুতুল!"'], ['বোনকে জন্মদিনে কী উপহার দেব?', 'ওর পছন্দের বই, ঘড়ি বা ব্যাগ, নাম লেখা মগ, বা একসঙ্গে সিনেমা আর খাওয়া — সবচেয়ে ভালো উপহার আপনার সময়।']],
     ),
   },
   {
