@@ -684,7 +684,7 @@ FEST_SEO.christmas = {
   },
   hi: {
     title: 'क्रिसमस {Y} कब है? {WD}, 25 दिसंबर — इतिहास, क्रिसमस ट्री और शुभकामनाएँ | NextGrade',
-    desc: 'क्रिसमस {Y} {WD}, 25 दिसंबर को है; क्रिसमस ईव {EWD}, 24 दिसंबर की रात। 25 दिसंबर ही क्यों, क्रिसमस ट्री कब सजाएँ, सांता क्लॉज़ की कहानी, भारत में क्रिसमस और 60+ शुभकामनाएँ।',
+    desc: 'क्रिसमस {Y} {WD}, 25 दिसंबर को है; क्रिसमस ईव {EWD}, 24 दिसंबर की रात। 25 दिसंबर ही क्यों, क्रिसमस ट्री कब सजाएँ, सांता क्लॉज़ की कहानी, भारत में क्रिसमस और 120+ शुभकामनाएँ।',
     sections: [
       {
         h: 'क्रिसमस {Y}: तारीख़, दिन और छुट्टी',
@@ -713,7 +713,7 @@ FEST_SEO.christmas = {
         ],
       },
     ],
-    links: { h: 'क्रिसमस से जुड़े पेज', items: [['/wishes/merry-christmas/', '🎄 मेरी क्रिसमस — 60+ शुभकामनाएँ हिंदी और English में'], ['/celebrate/christmas/', '✨ नाम वाली एनिमेटेड क्रिसमस विश'], ['/naam-wali-image/christmas/', '🖼️ नाम वाली क्रिसमस इमेज'], ['/nibandh/christmas/', '📝 क्रिसमस पर निबंध'], ['/speech/christmas/', '🎤 क्रिसमस पर भाषण'], ['/games/christmas/', '🎮 क्रिसमस गेम']] },
+    links: { h: 'क्रिसमस से जुड़े पेज', items: [['/wishes/merry-christmas/', '🎄 मेरी क्रिसमस — 120+ शुभकामनाएँ हिंदी और English में'], ['/celebrate/christmas/', '✨ नाम वाली एनिमेटेड क्रिसमस विश'], ['/naam-wali-image/christmas/', '🖼️ नाम वाली क्रिसमस इमेज'], ['/nibandh/christmas/', '📝 क्रिसमस पर निबंध'], ['/speech/christmas/', '🎤 क्रिसमस पर भाषण'], ['/games/christmas/', '🎮 क्रिसमस गेम']] },
     faq: [
       { q: 'क्रिसमस {Y} किस दिन है?', a: '{WD}, 25 दिसंबर {Y} को। क्रिसमस ईव {EWD}, 24 दिसंबर की रात है।' },
       { q: 'क्रिसमस 25 दिसंबर को ही क्यों मनाया जाता है?', a: 'बाइबल में यीशु के जन्म की तारीख़ नहीं लिखी है। चौथी सदी में रोम के चर्च ने 25 दिसंबर को उनका जन्मदिन मनाना शुरू किया — रोम में 336 ईस्वी का रिकॉर्ड सबसे पुराना माना जाता है। तब से ज़्यादातर दुनिया इसी दिन क्रिसमस मनाती है।' },
@@ -724,7 +724,7 @@ FEST_SEO.christmas = {
   },
   en: {
     title: 'Christmas {Y}: {WD}, 25 December — Why 25 Dec, Christmas Tree, Santa | NextGrade',
-    desc: 'Christmas {Y} is on {WD}, 25 December, and Christmas Eve on {EWD}, 24 December. Why 25 December, when to put up the tree, who Santa Claus was, Christmas in India and 60+ wishes.',
+    desc: 'Christmas {Y} is on {WD}, 25 December, and Christmas Eve on {EWD}, 24 December. Why 25 December, when to put up the tree, who Santa Claus was, Christmas in India and 120+ wishes.',
     sections: [
       {
         h: 'Christmas {Y}: date, day and holiday',
@@ -753,7 +753,7 @@ FEST_SEO.christmas = {
         ],
       },
     ],
-    links: { h: 'More for Christmas', items: [['/wishes/merry-christmas/', '🎄 Merry Christmas — 60+ wishes in Hindi and English'], ['/celebrate/christmas/', '✨ Animated Christmas wish with your name'], ['/naam-wali-image/christmas/', '🖼️ Christmas image with your name'], ['/nibandh/christmas/', '📝 Essay on Christmas'], ['/speech/christmas/', '🎤 Christmas speech'], ['/games/christmas/', '🎮 Christmas game']] },
+    links: { h: 'More for Christmas', items: [['/wishes/merry-christmas/', '🎄 Merry Christmas — 120+ wishes in Hindi and English'], ['/celebrate/christmas/', '✨ Animated Christmas wish with your name'], ['/naam-wali-image/christmas/', '🖼️ Christmas image with your name'], ['/nibandh/christmas/', '📝 Essay on Christmas'], ['/speech/christmas/', '🎤 Christmas speech'], ['/games/christmas/', '🎮 Christmas game']] },
     faq: [
       { q: 'What day is Christmas {Y}?', a: '{WD}, 25 December {Y}. Christmas Eve is {EWD}, 24 December.' },
       { q: 'Why is Christmas on 25 December?', a: 'The Bible does not give the date of Jesus’s birth. In the 4th century the church in Rome began to celebrate it on 25 December — a Roman record from AD 336 is the oldest known — and most of the world has kept that date since.' },
@@ -764,7 +764,7 @@ FEST_SEO.christmas = {
   },
   hinglish: {
     title: 'Christmas {Y} kab hai? {WD}, 25 December — Itihaas, Christmas Tree aur Wishes | NextGrade',
-    desc: 'Christmas {Y} {WD}, 25 December ko hai; Christmas Eve {EWD}, 24 December ki raat. 25 December hi kyun, Christmas tree kab sajayein, Santa Claus ki kahani aur 60+ wishes.',
+    desc: 'Christmas {Y} {WD}, 25 December ko hai; Christmas Eve {EWD}, 24 December ki raat. 25 December hi kyun, Christmas tree kab sajayein, Santa Claus ki kahani aur 120+ wishes.',
     sections: [
       {
         h: 'Christmas {Y}: tareekh, din aur chhutti',
@@ -787,7 +787,7 @@ FEST_SEO.christmas = {
         ],
       },
     ],
-    links: { h: 'Christmas se jude pages', items: [['/wishes/merry-christmas/', '🎄 Merry Christmas — 60+ wishes Hindi aur English mein'], ['/celebrate/christmas/', '✨ Naam wali animated Christmas wish'], ['/naam-wali-image/christmas/', '🖼️ Naam wali Christmas image'], ['/nibandh/christmas/', '📝 Christmas par nibandh'], ['/speech/christmas/', '🎤 Christmas speech'], ['/games/christmas/', '🎮 Christmas game']] },
+    links: { h: 'Christmas se jude pages', items: [['/wishes/merry-christmas/', '🎄 Merry Christmas — 120+ wishes Hindi aur English mein'], ['/celebrate/christmas/', '✨ Naam wali animated Christmas wish'], ['/naam-wali-image/christmas/', '🖼️ Naam wali Christmas image'], ['/nibandh/christmas/', '📝 Christmas par nibandh'], ['/speech/christmas/', '🎤 Christmas speech'], ['/games/christmas/', '🎮 Christmas game']] },
     faq: [
       { q: 'Christmas {Y} kis din hai?', a: '{WD}, 25 December {Y} ko. Christmas Eve {EWD}, 24 December ki raat hai.' },
       { q: 'Christmas 25 December ko hi kyun manate hain?', a: 'Bible mein Yeshu ke janm ki tareekh nahi likhi hai. Chauthi sadi mein Rome ke church ne 25 December ko unka janmdin manana shuru kiya — Rome ka 336 AD ka record sabse purana maana jaata hai.' },
@@ -797,7 +797,7 @@ FEST_SEO.christmas = {
   },
   bn: {
     title: 'বড়দিন {Y} কবে? {WD}, 25 ডিসেম্বর — ইতিহাস, ক্রিসমাস ট্রি আর শুভেচ্ছা | NextGrade',
-    desc: 'বড়দিন {Y} {WD}, 25 ডিসেম্বর; ক্রিসমাস ইভ {EWD}, 24 ডিসেম্বর রাতে। কেন 25 ডিসেম্বর, ক্রিসমাস ট্রি কবে সাজাবে, সান্তা ক্লজের গল্প, পার্ক স্ট্রিট আর 60+ শুভেচ্ছা।',
+    desc: 'বড়দিন {Y} {WD}, 25 ডিসেম্বর; ক্রিসমাস ইভ {EWD}, 24 ডিসেম্বর রাতে। কেন 25 ডিসেম্বর, ক্রিসমাস ট্রি কবে সাজাবে, সান্তা ক্লজের গল্প, পার্ক স্ট্রিট আর 120+ শুভেচ্ছা।',
     sections: [
       {
         h: 'বড়দিন {Y}: তারিখ, বার আর ছুটি',
@@ -820,7 +820,7 @@ FEST_SEO.christmas = {
         ],
       },
     ],
-    links: { h: 'বড়দিনের আরও পাতা', items: [['/wishes/merry-christmas/', '🎄 মেরি ক্রিসমাস — 60+ শুভেচ্ছা হিন্দি আর English-এ'], ['/celebrate/christmas/', '✨ নাম দিয়ে অ্যানিমেটেড ক্রিসমাস উইশ'], ['/naam-wali-image/christmas/', '🖼️ নাম দিয়ে ক্রিসমাস ছবি'], ['/nibandh/christmas/', '📝 বড়দিনের রচনা'], ['/speech/christmas/', '🎤 বড়দিনের বক্তৃতা'], ['/games/christmas/', '🎮 ক্রিসমাস গেম']] },
+    links: { h: 'বড়দিনের আরও পাতা', items: [['/wishes/merry-christmas/', '🎄 মেরি ক্রিসমাস — 120+ শুভেচ্ছা হিন্দি আর English-এ'], ['/celebrate/christmas/', '✨ নাম দিয়ে অ্যানিমেটেড ক্রিসমাস উইশ'], ['/naam-wali-image/christmas/', '🖼️ নাম দিয়ে ক্রিসমাস ছবি'], ['/nibandh/christmas/', '📝 বড়দিনের রচনা'], ['/speech/christmas/', '🎤 বড়দিনের বক্তৃতা'], ['/games/christmas/', '🎮 ক্রিসমাস গেম']] },
     faq: [
       { q: 'বড়দিন {Y} কোন দিন?', a: '{WD}, 25 ডিসেম্বর {Y}। ক্রিসমাস ইভ {EWD}, 24 ডিসেম্বর রাতে।' },
       { q: 'বড়দিন কেন 25 ডিসেম্বর?', a: 'বাইবেলে যিশুর জন্মের তারিখ লেখা নেই। চতুর্থ শতকে রোমের চার্চ 25 ডিসেম্বর তাঁর জন্মদিন পালন শুরু করে — রোমের 336 খ্রিস্টাব্দের নথিটিই সবচেয়ে পুরোনো বলে ধরা হয়।' },

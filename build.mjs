@@ -56,6 +56,7 @@ import { buildWorldNamaz, worldHubHtml } from './src/world-namaz.mjs';
 import { buildBoardExam } from './src/board-exam.mjs';
 import { buildUpBoard } from './src/up-board.mjs';
 import { buildBiharBoard } from './src/bihar-board.mjs';
+import { buildStudyTimetable } from './src/study-timetable.mjs'; // AdSense A7 (15 Dec 2026)
 import { buildValentine } from './src/valentine.mjs';
 import { buildApplications, APP_NAV } from './src/application.mjs';
 import { buildCountdown, CD_NAV } from './src/countdown.mjs';
@@ -929,6 +930,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
   buildBoardExam(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildUpBoard(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildBiharBoard(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
+  buildStudyTimetable(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildValentine(L, { page, write, P, esc, T, breadcrumbLd, LANGS }); // 6 Dec 2026: /valentine-week/ (traffic plan #2)
   buildApplications(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildChalisa(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
@@ -2256,7 +2258,7 @@ const lastmodBase = (url) => {
   if (/^\/naam\/(boy|girl)\/[a-z]\/$/.test(path)) return '2026-11-28'; // more names + per-letter block (src/naam-more.mjs)
   if (['/speech/', '/wish-card/', '/nuskhe/'].includes(path) || /^\/naam\/(boy|girl)\//.test(path)) return '2026-11-26';
   { const kd = path.match(/^\/kids\/([^/]+)\/$/); if (kd && KIDS_EXTRA[kd[1]]) return '2026-11-26'; }
-  if (/^\/rto\/(up|mp|rj|mh|kl|hr|br|tn|cg|tg|gj|ka)\/$/.test(path) || path === '/sarkari-guide/rte-admission/') return '2026-12-15'; // AdSense A5 state guides, A7 RTE guide
+  if (/^\/rto\/(up|mp|rj|mh|kl|hr|br|tn|cg|tg|gj|ka)\/$/.test(path) || path === '/sarkari-guide/rte-admission/' || path === '/speech/republic-day/' || path === '/board-exam/study-timetable/') return '2026-12-15'; // AdSense A5 state guides, A7 RTE guide
   if (/^\/rto\/(up|rj|mp|br|uk|jh|cg|dl|hr|hp)-[^/]+\/$/.test(path)) return '2026-12-14'; // Hindi titles/answers in Devanagari (यूपी 16 कहां का है), src/rto-hi-names.mjs
   if (/^\/wishes\/(shab-e-meraj|happy-guru-gobind-singh-jayanti|happy-vasant-panchami|happy-maha-shivratri|ramzan-mubarak|rose-day|propose-day|chocolate-day|teddy-day|promise-day|hug-day|happy-valentines-day|birthday\/(boss|saas-sasur|baby))\/$/.test(path) || path === '/valentine-week/' || path === '/islamic-calendar/') return '2026-12-14'; // 15 new pages (my-plans/traffic/PLAN-15-PAGES-2026-12-14.md) + pages that now link to them
   if (path === '/wishes/happy-republic-day/' || path === '/wishes/happy-pongal/') return '2026-12-13'; // new pages, 60+ / 50+ wishes
