@@ -409,3 +409,6 @@ main > .wrap > section > h2:first-child { margin-top: 22px; }
   .logo-mark { width: 30px; height: 30px; }
 }
 @media (max-width: 440px) { .apps-menu ul { position: fixed; top: 62px; left: auto; right: 10px; width: min(300px, calc(100vw - 20px)); } }
+/* "X din baaki" badge on wish cards (/wishes/, home), 15 Dec 2026 */
+.card .dl { width: fit-content; justify-self: start; align-self: flex-start; background: var(--brand, #e8590c); color: #fff; font-size: 13px; font-weight: 700; line-height: 1; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+.card .dl[hidden] { display: none; }

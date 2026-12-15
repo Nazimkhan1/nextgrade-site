@@ -667,6 +667,31 @@ const celebrateCards = (L) => CELEBRATE.map((c) => `<a class="card" href="${cele
 <h3>${esc(c[L.code][0])}</h3>
 <p>${esc(c[L.code][1])}</p>
 </a>`).join('');
+// /wishes/ hub + home: the wishes whose day is coming soon go first, with "X din baaki" on the card (user 15 Dec 2026).
+// Dates: festival dates from src/festival-dates.mjs; fixed or moon-based ones below (moon dates are approximate).
+const WISH_DAY_EXTRA = { 'rose-day': ['2027-02-07'], 'propose-day': ['2027-02-08'], 'chocolate-day': ['2027-02-09'], 'teddy-day': ['2027-02-10'], 'promise-day': ['2027-02-11'], 'hug-day': ['2027-02-12'], 'happy-valentines-day': ['2027-02-14'], 'shab-e-meraj': ['2027-01-05'], 'shaban-mubarak': ['2027-01-09'], 'shab-e-barat': ['2027-01-23'], 'ramzan-mubarak': ['2027-02-08'], 'rajab-mubarak': ['2027-11-29'] };
+const wishDays = (key) => [...(WISH_DAY_EXTRA[key] || []), ...((DATES[key] || []).map((e) => e.d))].sort();
+const DL_TXT = { hi: ['आज है', 'कल है', 'दिन बाकी'], en: ['Today', 'Tomorrow', 'days left'], hinglish: ['Aaj hai', 'Kal hai', 'din baaki'], bn: ['আজ', 'কাল', 'দিন বাকি'] };
+const dlNum = (code, n) => (code === 'bn' ? String(n).replace(/\d/g, (c) => '০১২৩৪৫৬৭৮৯'[c]) : String(n));
+const dlText = (code, n) => (n === 0 ? DL_TXT[code][0] : n === 1 ? DL_TXT[code][1] : code === 'en' ? `${n} ${DL_TXT.en[2]}` : `${dlNum(code, n)} ${DL_TXT[code][2]}`);
+const sortedWishCards = (L) => {
+  const today = todayIST(), dd = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 864e5);
+  const items = [
+    ...CELEBRATE.map((c) => ({ html: celebrateCards(L).split('</a>').find((h) => h.includes(`/celebrate/${c.slug}/`)) + '</a>', days: c.festival ? wishDays(c.festival) : c.wish === 'jumma-mubarak' ? null : [] , weekly: c.wish === 'jumma-mubarak' })),
+    ...wishes.map((w) => { const f = w.card ? (CELEBRATE.find((c) => c.slug === w.card) || {}).festival || w.card : w.slug.replace(/^happy-/, ''); return { html: wishCard(L)(w), days: w.slug === 'jumma-mubarak' ? null : wishDays(WISH_DAY_EXTRA[w.slug] ? w.slug : f), weekly: w.slug === 'jumma-mubarak' }; }),
+    { html: islamicCard(L), days: [] },
+  ].map((o, i) => {
+    const days = o.days || [], next = days.find((d) => d >= today);
+    const n = o.weekly ? (5 - new Date(Date.parse(today)).getUTCDay() + 7) % 7 : next ? dd(next, today) : null;
+    const attr = o.weekly ? ' data-wk="5"' : days.length ? ` data-d="${days.join(',')}"` : '';
+    const badge = n !== null ? `<span class="dl">${esc(dlText(L.code, n))}</span>` : '<span class="dl" hidden></span>';
+    return { i, n, weekly: o.weekly, html: o.html.replace('<a class="card"', `<a class="card"${attr}`).replace('<span class="emoji"', `${badge}<span class="emoji"`) };
+  });
+  const rank = (o) => (o.weekly || o.n === null ? 1000 + o.i : o.n <= 60 ? o.n : 2000 + o.n); // weekly (Jumma) stays with the everyday wishes
+  return items.sort((a, b) => rank(a) - rank(b)).map((o) => o.html);
+};
+// client: recompute "days left" every day and re-sort (the page is built once a day at most)
+const DL_JS = (code) => `<script>(()=>{const T=${JSON.stringify(DL_TXT[code])},bn=${code === 'bn'},num=n=>bn?String(n).replace(/\\d/g,c=>'০১২৩৪৫৬৭৮৯'[c]):String(n),now=new Date(),t=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());document.querySelectorAll('.wgrid').forEach(g=>{const cards=[...g.children];cards.forEach((a,i)=>{let n=null;if(a.dataset.wk){n=(5-now.getDay()+7)%7}else if(a.dataset.d){const d=a.dataset.d.split(',').map(x=>Date.parse(x)).find(x=>x>=t);if(d!==undefined)n=Math.round((d-t)/864e5)}a._r=a.dataset.wk||n===null?1000+i:n<=60?n:2000+n;const s=a.querySelector('.dl');if(s){if(n===null){s.hidden=true}else{s.hidden=false;s.textContent=n===0?T[0]:n===1?T[1]:${code === 'en' ? "n+' '+T[2]" : "num(n)+' '+T[2]"}}}});if(!g.dataset.keep)cards.sort((a,b)=>a._r-b._r).forEach(a=>g.appendChild(a))})})()</script>`;
 const celebrateButton = (L, key, slug) => {
   const c = CELEBRATE.find((x) => x[key] === slug);
   return c && c[L.code][2] ? `<div class="btns"><a class="btn btn-primary" href="${celebrateHref(L, c)}">${esc(c[L.code][2])}</a></div>` : '';
@@ -750,7 +775,7 @@ LANGS.forEach((L) => {
 <section><h2>${esc(T.home.secUpcoming)}</h2><div class="grid">${upcoming().slice(0, 4).map(festivalCard(L)).join('')}</div><p class="chips">${upcoming().slice(4, 12).map((f) => { const nd = nextFestivalDate(f.slug, L.code, lf(f, L).name, todayIST()); return `<a class="tag" href="${P(L, `/festivals/${f.slug}/`)}">${f.emoji} ${esc(lf(f, L).name)}${nd && nd.days <= 120 ? ` · ${esc(nd.date.replace(/[\s,]*\S+$/, ''))}` : ''}</a>`; }).join(' ')}</p><p><a class="see-all" href="${P(L, '/festivals/')}">${esc(HOME_ALL[L.code].fest)} →</a></p></section>
 <section><h2>${esc(T.stories.h1)}</h2><div class="grid">${stories.slice(0, 3).map(storyCard(L)).join('')}</div><p><a class="see-all" href="${P(L, '/kahani/')}">${esc(T.stories.all)} →</a></p></section>
 <section><h2>${esc(T.home.secGames)}</h2><div class="grid">${games.slice(0, 6).map(gameCard(L)).join('')}</div><p><a class="see-all" href="${P(L, '/games/')}">${esc(HOME_ALL[L.code].games(games.length))} →</a></p></section>
-<section><h2>${esc(T.home.secWishes)}</h2><div class="grid">${(celebrateCards(L) + wishes.map(wishCard(L)).join('') + islamicCard(L)).split('</a>').filter((x) => x.trim()).slice(0, 6).map((x) => `${x}</a>`).join('')}</div><p><a class="see-all" href="${P(L, '/wishes/')}">${esc(HOME_ALL[L.code].wishes)} →</a></p></section>
+<section><h2>${esc(T.home.secWishes)}</h2><div class="grid wgrid" data-keep="1">${sortedWishCards(L).join('').split('</a>').filter((x) => x.trim()).slice(0, 6).map((x) => `${x}</a>`).join('')}</div><p><a class="see-all" href="${P(L, '/wishes/')}">${esc(HOME_ALL[L.code].wishes)} →</a></p></section>${DL_JS(L.code)}
 <section><h2>${esc(T.home.secApps)}</h2><div class="grid">${apps.slice(0, 3).map(appCard(L)).join('')}</div><p><a class="see-all" href="${P(L, '/apps/')}">${esc(HOME_ALL[L.code].apps)} →</a></p></section>
 <section class="narrow"><h2>${esc(T.home.aboutH)}</h2><p>${esc(T.home.aboutP)}</p></section>
 </div>`,
@@ -1031,7 +1056,7 @@ ${faqBlock(faq)}
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › ${esc(T.nav.wishes)}</p>
 <h1>${esc(T.wishIndex.h1)}</h1>
 <p class="lead">${esc(T.wishIndex.lead)}</p>
-<div class="grid">${celebrateCards(L)}${wishes.map(wishCard(L)).join('')}${islamicCard(L)}</div>
+<div class="grid wgrid">${sortedWishCards(L).join('')}</div>${DL_JS(L.code)}
 <p class="chips"><a class="tag" href="${P(L, '/valentine-week/')}">❤️ ${esc({ hi: 'वैलेंटाइन वीक 2027 लिस्ट', en: 'Valentine Week 2027 list', hinglish: 'Valentine Week 2027 list', bn: 'ভ্যালেন্টাইন সপ্তাহ ২০২৭' }[L.code])}</a></p>
 <h2>🌐 ${esc({ hi: 'दूसरी भारतीय भाषाओं में शुभकामनाएँ', en: 'Wishes in other Indian languages', hinglish: 'Doosri Indian bhashaon mein wishes', bn: 'অন্য ভারতীয় ভাষায় শুভেচ্ছা' }[L.code])}</h2>
 <p class="chips">${RLANGS.map((o) => `<a class="tag" href="/wishes/${o.slug}/" lang="${o.html}">${esc(o.name)} · ${o.en}</a>`).join(' ')}</p>
