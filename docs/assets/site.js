@@ -13,6 +13,13 @@ document.addEventListener('click', (e) => {
     .catch(() => window.prompt('Copy', text));
 });
 
+// WhatsApp button next to a wish (15 Dec 2026): sends the wish text of its row.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-wa]'); if (!b) return;
+  const c = b.closest('li') && b.closest('li').querySelector('[data-copy]'); if (!c) return;
+  window.open(`https://wa.me/?text=${encodeURIComponent(c.getAttribute('data-copy'))}`, '_blank', 'noopener');
+});
+
 // "<name> sends you …" — the name comes only from the link (?from=) and is shown as plain text.
 const cleanName = (s) => String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 30);
 (() => {
