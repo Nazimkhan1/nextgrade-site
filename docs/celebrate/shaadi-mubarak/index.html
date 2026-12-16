@@ -364,7 +364,8 @@ footer a { color: var(--muted); margin-right: 12px; }
   const clean = (s) => String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 30);
 
   // What is shown: from the link, or a demo for someone who just opened the page.
-  let wish = { to: clean(params.get('to')), partner: clean(params.get('with')), from: clean(params.get('from')), m: Math.max(0, Math.min(2, parseInt(params.get('m'), 10) || 0)) };
+  const nParam = clean(params.get('n'));
+  let wish = { to: clean(params.get('to')) || nParam, partner: clean(params.get('with')), from: clean(params.get('from')), m: Math.max(0, Math.min(2, parseInt(params.get('m'), 10) || 0)) };
 
   const render = () => {
     $('title').textContent = t('title');
@@ -391,6 +392,7 @@ footer a { color: var(--muted); margin-right: 12px; }
   $('lang').addEventListener('change', (e) => { lang = LANGS.includes(e.target.value) ? e.target.value : 'en'; store.set('sm-lang', lang); applyLang(); });
   $('year').textContent = new Date().getFullYear();
   $('fromName').value = store.get('sm-from') || '';
+  if (nParam) $('toName').value = nParam;
 
   // ---- sound: an original dhol beat + a shehnai-like tune made in the browser (no recordings)
   let muted = store.get('sm-muted') !== '0';
