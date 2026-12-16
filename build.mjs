@@ -2332,7 +2332,7 @@ const lastmodBase = (url) => {
   if (/^\/wishes\/(shab-e-meraj|happy-guru-gobind-singh-jayanti|happy-vasant-panchami|happy-maha-shivratri|ramzan-mubarak|rose-day|propose-day|chocolate-day|teddy-day|promise-day|hug-day|happy-valentines-day|birthday\/(boss|saas-sasur|baby))\/$/.test(path) || path === '/valentine-week/' || path === '/islamic-calendar/') return '2026-12-14'; // 15 new pages (my-plans/traffic/PLAN-15-PAGES-2026-12-14.md) + pages that now link to them
   if (path === '/wishes/happy-republic-day/' || path === '/wishes/happy-pongal/') return '2026-12-13'; // new pages, 60+ / 50+ wishes
   // 16 Dec 2026 (W6/W1): New Year 120+ and its relation pages; birthday relation pages filled for top-3 push
-  if (/^\/wishes\/happy-new-year\/((patni|pati|dost|boss)\/)?$/.test(path) || /^\/wishes\/(birthday|anniversary)\/((bhai|behen|papa|maa|pati|patni|dost|beta-beti)\/)?$/.test(path)) return '2026-12-16';
+  if (path === "/wishes/rajab-mubarak/" || path === "/wishes/jumma-mubarak/" || /^\/wishes\/happy-new-year\/((patni|pati|dost|boss)\/)?$/.test(path) || /^\/wishes\/(birthday|anniversary)\/((bhai|behen|papa|maa|pati|patni|dost|beta-beti)\/)?$/.test(path)) return '2026-12-16';
   if (path === '/wishes/merry-christmas/') return '2026-12-15'; // 120+ wishes (15 Dec: 10 more groups)
   if (path === '/wishes/happy-new-year/') return '2026-12-04'; // new page, 100+ wishes
   if (path.startsWith('/wishes/anniversary/')) return '2026-12-13'; // 13 Dec: links to the 8 relation pages (new); 4 Dec: romantic wishes
