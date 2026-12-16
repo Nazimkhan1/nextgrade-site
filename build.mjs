@@ -95,6 +95,7 @@ import { RELS2 as BDAY_RELS2 } from './src/birthday-relations2.mjs';
 import { RELS3 as BDAY_RELS3 } from './src/birthday-relations3.mjs';
 const BDAY_RELS = [...BDAY_RELS1, ...BDAY_RELS2, ...BDAY_RELS3]; // part 2 (13 Dec 2026): bhabhi, jiju, dada-dadi, nana-nani, teacher; part 3 (14 Dec): boss, saas-sasur, baby
 import { ARELS as ANNIV_RELS } from './src/anniversary-relations.mjs';
+import { NYRELS, NYREL_UI, NYREL_NEXT } from './src/newyear-relations.mjs';
 import { PAIRS, PAIR_UI, pairCount, WISH_TITLES } from './src/wish-pairs.mjs';
 import { DESC_JAN as DESC_J1, WISH_LINKS_JAN as LINKS_J1 } from './src/wishes-jan.mjs';
 const DESC_JAN = { ...DESC_J1 }, WISH_LINKS_JAN = { ...LINKS_J1 }; // + later wish modules (14 Dec)
@@ -1100,6 +1101,7 @@ ${fromBanner(L, x.greet, w.emoji)}
 ${w.slug === 'birthday' ? midnightWidget(L.code, P, L, 'next', TIME_INDIA_LIVE) : w.card === 'new-year' ? midnightWidget(L.code, P, L, 'ny', TIME_INDIA_LIVE) : ''}
 ${w.card ? celebrateButton(L, 'festival', w.card) : celebrateButton(L, 'wish', w.slug)}
 ${pairsBlock(L, w.slug, x.name)}
+${w.slug === 'happy-new-year' ? `<h3>${esc(NYREL_UI[L.code].otherH)}</h3><p class="chips">${NYRELS.map((o) => `<a class="tag" href="${P(L, `/wishes/happy-new-year/${o.slug}/`)}">${o.emoji} ${esc(o.name[L.code])}</a>`).join(' ')}</p>` : ''}
 <div class="ad" aria-hidden="true"></div>
 <h2>${esc(W.wishesH(x.name))}</h2>
 <ul class="wish-list">${wishItems(L, x.wishes)}</ul>
@@ -1200,6 +1202,48 @@ ${faqBlock(faq)}
 <h2>${esc(U.otherH)}</h2>
 <p class="chips">${ANNIV_RELS.filter((o) => o.slug !== r.slug).map((o) => `<a class="tag" href="${P(L, `/wishes/anniversary/${o.slug}/`)}">${o.emoji} ${esc(o.name[L.code])}</a>`).join(' ')} <a class="tag" href="${P(L, '/wishes/anniversary/')}">💍 ${esc(U.allLink)}</a></p>
 <h2>${esc(AREL_NEXT[L.code][0])}</h2><p class="chips">${AREL_NEXT[L.code][1].map(([u, t]) => `<a class="tag" href="${P(L, u)}">${esc(t)}</a>`).join(' ')}</p>
+</article>`,
+    }));
+  });
+
+  // New Year wishes by relation (/wishes/happy-new-year/<rel>/, 16 Dec 2026, W6): same layout as the birthday relation pages,
+  // status lines, shayari, tips and FAQ per relation
+  NYRELS.forEach((r) => {
+    const U = NYREL_UI[L.code], name = r.name[L.code], path = `/wishes/happy-new-year/${r.slug}/`;
+    const bx = lw(wishes.find((w) => w.slug === 'happy-new-year'), L);
+    const fromMain = ((PAIRS['happy-new-year'] || []).find(([k]) => k === r.group) || [null, null, []])[2];
+    const pairLi = ([a, b]) => `<li><span>${esc(a)}<br><i style="color:var(--muted)">${esc(b)}</i></span><span class="wl-acts"><button class="copy" type="button" data-copy="${esc(`${a}\n${b}`)}" data-done="${esc(ui[L.code].copied)}">${esc(BDAY_UI[L.code].both)}</button><button class="copy wa" type="button" data-wa>WhatsApp</button></span></li>`;
+    const shayariLi = ([a, b]) => `<li><span style="white-space:pre-line">${esc(a)}<br><i style="color:var(--muted)">${esc(b)}</i></span><span class="wl-acts"><button class="copy" type="button" data-copy="${esc(a)}" data-done="${esc(ui[L.code].copied)}">${esc(ui[L.code].copy)}</button><button class="copy wa" type="button" data-wa>WhatsApp</button></span></li>`;
+    const faq = r.faq[L.code].map(([q, a]) => ({ q, a }));
+    const h1 = r.title[L.code].split(' — ')[0];
+    write(L, path, page(L, {
+      path, title: r.title[L.code], description: r.desc[L.code],
+      jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [T.nav.wishes, '/wishes/'], [bx.name, '/wishes/happy-new-year/'], [name, path]]), articleLd(L, h1, path), faqLd(faq)],
+      body: `<article class="wrap narrow article">
+<p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/wishes/')}">${esc(T.nav.wishes)}</a> › <a href="${P(L, '/wishes/happy-new-year/')}">${esc(bx.name)}</a> › ${esc(name)}</p>
+${fromBanner(L, bx.greet, r.emoji)}
+<h1>${r.emoji} ${esc(h1)}</h1>
+<p class="lead">${esc(r.intro[L.code])}</p>
+${celebrateButton(L, 'festival', 'new-year')}
+<p class="chips"><a class="tag" href="#br-wishes">${esc(U.wishesNav)}</a> ${(r.extra || []).map(([k, h]) => `<a class="tag" href="#br-${k}">${esc(h[L.code])}</a> `).join('')}<a class="tag" href="#br-status">${esc(U.statusH)}</a> <a class="tag" href="#br-shayari">${esc(U.shayariH)}</a> <a class="tag" href="#br-tips">${esc(U.tipsH)}</a></p>
+<h2 id="br-wishes">${esc(U.wishesH(name))}</h2>
+<p>${esc(U.wishesP)}</p>
+<ul class="wish-list">${[...r.pairs, ...fromMain].map(pairLi).join('')}</ul>
+${(r.extra || []).map(([k, h, list]) => `<h3 id="br-${k}">${esc(h[L.code])}</h3><ul class="wish-list">${list.map(pairLi).join('')}</ul>`).join('')}
+<div class="ad" aria-hidden="true"></div>
+<h2 id="br-status">${esc(U.statusH)}</h2>
+<ul class="wish-list">${r.status.map(pairLi).join('')}</ul>
+<h2 id="br-shayari">${esc(U.shayariH)}</h2>
+<ul class="wish-list">${r.shayari.map(shayariLi).join('')}</ul>
+${shareBox(L, path, h1, r.pairs[0][L.code === 'en' ? 1 : 0])}
+<div class="cta"><p>${esc(U.cta)}</p><a class="btn btn-primary" href="${P(L, '/wish-card/?f=new-year')}">${esc(T.home.btnCard)}</a></div>
+<h2 id="br-tips">${esc(U.tipsH)}</h2>
+<ul>${r.tips[L.code].map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+<h2>${esc(T.wish.faqH)}</h2>
+${faqBlock(faq)}
+<h2>${esc(U.otherH)}</h2>
+<p class="chips">${NYRELS.filter((o) => o.slug !== r.slug).map((o) => `<a class="tag" href="${P(L, `/wishes/happy-new-year/${o.slug}/`)}">${o.emoji} ${esc(o.name[L.code])}</a>`).join(' ')} <a class="tag" href="${P(L, '/wishes/happy-new-year/')}">🎆 ${esc(U.allLink)}</a></p>
+<h2>${esc(NYREL_NEXT[L.code][0])}</h2><p class="chips">${NYREL_NEXT[L.code][1].map(([u, t]) => `<a class="tag" href="${P(L, u)}">${esc(t)}</a>`).join(' ')}</p>
 </article>`,
     }));
   });
@@ -2287,6 +2331,8 @@ const lastmodBase = (url) => {
   if (/^\/rto\/(up|rj|mp|br|uk|jh|cg|dl|hr|hp)-[^/]+\/$/.test(path)) return '2026-12-14'; // Hindi titles/answers in Devanagari (यूपी 16 कहां का है), src/rto-hi-names.mjs
   if (/^\/wishes\/(shab-e-meraj|happy-guru-gobind-singh-jayanti|happy-vasant-panchami|happy-maha-shivratri|ramzan-mubarak|rose-day|propose-day|chocolate-day|teddy-day|promise-day|hug-day|happy-valentines-day|birthday\/(boss|saas-sasur|baby))\/$/.test(path) || path === '/valentine-week/' || path === '/islamic-calendar/') return '2026-12-14'; // 15 new pages (my-plans/traffic/PLAN-15-PAGES-2026-12-14.md) + pages that now link to them
   if (path === '/wishes/happy-republic-day/' || path === '/wishes/happy-pongal/') return '2026-12-13'; // new pages, 60+ / 50+ wishes
+  // 16 Dec 2026 (W6/W1): New Year 120+ and its relation pages; birthday relation pages filled for top-3 push
+  if (/^\/wishes\/happy-new-year\/((patni|pati|dost|boss)\/)?$/.test(path) || /^\/wishes\/(birthday|anniversary)\/((bhai|behen|papa|maa|pati|patni|dost|beta-beti)\/)?$/.test(path)) return '2026-12-16';
   if (path === '/wishes/merry-christmas/') return '2026-12-15'; // 120+ wishes (15 Dec: 10 more groups)
   if (path === '/wishes/happy-new-year/') return '2026-12-04'; // new page, 100+ wishes
   if (path.startsWith('/wishes/anniversary/')) return '2026-12-13'; // 13 Dec: links to the 8 relation pages (new); 4 Dec: romantic wishes
