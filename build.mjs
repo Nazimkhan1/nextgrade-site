@@ -693,9 +693,17 @@ const sortedWishCards = (L) => {
 };
 // client: recompute "days left" every day and re-sort (the page is built once a day at most)
 const DL_JS = (code) => `<script>(()=>{const T=${JSON.stringify(DL_TXT[code])},bn=${code === 'bn'},num=n=>bn?String(n).replace(/\\d/g,c=>'০১২৩৪৫৬৭৮৯'[c]):String(n),now=new Date(),t=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());document.querySelectorAll('.wgrid').forEach(g=>{const cards=[...g.children];cards.forEach((a,i)=>{let n=null;if(a.dataset.wk){n=(5-now.getDay()+7)%7}else if(a.dataset.d){const d=a.dataset.d.split(',').map(x=>Date.parse(x)).find(x=>x>=t);if(d!==undefined)n=Math.round((d-t)/864e5)}a._r=a.dataset.wk||n===null?1000+i:n<=60?n:2000+n;const s=a.querySelector('.dl');if(s){if(n===null){s.hidden=true}else{s.hidden=false;s.textContent=n===0?T[0]:n===1?T[1]:${code === 'en' ? "n+' '+T[2]" : "num(n)+' '+T[2]"}}}});if(!g.dataset.keep)cards.sort((a,b)=>a._r-b._r).forEach(a=>g.appendChild(a))})})()</script>`;
+const NAME_WISH_UI = { hi: ['जिसे भेजना है, उसका नाम', 'बनाओ ▶'], en: ['Their name', 'Make it ▶'], hinglish: ['Jise bhejna hai, uska naam', 'Banao ▶'], bn: ['যাকে পাঠাবে, তার নাম', 'বানাও ▶'] };
 const celebrateButton = (L, key, slug) => {
   const c = CELEBRATE.find((x) => x[key] === slug);
-  return c && c[L.code][2] ? `<div class="btns"><a class="btn btn-primary" href="${celebrateHref(L, c)}">${esc(c[L.code][2])}</a></div>` : '';
+  if (!(c && c[L.code][2])) return '';
+  // W6 step 3 (16 Dec 2026): a name box right on the wish page; the animated card opens with that name already in it.
+  const T = NAME_WISH_UI[L.code] || NAME_WISH_UI.en;
+  const id = `nw-${c.slug}`;
+  return `<form class="name-wish" action="/celebrate/${c.slug}/" method="get">
+<label for="${id}">${esc(c[L.code][2])}</label>
+<div class="nw-row"><input id="${id}" name="n" maxlength="30" autocomplete="off" placeholder="${esc(T[0])}"><input type="hidden" name="lang" value="${L.code}"><button class="btn btn-primary" type="submit">${esc(T[1])}</button></div>
+</form>`;
 };
 
 const islamicCard = (L) => `<a class="card" href="${P(L, '/islamic-calendar/')}">
@@ -1099,7 +1107,7 @@ ${fromBanner(L, x.greet, w.emoji)}
 <h1>${w.emoji} ${wishTitle ? esc(wishTitle.split(' — ')[0]) : `${esc(x.name)} <span style="color:var(--muted);font-weight:600">· ${esc(x.alt)}</span>`}</h1>
 <p class="lead">${esc(x.intro)}</p>
 ${w.slug === 'birthday' ? midnightWidget(L.code, P, L, 'next', TIME_INDIA_LIVE) : w.card === 'new-year' ? midnightWidget(L.code, P, L, 'ny', TIME_INDIA_LIVE) : ''}
-${w.card ? celebrateButton(L, 'festival', w.card) : celebrateButton(L, 'wish', w.slug)}
+${w.card ? celebrateButton(L, 'festival', w.card) : celebrateButton(L, 'wish', w.slug) || celebrateButton(L, 'festival', w.slug) || celebrateButton(L, 'festival', w.slug.replace(/^happy-/, ''))}
 ${pairsBlock(L, w.slug, x.name)}
 ${w.slug === 'happy-new-year' ? `<h3>${esc(NYREL_UI[L.code].otherH)}</h3><p class="chips">${NYRELS.map((o) => `<a class="tag" href="${P(L, `/wishes/happy-new-year/${o.slug}/`)}">${o.emoji} ${esc(o.name[L.code])}</a>`).join(' ')}</p>` : ''}
 <div class="ad" aria-hidden="true"></div>

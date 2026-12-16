@@ -244,7 +244,8 @@ footer a { color: var(--muted); margin-right: 12px; }
   let lang = LANGS.includes(urlLang) ? urlLang : LANGS.includes(store.get('jm-lang')) ? store.get('jm-lang') : deviceLang();
   const t = (k) => T[lang][k];
   const clean = (s, n = 30) => String(s || '').replace(/[\u0000-\u001f]/g, ' ').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
-  let wish = { to: clean(params.get('to')), from: clean(params.get('from')), d: clean(params.get('d'), 200), m: Math.max(0, Math.min(4, parseInt(params.get('m'), 10) || 0)) };
+  const nParam = clean(params.get('n'));
+  let wish = { to: clean(params.get('to')) || nParam, from: clean(params.get('from')), d: clean(params.get('d'), 200), m: Math.max(0, Math.min(4, parseInt(params.get('m'), 10) || 0)) };
 
   const render = () => {
     $('title').textContent = t('title');
@@ -272,6 +273,7 @@ footer a { color: var(--muted); margin-right: 12px; }
   $('lang').addEventListener('change', (e) => { lang = LANGS.includes(e.target.value) ? e.target.value : 'en'; store.set('jm-lang', lang); applyLang(); });
   $('year').textContent = new Date().getFullYear();
   $('fromName').value = store.get('jm-from') || '';
+  if (nParam) $('toName').value = nParam;
 
   // ---- read the dua aloud with the phone's own voice (speechSynthesis); nothing is recorded or sent anywhere
   const VOICE = { hinglish: 'en-IN', hi: 'hi-IN', en: 'en-IN', bn: 'bn-IN' };

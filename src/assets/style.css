@@ -412,3 +412,9 @@ main > .wrap > section > h2:first-child { margin-top: 22px; }
 /* "X din baaki" badge on wish cards (/wishes/, home), 15 Dec 2026 */
 .card .dl { width: fit-content; justify-self: start; align-self: flex-start; background: var(--brand, #e8590c); color: #fff; font-size: 13px; font-weight: 700; line-height: 1; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
 .card .dl[hidden] { display: none; }
+
+/* name box on wish pages → animated card with the name (16 Dec 2026) */
+.name-wish { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 16px 0; }
+.name-wish label { display: block; font-weight: 700; margin-bottom: 8px; }
+.name-wish .nw-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.name-wish input { flex: 1 1 180px; font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg, #fff); color: var(--text); min-width: 0; }
