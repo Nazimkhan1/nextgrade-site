@@ -1020,6 +1020,7 @@ ${nd ? `<div class="when-box"><p class="when-q">📅 ${esc(nd.q)}</p><p class="w
 <p class="lead">${esc(x.intro)}</p>
 ${f.slug === 'new-year' ? midnightWidget(L.code, P, L, 'ny', TIME_INDIA_LIVE) : ''}
 ${celebrateButton(L, 'festival', f.slug)}
+${seo && seo.top ? `<div class="btns"><a class="btn btn-ghost" href="${P(L, seo.top[0])}">${esc(seo.top[1])}</a></div>` : ''}
 ${NAVRATRI_FEST_LINK[f.slug] && ['hi', 'en', 'bn'].includes(L.code) ? `<div class="btns"><a class="btn btn-ghost" href="${P(L, '/navratri/')}">🪔 ${esc({ hi: 'नवरात्रि 2027 — किस दिन कौन सी देवी', en: 'Navratri 2027 — which goddess on which day', bn: 'নবরাত্রি ২০২৭ — কোন দিন কোন দেবী' }[L.code])}</a></div>` : ''}
 ${(() => { // school speech + essay for this festival (2 Dec 2026: essays linked too, e.g. Christmas / New Year)
   const sp = SPEECHES.find((x) => x.festival === f.slug), es = ESSAYS.find((x) => (x.festival || x.slug) === f.slug);
@@ -1031,7 +1032,7 @@ ${NAAM_LIVE && NAAM_OCCASIONS.some((o) => o.slug === f.slug) ? `<div class="btns
 <div class="fact"><b>${esc(F.when)}</b>${esc(x.when)}</div>
 <div class="fact"><b>${esc(F.where)}</b>${esc(x.where)}</div>
 </div>
-${[...(seo ? seo.sections : []), ...x.sections].map((s) => `<h2>${esc(s.h)}</h2>\n${paragraphs(s.p)}`).join('\n')}
+${[...(seo ? seo.sections : []), ...x.sections].map((s) => `<h2>${esc(s.h)}</h2>\n${paragraphs(s.p)}${s.list ? `\n<ul>${s.list.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>` : ''}`).join('\n')}
 ${f.slug === 'new-year' ? `<h2>🌍 ${esc(NY_UI.h[L.code])}</h2>\n<p>${esc(NY_UI.note[L.code])}</p>\n<div class="table-wrap"><table class="months"><thead><tr><th>${esc(NY_UI.cols[L.code][0])}</th><th>${esc(NY_UI.cols[L.code][1])}</th></tr></thead><tbody>${NY_PLACES.map(([off, n, t]) => `<tr${off === 330 ? ' style="font-weight:700"' : ''}><td>${t && TIME_INDIA_LIVE ? `<a href="${P(L, t)}">${esc(n[L.code])}</a>` : esc(n[L.code])}</td><td>${esc(nyIST(off, L.code))}</td></tr>`).join('')}</tbody></table></div>` : ''}
 ${seo && seo.links ? `<h2>${esc(seo.links.h)}</h2>\n<p class="chips">${seo.links.items.map(([href, label]) => `<a class="tag" href="${href.startsWith('=') ? href.slice(1) : P(L, href)}">${esc(label)}</a>`).join(' ')}</p>` : ''}
 <div class="ad" aria-hidden="true"></div>

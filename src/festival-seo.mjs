@@ -25,10 +25,11 @@ const HINDU_NY = { 2027: '2027-04-07' };
 
 const FEST_SEO = {
   'guru-gobind-singh-jayanti': {
-    updated: '2026-12-01', // sitemap lastmod
+    updated: '2026-12-17', // sitemap lastmod
     hi: {
       title: 'गुरु गोबिंद सिंह जयंती {Y}: {DM}, {WD} — प्रकाश पर्व की तारीख़ | NextGrade',
       desc: 'गुरु गोबिंद सिंह जी का प्रकाश पर्व {Y} में {DATE}, {WD} को है। 5 जनवरी क्यों कहते हैं, नगर कीर्तन, इतिहास, सीख और प्रकाश पर्व की शुभकामनाएँ।',
+      top: ["/wishes/happy-guru-gobind-singh-jayanti/", "💬 गुरु गोबिंद सिंह जयंती की बधाई — कॉपी करें या WhatsApp पर भेजें"],
       links: { h: 'गुरपुरब से जुड़े पेज', items: [['=/wishes/punjabi/gurpurab/', '🙏 Gurpurab Diyan Lakh Lakh Vadhaiyan — पंजाबी शुभकामनाएँ'], ['=/celebrate/gurpurab/', '✨ नाम वाली एनिमेटेड गुरपुरब बधाई']] },
       sections: [
         {
@@ -53,6 +54,16 @@ const FEST_SEO = {
             '"देह शिवा बर मोहे इहै, शुभ करमन ते कबहूँ न टरूँ" — मुझे यह वर दो कि मैं अच्छे कामों से कभी पीछे न हटूँ। औरंगज़ेब को लिखा उनका फ़ारसी पत्र "ज़फ़रनामा" सच और हिम्मत के लिए जाना जाता है।',
           ],
         },
+        {
+          h: "गुरु गोबिंद सिंह जी का जीवन — साल दर साल",
+          p: [],
+          list: ["1666: 22 दिसंबर को पटना साहिब (बिहार) में जन्म; बचपन का नाम गोबिंद राय।", "1672: परिवार के साथ पंजाब के आनंदपुर साहिब आए।", "1675: पिता गुरु तेग़ बहादुर जी की दिल्ली में शहादत के बाद सिर्फ़ 9 साल की उम्र में दसवें गुरु बने।", "1685–1688: पाओंटा साहिब (आज का हिमाचल प्रदेश) में यमुना किनारे रहे और बहुत-सी रचनाएँ लिखीं; 1688 में भंगाणी की लड़ाई।", "1699: बैसाखी के दिन आनंदपुर साहिब में ख़ालसा पंथ की स्थापना; पंज प्यारे; नाम गोबिंद सिंह हुआ।", "1704: आनंदपुर छोड़ना पड़ा; चमकौर में बड़े साहिबज़ादे अजीत सिंह और जुझार सिंह, और सरहिंद में छोटे साहिबज़ादे ज़ोरावर सिंह और फ़तेह सिंह शहीद हुए (कुछ इतिहासकार यह साल 1705 लिखते हैं)।", "1705–1706: औरंगज़ेब को फ़ारसी में \"ज़फ़रनामा\" लिखा; तलवंडी साबो (दमदमा साहिब) में गुरु ग्रंथ साहिब में गुरु तेग़ बहादुर जी की बाणी जोड़कर उसे पूरा किया।", "1708: नांदेड़ (हज़ूर साहिब, महाराष्ट्र) में गुरु ग्रंथ साहिब को सदा के लिए गुरु घोषित किया; 7 अक्टूबर 1708 को ज्योति-जोत समाए।"],
+        },
+        {
+          h: "गुरु गोबिंद सिंह जी की 10 सीख",
+          p: ["ये बातें उनकी बाणी, ख़ालसा की रहत और सिख परंपरा में उनके नाम से याद की जाती हैं।"],
+          list: ["सारी इंसानियत एक है — \"मानस की जात सबै एकै पहचानबो\"।", "अन्याय के आगे मत झुको, कमज़ोर की रक्षा करो।", "अच्छे काम से कभी पीछे मत हटो — \"देह शिवा बर मोहे इहै, शुभ करमन ते कबहूँ न टरों\"।", "सब बराबर हैं — ख़ालसा में सबने एक ही बाटे से अमृत छका, और लंगर में सब एक पंगत में बैठते हैं।", "सेवा करो, बदले में कुछ मत चाहो।", "दसवंध — अपनी कमाई का दसवाँ हिस्सा भले काम में लगाओ।", "अनुशासन से जियो — ख़ालसा के पाँच ककार: केश, कंघा, कड़ा, कछहरा और कृपाण।", "गुरु ग्रंथ साहिब को गुरु मानो — किसी इंसान को नहीं, शबद को राह दिखाने दो।", "चढ़दी कला — मुश्किल समय में भी मन ऊँचा रखो।", "सीखते रहो — वे ख़ुद पंजाबी, ब्रज, फ़ारसी और संस्कृत जानते थे और आनंदपुर में कवियों और विद्वानों को साथ रखते थे।"],
+        },
       ],
       faq: [
         { q: 'गुरु गोबिंद सिंह जी का जन्मदिन {Y} में कब है?', a: 'गुरु गोबिंद सिंह जी का जन्मदिन यानी प्रकाश पर्व {DATE}, {WD} को है (पौष शुक्ल सप्तमी)। कुछ गुरुद्वारे नानकशाही कैलेंडर के हिसाब से 5 जनवरी को मनाते हैं।' },
@@ -64,6 +75,7 @@ const FEST_SEO = {
     en: {
       title: 'Guru Gobind Singh Ji Birthday {Y}: {DM}, {WD} — Prakash Purab | NextGrade',
       desc: 'Guru Gobind Singh Ji\'s birthday (Prakash Purab) in {Y} is on {WD}, {DATE}. Why some say 5 January, the Nagar Kirtan, history, teachings and wishes.',
+      top: ["/wishes/happy-guru-gobind-singh-jayanti/", "💬 Guru Gobind Singh Jayanti wishes — copy or send on WhatsApp"],
       links: { h: 'More for Gurpurab', items: [['=/wishes/punjabi/gurpurab/', '🙏 Gurpurab Diyan Lakh Lakh Vadhaiyan — Punjabi wishes'], ['=/celebrate/gurpurab/', '✨ Animated Gurpurab wish with your name']] },
       sections: [
         {
@@ -88,6 +100,16 @@ const FEST_SEO = {
             '"Deh Shiva bar mohe ihai, shubh karman te kabhoon na taroon" — grant me this, that I never turn away from good deeds. His Persian letter to Aurangzeb, the Zafarnama, is remembered for its truth and courage.',
           ],
         },
+        {
+          h: "The life of Guru Gobind Singh Ji — year by year",
+          p: [],
+          list: ["1666: born on 22 December at Patna Sahib, Bihar; his childhood name was Gobind Rai.", "1672: moved with his family to Anandpur Sahib in Punjab.", "1675: after his father Guru Tegh Bahadur Ji was martyred in Delhi, he became the tenth Guru at just nine years old.", "1685–1688: lived at Paonta Sahib (now in Himachal Pradesh) on the Yamuna and wrote much of his poetry; the Battle of Bhangani in 1688.", "1699: founded the Khalsa at Anandpur Sahib on Baisakhi; the Panj Pyare; his name became Gobind Singh.", "1704: had to leave Anandpur; the elder Sahibzade, Ajit Singh and Jujhar Singh, fell at Chamkaur, and the younger Sahibzade, Zorawar Singh and Fateh Singh, were martyred at Sirhind (some historians give the year as 1705).", "1705–1706: wrote the Zafarnama, his Persian letter to Aurangzeb; at Talwandi Sabo (Damdama Sahib) the Guru Granth Sahib was completed with the bani of Guru Tegh Bahadur Ji.", "1708: at Nanded (Hazur Sahib, Maharashtra) he declared the Guru Granth Sahib the eternal Guru; he passed away on 7 October 1708."],
+        },
+        {
+          h: "10 teachings of Guru Gobind Singh Ji",
+          p: ["These are remembered in his name through his bani, the Khalsa way of life and Sikh tradition."],
+          list: ["All of humanity is one — \"Manas ki jaat sabai ekai pehchanbo\".", "Do not bow to injustice; protect the weak.", "Never turn away from good deeds — \"Deh Shiva bar mohe ihai, shubh karman te kabhoon na taroon\".", "Everyone is equal — in the Khalsa all drank amrit from one bowl, and in the langar all sit in one row.", "Do seva, and want nothing back.", "Dasvandh — give a tenth of what you earn to good causes.", "Live with discipline — the five Ks of the Khalsa: kesh, kangha, kara, kachera and kirpan.", "Take the Guru Granth Sahib as the Guru — let the Word, not a person, show the way.", "Chardi Kala — keep your spirit high even in hard times.", "Keep learning — he knew Punjabi, Braj, Persian and Sanskrit and kept poets and scholars with him at Anandpur."],
+        },
       ],
       faq: [
         { q: 'When is Guru Gobind Singh Ji\'s birthday in {Y}?', a: 'Guru Gobind Singh Ji\'s birthday, the Prakash Purab, is on {WD}, {DATE} (Paush Shukla Saptami). Some gurdwaras follow the Nanakshahi calendar and celebrate on 5 January.' },
@@ -99,6 +121,7 @@ const FEST_SEO = {
     hinglish: {
       title: 'Guru Gobind Singh Jayanti {Y} Kab Hai? {DM}, {WD} — Prakash Purab | NextGrade',
       desc: 'Guru Gobind Singh Ji ka Prakash Purab {Y} mein {DATE}, {WD} ko hai. 5 January kyun kehte hain, Nagar Kirtan, itihaas, seekh aur wishes.',
+      top: ["/wishes/happy-guru-gobind-singh-jayanti/", "💬 Guru Gobind Singh Jayanti ki badhai — copy karein ya WhatsApp par bhejein"],
       links: { h: 'Gurpurab se jude pages', items: [['=/wishes/punjabi/gurpurab/', '🙏 Gurpurab Diyan Lakh Lakh Vadhaiyan — Punjabi wishes'], ['=/celebrate/gurpurab/', '✨ Naam wali animated Gurpurab badhai']] },
       sections: [
         {
@@ -123,6 +146,16 @@ const FEST_SEO = {
             '"Deh Shiva bar mohe ihai, shubh karman te kabhoon na taroon" — mujhe yeh var do ki main achhe kaamon se kabhi peechhe na hatoon. Aurangzeb ko likha unka Farsi patra "Zafarnama" sach aur himmat ke liye jaana jaata hai.',
           ],
         },
+        {
+          h: "Guru Gobind Singh Ji ka jeevan — saal dar saal",
+          p: [],
+          list: ["1666: 22 December ko Patna Sahib (Bihar) mein janm; bachpan ka naam Gobind Rai.", "1672: parivaar ke saath Punjab ke Anandpur Sahib aaye.", "1675: pita Guru Tegh Bahadur Ji ki Delhi mein shahadat ke baad sirf 9 saal ki umar mein dasven Guru bane.", "1685–1688: Paonta Sahib (aaj ka Himachal Pradesh) mein Yamuna kinare rahe aur bahut-si rachnayein likhin; 1688 mein Bhangani ki ladai.", "1699: Baisakhi ke din Anandpur Sahib mein Khalsa Panth ki sthapna; Panj Pyare; naam Gobind Singh hua.", "1704: Anandpur chhodna pada; Chamkaur mein bade Sahibzade Ajit Singh aur Jujhar Singh, aur Sirhind mein chhote Sahibzade Zorawar Singh aur Fateh Singh shaheed hue (kuch itihaaskaar yeh saal 1705 likhte hain).", "1705–1706: Aurangzeb ko Farsi mein \"Zafarnama\" likha; Talwandi Sabo (Damdama Sahib) mein Guru Granth Sahib mein Guru Tegh Bahadur Ji ki bani jodkar use poora kiya.", "1708: Nanded (Hazur Sahib, Maharashtra) mein Guru Granth Sahib ko sada ke liye Guru ghoshit kiya; 7 October 1708 ko jyoti-jot samaaye."],
+        },
+        {
+          h: "Guru Gobind Singh Ji ki 10 seekh",
+          p: ["Ye baatein unki bani, Khalsa ki rehat aur Sikh parampara mein unke naam se yaad ki jaati hain."],
+          list: ["Saari insaaniyat ek hai — \"Manas ki jaat sabai ekai pehchanbo\".", "Anyaay ke aage mat jhuko, kamzor ki raksha karo.", "Achhe kaam se kabhi peechhe mat hato — \"Deh Shiva bar mohe ihai, shubh karman te kabhoon na taroon\".", "Sab baraabar hain — Khalsa mein sabne ek hi baate se amrit chhaka, aur langar mein sab ek pangat mein baithte hain.", "Seva karo, badle mein kuch mat chaaho.", "Dasvandh — apni kamaai ka dasvaan hissa bhale kaam mein lagao.", "Anushaasan se jiyo — Khalsa ke paanch kakaar: kesh, kangha, kada, kachhera aur kirpan.", "Guru Granth Sahib ko Guru maano — kisi insaan ko nahi, shabad ko raah dikhaane do.", "Chardi Kala — mushkil samay mein bhi mann ooncha rakho.", "Seekhte raho — woh khud Punjabi, Braj, Farsi aur Sanskrit jaante the aur Anandpur mein kaviyon aur vidwaanon ko saath rakhte the."],
+        },
       ],
       faq: [
         { q: 'Guru Gobind Singh Ji ka birthday {Y} mein kab hai?', a: 'Guru Gobind Singh Ji ka janamdin yaani Prakash Purab {DATE}, {WD} ko hai (Paush shukla saptami). Kuch gurudware Nanakshahi calendar ke hisaab se 5 January ko manate hain.' },
@@ -134,6 +167,7 @@ const FEST_SEO = {
     bn: {
       title: 'গুরু গোবিন্দ সিং জয়ন্তী {Y}: {DM}, {WD} — প্রকাশ পর্ব | NextGrade',
       desc: 'গুরু গোবিন্দ সিংজির প্রকাশ পর্ব {Y}-এ {DATE}, {WD}। কেন কেউ 5 জানুয়ারি বলেন, নগর কীর্তন, ইতিহাস, শিক্ষা আর শুভেচ্ছা।',
+      top: ["/wishes/happy-guru-gobind-singh-jayanti/", "💬 গুরু গোবিন্দ সিং জয়ন্তীর শুভেচ্ছা — কপি করুন বা WhatsApp-এ পাঠান"],
       links: { h: 'গুরপুরব নিয়ে আরও', items: [['=/wishes/punjabi/gurpurab/', '🙏 Gurpurab Diyan Lakh Lakh Vadhaiyan — পাঞ্জাবি শুভেচ্ছা'], ['=/celebrate/gurpurab/', '✨ নাম সহ অ্যানিমেটেড গুরপুরব শুভেচ্ছা']] },
       sections: [
         {
@@ -158,6 +192,16 @@ const FEST_SEO = {
             '"দেহ শিবা বর মোহে ইহৈ, শুভ করমন তে কবহূঁ ন টরূঁ" — আমাকে এই বর দাও, যেন ভালো কাজ থেকে কখনও পিছিয়ে না যাই। ঔরঙ্গজেবকে লেখা তাঁর ফারসি চিঠি "জফরনামা" সত্য আর সাহসের জন্য স্মরণীয়।',
           ],
         },
+        {
+          h: "গুরু গোবিন্দ সিংজির জীবন — বছর ধরে ধরে",
+          p: [],
+          list: ["1666: 22 ডিসেম্বর পাটনা সাহিবে (বিহার) জন্ম; ছোটবেলার নাম গোবিন্দ রাই।", "1672: পরিবারের সঙ্গে পাঞ্জাবের আনন্দপুর সাহিবে আসেন।", "1675: বাবা গুরু তেগ বাহাদুরজি দিল্লিতে শহিদ হওয়ার পর মাত্র ৯ বছর বয়সে দশম গুরু হন।", "1685–1688: যমুনার তীরে পাওন্টা সাহিবে (আজকের হিমাচল প্রদেশ) থাকেন আর অনেক রচনা লেখেন; 1688 সালে ভাঙ্গানির যুদ্ধ।", "1699: বৈশাখীর দিন আনন্দপুর সাহিবে খালসা পন্থের প্রতিষ্ঠা; পঞ্জ পেয়ারে; নাম হয় গোবিন্দ সিং।", "1704: আনন্দপুর ছাড়তে হয়; চমকৌরে বড় সাহিবজাদে অজিত সিং আর জুঝার সিং, আর সরহিন্দে ছোট সাহিবজাদে জোরাওয়ার সিং আর ফতেহ সিং শহিদ হন (কিছু ইতিহাসবিদ সালটা 1705 লেখেন)।", "1705–1706: ঔরঙ্গজেবকে ফারসিতে \"জফরনামা\" লেখেন; তলওয়ান্ডি সাবোয় (দমদমা সাহিব) গুরু তেগ বাহাদুরজির বাণী যোগ করে গুরু গ্রন্থ সাহিব সম্পূর্ণ হয়।", "1708: নান্দেড়ে (হজুর সাহিব, মহারাষ্ট্র) গুরু গ্রন্থ সাহিবকে চিরকালের গুরু ঘোষণা করেন; 7 অক্টোবর 1708 প্রয়াত হন।"],
+        },
+        {
+          h: "গুরু গোবিন্দ সিংজির ১০টি শিক্ষা",
+          p: ["এই কথাগুলো তাঁর বাণী, খালসার জীবনধারা আর শিখ ঐতিহ্যে তাঁর নামে মনে রাখা হয়।"],
+          list: ["সমস্ত মানুষ এক — \"মানস কী জাত সবৈ একৈ পহচানবো\"।", "অন্যায়ের কাছে মাথা নত কোরো না, দুর্বলকে রক্ষা করো।", "ভালো কাজ থেকে কখনো পিছিয়ে এসো না।", "সবাই সমান — খালসায় সবাই একই পাত্র থেকে অমৃত নিয়েছিলেন, আর লঙ্গরে সবাই এক সারিতে বসেন।", "সেবা করো, বিনিময়ে কিছু চেয়ো না।", "দসবন্ধ — নিজের আয়ের দশ ভাগের এক ভাগ ভালো কাজে দাও।", "শৃঙ্খলায় বাঁচো — খালসার পাঁচ ক: কেশ, কাঙ্ঘা, কড়া, কাছেরা আর কৃপাণ।", "গুরু গ্রন্থ সাহিবকে গুরু মানো — কোনো মানুষ নয়, শবদই পথ দেখাক।", "চড়দি কলা — কঠিন সময়েও মন উঁচু রাখো।", "শিখতে থাকো — তিনি নিজে পাঞ্জাবি, ব্রজ, ফারসি আর সংস্কৃত জানতেন আর আনন্দপুরে কবি ও পণ্ডিতদের সঙ্গে রাখতেন।"],
+        },
       ],
       faq: [
         { q: 'গুরু গোবিন্দ সিংজির জন্মদিন {Y}-এ কবে?', a: 'গুরু গোবিন্দ সিংজির জন্মদিন অর্থাৎ প্রকাশ পর্ব {DATE}, {WD} (পৌষ শুক্লা সপ্তমী)। কিছু গুরুদ্বার নানকশাহী ক্যালেন্ডার মেনে 5 জানুয়ারি পালন করে।' },
@@ -171,7 +215,7 @@ const FEST_SEO = {
 
 // ---- New Year: 1 January every year, so everything is worked out from the year
 FEST_SEO['new-year'] = {
-  updated: '2026-12-05', // 5 Dec: world new-year times in IST (src/ny-world.mjs)
+  updated: '2026-12-17', // 5 Dec: world new-year times in IST (src/ny-world.mjs)
   vars: (y, code) => {
     const lp = isLeap(y), nly = nextLeap(y), eve = `${y - 1}-12-31`, hny = HINDU_NY[y];
     const LEAP = {
@@ -194,6 +238,7 @@ FEST_SEO['new-year'] = {
   hi: {
     title: 'नया साल {Y} कब है? {WD}, 1 जनवरी — काउंटडाउन और शुभकामनाएँ | NextGrade',
     desc: 'नया साल {Y} {WD}, 1 जनवरी को है; जश्न 31 दिसंबर ({EWD}) की रात। लाइव काउंटडाउन, हिंदी-English शुभकामनाएँ, विक्रम संवत {VS}, निबंध और भाषण।',
+    top: ["/wishes/happy-new-year/", "💬 नए साल की 120+ शुभकामनाएँ — कॉपी करें या WhatsApp पर भेजें"],
     sections: [
       {
         h: 'नया साल {Y}: तारीख़ और दिन',
@@ -222,6 +267,7 @@ FEST_SEO['new-year'] = {
   en: {
     title: 'New Year {Y}: {WD}, 1 January — Countdown and Wishes | NextGrade',
     desc: 'New Year {Y} is on {WD}, 1 January; New Year\'s Eve is {EWD}, 31 December {PY}. Live countdown, wishes in Hindi and English, Vikram Samvat {VS}, essay and speech.',
+    top: ["/wishes/happy-new-year/", "💬 120+ New Year wishes — copy or send on WhatsApp"],
     sections: [
       {
         h: 'New Year {Y}: date and day',
@@ -250,6 +296,7 @@ FEST_SEO['new-year'] = {
   hinglish: {
     title: 'Naya Saal {Y} Kab Hai? {WD}, 1 January — Countdown aur Wishes | NextGrade',
     desc: 'Naya saal {Y} {WD}, 1 January ko hai; jashn 31 December ({EWD}) ki raat. Hindu nav varsh (Vikram Samvat {VS}), sabse pehle kahan aata hai, aur wishes.',
+    top: ["/wishes/happy-new-year/", "💬 Naye saal ki 120+ wishes — copy karein ya WhatsApp par bhejein"],
     sections: [
       {
         h: 'Naya saal {Y}: tareekh aur din',
@@ -278,6 +325,7 @@ FEST_SEO['new-year'] = {
   bn: {
     title: 'নতুন বছর {Y} কবে? {WD}, ১ জানুয়ারি — কাউন্টডাউন আর শুভেচ্ছা | NextGrade',
     desc: 'নতুন বছর {Y} {WD}, 1 জানুয়ারি; উৎসব 31 ডিসেম্বর ({EWD}) রাতে। হিন্দু নববর্ষ (বিক্রম সংবৎ {VS}), সবার আগে কোথায় আসে, আর শুভেচ্ছা।',
+    top: ["/wishes/happy-new-year/", "💬 নতুন বছরের ১২০+ শুভেচ্ছা — কপি করুন বা WhatsApp-এ পাঠান"],
     sections: [
       {
         h: 'নতুন বছর {Y}: তারিখ আর বার',
@@ -675,7 +723,7 @@ FEST_SEO['republic-day'] = {
 // ---- Christmas: 25 December every year (GSC 2 Dec 2026: hi 906 impr pos 8.3 0 clicks, bn 494 pos 8.0, en 294 pos 23;
 // "christmas kab hai 2026", "christmas tree kab hai?"). Advent starts on the 4th Sunday before Christmas.
 FEST_SEO.christmas = {
-  updated: '2026-12-05',
+  updated: '2026-12-17',
   vars: (y, code) => {
     const eve = `${y}-12-24`;
     const d = new Date(Date.UTC(y, 11, 24)); d.setUTCDate(d.getUTCDate() - d.getUTCDay() - 21);
@@ -685,6 +733,7 @@ FEST_SEO.christmas = {
   hi: {
     title: 'क्रिसमस {Y} कब है? {WD}, 25 दिसंबर — इतिहास, क्रिसमस ट्री और शुभकामनाएँ | NextGrade',
     desc: 'क्रिसमस {Y} {WD}, 25 दिसंबर को है; क्रिसमस ईव {EWD}, 24 दिसंबर की रात। 25 दिसंबर ही क्यों, क्रिसमस ट्री कब सजाएँ, सांता क्लॉज़ की कहानी, भारत में क्रिसमस और 120+ शुभकामनाएँ।',
+    top: ["/wishes/merry-christmas/", "💬 क्रिसमस की 110+ शुभकामनाएँ — कॉपी करें या WhatsApp पर भेजें"],
     sections: [
       {
         h: 'क्रिसमस {Y}: तारीख़, दिन और छुट्टी',
@@ -712,6 +761,26 @@ FEST_SEO.christmas = {
           'भारत में करीब 2.3% लोग ईसाई हैं (जनगणना 2011), पर क्रिसमस सब मिलकर मनाते हैं। गोवा के चर्चों में मिडनाइट मास और रोशनी, केरल में घरों के बाहर कागज़ के तारे और प्लम केक, कोलकाता की पार्क स्ट्रीट की जगमगाहट, मुंबई के बांद्रा की सजावट और नागालैंड, मिज़ोरम और मेघालय में पूरे शहर का उत्सव — हर जगह इसका अपना रंग है।',
         ],
       },
+      {
+        h: "भारत में क्रिसमस कहाँ देखें — शहर-शहर",
+        p: ["भारत में हर जगह क्रिसमस का अपना रंग है। कहीं आधी रात की प्रार्थना, कहीं काग़ज़ के तारे, कहीं पूरी सड़क रोशनी से सजी।"],
+        list: ["गोवा: पुराने गोवा के बेसिलिका ऑफ़ बॉम जीसस और से कैथेड्रल जैसे पुराने चर्चों में आधी रात की प्रार्थना (मिडनाइट मास); गाँवों में तारे वाली लालटेन और यीशु के जन्म की झाँकी (क्रिब) की प्रतियोगिताएँ।", "केरल: घर के बाहर काग़ज़ या बाँस का बड़ा तारा, रात में घर-घर जाकर कैरल गाने वाली टोलियाँ, और प्लम केक। कोच्चि का फ़ोर्ट कोच्चि इलाक़ा दिसंबर भर सजा रहता है।", "कोलकाता: पार्क स्ट्रीट की रोशनी और मेला, सेंट पॉल्स कैथेड्रल में आधी रात की प्रार्थना, और बो बैरक्स में एंग्लो-इंडियन परिवारों का जश्न।", "मेघालय, नागालैंड और मिज़ोरम: यहाँ ज़्यादातर लोग ईसाई हैं, इसलिए पूरे शहर रोशनी से जगमगाते हैं; शिलांग की गलियाँ, चर्च के गायक दल और सबका साथ बैठकर खाना इस त्योहार की पहचान है।", "मुंबई: बांद्रा का माउंट मेरी इलाक़ा और हिल रोड की सजावट।", "दिल्ली और चेन्नई: दिल्ली के सेक्रेड हार्ट कैथेड्रल और चेन्नई के सांथोम बेसिलिका में आधी रात की प्रार्थना में भारी भीड़ होती है।"],
+      },
+      {
+        h: "प्लम केक — भारत के क्रिसमस की ख़ुशबू",
+        p: ["भारत में क्रिसमस का मतलब ही प्लम केक है। इसमें किशमिश, खजूर, संतरे के छिलके और मेवे कई हफ़्ते पहले भिगो दिए जाते हैं (कई घरों में फलों के रस में), फिर मसालों के साथ गाढ़ा, गहरे रंग का केक बनता है। कई होटल नवंबर में \"केक मिक्सिंग\" का जश्न भी करते हैं, जिसमें सब मिलकर मेवे मिलाते हैं।", "नाम में \"प्लम\" होने पर भी इसमें आलूबुख़ारा ज़रूरी नहीं। पुरानी अंग्रेज़ी में सूखे फल और किशमिश को ही \"प्लम\" कहा जाता था। यह केक इंग्लैंड के \"प्लम पुडिंग\" से आया और केरल, गोवा और कोलकाता की बेकरियों ने इसे भारत का अपना बना दिया।"],
+        list: [],
+      },
+      {
+        h: "बच्चों के लिए सांता की कहानी: मोज़े क्यों टाँगते हैं?",
+        p: ["बहुत पुरानी बात है। मायरा नाम के शहर में निकोलस नाम के एक दयालु पादरी रहते थे। उन्हें पता चला कि एक ग़रीब आदमी की तीन बेटियाँ हैं और घर में खाने तक के पैसे नहीं। निकोलस मदद करना चाहते थे, पर चाहते थे कि किसी को पता न चले।", "कहानी कहती है कि एक रात वे चुपके से उस घर के पास गए और सोने के सिक्कों की थैली अंदर डाल दी। थैली आग के पास सूखने के लिए टँगे मोज़े में जा गिरी। सुबह बेटियों ने मोज़े में सिक्के देखे तो ख़ुशी से उछल पड़ीं। तभी से बच्चे क्रिसमस की रात मोज़ा टाँगते हैं, इस उम्मीद में कि सुबह उसमें कोई तोहफ़ा होगा।", "इस कहानी की असली सीख यही है: सबसे अच्छा तोहफ़ा वह है जो बिना नाम चाहे, किसी की ज़रूरत देखकर दिया जाए।"],
+        list: [],
+      },
+      {
+        h: "क्रिसमस पर गाए जाने वाले मशहूर कैरल",
+        p: ["कैरल ख़ुशी के गीत हैं जो क्रिसमस की रात और उससे पहले के दिनों में गाए जाते हैं। भारत में चर्च इन्हें हिंदी, मलयालम, कोंकणी, खासी, मिज़ो और कई भाषाओं में भी गाते हैं।"],
+        list: ["साइलेंट नाइट: जर्मन भाषा में लिखा गया, पहली बार 1818 में ऑस्ट्रिया के ओबर्नडॉर्फ़ गाँव के चर्च में गिटार के साथ गाया गया।", "जिंगल बेल्स: अमेरिका में जेम्स लॉर्ड पियरपॉन्ट ने लिखा (1857 में छपा)। यह बर्फ़ में घोड़ा-गाड़ी की सवारी का गीत है और इसमें क्रिसमस शब्द आता ही नहीं।", "जॉय टू द वर्ल्ड: इसके शब्द आइज़क वॉट्स ने 1719 में लिखे थे।", "वी विश यू अ मेरी क्रिसमस: इंग्लैंड का पुराना लोकगीत, जिसमें गाने वाले \"फ़िगी पुडिंग\" माँगते हैं।", "ओ कम, ऑल ये फ़ेथफ़ुल: लैटिन भजन \"आदेस्ते फ़िदेलेस\", 18वीं सदी का।"],
+      },
     ],
     links: { h: 'क्रिसमस से जुड़े पेज', items: [['/wishes/merry-christmas/', '🎄 मेरी क्रिसमस — 120+ शुभकामनाएँ हिंदी और English में'], ['/celebrate/christmas/', '✨ नाम वाली एनिमेटेड क्रिसमस विश'], ['/naam-wali-image/christmas/', '🖼️ नाम वाली क्रिसमस इमेज'], ['/nibandh/christmas/', '📝 क्रिसमस पर निबंध'], ['/speech/christmas/', '🎤 क्रिसमस पर भाषण'], ['/games/christmas/', '🎮 क्रिसमस गेम']] },
     faq: [
@@ -725,6 +794,7 @@ FEST_SEO.christmas = {
   en: {
     title: 'Christmas {Y}: {WD}, 25 December — Why 25 Dec, Christmas Tree, Santa | NextGrade',
     desc: 'Christmas {Y} is on {WD}, 25 December, and Christmas Eve on {EWD}, 24 December. Why 25 December, when to put up the tree, who Santa Claus was, Christmas in India and 120+ wishes.',
+    top: ["/wishes/merry-christmas/", "💬 110+ Christmas wishes — copy or send on WhatsApp"],
     sections: [
       {
         h: 'Christmas {Y}: date, day and holiday',
@@ -752,6 +822,26 @@ FEST_SEO.christmas = {
           'About 2.3% of Indians are Christian (Census 2011), but everyone joins in. Goa’s churches fill for midnight mass, Kerala homes hang paper stars and bake plum cake, Kolkata’s Park Street and Mumbai’s Bandra glow with lights, and in Nagaland, Mizoram and Meghalaya whole towns celebrate.',
         ],
       },
+      {
+        h: "Where to see Christmas in India — city by city",
+        p: ["Christmas looks different in every part of India: midnight prayers in one place, paper stars in another, whole streets of lights in a third."],
+        list: ["Goa: midnight mass in old churches such as the Basilica of Bom Jesus and the Se Cathedral in Old Goa; star lanterns and village contests for the best crib (nativity scene).", "Kerala: a big paper or bamboo star outside every Christian home, carol groups going house to house at night, and plum cake. Fort Kochi stays lit up all December.", "Kolkata: the lights and fair on Park Street, midnight mass at St Paul’s Cathedral, and the Anglo-Indian families of Bow Barracks celebrating together.", "Meghalaya, Nagaland and Mizoram: most people here are Christian, so whole towns glow; Shillong’s streets, church choirs and shared community meals are the heart of the festival.", "Mumbai: the Mount Mary area of Bandra and the decorations on Hill Road.", "Delhi and Chennai: huge crowds for midnight mass at Delhi’s Sacred Heart Cathedral and Chennai’s Santhome Basilica."],
+      },
+      {
+        h: "Plum cake — the smell of an Indian Christmas",
+        p: ["In India, Christmas means plum cake. Raisins, dates, orange peel and nuts are soaked weeks ahead (in many homes in fruit juice), then baked with spices into a rich, dark cake. Many hotels hold a “cake mixing” in November where everyone mixes the fruit together.", "Despite the name, it needs no plums. In old English, “plums” meant raisins and dried fruit. The cake came from England’s plum pudding, and the bakeries of Kerala, Goa and Kolkata made it India’s own."],
+        list: [],
+      },
+      {
+        h: "A Santa story for children: why do we hang stockings?",
+        p: ["Long ago, in a town called Myra, there lived a kind bishop named Nicholas. He heard that a poor man had three daughters and no money even for food. Nicholas wanted to help, but he did not want anyone to know.", "The story says that one night he crept up to the house and dropped a bag of gold coins inside. It fell into a stocking hung by the fire to dry. In the morning the girls found the coins and jumped with joy. That is why children hang a stocking on Christmas night, hoping to find a gift in it by morning.", "The real lesson of the story: the best gift is the one given quietly, because someone needed it, without wanting your name on it."],
+        list: [],
+      },
+      {
+        h: "Famous carols you will hear at Christmas",
+        p: ["Carols are songs of joy sung on Christmas night and in the days before. Indian churches also sing them in Hindi, Malayalam, Konkani, Khasi, Mizo and many other languages."],
+        list: ["Silent Night: written in German and first sung in 1818 in the church of Oberndorf, a village in Austria, with a guitar.", "Jingle Bells: written in the USA by James Lord Pierpont (published 1857). It is about a sleigh ride in the snow and never says the word Christmas.", "Joy to the World: words written by Isaac Watts in 1719.", "We Wish You a Merry Christmas: an old English folk carol in which the singers ask for “figgy pudding”.", "O Come, All Ye Faithful: the Latin hymn “Adeste Fideles”, from the 18th century."],
+      },
     ],
     links: { h: 'More for Christmas', items: [['/wishes/merry-christmas/', '🎄 Merry Christmas — 120+ wishes in Hindi and English'], ['/celebrate/christmas/', '✨ Animated Christmas wish with your name'], ['/naam-wali-image/christmas/', '🖼️ Christmas image with your name'], ['/nibandh/christmas/', '📝 Essay on Christmas'], ['/speech/christmas/', '🎤 Christmas speech'], ['/games/christmas/', '🎮 Christmas game']] },
     faq: [
@@ -765,6 +855,7 @@ FEST_SEO.christmas = {
   hinglish: {
     title: 'Christmas {Y} kab hai? {WD}, 25 December — Itihaas, Christmas Tree aur Wishes | NextGrade',
     desc: 'Christmas {Y} {WD}, 25 December ko hai; Christmas Eve {EWD}, 24 December ki raat. 25 December hi kyun, Christmas tree kab sajayein, Santa Claus ki kahani aur 120+ wishes.',
+    top: ["/wishes/merry-christmas/", "💬 Christmas ki 110+ wishes — copy karein ya WhatsApp par bhejein"],
     sections: [
       {
         h: 'Christmas {Y}: tareekh, din aur chhutti',
@@ -786,6 +877,26 @@ FEST_SEO.christmas = {
           'Santa Claus ki kahani Sant Nicholas se aayi hai, jo chauthi sadi mein Myra (aaj ke Turkey mein) ke bishop the aur gareebon aur bachchon ko chupke se tohfe dete the. Dutch log unhe "Sinterklaas" kehte the, aur America pahunchkar yahi naam "Santa Claus" ban gaya.',
         ],
       },
+      {
+        h: "Bharat mein Christmas kahan dekhein — shehar-shehar",
+        p: ["Bharat mein har jagah Christmas ka apna rang hai. Kahin aadhi raat ki prarthana, kahin kaagaz ke taare, kahin poori sadak roshni se saji."],
+        list: ["Goa: Old Goa ke Basilica of Bom Jesus aur Se Cathedral jaise purane churchon mein aadhi raat ki prarthana (midnight mass); gaanvon mein taare wali laaltein aur Yeshu ke janm ki jhaanki (crib) ki pratiyogita.", "Kerala: ghar ke bahar kaagaz ya baans ka bada taara, raat mein ghar-ghar jaakar carol gaane wali toliyan, aur plum cake. Fort Kochi poore December saja rehta hai.", "Kolkata: Park Street ki roshni aur mela, St Paul’s Cathedral mein aadhi raat ki prarthana, aur Bow Barracks mein Anglo-Indian parivaron ka jashn.", "Meghalaya, Nagaland aur Mizoram: yahan zyadatar log Isaai hain, isliye poore shehar roshni se jagmagaate hain; Shillong ki galiyan, church ke gaayak dal aur sabka saath baithkar khaana is tyohaar ki pehchaan hai.", "Mumbai: Bandra ka Mount Mary ilaaka aur Hill Road ki sajaawat.", "Delhi aur Chennai: Delhi ke Sacred Heart Cathedral aur Chennai ke Santhome Basilica mein aadhi raat ki prarthana mein bhaari bheed hoti hai."],
+      },
+      {
+        h: "Plum cake — Bharat ke Christmas ki khushboo",
+        p: ["Bharat mein Christmas ka matlab hi plum cake hai. Ismein kishmish, khajoor, santre ke chhilke aur meve kai hafte pehle bhigo diye jaate hain (kai gharon mein phalon ke ras mein), phir masalon ke saath gaadha, gehre rang ka cake banta hai. Kai hotel November mein \"cake mixing\" ka jashn bhi karte hain.", "Naam mein \"plum\" hone par bhi ismein aaloobukhara zaroori nahi. Purani angrezi mein sookhe phal aur kishmish ko hi \"plum\" kaha jaata tha. Yeh cake England ke \"plum pudding\" se aaya aur Kerala, Goa aur Kolkata ki bakeryon ne ise Bharat ka apna bana diya."],
+        list: [],
+      },
+      {
+        h: "Bachchon ke liye Santa ki kahani: mooze kyun taangte hain?",
+        p: ["Bahut purani baat hai. Myra naam ke shehar mein Nicholas naam ke ek dayaalu paadri rehte the. Unhein pata chala ki ek gareeb aadmi ki teen betiyan hain aur ghar mein khaane tak ke paise nahi. Nicholas madad karna chahte the, par chahte the ki kisi ko pata na chale.", "Kahani kehti hai ki ek raat woh chupke se us ghar ke paas gaye aur sone ke sikkon ki thaili andar daal di. Thaili aag ke paas sookhne ke liye tange mooze mein ja giri. Subah betiyon ne mooze mein sikke dekhe to khushi se uchhal padin. Tabhi se bachche Christmas ki raat moza taangte hain, is ummeed mein ki subah usmein koi tohfa hoga.", "Is kahani ki asli seekh yahi hai: sabse achha tohfa woh hai jo bina naam chahe, kisi ki zaroorat dekhkar diya jaaye."],
+        list: [],
+      },
+      {
+        h: "Christmas par gaaye jaane wale mashhoor carol",
+        p: ["Carol khushi ke geet hain jo Christmas ki raat aur usse pehle ke dinon mein gaaye jaate hain. Bharat mein church inhein Hindi, Malayalam, Konkani, Khasi, Mizo aur kai bhashaon mein bhi gaate hain."],
+        list: ["Silent Night: German bhasha mein likha gaya, pehli baar 1818 mein Austria ke Oberndorf gaanv ke church mein guitar ke saath gaaya gaya.", "Jingle Bells: America mein James Lord Pierpont ne likha (1857 mein chhapa). Yeh barf mein ghoda-gaadi ki sawaari ka geet hai aur ismein Christmas shabd aata hi nahi.", "Joy to the World: iske shabd Isaac Watts ne 1719 mein likhe the.", "We Wish You a Merry Christmas: England ka purana lokgeet, jismein gaane wale \"figgy pudding\" maangte hain.", "O Come, All Ye Faithful: Latin bhajan \"Adeste Fideles\", 18vi sadi ka."],
+      },
     ],
     links: { h: 'Christmas se jude pages', items: [['/wishes/merry-christmas/', '🎄 Merry Christmas — 120+ wishes Hindi aur English mein'], ['/celebrate/christmas/', '✨ Naam wali animated Christmas wish'], ['/naam-wali-image/christmas/', '🖼️ Naam wali Christmas image'], ['/nibandh/christmas/', '📝 Christmas par nibandh'], ['/speech/christmas/', '🎤 Christmas speech'], ['/games/christmas/', '🎮 Christmas game']] },
     faq: [
@@ -798,6 +909,7 @@ FEST_SEO.christmas = {
   bn: {
     title: 'বড়দিন {Y} কবে? {WD}, 25 ডিসেম্বর — ইতিহাস, ক্রিসমাস ট্রি আর শুভেচ্ছা | NextGrade',
     desc: 'বড়দিন {Y} {WD}, 25 ডিসেম্বর; ক্রিসমাস ইভ {EWD}, 24 ডিসেম্বর রাতে। কেন 25 ডিসেম্বর, ক্রিসমাস ট্রি কবে সাজাবে, সান্তা ক্লজের গল্প, পার্ক স্ট্রিট আর 120+ শুভেচ্ছা।',
+    top: ["/wishes/merry-christmas/", "💬 বড়দিনের ১১০+ শুভেচ্ছা — কপি করুন বা WhatsApp-এ পাঠান"],
     sections: [
       {
         h: 'বড়দিন {Y}: তারিখ, বার আর ছুটি',
@@ -818,6 +930,26 @@ FEST_SEO.christmas = {
         p: [
           'বড়দিনে কলকাতার পার্ক স্ট্রিট আলোয় ঝলমল করে, সেন্ট পলস ক্যাথিড্রাল আর বো ব্যারাকে ভিড় জমে, আর নিউ মার্কেটের পুরোনো বেকারির কেক কিনতে লাইন পড়ে। বাংলায় বড়দিন মানেই সবার উৎসব।',
         ],
+      },
+      {
+        h: "ভারতে বড়দিন কোথায় দেখবেন — শহর ধরে ধরে",
+        p: ["ভারতের প্রতিটি জায়গায় বড়দিনের নিজস্ব রং। কোথাও মাঝরাতের প্রার্থনা, কোথাও কাগজের তারা, কোথাও পুরো রাস্তা আলোয় সাজানো।"],
+        list: ["কলকাতা: পার্ক স্ট্রিটের আলো আর মেলা, সেন্ট পল’স ক্যাথিড্রালে মাঝরাতের প্রার্থনা, আর বো ব্যারাকসে অ্যাংলো-ইন্ডিয়ান পরিবারগুলোর উৎসব।", "গোয়া: ওল্ড গোয়ার ব্যাসিলিকা অফ বম জেসাস আর সে ক্যাথিড্রালের মতো পুরোনো গির্জায় মাঝরাতের প্রার্থনা (মিডনাইট মাস); গ্রামে তারা-লণ্ঠন আর যিশুর জন্মের দৃশ্য (ক্রিব) সাজানোর প্রতিযোগিতা।", "কেরল: বাড়ির বাইরে কাগজ বা বাঁশের বড় তারা, রাতে বাড়ি বাড়ি ক্যারল গাওয়ার দল, আর প্লাম কেক। ফোর্ট কোচি গোটা ডিসেম্বর সেজে থাকে।", "মেঘালয়, নাগাল্যান্ড আর মিজোরাম: এখানে বেশির ভাগ মানুষ খ্রিস্টান, তাই গোটা শহর আলোয় ঝলমল করে; শিলংয়ের রাস্তা, গির্জার গায়কদল আর সবাই মিলে খাওয়া এই উৎসবের প্রাণ।", "মুম্বই: বান্দ্রার মাউন্ট মেরি এলাকা আর হিল রোডের সাজ।", "দিল্লি আর চেন্নাই: দিল্লির সেক্রেড হার্ট ক্যাথিড্রাল আর চেন্নাইয়ের সান্থোম ব্যাসিলিকায় মাঝরাতের প্রার্থনায় বিরাট ভিড় হয়।"],
+      },
+      {
+        h: "প্লাম কেক — ভারতের বড়দিনের গন্ধ",
+        p: ["ভারতে বড়দিন মানেই প্লাম কেক। কিশমিশ, খেজুর, কমলালেবুর খোসা আর বাদাম কয়েক সপ্তাহ আগে ভিজিয়ে রাখা হয় (অনেক বাড়িতে ফলের রসে), তারপর মশলা দিয়ে ঘন, গাঢ় রঙের কেক তৈরি হয়। অনেক হোটেল নভেম্বরে \"কেক মিক্সিং\" উৎসবও করে।", "নামে \"প্লাম\" থাকলেও এতে আলুবোখারা লাগে না। পুরোনো ইংরেজিতে শুকনো ফল আর কিশমিশকেই \"প্লাম\" বলা হত। এই কেক এসেছে ইংল্যান্ডের \"প্লাম পুডিং\" থেকে, আর কলকাতা, কেরল ও গোয়ার বেকারিগুলো একে ভারতের নিজের করে নিয়েছে।"],
+        list: [],
+      },
+      {
+        h: "ছোটদের জন্য সান্তার গল্প: মোজা কেন ঝোলানো হয়?",
+        p: ["অনেক দিন আগে মিরা নামের এক শহরে নিকোলাস নামে এক দয়ালু পাদ্রি থাকতেন। তিনি শুনলেন, এক গরিব লোকের তিন মেয়ে, ঘরে খাবারের পয়সাও নেই। নিকোলাস সাহায্য করতে চাইলেন, কিন্তু চাইলেন কেউ যেন জানতে না পারে।", "গল্প বলে, এক রাতে তিনি চুপিচুপি সেই বাড়ির কাছে গিয়ে সোনার মোহরের থলি ভেতরে ফেলে দিলেন। থলিটা আগুনের পাশে শুকোতে দেওয়া মোজার মধ্যে গিয়ে পড়ল। সকালে মেয়েরা মোজায় মোহর দেখে আনন্দে লাফিয়ে উঠল। সেই থেকে বড়দিনের রাতে বাচ্চারা মোজা ঝোলায়, এই আশায় যে সকালে তাতে কোনো উপহার থাকবে।", "এই গল্পের আসল শিক্ষা: সবচেয়ে ভালো উপহার সেটাই, যা নাম না চেয়ে, কারও দরকার দেখে দেওয়া হয়।"],
+        list: [],
+      },
+      {
+        h: "বড়দিনের বিখ্যাত ক্যারল",
+        p: ["ক্যারল হলো আনন্দের গান, যা বড়দিনের রাতে আর তার আগের দিনগুলোতে গাওয়া হয়। ভারতের গির্জায় এগুলো বাংলা, হিন্দি, মালয়ালম, খাসি, মিজো-সহ নানা ভাষায় গাওয়া হয়।"],
+        list: ["সাইলেন্ট নাইট: জার্মান ভাষায় লেখা, প্রথম গাওয়া হয় 1818 সালে অস্ট্রিয়ার ওবার্নডর্ফ গ্রামের গির্জায়, গিটারের সঙ্গে।", "জিঙ্গল বেলস: আমেরিকায় জেমস লর্ড পিয়ারপন্ট লেখেন (1857 সালে ছাপা)। এটি বরফে স্লেজ গাড়িতে চড়ার গান, এতে ক্রিসমাস শব্দটাই নেই।", "জয় টু দ্য ওয়ার্ল্ড: এর কথা আইজ্যাক ওয়াটস লেখেন 1719 সালে।", "উই উইশ ইউ আ মেরি ক্রিসমাস: ইংল্যান্ডের পুরোনো লোকগীতি, যাতে গায়কেরা \"ফিগি পুডিং\" চায়।", "ও কাম, অল ইয়ে ফেইথফুল: লাতিন স্তোত্র \"আদেস্তে ফিদেলেস\", 18 শতকের।"],
       },
     ],
     links: { h: 'বড়দিনের আরও পাতা', items: [['/wishes/merry-christmas/', '🎄 মেরি ক্রিসমাস — 120+ শুভেচ্ছা হিন্দি আর English-এ'], ['/celebrate/christmas/', '✨ নাম দিয়ে অ্যানিমেটেড ক্রিসমাস উইশ'], ['/naam-wali-image/christmas/', '🖼️ নাম দিয়ে ক্রিসমাস ছবি'], ['/nibandh/christmas/', '📝 বড়দিনের রচনা'], ['/speech/christmas/', '🎤 বড়দিনের বক্তৃতা'], ['/games/christmas/', '🎮 ক্রিসমাস গেম']] },
@@ -847,7 +979,8 @@ const festSeo = (slug, code, nd) => {
   return {
     title: fill(T.title),
     desc: fill(T.desc),
-    sections: T.sections.filter(keep).map((s) => ({ h: fill(s.h), p: s.p.filter(keep).map((p) => fill(typeof p === 'string' ? p : p.t)) })),
+    sections: T.sections.filter(keep).map((s) => ({ h: fill(s.h), p: s.p.filter(keep).map((p) => fill(typeof p === 'string' ? p : p.t)), list: s.list ? s.list.filter(keep).map((li) => fill(typeof li === 'string' ? li : li.t)) : null })),
+    top: T.top ? [T.top[0], fill(T.top[1])] : null, // wishes link right under the answer box (S1–S3, 17 Dec 2026)
     faq: T.faq.filter(keep).map((f) => ({ q: fill(f.q), a: fill(f.a) })),
     links: T.links ? { h: T.links.h, items: T.links.items.map(([href, label]) => [href, fill(label)]) } : null,
   };
