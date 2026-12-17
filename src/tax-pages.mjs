@@ -27,7 +27,11 @@ export const SALARIES = [...Array.from({ length: 26 }, (_, i) => (i + 5) * 1e5),
 const slugOf = (v) => `${String(v / 1e5).replace('.', '-')}-lakh-salary`;
 // 3 Dec 2026 (GSC: 12 salary pages crawled but not indexed): only these amounts are in Google and the sitemap;
 // every other amount stays live for visitors and is linked from the table, as noindex, follow.
-export const SALARY_INDEXED = [5e5, 7e5, 8e5, 10e5, 12e5, 12.75e5, 15e5, 18e5, 20e5, 25e5, 30e5, 40e5, 50e5, 100e5];
+// 17 Dec 2026 (AdSense A6): these pages are one template with only the number changed; 3 months of GSC (to 13 Dec)
+// gave all of them 6 clicks. Until AdSense approves, only the two amounts that had clicks stay indexed (no ads on any:
+// build.mjs NO_AD_RE). The real answers live on /income-tax/ and /income-tax/new-vs-old-regime/.
+// Was: [5e5, 7e5, 8e5, 10e5, 12e5, 12.75e5, 15e5, 18e5, 20e5, 25e5, 30e5, 40e5, 50e5, 100e5]
+export const SALARY_INDEXED = [8e5, 40e5];
 const lakh = (v) => `${+(v / 1e5).toFixed(2)}`;
 const inr = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
 

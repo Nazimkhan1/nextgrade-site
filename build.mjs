@@ -432,7 +432,8 @@ const thinTemplate = (L, path) => {
 // Until AdSense approves the site: no ad code on RTO code pages either. They stay indexed (≈40% of search clicks)
 // but are one template per code, and AdSense says "don't place the ad code on auto-generated pages". Remove after approval.
 // Kids pages (/kids/…) never carry ads: they are made for children (AdSense child-directed rules, COPPA).
-const NO_AD_RE = /^\/rto\/[^/]+\/$|^\/kids\//;
+// A6 (17 Dec 2026): the "tax on ₹N lakh salary" pages are one template with only the number changed → no ads until approval.
+const NO_AD_RE = /^\/rto\/[^/]+\/$|^\/kids\/|^\/income-tax\/[\d-]+-lakh-salary\/$/;
 function page(L, { path, title, description, body, jsonLd = [], scripts = [], langs = LANGS, extraFonts = '', noindex = false, altLangs = langs, ogImage = OG_BY_PATH[path] }) {
   const T = ui[L.code];
   noindex = noindex || thinTemplate(L, path);
