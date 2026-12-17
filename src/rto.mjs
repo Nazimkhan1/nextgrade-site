@@ -3,6 +3,7 @@
  * (Hindi + English only, to avoid thin duplicates). Data: src/rto-data.mjs (Wikipedia list, CC BY-SA — credited on page).
  */
 import { RTO } from './rto-data.mjs';
+import { hubExtraHtml } from './hub-extra.mjs';
 import { CITIES } from './weather-cities.mjs';
 import { RTO_HI } from './rto-hi-names.mjs';
 import { STATE_GUIDE } from './rto-state-guides.mjs';
@@ -60,7 +61,8 @@ export function buildRto(L, { page, write, P, esc, T, breadcrumbLd, LANGS }) {
     jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.nav, hub]])],
     body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › ${esc(X.nav)}</p>
 <h1>${esc(X.hubH1)}</h1><p class="lead">${esc(X.hubLead)}</p>${search}
-<h2>${esc(X.statesH)}</h2><p class="chips">${stLinks}</p><div class="ad" aria-hidden="true"></div><p class="note">${esc(X.src)}</p></div>`,
+<h2>${esc(X.statesH)}</h2><p class="chips">${stLinks}</p><div class="ad" aria-hidden="true"></div>
+${hubExtraHtml('rto', code, esc)}<p class="note">${esc(X.src)}</p></div>`,
   }));
   const codeLinks = code === 'hi' || code === 'en';
   for (const s of STATES) {

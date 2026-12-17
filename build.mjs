@@ -1449,6 +1449,7 @@ ${hubExtraHtml('wish-card', L.code, esc)}
 ${(() => { const G = { hi: ['🏃 अक्षर दौड़ — खेलो और सीखो', 'अपना नाम लिखो, दौड़ो और 1 2 3, A B C, क ख ग पकड़ो — हर अक्षर बोलकर सुनाएगा।'], en: ['🏃 Akshar Daud — run and learn', 'Type your name, run and catch 1 2 3, A B C, क ख ग — each one is read out aloud.'], hinglish: ['🏃 Akshar Daud — khelo aur seekho', 'Apna naam likho, daudo aur 1 2 3, A B C, क ख ग pakdo — har akshar bolkar sunayega.'], bn: ['🏃 অক্ষর দৌড় — খেলো আর শেখো', 'নিজের নাম লেখো, দৌড়াও আর ধরো ১ ২ ৩, A B C, অ আ ক খ — প্রতিটি অক্ষর বলে শোনাবে।'] }[L.code]; const gl = { hi: 'hi', en: 'en', hinglish: 'hinglish', bn: 'bn' }[L.code]; return `<a class="card" style="display:block;margin:0 0 16px;border:2px solid var(--brand)" href="/games/akshar-daud/?lang=${gl}"><h3 style="margin:0 0 4px">${esc(G[0])}</h3><p style="margin:0">${esc(G[1])}</p></a>`; })()}
 ${(() => { const G = { hi: ['✍️ जादुई स्लेट — उंगली से लिखो', 'LCD राइटिंग टैबलेट जैसी काली स्लेट: चमकती लाइन, 🗑️ से एक टैप में साफ़, अ A 1 देखकर लिखना सीखो।'], en: ['✍️ Magic Slate — write with your finger', 'A black slate like an LCD writing tablet: glowing lines, 🗑️ clears in one tap, trace अ A 1 to learn writing.'], hinglish: ['✍️ Jaadui Slate — ungli se likho', 'LCD writing tablet jaisi kaali slate: chamakti line, 🗑️ se ek tap mein saaf, अ A 1 dekh kar likhna seekho.'], bn: ['✍️ জাদু স্লেট — আঙুলে লেখো', 'LCD রাইটিং ট্যাবলেটের মতো কালো স্লেট: উজ্জ্বল লাইন, 🗑️ এক ট্যাপে মোছে, অ A 1 দেখে লিখতে শেখো।'] }[L.code]; return `<a class="card" style="display:block;margin:0 0 16px;border:2px solid var(--brand)" href="/tools/jaadui-slate/?lang=${L.code}"><h3 style="margin:0 0 4px">${esc(G[0])}</h3><p style="margin:0">${esc(G[1])}</p></a>`; })()}
 <div class="grid">${KIDS_SETS.map((s) => `<a class="card" href="${P(L, `/kids/${s.slug}/`)}"><span class="emoji" aria-hidden="true">${s.emoji}</span><h3>${esc(s.name[L.code] || s.name.en)}</h3></a>`).join('')}</div>
+${hubExtraHtml('kids', L.code, esc)}
 </div>`,
     }));
     // One flashcard page. key = file/audio key (set slug, or "<set>-<child>" for sub-pages); parent = [name, path] for sub-pages.
@@ -1547,6 +1548,7 @@ ${siblings ? `<h2>${esc(parent[0])}</h2>
 <h1>${s.emoji} ${esc(nm)}</h1>
 <p class="lead">${esc(seo ? seo[1] : KU.pageLead)}</p>
 <div class="grid">${kids.map(([n, href, c]) => `<a class="card" href="${P(L, href)}"><span class="emoji" aria-hidden="true">${(L.code === 'bn' && c.emojiBn) || c.emoji}</span><h3>${esc(n)}</h3></a>`).join('')}</div>
+${((X, H) => (X ? `<h2>${esc(H[0])}</h2>\n<p>${esc(X.intro)}</p>\n<h3>${esc(H[1])}</h3>\n<ul>${X.acts.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>\n<h3>${esc(H[2])}</h3>\n${X.faq.map(([q, a]) => `<p><b>${esc(q)}</b><br>${esc(a)}</p>`).join('')}` : ''))(KIDS_EXTRA[s.slug] && KIDS_EXTRA[s.slug][L.code], KIDS_EXTRA_H[L.code] || KIDS_EXTRA_H.en)}
 </div>`,
       }));
       const sibs = kids.map(([n, href]) => [n, href]);
@@ -2717,7 +2719,7 @@ if (!process.env.NO_PRERENDER) await (await import('./scripts/prerender.mjs')).d
 // AD_MIN_WORDS words keeps its index status but loses the ad script ("don't place the ad code on pages with
 // little to no original content"). Runs last, after tools are prerendered, so their added text counts.
 {
-  const AD_MIN_WORDS = 400;
+  const AD_MIN_WORDS = 600; // A9 17 Dec 2026: was 400; our own rule is ≥ 600 words of real text on every page with ads
   const AD_TAG = /<script async src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=[^"]+" crossorigin="anonymous"><\/script>\n?/;
   const words = (h) => {
     const m = /<main[^>]*>([\s\S]*)<\/main>/.exec(h);

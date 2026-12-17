@@ -194,7 +194,7 @@ export const FF_PLUS = {
   },
   ipl: {
     updated: '2026-12-06',
-    title: L4('IPL का फुल फॉर्म: Indian Premier League — टीमें, फ़ॉर्मैट | NextGrade', 'IPL Full Form: Indian Premier League — Teams, Format | NextGrade', 'IPL Full Form: Indian Premier League — Teams, Format | NextGrade', 'IPL-এর ফুল ফর্ম: Indian Premier League | NextGrade'),
+    title: L4('IPL का फुल फॉर्म: Indian Premier League — टीमें, फ़ॉर्मैट | NextGrade', 'IPL Full Form: Indian Premier League — Teams, Format | NextGrade', 'IPL ka Full Form: Indian Premier League — Teams, Format | NextGrade', 'IPL-এর ফুল ফর্ম: Indian Premier League | NextGrade'),
     desc: L4('IPL का फुल फॉर्म Indian Premier League है — BCCI की T20 क्रिकेट लीग। कब शुरू हुई, कितनी टीमें, कौन-सा फ़ॉर्मैट और आम तौर पर किस महीने खेली जाती है।', 'IPL stands for Indian Premier League — the BCCI’s T20 cricket league. When it started, how many teams, the format and the months it is usually played.', 'IPL ka full form Indian Premier League hai — BCCI ki T20 cricket league. Kab shuru hui, kitni teams, kaunsa format aur aam taur par kis mahine khelte hain.', 'IPL-এর ফুল ফর্ম Indian Premier League — BCCI-র T20 ক্রিকেট লিগ। কবে শুরু, কটা দল, ফরম্যাট আর সাধারণত কোন মাসে খেলা হয়।'),
     facts: {
       hi: [['पूरा नाम', 'Indian Premier League'], ['हिंदी में', 'इंडियन प्रीमियर लीग'], ['चलाता कौन है', 'BCCI (भारतीय क्रिकेट कंट्रोल बोर्ड)'], ['पहला सीज़न', '2008'], ['फ़ॉर्मैट', 'T20 — हर टीम 20 ओवर'], ['टीमें', '10 (2022 से)'], ['कब खेला जाता है', 'आम तौर पर मार्च के आख़िर से मई तक']],
@@ -212,7 +212,7 @@ export const FF_PLUS = {
   },
   icc: {
     updated: '2026-12-06',
-    title: L4('ICC का फुल फॉर्म: International Cricket Council | NextGrade', 'ICC Full Form: International Cricket Council | NextGrade', 'ICC Full Form: International Cricket Council | NextGrade', 'ICC-এর ফুল ফর্ম: International Cricket Council | NextGrade'),
+    title: L4('ICC का फुल फॉर्म: International Cricket Council | NextGrade', 'ICC Full Form: International Cricket Council | NextGrade', 'ICC ka Full Form: International Cricket Council | NextGrade', 'ICC-এর ফুল ফর্ম: International Cricket Council | NextGrade'),
     desc: L4('क्रिकेट में ICC = International Cricket Council (मुख्यालय दुबई, 1909 से)। इसके टूर्नामेंट, और दूसरे ICC: International Criminal Court और Indian Chamber of Commerce।', 'In cricket ICC = International Cricket Council (Dubai, since 1909). Its tournaments, plus the other ICCs: International Criminal Court, Indian Chamber of Commerce.', 'Cricket mein ICC = International Cricket Council (Dubai, 1909 se). Iske tournament, aur doosre ICC: International Criminal Court, Indian Chamber of Commerce.', 'ক্রিকেটে ICC = International Cricket Council (সদর দফতর দুবাই, 1909 থেকে)। এর টুর্নামেন্ট আর অন্য ICC: আন্তর্জাতিক অপরাধ আদালত, Indian Chamber of Commerce।'),
     facts: {
       hi: [['पूरा नाम', 'International Cricket Council'], ['हिंदी में', 'अंतरराष्ट्रीय क्रिकेट परिषद'], ['शुरुआत', '1909 (तब नाम Imperial Cricket Conference)'], ['मुख्यालय', 'दुबई, UAE'], ['पूर्ण सदस्य देश', '12, भारत भी'], ['बड़े टूर्नामेंट', 'वनडे वर्ल्ड कप, T20 वर्ल्ड कप, चैंपियंस ट्रॉफ़ी, वर्ल्ड टेस्ट चैंपियनशिप']],
@@ -230,7 +230,7 @@ export const FF_PLUS = {
   },
   nasa: {
     updated: '2026-12-06',
-    title: L4('NASA का फुल फॉर्म: National Aeronautics and Space Administration', 'NASA Full Form: National Aeronautics and Space Administration', 'NASA Full Form: National Aeronautics and Space Administration', 'NASA-র ফুল ফর্ম: National Aeronautics and Space Administration'),
+    title: L4('NASA का फुल फॉर्म: National Aeronautics and Space Administration', 'NASA Full Form: National Aeronautics and Space Administration', 'NASA ka Full Form: National Aeronautics and Space Administration', 'NASA-র ফুল ফর্ম: National Aeronautics and Space Administration'),
     desc: L4('NASA का फुल फॉर्म National Aeronautics and Space Administration है — अमेरिका की अंतरिक्ष एजेंसी (1958)। हिंदी में मतलब, मुख्यालय, बड़े मिशन और भारत का ISRO।', 'NASA stands for National Aeronautics and Space Administration — the US space agency (1958). Meaning, headquarters, famous missions and how it compares with India’s ISRO.', 'NASA ka full form National Aeronautics and Space Administration hai — America ki space agency (1958). Hindi matlab, headquarters, bade mission aur India ka ISRO.', 'NASA-র ফুল ফর্ম National Aeronautics and Space Administration — আমেরিকার মহাকাশ সংস্থা (1958)। মানে, সদর দফতর, বড় মিশন আর ভারতের ISRO।'),
     facts: {
       hi: [['पूरा नाम', 'National Aeronautics and Space Administration'], ['हिंदी में', 'राष्ट्रीय वैमानिकी और अंतरिक्ष प्रशासन (अमेरिका)'], ['देश', 'अमेरिका (USA)'], ['शुरुआत', '1958'], ['मुख्यालय', 'वॉशिंगटन DC'], ['सबसे मशहूर मिशन', 'अपोलो 11 — 1969 में पहली बार इंसान चाँद पर उतरा']],
@@ -320,7 +320,7 @@ export const FF_PLUS = {
   },
   mbbs: {
     updated: '2026-12-06',
-    title: L4('MBBS का फुल फॉर्म: Bachelor of Medicine, Bachelor of Surgery', 'MBBS Full Form: Bachelor of Medicine, Bachelor of Surgery', 'MBBS Full Form: Bachelor of Medicine, Bachelor of Surgery', 'MBBS-এর ফুল ফর্ম: Bachelor of Medicine and Surgery'),
+    title: L4('MBBS का फुल फॉर्म: Bachelor of Medicine, Bachelor of Surgery', 'MBBS Full Form: Bachelor of Medicine, Bachelor of Surgery', 'MBBS ka Full Form: Bachelor of Medicine, Bachelor of Surgery', 'MBBS-এর ফুল ফর্ম: Bachelor of Medicine and Surgery'),
     desc: L4('MBBS का फुल फॉर्म Bachelor of Medicine, Bachelor of Surgery है। कोर्स कितने साल का, दाख़िला NEET से कैसे, कौन-सी संस्था नियम बनाती है और MBBS के बाद क्या।', 'MBBS stands for Bachelor of Medicine, Bachelor of Surgery. Course length, admission through NEET, who regulates it and what comes after MBBS.', 'MBBS ka full form Bachelor of Medicine, Bachelor of Surgery hai. Course kitne saal ka, admission NEET se kaise, kaunsi sanstha niyam banati hai aur MBBS ke baad kya.', 'MBBS-এর ফুল ফর্ম Bachelor of Medicine, Bachelor of Surgery। কোর্স কত বছরের, NEET দিয়ে ভর্তি, কে নিয়ম বানায় আর MBBS-এর পর কী।'),
     facts: {
       hi: [['पूरा नाम', 'Bachelor of Medicine, Bachelor of Surgery'], ['लैटिन नाम से', 'Medicinae Baccalaureus, Baccalaureus Chirurgiae — इसलिए MBBS'], ['अवधि', '5.5 साल (4.5 साल पढ़ाई + 1 साल इंटर्नशिप)'], ['दाख़िला', 'NEET-UG परीक्षा से (NTA कराती है)'], ['नियम बनाने वाली संस्था', 'नेशनल मेडिकल कमीशन (NMC)'], ['योग्यता', '12वीं — फ़िज़िक्स, केमिस्ट्री, बायोलॉजी, अंग्रेज़ी']],

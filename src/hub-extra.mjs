@@ -235,6 +235,112 @@ export const HUB_EXTRA = {
       ['Are these numbers exact?', 'They are estimates worked out from the income-tax rules, for people below 60. Your final tax depends on all your income and deductions; confirm on incometax.gov.in or with a tax adviser.'],
     ] },
   },
+
+  // AdSense A9 (17 Dec 2026): the /kids/ and /rto/ hubs were < 200 words of text (SEO audit thin_lt150).
+  kids: {
+    hi: { h: 'इन पन्नों को बच्चे के साथ कैसे इस्तेमाल करें', paras: [
+      'यहाँ हर विषय एक अलग पन्ना है: कार्ड पर टैप करो तो नाम बोलकर सुनाया जाता है, और नीचे पूरी सूची, घर पर करने लायक़ खेल और माता-पिता के लिए छोटे सवाल-जवाब हैं। सब कुछ मुफ़्त है, कोई लॉगिन नहीं, और बच्चों के पन्नों पर कोई विज्ञापन नहीं।',
+      'सबसे अच्छा तरीक़ा है साथ बैठकर देखना। बच्चा कार्ड देखे, आप नाम दोहराएँ, फिर वही चीज़ घर में ढूँढें — "फ्रिज में कौन-सा फल है?" या "सीढ़ियाँ गिनो"। स्क्रीन पर सीखी बात असली चीज़ से जुड़ती है तो जल्दी याद रहती है।',
+      'भारतीय बाल रोग अकादमी (IAP) की सलाह है कि 2 साल से छोटे बच्चे को स्क्रीन न दिखाएँ और 2 से 5 साल तक दिन में 1 घंटे से कम रखें, वह भी बड़ों के साथ। इसलिए एक बार में 10–15 मिनट काफ़ी हैं।',
+    ], h2: 'उम्र के हिसाब से कहाँ से शुरू करें', list: [
+      '2–3 साल: फल, जानवर, रंग, गाड़ियाँ — चित्र और आवाज़ वाले कार्ड।',
+      '3–5 साल: गिनती, ABC, हिंदी वर्णमाला, आकृतियाँ, हफ़्ते के दिन।',
+      '5–7 साल: मात्रा वाले शब्द, बारहखड़ी, पहाड़े, महीनों के नाम।',
+    ], faq: [
+      ['क्या ये पन्ने मुफ़्त हैं?', 'हाँ, सब मुफ़्त हैं और फ़ोन पर बिना ऐप के चलते हैं।'],
+      ['आवाज़ नहीं आ रही तो क्या करें?', 'फ़ोन का साइलेंट बटन बंद करें और आवाज़ बढ़ाएँ; पहली बार कार्ड पर एक बार टैप करना पड़ता है।'],
+    ] },
+    en: { h: 'How to use these pages with your child', paras: [
+      'Each topic here is its own page: tap a card and its name is read out, and below it you will find the full list, games to play at home and short questions and answers for parents. Everything is free, there is no login, and pages for children carry no ads.',
+      'Sit with your child while you use them. Let your child look at the card, say the name together, then find the same thing at home: "which fruit is in the fridge?" or "count the stairs". A word learnt on screen sticks much faster when it is linked to the real thing.',
+      'The Indian Academy of Pediatrics advises no screens for children under 2, and under one hour a day from 2 to 5, with an adult. So 10–15 minutes at a time is plenty.',
+    ], h2: 'Where to start, by age', list: [
+      '2–3 years: fruits, animals, colours, vehicles — cards with pictures and sound.',
+      '3–5 years: counting, ABC, the Hindi alphabet, shapes, days of the week.',
+      '5–7 years: matra words, barakhadi, times tables, names of the months.',
+    ], faq: [
+      ['Are these pages free?', 'Yes, all of them, and they work in the phone browser without an app.'],
+      ['There is no sound. What should I do?', 'Turn off the phone’s silent switch and raise the volume; the first time, tap a card once to start the sound.'],
+    ] },
+    hinglish: { h: 'In pages ko bachche ke saath kaise use karein', paras: [
+      'Yahan har topic ek alag page hai: card par tap karo to naam bolkar sunaya jaata hai, aur neeche poori list, ghar par khelne laayak khel aur parents ke liye chhote sawaal-jawaab hain. Sab kuch free hai, koi login nahi, aur bachchon ke pages par koi ad nahi.',
+      'Sabse achha tareeka hai saath baithkar dekhna. Bachcha card dekhe, aap naam dohraayein, phir wahi cheez ghar mein dhoondhein — "fridge mein kaun-sa phal hai?" ya "seedhiyan gino". Screen par seekhi baat asli cheez se judti hai to jaldi yaad rehti hai.',
+      'Indian Academy of Pediatrics (IAP) ki salah hai ki 2 saal se chhote bachche ko screen na dikhayein aur 2 se 5 saal tak din mein 1 ghante se kam rakhein, woh bhi badon ke saath. Isliye ek baar mein 10–15 minute kaafi hain.',
+    ], h2: 'Umar ke hisaab se kahan se shuru karein', list: [
+      '2–3 saal: phal, jaanwar, rang, gaadiyan — tasveer aur awaaz wale card.',
+      '3–5 saal: ginti, ABC, Hindi varnamala, aakritiyan, hafte ke din.',
+      '5–7 saal: maatra wale shabd, barakhadi, pahade, mahinon ke naam.',
+    ], faq: [
+      ['Kya ye pages free hain?', 'Haan, sab free hain aur phone ke browser mein bina app ke chalte hain.'],
+      ['Awaaz nahi aa rahi to kya karein?', 'Phone ka silent button band karein aur awaaz badhayein; pehli baar card par ek baar tap karna padta hai.'],
+    ] },
+    bn: { h: 'বাচ্চার সঙ্গে এই পাতাগুলো কীভাবে ব্যবহার করবেন', paras: [
+      'এখানে প্রতিটি বিষয় আলাদা পাতা: কার্ডে ট্যাপ করলে নামটা বলে শোনায়, আর নিচে পুরো তালিকা, বাড়িতে খেলার মতো খেলা আর বাবা-মায়ের জন্য ছোট প্রশ্ন-উত্তর আছে। সব বিনামূল্যে, কোনো লগইন নেই, আর বাচ্চাদের পাতায় কোনো বিজ্ঞাপন নেই।',
+      'সবচেয়ে ভালো উপায় হলো পাশে বসে দেখা। বাচ্চা কার্ড দেখুক, আপনি নামটা আবার বলুন, তারপর একই জিনিস বাড়িতে খুঁজুন — "ফ্রিজে কোন ফল আছে?" বা "সিঁড়ি গোনো"। স্ক্রিনে শেখা কথা আসল জিনিসের সঙ্গে জুড়লে তাড়াতাড়ি মনে থাকে।',
+      'ইন্ডিয়ান অ্যাকাডেমি অফ পেডিয়াট্রিক্স (IAP)-এর পরামর্শ: ২ বছরের কম বয়সী বাচ্চাকে স্ক্রিন নয়, আর ২ থেকে ৫ বছর দিনে ১ ঘণ্টার কম, তাও বড়দের সঙ্গে। তাই একবারে ১০–১৫ মিনিটই যথেষ্ট।',
+    ], h2: 'বয়স অনুযায়ী কোথা থেকে শুরু করবেন', list: [
+      '২–৩ বছর: ফল, জীবজন্তু, রং, গাড়ি — ছবি আর আওয়াজসহ কার্ড।',
+      '৩–৫ বছর: গোনা, ABC, বাংলা বর্ণমালা, আকার, সপ্তাহের দিন।',
+      '৫–৭ বছর: মাত্রার শব্দ, নামতা, মাসের নাম।',
+    ], faq: [
+      ['এই পাতাগুলো কি বিনামূল্যে?', 'হ্যাঁ, সবই বিনামূল্যে, আর ফোনের ব্রাউজারে অ্যাপ ছাড়াই চলে।'],
+      ['আওয়াজ আসছে না, কী করব?', 'ফোনের সাইলেন্ট বন্ধ করে আওয়াজ বাড়ান; প্রথমবার কার্ডে একবার ট্যাপ করতে হয়।'],
+    ] },
+  },
+  rto: {
+    hi: { h: 'गाड़ी का नंबर कैसे पढ़ें', paras: [
+      'भारत में हर गाड़ी के नंबर के चार हिस्से होते हैं। जैसे UP 32 AB 1234: पहले दो अक्षर (UP) राज्य बताते हैं, उसके बाद के अंक (32) उस RTO यानी ज़िला परिवहन कार्यालय का कोड हैं जहाँ गाड़ी रजिस्टर हुई, फिर एक-दो अक्षरों की सीरीज़ (AB) और आख़िर में 1 से 9999 तक का नंबर। ऊपर अपने राज्य पर टैप करें तो उसके सारे RTO कोड शहर के नाम के साथ मिलेंगे।',
+      'RTO कोड से सिर्फ़ यह पता चलता है कि गाड़ी किस जगह रजिस्टर हुई, मालिक का नाम या पता नहीं। गाड़ी की आधिकारिक जानकारी (रजिस्ट्रेशन, बीमा की तारीख़ वग़ैरह) केवल परिवहन मंत्रालय की साइट parivahan.gov.in या mParivahan ऐप पर देखें।',
+    ], h2: 'नंबर प्लेट के रंग का मतलब', list: [
+      'सफ़ेद प्लेट, काले अक्षर: निजी गाड़ी।',
+      'पीली प्लेट, काले अक्षर: कमर्शियल गाड़ी (टैक्सी, ट्रक)।',
+      'हरी प्लेट: इलेक्ट्रिक गाड़ी — सफ़ेद अक्षर निजी, पीले अक्षर कमर्शियल।',
+      'काली प्लेट, पीले अक्षर: किराये पर ख़ुद चलाने वाली (self-drive) गाड़ी।',
+      'BH सीरीज़ (जैसे 22 BH 1234 AA): 2021 से, उन लोगों के लिए जिनका तबादला दूसरे राज्यों में होता रहता है; पहले दो अंक रजिस्ट्रेशन का साल बताते हैं।',
+    ], faq: [
+      ['क्या RTO कोड से मालिक का नाम पता चलता है?', 'नहीं। कोड सिर्फ़ जगह बताता है। आधिकारिक जानकारी parivahan.gov.in पर ही देखें।'],
+      ['दूसरे राज्य में जाने पर नंबर बदलना पड़ता है?', 'गाड़ी 12 महीने से ज़्यादा दूसरे राज्य में रहे तो आम तौर पर वहाँ दोबारा रजिस्ट्रेशन कराना होता है; हर राज्य के पन्ने पर तरीक़ा लिखा है। BH नंबर वालों को यह नहीं करना पड़ता।'],
+    ] },
+    en: { h: 'How to read a vehicle number', paras: [
+      'Every Indian vehicle number has four parts. Take UP 32 AB 1234: the first two letters (UP) are the state, the digits after them (32) are the code of the RTO, the district transport office where the vehicle was registered, then a series of one or two letters (AB), and finally a number from 1 to 9999. Tap your state above to see all its RTO codes with the city names.',
+      'An RTO code only tells you where a vehicle was registered, not the owner’s name or address. For official details (registration, insurance date and so on), use only the transport ministry’s site parivahan.gov.in or the mParivahan app.',
+    ], h2: 'What the plate colour means', list: [
+      'White plate, black letters: private vehicle.',
+      'Yellow plate, black letters: commercial vehicle (taxi, truck).',
+      'Green plate: electric vehicle — white letters private, yellow letters commercial.',
+      'Black plate, yellow letters: self-drive rental vehicle.',
+      'BH series (like 22 BH 1234 AA): since 2021, for people who are often transferred between states; the first two digits are the year of registration.',
+    ], faq: [
+      ['Can an RTO code tell me the owner’s name?', 'No. The code only gives the place. See official details on parivahan.gov.in.'],
+      ['Do I need a new number when I move to another state?', 'If the vehicle stays in another state for more than 12 months you usually have to register it there again; each state page explains how. BH-series vehicles don’t need to.'],
+    ] },
+    hinglish: { h: 'Gaadi ka number kaise padhein', paras: [
+      'Bharat mein har gaadi ke number ke chaar hisse hote hain. Jaise UP 32 AB 1234: pehle do akshar (UP) rajya batate hain, uske baad ke ank (32) us RTO yaani zila parivahan karyalay ka code hain jahan gaadi register hui, phir ek-do akshar ki series (AB) aur aakhir mein 1 se 9999 tak ka number. Upar apne rajya par tap karein to uske saare RTO code shehar ke naam ke saath milenge.',
+      'RTO code se sirf yeh pata chalta hai ki gaadi kis jagah register hui, maalik ka naam ya pata nahi. Gaadi ki official jaankari (registration, insurance ki tareekh wagairah) sirf parivahan mantralaya ki site parivahan.gov.in ya mParivahan app par dekhein.',
+    ], h2: 'Number plate ke rang ka matlab', list: [
+      'Safed plate, kaale akshar: private gaadi.',
+      'Peeli plate, kaale akshar: commercial gaadi (taxi, truck).',
+      'Hari plate: electric gaadi — safed akshar private, peele akshar commercial.',
+      'Kaali plate, peele akshar: kiraye par khud chalane wali (self-drive) gaadi.',
+      'BH series (jaise 22 BH 1234 AA): 2021 se, un logon ke liye jinka transfer doosre rajyon mein hota rehta hai; pehle do ank registration ka saal batate hain.',
+    ], faq: [
+      ['Kya RTO code se maalik ka naam pata chalta hai?', 'Nahi. Code sirf jagah batata hai. Official jaankari parivahan.gov.in par hi dekhein.'],
+      ['Doosre rajya mein jaane par number badalna padta hai?', 'Gaadi 12 mahine se zyada doosre rajya mein rahe to aam taur par wahan dobara registration karana hota hai; har rajya ke page par tareeka likha hai. BH number walon ko yeh nahi karna padta.'],
+    ] },
+    bn: { h: 'গাড়ির নম্বর কীভাবে পড়বেন', paras: [
+      'ভারতে প্রতিটি গাড়ির নম্বরের চারটি অংশ। যেমন WB 02 AB 1234: প্রথম দুই অক্ষর (WB) রাজ্য, তার পরের সংখ্যা (02) সেই RTO বা জেলা পরিবহন দপ্তরের কোড যেখানে গাড়ি রেজিস্টার হয়েছে, তারপর এক-দুই অক্ষরের সিরিজ (AB) আর শেষে ১ থেকে ৯৯৯৯ পর্যন্ত নম্বর। উপরে নিজের রাজ্যে ট্যাপ করলে তার সব RTO কোড শহরের নামসহ পাবেন।',
+      'RTO কোড থেকে শুধু জানা যায় গাড়ি কোথায় রেজিস্টার হয়েছে, মালিকের নাম বা ঠিকানা নয়। গাড়ির সরকারি তথ্য (রেজিস্ট্রেশন, বিমার তারিখ ইত্যাদি) শুধু পরিবহন মন্ত্রকের সাইট parivahan.gov.in বা mParivahan অ্যাপে দেখুন।',
+    ], h2: 'নম্বর প্লেটের রঙের মানে', list: [
+      'সাদা প্লেট, কালো অক্ষর: ব্যক্তিগত গাড়ি।',
+      'হলুদ প্লেট, কালো অক্ষর: বাণিজ্যিক গাড়ি (ট্যাক্সি, ট্রাক)।',
+      'সবুজ প্লেট: ইলেকট্রিক গাড়ি — সাদা অক্ষর ব্যক্তিগত, হলুদ অক্ষর বাণিজ্যিক।',
+      'কালো প্লেট, হলুদ অক্ষর: ভাড়ায় নিজে চালানোর (self-drive) গাড়ি।',
+      'BH সিরিজ (যেমন 22 BH 1234 AA): ২০২১ থেকে, যাঁদের বারবার অন্য রাজ্যে বদলি হয় তাঁদের জন্য; প্রথম দুই সংখ্যা রেজিস্ট্রেশনের বছর।',
+    ], faq: [
+      ['RTO কোড থেকে কি মালিকের নাম জানা যায়?', 'না। কোড শুধু জায়গা বলে। সরকারি তথ্য parivahan.gov.in-এ দেখুন।'],
+      ['অন্য রাজ্যে গেলে কি নম্বর বদলাতে হয়?', 'গাড়ি ১২ মাসের বেশি অন্য রাজ্যে থাকলে সাধারণত সেখানে আবার রেজিস্ট্রেশন করাতে হয়। BH সিরিজের গাড়ির তা লাগে না।'],
+    ] },
+  },
 };
 export const hubExtraHtml = (key, code, esc) => {
   const x = HUB_EXTRA[key] && HUB_EXTRA[key][code]; if (!x) return '';
