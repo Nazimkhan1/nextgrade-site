@@ -1,5 +1,5 @@
 /**
- * Festival wish strip (user 18 Dec 2026): a thin bar under the header on every page when a festival with a wish page
+ * Festival wish card (user 18 Dec 2026): a small card that slides in at the bottom right when a festival with a wish page
  * is 0–7 days away (7, 6 … 1, and the day itself); nothing otherwise. Not a popup (Google / AdSense: no intrusive
  * interstitials). ✕ hides it for that festival only. Not shown on the wish page it points to.
  * Dates: the panchang list (festival-dates.mjs) where it has the festival, else the fixed or moon-estimate dates
@@ -66,17 +66,7 @@ const show = same.filter((x) => !ls(key(x)) && !location.pathname.includes('/wis
 if (!show.length) return;
 const sep = [' और ', ' and ', ' aur ', ' আর '][i], name = show.map((x) => x[3][i]).join(sep);
 const msg = (n0 === 0 ? t[2] : n0 === 1 ? t[1] : t[0]).replace('{f}', name).replace('{n}', i === 3 ? String(n0).replace(/\\d/g, (c) => '০১২৩৪৫৬৭৮৯'[c]) : n0);
-const el = document.createElement('div'); el.className = 'ng-fw'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', name);
-if (show.length > 1) el.classList.add('two');
-el.innerHTML = '<span class="e" aria-hidden="true">' + show[0][2] + '</span><span class="t"></span><button type="button" class="x" aria-label="' + t[4] + '">✕</button><span class="bs">' +
-  show.map((x) => '<a href="' + BASE[i] + 'wishes/' + x[1] + '/">' + (show.length > 1 ? x[2] + ' ' + x[3][i] : t[3]) + '</a>').join('') + '</span>';
-el.querySelector('.t').textContent = msg;
-el.querySelector('.x').onclick = () => { show.forEach((x) => ls(key(x), '1')); el.remove(); };
-const st = document.createElement('style');
-st.textContent = '.ng-fw{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--soft,#fff0e3),#ffe3cc);border-bottom:1px solid var(--line,#eadfce);padding:7px 12px;font-size:14px;font-weight:700;line-height:1.3;color:var(--text,#2b2118)}.ng-fw .e{font-size:20px}.ng-fw .t{flex:1;min-width:0}.ng-fw a{flex:none;background:var(--brand,#d9480f);color:var(--brand-ink,#fff);text-decoration:none;border-radius:999px;padding:6px 12px;font-weight:800;white-space:nowrap}.ng-fw .bs{display:flex;gap:8px;order:2}.ng-fw .x{order:3;flex:none;}.ng-fw.two{flex-wrap:wrap}.ng-fw.two .t{flex:1 1 60%}.ng-fw.two .bs{order:4;flex-basis:100%;flex-wrap:wrap;padding-left:28px}.ng-fw .x{border:0;background:none;font-size:18px;color:var(--muted,#6f6257);cursor:pointer;padding:2px 4px}@media (prefers-color-scheme:dark){html:not([data-theme=light]) .ng-fw{background:var(--soft,#2a2018)}}[data-theme=dark] .ng-fw{background:#2a2018}.ng-fwm{position:fixed;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:950;width:min(340px,calc(100vw - 24px));display:flex;gap:10px;align-items:flex-start;background:var(--surface,#fff);color:var(--text,#2b2118);border:1px solid var(--line,#eadfce);border-left:5px solid var(--brand,#d9480f);border-radius:6px;padding:12px 34px 14px 12px;box-shadow:0 12px 34px rgba(0,0,0,.18);overflow:hidden;transform:translateX(calc(100% + 24px));transition:transform .4s cubic-bezier(.2,.9,.3,1.2)}.ng-fwm.on{transform:none}.ng-fwm .em{font-size:36px;line-height:1;flex:none}.ng-fwm .tx{min-width:0}.ng-fwm b{display:block;font-size:1rem;line-height:1.3}.ng-fwm .d{display:block;margin:2px 0 8px;font-size:.88rem;font-weight:700;color:var(--brand,#d9480f)}.ng-fwm .go{display:inline-block;background:var(--brand,#d9480f);color:var(--brand-ink,#fff);text-decoration:none;border-radius:6px;padding:7px 14px;font-weight:800;font-size:.92rem}.ng-fwm .x{position:absolute;top:6px;right:6px;border:0;background:none;font-size:17px;color:var(--muted,#6f6257);cursor:pointer;padding:4px}.ng-fwm .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--brand,#d9480f);opacity:.5;transform-origin:left;animation:ngfwb 10s linear forwards}.ng-fwm.hold .bar{animation-play-state:paused}@keyframes ngfwb{to{transform:scaleX(0)}}@media (prefers-reduced-motion:reduce){.ng-fwm{transition:none}}@keyframes ngfw{from{opacity:0}}@media print{.ng-fw,.ng-fwm{display:none}}';
-document.head.appendChild(st);
-const put = () => { const h = document.querySelector('.ngc-top:not([hidden])') || document.querySelector('header.site-head') || document.body.firstElementChild; h.after(el); };
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', put); else put();
+// (the strip under the header was removed: user 18 Dec 2026, 'top me patti wala nhi chahiye'; only the card)
 // Popup (user 18 Dec 2026): once per festival per visitor, never on the first page straight from search: only on the
 // 2nd page of a visit, or after 15 s on the first one. A small card with ✕ and "Later", never over another sheet.
 const mk = 'ng-fwm-' + show[0][1] + '-' + show[0][0];
