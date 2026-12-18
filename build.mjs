@@ -102,6 +102,8 @@ import { DESC_JAN as DESC_J1, WISH_LINKS_JAN as LINKS_J1 } from './src/wishes-ja
 const DESC_JAN = { ...DESC_J1 }, WISH_LINKS_JAN = { ...LINKS_J1 }; // + later wish modules (14 Dec)
 import { DESC_JAN2, WISH_LINKS_JAN2 } from './src/wishes-jan2.mjs';
 Object.assign(DESC_JAN, DESC_JAN2); Object.assign(WISH_LINKS_JAN, WISH_LINKS_JAN2);
+import { DESC_EXAM, WISH_LINKS_EXAM } from './src/wishes-exam.mjs';
+Object.assign(DESC_JAN, DESC_EXAM); Object.assign(WISH_LINKS_JAN, WISH_LINKS_EXAM);
 import { DESC_VAL, WISH_LINKS_VAL } from './src/wishes-valentine.mjs';
 Object.assign(DESC_JAN, DESC_VAL); Object.assign(WISH_LINKS_JAN, WISH_LINKS_VAL);
 import { buildNumberWords, browserScript as nwScript, NW_NAV } from './src/numwords.mjs';
@@ -2344,6 +2346,7 @@ const lastmodBase = (url) => {
   // pages that got hand-written content after Search Console's "crawled, not indexed" list (plan Q, 26 Nov 2026)
   { const ff = path.match(/^\/full-form\/([^/]+)\/$/); if (ff && FF_FAQ[ff[1]]) return '2026-12-18'; }
   { const ff = path.match(/^\/full-form\/([^/]+)\/$/); if (ff && FF_PLUS[ff[1]]) return FF_PLUS[ff[1]].updated || '2026-12-05'; if (ff && FF_HINDI[ff[1]]) return '2026-11-30'; if (ff && FF_MORE[ff[1]]) return ffMoreDate(ff[1]); } // 30 Nov: full form in Hindi on every term page
+  if (['/time/india/', '/ramzan/', '/namaz-time/', '/sarkari-guide/passport-apply/', '/desi-naap/1-tola-in-gram/', '/desi-naap/1-chhatank-in-gram/', '/wishes/happy-guru-gobind-singh-jayanti/', '/wishes/exam/', '/wishes/farewell/', '/board-exam/'].includes(path)) return '2026-12-18'; // G1–G7, P7, R1 (18 Dec)
   if (/^\/board-exam\/cbse-class-1[02]-date-sheet-2027\/$/.test(path)) return '2026-12-18'; // Search P2: stream tables, practicals, admit card, exam day, FAQ (src/board-exam-extra.mjs)
   if (/^\/calendar\/2027\/(january|february)\/$/.test(path)) return '2026-12-18'; // Search P5 holiday guide (src/calendar-guide.mjs)
   if (/^\/calendar\/\d{4}\/[a-z]+\/$/.test(path)) return '2026-11-26';

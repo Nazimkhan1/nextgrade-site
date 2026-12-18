@@ -85,6 +85,36 @@ const TX = {
 };
 const dur = (code, m) => { const h = Math.floor(m / 60), mm = m % 60; return code === 'hi' ? `${h} घंटे ${mm} मिनट` : code === 'bn' ? `${D('bn', h)} ঘণ্টা ${D('bn', mm)} মিনিট` : `${h} h ${mm} min`; };
 
+
+// R1 (18 Dec 2026): the /ramzan/ hub was mostly city links (~750 words, no ads). Before AdSense resubmit only the hub
+// gets stronger (city pages stay as they are): an all-India first/last roza table worked out from our own formula,
+// how the times are calculated, who is excused from fasting, and a FAQ (hi, en, bn).
+const HUBX = {
+  hi: { tH: 'बड़े शहरों में पहला और आख़िरी रोज़ा (अनुमानित)', cols: ['शहर', 'पहला रोज़ा: सहरी / इफ़्तार', 'आख़िरी रोज़ा: सहरी / इफ़्तार'],
+    tL: 'पहला रोज़ा लगभग 9 फ़रवरी 2027 को मानकर, हमारे अपने हिसाब से। पूरब के शहरों में इफ़्तार पहले होती है और पश्चिम में बाद में: कोलकाता और मुंबई में एक घंटे से ज़्यादा का फ़र्क़ रहता है। रमज़ान के आख़िर तक दिन बड़े होते हैं, इसलिए सहरी जल्दी और इफ़्तार देर से होती है।',
+    s: [
+      { h: 'ये समय कैसे निकाले गए', p: ['सहरी का आख़िरी वक़्त सुबह सादिक़ (फ़ज्र) है, जब सूरज क्षितिज से 18° नीचे होता है; भारत के ज़्यादातर टाइम टेबल यही तरीक़ा मानते हैं। इफ़्तार सूर्यास्त पर है। हम हर शहर के अक्षांश-देशांतर से यह हिसाब लगाते हैं, इसलिए आपकी मस्जिद के कैलेंडर से 1–2 मिनट का फ़र्क़ हो सकता है।', 'कई मस्जिदें एहतियात के लिए सहरी 5–10 मिनट पहले ख़त्म करने को कहती हैं। रोज़ा अपनी मस्जिद के ऐलान से ही खोलें और बंद करें।'] },
+      { h: 'किन्हें रोज़े से छूट है', p: ['बीमार, सफ़र में चल रहे लोग, गर्भवती और दूध पिलाने वाली माँएँ, और बहुत बुज़ुर्ग लोग रोज़ा छोड़ सकते हैं; छूटे रोज़े बाद में रखे जाते हैं या फ़िदया दिया जाता है। बालिग़ होने से पहले बच्चों पर रोज़ा फ़र्ज़ नहीं है, पर बहुत घरों में बच्चे शौक़ से आधे दिन का रोज़ा रखते हैं। अपनी हालत के लिए अपने आलिम और डॉक्टर से पूछें।'] },
+      { h: 'रमज़ान में सेहत', list: ['सहरी में धीरे पचने वाली चीज़ें लें: रोटी, दलिया, अंडा, दही और फल; बहुत नमकीन और तली चीज़ों से प्यास बढ़ती है।', 'इफ़्तार खजूर और पानी से खोलें, फिर थोड़ा रुककर खाना खाएँ।', 'इफ़्तार से सहरी के बीच कम से कम 8–10 गिलास पानी पिएँ।', 'शुगर या ब्लड प्रेशर की दवा लेते हैं तो रमज़ान से पहले डॉक्टर से दवा का समय तय करवा लें।'] },
+    ],
+    faq: [['रमज़ान 2027 कब से शुरू है?', 'भारत में पहला रोज़ा लगभग 9 फ़रवरी 2027 को होने की उम्मीद है; पक्की तारीख़ एक रात पहले चाँद दिखने पर तय होगी।'], ['ईद-उल-फ़ित्र 2027 कब है?', '29 या 30 रोज़ों के बाद चाँद दिखने पर, भारत में लगभग 10 या 11 मार्च 2027।'], ['सहरी और इफ़्तार का समय हर शहर में अलग क्यों है?', 'सूरज पूरब में पहले उगता और डूबता है, इसलिए गुवाहाटी या कोलकाता में इफ़्तार मुंबई या अहमदाबाद से एक घंटे से भी ज़्यादा पहले होती है।']] },
+  en: { tH: 'First and last roza in big cities (expected)', cols: ['City', 'First roza: Sehri / Iftar', 'Last roza: Sehri / Iftar'],
+    tL: 'Worked out with our own formula, taking the first roza as about 9 February 2027. Iftar comes earlier in the east and later in the west: Kolkata and Mumbai are more than an hour apart. Days get longer through Ramzan, so Sehri moves earlier and Iftar later.',
+    s: [
+      { h: 'How these times are worked out', p: ['Sehri ends at Subah Sadiq (Fajr), when the sun is 18° below the horizon; most Indian time tables use this method. Iftar is at sunset. We work it out from each city’s latitude and longitude, so your masjid’s calendar may differ by a minute or two.', 'Many masjids ask people to stop eating 5–10 minutes before the Sehri time as a precaution. Always start and end the fast by your local masjid’s announcement.'] },
+      { h: 'Who is excused from fasting', p: ['People who are ill or travelling, pregnant and nursing mothers and the very old may skip fasts; missed fasts are kept later or fidya is given. Fasting is not required of children before they reach puberty, though in many homes children keep half-day fasts with joy. Ask your aalim and your doctor about your own situation.'] },
+      { h: 'Staying well in Ramzan', list: ['For Sehri choose food that digests slowly: roti, daliya, eggs, curd and fruit; very salty and fried food makes you thirsty.', 'Open the fast with dates and water, then wait a little before the full meal.', 'Drink at least 8–10 glasses of water between Iftar and Sehri.', 'If you take medicine for diabetes or blood pressure, ask your doctor to plan the timings before Ramzan begins.'] },
+    ],
+    faq: [['When does Ramzan 2027 start?', 'The first roza in India is expected on about 9 February 2027; the exact day is fixed when the moon is seen the night before.'], ['When is Eid ul-Fitr 2027?', 'After 29 or 30 fasts, with the moon sighting: in India around 10 or 11 March 2027.'], ['Why are Sehri and Iftar times different in each city?', 'The sun rises and sets earlier in the east, so Iftar in Guwahati or Kolkata is more than an hour before Mumbai or Ahmedabad.']] },
+  bn: { tH: 'বড় শহরে প্রথম আর শেষ রোজা (আনুমানিক)', cols: ['শহর', 'প্রথম রোজা: সেহরি / ইফতার', 'শেষ রোজা: সেহরি / ইফতার'],
+    tL: 'প্রথম রোজা প্রায় ৯ ফেব্রুয়ারি ২০২৭ ধরে, আমাদের নিজেদের হিসাবে। পূর্বের শহরে ইফতার আগে আর পশ্চিমে পরে: কলকাতা আর মুম্বইয়ের মধ্যে এক ঘণ্টার বেশি তফাত। রমজানের শেষের দিকে দিন বড় হয়, তাই সেহরি আগে আর ইফতার পরে হয়।',
+    s: [
+      { h: 'এই সময় কীভাবে বের করা হয়েছে', p: ['সেহরির শেষ সময় সুবহে সাদিক (ফজর), যখন সূর্য দিগন্তের ১৮° নিচে; ভারতের বেশিরভাগ সময়সূচি এই নিয়ম মানে। ইফতার সূর্যাস্তে। আমরা প্রতিটি শহরের অক্ষাংশ-দ্রাঘিমাংশ থেকে হিসাব করি, তাই আপনার মসজিদের ক্যালেন্ডারের সঙ্গে ১–২ মিনিটের তফাত হতে পারে।', 'অনেক মসজিদ সাবধানতার জন্য সেহরির সময়ের ৫–১০ মিনিট আগে খাওয়া থামাতে বলে। রোজা সবসময় নিজের মসজিদের ঘোষণা মেনে রাখুন আর খুলুন।'] },
+      { h: 'কাদের রোজায় ছাড় আছে', p: ['অসুস্থ, সফরে থাকা মানুষ, গর্ভবতী ও দুধ খাওয়ানো মা, আর খুব বয়স্করা রোজা ছাড়তে পারেন; বাদ পড়া রোজা পরে রাখা হয় বা ফিদিয়া দেওয়া হয়। বালেগ হওয়ার আগে শিশুদের ওপর রোজা ফরজ নয়, তবু অনেক বাড়িতে ছোটরা শখ করে আধা দিনের রোজা রাখে। নিজের অবস্থার জন্য আলেম আর ডাক্তারের পরামর্শ নিন।'] },
+      { h: 'রমজানে সুস্থ থাকা', list: ['সেহরিতে ধীরে হজম হয় এমন খাবার নিন: রুটি, ডালিয়া, ডিম, দই আর ফল; বেশি নোনতা আর ভাজা খাবারে তেষ্টা বাড়ে।', 'খেজুর আর পানি দিয়ে ইফতার করুন, তারপর একটু থেমে পুরো খাবার খান।', 'ইফতার থেকে সেহরির মধ্যে অন্তত ৮–১০ গ্লাস পানি খান।', 'ডায়াবেটিস বা ব্লাড প্রেশারের ওষুধ খেলে রমজানের আগে ডাক্তারকে দিয়ে ওষুধের সময় ঠিক করিয়ে নিন।'] },
+    ],
+    faq: [['রমজান ২০২৭ কবে শুরু?', 'ভারতে প্রথম রোজা প্রায় ৯ ফেব্রুয়ারি ২০২৭ হওয়ার কথা; ঠিক দিন আগের রাতে চাঁদ দেখে ঠিক হবে।'], ['ঈদ-উল-ফিতর ২০২৭ কবে?', '২৯ বা ৩০ রোজার পরে চাঁদ দেখে, ভারতে প্রায় ১০ বা ১১ মার্চ ২০২৭।'], ['সেহরি আর ইফতারের সময় প্রতিটি শহরে আলাদা কেন?', 'পূর্বে সূর্য আগে ওঠে আর অস্ত যায়, তাই গুয়াহাটি বা কলকাতায় ইফতার মুম্বই বা আহমেদাবাদের এক ঘণ্টারও বেশি আগে।']] },
+};
 export function buildRamzan(L, { page, write, P, esc, T, breadcrumbLd, LANGS, worldHub = '' }) {
   const code = L.code; if (!TX[code]) return;
   const X = TX[code], hub = '/ramzan/', nm = (c) => cityName(code, c);
@@ -94,16 +124,20 @@ export function buildRamzan(L, { page, write, P, esc, T, breadcrumbLd, LANGS, wo
   const altFor = (c) => LANGS.filter((l) => rzLangs(c).includes(l.code));
   // hub (hi, en, bn)
   const states = [...new Set(cities.map((c) => c.state))].sort((a, b) => stateName(code, a).localeCompare(stateName(code, b), LOC[code]));
+  const HX = HUBX[code];
+  const hubTable = () => (HX ? `<h2>${esc(HX.tH)}</h2><p>${esc(HX.tL)}</p><div class="table-wrap"><table class="rz-t"><tr>${HX.cols.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${cities.filter((c) => BIG.includes(c.slug)).slice(0, 12).map((c) => { const tb = table(c), f = tb[0], l = tb[tb.length - 1]; return `<tr><td><a href="${P(L, `${hub}${c.slug}/`)}">${esc(nm(c))}</a></td><td>${D(code, hm(f.sehri))} / ${D(code, hm(f.iftar))}</td><td>${D(code, hm(l.sehri))} / ${D(code, hm(l.iftar))}</td></tr>`; }).join('')}</table></div>` : '');
+  const hubText = () => (HX ? HX.s.map((x) => `<h2>${esc(x.h)}</h2>${(x.p || []).map((t) => `<p>${esc(t)}</p>`).join('')}${x.list ? `<ul>${x.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`).join('') : '');
+  const hubFaq = () => (HX ? `<h2>${esc({ hi: 'अक्सर पूछे जाने वाले सवाल', en: 'Frequently asked questions', bn: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন' }[code])}</h2>${HX.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}` : '');
   write(L, hub, page(L, {
     path: hub, title: X.hubT, description: X.hubD, langs: LANGS.filter((l) => TX[l.code]),
-    jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.nav, hub]])],
+    jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.nav, hub]]), ...(HUBX[code] ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: HUBX[code].faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [])],
     body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › ${esc(X.nav)}</p><h1>${esc(X.hubH)}</h1><p class="lead">${esc(X.hubL)}</p>
 <div class="rz-s"><input id="rz-q" type="search" list="rz-dl" placeholder="${esc(X.search)}" aria-label="${esc(X.search)}"></div><datalist id="rz-dl">${cities.map((c) => `<option value="${esc(nm(c))}">`).join('')}</datalist>
 <script>(function(){var m=${JSON.stringify(Object.fromEntries(cities.map((c) => [nm(c), P(L, `${hub}${c.slug}/`)])))},q=document.getElementById('rz-q');q.addEventListener('change',function(){if(m[q.value])location.href=m[q.value];});})();</script>
 <p class="chips">${cities.filter((c) => BIG.includes(c.slug)).map((c) => `<a class="tag" href="${P(L, `${hub}${c.slug}/`)}">${esc(nm(c))}</a>`).join(' ')}</p><p class="chips"><a class="tag" href="${P(L, '/dua/roza-ki-dua/')}">🤲 ${esc({ hi: 'रोज़े की नीयत और इफ़्तार की दुआ', en: 'Roza niyat and iftar dua', bn: 'রোজার নিয়ত ও ইফতারের দোয়া' }[code])}</a> <a class="tag" href="${P(L, '/dua/')}">📖 ${esc({ hi: 'सभी दुआएँ', en: 'All duas', bn: 'সব দোয়া' }[code])}</a> <a class="tag" href="${P(L, '/calculator/zakat/')}">🌙 ${esc({ hi: 'ज़कात कैलकुलेटर', en: 'Zakat calculator', bn: 'যাকাত ক্যালকুলেটর' }[code] || 'Zakat calculator')}</a></p>
-<div class="ad" aria-hidden="true"></div>
-${worldHub}<h2>${esc(X.byState)}</h2>${states.map((s) => `<h3>${esc(stateName(code, s))}</h3><p class="chips">${cities.filter((c) => c.state === s).map((c) => `<a class="tag" href="${P(L, `${hub}${c.slug}/`)}">${esc(nm(c))}</a>`).join(' ')}</p>`).join('')}
-<p class="note">${esc(X.noteT)}</p><h2>${esc(X.eidH)}</h2><p>${esc(X.eid)}</p></div>`,
+${hubTable()}<div class="ad" aria-hidden="true"></div>
+${hubText()}${worldHub}<h2>${esc(X.byState)}</h2>${states.map((s) => `<h3>${esc(stateName(code, s))}</h3><p class="chips">${cities.filter((c) => c.state === s).map((c) => `<a class="tag" href="${P(L, `${hub}${c.slug}/`)}">${esc(nm(c))}</a>`).join(' ')}</p>`).join('')}
+<p class="note">${esc(X.noteT)}</p><h2>${esc(X.eidH)}</h2><p>${esc(X.eid)}</p>${hubFaq()}</div>`,
   }));
   for (const c of cities) {
     const n = nm(c), path = `${hub}${c.slug}/`, tb = table(c), f = tb[0], l = tb[tb.length - 1];

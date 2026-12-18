@@ -641,6 +641,7 @@ const FAM_I = H('👨‍👩‍👧 परिवार और अम्मी-�
 const FRI = H('🤝 दोस्तों के लिए', '🤝 For friends', '🤝 Doston ke liye', '🤝 বন্ধুদের জন্য');
 const OFF = H('💼 ऑफ़िस, बॉस और ग्राहकों के लिए', '💼 For office, boss and customers', '💼 Office, boss aur customers ke liye', '💼 অফিস, বস আর গ্রাহকদের জন্য');
 const DUA = H('🤲 दुआ वाले संदेश', '🤲 Messages with a dua', '🤲 Dua wale messages', '🤲 দোয়ার বার্তা');
+const PUN = H('🙏 पंजाबी में बधाई (गुरमुखी + रोमन)', '🙏 In Punjabi (Gurmukhi + Roman)', '🙏 Punjabi mein badhai (Gurmukhi + Roman)', '🙏 পাঞ্জাবিতে শুভেচ্ছা (গুরমুখী + রোমান)');
 const SHORT = H('✨ छोटी शुभकामनाएँ (स्टेटस)', '✨ Short wishes (status)', '✨ Chhoti wishes (status)', '✨ ছোট শুভেচ্ছা (স্ট্যাটাস)');
 
 export const PAIRS_JAN2 = {
@@ -704,6 +705,16 @@ export const PAIRS_JAN2 = {
       ['दसवें पातशाह को नमन। 🙏', 'A bow to the tenth Guru. 🙏'],
       ['चढ़दी कला! प्रकाश पर्व मुबारक। ✨', 'Chardi kala! Happy Prakash Purab. ✨'],
       ['कीर्तन, लंगर, अरदास — गुरपुरब मुबारक! 🪔', 'Kirtan, langar, ardas — Happy Gurpurab! 🪔'],
+    ]],
+    // G6 (18 Dec 2026): "gurpurab di lakh lakh vadhaiyan" 122 impr @ 10.6 — Punjabi lines in Gurmukhi, with Roman Punjabi + meaning
+    ['punjabi', PUN, [
+      ['ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦੇ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਦੀਆਂ ਲੱਖ-ਲੱਖ ਵਧਾਈਆਂ! 🙏', 'Guru Gobind Singh Ji de Prakash Purab diyan lakh-lakh vadhaiyan! (Heartfelt greetings on Guru Gobind Singh Ji’s Prakash Purab)'],
+      ['ਗੁਰਪੁਰਬ ਦੀਆਂ ਲੱਖ-ਲੱਖ ਵਧਾਈਆਂ ਜੀ! ਵਾਹਿਗੁਰੂ ਮਿਹਰ ਕਰੇ।', 'Gurpurab diyan lakh-lakh vadhaiyan ji! Waheguru mehar kare. (Warm Gurpurab greetings! May Waheguru bless you.)'],
+      ['ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖ਼ਾਲਸਾ, ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫ਼ਤਹਿ! ਦਸਮ ਪਾਤਸ਼ਾਹ ਦੇ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਦੀਆਂ ਵਧਾਈਆਂ।', 'Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh! Dasam Patshah de Prakash Purab diyan vadhaiyan. (Greetings on the tenth Guru’s Prakash Purab.)'],
+      ['ਗੁਰੂ ਸਾਹਿਬ ਤੁਹਾਨੂੰ ਸਦਾ ਚੜ੍ਹਦੀ ਕਲਾ ਵਿੱਚ ਰੱਖਣ।', 'Guru Sahib tuhanu sada chardi kala vich rakhan. (May Guru Sahib always keep you in high spirits.)'],
+      ['ਬੀਜੀ-ਪਾਪਾ ਜੀ, ਗੁਰਪੁਰਬ ਮੁਬਾਰਕ! ਤੁਹਾਡੀ ਸਿਹਤ ਸਦਾ ਚੰਗੀ ਰਹੇ।', 'Biji-Papa ji, Gurpurab mubarak! Tuhadi sehat sada changi rahe. (Happy Gurpurab, Mum and Dad! May you always stay healthy.)'],
+      ['ਵੀਰੇ, ਨਗਰ ਕੀਰਤਨ ਵਿੱਚ ਇਕੱਠੇ ਚੱਲਾਂਗੇ, ਫਿਰ ਲੰਗਰ ਦੀ ਸੇਵਾ। ਗੁਰਪੁਰਬ ਦੀਆਂ ਵਧਾਈਆਂ!', 'Veere, Nagar Kirtan vich ikatthe chalange, phir langar di seva. Gurpurab diyan vadhaiyan! (Brother, we walk in the Nagar Kirtan together, then seva in the langar.)'],
+      ['ਸੇਵਾ, ਸਿਮਰਨ ਤੇ ਹਿੰਮਤ — ਗੁਰੂ ਜੀ ਦੀ ਸਿੱਖਿਆ ਸਦਾ ਸਾਡੇ ਨਾਲ ਰਹੇ।', 'Seva, simran te himmat — Guru Ji di sikhya sada sade naal rahe. (Service, remembrance and courage — may Guru Ji’s teaching always stay with us.)'],
     ]],
   ],
   'happy-vasant-panchami': [
@@ -884,10 +895,10 @@ export const WISH_LINKS_JAN2 = {
     bn: ['রজব, শাবান আর রমজানের জন্য আরও', [['/wishes/rajab-mubarak/', '🌙 রজব মোবারক'], ['/wishes/shaban-mubarak/', '🌙 শাবান মোবারক'], ['/wishes/shab-e-barat/', '🕯️ শবে বরাত মোবারক'], ['/wishes/ramzan-mubarak/', '🌙 রমজান মোবারক ২০২৭'], ['/islamic-calendar/', '📅 ইসলামি ক্যালেন্ডার ২০২৭'], ['/dua/', '🤲 রোজকার দোয়া']]],
   },
   'happy-guru-gobind-singh-jayanti': {
-    hi: ['गुरपुरब के लिए और', [['/festivals/guru-gobind-singh-jayanti/', '🙏 गुरु गोबिंद सिंह जयंती 2027 — जीवन और ख़ालसा'], ['/festivals/guru-nanak-jayanti/', '🪔 गुरु नानक जयंती'], ['/festivals/baisakhi/', '🌾 बैसाखी'], ['/wishes/lohri/', '🔥 लोहड़ी की शुभकामनाएँ'], ['/wishes/happy-vasant-panchami/', '🪷 वसंत पंचमी की शुभकामनाएँ']]],
-    en: ['More for Gurpurab', [['/festivals/guru-gobind-singh-jayanti/', '🙏 Guru Gobind Singh Jayanti 2027 — life and the Khalsa'], ['/festivals/guru-nanak-jayanti/', '🪔 Guru Nanak Jayanti'], ['/festivals/baisakhi/', '🌾 Baisakhi'], ['/wishes/lohri/', '🔥 Lohri wishes'], ['/wishes/happy-vasant-panchami/', '🪷 Vasant Panchami wishes']]],
-    hinglish: ['Gurpurab ke liye aur', [['/festivals/guru-gobind-singh-jayanti/', '🙏 Guru Gobind Singh Jayanti 2027 — jeevan aur Khalsa'], ['/festivals/guru-nanak-jayanti/', '🪔 Guru Nanak Jayanti'], ['/festivals/baisakhi/', '🌾 Baisakhi'], ['/wishes/lohri/', '🔥 Lohri wishes'], ['/wishes/happy-vasant-panchami/', '🪷 Vasant Panchami wishes']]],
-    bn: ['গুরপুরবের জন্য আরও', [['/festivals/guru-gobind-singh-jayanti/', '🙏 গুরু গোবিন্দ সিং জয়ন্তী ২০২৭'], ['/festivals/guru-nanak-jayanti/', '🪔 গুরু নানক জয়ন্তী'], ['/festivals/baisakhi/', '🌾 বৈশাখী'], ['/wishes/lohri/', '🔥 লোহরির শুভেচ্ছা'], ['/wishes/happy-vasant-panchami/', '🪷 বসন্ত পঞ্চমীর শুভেচ্ছা']]],
+    hi: ['गुरपुरब के लिए और', [['/festivals/guru-gobind-singh-jayanti/', '🙏 गुरु गोबिंद सिंह जयंती 2027 — जीवन और ख़ालसा'], ['/wishes/punjabi/gurpurab/', '🙏 ਪੰਜਾਬੀ गुरपुरब बधाइयाँ'], ['/festivals/guru-nanak-jayanti/', '🪔 गुरु नानक जयंती'], ['/festivals/baisakhi/', '🌾 बैसाखी'], ['/wishes/lohri/', '🔥 लोहड़ी की शुभकामनाएँ'], ['/wishes/happy-vasant-panchami/', '🪷 वसंत पंचमी की शुभकामनाएँ']]],
+    en: ['More for Gurpurab', [['/festivals/guru-gobind-singh-jayanti/', '🙏 Guru Gobind Singh Jayanti 2027 — life and the Khalsa'], ['=/wishes/punjabi/gurpurab/', '🙏 Gurpurab wishes in Punjabi'], ['/festivals/guru-nanak-jayanti/', '🪔 Guru Nanak Jayanti'], ['/festivals/baisakhi/', '🌾 Baisakhi'], ['/wishes/lohri/', '🔥 Lohri wishes'], ['/wishes/happy-vasant-panchami/', '🪷 Vasant Panchami wishes']]],
+    hinglish: ['Gurpurab ke liye aur', [['/festivals/guru-gobind-singh-jayanti/', '🙏 Guru Gobind Singh Jayanti 2027 — jeevan aur Khalsa'], ['=/wishes/punjabi/gurpurab/', '🙏 Punjabi mein Gurpurab wishes'], ['/festivals/guru-nanak-jayanti/', '🪔 Guru Nanak Jayanti'], ['/festivals/baisakhi/', '🌾 Baisakhi'], ['/wishes/lohri/', '🔥 Lohri wishes'], ['/wishes/happy-vasant-panchami/', '🪷 Vasant Panchami wishes']]],
+    bn: ['গুরপুরবের জন্য আরও', [['/festivals/guru-gobind-singh-jayanti/', '🙏 গুরু গোবিন্দ সিং জয়ন্তী ২০২৭'], ['=/wishes/punjabi/gurpurab/', '🙏 পাঞ্জাবিতে গুরপুরব শুভেচ্ছা'], ['/festivals/guru-nanak-jayanti/', '🪔 গুরু নানক জয়ন্তী'], ['/festivals/baisakhi/', '🌾 বৈশাখী'], ['/wishes/lohri/', '🔥 লোহরির শুভেচ্ছা'], ['/wishes/happy-vasant-panchami/', '🪷 বসন্ত পঞ্চমীর শুভেচ্ছা']]],
   },
   'happy-vasant-panchami': {
     hi: ['वसंत पंचमी और सरस्वती पूजा के लिए और', [['/festivals/vasant-panchami/', '🪷 वसंत पंचमी 2027 — पूजा और महत्व'], ['/aarti/saraswati-ji-ki-aarti/', '🪔 सरस्वती जी की आरती'], ['/speech/saraswati-puja/', '🎤 सरस्वती पूजा पर भाषण'], ['/nibandh/vasant-panchami/', '📝 वसंत पंचमी पर निबंध'], ['/wishes/happy-maha-shivratri/', '🔱 महाशिवरात्रि की शुभकामनाएँ']]],

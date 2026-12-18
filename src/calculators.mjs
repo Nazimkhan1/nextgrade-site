@@ -1462,7 +1462,7 @@ const calculators = [
     },
   },
   {
-    slug: 'rd', emoji: '🪙', type: 'rd',
+    slug: 'rd', emoji: '🪙', type: 'rd', updated: '2026-12-18', // G2: post office RD rate + maturity table, rules, bank vs PO, 2 FAQs (4 langs)
     fields: [
       { name: 'm', kind: 'number', step: 'any' },
       { name: 'r', kind: 'number', step: 'any' },
@@ -1482,7 +1482,15 @@ const calculators = [
       formula: ['हर महीने की जमा राशि अलग-अलग समय तक ब्याज कमाती है — पहली किस्त सबसे ज़्यादा महीने, आख़िरी सबसे कम। हर किस्त पर तिमाही चक्रवृद्धि ब्याज जोड़कर कुल मैच्योरिटी निकाली जाती है। कुल ब्याज = मैच्योरिटी − कुल जमा।'],
       exampleH: 'उदाहरण',
       example: ['हर महीने ₹2,000, 7% सालाना दर पर, 12 महीने के लिए: कुल जमा ₹24,000, और मैच्योरिटी लगभग ₹24,900 — यानी लगभग ₹900 का ब्याज।'],
+      more: [
+        { h: 'पोस्ट ऑफ़िस RD: ब्याज दर और मैच्योरिटी टेबल', list: ['₹500 महीना → 5 साल में ₹30,000 जमा, मैच्योरिटी लगभग ₹35,683', '₹1,000 महीना → 5 साल में ₹60,000 जमा, मैच्योरिटी लगभग ₹71,366', '₹2,000 महीना → 5 साल में ₹1,20,000 जमा, मैच्योरिटी लगभग ₹1,42,732', '₹5,000 महीना → 5 साल में ₹3,00,000 जमा, मैच्योरिटी लगभग ₹3,56,829', '₹10,000 महीना → 5 साल में ₹6,00,000 जमा, मैच्योरिटी लगभग ₹7,13,658'],
+          p: ['पोस्ट ऑफ़िस RD 5 साल का होता है। इसकी ब्याज दर 6.7% सालाना है, हर तिमाही जुड़ती है; यह जनवरी 2024 से नहीं बदली और अक्टूबर–दिसंबर 2026 के लिए भी यही है। सरकार हर तिमाही दर तय करती है, इसलिए जनवरी–मार्च 2027 की दर indiapost.gov.in पर देख लें। टेबल 6.7% से बनी है: ₹100 महीने पर मैच्योरिटी ₹7,136, जो India Post की अपनी टेबल से मिलती है।'] },
+        { h: 'पोस्ट ऑफ़िस RD के नियम, छोटे में', list: ['कम से कम ₹100 महीने से शुरू करें, ₹10 के गुणज में; ऊपर कोई सीमा नहीं।', 'कोई महीना छूट जाए तो छूटी किस्त के साथ छोटा जुर्माना (हर ₹100 पर ₹1) देना होता है।', '12 किस्तों के बाद जमा रक़म का 50% तक लोन ले सकते हैं।', '3 साल के बाद पहले भी बंद कर सकते हैं, पर तब सिर्फ़ पोस्ट ऑफ़िस बचत खाते की दर मिलती है।', 'मैच्योरिटी पर इसे 5 साल और बढ़ा सकते हैं।'] },
+        { h: 'बैंक RD या पोस्ट ऑफ़िस RD', list: ['बैंक 6 महीने से 10 साल तक के RD देते हैं, और हर बैंक की दर अलग है; वरिष्ठ नागरिकों को आम तौर पर थोड़ा ज़्यादा मिलता है।', 'बैंक RD ऐप या नेट बैंकिंग से फ़ोन पर ही खुल जाता है और देखा जा सकता है।', 'दोनों सुरक्षित हैं: पोस्ट ऑफ़िस RD के पीछे सरकार है, और बैंक जमा पर DICGC हर बैंक में ₹5 लाख तक का बीमा देता है।', 'दोनों का ब्याज आपकी आय में जुड़ता है और आपके स्लैब से टैक्स लगता है। बैंक से साल में ब्याज ₹50,000 (वरिष्ठ नागरिकों के लिए ₹1 लाख) से ज़्यादा हो तो बैंक TDS काटता है।'] },
+      ],
       faq: [
+        ['पोस्ट ऑफ़िस RD की ब्याज दर कितनी है?', '6.7% सालाना, हर तिमाही जुड़ने वाली (अक्टूबर–दिसंबर 2026)। सरकार छोटी बचत की दरें हर तिमाही तय करती है; इस तिमाही की दर indiapost.gov.in पर देखें।'],
+        ['पोस्ट ऑफ़िस RD में ₹1,000 महीना जमा करने पर कितना मिलेगा?', '6.7% पर 5 साल बाद लगभग ₹71,366: आप ₹60,000 जमा करते हैं और लगभग ₹11,366 ब्याज मिलता है।'],
         ['RD की मैच्योरिटी कैसे निकलती है?', 'हर महीने की किस्त पर उसके बचे महीनों के हिसाब से तिमाही चक्रवृद्धि ब्याज जोड़ा जाता है, फिर सब जोड़कर मैच्योरिटी निकलती है। यह कैलकुलेटर यही करता है।'],
         ['RD और FD में क्या फ़र्क़ है?', 'FD में एक बार एकमुश्त पैसा जमा होता है, जबकि RD में हर महीने थोड़ा-थोड़ा। बचत की आदत डालने के लिए RD अच्छा है।'],
         ['क्या RD का ब्याज टैक्स योग्य होता है?', 'हाँ, RD का ब्याज भी टैक्स योग्य होता है। यह कैलकुलेटर टैक्स से पहले की राशि दिखाता है।'],
@@ -1502,7 +1510,15 @@ const calculators = [
       formula: ['Each monthly deposit earns interest for a different length of time — the first instalment for the most months, the last for the fewest. Quarterly compound interest is added to each instalment, then all are summed for the maturity. Total interest = maturity − total deposited.'],
       exampleH: 'Example',
       example: ['₹2,000 a month at 7% per year for 12 months: total deposited ₹24,000, and maturity about ₹24,900 — roughly ₹900 of interest.'],
+      more: [
+        { h: 'Post office RD: rate and maturity table', list: ['₹500 a month → ₹30,000 deposited in 5 years, maturity about ₹35,683', '₹1,000 a month → ₹60,000 deposited in 5 years, maturity about ₹71,366', '₹2,000 a month → ₹1,20,000 deposited in 5 years, maturity about ₹1,42,732', '₹5,000 a month → ₹3,00,000 deposited in 5 years, maturity about ₹3,56,829', '₹10,000 a month → ₹6,00,000 deposited in 5 years, maturity about ₹7,13,658'],
+          p: ['The post office RD runs for 5 years. Its rate is 6.7% a year, compounded quarterly, unchanged since January 2024 and confirmed for October–December 2026; the government reviews it every quarter, so check indiapost.gov.in for the January–March 2027 rate. The table uses 6.7%: for ₹100 a month the maturity is ₹7,136, the same as India Post’s own table.'] },
+        { h: 'Post office RD rules in short', list: ['Start with as little as ₹100 a month, in multiples of ₹10; there is no upper limit.', 'Miss a month and you pay a small default fee (₹1 for every ₹100) along with the missed instalment.', 'After 12 instalments you can take a loan of up to 50% of the balance.', 'You can close it early after 3 years, but then you get only the post office savings account rate.', 'At maturity you can extend it for 5 more years.'] },
+        { h: 'Bank RD vs post office RD', list: ['Banks offer RDs from 6 months to 10 years, and each bank sets its own rate; senior citizens usually get a little more.', 'Bank RDs come with the bank’s app or net banking, so you can open and track one from your phone.', 'Both are safe: the post office RD is backed by the government, and bank deposits are insured by DICGC up to ₹5 lakh per bank.', 'Interest from both is added to your income and taxed at your slab. A bank deducts TDS when your interest from it crosses ₹50,000 in a year (₹1 lakh for senior citizens).'] },
+      ],
       faq: [
+        ['What is the post office RD interest rate?', '6.7% a year, compounded quarterly (October–December 2026). The government reviews small savings rates every quarter; check indiapost.gov.in for the current quarter.'],
+        ['How much will I get for ₹1,000 a month in a post office RD?', 'About ₹71,366 after 5 years at 6.7%: you deposit ₹60,000 and earn about ₹11,366 in interest.'],
         ['How is RD maturity calculated?', 'Quarterly compound interest is added to each monthly instalment for its remaining months, then all are summed for the maturity. This calculator does exactly that.'],
         ['What is the difference between RD and FD?', 'In an FD you deposit a lump sum once, while in an RD you deposit a little every month. RD is good for building a saving habit.'],
         ['Is RD interest taxable?', 'Yes, RD interest is taxable too. This calculator shows the amount before tax.'],
@@ -1522,7 +1538,15 @@ const calculators = [
       formula: ['Har mahine ki jama rashi alag-alag samay tak byaj kamati hai — pehli kist sabse zyada mahine, aakhri sabse kam. Har kist par quarterly compound byaj jodkar kul maturity nikaali jati hai. Total byaj = maturity − kul jama.'],
       exampleH: 'Udaharan',
       example: ['Har mahine ₹2,000, 7% saalana dar par, 12 mahine ke liye: kul jama ₹24,000, aur maturity lagbhag ₹24,900 — yani lagbhag ₹900 ka byaj.'],
+      more: [
+        { h: 'Post office RD: rate aur maturity table', list: ['₹500 mahina → 5 saal mein ₹30,000 jama, maturity lagbhag ₹35,683', '₹1,000 mahina → 5 saal mein ₹60,000 jama, maturity lagbhag ₹71,366', '₹2,000 mahina → 5 saal mein ₹1,20,000 jama, maturity lagbhag ₹1,42,732', '₹5,000 mahina → 5 saal mein ₹3,00,000 jama, maturity lagbhag ₹3,56,829', '₹10,000 mahina → 5 saal mein ₹6,00,000 jama, maturity lagbhag ₹7,13,658'],
+          p: ['Post office RD 5 saal ka hota hai. Iski byaaj dar 6.7% saalana hai, har quarter judti hai; ye January 2024 se nahi badli aur October–December 2026 ke liye bhi yahi hai. Sarkar har quarter dar tay karti hai, isliye January–March 2027 ki dar indiapost.gov.in par dekh lein. Table 6.7% se bani hai: ₹100 mahine par maturity ₹7,136, jo India Post ki apni table se milti hai.'] },
+        { h: 'Post office RD ke niyam, chhote mein', list: ['Kam se kam ₹100 mahine se shuru karein, ₹10 ke multiple mein; upar koi limit nahi.', 'Koi mahina chhoot jaaye to chhooti kist ke saath chhota jurmana (har ₹100 par ₹1) dena hota hai.', '12 kiston ke baad jama rakam ka 50% tak loan le sakte hain.', '3 saal ke baad pehle bhi band kar sakte hain, par tab sirf post office savings account ki dar milti hai.', 'Maturity par ise 5 saal aur badha sakte hain.'] },
+        { h: 'Bank RD ya post office RD', list: ['Bank 6 mahine se 10 saal tak ke RD dete hain, aur har bank ki dar alag hai; senior citizens ko aam taur par thoda zyada milta hai.', 'Bank RD app ya net banking se phone par hi khul jaata hai aur dekha ja sakta hai.', 'Dono surakshit hain: post office RD ke peeche sarkar hai, aur bank jama par DICGC har bank mein ₹5 lakh tak ka bima deta hai.', 'Dono ka byaaj aapki income mein judta hai aur aapke slab se tax lagta hai. Bank se saal mein byaaj ₹50,000 (senior citizens ke liye ₹1 lakh) se zyada ho to bank TDS kaatta hai.'] },
+      ],
       faq: [
+        ['Post office RD ki byaaj dar kitni hai?', '6.7% saalana, har quarter judne wali (October–December 2026). Sarkar chhoti bachat ki dar har quarter tay karti hai; is quarter ki dar indiapost.gov.in par dekhein.'],
+        ['Post office RD mein ₹1,000 mahina jama karne par kitna milega?', '6.7% par 5 saal baad lagbhag ₹71,366: aap ₹60,000 jama karte hain aur lagbhag ₹11,366 byaaj milta hai.'],
         ['RD ki maturity kaise nikalti hai?', 'Har mahine ki kist par uske bache mahinon ke hisaab se quarterly compound byaj joda jata hai, phir sab jodkar maturity nikalti hai. Yeh calculator yahi karta hai.'],
         ['RD aur FD mein kya farq hai?', 'FD mein ek baar ekmusht paisa jama hota hai, jabki RD mein har mahine thoda-thoda. Bachat ki aadat daalne ke liye RD achha hai.'],
         ['Kya RD ka byaj tax yogya hota hai?', 'Haan, RD ka byaj bhi tax yogya hota hai. Yeh calculator tax se pehle ki rashi dikhata hai.'],
@@ -1542,7 +1566,15 @@ const calculators = [
       formula: ['প্রতিটি মাসিক জমা আলাদা সময় ধরে সুদ আয় করে — প্রথম কিস্তি সবচেয়ে বেশি মাস, শেষটি সবচেয়ে কম। প্রতিটি কিস্তিতে ত্রৈমাসিক চক্রবৃদ্ধি সুদ যোগ করে মোট ম্যাচিউরিটি বের হয়। মোট সুদ = ম্যাচিউরিটি − মোট জমা।'],
       exampleH: 'উদাহরণ',
       example: ['প্রতি মাসে ₹২,০০০, বছরে ৭% হারে, ১২ মাসের জন্য: মোট জমা ₹২৪,০০০, আর ম্যাচিউরিটি প্রায় ₹২৪,৯০০ — অর্থাৎ প্রায় ₹৯০০ সুদ।'],
+      more: [
+        { h: 'পোস্ট অফিস RD: সুদের হার আর ম্যাচিওরিটি টেবিল', list: ['মাসে ₹500 → 5 বছরে ₹30,000 জমা, ম্যাচিওরিটি প্রায় ₹35,683', 'মাসে ₹1,000 → 5 বছরে ₹60,000 জমা, ম্যাচিওরিটি প্রায় ₹71,366', 'মাসে ₹2,000 → 5 বছরে ₹1,20,000 জমা, ম্যাচিওরিটি প্রায় ₹1,42,732', 'মাসে ₹5,000 → 5 বছরে ₹3,00,000 জমা, ম্যাচিওরিটি প্রায় ₹3,56,829', 'মাসে ₹10,000 → 5 বছরে ₹6,00,000 জমা, ম্যাচিওরিটি প্রায় ₹7,13,658'],
+          p: ['পোস্ট অফিস RD 5 বছরের। সুদের হার বছরে 6.7%, প্রতি ত্রৈমাসিকে যোগ হয়; জানুয়ারি 2024 থেকে বদলায়নি আর অক্টোবর–ডিসেম্বর 2026-এও একই। সরকার প্রতি ত্রৈমাসিকে হার ঠিক করে, তাই জানুয়ারি–মার্চ 2027-এর হার indiapost.gov.in-এ দেখে নিন। টেবিল 6.7% ধরে: মাসে ₹100 দিলে ম্যাচিওরিটি ₹7,136, India Post-এর নিজের টেবিলের সঙ্গে মেলে।'] },
+        { h: 'পোস্ট অফিস RD-র নিয়ম, সংক্ষেপে', list: ['মাসে অন্তত ₹100 দিয়ে শুরু, ₹10-এর গুণিতকে; ওপরে কোনো সীমা নেই।', 'কোনো মাস বাদ গেলে বাকি কিস্তির সঙ্গে ছোট জরিমানা (প্রতি ₹100-এ ₹1) দিতে হয়।', '12টা কিস্তির পরে জমার 50% পর্যন্ত লোন নেওয়া যায়।', '3 বছর পরে আগেও বন্ধ করা যায়, তবে তখন শুধু পোস্ট অফিস সেভিংস অ্যাকাউন্টের হার মেলে।', 'ম্যাচিওরিটিতে আরও 5 বছর বাড়ানো যায়।'] },
+        { h: 'ব্যাংক RD না পোস্ট অফিস RD', list: ['ব্যাংক 6 মাস থেকে 10 বছরের RD দেয়, আর প্রতিটা ব্যাংকের হার আলাদা; প্রবীণ নাগরিকরা সাধারণত একটু বেশি পান।', 'ব্যাংক RD অ্যাপ বা নেট ব্যাংকিং দিয়ে ফোনেই খোলা আর দেখা যায়।', 'দুটোই নিরাপদ: পোস্ট অফিস RD-র পেছনে সরকার, আর ব্যাংকের জমায় DICGC প্রতি ব্যাংকে ₹5 লাখ পর্যন্ত বিমা দেয়।', 'দুটোর সুদই আপনার আয়ে যোগ হয়ে স্ল্যাব অনুযায়ী কর লাগে। এক ব্যাংক থেকে বছরে সুদ ₹50,000 (প্রবীণদের ₹1 লাখ) ছাড়ালে ব্যাংক TDS কাটে।'] },
+      ],
       faq: [
+        ['পোস্ট অফিস RD-র সুদের হার কত?', 'বছরে 6.7%, প্রতি ত্রৈমাসিকে যোগ হয় (অক্টোবর–ডিসেম্বর 2026)। সরকার ছোট সঞ্চয়ের হার প্রতি ত্রৈমাসিকে ঠিক করে; এই ত্রৈমাসিকের হার indiapost.gov.in-এ দেখুন।'],
+        ['পোস্ট অফিস RD-তে মাসে ₹1,000 দিলে কত পাব?', '6.7%-এ 5 বছর পরে প্রায় ₹71,366: আপনি ₹60,000 জমা দেন আর প্রায় ₹11,366 সুদ পান।'],
         ['RD-র ম্যাচিউরিটি কীভাবে হয়?', 'প্রতিটি মাসিক কিস্তিতে তার বাকি মাস অনুযায়ী ত্রৈমাসিক চক্রবৃদ্ধি সুদ যোগ করে সব মিলিয়ে ম্যাচিউরিটি বের হয়। এই ক্যালকুলেটর তাই করে।'],
         ['RD আর FD-র পার্থক্য কী?', 'FD-তে একবার এককালীন টাকা জমা হয়, আর RD-তে প্রতি মাসে অল্প অল্প। সঞ্চয়ের অভ্যাস গড়তে RD ভালো।'],
         ['RD-র সুদ কি করযোগ্য?', 'হ্যাঁ, RD-র সুদও করযোগ্য। এই ক্যালকুলেটর করের আগের টাকা দেখায়।'],

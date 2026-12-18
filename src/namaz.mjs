@@ -75,6 +75,29 @@ const TX = {
 };
 const KEYS = ['fajr', 'sunrise', 'zuhr', 'asrH', 'maghrib', 'isha'];
 
+
+// G4 (18 Dec 2026): "namaz time" 234, "zohar namaz time" 198, "maghrib namaz time" 170 impr @ 8–9. City pages stay noindex
+// (AdSense, 11 Dec); the hub gets a today's-times table for big cities, each prayer explained, the method, and a FAQ.
+const HUBX = {
+  hi: { tH: (d) => `आज (${d}) बड़े शहरों में नमाज़ का समय`, cols: ['शहर', 'फ़ज्र', 'ज़ुहर', 'अस्र (हनफ़ी)', 'मग़रिब', 'इशा'],
+    s: [
+      { h: 'पाँचों नमाज़ और उनका वक़्त', list: ['फ़ज्र: सुबह सादिक़ (पौ फटने) से सूर्योदय से पहले तक।', 'ज़ुहर: दोपहर में सूरज के ढलना शुरू करने के बाद से अस्र के वक़्त तक।', 'अस्र: जब किसी चीज़ की छाया उसकी लंबाई से दोगुनी (हनफ़ी) या बराबर (शाफ़ई) हो जाए, तब से सूर्यास्त से पहले तक।', 'मग़रिब: सूर्यास्त के तुरंत बाद से शाम की लाली ख़त्म होने तक।', 'इशा: रात का अँधेरा पूरा होने से सुबह सादिक़ तक; आधी रात से पहले पढ़ना बेहतर माना जाता है।'] },
+      { h: 'ये समय कैसे निकाले गए', p: ['फ़ज्र और इशा के लिए सूरज क्षितिज से 18° नीचे माना है (कराची यूनिवर्सिटी का तरीक़ा, जो भारत में आम है)। मग़रिब सूर्यास्त पर है और ज़ुहर ठीक दोपहर के 2 मिनट बाद। भारत की ज़्यादातर मस्जिदें हनफ़ी अस्र मानती हैं, इसलिए टेबल में वही है; शाफ़ई अस्र हर शहर के पेज पर अलग दिया है।', 'मस्जिदें जमाअत का वक़्त अक्सर अज़ान से 10–20 मिनट बाद रखती हैं, इसलिए यहाँ का समय अज़ान/शुरुआत का है, जमाअत का नहीं। अपनी मस्जिद का टाइम टेबल ही अंतिम मानें।'] },
+    ],
+    faq: [['ज़ुहर की नमाज़ का समय क्या है?', 'ज़ुहर दोपहर में सूरज के ढलना शुरू करने के बाद शुरू होती है; भारत में शहर के हिसाब से लगभग 11:30 से 12:45 बजे के बीच (पूरब में पहले)। ऊपर की टेबल में आज का समय है।'], ['मग़रिब की नमाज़ कब होती है?', 'सूर्यास्त के तुरंत बाद। इसका वक़्त बाक़ी नमाज़ों से छोटा होता है, लगभग सवा घंटा।'], ['हनफ़ी और शाफ़ई अस्र में क्या फ़र्क़ है?', 'हनफ़ी अस्र तब शुरू होती है जब छाया चीज़ से दोगुनी हो, शाफ़ई में जब बराबर हो; इसलिए हनफ़ी अस्र लगभग 40 मिनट से एक घंटा बाद आती है।']] },
+  en: { tH: (d) => `Namaz times today (${d}) in big cities`, cols: ['City', 'Fajr', 'Zuhr', 'Asr (Hanafi)', 'Maghrib', 'Isha'],
+    s: [
+      { h: 'The five prayers and their times', list: ['Fajr: from true dawn (Subah Sadiq) until just before sunrise.', 'Zuhr: from just after midday, when the sun starts to decline, until Asr begins.', 'Asr: from when an object’s shadow is twice its length (Hanafi) or equal to it (Shafi), until just before sunset.', 'Maghrib: right after sunset until the red glow leaves the sky.', 'Isha: from full darkness until true dawn; praying it before midnight is preferred.'] },
+      { h: 'How these times are worked out', p: ['Fajr and Isha use the sun 18° below the horizon (the University of Islamic Sciences, Karachi method, common in India). Maghrib is at sunset and Zuhr 2 minutes after true noon. Most masjids in India follow the Hanafi Asr, so the table shows that; the Shafi Asr is on each city page.', 'Masjids often hold the jamaat 10–20 minutes after the azan, so these are start (azan) times, not jamaat times. Your own masjid’s time table is final.'] },
+    ],
+    faq: [['What is the Zuhr namaz time?', 'Zuhr begins just after midday, when the sun starts to decline; in India that is roughly between 11:30 am and 12:45 pm, depending on the city (earlier in the east). The table above has today’s times.'], ['When is Maghrib namaz?', 'Right after sunset. Its window is the shortest of the five, about an hour and a quarter.'], ['What is the difference between Hanafi and Shafi Asr?', 'Hanafi Asr starts when a shadow is twice the object’s length, Shafi when it is equal; so Hanafi Asr comes about 40 minutes to an hour later.']] },
+  bn: { tH: (d) => `আজ (${d}) বড় শহরে নামাজের সময়`, cols: ['শহর', 'ফজর', 'জোহর', 'আসর (হানাফি)', 'মাগরিব', 'এশা'],
+    s: [
+      { h: 'পাঁচ ওয়াক্ত নামাজ আর তাদের সময়', list: ['ফজর: সুবহে সাদিক থেকে সূর্যোদয়ের আগে পর্যন্ত।', 'জোহর: দুপুরে সূর্য হেলে পড়ার পর থেকে আসরের সময় পর্যন্ত।', 'আসর: কোনো জিনিসের ছায়া তার দ্বিগুণ (হানাফি) বা সমান (শাফেয়ি) হলে, সূর্যাস্তের আগে পর্যন্ত।', 'মাগরিব: সূর্যাস্তের ঠিক পর থেকে আকাশের লালচে আভা মিলিয়ে যাওয়া পর্যন্ত।', 'এশা: পুরো অন্ধকার হওয়া থেকে সুবহে সাদিক পর্যন্ত; মাঝরাতের আগে পড়া ভালো।'] },
+      { h: 'এই সময় কীভাবে বের করা হয়েছে', p: ['ফজর আর এশার জন্য সূর্য দিগন্তের ১৮° নিচে ধরা হয়েছে (করাচি বিশ্ববিদ্যালয়ের নিয়ম, ভারতে প্রচলিত)। মাগরিব সূর্যাস্তে আর জোহর ঠিক দুপুরের ২ মিনিট পরে। ভারতের বেশিরভাগ মসজিদ হানাফি আসর মানে, তাই টেবিলে সেটাই; শাফেয়ি আসর প্রতিটি শহরের পাতায় আছে।', 'মসজিদে জামাত সাধারণত আজানের ১০–২০ মিনিট পরে হয়, তাই এখানকার সময় আজান/শুরুর, জামাতের নয়। আপনার মসজিদের সময়সূচিই চূড়ান্ত।'] },
+    ],
+    faq: [['জোহরের নামাজের সময় কখন?', 'দুপুরে সূর্য হেলে পড়ার পরে; ভারতে শহর অনুযায়ী মোটামুটি সকাল ১১:৩০ থেকে দুপুর ১২:৪৫-এর মধ্যে (পূর্বে আগে)। ওপরের টেবিলে আজকের সময় আছে।'], ['মাগরিবের নামাজ কখন?', 'সূর্যাস্তের ঠিক পরে। পাঁচ ওয়াক্তের মধ্যে এর সময় সবচেয়ে ছোট, প্রায় সোয়া ঘণ্টা।'], ['হানাফি আর শাফেয়ি আসরে তফাত কী?', 'হানাফি আসর শুরু হয় যখন ছায়া জিনিসের দ্বিগুণ, শাফেয়িতে যখন সমান; তাই হানাফি আসর প্রায় ৪০ মিনিট থেকে এক ঘণ্টা পরে আসে।']] },
+};
 export function buildNamaz(L, { page, write, P, esc, T, breadcrumbLd, LANGS, worldHub = '' }) {
   const code = L.code; if (!TX[code]) return;
   const X = TX[code], hub = '/namaz-time/', nm = (c) => cityName(code, c), today = todayIST();
@@ -82,14 +105,18 @@ export function buildNamaz(L, { page, write, P, esc, T, breadcrumbLd, LANGS, wor
   const css = '<style>.nz-now{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0}.nz-now div{padding:12px;border-radius:14px;background:rgba(51,154,240,.12);text-align:center}.nz-now b{display:block;font-size:1.25rem}.nz-now .next{background:rgba(47,158,68,.2);outline:2px solid #2f9e44}.rz-t{width:100%;border-collapse:collapse}.rz-t td,.rz-t th{padding:6px 6px;border-bottom:1px solid var(--line);font-size:14px;text-align:left}.rz-t tr.today{background:rgba(245,159,0,.18);font-weight:700}.rz-s input{width:100%;padding:.7rem;font-size:1.05rem;border:1px solid var(--line);border-radius:12px}</style>';
   const cities = RZ_CITIES.filter((c) => rzLangs(c).includes(code));
   const states = [...new Set(cities.map((c) => c.state))].sort((a, b) => stateName(code, a).localeCompare(stateName(code, b), LOC[code]));
+  const HX = HUBX[code];
+  const hubTable = () => (HX ? `<h2>${esc(HX.tH(dLabel(code, today)))}</h2><div class="table-wrap"><table class="rz-t"><tr>${HX.cols.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${cities.filter((c) => BIG.includes(c.slug)).slice(0, 12).map((c) => { const t = nzT(c.lat, c.lon, today); return `<tr><td><a href="${P(L, `${hub}${c.slug}/`)}">${esc(nm(c))}</a></td>${['fajr', 'zuhr', 'asrH', 'maghrib', 'isha'].map((k) => `<td>${D(hm(t[k]))}</td>`).join('')}</tr>`; }).join('')}</table></div>` : '');
+  const hubText = () => (HX ? HX.s.map((x) => `<h2>${esc(x.h)}</h2>${(x.p || []).map((t) => `<p>${esc(t)}</p>`).join('')}${x.list ? `<ul>${x.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`).join('') + `<h2>${esc({ hi: 'अक्सर पूछे जाने वाले सवाल', en: 'Frequently asked questions', bn: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন' }[code])}</h2>${HX.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}` : '');
   write(L, hub, page(L, {
-    path: hub, title: X.hubT, description: X.hubD, langs: LANGS.filter((l) => TX[l.code]), jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.nav, hub]])],
+    path: hub, title: X.hubT, description: X.hubD, langs: LANGS.filter((l) => TX[l.code]), jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.nav, hub]]), ...(HX ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: HX.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [])],
     body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › ${esc(X.nav)}</p><h1>${esc(X.hubH)}</h1><p class="lead">${esc(X.hubL)}</p>
 <div class="rz-s"><input id="nz-q" type="search" list="nz-dl" placeholder="${esc(X.search)}" aria-label="${esc(X.search)}"></div><datalist id="nz-dl">${cities.map((c) => `<option value="${esc(nm(c))}">`).join('')}</datalist>
 <script>(function(){var m=${JSON.stringify(Object.fromEntries(cities.map((c) => [nm(c), P(L, `${hub}${c.slug}/`)])))},q=document.getElementById('nz-q');q.addEventListener('change',function(){if(m[q.value])location.href=m[q.value];});})();</script>
 <p class="chips">${cities.filter((c) => BIG.includes(c.slug)).map((c) => `<a class="tag" href="${P(L, `${hub}${c.slug}/`)}">${esc(nm(c))}</a>`).join(' ')}</p><p class="chips"><a class="tag" href="${P(L, '/dua/')}">🤲 ${esc({ hi: 'दुआएँ — आयतुल कुर्सी, सफ़र, सोने की दुआ', en: 'Duas — Ayatul Kursi, travel, sleeping', bn: 'দোয়া — আয়াতুল কুরসি, সফর, ঘুমের দোয়া' }[code])}</a></p><div class="ad" aria-hidden="true"></div>
+${hubTable()}
 ${worldHub}<h2>${esc(X.byState)}</h2>${states.map((s) => `<h3>${esc(stateName(code, s))}</h3><p class="chips">${cities.filter((c) => c.state === s).map((c) => `<a class="tag" href="${P(L, `${hub}${c.slug}/`)}">${esc(nm(c))}</a>`).join(' ')}</p>`).join('')}
-<p class="note">${esc(X.note)}</p><p><a href="${P(L, '/ramzan/')}">${esc(X.rz)}</a></p></div>`,
+${hubText()}<p class="note">${esc(X.note)}</p><p><a href="${P(L, '/ramzan/')}">${esc(X.rz)}</a></p></div>`,
   }));
   for (const c of cities) {
     const n = nm(c), path = `${hub}${c.slug}/`, t0 = nzT(c.lat, c.lon, today);

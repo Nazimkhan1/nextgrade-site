@@ -7,6 +7,7 @@ import { G2 } from './sarkari-more.mjs';
 import { G3 } from './sarkari-more2.mjs';
 import { G4 } from './sarkari-more3.mjs';
 import { G5 } from './sarkari-more4.mjs'; // 15 Dec 2026: RTE admission (AdSense A7)
+import { SG_EXTRA } from './sarkari-extra.mjs';
 export const CHECKED = '2026-11-26';
 // [slug, emoji, official links per step, { lang: { title, desc, h1, quick: [[label, value]], docs[], steps: [[h, body, fields[]]], status, reject[], faq[[q,a]] } }]
 export const GUIDES_LIST = [];
@@ -121,7 +122,8 @@ export function buildSarkari(L, { page, write, P, esc, T, breadcrumbLd, LANGS })
   for (const [slug, emoji, links, home, X] of GL) {
     const x = X[code], path = `${hub}${slug}/`, langs = LANGS.filter((l) => X[l.code]);
     const howTo = { '@context': 'https://schema.org', '@type': 'HowTo', name: x.h1.replace(/^\S+\s/, ''), description: x.desc, step: x.steps.map(([h, b], i) => ({ '@type': 'HowToStep', position: i + 1, name: h, text: b, url: links[i] })) };
-    const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: x.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+    const ex = SG_EXTRA[slug]?.[code], faqAll = ex ? [...x.faq, ...ex.faq] : x.faq;
+    const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqAll.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
     write(L, path, page(L, {
       path, title: x.title, description: x.desc, langs,
       jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [U.nav, hub], [x.h1.replace(/^\S+\s/, ''), path]]), howTo, faqLd],
@@ -138,10 +140,11 @@ ${(x.intro || []).map((t) => `<p>${esc(t)}</p>`).join('')}
 ${x.steps.map(([h, b, f], i) => `<section class="sg-step"><h3><span class="n">${i + 1}</span>${esc(h)}</h3><p>${esc(b)}</p><p><b>${esc(U.fillL)}</b></p><ul>${f.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p><a href="${links[i]}" target="_blank" rel="noopener">${esc(U.open)}</a></p></section>`).join('\n')}
 <h2>${esc(U.statusH)}</h2><p>${esc(x.status)}</p>
 <h2>${esc(U.rejectH)}</h2><ul>${x.reject.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+${ex ? ex.sections.map((e) => `<h2>${esc(e.h)}</h2>${(e.p || []).map((t) => `<p>${esc(t)}</p>`).join('')}${e.list ? `<ul>${e.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`).join('') : ''}
 <div class="sg-warn"><b>${esc(U.scamH)}</b><ul>${U.scam.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
 <h2>${esc(U.toolsH)}</h2><p class="chips">${U.tools.map(([h, t]) => `<a class="tag" href="${h}">${esc(t)}</a>`).join(' ')}</p>
 <div class="ad" aria-hidden="true"></div>
-<h2>${esc(U.faqH)}</h2>${x.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
+<h2>${esc(U.faqH)}</h2>${faqAll.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
 <p class="sg-note">${esc(U.change)}</p>
 <p class="sg-gov">${esc(U.notGov)}</p>
 <h2>${esc(U.others)}</h2><p class="chips">${GL.filter(([s]) => s !== slug).map(([s, e, , , Y]) => `<a class="tag" href="${P(L, `${hub}${s}/`)}">${e} ${esc(Y[code].h1.replace(/^\S+\s/, ''))}</a>`).join(' ')}</p>
