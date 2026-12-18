@@ -105,7 +105,7 @@ const calculators = [
     // Now three modes (X% of Y, X is what % of Y, % increase/decrease) + own text per mode, a ready table and more FAQ.
     // 5 Dec 2026: GSC 1,292 impr @ 15.5, 0 clicks. Added add/subtract X% (GST, discount, hike) and reverse percentage
     // (original number), the working shown under every result, and a fraction <-> percent table.
-    slug: 'percentage', emoji: '%', type: 'percentage', updated: '2026-12-05',
+    slug: 'percentage', emoji: '%', type: 'percentage', updated: '2026-12-18', // 18 Dec (Search P3): CGPA / percentile / stacked discounts + 2 FAQs, 4 langs
     fields: [
       { name: 'mode', kind: 'select', options: ['xofy', 'xisy', 'change', 'addsub', 'reverse'] },
       { name: 'p', kind: 'number', step: 'any', mode: 'xofy' },
@@ -150,6 +150,11 @@ const calculators = [
         'GST मिलाकर बिल ₹1,180 है (18%), तो बिना GST दाम = 1,180 ÷ 1.18 = ₹1,000 (GST ₹180 था, ₹212.40 नहीं)। सैलरी में 10% बढ़ोतरी के बाद ₹33,000 मिल रहे हैं, तो पहले थे 33,000 ÷ 1.10 = ₹30,000।',
       ],
       more: [
+        { h: 'परीक्षा में प्रतिशत: CGPA और पर्सेंटाइल', list: [
+          'CBSE का पुराना नियम: प्रतिशत ≈ CGPA × 9.5। जैसे CGPA 8.6 = लगभग 81.7%। यूनिवर्सिटी अपने अलग फ़ॉर्मूले रखती हैं (कुछ × 10, कुछ (CGPA − 0.75) × 10); मार्कशीट या कॉलेज की सूचना में जो फ़ॉर्मूला लिखा हो वही मानें।',
+          'प्रतिशत और पर्सेंटाइल अलग हैं। 90% का मतलब आपने 100 में से 90 नंबर पाए। 90 पर्सेंटाइल का मतलब 90% बच्चों के नंबर आपके बराबर या आपसे कम हैं (JEE Main ऐसे ही बताता है)।',
+          'कई छूट एक के बाद एक: 50% और फिर 20% की छूट 70% नहीं, 60% होती है: 1,000 → 500 → 400।',
+        ] },
         { h: 'मन में जल्दी प्रतिशत निकालने के आसान तरीक़े', list: [
           '10% = संख्या को 10 से भाग दें (दशमलव एक जगह बाईं ओर): 750 का 10% = 75।',
           '5% = 10% का आधा: 750 का 5% = 37.5।',
@@ -169,6 +174,8 @@ const calculators = [
       fracNote: 'भिन्न को प्रतिशत में बदलने के लिए ऊपर की संख्या को नीचे वाली से भाग दें और 100 से गुणा करें। जैसे 3/8 = 3 ÷ 8 × 100 = 37.5%।',
       fracCols: ['भिन्न', 'दशमलव', 'प्रतिशत'],
       faq: [
+        ['CGPA से प्रतिशत कैसे निकालें?', 'CBSE के पुराने नियम से CGPA × 9.5, जैसे 9.0 CGPA = 85.5%। कॉलेज या यूनिवर्सिटी का अपना फ़ॉर्मूला हो तो वही मानें।'],
+        ['प्रतिशत और पर्सेंटाइल में क्या फ़र्क़ है?', 'प्रतिशत आपके अपने नंबर हैं (100 में से कितने)। पर्सेंटाइल बताता है कि कितने प्रतिशत बच्चों के नंबर आपके बराबर या कम हैं।'],
         ['500 का 10% कितना होता है?', '50। सूत्र: (10 × 500) ÷ 100 = 50.'],
         ['प्रतिशत कैसे निकालते हैं?', 'संख्या को प्रतिशत से गुणा करके 100 से भाग दें: (X × Y) ÷ 100. और अगर जानना है कि X, Y का कितना प्रतिशत है, तो (X ÷ Y) × 100.'],
         ['नंबरों का प्रतिशत कैसे निकालें?', 'मिले नंबर ÷ कुल नंबर × 100. जैसे 500 में से 410 = (410 ÷ 500) × 100 = 82%. ग्रेड के साथ देखने के लिए मार्क्स प्रतिशत कैलकुलेटर भी है।'],
@@ -210,6 +217,11 @@ const calculators = [
         'A bill of ₹1,180 includes 18% GST, so the price without GST = 1,180 ÷ 1.18 = ₹1,000 (the GST was ₹180, not ₹212.40). After a 10% hike you get ₹33,000, so the old salary was 33,000 ÷ 1.10 = ₹30,000.',
       ],
       more: [
+        { h: 'Percentages in exams: CGPA and percentile', list: [
+          'CBSE’s old rule: percentage ≈ CGPA × 9.5, so a CGPA of 8.6 is about 81.7%. Universities have their own formulas (some multiply by 10, some use (CGPA − 0.75) × 10); use the one printed on your marksheet or in your college’s notice.',
+          'Percentage and percentile are different. 90% means you scored 90 out of 100. The 90th percentile means 90% of candidates scored the same as you or less (this is how JEE Main reports scores).',
+          'Discounts one after another do not add up: 50% off and then 20% off is 60% off, not 70%: 1,000 → 500 → 400.',
+        ] },
         { h: 'Quick mental maths tricks', list: [
           '10% = divide by 10 (move the decimal point one place left): 10% of 750 = 75.',
           '5% = half of 10%: 5% of 750 = 37.5.',
@@ -229,6 +241,8 @@ const calculators = [
       fracNote: 'To turn a fraction into a percent, divide the top number by the bottom number and multiply by 100. For example, 3/8 = 3 ÷ 8 × 100 = 37.5%.',
       fracCols: ['Fraction', 'Decimal', 'Percent'],
       faq: [
+        ['How do I convert CGPA to percentage?', 'By CBSE’s old rule, CGPA × 9.5: a CGPA of 9.0 is 85.5%. If your college or university gives its own formula, use that.'],
+        ['What is the difference between percentage and percentile?', 'Percentage is your own score out of 100. Percentile tells you what percent of candidates scored the same as you or less.'],
         ['What is 10% of 500?', '50. Formula: (10 × 500) ÷ 100 = 50.'],
         ['How do I calculate a percentage?', 'Multiply the number by the percentage and divide by 100: (X × Y) ÷ 100. To find what percent X is of Y, use (X ÷ Y) × 100.'],
         ['How do I calculate the percentage of marks?', 'Marks obtained ÷ total marks × 100. For example, 410 out of 500 = (410 ÷ 500) × 100 = 82%. The marks percentage calculator also shows your grade.'],
@@ -270,6 +284,11 @@ const calculators = [
         'GST milakar bill ₹1,180 hai (18%), to bina GST daam = 1,180 ÷ 1.18 = ₹1,000 (GST ₹180 tha, ₹212.40 nahi). 10% hike ke baad ₹33,000 mil rahe hain, to pehle the 33,000 ÷ 1.10 = ₹30,000.',
       ],
       more: [
+        { h: 'Exam mein percentage: CGPA aur percentile', list: [
+          'CBSE ka purana niyam: percentage ≈ CGPA × 9.5, yaani CGPA 8.6 = lagbhag 81.7%. University apne alag formula rakhti hain (kuch × 10, kuch (CGPA − 0.75) × 10); marksheet ya college ki notice mein jo formula likha ho wahi maanein.',
+          'Percentage aur percentile alag hain. 90% matlab 100 mein se 90 number. 90 percentile matlab 90% bachchon ke number aapke barabar ya aapse kam hain (JEE Main aise hi batata hai).',
+          'Ek ke baad ek discount jodte nahi: 50% aur phir 20% off ka matlab 70% nahi, 60% off: 1,000 → 500 → 400.',
+        ] },
         { h: 'Mann mein jaldi percent nikaalne ke tarike', list: [
           '10% = number ko 10 se divide karein (decimal ek jagah left): 750 ka 10% = 75.',
           '5% = 10% ka aadha: 750 ka 5% = 37.5.',
@@ -289,6 +308,8 @@ const calculators = [
       fracNote: 'Fraction ko percent mein badalne ke liye upar wale number ko neeche wale se divide karein aur 100 se multiply karein. Jaise 3/8 = 3 ÷ 8 × 100 = 37.5%.',
       fracCols: ['Fraction', 'Decimal', 'Percent'],
       faq: [
+        ['CGPA se percentage kaise nikalein?', 'CBSE ke purane niyam se CGPA × 9.5, jaise 9.0 CGPA = 85.5%. College ya university ka apna formula ho to wahi maanein.'],
+        ['Percentage aur percentile mein kya farq hai?', 'Percentage aapke apne number hain (100 mein se kitne). Percentile batata hai ki kitne percent bachchon ke number aapke barabar ya kam hain.'],
         ['500 ka 10% kitna hota hai?', '50. Formula: (10 × 500) ÷ 100 = 50.'],
         ['Percentage kaise nikaalte hain?', 'Number ko percent se multiply karke 100 se divide karein: (X × Y) ÷ 100. Aur X, Y ka kitna percent hai, yeh jaanna ho to (X ÷ Y) × 100.'],
         ['Marks ka percentage kaise nikaalein?', 'Mile marks ÷ kul marks × 100. Jaise 500 mein se 410 = (410 ÷ 500) × 100 = 82%. Grade ke saath dekhne ke liye marks percentage calculator bhi hai.'],
@@ -330,6 +351,11 @@ const calculators = [
         'GST-সহ বিল ₹১,১৮০ (১৮%) হলে GST ছাড়া দাম = ১,১৮০ ÷ ১.১৮ = ₹১,০০০ (GST ছিল ₹১৮০, ₹২১২.৪০ নয়)। ১০% বৃদ্ধির পরে বেতন ₹৩৩,০০০ হলে আগে ছিল ৩৩,০০০ ÷ ১.১০ = ₹৩০,০০০।',
       ],
       more: [
+        { h: 'পরীক্ষায় শতাংশ: CGPA আর পার্সেন্টাইল', list: [
+          'CBSE-র পুরনো নিয়ম: শতাংশ ≈ CGPA × 9.5, অর্থাৎ CGPA 8.6 মানে প্রায় 81.7%। বিশ্ববিদ্যালয়গুলোর নিজস্ব সূত্র আছে (কেউ × 10, কেউ (CGPA − 0.75) × 10); মার্কশিট বা কলেজের নোটিসে যে সূত্র লেখা, সেটাই মানুন।',
+          'শতাংশ আর পার্সেন্টাইল আলাদা। 90% মানে 100-র মধ্যে 90 নম্বর। 90 পার্সেন্টাইল মানে 90% পরীক্ষার্থীর নম্বর আপনার সমান বা কম (JEE Main এভাবেই জানায়)।',
+          'একটার পর একটা ছাড় যোগ হয় না: 50% তারপর 20% ছাড় মানে 70% নয়, 60%: 1,000 → 500 → 400।',
+        ] },
         { h: 'মনে মনে দ্রুত শতাংশ বের করার কৌশল', list: [
           '১০% = সংখ্যাকে ১০ দিয়ে ভাগ (দশমিক এক ঘর বাঁয়ে): ৭৫০-এর ১০% = ৭৫।',
           '৫% = ১০%-এর অর্ধেক: ৭৫০-এর ৫% = ৩৭.৫।',
@@ -349,6 +375,8 @@ const calculators = [
       fracNote: 'ভগ্নাংশকে শতাংশে বদলাতে উপরের সংখ্যাকে নিচের সংখ্যা দিয়ে ভাগ করে ১০০ দিয়ে গুণ করুন। যেমন ৩/৮ = ৩ ÷ ৮ × ১০০ = ৩৭.৫%।',
       fracCols: ['ভগ্নাংশ', 'দশমিক', 'শতাংশ'],
       faq: [
+        ['CGPA থেকে শতাংশ কীভাবে বের করব?', 'CBSE-র পুরনো নিয়মে CGPA × 9.5, যেমন 9.0 CGPA = 85.5%। কলেজ বা বিশ্ববিদ্যালয়ের নিজস্ব সূত্র থাকলে সেটাই মানুন।'],
+        ['শতাংশ আর পার্সেন্টাইলের পার্থক্য কী?', 'শতাংশ হলো আপনার নিজের নম্বর (100-র মধ্যে কত)। পার্সেন্টাইল জানায় কত শতাংশ পরীক্ষার্থীর নম্বর আপনার সমান বা কম।'],
         ['৫০০-এর ১০% কত?', '৫০। সূত্র: (১০ × ৫০০) ÷ ১০০ = ৫০।'],
         ['শতাংশ কীভাবে বের করব?', 'সংখ্যাকে শতাংশ দিয়ে গুণ করে ১০০ দিয়ে ভাগ করুন: (X × Y) ÷ 100। X হলো Y-এর কত শতাংশ জানতে: (X ÷ Y) × 100।'],
         ['নম্বরের শতাংশ কীভাবে বের করব?', 'প্রাপ্ত নম্বর ÷ মোট নম্বর × ১০০। যেমন ৫০০-র মধ্যে ৪১০ = ৮২%। গ্রেডসহ দেখতে মার্কস পার্সেন্টেজ ক্যালকুলেটরও আছে।'],
@@ -1790,7 +1818,7 @@ const calculators = [
     },
   },
   {
-    slug: 'youtube-earning', emoji: '💰', type: 'creator',
+    slug: 'youtube-earning', emoji: '💰', type: 'creator', updated: '2026-12-18', // Search P6: views ladder + how YouTube pays, 4 langs
     fields: [
       { name: 'plat', kind: 'select', options: ['yt', 'shorts', 'fb', 'blog'] },
       { name: 'views', kind: 'number', step: '1' },
@@ -1812,6 +1840,11 @@ const calculators = [
       formula: ['कमाई = (महीने के व्यूज़ ÷ 1000) × RPM।', 'RPM की रेंज टॉपिक और दर्शकों के हिसाब से बदलती है — यहाँ आम तौर पर दिखने वाली रेंज ली गई है।'],
       exampleH: 'उदाहरण',
       example: ['भारत के दर्शक, पढ़ाई वाला चैनल, महीने के 1,00,000 व्यूज़ (लंबे वीडियो): लगभग ₹3,250 से ₹11,700 तक महीना।'],
+      more: [
+        { h: 'कितने व्यूज़ पर कितनी कमाई (भारत के दर्शक, लंबे वीडियो)', list: ['1,000 व्यूज़: लगभग ₹25 से ₹90', '10,000 व्यूज़: लगभग ₹250 से ₹900', '1 लाख व्यूज़: लगभग ₹2,500 से ₹9,000', '10 लाख व्यूज़: लगभग ₹25,000 से ₹90,000', '1 करोड़ व्यूज़: लगभग ₹2.5 लाख से ₹9 लाख', 'Shorts में इससे काफ़ी कम: हर 1,000 व्यूज़ पर कुछ ही रुपये।'],
+          p: ['यह एक मोटा अंदाज़ा है (RPM ₹25–₹90 मानकर)। हर व्यू पर ऐड नहीं चलता, और साल के आख़िर (अक्टूबर–दिसंबर) में RPM ज़्यादा, जनवरी में कम रहता है।'] },
+        { h: 'YouTube पैसे कब और कैसे देता है', list: ['कमाई AdSense खाते में जुड़ती है और महीने में एक बार मिलती है, जब बैलेंस आपके खाते में दिखाई गई पेमेंट सीमा पार कर ले।', 'पहली पेमेंट से पहले पता (PIN) की जाँच, बैंक खाता और टैक्स जानकारी भरनी होती है।', 'भारत के क्रिएटर की अमेरिका वाली कमाई पर टैक्स कट सकता है; AdSense में टैक्स जानकारी भरने से यह कटौती कम हो सकती है।'] },
+      ],
       faq: [
         ['YouTube 1000 व्यूज़ पर कितना पैसा देता है?', 'भारत के दर्शकों पर लंबे वीडियो का RPM आम तौर पर ₹25–₹90 के आसपास रहता है; पैसा/टेक टॉपिक पर ज़्यादा, मनोरंजन और बच्चों वाले पर कम। Shorts पर 1000 व्यूज़ के कुछ ही रुपये बनते हैं।'],
         ['10 लाख (1 मिलियन) व्यूज़ पर कितनी कमाई?', 'भारत के दर्शक और आम टॉपिक पर लंबे वीडियो से लगभग ₹25,000–₹90,000। ऊपर कैलकुलेटर में अपना टॉपिक चुनकर देखें।'],
@@ -1833,6 +1866,11 @@ const calculators = [
       formula: ['Earning = (monthly views ÷ 1000) × RPM.', 'The RPM range depends on topic and audience; typical ranges are used here.'],
       exampleH: 'Example',
       example: ['Indian viewers, education channel, 100,000 monthly views (long videos): about ₹3,250 to ₹11,700 a month.'],
+      more: [
+        { h: 'How much for how many views (Indian viewers, long videos)', list: ['1,000 views: about ₹25 to ₹90', '10,000 views: about ₹250 to ₹900', '1 lakh (100,000) views: about ₹2,500 to ₹9,000', '10 lakh (1 million) views: about ₹25,000 to ₹90,000', '1 crore (10 million) views: about ₹2.5 lakh to ₹9 lakh', 'Shorts pay much less: only a few rupees per 1,000 views.'],
+          p: ['This is a rough guide (RPM ₹25–₹90). Not every view shows an ad, and RPM is higher at the end of the year (October–December) and lower in January.'] },
+        { h: 'When and how YouTube pays', list: ['Earnings collect in your AdSense account and are paid once a month, after the balance crosses the payment threshold shown in your account.', 'Before the first payment you verify your address (PIN), add a bank account and fill in tax information.', 'For Indian creators, tax may be taken from earnings from US viewers; filling in the tax information in AdSense can lower that.'] },
+      ],
       faq: [
         ['How much does YouTube pay per 1000 views in India?', 'For Indian viewers, long-video RPM is typically around ₹25–₹90; more for money/tech topics, less for entertainment and kids. Shorts earn only a few rupees per 1000 views.'],
         ['How much for 1 million views?', 'For Indian viewers on a general topic, roughly ₹25,000–₹90,000 from long videos. Pick your topic in the calculator above.'],
@@ -1854,6 +1892,11 @@ const calculators = [
       formula: ['Kamai = (mahine ke views ÷ 1000) × RPM.', 'RPM ki range topic aur viewers ke hisaab se badalti hai — yahan aam taur par dikhne wali range li gayi hai.'],
       exampleH: 'Udaharan',
       example: ['India ke viewers, padhai wala channel, mahine ke 1,00,000 views (lambe video): lagbhag ₹3,250 se ₹11,700 tak mahina.'],
+      more: [
+        { h: 'Kitne views par kitni kamai (India ke viewers, lambe video)', list: ['1,000 views: lagbhag ₹25 se ₹90', '10,000 views: lagbhag ₹250 se ₹900', '1 lakh views: lagbhag ₹2,500 se ₹9,000', '10 lakh views: lagbhag ₹25,000 se ₹90,000', '1 crore views: lagbhag ₹2.5 lakh se ₹9 lakh', 'Shorts mein isse kaafi kam: har 1,000 views par kuch hi rupaye.'],
+          p: ['Ye mota andaaza hai (RPM ₹25–₹90 maankar). Har view par ad nahi chalta, aur saal ke aakhir (October–December) mein RPM zyada, January mein kam rehta hai.'] },
+        { h: 'YouTube paise kab aur kaise deta hai', list: ['Kamai AdSense account mein judti hai aur mahine mein ek baar milti hai, jab balance account mein dikhaayi gayi payment seema paar kar le.', 'Pehli payment se pehle address (PIN) verify, bank account aur tax jaankari bharni hoti hai.', 'India ke creator ki America wali kamai par tax kat sakta hai; AdSense mein tax jaankari bharne se ye katauti kam ho sakti hai.'] },
+      ],
       faq: [
         ['YouTube 1000 views par kitna paisa deta hai?', 'India ke viewers par lambe video ka RPM aam taur par ₹25–₹90 ke aaspaas rehta hai; paisa/tech topic par zyada, manoranjan aur bachchon wale par kam. Shorts par 1000 views ke kuch hi rupaye bante hain.'],
         ['10 lakh (1 million) views par kitni kamai?', 'India ke viewers aur aam topic par lambe video se lagbhag ₹25,000–₹90,000. Upar calculator mein apna topic chunkar dekhein.'],
@@ -1875,6 +1918,11 @@ const calculators = [
       formula: ['আয় = (মাসের ভিউ ÷ ১০০০) × RPM।', 'RPM-এর সীমা বিষয় আর দর্শক অনুযায়ী বদলায় — এখানে সাধারণত দেখা যাওয়া সীমা নেওয়া হয়েছে।'],
       exampleH: 'উদাহরণ',
       example: ['ভারতের দর্শক, পড়াশোনার চ্যানেল, মাসে ১,০০,০০০ ভিউ (লম্বা ভিডিও): মাসে প্রায় ₹3,250 থেকে ₹11,700।'],
+      more: [
+        { h: 'কত ভিউতে কত আয় (ভারতের দর্শক, লম্বা ভিডিও)', list: ['1,000 ভিউ: প্রায় ₹25 থেকে ₹90', '10,000 ভিউ: প্রায় ₹250 থেকে ₹900', '1 লাখ ভিউ: প্রায় ₹2,500 থেকে ₹9,000', '10 লাখ ভিউ: প্রায় ₹25,000 থেকে ₹90,000', '1 কোটি ভিউ: প্রায় ₹2.5 লাখ থেকে ₹9 লাখ', 'Shorts-এ অনেক কম: প্রতি 1,000 ভিউতে মাত্র কয়েক টাকা।'],
+          p: ['এটা মোটামুটি হিসাব (RPM ₹25–₹90 ধরে)। প্রতিটা ভিউতে বিজ্ঞাপন চলে না, আর বছরের শেষে (অক্টোবর–ডিসেম্বর) RPM বেশি, জানুয়ারিতে কম থাকে।'] },
+        { h: 'YouTube কখন আর কীভাবে টাকা দেয়', list: ['আয় AdSense অ্যাকাউন্টে জমা হয় আর মাসে একবার পাওয়া যায়, যখন ব্যালান্স অ্যাকাউন্টে দেখানো পেমেন্ট সীমা পেরিয়ে যায়।', 'প্রথম পেমেন্টের আগে ঠিকানা (PIN) যাচাই, ব্যাংক অ্যাকাউন্ট আর ট্যাক্সের তথ্য দিতে হয়।', 'ভারতের ক্রিয়েটরের আমেরিকার দর্শক থেকে আয়ে ট্যাক্স কাটা হতে পারে; AdSense-এ ট্যাক্সের তথ্য দিলে এই কাটা কমতে পারে।'] },
+      ],
       faq: [
         ['YouTube ১০০০ ভিউতে কত টাকা দেয়?', 'ভারতের দর্শকে লম্বা ভিডিওর RPM সাধারণত ₹25–₹90-এর আশপাশে; টাকা/টেক বিষয়ে বেশি, বিনোদন আর ছোটদের ভিডিওতে কম। Shorts-এ ১০০০ ভিউতে মাত্র কয়েক টাকা।'],
         ['১০ লাখ (১ মিলিয়ন) ভিউতে কত আয়?', 'ভারতের দর্শক আর সাধারণ বিষয়ে লম্বা ভিডিও থেকে প্রায় ₹25,000–₹90,000। ওপরের ক্যালকুলেটরে নিজের বিষয় বেছে দেখো।'],

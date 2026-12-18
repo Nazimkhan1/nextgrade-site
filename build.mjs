@@ -119,7 +119,8 @@ const FX = await loadRates(); // daily currency rates (cached in src/fx-cache.js
 const FX_ALL = await loadAllRates(); // all currencies vs USD for /currency/compare/ (cached in src/fx-all-cache.json)
 import { CAL_YEAR, MONTH_SLUGS as SLUG_M, NATIONAL, HOLIDAY_SLUGS, WDS, CT, hijriStarts } from './src/calendar.mjs';
 import { MONTH_MORE, MONTH_MORE_H } from './src/calendar-more.mjs';
-import { calGuide } from './src/calendar-guide.mjs'; // Search P5: Jan/Feb 2027 holiday guide
+import { calGuide } from './src/calendar-guide.mjs';
+import { FF_FAQ } from './src/fullforms-faq.mjs'; // Search P4: own FAQ on top full-form pages // Search P5: Jan/Feb 2027 holiday guide
 import { KIDS_EXTRA, KIDS_EXTRA_H } from './src/kids-extra.mjs';
 import { kidsChildExtra } from './src/kids-letters.mjs';
 import { hubExtraHtml } from './src/hub-extra.mjs';
@@ -2063,6 +2064,7 @@ ${ffLetterNav(l)}
       const hn = FF_HINDI[ffSlug(x)], HU = FF_HI_UI[L.code];
       const faq = U.faqT(x.a, x.f).map(([q, a]) => ({ q, a }));
       if (hn) faq.splice(1, 0, { q: HU.q(x.a), a: HU.a(x.a, x.f, hn) });
+      { const own = FF_FAQ[ffSlug(x)]?.[L.code]; if (own) { const gen = U.faqT(x.a, x.f)[1][0]; faq.splice(0, faq.length, ...faq.filter((f) => f.q !== gen), ...own.map(([q, a]) => ({ q, a }))); } } // Search P4
       // 5 Dec 2026: high-impression terms get an answer-first title, quick facts, other meanings and useful links
       const plus = FF_PLUS[ffSlug(x)];
       const plusHtml = plus ? `<h2>${esc(FF_PLUS_UI.factsH[L.code])}</h2>
@@ -2340,6 +2342,7 @@ const lastmodBase = (url) => {
   if (['/', '/games/', '/kahani/'].includes(path)) return [CONTENT_DATE, lastRelease].sort().pop();
   // sections added later: the date they first went live (25–26 Nov 2026); daily pages change every day
   // pages that got hand-written content after Search Console's "crawled, not indexed" list (plan Q, 26 Nov 2026)
+  { const ff = path.match(/^\/full-form\/([^/]+)\/$/); if (ff && FF_FAQ[ff[1]]) return '2026-12-18'; }
   { const ff = path.match(/^\/full-form\/([^/]+)\/$/); if (ff && FF_PLUS[ff[1]]) return FF_PLUS[ff[1]].updated || '2026-12-05'; if (ff && FF_HINDI[ff[1]]) return '2026-11-30'; if (ff && FF_MORE[ff[1]]) return ffMoreDate(ff[1]); } // 30 Nov: full form in Hindi on every term page
   if (/^\/board-exam\/cbse-class-1[02]-date-sheet-2027\/$/.test(path)) return '2026-12-18'; // Search P2: stream tables, practicals, admit card, exam day, FAQ (src/board-exam-extra.mjs)
   if (/^\/calendar\/2027\/(january|february)\/$/.test(path)) return '2026-12-18'; // Search P5 holiday guide (src/calendar-guide.mjs)
