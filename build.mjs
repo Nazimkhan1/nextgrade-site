@@ -126,6 +126,7 @@ import { MONTH_MORE, MONTH_MORE_H } from './src/calendar-more.mjs';
 import { calGuide } from './src/calendar-guide.mjs';
 import { FF_FAQ } from './src/fullforms-faq.mjs'; // Search P4: own FAQ on top full-form pages // Search P5: Jan/Feb 2027 holiday guide
 import { KIDS_EXTRA, KIDS_EXTRA_H } from './src/kids-extra.mjs';
+import { ntCard } from './src/nt-card.mjs';
 import { kidsChildExtra } from './src/kids-letters.mjs';
 import { hubExtraHtml } from './src/hub-extra.mjs';
 import { releases, isLive, todayIST } from './src/releases.mjs';
@@ -1390,6 +1391,7 @@ ${paragraphs(x.paras)}
 </div>
 <div class="seekh"><b>${esc(S.seekh)}</b><p>${esc(x.seekh)}</p></div>
 ${storyMore(st.slug, L.code, esc)}
+${ntCard('kahani', L.code, esc)}
 <div class="story-nav"><a class="btn btn-ghost" href="${P(L, `/kahani/${prev.slug}/`)}">${esc(S.prev)}</a><a class="btn btn-primary" href="${P(L, `/kahani/${next.slug}/`)}">${esc(S.next)}</a></div>
 <p><a class="btn btn-wa" href="https://wa.me/?text=${encodeURIComponent(S.shareText(x.title, `${SITE}${P(L, path)}`))}" target="_blank" rel="noopener">${esc(S.share)}</a></p>
 ${ex.about ? `<h2>${esc(ex.aboutH)}</h2>
@@ -1542,6 +1544,7 @@ ${hubExtraHtml('kids', L.code, esc)}
 <table class="kids-list"><tbody>${listRows}</tbody></table>
 <h2>${esc(KU.howH)}</h2>
 <ol>${KU.how.map((li) => `<li>${esc(li)}</li>`).join('')}</ol>
+${ntCard(key, L.code, esc)}
 ${KIDS_EXTRA[key] ? ((X, H) => `<h2>${esc(H[0])}</h2>\n<p>${esc(X.intro)}</p>\n<h3>${esc(H[1])}</h3>\n<ul>${X.acts.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>\n<h3>${esc(H[2])}</h3>\n${X.faq.map(([q, a]) => `<p><b>${esc(q)}</b><br>${esc(a)}</p>`).join('')}`)(KIDS_EXTRA[key][L.code], KIDS_EXTRA_H[L.code]) : ''}
 ${kidsChildExtra(key, L.code, esc)}
 ${siblings ? `<h2>${esc(parent[0])}</h2>
@@ -2745,7 +2748,7 @@ if (!process.env.NO_PRERENDER) await (await import('./scripts/prerender.mjs')).d
   const NPA_TAG = /<script>\(adsbygoogle=window\.adsbygoogle\|\|\[\]\)\.requestNonPersonalizedAds=1<\/script>\n?/;
   const words = (h) => {
     const m = /<main[^>]*>([\s\S]*)<\/main>/.exec(h);
-    const t = (m ? m[1] : h).replace(/<(script|style|nav|header|footer)\b[^>]*>[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
+    const t = (m ? m[1] : h).replace(/<(script|style|nav|header|footer)\b[^>]*>[\s\S]*?<\/\1>/g, ' ').replace(/<aside class="ntc"[\s\S]*?<\/aside>/g, ' ') /* the Nanhe Taare card is not page text */.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
     return t.split(/\s+/).filter(Boolean).length;
   };
   let kept = 0, dropped = 0;

@@ -418,3 +418,11 @@ main > .wrap > section > h2:first-child { margin-top: 22px; }
 .name-wish label { display: block; font-weight: 700; margin-bottom: 8px; }
 .name-wish .nw-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .name-wish input { flex: 1 1 180px; font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg, #fff); color: var(--text); min-width: 0; }
+
+/* Nanhe Taare card (src/nt-card.mjs), design C, 19 Dec 2026 */
+.ntc{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;border-left:4px solid var(--brand);background:var(--soft);border-radius:0 var(--radius) var(--radius) 0;padding:16px 18px;margin:28px 0}
+.ntc-h{font-size:1.08rem}.ntc p{grid-column:1;margin:0;color:var(--muted);font-size:.93rem;line-height:1.5}
+.ntc img{grid-row:1/span 3;grid-column:2;width:84px;height:84px}
+.ntc a{grid-column:1;justify-self:start;color:var(--brand);font-weight:700;text-decoration:none;border:2px solid var(--brand);border-radius:10px;padding:7px 12px;margin-top:6px}
+.ntc a:hover{background:var(--brand);color:var(--brand-ink)}
+@media(max-width:420px){.ntc{padding:14px}.ntc img{width:60px;height:60px}}
