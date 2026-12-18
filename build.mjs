@@ -440,6 +440,8 @@ const thinTemplate = (L, path) => {
 // but are one template per code, and AdSense says "don't place the ad code on auto-generated pages". Remove after approval.
 // Kids pages (/kids/…) never carry ads: they are made for children (AdSense child-directed rules, COPPA).
 // A6 (17 Dec 2026): the "tax on ₹N lakh salary" pages are one template with only the number changed → no ads until approval.
+// pages children also read (kahani): non-personalized ads only (Google: no interest-based ads for children; user 19 Dec 2026). /kids/ has no ads at all.
+const CHILD_AD_RE = /^\/kahani\//;
 const NO_AD_RE = /^\/rto\/[^/]+\/$|^\/kids\/|^\/income-tax\/[\d-]+-lakh-salary\/$/;
 function page(L, { path, title, description, body, jsonLd = [], scripts = [], langs = LANGS, extraFonts = '', noindex = false, altLangs = langs, ogImage = OG_BY_PATH[path] }) {
   const T = ui[L.code];
@@ -492,6 +494,7 @@ ${alternates}
 <script>try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="/assets/style.css?v=${V}">
 <meta name="google-adsense-account" content="${ADSENSE}">
+${noindex || NO_AD_RE.test(path) || !CHILD_AD_RE.test(path) ? '' : '<script>(adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1</script>'}
 ${noindex || NO_AD_RE.test(path) ? '' : `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}" crossorigin="anonymous"></script>`}
 ${ld}
 </head>
@@ -2739,6 +2742,7 @@ if (!process.env.NO_PRERENDER) await (await import('./scripts/prerender.mjs')).d
 {
   const AD_MIN_WORDS = 600; // A9 17 Dec 2026: was 400; our own rule is ≥ 600 words of real text on every page with ads
   const AD_TAG = /<script async src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=[^"]+" crossorigin="anonymous"><\/script>\n?/;
+  const NPA_TAG = /<script>\(adsbygoogle=window\.adsbygoogle\|\|\[\]\)\.requestNonPersonalizedAds=1<\/script>\n?/;
   const words = (h) => {
     const m = /<main[^>]*>([\s\S]*)<\/main>/.exec(h);
     const t = (m ? m[1] : h).replace(/<(script|style|nav|header|footer)\b[^>]*>[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
@@ -2752,7 +2756,7 @@ if (!process.env.NO_PRERENDER) await (await import('./scripts/prerender.mjs')).d
     const h = readFileSync(p, 'utf8');
     if (!AD_TAG.test(h)) return;
     if (words(h) >= AD_MIN_WORDS) { kept++; return; }
-    writeFileSync(p, h.replace(AD_TAG, '')); dropped++;
+    writeFileSync(p, h.replace(AD_TAG, '').replace(NPA_TAG, '')); dropped++;
   });
   walk(OUT);
   console.log(`Ads: on ${kept} pages; removed from ${dropped} pages with < ${AD_MIN_WORDS} words`);
