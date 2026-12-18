@@ -49,6 +49,10 @@ const T = [['{f} आ रहा है · {n} दिन बाकी', 'कल {f
   ['{f} is in {n} days', '{f} is tomorrow', 'Today is {f}', 'Send a wish', 'Close'],
   ['{f} aa raha hai · {n} din baaki', 'Kal {f} hai', 'Aaj {f} hai', 'Wish bhejein', 'Band karein'],
   ['{f} আসছে · আর {n} দিন', 'কাল {f}', 'আজ {f}', 'শুভেচ্ছা পাঠান', 'বন্ধ করুন']];
+const M = [['{f} की शुभकामनाएँ भेजें', 'अपनों के नाम से सुंदर Wish बनाइए और WhatsApp पर भेजिए — फ़्री।', 'Wish बनाएँ', 'बाद में'],
+  ['Send {f} wishes', 'Make a lovely wish with their name and share it on WhatsApp — free.', 'Make a wish', 'Later'],
+  ['{f} ki shubhkamnayein bhejein', 'Apno ke naam se sundar Wish banaiye aur WhatsApp par bhejiye — free.', 'Wish banayein', 'Baad mein'],
+  ['{f}-এর শুভেচ্ছা পাঠান', 'প্রিয়জনের নাম দিয়ে সুন্দর শুভেচ্ছা বানিয়ে WhatsApp-এ পাঠান — ফ্রি।', 'শুভেচ্ছা বানান', 'পরে']];
 const q = new URLSearchParams(location.search).get('festday'); // preview only: ?festday=2026-12-25
 const now = q && /^\\d{4}-\\d\\d-\\d\\d$/.test(q) ? q : new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 const days = (d) => Math.round((Date.parse(d) - Date.parse(now)) / 864e5);
@@ -69,10 +73,30 @@ el.innerHTML = '<span class="e" aria-hidden="true">' + show[0][2] + '</span><spa
 el.querySelector('.t').textContent = msg;
 el.querySelector('.x').onclick = () => { show.forEach((x) => ls(key(x), '1')); el.remove(); };
 const st = document.createElement('style');
-st.textContent = '.ng-fw{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--soft,#fff0e3),#ffe3cc);border-bottom:1px solid var(--line,#eadfce);padding:7px 12px;font-size:14px;font-weight:700;line-height:1.3;color:var(--text,#2b2118)}.ng-fw .e{font-size:20px}.ng-fw .t{flex:1;min-width:0}.ng-fw a{flex:none;background:var(--brand,#d9480f);color:var(--brand-ink,#fff);text-decoration:none;border-radius:999px;padding:6px 12px;font-weight:800;white-space:nowrap}.ng-fw .bs{display:flex;gap:8px;order:2}.ng-fw .x{order:3;flex:none;}.ng-fw.two{flex-wrap:wrap}.ng-fw.two .t{flex:1 1 60%}.ng-fw.two .bs{order:4;flex-basis:100%;flex-wrap:wrap;padding-left:28px}.ng-fw .x{border:0;background:none;font-size:18px;color:var(--muted,#6f6257);cursor:pointer;padding:2px 4px}@media (prefers-color-scheme:dark){html:not([data-theme=light]) .ng-fw{background:var(--soft,#2a2018)}}[data-theme=dark] .ng-fw{background:#2a2018}@media print{.ng-fw{display:none}}';
+st.textContent = '.ng-fw{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--soft,#fff0e3),#ffe3cc);border-bottom:1px solid var(--line,#eadfce);padding:7px 12px;font-size:14px;font-weight:700;line-height:1.3;color:var(--text,#2b2118)}.ng-fw .e{font-size:20px}.ng-fw .t{flex:1;min-width:0}.ng-fw a{flex:none;background:var(--brand,#d9480f);color:var(--brand-ink,#fff);text-decoration:none;border-radius:999px;padding:6px 12px;font-weight:800;white-space:nowrap}.ng-fw .bs{display:flex;gap:8px;order:2}.ng-fw .x{order:3;flex:none;}.ng-fw.two{flex-wrap:wrap}.ng-fw.two .t{flex:1 1 60%}.ng-fw.two .bs{order:4;flex-basis:100%;flex-wrap:wrap;padding-left:28px}.ng-fw .x{border:0;background:none;font-size:18px;color:var(--muted,#6f6257);cursor:pointer;padding:2px 4px}@media (prefers-color-scheme:dark){html:not([data-theme=light]) .ng-fw{background:var(--soft,#2a2018)}}[data-theme=dark] .ng-fw{background:#2a2018}.ng-fwm{position:fixed;inset:0;z-index:950;background:rgba(30,18,8,.45);display:grid;place-items:center;padding:18px;animation:ngfw .2s ease-out}.ng-fwm .in{position:relative;width:100%;max-width:360px;background:var(--surface,#fff);color:var(--text,#2b2118);border-radius:20px;padding:22px 20px 16px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.25)}.ng-fwm .em{font-size:54px;line-height:1}.ng-fwm b{display:block;font-size:1.25rem;margin:8px 0 4px}.ng-fwm .d{margin:0 0 6px;font-weight:800;color:var(--brand,#d9480f)}.ng-fwm .s{margin:0 0 16px;color:var(--muted,#6f6257);line-height:1.45}.ng-fwm .go{display:block;background:var(--brand,#d9480f);color:var(--brand-ink,#fff);text-decoration:none;border-radius:14px;padding:13px;font-weight:800;font-size:1.05rem}.ng-fwm .later{margin-top:8px;border:0;background:none;color:var(--muted,#6f6257);font:inherit;font-weight:700;padding:8px;cursor:pointer}.ng-fwm .x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:20px;color:var(--muted,#6f6257);cursor:pointer}@keyframes ngfw{from{opacity:0}}@media print{.ng-fw,.ng-fwm{display:none}}';
 document.head.appendChild(st);
 const put = () => { const h = document.querySelector('.ngc-top:not([hidden])') || document.querySelector('header.site-head') || document.body.firstElementChild; h.after(el); };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', put); else put();
+// Popup (user 18 Dec 2026): once per festival per visitor, never on the first page straight from search: only on the
+// 2nd page of a visit, or after 15 s on the first one. A small card with ✕ and "Later", never over another sheet.
+const mk = 'ng-fwm-' + show[0][1] + '-' + show[0][0];
+let pv = 0; try { pv = +sessionStorage.getItem('ng-pv') + 1; sessionStorage.setItem('ng-pv', pv); } catch (e) { /* private mode */ }
+const pop = () => {
+  if (ls(mk) || document.querySelector('.ng-fwm')) return;
+  if (document.querySelector('.ng-sheet')) { setTimeout(pop, 15000); return; }
+  ls(mk, '1'); const m = M[i], go = BASE[i] + 'wishes/' + show[0][1] + '/';
+  const w = document.createElement('div'); w.className = 'ng-fwm'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-labelledby', 'ng-fwm-h');
+  w.innerHTML = '<div class="in"><button type="button" class="x" aria-label="' + t[4] + '">✕</button><div class="em" aria-hidden="true">' + show[0][2] + '</div><b id="ng-fwm-h"></b><p class="d"></p><p class="s"></p><a class="go" href="' + go + '"></a><button type="button" class="later"></button></div>';
+  w.querySelector('#ng-fwm-h').textContent = m[0].replace('{f}', show[0][3][i]);
+  w.querySelector('.d').textContent = msg; w.querySelector('.s').textContent = m[1];
+  w.querySelector('.go').textContent = m[2]; w.querySelector('.later').textContent = m[3];
+  const close = () => { w.remove(); removeEventListener('keydown', esc); };
+  const esc = (e) => { if (e.key === 'Escape') close(); };
+  w.addEventListener('click', (e) => { if (e.target === w || e.target.closest('.x,.later')) close(); });
+  addEventListener('keydown', esc); document.body.appendChild(w); const fi = w.querySelector('.in'); fi.tabIndex = -1; fi.style.outline = 'none'; fi.focus({ preventScroll: true });
+};
+if (new URLSearchParams(location.search).has('festpop')) setTimeout(pop, 300); // preview only
+else if (pv >= 2) setTimeout(pop, 2500); else setTimeout(pop, 15000);
 })();
 `;
   fs.writeFileSync(`${outDir}/assets/fest-strip.js`, js);
