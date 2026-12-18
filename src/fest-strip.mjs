@@ -70,20 +70,22 @@ const st = document.createElement('style');
 st.textContent = '.ng-fwm{position:fixed;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:950;width:min(340px,calc(100vw - 24px));display:flex;gap:10px;align-items:flex-start;background:var(--surface,#fff);color:var(--text,#2b2118);border:1px solid var(--line,#eadfce);border-left:5px solid var(--brand,#d9480f);border-radius:6px;padding:12px 34px 14px 12px;box-shadow:0 12px 34px rgba(0,0,0,.18);overflow:hidden;transform:translateX(calc(100% + 24px));transition:transform .4s cubic-bezier(.2,.9,.3,1.2)}.ng-fwm.on{transform:none}.ng-fwm .em{font-size:36px;line-height:1;flex:none}.ng-fwm .tx{min-width:0}.ng-fwm b{display:block;font-size:1rem;line-height:1.3}.ng-fwm .d{display:block;margin:2px 0 8px;font-size:.88rem;font-weight:700;color:var(--brand,#d9480f)}.ng-fwm .go{display:inline-block;background:var(--brand,#d9480f);color:var(--brand-ink,#fff);text-decoration:none;border-radius:6px;padding:7px 14px;font-weight:800;font-size:.92rem}.ng-fwm .x{position:absolute;top:6px;right:6px;border:0;background:none;font-size:17px;color:var(--muted,#6f6257);cursor:pointer;padding:4px}.ng-fwm .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--brand,#d9480f);opacity:.5;transform-origin:left;animation:ngfwb 10s linear forwards}.ng-fwm.hold .bar{animation-play-state:paused}@keyframes ngfwb{to{transform:scaleX(0)}}@media (prefers-reduced-motion:reduce){.ng-fwm{transition:none}}@keyframes ngfw{from{opacity:0}}@media print{.ng-fwm{display:none}}';
 document.head.appendChild(st);
 // (the strip under the header was removed: user 18 Dec 2026, 'top me patti wala nhi chahiye'; only the card)
-// Popup (user 18 Dec 2026): once per festival per visitor, never on the first page straight from search: only on the
+// Popup (user 18 Dec 2026): until the visitor taps ✕ or the wish button (then never again for that festival); never on the first page straight from search: only on the
 // 2nd page of a visit, or after 15 s on the first one. A small card with ✕ and "Later", never over another sheet.
 const mk = 'ng-fwm-' + show[0][1] + '-' + show[0][0];
 let pv = 0; try { pv = +sessionStorage.getItem('ng-pv') + 1; sessionStorage.setItem('ng-pv', pv); } catch (e) { /* private mode */ }
 const pop = () => {
   if (ls(mk) || document.querySelector('.ng-fwm')) return;
   if (document.querySelector('.ng-sheet')) { setTimeout(pop, 15000); return; }
-  ls(mk, '1'); const m = M[i], go = BASE[i] + 'wishes/' + show[0][1] + '/';
+  const m = M[i], go = BASE[i] + 'wishes/' + show[0][1] + '/';
   const w = document.createElement('div'); w.className = 'ng-fwm'; w.setAttribute('role', 'complementary'); w.setAttribute('aria-labelledby', 'ng-fwm-h');
   w.innerHTML = '<div class="em" aria-hidden="true">' + show[0][2] + '</div><div class="tx"><b id="ng-fwm-h"></b><span class="d"></span><a class="go" href="' + go + '"></a></div><button type="button" class="x" aria-label="' + t[4] + '">✕</button><i class="bar" aria-hidden="true"></i>';
   w.querySelector('#ng-fwm-h').textContent = m[0].replace('{f}', show[0][3][i]);
   w.querySelector('.d').textContent = msg; w.querySelector('.go').textContent = m[2] + ' →';
   const close = () => { w.classList.remove('on'); setTimeout(() => w.remove(), 400); };
-  w.querySelector('.x').onclick = close;
+  // ✕ or a tap on 'Make a wish' = done for this festival; going away by itself = it comes again on the next page (user 18 Dec)
+  w.querySelector('.x').onclick = () => { ls(mk, '1'); close(); };
+  w.querySelector('.go').addEventListener('click', () => ls(mk, '1'));
   document.body.appendChild(w); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add('on')));
   // goes away by itself after 10 s; a finger or mouse on it holds it
   let left = 10000, t0 = Date.now(), tm = setTimeout(close, left);
