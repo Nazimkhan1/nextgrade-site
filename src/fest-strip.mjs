@@ -29,6 +29,9 @@ const F = [
   ['happy-vasant-panchami', '🌼', { k: 'vasant-panchami' }, ['वसंत पंचमी', 'Vasant Panchami', 'Vasant Panchami', 'বসন্ত পঞ্চমী']],
   ['hug-day', '🤗', { md: '02-12' }, ['हग डे', 'Hug Day', 'Hug Day', 'হাগ ডে']],
   ['happy-valentines-day', '❤️', { md: '02-14' }, ['वैलेंटाइन डे', "Valentine's Day", "Valentine's Day", 'ভালোবাসা দিবস']],
+  ['happy-womens-day', '💐', { md: '03-08' }, ['महिला दिवस', "Women's Day", "Women's Day", 'নারী দিবস']],
+  ['eid-mubarak', '🌙', { k: 'eid-ul-fitr' }, ['ईद', 'Eid', 'Eid', 'ঈদ']],
+  ['happy-holi', '🎨', { k: 'holi' }, ['होली', 'Holi', 'Holi', 'হোলি']],
   ['happy-maha-shivratri', '🔱', { k: 'maha-shivratri' }, ['महाशिवरात्रि', 'Maha Shivratri', 'Maha Shivratri', 'মহাশিবরাত্রি']],
 ];
 

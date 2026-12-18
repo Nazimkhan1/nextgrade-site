@@ -104,6 +104,8 @@ import { DESC_JAN2, WISH_LINKS_JAN2 } from './src/wishes-jan2.mjs';
 Object.assign(DESC_JAN, DESC_JAN2); Object.assign(WISH_LINKS_JAN, WISH_LINKS_JAN2);
 import { DESC_EXAM, WISH_LINKS_EXAM } from './src/wishes-exam.mjs';
 Object.assign(DESC_JAN, DESC_EXAM); Object.assign(WISH_LINKS_JAN, WISH_LINKS_EXAM);
+import { DESC_MAR, WISH_LINKS_MAR } from './src/wishes-mar.mjs';
+Object.assign(DESC_JAN, DESC_MAR); Object.assign(WISH_LINKS_JAN, WISH_LINKS_MAR);
 import { DESC_VAL, WISH_LINKS_VAL } from './src/wishes-valentine.mjs';
 Object.assign(DESC_JAN, DESC_VAL); Object.assign(WISH_LINKS_JAN, WISH_LINKS_VAL);
 import { buildNumberWords, browserScript as nwScript, NW_NAV } from './src/numwords.mjs';
@@ -677,7 +679,7 @@ const celebrateCards = (L) => CELEBRATE.map((c) => `<a class="card" href="${cele
 </a>`).join('');
 // /wishes/ hub + home: the wishes whose day is coming soon go first, with "X din baaki" on the card (user 15 Dec 2026).
 // Dates: festival dates from src/festival-dates.mjs; fixed or moon-based ones below (moon dates are approximate).
-const WISH_DAY_EXTRA = { 'rose-day': ['2027-02-07'], 'propose-day': ['2027-02-08'], 'chocolate-day': ['2027-02-09'], 'teddy-day': ['2027-02-10'], 'promise-day': ['2027-02-11'], 'hug-day': ['2027-02-12'], 'happy-valentines-day': ['2027-02-14'], 'shab-e-meraj': ['2027-01-05'], 'shaban-mubarak': ['2027-01-09'], 'shab-e-barat': ['2027-01-23'], 'ramzan-mubarak': ['2027-02-08'], 'rajab-mubarak': ['2027-11-29'] };
+const WISH_DAY_EXTRA = { 'womens-day': ['2027-03-08', '2028-03-08'], 'rose-day': ['2027-02-07'], 'propose-day': ['2027-02-08'], 'chocolate-day': ['2027-02-09'], 'teddy-day': ['2027-02-10'], 'promise-day': ['2027-02-11'], 'hug-day': ['2027-02-12'], 'happy-valentines-day': ['2027-02-14'], 'shab-e-meraj': ['2027-01-05'], 'shaban-mubarak': ['2027-01-09'], 'shab-e-barat': ['2027-01-23'], 'ramzan-mubarak': ['2027-02-08'], 'rajab-mubarak': ['2027-11-29'] };
 const wishDays = (key) => [...(WISH_DAY_EXTRA[key] || []), ...((DATES[key] || []).map((e) => e.d))].sort();
 const DL_TXT = { hi: ['आज है', 'कल है', 'दिन बाकी'], en: ['Today', 'Tomorrow', 'days left'], hinglish: ['Aaj hai', 'Kal hai', 'din baaki'], bn: ['আজ', 'কাল', 'দিন বাকি'] };
 const dlNum = (code, n) => (code === 'bn' ? String(n).replace(/\d/g, (c) => '০১২৩৪৫৬৭৮৯'[c]) : String(n));
@@ -2346,7 +2348,7 @@ const lastmodBase = (url) => {
   // pages that got hand-written content after Search Console's "crawled, not indexed" list (plan Q, 26 Nov 2026)
   { const ff = path.match(/^\/full-form\/([^/]+)\/$/); if (ff && FF_FAQ[ff[1]]) return '2026-12-18'; }
   { const ff = path.match(/^\/full-form\/([^/]+)\/$/); if (ff && FF_PLUS[ff[1]]) return FF_PLUS[ff[1]].updated || '2026-12-05'; if (ff && FF_HINDI[ff[1]]) return '2026-11-30'; if (ff && FF_MORE[ff[1]]) return ffMoreDate(ff[1]); } // 30 Nov: full form in Hindi on every term page
-  if (['/time/india/', '/ramzan/', '/namaz-time/', '/sarkari-guide/passport-apply/', '/desi-naap/1-tola-in-gram/', '/desi-naap/1-chhatank-in-gram/', '/wishes/happy-guru-gobind-singh-jayanti/', '/wishes/exam/', '/wishes/farewell/', '/board-exam/'].includes(path)) return '2026-12-18'; // G1–G7, P7, R1 (18 Dec)
+  if (['/time/india/', '/ramzan/', '/namaz-time/', '/sarkari-guide/passport-apply/', '/desi-naap/1-tola-in-gram/', '/desi-naap/1-chhatank-in-gram/', '/wishes/happy-guru-gobind-singh-jayanti/', '/wishes/exam/', '/wishes/farewell/', '/wishes/happy-holi/', '/wishes/eid-mubarak/', '/wishes/happy-womens-day/', '/board-exam/'].includes(path)) return '2026-12-18'; // G1–G7, P7, R1 (18 Dec)
   if (/^\/board-exam\/cbse-class-1[02]-date-sheet-2027\/$/.test(path)) return '2026-12-18'; // Search P2: stream tables, practicals, admit card, exam day, FAQ (src/board-exam-extra.mjs)
   if (/^\/calendar\/2027\/(january|february)\/$/.test(path)) return '2026-12-18'; // Search P5 holiday guide (src/calendar-guide.mjs)
   if (/^\/calendar\/\d{4}\/[a-z]+\/$/.test(path)) return '2026-11-26';

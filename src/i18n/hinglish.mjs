@@ -2,6 +2,7 @@ import { WISHES_JAN_I18N } from '../wishes-jan.mjs';
 import { WISHES_VAL_I18N } from '../wishes-valentine.mjs';
 import { WISHES_JAN2_I18N } from '../wishes-jan2.mjs';
 import { WISHES_EXAM_I18N } from '../wishes-exam.mjs';
+import { WISHES_MAR_I18N } from '../wishes-mar.mjs';
 /**
  * Hinglish (Hindi in Roman letters) content. Keys match the slugs in
  * src/festivals.mjs and src/wishes.mjs. The second wish list on each page is
@@ -1060,4 +1061,5 @@ Object.assign(wishes, WISHES_JAN_I18N.hinglish);
 Object.assign(wishes, WISHES_VAL_I18N.hinglish);
 Object.assign(wishes, WISHES_JAN2_I18N.hinglish);
 Object.assign(wishes, WISHES_EXAM_I18N.hinglish);
+Object.assign(wishes, WISHES_MAR_I18N.hinglish);
 export { festivals, wishes, games, apps };
