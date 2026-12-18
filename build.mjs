@@ -119,6 +119,7 @@ const FX = await loadRates(); // daily currency rates (cached in src/fx-cache.js
 const FX_ALL = await loadAllRates(); // all currencies vs USD for /currency/compare/ (cached in src/fx-all-cache.json)
 import { CAL_YEAR, MONTH_SLUGS as SLUG_M, NATIONAL, HOLIDAY_SLUGS, WDS, CT, hijriStarts } from './src/calendar.mjs';
 import { MONTH_MORE, MONTH_MORE_H } from './src/calendar-more.mjs';
+import { calGuide } from './src/calendar-guide.mjs'; // Search P5: Jan/Feb 2027 holiday guide
 import { KIDS_EXTRA, KIDS_EXTRA_H } from './src/kids-extra.mjs';
 import { kidsChildExtra } from './src/kids-letters.mjs';
 import { hubExtraHtml } from './src/hub-extra.mjs';
@@ -916,7 +917,8 @@ ${notes.length ? `<ul class="note">${notes.map((n) => `<li>${esc(n)}</li>`).join
     SLUG_M.forEach((s, m) => {
       const path = `${ypath}${s}/`, name = MN(m), fs = fest(m), sun = [...Array(days(m))].filter((_, d) => (first(m) + d) % 7 === 0).length, sat = [...Array(days(m))].filter((_, d) => (first(m) + d) % 7 === 6).length;
       const hol = fs.filter((x) => x.holiday).map((x) => `${x.name} (${fmt(L.code, x.d)})`).join(', ');
-      const faq = C.faq(name, Y, days(m), sun, hol);
+      const cg = Y === '2027' ? calGuide(m, L.code, { esc, fmt, weekday, monthName: name }) : null;
+      const faq = [...C.faq(name, Y, days(m), sun, hol), ...(cg ? cg.faq : [])];
       const prev = m > 0 ? `${ypath}${SLUG_M[m - 1]}/` : '', next = m < 11 ? `${ypath}${SLUG_M[m + 1]}/` : '';
       write(L, path, page(L, {
         path, title: C.monthTitle(name, Y), description: monthDescFor(name, m, fs),
@@ -928,6 +930,7 @@ ${notes.length ? `<ul class="note">${notes.map((n) => `<li>${esc(n)}</li>`).join
 <div class="btns"><button class="btn btn-ghost" onclick="print()">${esc(C.print)}</button></div>
 ${grid(m, true)}
 <div class="calnav">${prev ? `<a href="${P(L, prev)}">${esc(C.prev)}</a>` : '<span></span>'}<a href="${P(L, ypath)}">${esc(C.all(Y))}</a>${next ? `<a href="${P(L, next)}">${esc(C.next)}</a>` : '<span></span>'}</div>
+${cg ? cg.table : ''}
 <h2>${esc(C.festH)}</h2>
 ${fs.filter((x) => !x.hijri).length ? `<ul>${fs.filter((x) => !x.hijri).map(li).join('')}</ul>` : `<p>${esc(C.none)}</p>`}
 ${fs.some((x) => x.hijri) ? `<h2>${esc(C.hijriH)}</h2><ul>${fs.filter((x) => x.hijri).map(li).join('')}</ul><p class="note">${esc(C.hijriNote)}</p>` : ''}
@@ -935,6 +938,7 @@ ${fs.some((x) => x.hijri) ? `<h2>${esc(C.hijriH)}</h2><ul>${fs.filter((x) => x.h
 <ul>${MONTH_MORE[m].days.map(([d, t]) => `<li><b>${esc(fmt(L.code, ymd(m, d)))}</b> — ${esc(t[L.code])}</li>`).join('')}</ul>
 <h2>${esc(MONTH_MORE_H.about[L.code])}</h2>
 <p>${esc(MONTH_MORE[m].about[L.code])}</p>
+${cg ? cg.html : ''}
 <p class="note">${esc(C.panchang)}</p>
 <div class="ad" aria-hidden="true"></div>
 <h2>${esc(C.faqH)}</h2>
@@ -2338,6 +2342,7 @@ const lastmodBase = (url) => {
   // pages that got hand-written content after Search Console's "crawled, not indexed" list (plan Q, 26 Nov 2026)
   { const ff = path.match(/^\/full-form\/([^/]+)\/$/); if (ff && FF_PLUS[ff[1]]) return FF_PLUS[ff[1]].updated || '2026-12-05'; if (ff && FF_HINDI[ff[1]]) return '2026-11-30'; if (ff && FF_MORE[ff[1]]) return ffMoreDate(ff[1]); } // 30 Nov: full form in Hindi on every term page
   if (/^\/board-exam\/cbse-class-1[02]-date-sheet-2027\/$/.test(path)) return '2026-12-18'; // Search P2: stream tables, practicals, admit card, exam day, FAQ (src/board-exam-extra.mjs)
+  if (/^\/calendar\/2027\/(january|february)\/$/.test(path)) return '2026-12-18'; // Search P5 holiday guide (src/calendar-guide.mjs)
   if (/^\/calendar\/\d{4}\/[a-z]+\/$/.test(path)) return '2026-11-26';
   if (/^\/naam\/(boy|girl)\/[a-z]\/$/.test(path)) return '2026-11-28'; // more names + per-letter block (src/naam-more.mjs)
   if (['/speech/', '/wish-card/', '/nuskhe/'].includes(path) || /^\/naam\/(boy|girl)\//.test(path)) return '2026-11-26';
