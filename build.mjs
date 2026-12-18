@@ -45,6 +45,7 @@ const FF_HI_UI = {
 import { whyFaq } from './src/festival-why.mjs';
 import { festSeo, FEST_SEO } from './src/festival-seo.mjs';
 import { rules as allRules, KHEL_UI } from './src/khel.mjs';
+import { buildFestStrip } from './src/fest-strip.mjs'; // festival wish strip under the header (user 18 Dec 2026)
 import { LIST_YEAR, DATES, noteText, nextFestivalDate, festivalsInYear, datesRunningOut, fmt, weekday, DATE_TEXT, DATE_FIXED } from './src/festival-dates.mjs';
 import { buildWeather, WT } from './src/weather.mjs';
 import { buildTaxPages, SALARIES } from './src/tax-pages.mjs';
@@ -504,6 +505,7 @@ ${FOOT_COLS.map(([h, items]) => `<nav aria-label="${esc(h[L.code])}"><h4>${esc(h
 <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${NAME} · nextgrade.in</span><nav aria-label="Footer"><a href="${P(L, '/about/')}">${esc(T.about.title)}</a><a href="${P(L, '/contact/')}">${esc(T.contact.title)}</a><a href="${P(L, '/editorial-policy/')}">${esc((EDITORIAL[L.code] || EDITORIAL.en).footer)}</a><a href="${P(L, '/privacy-policy/')}">${esc(POLICY[L.code].privacy.title)}</a><a href="${P(L, '/terms/')}">${esc(POLICY[L.code].terms.title)}</a><a href="${P(L, '/disclaimer/')}">${esc(POLICY[L.code].disclaimer.title)}</a><a href="/sitemap.xml">Sitemap</a></nav></div>
 </div></footer>
 <script src="/assets/site.js?v=${V}" defer></script>
+<script src="/assets/fest-strip.js?v=${V}" defer></script>
 ${scripts.map((s) => `<script src="${s}?v=${V}" defer></script>`).join('\n')}
 </body>
 </html>
@@ -2410,6 +2412,7 @@ writeFileSync(join(OUT, '.nojekyll'), '');
 
 cpSync('src/assets', join(OUT, 'assets'), { recursive: true });
 writeFileSync(join(OUT, 'assets', 'numwords.js'), nwScript());
+console.log('fest strip days', buildFestStrip(OUT));
 cpSync('src/static', OUT, { recursive: true });
 // games that are not released yet: remove their copied folders
 heldGames.forEach((slug) => rmSync(join(OUT, 'games', slug), { recursive: true, force: true }));
