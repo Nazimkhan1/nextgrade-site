@@ -5,7 +5,8 @@
  * Where reports disagree (Class 12 Mathematics) the page says so and points to cbse.gov.in. hi + en.
  * Pages: /board-exam/ (hub + countdown + planner), /board-exam/cbse-class-10-date-sheet-2027/, /board-exam/cbse-class-12-date-sheet-2027/
  */
-export const CHECKED = '27 Nov 2026';
+import { boardExtra, STREAMS } from './board-exam-extra.mjs';
+export const CHECKED = '18 Dec 2026';
 // [date, hi, en, flag]
 const C10 = [
   ['2027-02-17', 'गणित (स्टैंडर्ड / बेसिक)', 'Mathematics (Standard / Basic)'],
@@ -112,18 +113,33 @@ export function buildBoardExam(L, { page, write, P, esc, T, breadcrumbLd, LANGS 
 <form id="pl" class="pl-f no-print"><label>${esc(X.c10)} / ${esc(X.c12)} <select name="cls"><option value="10">${esc(X.c10)}</option><option value="12">${esc(X.c12)}</option></select></label><div id="pl-subj"></div><label>${esc(X.hours)} <input type="number" name="hrs" value="6" min="1" max="14"></label><button class="btn btn-primary" type="submit">${esc(X.make)}</button></form><div id="pl-out" hidden></div>${PLAN_JS(X, j(C10), j(C12))}
 <h2>${esc(X.tipsH)}</h2><ul>${X.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p class="note">${esc(X.src)}</p></div>`,
   }));
+  const sec = (x) => `<h2>${esc(x.h)}</h2>${x.paras.map((p) => `<p>${esc(p)}</p>`).join('')}${x.list ? `<ul>${x.list.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>` : ''}`;
+  const faqOf = (cls) => boardExtra(code, cls).own.faq;
+  const extra = (cls, rows) => {
+    const { shared: S, own: O } = boardExtra(code, cls);
+    let h = O.sections.map(sec).join('');
+    if (cls === 12) {
+      h += `<h2>${esc(S.streamH)}</h2><p>${esc(S.streamL)}</p>` + STREAMS.map((st) => {
+        const ps = st[2].map((n) => rows.find((r) => r[2] === n)).filter(Boolean).sort((a, b) => a[0].localeCompare(b[0]));
+        return `<h3>${esc(st[k === 1 ? 0 : 1])}</h3><div class="table-wrap"><table class="rz-t"><tr><th>${esc(S.paper)}</th><th>${esc(S.date)}</th><th>${esc(S.free)}</th></tr>${ps.map((r, i) => `<tr><td>${esc(r[k])}</td><td>${esc(dl(code, r[0]))}</td><td>${i ? gap(ps[i - 1][0], r[0]) : '—'}</td></tr>`).join('')}</table></div>`;
+      }).join('') + `<p><a class="btn btn-ghost" href="${P(L, `${hub}study-timetable/`)}">${code === 'hi' ? '📅 अपने विषयों का टाइम टेबल बनाएँ →' : '📅 Make a timetable for your subjects →'}</a></p>`;
+    }
+    h += S.sections.map(sec).join('');
+    h += `<h2>${code === 'hi' ? 'अक्सर पूछे जाने वाले सवाल' : 'Frequently asked questions'}</h2>${O.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}`;
+    return h;
+  };
   for (const [cls, rows] of [[10, C10], [12, C12]]) {
     const path = ds(cls), first = dl(code, rows[0][0]), last = dl(code, rows[rows.length - 1][0]);
     const body = rows.map((r, i) => `<tr><td>${esc(dl(code, r[0]))}</td><td><b>${esc(r[k])}</b>${r[3] ? `<br><small style="color:var(--muted)">⚠️ ${esc(X.mathFlag)}</small>` : ''}</td><td>${i ? `${gap(rows[i - 1][0], r[0])} ${esc(X.days)}` : '—'}</td><td><span data-cd="${r[0]}">—</span></td></tr>`).join('');
     write(L, path, page(L, {
-      path, title: X.dsT(cls), description: X.dsD(cls, first, last), langs, jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.nav, hub], [X.dsH(cls), path]])],
+      path, title: X.dsT(cls), description: X.dsD(cls, first, last), langs, jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.nav, hub], [X.dsH(cls), path]]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqOf(cls).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
       body: `${css}<div class="wrap narrow article">${crumbs([[X.nav, hub], [X.dsH(cls)]])}<h1>📅 ${esc(X.dsH(cls))}</h1>
 <p class="tx-ans">${esc(X.ans(cls, first, last, rows.length))}</p>
 <div class="table-wrap"><table class="rz-t"><tr>${X.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>${body}</table></div>${CD_JS}
 <p class="note">${esc(X.src)}</p><div class="ad" aria-hidden="true"></div>
 <h2>${esc(X.factsH)}</h2><ul>${X.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
 <p><a class="btn btn-primary" href="${P(L, hub)}#pl">${esc(X.planH)} →</a> <a class="btn btn-ghost" href="${P(L, ds(cls === 10 ? 12 : 10))}">${esc(cls === 10 ? X.ds12 : X.ds10)}</a></p>
-<h2>${esc(X.tipsH)}</h2><ul>${X.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>`,
+<h2>${esc(X.tipsH)}</h2><ul>${X.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>${extra(cls, rows)}</div>`,
     }));
   }
 }
