@@ -2352,7 +2352,7 @@ const lastmodBase = (url) => {
   if (['/', '/games/', '/kahani/'].includes(path)) return [CONTENT_DATE, lastRelease].sort().pop();
   // sections added later: the date they first went live (25–26 Nov 2026); daily pages change every day
   // pages that got hand-written content after Search Console's "crawled, not indexed" list (plan Q, 26 Nov 2026)
-  { const ff = path.match(/^\/full-form\/([^/]+)\/$/); if (ff && FF_FAQ[ff[1]]) return '2026-12-18'; }
+  { const ff = path.match(/^\/full-form\/([^/]+)\/$/); if (ff && FF_FAQ[ff[1]]) return (FF_PLUS[ff[1]]?.updated || '') > '2026-12-18' ? FF_PLUS[ff[1]].updated : '2026-12-18'; }
   { const ff = path.match(/^\/full-form\/([^/]+)\/$/); if (ff && FF_PLUS[ff[1]]) return FF_PLUS[ff[1]].updated || '2026-12-05'; if (ff && FF_HINDI[ff[1]]) return '2026-11-30'; if (ff && FF_MORE[ff[1]]) return ffMoreDate(ff[1]); } // 30 Nov: full form in Hindi on every term page
   if (['/time/india/', '/ramzan/', '/namaz-time/', '/sarkari-guide/passport-apply/', '/desi-naap/1-tola-in-gram/', '/desi-naap/1-chhatank-in-gram/', '/wishes/happy-guru-gobind-singh-jayanti/', '/wishes/exam/', '/wishes/farewell/', '/wishes/happy-holi/', '/wishes/eid-mubarak/', '/wishes/happy-womens-day/', '/board-exam/'].includes(path)) return '2026-12-18'; // G1–G7, P7, R1 (18 Dec)
   if (/^\/board-exam\/cbse-class-1[02]-date-sheet-2027\/$/.test(path)) return '2026-12-18'; // Search P2: stream tables, practicals, admit card, exam day, FAQ (src/board-exam-extra.mjs)

@@ -38,6 +38,31 @@ export const FF_FAQ = {
       ['भारत USA से समय में कितना आगे है?', 'शहर और अमेरिका के गर्मी वाले समय (समर टाइम) के हिसाब से 9 घंटे 30 मिनट से 13 घंटे 30 मिनट तक। सर्दियों में न्यूयॉर्क भारत से 10:30 घंटे पीछे होता है।'],
     ],
   },
+  // G8 (20 Dec 2026): GSC "mbbs का फुल फॉर्म हिंदी में" 142, "icc" 171 at pos 13.8 — Hindi-first answers
+  icc: {
+    en: [
+      ['What is ICC in Hindi?', 'Antarrashtriya Cricket Parishad (अंतर्राष्ट्रीय क्रिकेट परिषद), the International Cricket Council.'],
+      ['Is ICC the same as BCCI?', 'No. The ICC runs world cricket and its world events; the BCCI (Board of Control for Cricket in India) runs cricket inside India and is one of the ICC’s 12 full members.'],
+      ['What else can ICC stand for?', 'International Criminal Court (The Hague, since 2002; India is not a member) and Indian Chamber of Commerce (Kolkata, 1925). In cricket news it always means the International Cricket Council.'],
+    ],
+    hi: [
+      ['ICC को हिंदी में क्या कहते हैं?', 'अंतर्राष्ट्रीय क्रिकेट परिषद। अंग्रेज़ी में International Cricket Council।'],
+      ['क्या ICC और BCCI एक ही हैं?', 'नहीं। ICC पूरी दुनिया का क्रिकेट और वर्ल्ड कप जैसे टूर्नामेंट चलाता है। BCCI (भारतीय क्रिकेट कंट्रोल बोर्ड) भारत के अंदर क्रिकेट चलाता है और ICC के 12 पूर्ण सदस्यों में से एक है।'],
+      ['ICC का दूसरा मतलब क्या है?', 'International Criminal Court (अंतरराष्ट्रीय अपराध अदालत, हेग, 2002 से; भारत सदस्य नहीं) और Indian Chamber of Commerce (कोलकाता, 1925)। क्रिकेट की ख़बरों में ICC का मतलब हमेशा अंतर्राष्ट्रीय क्रिकेट परिषद होता है।'],
+    ],
+  },
+  mbbs: {
+    en: [
+      ['What is the full form of MBBS in Hindi?', 'Chikitsa snatak aur shalya chikitsa snatak (चिकित्सा स्नातक और शल्य चिकित्सा स्नातक), from the English Bachelor of Medicine, Bachelor of Surgery.'],
+      ['Why is it MBBS and not BMBS?', 'The letters come from the Latin name, Medicinae Baccalaureus, Baccalaureus Chirurgiae.'],
+      ['How many years is MBBS?', 'Five and a half years: four and a half years of study and one year of compulsory internship. Admission is through NEET-UG.'],
+    ],
+    hi: [
+      ['MBBS का फुल फॉर्म हिंदी में क्या है?', 'चिकित्सा स्नातक और शल्य चिकित्सा स्नातक। अंग्रेज़ी में Bachelor of Medicine, Bachelor of Surgery (बैचलर ऑफ़ मेडिसिन, बैचलर ऑफ़ सर्जरी)।'],
+      ['इसे BMBS की जगह MBBS क्यों कहते हैं?', 'अक्षर लैटिन नाम से आते हैं: Medicinae Baccalaureus, Baccalaureus Chirurgiae।'],
+      ['MBBS कितने साल का होता है?', 'साढ़े पाँच साल: साढ़े चार साल पढ़ाई और एक साल ज़रूरी इंटर्नशिप। दाख़िला NEET-UG परीक्षा से होता है।'],
+    ],
+  },
   ceo: {
     en: [
       ['What does CEO mean in elections?', 'Chief Electoral Officer: every state and union territory has one, who runs elections and the voter list there under the Election Commission of India.'],

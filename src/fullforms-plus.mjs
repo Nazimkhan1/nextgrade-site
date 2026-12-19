@@ -85,7 +85,8 @@ export const FF_PLUS = {
     links: [['/currency/usd-to-inr/', L4('आज का डॉलर रेट (USD से INR)', 'Dollar to rupee today (USD to INR)', 'Aaj ka dollar rate (USD to INR)', 'আজকের ডলার রেট (USD থেকে INR)')], ['/time/new-york/', L4('न्यूयॉर्क में अभी कितना बजा', 'Time in New York now', 'New York mein abhi kitna baja', 'নিউ ইয়র্কে এখন কটা বাজে')], ['/time/california/', L4('कैलिफ़ोर्निया का समय', 'Time in California', 'California ka time', 'ক্যালিফোর্নিয়ার সময়')]],
   },
   ceo: {
-    title: L4('CEO का फुल फॉर्म: Chief Executive Officer — मतलब, काम | NextGrade',
+    updated: '2026-12-20',
+    title: L4('CEO का फुल फॉर्म हिंदी में: मुख्य कार्यकारी अधिकारी (Chief Executive Officer) | NextGrade',
       'CEO Full Form: Chief Executive Officer — Meaning, Role | NextGrade',
       'CEO Full Form: Chief Executive Officer — Hindi Matlab | NextGrade',
       'CEO-এর ফুল ফর্ম: Chief Executive Officer — মানে, কাজ | NextGrade'),
@@ -211,8 +212,8 @@ export const FF_PLUS = {
     links: [['/full-form/bcci/', L4('BCCI का फुल फॉर्म', 'BCCI full form', 'BCCI full form', 'BCCI-এর ফুল ফর্ম')], ['/full-form/icc/', L4('ICC का फुल फॉर्म', 'ICC full form', 'ICC full form', 'ICC-এর ফুল ফর্ম')]],
   },
   icc: {
-    updated: '2026-12-06',
-    title: L4('ICC का फुल फॉर्म: International Cricket Council | NextGrade', 'ICC Full Form: International Cricket Council | NextGrade', 'ICC ka Full Form: International Cricket Council | NextGrade', 'ICC-এর ফুল ফর্ম: International Cricket Council | NextGrade'),
+    updated: '2026-12-20',
+    title: L4('ICC का फुल फॉर्म हिंदी में: अंतर्राष्ट्रीय क्रिकेट परिषद (International Cricket Council) | NextGrade', 'ICC Full Form: International Cricket Council | NextGrade', 'ICC ka Full Form: International Cricket Council | NextGrade', 'ICC-এর ফুল ফর্ম: International Cricket Council | NextGrade'),
     desc: L4('क्रिकेट में ICC = International Cricket Council (मुख्यालय दुबई, 1909 से)। इसके टूर्नामेंट, और दूसरे ICC: International Criminal Court और Indian Chamber of Commerce।', 'In cricket ICC = International Cricket Council (Dubai, since 1909). Its tournaments, plus the other ICCs: International Criminal Court, Indian Chamber of Commerce.', 'Cricket mein ICC = International Cricket Council (Dubai, 1909 se). Iske tournament, aur doosre ICC: International Criminal Court, Indian Chamber of Commerce.', 'ক্রিকেটে ICC = International Cricket Council (সদর দফতর দুবাই, 1909 থেকে)। এর টুর্নামেন্ট আর অন্য ICC: আন্তর্জাতিক অপরাধ আদালত, Indian Chamber of Commerce।'),
     facts: {
       hi: [['पूरा नाम', 'International Cricket Council'], ['हिंदी में', 'अंतरराष्ट्रीय क्रिकेट परिषद'], ['शुरुआत', '1909 (तब नाम Imperial Cricket Conference)'], ['मुख्यालय', 'दुबई, UAE'], ['पूर्ण सदस्य देश', '12, भारत भी'], ['बड़े टूर्नामेंट', 'वनडे वर्ल्ड कप, T20 वर्ल्ड कप, चैंपियंस ट्रॉफ़ी, वर्ल्ड टेस्ट चैंपियनशिप']],
@@ -319,8 +320,8 @@ export const FF_PLUS = {
     links: [['/full-form/unesco/', L4('UNESCO का फुल फॉर्म', 'UNESCO full form', 'UNESCO full form', 'UNESCO-র ফুল ফর্ম')], ['/full-form/unicef/', L4('UNICEF का फुल फॉर्म', 'UNICEF full form', 'UNICEF full form', 'UNICEF-এর ফুল ফর্ম')]],
   },
   mbbs: {
-    updated: '2026-12-06',
-    title: L4('MBBS का फुल फॉर्म: Bachelor of Medicine, Bachelor of Surgery', 'MBBS Full Form: Bachelor of Medicine, Bachelor of Surgery', 'MBBS ka Full Form: Bachelor of Medicine, Bachelor of Surgery', 'MBBS-এর ফুল ফর্ম: Bachelor of Medicine and Surgery'),
+    updated: '2026-12-20',
+    title: L4('MBBS का फुल फॉर्म हिंदी में: चिकित्सा स्नातक और शल्य चिकित्सा स्नातक (Bachelor of Medicine, Bachelor of Surgery)', 'MBBS Full Form: Bachelor of Medicine, Bachelor of Surgery', 'MBBS ka Full Form: Bachelor of Medicine, Bachelor of Surgery', 'MBBS-এর ফুল ফর্ম: Bachelor of Medicine and Surgery'),
     desc: L4('MBBS का फुल फॉर्म Bachelor of Medicine, Bachelor of Surgery है। कोर्स कितने साल का, दाख़िला NEET से कैसे, कौन-सी संस्था नियम बनाती है और MBBS के बाद क्या।', 'MBBS stands for Bachelor of Medicine, Bachelor of Surgery. Course length, admission through NEET, who regulates it and what comes after MBBS.', 'MBBS ka full form Bachelor of Medicine, Bachelor of Surgery hai. Course kitne saal ka, admission NEET se kaise, kaunsi sanstha niyam banati hai aur MBBS ke baad kya.', 'MBBS-এর ফুল ফর্ম Bachelor of Medicine, Bachelor of Surgery। কোর্স কত বছরের, NEET দিয়ে ভর্তি, কে নিয়ম বানায় আর MBBS-এর পর কী।'),
     facts: {
       hi: [['पूरा नाम', 'Bachelor of Medicine, Bachelor of Surgery'], ['लैटिन नाम से', 'Medicinae Baccalaureus, Baccalaureus Chirurgiae — इसलिए MBBS'], ['अवधि', '5.5 साल (4.5 साल पढ़ाई + 1 साल इंटर्नशिप)'], ['दाख़िला', 'NEET-UG परीक्षा से (NTA कराती है)'], ['नियम बनाने वाली संस्था', 'नेशनल मेडिकल कमीशन (NMC)'], ['योग्यता', '12वीं — फ़िज़िक्स, केमिस्ट्री, बायोलॉजी, अंग्रेज़ी']],
