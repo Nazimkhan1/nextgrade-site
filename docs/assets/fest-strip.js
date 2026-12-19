@@ -32,7 +32,7 @@ document.head.appendChild(st);
 const mk = 'ng-fwm-' + show[0][1] + '-' + show[0][0];
 let pv = 0; try { pv = +sessionStorage.getItem('ng-pv') + 1; sessionStorage.setItem('ng-pv', pv); } catch (e) { /* private mode */ }
 const pop = () => {
-  if (ls(mk) || document.querySelector('.ng-fwm')) return;
+  const seen = ls(mk); if (seen === '1' || seen === now || document.querySelector('.ng-fwm')) return; // '1' = wished; a date = ✕ on that day
   if (document.querySelector('.ng-sheet')) { setTimeout(pop, 15000); return; }
   const m = M[i], go = BASE[i] + 'wishes/' + show[0][1] + '/';
   const w = document.createElement('div'); w.className = 'ng-fwm'; w.setAttribute('role', 'complementary'); w.setAttribute('aria-labelledby', 'ng-fwm-h');
@@ -40,8 +40,8 @@ const pop = () => {
   w.querySelector('#ng-fwm-h').textContent = m[0].replace('{f}', show[0][3][i]);
   w.querySelector('.d').textContent = msg; w.querySelector('.go').textContent = m[2] + ' →';
   const close = () => { w.classList.remove('on'); setTimeout(() => w.remove(), 400); };
-  // ✕ or a tap on 'Make a wish' = done for this festival; going away by itself = it comes again on the next page (user 18 Dec)
-  w.querySelector('.x').onclick = () => { ls(mk, '1'); close(); };
+  // ✕ = not again today, back tomorrow (user 20 Dec 2026); a tap on 'Make a wish' = done for this festival; going away by itself = again on the next page
+  w.querySelector('.x').onclick = () => { ls(mk, now); close(); };
   w.querySelector('.go').addEventListener('click', () => ls(mk, '1'));
   document.body.appendChild(w); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add('on')));
   // goes away by itself after 10 s; a finger or mouse on it holds it
