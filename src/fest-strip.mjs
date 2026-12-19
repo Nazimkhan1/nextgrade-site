@@ -57,7 +57,7 @@ const M = [['{f} की शुभकामनाएँ भेजें', 'अप
   ['{f} ki shubhkamnayein bhejein', 'Apno ke naam se sundar Wish banaiye aur WhatsApp par bhejiye — free.', 'Wish banayein', 'Baad mein'],
   ['{f}-এর শুভেচ্ছা পাঠান', 'প্রিয়জনের নাম দিয়ে সুন্দর শুভেচ্ছা বানিয়ে WhatsApp-এ পাঠান — ফ্রি।', 'শুভেচ্ছা বানান', 'পরে']];
 // second, small link to the Wishes app (user 20 Dec 2026): a surprise card that opens at midnight, first one free (no price here: the site says "100% free")
-const W2 = ['🎁 या रात 12 बजे खुलने वाला सरप्राइज़ कार्ड भेजें · पहला फ़्री', '🎁 Or send a surprise card that opens at midnight · first one free', '🎁 Ya raat 12 baje khulne wala surprise card bhejo · pehla free', '🎁 অথবা রাত ১২টায় খোলা সারপ্রাইজ কার্ড পাঠান · প্রথমটি ফ্রি'];
+const W2 = ['🎁 रात 12 बजे का सरप्राइज़ कार्ड · फ़्री', '🎁 Midnight surprise card · free', '🎁 Raat 12 baje ka surprise card · free', '🎁 রাত ১২টার সারপ্রাইজ কার্ড · ফ্রি']; // shorter (user 20 Dec)
 const WC = { 'merry-christmas': 'secret-santa', 'happy-new-year': 'newyear', 'happy-holi': 'holi', 'happy-valentines-day': 'swipe-right', 'rose-day': 'swipe-right', 'propose-day': 'swipe-right', 'hug-day': 'swipe-right', 'promise-day': 'swipe-right', 'teddy-day': 'swipe-right', 'chocolate-day': 'swipe-right' };
 const wurl = (slug) => 'https://wishes.nextgrade.in/' + (WC[slug] ? 'make?card=' + WC[slug] + '&' : '?') + 'from=nextgrade';
 const q = new URLSearchParams(location.search).get('festday'); // preview only: ?festday=2026-12-25
