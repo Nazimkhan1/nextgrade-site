@@ -1438,6 +1438,7 @@ ${NAAM_LIVE ? `<p><a class="btn btn-ghost" href="${P(L, '/naam-wali-image/')}">$
 <div class="maker">
 <form id="maker" onsubmit="return false">
 <div class="field"><label for="festival">${esc(C.occasion)}</label><select id="festival"></select></div>
+<div class="field"><label for="style">${esc(C.style)}</label><select id="style"><option value="neon">${esc(C.styleNeon)}</option><option value="classic">${esc(C.styleClassic)}</option></select></div>
 <div class="field"><label for="to">${esc(C.to)}</label><input id="to" maxlength="40" placeholder="${esc(C.toPh)}"></div>
 <div class="field"><label for="from">${esc(C.from)}</label><input id="from" maxlength="40" placeholder="${esc(C.fromPh)}"></div>
 <div class="field"><label for="wish">${esc(C.message)}</label><select id="wish"></select></div>
