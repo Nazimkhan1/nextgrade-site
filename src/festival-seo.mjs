@@ -236,7 +236,7 @@ FEST_SEO['new-year'] = {
     };
   },
   hi: {
-    title: 'नया साल {Y} कब है? {WD}, 1 जनवरी — काउंटडाउन और शुभकामनाएँ | NextGrade',
+    title: 'नया साल {Y} कब है? {WD}, 1 जनवरी — लाइव काउंटडाउन, सबसे पहले कहाँ आता है | NextGrade',
     desc: 'नया साल {Y} {WD}, 1 जनवरी को है; जश्न 31 दिसंबर ({EWD}) की रात। लाइव काउंटडाउन, हिंदी-English शुभकामनाएँ, विक्रम संवत {VS}, निबंध और भाषण।',
     top: ["/wishes/happy-new-year/", "💬 नए साल की 120+ शुभकामनाएँ — कॉपी करें या WhatsApp पर भेजें"],
     sections: [
@@ -265,7 +265,7 @@ FEST_SEO['new-year'] = {
     ],
   },
   en: {
-    title: 'New Year {Y}: {WD}, 1 January — Countdown and Wishes | NextGrade',
+    title: 'New Year {Y}: {WD}, 1 January — Live Countdown, Where It Comes First | NextGrade',
     desc: 'New Year {Y} is on {WD}, 1 January; New Year\'s Eve is {EWD}, 31 December {PY}. Live countdown, wishes in Hindi and English, Vikram Samvat {VS}, essay and speech.',
     top: ["/wishes/happy-new-year/", "💬 120+ New Year wishes — copy or send on WhatsApp"],
     sections: [
@@ -294,7 +294,7 @@ FEST_SEO['new-year'] = {
     ],
   },
   hinglish: {
-    title: 'Naya Saal {Y} Kab Hai? {WD}, 1 January — Countdown aur Wishes | NextGrade',
+    title: 'Naya Saal {Y} Kab Hai? {WD}, 1 January — Live Countdown, Sabse Pehle Kahan | NextGrade',
     desc: 'Naya saal {Y} {WD}, 1 January ko hai; jashn 31 December ({EWD}) ki raat. Hindu nav varsh (Vikram Samvat {VS}), sabse pehle kahan aata hai, aur wishes.',
     top: ["/wishes/happy-new-year/", "💬 Naye saal ki 120+ wishes — copy karein ya WhatsApp par bhejein"],
     sections: [
