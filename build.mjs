@@ -105,7 +105,8 @@ Object.assign(DESC_JAN, DESC_JAN2); Object.assign(WISH_LINKS_JAN, WISH_LINKS_JAN
 import { DESC_EXAM, WISH_LINKS_EXAM } from './src/wishes-exam.mjs';
 Object.assign(DESC_JAN, DESC_EXAM); Object.assign(WISH_LINKS_JAN, WISH_LINKS_EXAM);
 import { DESC_MAR, WISH_LINKS_MAR } from './src/wishes-mar.mjs';
-Object.assign(DESC_JAN, DESC_MAR); Object.assign(WISH_LINKS_JAN, WISH_LINKS_MAR);
+import { DESC_WED, WISH_LINKS_WED } from './src/wishes-wedding.mjs';
+Object.assign(DESC_JAN, DESC_MAR, DESC_WED); Object.assign(WISH_LINKS_JAN, WISH_LINKS_MAR, WISH_LINKS_WED);
 import { DESC_VAL, WISH_LINKS_VAL } from './src/wishes-valentine.mjs';
 Object.assign(DESC_JAN, DESC_VAL); Object.assign(WISH_LINKS_JAN, WISH_LINKS_VAL);
 import { buildNumberWords, browserScript as nwScript, NW_NAV } from './src/numwords.mjs';

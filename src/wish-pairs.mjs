@@ -10,6 +10,7 @@ import { PAIRS_VAL, TITLES_VAL } from './wishes-valentine.mjs';
 import { PAIRS_JAN2, TITLES_JAN2 } from './wishes-jan2.mjs';
 import { PAIRS_EXAM, TITLES_EXAM } from './wishes-exam.mjs';
 import { PAIRS_MAR, TITLES_MAR } from './wishes-mar.mjs';
+import { PAIRS_WED, TITLES_WED } from './wishes-wedding.mjs';
 import { PAIRS_ISLAMIC, TITLES_ISLAMIC } from './wish-pairs-islamic.mjs';
 
 const H = (hi, en, hinglish, bn) => ({ hi, en, hinglish, bn });
@@ -583,7 +584,7 @@ export const PAIRS = {
     ]],
   ],
 };
-Object.assign(PAIRS, PAIRS2, PAIRS_JAN, PAIRS_JAN2, PAIRS_VAL, PAIRS_ISLAMIC, PAIRS_EXAM, PAIRS_MAR);
+Object.assign(PAIRS, PAIRS2, PAIRS_JAN, PAIRS_JAN2, PAIRS_VAL, PAIRS_ISLAMIC, PAIRS_EXAM, PAIRS_MAR, PAIRS_WED);
 const COUNT = (slug) => PAIRS[slug].reduce((n, g) => n + g[2].length, 0);
 export const PAIR_UI = {
   hi: (name, n) => [`${name} — हिंदी और English में (${n}+)`, 'हर शुभकामना हिंदी और English दोनों में — जो भाषा पसंद हो वही कॉपी करें:', 'दोनों कॉपी करें'],
@@ -599,6 +600,7 @@ export const WISH_TITLES = {
   ...TITLES_JAN2,
   ...TITLES_EXAM,
   ...TITLES_MAR,
+  ...TITLES_WED,
   ...TITLES_ISLAMIC,
   lohri: { hi: 'हैप्पी लोहड़ी 2027 की शुभकामनाएँ — 40+ हिंदी और English में (पहली लोहड़ी, परिवार, स्टेटस) | NextGrade', en: 'Happy Lohri 2027 Wishes in Hindi and English — 40+ for Family, First Lohri and Status | NextGrade', hinglish: 'Happy Lohri 2027 Wishes — 40+ Hindi aur English (Pehli Lohri, Parivaar, Status) | NextGrade', bn: 'হ্যাপি লোহরি ২০২৭ — হিন্দি আর English-এ ৪০+ শুভেচ্ছা | NextGrade' },
   'makar-sankranti': { hi: 'मकर संक्रांति 2027 की शुभकामनाएँ — 40+ हिंदी और English में (पतंग, तिल-गुड़, स्टेटस) | NextGrade', en: 'Happy Makar Sankranti 2027 Wishes in Hindi and English — 40+ Kite, Til-Gud and Status Messages | NextGrade', hinglish: 'Makar Sankranti 2027 Wishes — 40+ Hindi aur English (Patang, Til-Gud, Status) | NextGrade', bn: 'মকর সংক্রান্তি ২০২৭ — হিন্দি আর English-এ ৪০+ শুভেচ্ছা | NextGrade' },

@@ -3,6 +3,7 @@ import { WISHES_VAL_I18N } from '../wishes-valentine.mjs';
 import { WISHES_JAN2_I18N } from '../wishes-jan2.mjs';
 import { WISHES_EXAM_I18N } from '../wishes-exam.mjs';
 import { WISHES_MAR_I18N } from '../wishes-mar.mjs';
+import { WISHES_WED_I18N } from '../wishes-wedding.mjs';
 /**
  * English content. Festival/wish keys match the slugs in src/festivals.mjs and
  * src/wishes.mjs. The English wish lists there (wishesEn) are reused and the
@@ -798,4 +799,5 @@ Object.assign(wishes, WISHES_VAL_I18N.en);
 Object.assign(wishes, WISHES_JAN2_I18N.en);
 Object.assign(wishes, WISHES_EXAM_I18N.en);
 Object.assign(wishes, WISHES_MAR_I18N.en);
+Object.assign(wishes, WISHES_WED_I18N.en);
 export { festivals, wishes, games, apps };
