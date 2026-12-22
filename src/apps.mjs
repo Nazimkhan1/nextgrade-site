@@ -15,11 +15,12 @@ const apps = [
   {
     slug: 'wish-card',
     name: 'Wish Card Maker',
-    url: '/wish-card/',
+    // user 22 Dec 2026: this tile opens the Wish Drop app (wishes.nextgrade.in); the /wish-card/ page stays and is linked from the wishes pages
+    url: 'https://wishes.nextgrade.in/?from=nextgrade',
     emoji: '💌',
-    tag: 'Free tool',
-    desc: 'त्योहार चुनें, नाम लिखें, सुंदर शुभकामना कार्ड बनाएं और WhatsApp पर भेजें या डाउनलोड करें।',
-    descEn: 'Pick a festival, add names, make a greeting card and share it on WhatsApp or download it.',
+    tag: 'Free app',
+    desc: 'जन्मदिन, प्यार, सॉरी या त्योहार: नाम और फ़ोटो डालें, बोलता-चलता सरप्राइज़ कार्ड बनाएं जो ठीक रात 12 बजे खुले, और WhatsApp पर भेजें।',
+    descEn: 'Birthday, love, sorry or festival: add a name and photo, make a moving surprise card that opens right at midnight, and send it on WhatsApp.',
   },
   {
     slug: 'nanhe-taare',

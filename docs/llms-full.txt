@@ -1,6 +1,6 @@
 # NextGrade — fact sheet
 
-> Plain facts from nextgrade.in pages, refreshed 2026-12-20. Each line names the page with details. Free to quote with a link.
+> Plain facts from nextgrade.in pages, refreshed 2026-12-22. Each line names the page with details. Free to quote with a link.
 
 ## Indian traditional units (1 tola = 180 grains = 11.6638 g)
 
@@ -107,24 +107,24 @@
 
 - Indian system: 1 lakh = 1,00,000 (100 thousand); 10 lakh = 1 million; 1 crore = 1,00,00,000 (10 million); 100 crore = 1 billion — https://nextgrade.in/en/number-in-words/
 
-## Currency in Indian rupees (rates of 2026-12-20, ExchangeRate-API)
+## Currency in Indian rupees (rates of 2026-12-22, ExchangeRate-API)
 
-- 1 USD (US Dollar) = ₹92.67 — https://nextgrade.in/en/currency/usd-to-inr/
-- 1 AED (UAE Dirham) = ₹25.23 — https://nextgrade.in/en/currency/aed-to-inr/
-- 1 SAR (Saudi Riyal) = ₹24.71 — https://nextgrade.in/en/currency/sar-to-inr/
-- 1 QAR (Qatari Riyal) = ₹25.46 — https://nextgrade.in/en/currency/qar-to-inr/
-- 1 KWD (Kuwaiti Dinar) = ₹295.86 — https://nextgrade.in/en/currency/kwd-to-inr/
-- 1 OMR (Omani Rial) = ₹241.02 — https://nextgrade.in/en/currency/omr-to-inr/
-- 1 BHD (Bahraini Dinar) = ₹246.49 — https://nextgrade.in/en/currency/bhd-to-inr/
-- 1 GBP (British Pound) = ₹118.01 — https://nextgrade.in/en/currency/gbp-to-inr/
-- 1 EUR (Euro) = ₹98.70 — https://nextgrade.in/en/currency/eur-to-inr/
-- 1 CAD (Canadian Dollar) = ₹63.97 — https://nextgrade.in/en/currency/cad-to-inr/
-- 1 AUD (Australian Dollar) = ₹59.88 — https://nextgrade.in/en/currency/aud-to-inr/
-- 1 SGD (Singapore Dollar) = ₹70.89 — https://nextgrade.in/en/currency/sgd-to-inr/
+- 1 USD (US Dollar) = ₹92.50 — https://nextgrade.in/en/currency/usd-to-inr/
+- 1 AED (UAE Dirham) = ₹25.18 — https://nextgrade.in/en/currency/aed-to-inr/
+- 1 SAR (Saudi Riyal) = ₹24.66 — https://nextgrade.in/en/currency/sar-to-inr/
+- 1 QAR (Qatari Riyal) = ₹25.41 — https://nextgrade.in/en/currency/qar-to-inr/
+- 1 KWD (Kuwaiti Dinar) = ₹297.18 — https://nextgrade.in/en/currency/kwd-to-inr/
+- 1 OMR (Omani Rial) = ₹240.56 — https://nextgrade.in/en/currency/omr-to-inr/
+- 1 BHD (Bahraini Dinar) = ₹246.00 — https://nextgrade.in/en/currency/bhd-to-inr/
+- 1 GBP (British Pound) = ₹118.05 — https://nextgrade.in/en/currency/gbp-to-inr/
+- 1 EUR (Euro) = ₹98.84 — https://nextgrade.in/en/currency/eur-to-inr/
+- 1 CAD (Canadian Dollar) = ₹64.11 — https://nextgrade.in/en/currency/cad-to-inr/
+- 1 AUD (Australian Dollar) = ₹60.00 — https://nextgrade.in/en/currency/aud-to-inr/
+- 1 SGD (Singapore Dollar) = ₹70.98 — https://nextgrade.in/en/currency/sgd-to-inr/
 - 1 MYR (Malaysian Ringgit) = ₹22.06 — https://nextgrade.in/en/currency/myr-to-inr/
 - 1 NPR (Nepalese Rupee) = ₹0.6250 — https://nextgrade.in/en/currency/npr-to-inr/
-- 1 BDT (Bangladeshi Taka) = ₹0.7411 — https://nextgrade.in/en/currency/bdt-to-inr/
-- 1 JPY (Japanese Yen) = ₹0.5711 — https://nextgrade.in/en/currency/jpy-to-inr/
+- 1 BDT (Bangladeshi Taka) = ₹0.7386 — https://nextgrade.in/en/currency/bdt-to-inr/
+- 1 JPY (Japanese Yen) = ₹0.5714 — https://nextgrade.in/en/currency/jpy-to-inr/
 
 ## Time difference from India (IST, UTC+5:30), today
 
@@ -148,7 +148,6 @@
 
 ## Ekadashi, Purnima and Amavasya — next 12 months (udaya date for New Delhi; check local panchang)
 
-- 2026-12-20: Mokshada Ekadashi — https://nextgrade.in/en/ekadashi/
 - 2026-12-23: Margashirsha Purnima — https://nextgrade.in/en/purnima/
 - 2027-01-03: Saphala Ekadashi — https://nextgrade.in/en/ekadashi/
 - 2027-01-07: Paush Amavasya — https://nextgrade.in/en/amavasya/
@@ -199,6 +198,7 @@
 - 2027-12-09: Mokshada Ekadashi — https://nextgrade.in/en/ekadashi/
 - 2027-12-13: Margashirsha Purnima — https://nextgrade.in/en/purnima/
 - 2027-12-23: Saphala Ekadashi — https://nextgrade.in/en/ekadashi/
+- 2027-12-27: Paush Amavasya — https://nextgrade.in/en/amavasya/
 
 ## Festival dates
 
