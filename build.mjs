@@ -112,6 +112,7 @@ Object.assign(DESC_JAN, DESC_VAL); Object.assign(WISH_LINKS_JAN, WISH_LINKS_VAL)
 import { buildNumberWords, browserScript as nwScript, NW_NAV } from './src/numwords.mjs';
 import { buildDesiNaap, DN_NAV } from './src/desi-naap.mjs';
 import { buildRto, RTO_NAV } from './src/rto.mjs';
+import { RTO_OFFICE } from './src/rto-office-info.mjs';
 import { buildWorld, loadRates, WORLD_NAV } from './src/world.mjs';
 import { buildCurrencyCompare, loadAllRates } from './src/currency-compare.mjs';
 import { midnightWidget } from './src/call-india.mjs';
@@ -2374,6 +2375,7 @@ const lastmodBase = (url) => {
   if (['/speech/', '/wish-card/', '/nuskhe/'].includes(path) || /^\/naam\/(boy|girl)\//.test(path)) return '2026-11-26';
   { const kd = path.match(/^\/kids\/([^/]+)\/$/); if (kd && KIDS_EXTRA[kd[1]]) return '2026-11-26'; }
   if (/^\/rto\/(up|mp|rj|mh|kl|hr|br|tn|cg|tg|gj|ka)\/$/.test(path) || path === '/sarkari-guide/rte-admission/' || path === '/speech/republic-day/' || path === '/board-exam/study-timetable/') return '2026-12-15'; // AdSense A5 state guides, A7 RTE guide
+  { const rc = path.match(/^\/rto\/([a-z]{2}-\d+)\/$/); if (rc && RTO_OFFICE[rc[1].toUpperCase()]) return '2026-12-25'; } // checked office details block (src/rto-office-info.mjs)
   if (/^\/rto\/(up|rj|mp|br|uk|jh|cg|dl|hr|hp)-[^/]+\/$/.test(path)) return '2026-12-14'; // Hindi titles/answers in Devanagari (यूपी 16 कहां का है), src/rto-hi-names.mjs
   if (/^\/wishes\/(shab-e-meraj|happy-guru-gobind-singh-jayanti|happy-vasant-panchami|happy-maha-shivratri|ramzan-mubarak|rose-day|propose-day|chocolate-day|teddy-day|promise-day|hug-day|happy-valentines-day|birthday\/(boss|saas-sasur|baby))\/$/.test(path) || path === '/valentine-week/' || path === '/islamic-calendar/') return '2026-12-14'; // 15 new pages (my-plans/traffic/PLAN-15-PAGES-2026-12-14.md) + pages that now link to them
   if (path === '/wishes/happy-republic-day/' || path === '/wishes/happy-pongal/') return '2026-12-13'; // new pages, 60+ / 50+ wishes
