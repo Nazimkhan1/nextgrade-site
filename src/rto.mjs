@@ -8,6 +8,7 @@ import { CITIES } from './weather-cities.mjs';
 import { RTO_HI } from './rto-hi-names.mjs';
 import { STATE_GUIDE } from './rto-state-guides.mjs';
 import { stateName } from './weather.mjs';
+import { RTO_OFFICE } from './rto-office-info.mjs';
 
 const slug = (c) => c.toLowerCase();
 const byState = {};
@@ -22,6 +23,7 @@ const sp = (c) => c.replace('-', ' ');
 const DEV = { UP: 'यूपी', RJ: 'आरजे', MP: 'एमपी', BR: 'बीआर', UK: 'यूके', JH: 'जेएच', CG: 'सीजी', DL: 'डीएल', HR: 'एचआर', HP: 'एचपी' };
 const devCode = (c) => { const [a, b] = c.split('-'); return DEV[a] ? `${DEV[a]} ${b}` : ''; };
 const hiPlace = (c) => { const h = RTO_HI[c]; return h ? (h[1] && !h[0].includes(h[1]) ? `${h[0]} (${h[1]})` : h[0]) : ''; };
+const HI_MON = { Jan: 'जनवरी', Feb: 'फ़रवरी', Mar: 'मार्च', Apr: 'अप्रैल', May: 'मई', Jun: 'जून', Jul: 'जुलाई', Aug: 'अगस्त', Sep: 'सितंबर', Oct: 'अक्टूबर', Nov: 'नवंबर', Dec: 'दिसंबर' };
 const clip = (t) => (t.length <= 158 ? t : `${t.slice(0, 155).replace(/[\s,;:।.]+[^\s]*$/, '')}…`);
 const TX = {
   hi: { nav: 'RTO कोड', faqH: 'अक्सर पूछे जाने वाले सवाल', faqMore: (c, office, area, sn, n, same) => [
@@ -90,7 +92,17 @@ ${hubExtraHtml('rto', code, esc)}<p class="note">${esc(X.src)}</p></div>`,
     const near = list.slice(Math.max(0, k - 6), k + 7).filter((x) => x !== r), city = cityFor(r);
     const same = list.filter((x) => x !== r && (x[3] === office0 || (area0 && x[4] === area0))).map((x) => x[0]);
     const dc = devCode(c), hp = hiPlace(c), hiOk = code === 'hi' && dc && hp;
-    const faq = [hiOk ? [`${dc} कहां का नंबर है?`, `${c} (${dc}) ${hp} का नंबर है — ${sn}। RTO ऑफ़िस: ${office}${d ? ` (${d})` : ''}।`] : [X.h1(c).replace(/^\S+\s/, ''), X.ans(c, office, sn, d)], ...X.faqMore(c, office, area, sn, list.length, same)];
+    // 25 Dec 2026: checked office facts for the codes with real clicks (src/rto-office-info.mjs). Their FAQ answers
+    // replace the generic "where is the office" one; the block itself renders under the answer table.
+    const oi = RTO_OFFICE[c], info = oi && oi[code], fm = X.faqMore(c, office, area, sn, list.length, same);
+    const faq = [hiOk ? [`${dc} कहां का नंबर है?`, `${c} (${dc}) ${hp} का नंबर है — ${sn}। RTO ऑफ़िस: ${office}${d ? ` (${d})` : ''}।`] : [X.h1(c).replace(/^\S+\s/, ''), X.ans(c, office, sn, d)], ...(info ? [...info.faq, ...fm.slice(1)] : fm)];
+    const OL = code === 'hi' ? { h: `📍 ${c} RTO ऑफ़िस की जानकारी`, lead: 'नीचे की हर बात हमने सरकारी स्रोत (या जहाँ लिखा है, किसी नामी ख़बर) से मिलाकर लिखी है। जो बात पक्की नहीं हो सकी, वह यहाँ नहीं है। ऑफ़िस का समय और नियम बदल सकते हैं, इसलिए जाने से पहले फ़ोन कर लें।', src: 'स्रोत', as: (m) => `${m} में जाँचा — NextGrade टीम`, copy: 'सरकारी पेज की web.archive.org कॉपी' } : { h: `📍 ${c} RTO office details`, lead: 'We checked every line below against an official source (or, where it says so, a named news report). Anything we could not confirm is left out. Office hours and rules can change, so call before you go.', src: 'Sources', as: (m) => `Checked ${m} — NextGrade team`, copy: 'web.archive.org copy of the official page' };
+    const mon = (t) => (code === 'hi' ? t.replace(/[A-Z][a-z]{2}/, (m) => HI_MON[m] || m) : t);
+    const seen = (s) => (/^copy of /.test(s.seen) ? ` (${OL.copy}, ${mon(s.seen.replace(/^copy of /, ''))})` : '');
+    const officeBlock = info ? `<section class="rt-guide rt-office"><h2>${esc(OL.h)}</h2><p>${esc(OL.lead)}</p>
+<table class="rt-t">${info.rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>
+${info.notes.map((t) => `<p>${esc(t)}</p>`).join('')}
+<p class="note">${esc(OL.src)}: ${oi.sources.map((s) => `<a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s[code])}</a>${esc(seen(s))}`).join(' · ')}${code === 'hi' ? '।' : '.'} ${esc(OL.as(mon(oi.checked)))}</p></section>` : '';
     write(L, path, page(L, {
       path, langs, title: hiOk ? `${dc} कहां का है? ${c} = ${hp}, ${sn} RTO | NextGrade` : ((o) => (d && X.title(c, `${o} (${d})`, sn).length <= 70) || (d && X.title(c, o, sn).length > 70) ? X.title(c, `${o} (${d})`, sn) : X.title(c, o, sn))(office.replace(/\s*\(.*?\)\s*/g, ' ').trim()), description: hiOk ? clip(`${dc} कहां का नंबर है? ${c} (${sp(c)}) = ${hp} RTO, ${sn} — ऑफ़िस: ${office}.${same.length ? ` इसी ऑफ़िस के दूसरे कोड: ${same.join(', ')}।` : ''} गाड़ी की जानकारी कैसे निकालें।`) : X.desc(c, office, sn, area, same),
       jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.nav, hub], [sn, `${hub}${sc.toLowerCase()}/`], [c, path]]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
@@ -98,6 +110,7 @@ ${hubExtraHtml('rto', code, esc)}<p class="note">${esc(X.src)}</p></div>`,
 <h1>${esc(hiOk ? `🚗 ${dc} (${c}) कहां का नंबर है?` : X.h1(c))}</h1><p class="rt-ans">${esc(hiOk ? `${dc} कहां का है? ${c} = ${hp}, ${sn}। RTO ऑफ़िस: ${office}${d ? ` (${d})` : ''}।${d ? ` ${dc} का जिला: ${d}।` : ''}` : X.ans(c, office, sn, d))}</p>
 <table class="rt-t"><tr><td>${esc(X.officeL)}</td><td>${esc(office)}</td></tr>${area ? `<tr><td>${esc(X.areaL)}</td><td>${esc(area)}</td></tr>` : ''}<tr><td>${esc(X.stateL)}</td><td>${esc(sn)} (${esc(sc)})</td></tr>${note ? `<tr><td>${esc(X.noteL)}</td><td>${esc(note)}</td></tr>` : ''}${same.length ? `<tr><td>${esc(code === 'hi' ? 'इसी ऑफ़िस के दूसरे कोड' : 'Other codes, same office')}</td><td>${same.map((x) => `<a href="${P(L, `${hub}${slug(x)}/`)}">${esc(x)}</a>`).join(', ')}</td></tr>` : ''}<tr><td>${esc(code === 'hi' ? 'नंबर ऐसे दिखता है' : 'Number looks like')}</td><td>${esc(sp(c))} AB 1234</td></tr></table>
 <p class="note">${esc(code === 'hi' ? 'ऐसे भी खोजा जाता है' : 'Also searched as')}: ${esc(c.replace('-', ''))} · ${esc(sp(c))} · ${esc(c)} · ${esc(sp(c))} ${esc(code === 'hi' ? 'kahan ka number hai' : 'district name')}${code === 'hi' ? ` · ${esc(sp(c))} district name` : ''}${hiOk ? ` · ${esc(dc)} कहां का है · ${esc(dc)} किस ज़िले का नंबर है · ${esc(dc)} कौन सा जिला · ${esc(dc)} जिला नाम` : ''}</p>
+${officeBlock}
 ${city ? `<p><a class="tag" href="${P(L, `/mausam/${city.slug}/`)}">${esc(X.weatherL(code === 'hi' ? city.hi : city.en))}</a></p>` : ''}
 <div class="ad" aria-hidden="true"></div>
 <h2>${esc(X.plateH)}</h2><ul>${X.plate(c).map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p>${esc(X.vahan)}</p>
