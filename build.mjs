@@ -59,6 +59,7 @@ import { buildUpBoard } from './src/up-board.mjs';
 import { buildBiharBoard } from './src/bihar-board.mjs';
 import { buildStudyTimetable } from './src/study-timetable.mjs'; // AdSense A7 (15 Dec 2026)
 import { buildValentine } from './src/valentine.mjs';
+import { buildValentineInfo } from './src/valentine-info.mjs';
 import { buildApplications, APP_NAV } from './src/application.mjs';
 import { buildCountdown, CD_NAV } from './src/countdown.mjs';
 import { buildChalisa } from './src/hanuman-chalisa.mjs';
@@ -985,6 +986,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
   buildBiharBoard(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildStudyTimetable(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildValentine(L, { page, write, P, esc, T, breadcrumbLd, LANGS }); // 6 Dec 2026: /valentine-week/ (traffic plan #2)
+  buildValentineInfo(L, { page, write, P, esc, T, breadcrumbLd, LANGS }); // 25 Dec 2026: /valentines-day/ (history) + /valentine-gift-ideas/
   buildApplications(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildChalisa(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildAarti(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
@@ -2367,6 +2369,7 @@ const lastmodBase = (url) => {
   { const kd = path.match(/^\/kids\/([^/]+)\/$/); if (kd && KIDS_EXTRA[kd[1]]) return '2026-11-26'; }
   if (/^\/rto\/(up|mp|rj|mh|kl|hr|br|tn|cg|tg|gj|ka)\/$/.test(path) || path === '/sarkari-guide/rte-admission/' || path === '/speech/republic-day/' || path === '/board-exam/study-timetable/') return '2026-12-15'; // AdSense A5 state guides, A7 RTE guide
   if (/^\/rto\/(up|rj|mp|br|uk|jh|cg|dl|hr|hp)-[^/]+\/$/.test(path)) return '2026-12-14'; // Hindi titles/answers in Devanagari (यूपी 16 कहां का है), src/rto-hi-names.mjs
+  if (['/valentines-day/', '/valentine-gift-ideas/', '/valentine-week/'].includes(path) || /^\/wishes\/(rose-day|propose-day|chocolate-day|teddy-day|promise-day|hug-day|happy-valentines-day)\/$/.test(path)) return '2026-12-25'; // 25 Dec: two Valentine info pages + the pages that now link to them
   if (/^\/wishes\/(shab-e-meraj|happy-guru-gobind-singh-jayanti|happy-vasant-panchami|happy-maha-shivratri|ramzan-mubarak|rose-day|propose-day|chocolate-day|teddy-day|promise-day|hug-day|happy-valentines-day|birthday\/(boss|saas-sasur|baby))\/$/.test(path) || path === '/valentine-week/' || path === '/islamic-calendar/') return '2026-12-14'; // 15 new pages (my-plans/traffic/PLAN-15-PAGES-2026-12-14.md) + pages that now link to them
   if (path === '/wishes/happy-republic-day/' || path === '/wishes/happy-pongal/') return '2026-12-13'; // new pages, 60+ / 50+ wishes
   // 16 Dec 2026 (W6/W1): New Year 120+ and its relation pages; birthday relation pages filled for top-3 push

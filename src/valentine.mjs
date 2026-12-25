@@ -5,6 +5,7 @@
  * 14 Feb 2019: Pulwama attack, 40 CRPF personnel killed — many Indians remember them on this day.
  * Next year: change YEAR and the weekday list (or compute) before January.
  */
+import { VAL_INFO_LINKS } from './valentine-info.mjs';
 const YEAR = 2027;
 const L4 = (hi, en, hinglish, bn) => ({ hi, en, hinglish, bn });
 // [day of Feb, emoji, name, meaning, gift idea, [wish 1, wish 2]] — wishes are [native, English] pairs (en page: [English, Hindi])
@@ -104,7 +105,7 @@ ${table}
 ${days}
 <h2>${esc(X.aboutH)}</h2>${X.about.map((p) => `<p>${esc(p)}</p>`).join('')}
 <h2>${esc(X.faqH)}</h2>${X.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
-<h2 class="no-print">${esc(X.more)}</h2><p class="chips no-print">${X.links.map(([h, n]) => `<a class="tag" href="${P(L, h)}">${esc(n)}</a>`).join(' ')}</p>
+<h2 class="no-print">${esc(X.more)}</h2><p class="chips no-print">${[...VAL_INFO_LINKS.map(([h, n]) => [h, n[code]]), ...X.links].map(([h, n]) => `<a class="tag" href="${P(L, h)}">${esc(n)}</a>`).join(' ')}</p>
 </article>`,
   }));
 }
