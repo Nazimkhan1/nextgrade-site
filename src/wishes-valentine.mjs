@@ -6,6 +6,7 @@
  * 11 Feb 2027 is also Vasant Panchami. 14 Feb 2019: Pulwama attack, 40 CRPF personnel killed (one paragraph + one FAQ).
  * No `card` key: no Valentine card exists, so each page gets its own entry in the Wish Card Maker (like other card-less wishes).
  */
+import { VAL_INFO_LINKS } from './valentine-info.mjs';
 const H = (hi, en, hinglish, bn) => ({ hi, en, hinglish, bn });
 
 // ---- Hindi entries for src/wishes.mjs (same shape as the other wishes)
@@ -1228,6 +1229,6 @@ const VASANT = ['/wishes/happy-vasant-panchami/', H('🌼 वसंत पंच
 
 export const WISH_LINKS_VAL = Object.fromEntries(VAL_ORDER.map((slug, i) => {
   const near = [VAL_ORDER[i - 1], VAL_ORDER[i + 1]].filter(Boolean).map((s) => [`/wishes/${s}/`, VAL_LINK_NAME[s]]);
-  const items = [...near, ...(slug === 'promise-day' ? [VASANT] : []), ...VAL_EXTRA];
+  const items = [...near, ...(slug === 'promise-day' ? [VASANT] : []), VAL_EXTRA[0], ...VAL_INFO_LINKS, ...VAL_EXTRA.slice(1)];
   return [slug, Object.fromEntries(['hi', 'en', 'hinglish', 'bn'].map((c) => [c, [VAL_LINK_H[c], items.map(([h, n]) => [h, n[c]])]]))];
 }));
