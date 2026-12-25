@@ -97,6 +97,7 @@ import { RELS3 as BDAY_RELS3 } from './src/birthday-relations3.mjs';
 const BDAY_RELS = [...BDAY_RELS1, ...BDAY_RELS2, ...BDAY_RELS3]; // part 2 (13 Dec 2026): bhabhi, jiju, dada-dadi, nana-nani, teacher; part 3 (14 Dec): boss, saas-sasur, baby
 import { ARELS as ANNIV_RELS } from './src/anniversary-relations.mjs';
 import { NYRELS, NYREL_UI, NYREL_NEXT } from './src/newyear-relations.mjs';
+import { LOVE_PAGES, LOVE_SECTIONS, LOVE_UI, LOVE_LINK, LOVE_NEXT, lovePath, loveCount } from './src/love-wishes.mjs'; // 25 Dec 2026: /wishes/good-night/love/ + /wishes/good-morning/love/
 import { PAIRS, PAIR_UI, pairCount, WISH_TITLES } from './src/wish-pairs.mjs';
 import { DESC_JAN as DESC_J1, WISH_LINKS_JAN as LINKS_J1 } from './src/wishes-jan.mjs';
 const DESC_JAN = { ...DESC_J1 }, WISH_LINKS_JAN = { ...LINKS_J1 }; // + later wish modules (14 Dec)
@@ -1086,7 +1087,7 @@ ${faqBlock(faq)}
 <h1>${esc(T.wishIndex.h1)}</h1>
 <p class="lead">${esc(T.wishIndex.lead)}</p>
 <div class="grid wgrid">${sortedWishCards(L).join('')}</div>${DL_JS(L.code)}
-<p class="chips"><a class="tag" href="${P(L, '/valentine-week/')}">❤️ ${esc({ hi: 'वैलेंटाइन वीक 2027 लिस्ट', en: 'Valentine Week 2027 list', hinglish: 'Valentine Week 2027 list', bn: 'ভ্যালেন্টাইন সপ্তাহ ২০২৭' }[L.code])}</a></p>
+<p class="chips"><a class="tag" href="${P(L, '/valentine-week/')}">❤️ ${esc({ hi: 'वैलेंटाइन वीक 2027 लिस्ट', en: 'Valentine Week 2027 list', hinglish: 'Valentine Week 2027 list', bn: 'ভ্যালেন্টাইন সপ্তাহ ২০২৭' }[L.code])}</a> ${LOVE_PAGES.map((lp) => `<a class="tag" href="${P(L, lovePath(lp))}">${esc(LOVE_LINK[lp.parent][L.code][0])}</a>`).join(' ')}</p>
 <h2>🌐 ${esc({ hi: 'दूसरी भारतीय भाषाओं में शुभकामनाएँ', en: 'Wishes in other Indian languages', hinglish: 'Doosri Indian bhashaon mein wishes', bn: 'অন্য ভারতীয় ভাষায় শুভেচ্ছা' }[L.code])}</h2>
 <p class="chips">${RLANGS.map((o) => `<a class="tag" href="/wishes/${o.slug}/" lang="${o.html}">${esc(o.name)} · ${o.en}</a>`).join(' ')}</p>
 <h2>${esc(T.wishIndex.festH)}</h2>
@@ -1136,6 +1137,7 @@ ${w.slug === 'happy-new-year' ? `<h3>${esc(NYREL_UI[L.code].otherH)}</h3><p clas
 <h2>${esc(W.wishes2H(x.name))}</h2>
 <ul class="wish-list">${wishItems(L, x.wishes2)}</ul>
 ${WISH_LINKS_JAN[w.slug] ? `<h2>${esc(WISH_LINKS_JAN[w.slug][L.code][0])}</h2>\n<p class="chips">${WISH_LINKS_JAN[w.slug][L.code][1].map(([h, t]) => `<a class="tag" href="${h.startsWith('=') ? h.slice(1) : P(L, h)}">${esc(t)}</a>`).join(' ')}</p>` : ''}
+${LOVE_LINK[w.slug] ? `<h3>${esc(LOVE_UI[L.code].parentH)}</h3>\n<p class="chips"><a class="tag" href="${P(L, `/wishes/${w.slug}/love/`)}">${esc(LOVE_LINK[w.slug][L.code][0])}</a></p>` : ''}
 ${shareBox(L, path, x.greet, x.wishes[0])}
 <div class="cta"><p>${esc(W.cta(x.name))}</p><a class="btn btn-primary" href="${P(L, `/wish-card/?f=${w.card || w.slug}`)}">${esc(T.home.btnCard)}</a></div>
 <h2>${esc(W.aboutH(x.name))}</h2>
@@ -1272,6 +1274,46 @@ ${faqBlock(faq)}
 <h2>${esc(U.otherH)}</h2>
 <p class="chips">${NYRELS.filter((o) => o.slug !== r.slug).map((o) => `<a class="tag" href="${P(L, `/wishes/happy-new-year/${o.slug}/`)}">${o.emoji} ${esc(o.name[L.code])}</a>`).join(' ')} <a class="tag" href="${P(L, '/wishes/happy-new-year/')}">🎆 ${esc(U.allLink)}</a></p>
 <h2>${esc(NYREL_NEXT[L.code][0])}</h2><p class="chips">${NYREL_NEXT[L.code][1].map(([u, t]) => `<a class="tag" href="${P(L, u)}">${esc(t)}</a>`).join(' ')}</p>
+</article>`,
+    }));
+  });
+
+  // Love wishes for the day (/wishes/good-night/love/, /wishes/good-morning/love/; 25 Dec 2026, PLAN-LOVE-WISHES items 1–2):
+  // one strong page each, sections with anchors (girlfriend, boyfriend, wife, husband, long distance) instead of more URLs.
+  // Same layout as the relation pages above.
+  LOVE_PAGES.forEach((r) => {
+    const U = LOVE_UI[L.code], path = lovePath(r);
+    const bx = lw(wishes.find((w) => w.slug === r.parent), L);
+    const pairLi = ([a, b]) => `<li><span>${esc(a)}<br><i style="color:var(--muted)">${esc(b)}</i></span><span class="wl-acts"><button class="copy" type="button" data-copy="${esc(`${a}\n${b}`)}" data-done="${esc(ui[L.code].copied)}">${esc(BDAY_UI[L.code].both)}</button><button class="copy wa" type="button" data-wa>WhatsApp</button></span></li>`;
+    const shayariLi = ([a, b]) => `<li><span style="white-space:pre-line">${esc(a)}<br><i style="color:var(--muted)">${esc(b)}</i></span><span class="wl-acts"><button class="copy" type="button" data-copy="${esc(a)}" data-done="${esc(ui[L.code].copied)}">${esc(ui[L.code].copy)}</button><button class="copy wa" type="button" data-wa>WhatsApp</button></span></li>`;
+    const faq = r.faq[L.code].map(([q, a]) => ({ q, a }));
+    const h1 = r.title[L.code].split(' — ')[0];
+    const sib = LOVE_PAGES.find((o) => o.parent === r.sibling);
+    write(L, path, page(L, {
+      path, title: r.title[L.code], description: r.desc[L.code],
+      jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [T.nav.wishes, '/wishes/'], [bx.name, `/wishes/${r.parent}/`], [h1, path]]), articleLd(L, h1, path), faqLd(faq)],
+      body: `<article class="wrap narrow article">
+<p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/wishes/')}">${esc(T.nav.wishes)}</a> › <a href="${P(L, `/wishes/${r.parent}/`)}">${esc(bx.name)}</a> › ${esc(U.parentH)}</p>
+${fromBanner(L, bx.greet, r.emoji)}
+<h1>${r.emoji} ${esc(h1)}</h1>
+<p class="lead">${esc(r.intro[L.code])}</p>
+<p class="chips">${LOVE_SECTIONS.map(([k, h]) => `<a class="tag" href="#${k}">${esc(h[L.code])}</a>`).join(' ')} <a class="tag" href="#status">${esc(U.statusH)}</a> <a class="tag" href="#shayari">${esc(r.shayariH[L.code])}</a> <a class="tag" href="#tips">${esc(U.tipsH)}</a></p>
+<p>${esc(U.wishesP)} ${esc(U.count(loveCount(r)))}</p>
+${LOVE_SECTIONS.map(([k, h, note], i) => `<h2 id="${k}">${esc(h[L.code])}</h2>\n<p>${esc(note[L.code])}</p>\n<ul class="wish-list">${r.sections[k].map(pairLi).join('')}</ul>${i === 1 ? '\n<div class="ad" aria-hidden="true"></div>' : ''}`).join('\n')}
+<h2 id="status">${esc(U.statusH)}</h2>
+<ul class="wish-list">${r.status.map(pairLi).join('')}</ul>
+<h2 id="shayari">${esc(r.shayariH[L.code])}</h2>
+<ul class="wish-list">${r.shayari.map(shayariLi).join('')}</ul>
+${shareBox(L, path, h1, r.sections.gf[0][L.code === 'en' ? 1 : 0])}
+<div class="cta"><p>${esc(U.cta)}</p><a class="btn btn-primary" href="${P(L, `/wish-card/?f=${r.parent}`)}">${esc(T.home.btnCard)}</a></div>
+<h2>${esc(U.aboutH)}</h2>
+${paragraphs(r.about[L.code])}
+<h2 id="tips">${esc(U.tipsH)}</h2>
+<ul>${r.tips[L.code].map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+<h2>${esc(T.wish.faqH)}</h2>
+${faqBlock(faq)}
+<h2>${esc(U.moreH)}</h2>
+<p class="chips"><a class="tag" href="${P(L, `/wishes/${r.parent}/`)}">${esc(LOVE_LINK[r.parent][L.code][1])}</a> ${sib ? `<a class="tag" href="${P(L, lovePath(sib))}">${esc(LOVE_LINK[sib.parent][L.code][0])}</a> ` : ''}${LOVE_NEXT[L.code].map(([u, t]) => `<a class="tag" href="${P(L, u)}">${esc(t)}</a>`).join(' ')}</p>
 </article>`,
     }));
   });
@@ -2371,6 +2413,7 @@ const lastmodBase = (url) => {
   if (path === '/wishes/happy-republic-day/' || path === '/wishes/happy-pongal/') return '2026-12-13'; // new pages, 60+ / 50+ wishes
   // 16 Dec 2026 (W6/W1): New Year 120+ and its relation pages; birthday relation pages filled for top-3 push
   if (path === "/wishes/rajab-mubarak/" || path === "/wishes/lohri/" || path === "/wishes/makar-sankranti/" || path === "/wishes/jumma-mubarak/" || /^\/wishes\/happy-new-year\/((patni|pati|dost|boss)\/)?$/.test(path) || /^\/wishes\/(birthday|anniversary)\/((bhai|behen|papa|maa|pati|patni|dost|beta-beti)\/)?$/.test(path)) return '2026-12-16';
+  if (/^\/wishes\/(good-night|good-morning)\/(love\/)?$/.test(path) || path === '/wishes/') return '2026-12-25'; // love wishes pages (new) + links to them
   if (path === '/wishes/merry-christmas/') return '2026-12-15'; // 120+ wishes (15 Dec: 10 more groups)
   if (path === '/wishes/happy-new-year/') return '2026-12-04'; // new page, 100+ wishes
   if (path.startsWith('/wishes/anniversary/')) return '2026-12-13'; // 13 Dec: links to the 8 relation pages (new); 4 Dec: romantic wishes

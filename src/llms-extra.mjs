@@ -19,6 +19,7 @@ import { MANTRA_LIST } from './mantra.mjs';
 import { DUA_LIST } from './dua.mjs';
 import { VYAKARAN_COUNTS as VC } from './vyakaran.mjs';
 import { APP_LIST } from './application.mjs';
+import { LOVE_PAGES, lovePath, loveCount } from './love-wishes.mjs';
 
 const SITE = 'https://nextgrade.in';
 const line = (t, u, n) => `- [${t}](${SITE}${u})${n ? `: ${n}` : ''}`;
@@ -42,6 +43,7 @@ export function llmsSections() {
     sec('Islamic duas with Arabic, transliteration and meaning (Quran text from Tanzil, unchanged; Hindi, English, Bengali)', [line('All duas', '/en/dua/'), ...DUA_LIST.map((d) => line(`${d.en} (${d.n} dua${d.n > 1 ? 's' : ''})`, `/en/dua/${d.slug}/`))]),
     sec('Health and morning routine (general wellness, with precautions)', [line('Surya Namaskar — follow-along animated guide', '/en/surya-namaskar/'), line('Pranayama — anulom-vilom, kapalbhati, bhramari, deep breathing (follow-along)', '/en/pranayam/'), line('Winter home remedies (with cautions and when to see a doctor)', '/en/nuskhe/sardi/')]),
     sec('Creator guides', CREATOR.map((g) => line(g.en.h1.replace(/^\S+\s/, ''), `/en/creator-guide/${g.slug}/`))),
+    sec('Love wishes for every day (Hindi + English pairs; own text)', LOVE_PAGES.map((p) => line(`${p.parent === 'good-night' ? 'Good night' : 'Good morning'} love messages — ${loveCount(p)} Hindi + English pairs in sections for girlfriend, boyfriend, wife (patni), husband (pati) and long distance, with status lines, shayari, when-to-send tips and FAQ`, `/en${lovePath(p)}`))),
     sec('Valentine Week', [line('Valentine Week 2027 list — Rose Day 7 Feb (Sunday) to Valentine’s Day 14 Feb (Sunday): date, weekday, meaning, gift idea and wishes for each day; 11 Feb is also Vasant Panchami', '/en/valentine-week/')]),
     sec('Wishes for Valentine Week and Jan–Mar 2027 festivals (Hindi + English, 30+ each; own text)', [line('Rose Day wishes — 7 Feb 2027 (Sunday)', '/en/wishes/rose-day/'), line('Propose Day wishes — 8 Feb 2027 (Monday)', '/en/wishes/propose-day/'), line('Chocolate Day wishes — 9 Feb 2027 (Tuesday)', '/en/wishes/chocolate-day/'), line('Teddy Day wishes — 10 Feb 2027 (Wednesday)', '/en/wishes/teddy-day/'), line('Promise Day wishes — 11 Feb 2027 (Thursday)', '/en/wishes/promise-day/'), line('Hug Day wishes — 12 Feb 2027 (Friday)', '/en/wishes/hug-day/'), line('Valentine’s Day wishes — 14 Feb 2027 (Sunday), for partner, friends and family', '/en/wishes/happy-valentines-day/'), line('Shab-e-Meraj Mubarak wishes — night of 27 Rajab, ~4–6 Jan 2027 (moon)', '/en/wishes/shab-e-meraj/'), line('Guru Gobind Singh Jayanti (Prakash Purab) wishes — 15 Jan 2027', '/en/wishes/happy-guru-gobind-singh-jayanti/'), line('Vasant Panchami / Saraswati Puja wishes — 11 Feb 2027 (Thursday)', '/en/wishes/happy-vasant-panchami/'), line('Ramzan Mubarak wishes — Ramadan 1448 expected to begin ~8–9 Feb 2027 (moon)', '/en/wishes/ramzan-mubarak/'), line('Maha Shivratri wishes — 6 Mar 2027 (Saturday)', '/en/wishes/happy-maha-shivratri/')]),
     sec('Festival wishes in more Indian languages', RLANGS.map((l) => line(`${l.en} festival wishes`, `/wishes/${l.slug}/`))),
@@ -68,6 +70,7 @@ export function llmsFull({ fx, festivals }) {
   const ev = events(Date.now(), 370);
   out.push('', '## Ekadashi, Purnima and Amavasya — next 12 months (udaya date for New Delhi; check local panchang)', '');
   ev.forEach((e) => { const nm = e.kind === 'ekadashi' ? `${EKADASHI.en[e.month][e.paksha === 's' ? 0 : 1]} Ekadashi` : `${MONTHS.en[e.pmonth]} ${e.kind === 'purnima' ? 'Purnima' : 'Amavasya'}`; out.push(`- ${e.udaya}: ${nm} — ${SITE}/en/${e.kind}/`); });
+  out.push('', '## Love messages: when to send (NextGrade tips)', '', `- Good night love message: a little before they sleep, usually 10–11 pm; not after midnight; in a long-distance relationship send it for their night (their time zone) — ${SITE}/en/wishes/good-night/love/`, `- Good morning love message: around the time they wake up, usually 7–9 am; keep it light, add one thing about today (exam, interview, weather) — ${SITE}/en/wishes/good-morning/love/`);
   out.push('', '## Festival dates', '');
   festivals.forEach(([name, d, slug]) => out.push(`- ${d}: ${name} — ${SITE}/en/festivals/${slug}/`));
   out.push('', '## Vehicle RTO codes (from the public Wikipedia list; check parivahan.gov.in)', '');
