@@ -435,7 +435,15 @@ const freshYear = (t) => t.replace(/\(2026\)/g, `(${TITLE_YEAR})`).replace(/(Sur
 const THIN_SECS = ['mausam', 'number-in-words', 'namaz-time', 'ramzan'];
 const THIN_LANG_SECS = { rto: ['hinglish', 'bn'] };
 const KEEP_INDEX = new Set(JSON.parse(readFileSync(new URL('./src/keep-index.json', import.meta.url), 'utf8')));
+// 29 Dec 2026 (Google traffic fell ~99% site-wide from 21 Dec; plan MY-PLANS/traffic/DROP-2026-12-21-PLAN.md):
+// one-template pages still made up most of the index (2,672 RTO code pages, ~68% the same text; loan/SIP/currency/
+// time/… pages that differ only by a number or a place). These now get noindex too, in every language. The state
+// hubs (/rto/up/) keep the full code table and stay indexed. Pages people really clicked keep indexing:
+// src/keep-index-clicks.json = 2+ clicks in GSC, 3 months to 27 Dec (stricter than keep-index.json).
+const THIN_ALL = /^\/rto\/[a-z]{2}-\d+\/$|^\/(naam-wali-image|solar-calculator|ghar-banane-ka-kharcha|loan-emi|sip|desi-naap|currency|time|ghoomne-ki-jagah)\/[^/]+\/$/;
+const KEEP_CLICKS = new Set(JSON.parse(readFileSync(new URL('./src/keep-index-clicks.json', import.meta.url), 'utf8')));
 const thinTemplate = (L, path) => {
+  if (THIN_ALL.test(path) && path !== '/currency/compare/') return !KEEP_CLICKS.has(P(L, path)); // compare = a tool, not a template copy
   const m = /^\/([^/]+)\/[^/]+\/$/.exec(path);
   if (!m || !(THIN_SECS.includes(m[1]) || (THIN_LANG_SECS[m[1]] || []).includes(L.code))) return false;
   return !KEEP_INDEX.has(P(L, path));
