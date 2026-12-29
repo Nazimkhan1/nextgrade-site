@@ -126,6 +126,7 @@ const FX_ALL = await loadAllRates(); // all currencies vs USD for /currency/comp
 import { CAL_YEAR, MONTH_SLUGS as SLUG_M, NATIONAL, HOLIDAY_SLUGS, WDS, CT, hijriStarts } from './src/calendar.mjs';
 import { MONTH_MORE, MONTH_MORE_H } from './src/calendar-more.mjs';
 import { calGuide } from './src/calendar-guide.mjs';
+import { FF_DEEP, FF_DEEP_H } from './src/fullforms-deep.mjs'; // 29 Dec: in-detail text for the top full forms
 import { FF_FAQ } from './src/fullforms-faq.mjs'; // Search P4: own FAQ on top full-form pages // Search P5: Jan/Feb 2027 holiday guide
 import { KIDS_EXTRA, KIDS_EXTRA_H } from './src/kids-extra.mjs';
 import { ntCard } from './src/nt-card.mjs';
@@ -2113,7 +2114,7 @@ ${((ls) => (ls.length ? `<p class="chips no-print">${ls.map(([h, n]) => `<a clas
 <h1>${esc(U.termH1T(x.a))}</h1>
 <p class="lead">${esc(U.termLeadT(x.a, x.f))}</p>
 <div class="ff-def"><b>${esc(x.a)}</b> ${esc(U.stands)} <b>${esc(x.f)}</b>.<br>${hn ? `${esc(HU.l(x.a))}: <b lang="hi">${esc(hn)}</b><br>` : ''}${esc(note(x))}</div>
-${plusHtml}${FF_MORE[ffSlug(x)] ? `<h2>${esc(FF_MORE_H[L.code])}</h2>\n${FF_MORE[ffSlug(x)][L.code].map((t) => `<p>${esc(t)}</p>`).join('\n')}\n` : ''}<div class="ad no-print" aria-hidden="true"></div>
+${plusHtml}${FF_MORE[ffSlug(x)] ? `<h2>${esc(FF_MORE_H[L.code])}</h2>\n${FF_MORE[ffSlug(x)][L.code].map((t) => `<p>${esc(t)}</p>`).join('\n')}\n` : ''}${FF_DEEP[ffSlug(x)]?.[L.code] ? FF_DEEP[ffSlug(x)][L.code].map(([h, ps]) => `<h2>${esc(h)}</h2>\n${ps.map((t) => `<p>${esc(t)}</p>`).join('\n')}`).join('\n') + '\n' : ''}<div class="ad no-print" aria-hidden="true"></div>
 <h2>${esc(U.faqH)}</h2>
 ${faqBlock(faq)}
 ${related.length ? `<h2 class="no-print">${esc(U.relH)}</h2>\n<ul class="ff-list no-print">${related.map(ffRow).join('')}</ul>` : ''}
