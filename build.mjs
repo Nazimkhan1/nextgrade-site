@@ -441,7 +441,7 @@ const KEEP_INDEX = new Set(JSON.parse(readFileSync(new URL('./src/keep-index.jso
 // time/… pages that differ only by a number or a place). These now get noindex too, in every language. The state
 // hubs (/rto/up/) keep the full code table and stay indexed. Pages people really clicked keep indexing:
 // src/keep-index-clicks.json = 2+ clicks in GSC, 3 months to 27 Dec (stricter than keep-index.json).
-const THIN_ALL = /^\/rto\/[a-z]{2}-\d+\/$|^\/(naam-wali-image|solar-calculator|ghar-banane-ka-kharcha|loan-emi|sip|desi-naap|currency|time|ghoomne-ki-jagah)\/[^/]+\/$/;
+const THIN_ALL = /^\/rto\/[a-z]{2}-\d+\/$|^\/(naam-wali-image|solar-calculator|ghar-banane-ka-kharcha|loan-emi|sip|desi-naap|currency|time|ghoomne-ki-jagah)\/[^/]+\/$|^\/wishes\/(telugu|kannada|malayalam|punjabi|tamil|odia|gujarati|marathi)\/[^/]+\/$|^\/tools\/form-helper\/[^/]+\/$|^\/kids\/(barakhadi|matra|pahade)\/[^/]+\/$|^\/naam\/(girl|boy)\/[^/]+\/$/; // + 29 Dec: regional wish sets (~230 words), form-helper variants (98% same), per-letter kids/naam pages
 const KEEP_CLICKS = new Set(JSON.parse(readFileSync(new URL('./src/keep-index-clicks.json', import.meta.url), 'utf8')));
 const thinTemplate = (L, path) => {
   if (THIN_ALL.test(path) && path !== '/currency/compare/') { // compare = a tool, not a template copy
@@ -2413,7 +2413,7 @@ LANGS.forEach((L) => {
   const seen = new Set(), rows = [...extra, ...(SEARCH[L.code] || [])].filter(([, u]) => !seen.has(u) && seen.add(u));
   writeFileSync(join(OUT, 'assets', `search-${L.code}.json`), JSON.stringify(rows));
 });
-const allUrls = [...urls, ...gameUrls, ...CELEBRATE.map((c) => `/celebrate/${c.slug}/`), ...tools.flatMap((tl) => [`/tools/${tl.slug}/`, ...(tl.pages || []).map((pg) => `/tools/${tl.slug}/${pg}/`)])];
+const allUrls = [...urls, ...gameUrls, ...CELEBRATE.map((c) => `/celebrate/${c.slug}/`), ...tools.flatMap((tl) => [`/tools/${tl.slug}/`, ...(tl.pages || []).filter((pg) => { const f = `src/static/tools/${tl.slug}/${pg}/index.html`; return !(existsSync(f) && readFileSync(f, 'utf8').includes('content="noindex')); }).map((pg) => `/tools/${tl.slug}/${pg}/`)])];
 // Sitemap index (sitemap.xml) + one sitemap per section, so Search Console shows indexing per section (plan Q, 26 Nov)
 {
   const GROUPS = [['mausam', ['mausam']], ['travel', ['ghoomne-ki-jagah']], ['kids', ['kids']], ['stories', ['kahani']], ['study', ['board-exam', 'nibandh', 'speech', 'paheliyan', 'full-form', 'naam', 'naam-se-rashi', 'vilom-shabd', 'paryayvachi-shabd', 'muhavare', 'lokoktiyan', 'anekarthi-shabd', 'anek-shabdon-ke-liye-ek-shabd', 'application', 'manch-sanchalan', '26-january-quiz', '26-january-slogan']], ['festivals', ['festivals', 'wishes', 'wish-card', 'calendar', 'bangla-tarikh', 'celebrate', 'naam-wali-image', 'islamic-calendar', 'shaadi-card', 'aaj', 'purnima', 'amavasya', 'ekadashi', 'ramzan', 'namaz-time', 'kitne-din-baaki']], ['games', ['games', 'khel', 'apps']], ['guides', ['hanuman-chalisa', 'aarti', 'mantra', 'dua', 'rashtragan', 'tiranga-niyam', 'navratri', 'sarkari-guide', 'creator-guide', 'pranayam', 'surya-namaskar', 'nuskhe']], ['rto', ['rto']], ['world', ['time', 'currency', 'sunrise-sunset']], ['tools', ['tools', 'calculator', 'income-tax', 'loan-emi', 'sip', 'number-in-words', 'desi-naap', 'ghar-banane-ka-kharcha', 'solar-calculator', 'inverter-calculator']]];
