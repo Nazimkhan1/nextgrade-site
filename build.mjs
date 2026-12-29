@@ -444,7 +444,11 @@ const KEEP_INDEX = new Set(JSON.parse(readFileSync(new URL('./src/keep-index.jso
 const THIN_ALL = /^\/rto\/[a-z]{2}-\d+\/$|^\/(naam-wali-image|solar-calculator|ghar-banane-ka-kharcha|loan-emi|sip|desi-naap|currency|time|ghoomne-ki-jagah)\/[^/]+\/$/;
 const KEEP_CLICKS = new Set(JSON.parse(readFileSync(new URL('./src/keep-index-clicks.json', import.meta.url), 'utf8')));
 const thinTemplate = (L, path) => {
-  if (THIN_ALL.test(path) && path !== '/currency/compare/') return !KEEP_CLICKS.has(P(L, path)); // compare = a tool, not a template copy
+  if (THIN_ALL.test(path) && path !== '/currency/compare/') { // compare = a tool, not a template copy
+    const rc = /^\/rto\/([a-z]{2}-\d+)\/$/.exec(path);
+    if (rc && RTO_OFFICE[rc[1].toUpperCase()] && (L.code === 'hi' || L.code === 'en')) return false; // checked office details (src/rto-office-info.mjs): own facts, keep
+    return !KEEP_CLICKS.has(P(L, path));
+  }
   const m = /^\/([^/]+)\/[^/]+\/$/.exec(path);
   if (!m || !(THIN_SECS.includes(m[1]) || (THIN_LANG_SECS[m[1]] || []).includes(L.code))) return false;
   return !KEEP_INDEX.has(P(L, path));
