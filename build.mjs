@@ -45,6 +45,7 @@ const FF_HI_UI = {
 import { whyFaq } from './src/festival-why.mjs';
 import { festSeo, FEST_SEO } from './src/festival-seo.mjs';
 import { rules as allRules, KHEL_UI } from './src/khel.mjs';
+import { cricketPage, CRICKET_LANGS } from './src/cricket-rules.mjs'; // 29 Dec 2026: cricket rules guide
 import { buildFestStrip } from './src/fest-strip.mjs'; // festival wish strip under the header (user 18 Dec 2026)
 import { LIST_YEAR, DATES, noteText, nextFestivalDate, festivalsInYear, datesRunningOut, fmt, weekday, DATE_TEXT, DATE_FIXED } from './src/festival-dates.mjs';
 import { buildWeather, WT } from './src/weather.mjs';
@@ -1828,6 +1829,14 @@ ${others.length ? `<h2 class="no-print">${esc(U.more)}</h2>\n<div class="grid no
   }
 
   // Rules of desi games (/khel/<slug>/), live together with the game; HowTo JSON-LD for the steps
+  // Cricket rules guide (29 Dec 2026): hi + en only for now
+  if (CRICKET_LANGS.includes(L.code)) {
+    const c = cricketPage(L.code, { esc, P, L });
+    const CL = LANGS.filter((l) => CRICKET_LANGS.includes(l.code));
+    write(L, c.path, page(L, { path: c.path, title: c.title, description: c.description, langs: CL,
+      jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [KHEL_UI[L.code].hub, '/khel/'], [c.h1, c.path]]), articleLd(L, c.h1, c.path), faqLd(c.faq)],
+      body: c.body }));
+  }
   if (KHEL.length) {
     const U = KHEL_UI[L.code];
     const name = (r) => r[L.code].h1.replace(/^\S+\s/, '');
@@ -1840,7 +1849,7 @@ ${others.length ? `<h2 class="no-print">${esc(U.more)}</h2>\n<div class="grid no
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/games/')}">${esc(T.nav.games)}</a> › ${esc(U.hub)}</p>
 <h1>📜 ${esc(U.hub)}</h1>
 <p class="lead">${esc(U.hubLead)}</p>
-<div class="grid">${KHEL.map(card).join('')}</div>
+<div class="grid">${CRICKET_LANGS.includes(L.code) ? `<a class="card" href="${P(L, '/khel/cricket-rules/')}"><span class="emoji" aria-hidden="true">🏏</span><h3>${esc(cricketPage(L.code, { esc, P, L }).h1)}</h3><p>${esc({ hi: 'वाइड, नो बॉल, फ़्री हिट, LBW, DRS और IPL के नियम', en: 'Wide, no ball, free hit, LBW, DRS and IPL rules' }[L.code])}</p></a>` : ''}${KHEL.map(card).join('')}</div>
 </div>`,
     }));
     KHEL.forEach((r) => {
