@@ -590,6 +590,11 @@ const wishCard = (L) => (w) => {
 </a>`;
 };
 
+// 29 Dec 2026 (drop from 21 Dec): detail pages used to list ALL their siblings with a lead line each, so every essay
+// page carried ~3,000 words that were the same on 250 pages (and wish/calculator pages ~600). Now each page links to the
+// next 8 only (a different set per page); the hub still lists every one in full.
+const nextOf = (arr, item, n = 8) => { const i = arr.indexOf(item); return Array.from({ length: Math.min(n, arr.length - 1) }, (_, k) => arr[(i + 1 + k) % arr.length]); };
+
 const appCard = (L) => (a) => {
   const x = lapp(a, L);
   return `<a class="card" href="${a.url.startsWith('/') ? P(L, a.url) : a.url}">
@@ -1123,7 +1128,7 @@ ${faqBlock(faq)}
     const path = `/wishes/${w.slug}/`;
     const x = lw(w, L);
     const W = T.wish;
-    const more = wishes.filter((o) => o.slug !== w.slug);
+    const more = nextOf(wishes, w);
     // custom keyword title (Search Console queries); its part before ' — ' is also the H1
     const wishTitle = w.slug === 'birthday' ? BDAY_TITLE[L.code] : WISH_TITLES[w.slug] ? WISH_TITLES[w.slug][L.code] : null;
     write(
@@ -1796,7 +1801,7 @@ ${faqBlock(gfaq)}
     ESSAYS.forEach((e) => {
       const x = e[L.code], path = `/nibandh/${e.slug}/`, faq = x.faq.map(([q, a]) => ({ q, a }));
       const block = (id, h, inner) => `<section class="sp-block" id="${id}"><h2>${esc(h)}</h2>${inner}<p class="sp-tools no-print"><button class="btn btn-ghost sp-listen" type="button" data-target="${id}">${esc(SU.listen)}</button></p></section>`;
-      const others = ESSAYS.filter((o) => o.slug !== e.slug);
+      const others = nextOf(ESSAYS, e);
       write(L, path, page(L, {
         path, title: x.title, description: x.desc,
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [U.hub, '/nibandh/'], [name(e), path]]), articleLd(L, name(e), path), faqLd(faq)],
@@ -1815,7 +1820,7 @@ ${x.long.map((s) => `<h3>${esc(s.h)}</h3>\n${paragraphs(s.p)}`).join('\n')}
 <h2>${esc(U.faqH)}</h2>
 ${faqBlock(faq)}
 ${e.links ? `<p class="chips no-print">${e.links.map(([h, n]) => `<a class="tag" href="${L.code === 'hinglish' && ['/navratri/', '/tiranga-niyam/', '/rashtragan/jana-gana-mana/'].includes(h) ? h : P(L, h)}">${esc(n[L.code])}</a>`).join(' ')}</p>` : ''}
-${others.length ? `<h2 class="no-print">${esc(U.more)}</h2>\n<div class="grid no-print">${others.map(card).join('')}</div>` : ''}
+${others.length ? `<h2 class="no-print">${esc(U.more)}</h2>\n<div class="grid no-print">${others.map((o) => `<a class="card" href="${P(L, `/nibandh/${o.slug}/`)}"><span class="emoji" aria-hidden="true">${o.emoji}</span><h3>${esc(name(o))}</h3></a>`).join('')}</div>` : ''}
 </article>`,
       }));
     });
@@ -1841,7 +1846,7 @@ ${others.length ? `<h2 class="no-print">${esc(U.more)}</h2>\n<div class="grid no
       const x = r[L.code], path = `/khel/${r.slug}/`, faq = x.faq.map(([q, a]) => ({ q, a }));
       const play = `<p><a class="btn btn-primary" href="/games/${r.slug}/?lang=${L.game}">${esc(U.play)}</a></p>`;
       const howTo = { '@context': 'https://schema.org', '@type': 'HowTo', name: name(r), description: x.desc, inLanguage: L.html, supply: x.need.map((n) => ({ '@type': 'HowToSupply', name: n })), step: x.steps.map((t, k) => ({ '@type': 'HowToStep', position: k + 1, text: t })) };
-      const others = KHEL.filter((o) => o.slug !== r.slug);
+      const others = nextOf(KHEL, r);
       write(L, path, page(L, {
         path, title: x.title, description: x.desc,
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [T.nav.games, '/games/'], [U.hub, '/khel/'], [name(r), path]]), howTo, faqLd(faq)],
@@ -1917,7 +1922,7 @@ ${hubLinks(L, 'money', ['hi', 'en'])}
     }));
     CALCS.forEach((c) => {
       const x = c[L.code], path = `/calculator/${c.slug}/`, faq = x.faq.map(([q, a]) => ({ q, a }));
-      const others = CALCS.filter((o) => o.slug !== c.slug);
+      const others = nextOf(CALCS, c);
       write(L, path, page(L, {
         path, title: x.title, description: x.desc,
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [U.hub, '/calculator/'], [name(c), path]]), { '@context': 'https://schema.org', '@type': 'WebApplication', name: name(c), url: `${SITE}${P(L, path)}`, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: L.html, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, publisher: { '@type': 'Organization', name: NAME, url: `${SITE}/` } }, faqLd(faq)],
