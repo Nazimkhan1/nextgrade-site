@@ -1829,7 +1829,7 @@ ${others.length ? `<h2 class="no-print">${esc(U.more)}</h2>\n<div class="grid no
   }
 
   // Rules of desi games (/khel/<slug>/), live together with the game; HowTo JSON-LD for the steps
-  // Cricket rules guide (29 Dec 2026): hi + en only for now
+  // Cricket rules guide (29 Dec 2026): hi + en; hinglish added 30 Dec
   if (CRICKET_LANGS.includes(L.code)) {
     const c = cricketPage(L.code, { esc, P, L });
     const CL = LANGS.filter((l) => CRICKET_LANGS.includes(l.code));
@@ -1849,7 +1849,7 @@ ${others.length ? `<h2 class="no-print">${esc(U.more)}</h2>\n<div class="grid no
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/games/')}">${esc(T.nav.games)}</a> › ${esc(U.hub)}</p>
 <h1>📜 ${esc(U.hub)}</h1>
 <p class="lead">${esc(U.hubLead)}</p>
-<div class="grid">${CRICKET_LANGS.includes(L.code) ? `<a class="card" href="${P(L, '/khel/cricket-rules/')}"><span class="emoji" aria-hidden="true">🏏</span><h3>${esc(cricketPage(L.code, { esc, P, L }).h1)}</h3><p>${esc({ hi: 'वाइड, नो बॉल, फ़्री हिट, LBW, DRS और IPL के नियम', en: 'Wide, no ball, free hit, LBW, DRS and IPL rules' }[L.code])}</p></a>` : ''}${KHEL.map(card).join('')}</div>
+<div class="grid">${CRICKET_LANGS.includes(L.code) ? `<a class="card" href="${P(L, '/khel/cricket-rules/')}"><span class="emoji" aria-hidden="true">🏏</span><h3>${esc(cricketPage(L.code, { esc, P, L }).h1)}</h3><p>${esc({ hi: 'वाइड, नो बॉल, फ़्री हिट, LBW, DRS और IPL के नियम', en: 'Wide, no ball, free hit, LBW, DRS and IPL rules', hinglish: 'Wide, no ball, free hit, LBW, DRS aur IPL ke rules' }[L.code])}</p></a>` : ''}${KHEL.map(card).join('')}</div>
 </div>`,
     }));
     KHEL.forEach((r) => {

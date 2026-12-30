@@ -199,9 +199,96 @@ const T = {
     src: 'MCC Laws of Cricket, 2017 कोड चौथा संस्करण (lords.org); ICC पुरुष टेस्ट, ODI और T20I प्लेइंग कंडीशंस, अक्टूबर 2026 (icc-cricket.com)। IPL की बातें 2026 की प्लेइंग कंडीशंस पर आई ख़बरों से हैं; हर सीज़न के नियम BCCI उससे पहले घोषित करता है।',
     more: 'खेलों के और नियम',
   },
+  // Hinglish written fresh on 30 Dec 2026 (same facts as hi/en, own sentences, roman Hindi).
+  hinglish: {
+    path: '/khel/cricket-rules/',
+    title: 'Cricket Ke Rules Aasan Bhasha Mein — Wide, No Ball, Free Hit, LBW, DRS (2026, IPL) | NextGrade',
+    desc: 'Cricket ke saare rules simple Hinglish mein: 11 players, over, wide, no ball, free hit, extras, out hone ke 9 tareeke, LBW, DRS, powerplay, super over, DLS aur IPL ke rules — October 2026 ke badlaav ke saath.',
+    h1: '🏏 Cricket ke rules aasan bhasha mein',
+    lead: 'Naye fans aur school ke bachchon ke liye har zaroori rule, seedhi baat mein: wide aur no ball kya hoti hai, batter kab out hota hai, LBW aur DRS kaise chalte hain, aur IPL mein kya alag hai. 29 December 2026 ko official rulebooks se mila kar likha gaya.',
+    crumbs: ['Home', 'Khel ke rules'],
+    svg: { alt: 'Upar se dikhti cricket pitch, crease aur stumps ke saath', len: 'Pitch: 22 gaz (20.12 m)', bowl: 'Bowling crease', pop: 'Popping crease (4 ft aage)', ret: 'Return crease', stumps: 'Stumps' },
+    quickH: 'Jhatpat jawab',
+    quick: [
+      ['Players', 'Har team mein 11; ek time par 11 se zyada field nahi kar sakte.'],
+      ['Over mein balls', '6 sahi balls. Wide aur no ball dobara daali jaati hai.'],
+      ['Wide', 'Batting team ko 1 run aur ek ball extra.'],
+      ['No ball', '1 run, ek ball extra, aur ODI/T20I mein agli ball free hit.'],
+      ['Out ke tareeke', 'Laws mein 9, upar se "retired out".'],
+      ['Pitch ki lambai', 'Dono stumps ke beech 22 gaz (20.12 meter).'],
+    ],
+    secs: [
+      ['Teen rulebook: Laws, ICC aur IPL', [
+        'Cricket ki asli rulebook ek hi hai — Laws of Cricket, jo London ka MCC banata hai. Abhi 2017 Code ka 4th edition chal raha hai, jo 73 badlaav ke saath 1 October 2026 se laagu hai. Iske upar ICC Test, ODI aur T20 international ke liye apni playing conditions banata hai, aur IPL jaisi league apni. Jahan dono alag hon, wahan us match ki playing conditions chalti hain. Isiliye "naye batter ko kitna time milta hai?" ka jawab Laws mein 3 minute, ODI mein 2 minute aur T20I mein 90 second hai.',
+      ]],
+      ['Team aur ground', [
+        'Har team mein 11 khiladi hote hain, unmein se ek captain. Agar koi player chot ya bimaari se bahar ho, to substitute uski jagah fielding kar sakta hai — lekin batting, bowling ya captaincy nahi. International cricket mein concussion (sir ki chot) hone par match se pehle bataya gaya waisa hi player laaya ja sakta hai, aur chot wale player ko kam se kam 7 din aaram karna padta hai.',
+        'Beech ki patti pitch kehlaati hai: 22 gaz lambi aur 10 foot chaudi. Dono end par teen stumps aur unke upar do bails — inko milakar wicket kehte hain, jo 9 inch chauda aur 28 inch ooncha hota hai. Stumps se guzarne wali line bowling crease hai. Usse 4 foot aage popping crease hoti hai: batter tabhi safe hai jab bat ya body uske peeche zameen par ho, aur bowler ke aage wale pair ka kuch hissa uske peeche girna chahiye. Side ki do return crease batati hain ki bowler kitna bahar tak ja sakta hai.',
+      ]],
+      ['Over aur format', [
+        'Ek over mein ek end se 6 sahi balls hoti hain; agla over doosre end se koi doosra bowler daalta hai. Test mein har team ki do innings, paanch din tak, aur roz kam se kam 90 over. ODI mein har team 50 over khelti hai aur ek bowler zyada se zyada 10 over daal sakta hai. T20 mein 20 over, aur ek bowler ke maximum 4 over. Ab teeno format mein overs ke beech 60 second ki stop clock chalti hai: ek innings mein do warning, uske baad har deri par 5 run ki penalty.',
+      ]],
+      ['Wide ball', [
+        'Ball wide tab hoti hai jab normal jagah khada batter use normal shot se chhoo hi na sake. 1 October 2026 se Laws mein woh ball bhi wide hai jo tappa khaakar seedhe khade batter ke sir ke upar se nikal jaaye; pehle isko no ball diya jaata tha. Agar batter khud hil kar ball se door ho jaaye, ya ball bat ya body ko chhoo le, to wide nahi milti.',
+        'Wide par batting team ko 1 run milta hai aur woh ball 6 mein nahi gini jaati. Batters jo run bhaagein ya boundary chali jaaye, woh bhi wide mein judta hai — matlab boundary tak gayi wide = 5 wides. Wide par batter sirf stumping, run out, hit wicket ya obstructing the field se out ho sakta hai. ODI aur T20I mein umpires wide bahut strict dete hain, isliye white-ball cricket mein leg side se jaati balls aksar wide hoti hain.',
+      ]],
+      ['No ball aur free hit', [
+        'Sabse common no ball front foot wali hai: bowler ke aage wale pair ka kuch hissa popping crease ke peeche girna zaroori hai. Baaki no ball: peeche wala pair return crease chhoo le, kamar se upar full toss (beamer), ball do baar se zyada tappa khaaye ya zameen par lurhak kar jaaye, bowling ki jagah throw karna, leg side par square ke peeche do se zyada fielder, keeper ka time se pehle stumps ke aage aa jaana, ya over mein allowed se zyada bouncer (T20I mein 1, ODI aur Test mein 2).',
+        'No ball par 1 run, us ball par bane run alag, aur ball dobara. No ball par batter sirf run out, ball do baar maarne ya obstructing the field se out hota hai. ODI aur T20I mein kisi bhi no ball ke baad agli ball free hit hoti hai: us par batter bowled, catch, LBW ya stumped nahi ho sakta — sirf run out, do baar maarna ya obstruction. Agar free hit wali ball khud wide ya no ball ho jaaye, to free hit agli ball par bhi chalta rehta hai. Test cricket mein free hit hota hi nahi.',
+      ]],
+      ['Extras: bye, leg bye aur penalty run', [
+        'Jo run bat se nahi bante, woh extras hain. Bye: ball bat aur body dono ko chhoye bina nikal jaaye aur batters run le lein. Leg bye: ball batter ki body se lage aur run liya jaaye — par sirf tab jab batter ne shot khelne ya bachne ki koshish ki ho; warna woh run nahi ginte. Wide aur no ball bhi extras mein aate hain.',
+        'Penalty run hamesha 5 ke hote hain. Batting team ko 5 milte hain agar ball zameen par rakhe fielding team ke helmet se lage, fielder topi ya body ke alawa kisi cheez se ball roke, ball tampering ya fake fielding ho, aur ICC matches mein fielder ball par thook (saliva) lagaaye. Fielding team ko 5 milte hain agar batters jaan-boojh kar short run bhaagein.',
+      ]],
+      ['Out hone ke 9 tareeke', [
+        'Bowled: ball stumps se lag kar bail gira de. Catch: bat se nikli ball zameen chhoone se pehle fielder pakad le. LBW: ball stumps par jaati, par pehle batter ki body se lagi (neeche dekho). Run out: run ke time batter crease se bahar ho aur wicket gira diya jaaye — ab ismein woh out bhi aata hai jise pehle "Mankading" kehte the, yaani bowler jaldi nikle non-striker ko run out kare. Stumped: batter bina run ki koshish ke crease se bahar ho aur keeper wicket gira de. Hit wicket: shot khelte ya bhaagna shuru karte waqt batter khud stumps gira de. Hit the ball twice: jaan-boojh kar ball dobara maarna, stumps bachane ko chhod kar. Obstructing the field: jaan-boojh kar fielder ka raasta rokna — 2017 se ismein haath se ball chhoona bhi shaamil hai, aur 2026 se ball par bat phenkna bhi. Timed out: agla batter time par ready na ho.',
+        'Retired out ek aur tareeka hai jisse innings khatam hoti hai: chot ya bimaari ke alawa kisi aur wajah se bahar jaakar wapas na aane wala batter out maana jaata hai. Catch ke baad ab hamesha naya batter strike leta hai, chahe ball hawa mein rehte dono batters ne cross kar liya ho (bas woh over ki aakhri ball na ho).',
+      ]],
+      ['LBW: paanch check', [
+        'Batter LBW tabhi out hai jab ye saari baatein sach hon: (1) ball no ball na ho; (2) ball ka tappa leg stump ke bahar na pada ho; (3) ball bat se pehle body ya pad par lagi ho; (4) lagne ki jagah stumps ki seedh mein ho — ya agar batter ne shot khela hi nahi, to off stump ke bahar bhi chalega; (5) ball aage jaakar stumps par lagti. Height se farak nahi padta. Bat aur pad ek saath lagein, to bat pehle maana jaata hai.',
+      ]],
+      ['DRS: review system', [
+        'International cricket mein team out ya not-out decision TV umpire se check karwa sakti hai. Review sirf out diya gaya batter ya fielding captain le sakta hai, 15 second ke andar "T" ka ishaara karke. Ek innings mein galat review kitne: Test mein 3, ODI aur T20I mein 2, super over mein 1. Jo review "umpire\'s call" par khatam ho, woh waste nahi hota. ICC rules mein players wide, no ball aur runs ka review nahi le sakte, aur timed out ka bhi nahi.',
+      ]],
+      ['Powerplay aur fielding ki limit', [
+        'T20 mein pehle 6 over (powerplay) mein 30 gaz ke circle ke bahar sirf 2 fielder reh sakte hain, uske baad 5. ODI mein over 1–10 mein 2, over 11–40 mein 4 aur over 41–50 mein 5. Har format mein leg side par square ke peeche 2 se zyada fielder allowed nahi. Jo team aakhri over time par shuru na kar paaye, use bache overs mein ek fielder aur circle ke andar laana padta hai.',
+      ]],
+      ['Super over aur DLS', [
+        'ODI ya T20I tie ho jaaye, to har team do wicket ke saath ek over aur khelti hai. Super over bhi tie ho, to ek aur — jab tak winner na mile; boundary ginne wala rule 2019 ke baad hata diya gaya. Ek super over mein out hua batter agle mein bat nahi kar sakta, aur pichhla bowler agla super over nahi daal sakta.',
+        'Baarish se limited-overs match chhota ho jaaye, to Duckworth–Lewis–Stern (DLS) method naya target set karta hai. Yeh team ke "resources" — bache over aur haath mein wicket — dono ko saath ginta hai, isliye zyada wicket haath mein rehte hue over katna zyada farak daalta hai. Result ke liye har team ko ODI mein kam se kam 20 aur T20I mein 5 over khelne hote hain.',
+      ]],
+      ['IPL ke apne rules (khabron ke mutabik)', [
+        'IPL T20 rules par hi chalta hai, kuch badlaav ke saath, jo BCCI har season se pehle jaari karta hai. 2026 ke liye khabron ke mutabik: har team zyada se zyada 4 overseas players khila sakti hai; Impact Player rule mein team 5 substitute batati hai aur match ke beech ek ko kisi player ki jagah la sakti hai; ICC matches se alag, players wide aur height wali no ball par DRS le sakte hain; naye batter ke paas 90 second hote hain; aur doosri innings ke 10th over ke baad bowling captain os (dew) ki wajah se ek baar ball badalwa sakta hai — nayi nahi, utni hi purani ball. BCCI ne Impact Player rule 2027 tak badhaya tha, par 2026 ke end mein iske review ki khabrein aayin — IPL 2027 se pehle announce hue rules zaroor dekhein.',
+      ]],
+      ['1 October 2026 se Laws mein kya badla', [
+        'Sir ke upar se jaane wala bouncer ab Laws mein wide hai. Ball maarne ya out hone se bachne ke liye jaan-boojh kar bat phenkna ya giraana obstructing the field hai. Boundary ke bahar se uchhal kar catch karne wala fielder hawa mein ball ko sirf ek baar chhoo sakta hai aur use rope ke andar utarna hoga ("bunny hop" catch khatam). Jaan-boojh kar short run hone par fielding captain decide karta hai ki agli ball kaun khelega. Kai din ke match mein din ka aakhri over wicket girne par bhi poora hoga. Balls ke naam ab men\'s, women\'s aur junior ki jagah Size 1, 2 aur 3 hain.',
+      ]],
+    ],
+    quizH: 'Out ya not out? Khud ko test karo',
+    quiz: [
+      ['Ball ka tappa leg stump ke bahar pada, pad par stumps ki seedh mein lagi aur stumps par jaati. Out?', 'Not out. Leg stump ke bahar tappa khaane wali ball par kabhi LBW nahi hota.'],
+      ['Free hit par batter ball miss kar gaya aur bowled ho gaya. Out?', 'Not out. Free hit par sirf run out, do baar maarna ya obstruction se out hote hain.'],
+      ['Ooncha catch hawa mein tha, batters ne cross kar liya, aur catch pakda gaya. Agli ball kaun khelega?', 'Naya batter, striker wale end par — agar woh over ki aakhri ball na ho. Catch ke baad cross karna ab matter nahi karta.'],
+      ['Bowler ka haath upar pahunchne se pehle hi non-striker crease se nikal gaya aur bowler ne use run out kar diya. Out?', 'Out, run out. 2022 se yeh Law 38 ke under normal run out hai.'],
+      ['Wide ball par batter crease se bahar nikla aur keeper ne bails gira di. Out?', 'Out, stumped. Wide par stumping ho sakti hai (par agar woh wide free hit par ho, to nahi).'],
+      ['Shot keeper ke peeche ghaas par rakhe fielding team ke helmet se laga. Kya hoga?', 'Batting team ko 5 penalty run, saath mein batters ke poore kiye run.'],
+    ],
+    faqH: 'Aksar poochhe jaane wale sawaal',
+    faq: [
+      ['Cricket team mein kitne players hote hain?', 'Har team mein 11 players, jinmein ek captain. Ek time par ek team ke 11 se zyada players field par nahi ho sakte.'],
+      ['Wide par kitne run milte hain?', 'Ek penalty run aur batters ke bhaage run; ball dobara daali jaati hai. Boundary tak gayi wide 5 wides gini jaati hai.'],
+      ['Kya no ball par out ho sakte hain?', 'Sirf run out, ball do baar maarna ya obstructing the field. No ball par bowled, catch, LBW ya stumped nahi.'],
+      ['Cricket mein out hone ke kitne tareeke hain?', 'Laws mein 9 (bowled, catch, LBW, run out, stumped, hit wicket, hit the ball twice, obstructing the field, timed out), aur retired out. "Handled the ball" ab obstructing the field ka hissa hai.'],
+      ['Ek team ko kitne DRS review milte hain?', 'Ek innings mein galat review: Test mein 3, ODI aur T20I mein 2, super over mein 1. Umpire\'s call wale review bache rehte hain.'],
+      ['Kya Mankading legal hai?', 'Haan. Bowler ka haath upar pahunchne se pehle crease chhodne wale non-striker ko run out karna Law 38 ke under normal run out hai.'],
+    ],
+    srcH: 'Sources (29 December 2026 ko check kiye)',
+    src: 'MCC Laws of Cricket, 2017 Code 4th edition (lords.org); ICC men\'s Test, ODI aur T20I playing conditions, October 2026 (icc-cricket.com). IPL wali baatein 2026 playing conditions par aayi khabron se hain; har season ke rules BCCI usse pehle announce karta hai.',
+    more: 'Aur khelon ke rules',
+  },
 };
 
-export const CRICKET_LANGS = ['hi', 'en'];
+export const CRICKET_LANGS = ['hi', 'en', 'hinglish'];
 
 export function cricketPage(code, { esc, P, L }) {
   const t = T[code]; if (!t) return null;
