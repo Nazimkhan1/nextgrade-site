@@ -1,5 +1,6 @@
 import { hubExtraHtml } from './hub-extra.mjs';
 import { nwMore } from './numwords-more.mjs';
+import { numwordsGuideHtml, numwordsGuideFaq } from './numwords-guide.mjs';
 /**
  * Number in words (26 Nov 2026, high-traffic plan): Indian (lakh/crore) and international English, Hindi and Bengali,
  * cheque wording. The converter source is shared: evaluated here for the static pages and written to
@@ -107,7 +108,7 @@ export function buildNumberWords(L, { page, write, P, esc, T, breadcrumbLd }) {
   const link = (n) => `<a class="tag" href="${P(L, `${hub}${n}/`)}">${code === 'bn' ? NW.bnDigits(NW.indianFmt(n)) : NW.indianFmt(n)}</a>`;
   write(L, hub, page(L, {
     path: hub, title: X.hubTitle, description: X.hubDesc,
-    jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.nav, hub]]), { '@context': 'https://schema.org', '@type': 'WebApplication', name: X.hubH1.replace(/^\S+\s/, ''), url: `https://nextgrade.in${P(L, hub)}`, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' } }],
+    jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.nav, hub]]), ...(numwordsGuideFaq(code).length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: numwordsGuideFaq(code).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []), { '@context': 'https://schema.org', '@type': 'WebApplication', name: X.hubH1.replace(/^\S+\s/, ''), url: `https://nextgrade.in${P(L, hub)}`, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' } }],
     body: `${css}<div class="wrap narrow article">
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › ${esc(X.nav)}</p>
 <h1>${esc(X.hubH1)}</h1><p class="lead">${esc(X.hubLead)}</p>
@@ -116,6 +117,7 @@ ${conv}
 <h2>${esc(X.bigH)}</h2><p class="nw-list">${NUMBERS.filter((n) => n > 100).map(link).join(' ')}</p>
 <h2>${esc(X.smallH)}</h2><p class="nw-list">${NUMBERS.filter((n) => n <= 100).map(link).join(' ')}</p>
 ${hubExtraHtml('number-in-words', code, esc)}
+${numwordsGuideHtml(code, esc)}
 </div>`,
     scripts: ['/assets/numwords.js', '/assets/numwords-ui.js'],
   }));

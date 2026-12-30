@@ -14,7 +14,12 @@ const PARIVAHAN_EN = [`https://parivahan.gov.in/`, `Parivahan Sewa (parivahan.go
 const CHALLAN_HI = [`https://echallan.parivahan.gov.in/`, `ई-चालान देखें और भरें`];
 const CHALLAN_EN = [`https://echallan.parivahan.gov.in/`, `Check and pay e-challans`];
 
-export const STATE_GUIDE = {
+import { GUIDES_NORTH } from './rto-guides-north.mjs';
+import { GUIDES_EAST } from './rto-guides-east.mjs';
+import { GUIDES_NE } from './rto-guides-ne.mjs';
+import { GUIDES_SOUTH } from './rto-guides-south.mjs';
+
+const STATE_GUIDE_15DEC = {
   UP: {
     checked: '2026-12-15',
     hi: {
@@ -761,3 +766,6 @@ export const STATE_GUIDE = {
     },
   },
 };
+
+// 29 Dec 2026: the other 22 states/UTs (checked on their official sites on 29 Dec; see each file's header).
+export const STATE_GUIDE = { ...GUIDES_NORTH, ...GUIDES_EAST, ...GUIDES_NE, ...GUIDES_SOUTH, ...STATE_GUIDE_15DEC };

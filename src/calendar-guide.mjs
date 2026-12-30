@@ -16,6 +16,8 @@ const HEAD = {
   hi: { h: (m) => `${m} 2027 की छुट्टियाँ एक नज़र में`, cols: ['तारीख़', 'मौक़ा', 'छुट्टी का प्रकार', 'नोट'], l: 'केंद्र सरकार की सूची (DoPT, जुलाई 2026) में तीन तरह के दिन हैं: राजपत्रित छुट्टी, जब हर केंद्रीय दफ़्तर बंद रहता है; प्रतिबंधित छुट्टी, जिनमें से कर्मचारी साल में कोई दो चुन सकते हैं; और वे दिन जो सिर्फ़ उन्हीं राज्यों में छुट्टी हैं जहाँ राज्य सरकार घोषित करे। स्कूल और प्राइवेट दफ़्तर अपने राज्य या कंपनी की सूची मानते हैं।' },
 };
 
+import { CAL_GUIDE2 } from './calendar-guide2.mjs'; // 29 Dec 2026: March–December
+
 export const CAL_GUIDE = {
   0: {
     rows: [
@@ -122,6 +124,8 @@ export const CAL_GUIDE = {
     },
   },
 };
+
+Object.assign(CAL_GUIDE, CAL_GUIDE2);
 
 // returns { html, faq } for month index m and language code, or null
 export function calGuide(m, code, { esc, fmt, weekday, monthName }) {

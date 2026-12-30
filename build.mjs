@@ -45,6 +45,8 @@ const FF_HI_UI = {
 import { whyFaq } from './src/festival-why.mjs';
 import { festSeo, FEST_SEO } from './src/festival-seo.mjs';
 import { rules as allRules, KHEL_UI } from './src/khel.mjs';
+import { cricketPage, CRICKET_LANGS } from './src/cricket-rules.mjs'; // 29 Dec 2026: cricket rules guide
+import { kabaddiPage, KABADDI_LANGS } from './src/kabaddi-rules.mjs'; // 30 Dec 2026: kabaddi rules guide
 import { buildFestStrip } from './src/fest-strip.mjs'; // festival wish strip under the header (user 18 Dec 2026)
 import { LIST_YEAR, DATES, noteText, nextFestivalDate, festivalsInYear, datesRunningOut, fmt, weekday, DATE_TEXT, DATE_FIXED } from './src/festival-dates.mjs';
 import { buildWeather, WT } from './src/weather.mjs';
@@ -128,6 +130,7 @@ const FX_ALL = await loadAllRates(); // all currencies vs USD for /currency/comp
 import { CAL_YEAR, MONTH_SLUGS as SLUG_M, NATIONAL, HOLIDAY_SLUGS, WDS, CT, hijriStarts } from './src/calendar.mjs';
 import { MONTH_MORE, MONTH_MORE_H } from './src/calendar-more.mjs';
 import { calGuide } from './src/calendar-guide.mjs';
+import { FF_DEEP, FF_DEEP_H } from './src/fullforms-deep.mjs'; // 29 Dec: in-detail text for the top full forms
 import { FF_FAQ } from './src/fullforms-faq.mjs'; // Search P4: own FAQ on top full-form pages // Search P5: Jan/Feb 2027 holiday guide
 import { KIDS_EXTRA, KIDS_EXTRA_H } from './src/kids-extra.mjs';
 import { ntCard } from './src/nt-card.mjs';
@@ -438,7 +441,19 @@ const freshYear = (t) => t.replace(/\(2026\)/g, `(${TITLE_YEAR})`).replace(/(Sur
 const THIN_SECS = ['mausam', 'number-in-words', 'namaz-time', 'ramzan'];
 const THIN_LANG_SECS = { rto: ['hinglish', 'bn'] };
 const KEEP_INDEX = new Set(JSON.parse(readFileSync(new URL('./src/keep-index.json', import.meta.url), 'utf8')));
+// 29 Dec 2026 (Google traffic fell ~99% site-wide from 21 Dec; plan MY-PLANS/traffic/DROP-2026-12-21-PLAN.md):
+// one-template pages still made up most of the index (2,672 RTO code pages, ~68% the same text; loan/SIP/currency/
+// time/… pages that differ only by a number or a place). These now get noindex too, in every language. The state
+// hubs (/rto/up/) keep the full code table and stay indexed. Pages people really clicked keep indexing:
+// src/keep-index-clicks.json = 2+ clicks in GSC, 3 months to 27 Dec (stricter than keep-index.json).
+const THIN_ALL = /^\/rto\/[a-z]{2}-\d+\/$|^\/(naam-wali-image|solar-calculator|ghar-banane-ka-kharcha|loan-emi|sip|desi-naap|currency|time|ghoomne-ki-jagah)\/[^/]+\/$|^\/wishes\/(telugu|kannada|malayalam|punjabi|tamil|odia|gujarati|marathi)\/[^/]+\/$|^\/tools\/form-helper\/[^/]+\/$|^\/kids\/(barakhadi|matra|pahade)\/[^/]+\/$|^\/naam\/(girl|boy)\/[^/]+\/$/; // + 29 Dec: regional wish sets (~230 words), form-helper variants (98% same), per-letter kids/naam pages
+const KEEP_CLICKS = new Set(JSON.parse(readFileSync(new URL('./src/keep-index-clicks.json', import.meta.url), 'utf8')));
 const thinTemplate = (L, path) => {
+  if (THIN_ALL.test(path) && path !== '/currency/compare/') { // compare = a tool, not a template copy
+    const rc = /^\/rto\/([a-z]{2}-\d+)\/$/.exec(path);
+    if (rc && RTO_OFFICE[rc[1].toUpperCase()] && (L.code === 'hi' || L.code === 'en')) return false; // checked office details (src/rto-office-info.mjs): own facts, keep
+    return !KEEP_CLICKS.has(P(L, path));
+  }
   const m = /^\/([^/]+)\/[^/]+\/$/.exec(path);
   if (!m || !(THIN_SECS.includes(m[1]) || (THIN_LANG_SECS[m[1]] || []).includes(L.code))) return false;
   return !KEEP_INDEX.has(P(L, path));
@@ -579,6 +594,11 @@ const wishCard = (L) => (w) => {
 <p>${esc(firstSentence(x.intro))}</p>
 </a>`;
 };
+
+// 29 Dec 2026 (drop from 21 Dec): detail pages used to list ALL their siblings with a lead line each, so every essay
+// page carried ~3,000 words that were the same on 250 pages (and wish/calculator pages ~600). Now each page links to the
+// next 8 only (a different set per page); the hub still lists every one in full.
+const nextOf = (arr, item, n = 8) => { const i = arr.indexOf(item); return Array.from({ length: Math.min(n, arr.length - 1) }, (_, k) => arr[(i + 1 + k) % arr.length]); };
 
 const appCard = (L) => (a) => {
   const x = lapp(a, L);
@@ -1114,7 +1134,7 @@ ${faqBlock(faq)}
     const path = `/wishes/${w.slug}/`;
     const x = lw(w, L);
     const W = T.wish;
-    const more = wishes.filter((o) => o.slug !== w.slug);
+    const more = nextOf(wishes, w);
     // custom keyword title (Search Console queries); its part before ' — ' is also the H1
     const wishTitle = w.slug === 'birthday' ? BDAY_TITLE[L.code] : WISH_TITLES[w.slug] ? WISH_TITLES[w.slug][L.code] : null;
     write(
@@ -1828,7 +1848,7 @@ ${faqBlock(gfaq)}
     ESSAYS.forEach((e) => {
       const x = e[L.code], path = `/nibandh/${e.slug}/`, faq = x.faq.map(([q, a]) => ({ q, a }));
       const block = (id, h, inner) => `<section class="sp-block" id="${id}"><h2>${esc(h)}</h2>${inner}<p class="sp-tools no-print"><button class="btn btn-ghost sp-listen" type="button" data-target="${id}">${esc(SU.listen)}</button></p></section>`;
-      const others = ESSAYS.filter((o) => o.slug !== e.slug);
+      const others = nextOf(ESSAYS, e);
       write(L, path, page(L, {
         path, title: x.title, description: x.desc,
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [U.hub, '/nibandh/'], [name(e), path]]), articleLd(L, name(e), path), faqLd(faq)],
@@ -1847,13 +1867,28 @@ ${x.long.map((s) => `<h3>${esc(s.h)}</h3>\n${paragraphs(s.p)}`).join('\n')}
 <h2>${esc(U.faqH)}</h2>
 ${faqBlock(faq)}
 ${e.links ? `<p class="chips no-print">${e.links.map(([h, n]) => `<a class="tag" href="${L.code === 'hinglish' && ['/navratri/', '/tiranga-niyam/', '/rashtragan/jana-gana-mana/'].includes(h) ? h : P(L, h)}">${esc(n[L.code])}</a>`).join(' ')}</p>` : ''}
-${others.length ? `<h2 class="no-print">${esc(U.more)}</h2>\n<div class="grid no-print">${others.map(card).join('')}</div>` : ''}
+${others.length ? `<h2 class="no-print">${esc(U.more)}</h2>\n<div class="grid no-print">${others.map((o) => `<a class="card" href="${P(L, `/nibandh/${o.slug}/`)}"><span class="emoji" aria-hidden="true">${o.emoji}</span><h3>${esc(name(o))}</h3></a>`).join('')}</div>` : ''}
 </article>`,
       }));
     });
   }
 
   // Rules of desi games (/khel/<slug>/), live together with the game; HowTo JSON-LD for the steps
+  // Cricket rules guide (29 Dec 2026): hi + en; hinglish added 30 Dec
+  if (CRICKET_LANGS.includes(L.code)) {
+    const c = cricketPage(L.code, { esc, P, L });
+    const CL = LANGS.filter((l) => CRICKET_LANGS.includes(l.code));
+    write(L, c.path, page(L, { path: c.path, title: c.title, description: c.description, langs: CL,
+      jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [KHEL_UI[L.code].hub, '/khel/'], [c.h1, c.path]]), articleLd(L, c.h1, c.path), faqLd(c.faq)],
+      body: c.body }));
+  }
+  if (KABADDI_LANGS.includes(L.code)) {
+    const c = kabaddiPage(L.code, { esc, P, L });
+    const KL = LANGS.filter((l) => KABADDI_LANGS.includes(l.code));
+    write(L, c.path, page(L, { path: c.path, title: c.title, description: c.description, langs: KL,
+      jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [KHEL_UI[L.code].hub, '/khel/'], [c.h1, c.path]]), articleLd(L, c.h1, c.path), faqLd(c.faq)],
+      body: c.body }));
+  }
   if (KHEL.length) {
     const U = KHEL_UI[L.code];
     const name = (r) => r[L.code].h1.replace(/^\S+\s/, '');
@@ -1866,14 +1901,14 @@ ${others.length ? `<h2 class="no-print">${esc(U.more)}</h2>\n<div class="grid no
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/games/')}">${esc(T.nav.games)}</a> › ${esc(U.hub)}</p>
 <h1>📜 ${esc(U.hub)}</h1>
 <p class="lead">${esc(U.hubLead)}</p>
-<div class="grid">${KHEL.map(card).join('')}</div>
+<div class="grid">${CRICKET_LANGS.includes(L.code) ? `<a class="card" href="${P(L, '/khel/cricket-rules/')}"><span class="emoji" aria-hidden="true">🏏</span><h3>${esc(cricketPage(L.code, { esc, P, L }).h1)}</h3><p>${esc({ hi: 'वाइड, नो बॉल, फ़्री हिट, LBW, DRS और IPL के नियम', en: 'Wide, no ball, free hit, LBW, DRS and IPL rules', hinglish: 'Wide, no ball, free hit, LBW, DRS aur IPL ke rules' }[L.code])}</p></a>` : ''}${KABADDI_LANGS.includes(L.code) ? (() => { const k = kabaddiPage(L.code, { esc, P, L }); return `<a class="card" href="${P(L, k.path)}"><span class="emoji" aria-hidden="true">🤼</span><h3>${esc(k.h1)}</h3><p>${esc(k.hub)}</p></a>`; })() : ''}${KHEL.map(card).join('')}</div>
 </div>`,
     }));
     KHEL.forEach((r) => {
       const x = r[L.code], path = `/khel/${r.slug}/`, faq = x.faq.map(([q, a]) => ({ q, a }));
       const play = `<p><a class="btn btn-primary" href="/games/${r.slug}/?lang=${L.game}">${esc(U.play)}</a></p>`;
       const howTo = { '@context': 'https://schema.org', '@type': 'HowTo', name: name(r), description: x.desc, inLanguage: L.html, supply: x.need.map((n) => ({ '@type': 'HowToSupply', name: n })), step: x.steps.map((t, k) => ({ '@type': 'HowToStep', position: k + 1, text: t })) };
-      const others = KHEL.filter((o) => o.slug !== r.slug);
+      const others = nextOf(KHEL, r, 3); // only 8 games: 3 others, not all 7
       write(L, path, page(L, {
         path, title: x.title, description: x.desc,
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [T.nav.games, '/games/'], [U.hub, '/khel/'], [name(r), path]]), howTo, faqLd(faq)],
@@ -1949,7 +1984,7 @@ ${hubLinks(L, 'money', ['hi', 'en'])}
     }));
     CALCS.forEach((c) => {
       const x = c[L.code], path = `/calculator/${c.slug}/`, faq = x.faq.map(([q, a]) => ({ q, a }));
-      const others = CALCS.filter((o) => o.slug !== c.slug);
+      const others = nextOf(CALCS, c);
       write(L, path, page(L, {
         path, title: x.title, description: x.desc,
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [U.hub, '/calculator/'], [name(c), path]]), { '@context': 'https://schema.org', '@type': 'WebApplication', name: name(c), url: `${SITE}${P(L, path)}`, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: L.html, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, publisher: { '@type': 'Organization', name: NAME, url: `${SITE}/` } }, faqLd(faq)],
@@ -2140,7 +2175,7 @@ ${((ls) => (ls.length ? `<p class="chips no-print">${ls.map(([h, n]) => `<a clas
 <h1>${esc(U.termH1T(x.a))}</h1>
 <p class="lead">${esc(U.termLeadT(x.a, x.f))}</p>
 <div class="ff-def"><b>${esc(x.a)}</b> ${esc(U.stands)} <b>${esc(x.f)}</b>.<br>${hn ? `${esc(HU.l(x.a))}: <b lang="hi">${esc(hn)}</b><br>` : ''}${esc(note(x))}</div>
-${plusHtml}${FF_MORE[ffSlug(x)] ? `<h2>${esc(FF_MORE_H[L.code])}</h2>\n${FF_MORE[ffSlug(x)][L.code].map((t) => `<p>${esc(t)}</p>`).join('\n')}\n` : ''}<div class="ad no-print" aria-hidden="true"></div>
+${plusHtml}${FF_MORE[ffSlug(x)] ? `<h2>${esc(FF_MORE_H[L.code])}</h2>\n${FF_MORE[ffSlug(x)][L.code].map((t) => `<p>${esc(t)}</p>`).join('\n')}\n` : ''}${FF_DEEP[ffSlug(x)]?.[L.code] ? FF_DEEP[ffSlug(x)][L.code].map(([h, ps]) => `<h2>${esc(h)}</h2>\n${ps.map((t) => `<p>${esc(t)}</p>`).join('\n')}`).join('\n') + '\n' : ''}<div class="ad no-print" aria-hidden="true"></div>
 <h2>${esc(U.faqH)}</h2>
 ${faqBlock(faq)}
 ${related.length ? `<h2 class="no-print">${esc(U.relH)}</h2>\n<ul class="ff-list no-print">${related.map(ffRow).join('')}</ul>` : ''}
@@ -2442,7 +2477,7 @@ LANGS.forEach((L) => {
   const seen = new Set(), rows = [...extra, ...(SEARCH[L.code] || [])].filter(([, u]) => !seen.has(u) && seen.add(u));
   writeFileSync(join(OUT, 'assets', `search-${L.code}.json`), JSON.stringify(rows));
 });
-const allUrls = [...urls, ...gameUrls, ...CELEBRATE.map((c) => `/celebrate/${c.slug}/`), ...tools.flatMap((tl) => [`/tools/${tl.slug}/`, ...(tl.pages || []).map((pg) => `/tools/${tl.slug}/${pg}/`)])];
+const allUrls = [...urls, ...gameUrls, ...CELEBRATE.map((c) => `/celebrate/${c.slug}/`), ...tools.flatMap((tl) => [`/tools/${tl.slug}/`, ...(tl.pages || []).filter((pg) => { const f = `src/static/tools/${tl.slug}/${pg}/index.html`; return !(existsSync(f) && readFileSync(f, 'utf8').includes('content="noindex')); }).map((pg) => `/tools/${tl.slug}/${pg}/`)])];
 // Sitemap index (sitemap.xml) + one sitemap per section, so Search Console shows indexing per section (plan Q, 26 Nov)
 {
   const GROUPS = [['mausam', ['mausam']], ['travel', ['ghoomne-ki-jagah']], ['kids', ['kids']], ['stories', ['kahani']], ['study', ['board-exam', 'nibandh', 'speech', 'paheliyan', 'full-form', 'naam', 'naam-se-rashi', 'vilom-shabd', 'paryayvachi-shabd', 'muhavare', 'lokoktiyan', 'anekarthi-shabd', 'anek-shabdon-ke-liye-ek-shabd', 'application', 'manch-sanchalan', '26-january-quiz', '26-january-slogan']], ['festivals', ['festivals', 'wishes', 'wish-card', 'calendar', 'bangla-tarikh', 'celebrate', 'naam-wali-image', 'islamic-calendar', 'shaadi-card', 'aaj', 'purnima', 'amavasya', 'ekadashi', 'ramzan', 'namaz-time', 'kitne-din-baaki']], ['games', ['games', 'khel', 'apps']], ['guides', ['hanuman-chalisa', 'aarti', 'mantra', 'dua', 'rashtragan', 'tiranga-niyam', 'navratri', 'sarkari-guide', 'creator-guide', 'pranayam', 'surya-namaskar', 'nuskhe']], ['rto', ['rto']], ['world', ['time', 'currency', 'sunrise-sunset']], ['tools', ['tools', 'calculator', 'income-tax', 'loan-emi', 'sip', 'number-in-words', 'desi-naap', 'ghar-banane-ka-kharcha', 'solar-calculator', 'inverter-calculator']]];
