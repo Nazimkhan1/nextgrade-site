@@ -2870,6 +2870,19 @@ if (!process.env.NO_PRERENDER) await (await import('./scripts/prerender.mjs')).d
   walk(OUT);
   console.log(`Ads: on ${kept} pages; removed from ${dropped} pages with < ${AD_MIN_WORDS} words`);
 }
+const BYLINE = (() => {
+  const mon = { en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    hi: ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'],
+    bn: ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'] };
+  const bnD = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+  const f = (names, digits = String) => (ymd) => { const [y, m, d] = ymd.split('-').map(Number); return `${digits(d)} ${names[m - 1]} ${digits(y)}`; };
+  return {
+    hi: { by: 'NextGrade टीम', upd: 'अपडेट:', date: f(mon.hi), how: 'हम कंटेंट कैसे बनाते हैं' },
+    en: { by: 'NextGrade team', upd: 'updated', date: f(mon.en), how: 'how we make our content' },
+    hinglish: { by: 'NextGrade team', upd: 'update:', date: f(mon.en), how: 'hum content kaise banate hain' },
+    bn: { by: 'NextGrade টিম', upd: 'আপডেট:', date: f(mon.bn, bnD), how: 'আমরা কীভাবে কনটেন্ট তৈরি করি' },
+  };
+})();
 // 30 Dec 2026 (trust): Article JSON-LD used the build date as datePublished + dateModified on every page, so every
 // page claimed to be new each day (fake freshness). Now dateModified = the page's real last content change (the same
 // date as the sitemap lastmod) and datePublished is left out (we don't track first publication).
@@ -2884,7 +2897,13 @@ if (!process.env.NO_PRERENDER) await (await import('./scripts/prerender.mjs')).d
     if (!re.test(h)) return;
     const url = '/' + relative(OUT, dirname(p)).split(sep).join('/') + '/';
     const lm = lastmodFor(url.replace(/^\/\/$/, '/'));
-    writeFileSync(p, h.replace(re, `"dateModified":"${lm}"`)); fixed++;
+    // 30 Dec 2026 (trust, PLAN-STRONG-SITE): visible byline under the H1 with the same real date + editorial policy link
+    const code = (url.match(/^\/(en|hinglish|bn)\//) || [, 'hi'])[1];
+    const B = BYLINE[code];
+    const line = `<p class="byline">✍️ ${B.by} · ${B.upd} ${B.date(lm)} · <a href="${code === 'hi' ? '' : '/' + code}/editorial-policy/">${B.how}</a></p>`;
+    let out = h.replace(re, `"dateModified":"${lm}"`);
+    if (!out.includes('class="byline"')) out = out.replace(/(<main[\s\S]*?<\/h1>)/, `$1\n${line}`);
+    writeFileSync(p, out); fixed++;
   });
   walk(OUT);
   console.log(`Article dates: ${fixed} pages now carry their real last-change date`);
