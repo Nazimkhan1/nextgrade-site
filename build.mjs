@@ -2847,7 +2847,8 @@ if (!process.env.NO_PRERENDER) await (await import('./scripts/prerender.mjs')).d
     if (!e.name.endsWith('.html')) return;
     const h = readFileSync(p, 'utf8');
     if (!AD_TAG.test(h)) return;
-    if (words(h) >= AD_MIN_WORDS) { kept++; return; }
+    // 30 Dec 2026 (CONTENT-QUALITY-RULES 2.9): never ads on a noindex page, static files included
+    if (!/<meta name="robots" content="noindex/.test(h) && words(h) >= AD_MIN_WORDS) { kept++; return; }
     writeFileSync(p, h.replace(AD_TAG, '').replace(NPA_TAG, '')); dropped++;
   });
   walk(OUT);
