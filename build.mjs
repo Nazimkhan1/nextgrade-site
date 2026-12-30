@@ -449,6 +449,7 @@ const KEEP_INDEX = new Set(JSON.parse(readFileSync(new URL('./src/keep-index.jso
 const THIN_ALL = /^\/rto\/[a-z]{2}-\d+\/$|^\/(naam-wali-image|solar-calculator|ghar-banane-ka-kharcha|loan-emi|sip|desi-naap|currency|time|ghoomne-ki-jagah)\/[^/]+\/$|^\/wishes\/(telugu|kannada|malayalam|punjabi|tamil|odia|gujarati|marathi)\/[^/]+\/$|^\/tools\/form-helper\/[^/]+\/$|^\/kids\/(barakhadi|matra|pahade)\/[^/]+\/$|^\/naam\/(girl|boy)\/[^/]+\/$/; // + 29 Dec: regional wish sets (~230 words), form-helper variants (98% same), per-letter kids/naam pages
 const KEEP_CLICKS = new Set(JSON.parse(readFileSync(new URL('./src/keep-index-clicks.json', import.meta.url), 'utf8')));
 const thinTemplate = (L, path) => {
+  if (L.code === 'bn' && /^\/wishes\/(good-night|good-morning)\/love\/$/.test(path)) return true; // 30 Dec 2026: Bangla love wishes wait for a speaker's check
   if (THIN_ALL.test(path) && path !== '/currency/compare/') { // compare = a tool, not a template copy
     const rc = /^\/rto\/([a-z]{2}-\d+)\/$/.exec(path);
     if (rc && RTO_OFFICE[rc[1].toUpperCase()] && (L.code === 'hi' || L.code === 'en')) return false; // checked office details (src/rto-office-info.mjs): own facts, keep
