@@ -9,7 +9,7 @@
  * Static files in src/assets and src/static are copied as they are.
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative, sep } from 'node:path';
 import { festivals as allFestivals } from './src/festivals.mjs';
 import { apps } from './src/apps.mjs';
 import { hisabVideo, APP_URL, VIDEO } from './src/hisab-video.mjs';
@@ -2380,6 +2380,8 @@ ${faqBlock(H.faq)}
   );
 });
 
+// Real date of the last change to src/policies.mjs (not the build date: a date that moves every build is fake freshness). Update it when the text changes.
+const POLICY_UPDATED = '2026-12-11';
 // ---- Policy pages: Privacy, Terms, Disclaimer in every language, each with its own header/footer (src/policies.mjs)
 const HI = ALL_LANGS[0];
 LANGS.forEach((L) => {
@@ -2388,7 +2390,7 @@ LANGS.forEach((L) => {
     write(L, path, page(L, {
       path, title: `${D.title} | ${NAME}`, description: D.desc,
       jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [D.title, path]])],
-      body: `<article class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › ${esc(D.title)}</p><h1>${esc(D.title)}</h1><p class="note">${esc(X.updated)}: ${TODAY}</p>${D.html({ email: CONTACT, tools: tools.length > 0, P: (h) => P(L, h) })}</article>`,
+      body: `<article class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › ${esc(D.title)}</p><h1>${esc(D.title)}</h1><p class="note">${esc(X.updated)}: ${POLICY_UPDATED}</p>${D.html({ email: CONTACT, tools: tools.length > 0, P: (h) => P(L, h) })}</article>`,
     })));
 });
 
@@ -2418,6 +2420,15 @@ const dateFixFor = (path) => {
 // one-off content fixes on pages whose date otherwise comes from elsewhere (releases, festival date fixes)
 const CONTENT_FIX = { '/tools/resume-maker/': '2026-12-01', '/tools/voice-typing/': '2026-12-01', '/tools/rent-receipt/': '2026-12-01', '/tools/salary-slip/': '2026-12-01', '/tools/': '2026-12-01', '/festivals/chhath-puja/': '2026-12-01', '/festivals/': '2026-12-01', '/games/': '2026-12-01', '/khel/chaupar/': '2026-12-01', '/khel/kanche/': '2026-12-01' }; // Chhath: stale 2026 dates removed; games: hub text for all 37 games, stale "coming soon" removed
 // whole sections changed on one day (audit 3 Dec: RTO FAQs, regional-wishes English section + FAQ, full-form letter FAQs)
+// 30 Dec 2026: real change dates for the 29–30 Dec work (sitemap lastmod + Article dateModified)
+Object.assign(CONTENT_FIX, {
+  '/khel/': '2026-12-30', '/khel/cricket-rules/': '2026-12-30', '/khel/kabaddi-rules/': '2026-12-30',
+  '/number-in-words/': '2026-12-29', '/calculator/percentage/': '2026-12-29', '/calendar/2027/': '2026-12-29',
+  ...Object.fromEntries(['uk', 'uae', 'usa', 'vip', 'dob', 'ipl'].map((s) => [`/full-form/${s}/`, '2026-12-29'])),
+  ...Object.fromEntries(['march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'].map((m) => [`/calendar/2027/${m}/`, '2026-12-29'])),
+  ...Object.fromEntries(['ap', 'ar', 'as', 'br', 'cg', 'dd', 'dl', 'ga', 'gj', 'hp', 'hr', 'jh', 'jk', 'ka', 'kl', 'la', 'ld', 'mh', 'ml', 'mn', 'mp', 'mz', 'nl', 'od', 'pb', 'py', 'rj', 'sk', 'tg', 'tn', 'tr', 'uk', 'up', 'wb'].map((c) => [`/rto/${c}/`, '2026-12-29'])),
+  '/privacy-policy/': '2026-12-11', '/terms/': '2026-12-11', '/disclaimer/': '2026-12-11',
+});
 const CONTENT_FIX_PREFIX = [[/^\/rto\//, '2026-12-03'], [/^\/wishes\/(marathi|gujarati|tamil|telugu|kannada|malayalam|punjabi|odia)\//, '2026-12-03'], [/^\/full-form\/letter\//, '2026-12-03']];
 const lastmodFor = (url) => {
   const path = url.replace(/^\/(en|hinglish|bn)(?=\/)/, '');
@@ -2858,4 +2869,23 @@ if (!process.env.NO_PRERENDER) await (await import('./scripts/prerender.mjs')).d
   });
   walk(OUT);
   console.log(`Ads: on ${kept} pages; removed from ${dropped} pages with < ${AD_MIN_WORDS} words`);
+}
+// 30 Dec 2026 (trust): Article JSON-LD used the build date as datePublished + dateModified on every page, so every
+// page claimed to be new each day (fake freshness). Now dateModified = the page's real last content change (the same
+// date as the sitemap lastmod) and datePublished is left out (we don't track first publication).
+{
+  let fixed = 0;
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).forEach((e) => {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) return walk(p);
+    if (e.name !== 'index.html') return;
+    const h = readFileSync(p, 'utf8');
+    const re = new RegExp(`"datePublished":"${TODAY}","dateModified":"${TODAY}"`);
+    if (!re.test(h)) return;
+    const url = '/' + relative(OUT, dirname(p)).split(sep).join('/') + '/';
+    const lm = lastmodFor(url.replace(/^\/\/$/, '/'));
+    writeFileSync(p, h.replace(re, `"dateModified":"${lm}"`)); fixed++;
+  });
+  walk(OUT);
+  console.log(`Article dates: ${fixed} pages now carry their real last-change date`);
 }
