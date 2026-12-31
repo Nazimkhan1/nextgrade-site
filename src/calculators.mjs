@@ -2099,4 +2099,6 @@ const CALC_UI = {
 
 import { moneyCalcs } from './calc-money.mjs';
 calculators.unshift(...moneyCalcs);
+import { savingsCalcs } from './calc-savings.mjs'; // 31 Dec 2026: PPF, gratuity, lumpsum
+{ const i = calculators.findIndex((c) => c.slug === 'rd'); calculators.splice(i + 1, 0, ...savingsCalcs); }
 export { calculators, CALC_UI };

@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QR Code Scanner Online — कैमरा या फ़ोटो से स्कैन | NextGrade</title>
+<meta name="description" content="Free QR scanner: कैमरे या फ़ोटो/स्क्रीनशॉट से QR पढ़ें। लिंक, UPI ID और Wi-Fi पासवर्ड साफ़ दिखते हैं — खोलने से पहले जाँचें। कुछ अपलोड नहीं होता।">
+<meta name="theme-color" content="#1864ab">
+<link rel="canonical" href="https://nextgrade.in/tools/qr-scanner/">
+<meta property="og:title" content="QR Code Scanner — कैमरा या फ़ोटो से QR पढ़ें | NextGrade">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QR Code Scanner","url":"https://nextgrade.in/tools/qr-scanner/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script type="application/ld+json" id="faqLd"></script>
+<style>
+:root { --bg: #e7f5ff; --card: #fff; --ink: #0b2540; --muted: #4a6078; --brand: #1864ab; --line: #c5e1fa; --soft: #f3f9ff; --ok: #2b8a3e; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px 24px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input { font: inherit; }
+.langsel { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin: 14px 0; box-shadow: 0 6px 20px rgba(24, 100, 171, .08); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.big { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1 1 180px; padding: 15px; font-size: 18px; font-weight: 800; border: 0; border-radius: 16px; background: var(--brand); color: #fff; cursor: pointer; }
+.big.alt { background: #fff; color: var(--brand); border: 2px solid var(--brand); }
+.btn { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 12px; padding: 9px 14px; cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block; }
+.btn.go { background: var(--brand); color: #fff; border-color: var(--brand); }
+.cam { position: relative; margin-top: 12px; border-radius: 16px; overflow: hidden; background: #000; aspect-ratio: 1 / 1; max-height: 70vh; }
+.cam video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cam .frame { position: absolute; inset: 18%; border: 3px solid rgba(255, 255, 255, .9); border-radius: 18px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, .35); pointer-events: none; }
+.cam .camtools { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; gap: 8px; justify-content: center; }
+.cam .camtools button { background: rgba(0, 0, 0, .55); color: #fff; border: 1px solid rgba(255, 255, 255, .4); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.drop { margin-top: 12px; border: 2px dashed var(--line); border-radius: 16px; padding: 18px; text-align: center; color: var(--muted); }
+.drop.over { border-color: var(--brand); background: var(--soft); }
+@media (pointer: coarse) { .drop { display: none; } }
+.res { margin-top: 12px; border: 2px solid var(--ok); border-radius: 16px; padding: 12px; background: #f4fbf5; }
+.res h2 { font-size: 17px; margin: 0 0 6px; }
+.res .val { font-size: 18px; font-weight: 600; word-break: break-all; white-space: pre-wrap; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin: 6px 0; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 6px 0; }
+.kv dt { color: var(--muted); font-weight: 600; }
+.kv dd { margin: 0; font-weight: 700; word-break: break-all; }
+.note { border-radius: 12px; padding: 10px 12px; margin: 10px 0; font-size: 15px; }
+.note.err { background: #fff5f5; border: 1px solid #ffc9c9; color: #a61e1e; }
+.note.warn { background: #fff9db; border: 1px solid #ffe066; }
+.hist { margin: 8px 0 0; padding-left: 18px; }
+.hist li { margin: 4px 0; word-break: break-all; }
+.hist button { border: 0; background: none; color: var(--brand); cursor: pointer; padding: 0; text-align: left; font: inherit; }
+.hidden { display: none !important; }
+.info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 8px 0 6px; }
+details.faq { border-top: 1px solid var(--line); padding: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin: 18px 0; }
+footer a { color: var(--muted); }
+#selftest { white-space: pre-wrap; background: #111; color: #9f9; padding: 10px; font-size: 12px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" id="home" href="https://nextgrade.in/tools/">📷 NextGrade Tools<small data-t="brandSub"></small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+  <div class="privacy">🔒 <span data-t="privacy"></span></div>
+
+  <div class="card">
+    <div class="row">
+      <button class="big" id="camBtn" type="button">📷 <span data-t="camera"></span></button>
+      <button class="big alt" id="fileBtn" type="button">🖼️ <span data-t="photo"></span></button>
+      <input type="file" id="file" accept="image/*" class="hidden">
+    </div>
+    <div class="cam hidden" id="cam">
+      <video id="video" playsinline muted></video>
+      <div class="frame"></div>
+      <div class="camtools"><button type="button" id="flipBtn" data-t="flip"></button><button type="button" id="torchBtn" class="hidden" data-t="torch"></button><button type="button" id="closeBtn" data-t="close"></button></div>
+    </div>
+    <div class="drop" id="drop" data-t="drop"></div>
+    <div class="note err hidden" id="err"></div>
+    <div class="res hidden" id="res" aria-live="polite"></div>
+    <div id="histBox" class="hidden"><p style="margin:12px 0 0;font-weight:700" data-t="histH"></p><ol class="hist" id="hist"></ol><button class="btn" type="button" id="histClear" data-t="histClear" style="margin-top:6px"></button></div>
+  </div>
+
+  <section class="info" id="article"></section>
+  <section class="info"><h2 data-t="faqH"></h2><div id="faqList"></div></section>
+  <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/tools/qr-maker/">QR code maker</a> · <a href="https://nextgrade.in/tools/qr-maker/upi/">UPI QR maker</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a><br><small>QR reading on some phones uses jsQR (Apache License 2.0).</small></footer>
+</div>
+
+<script>
+'use strict';
+// pure: read what kind of QR it is and pull out the useful parts
+const parseQR = (raw) => {
+  const s = String(raw || '').trim();
+  if (/^upi:\/\/pay\?/i.test(s)) {
+    const q = new URLSearchParams(s.slice(s.indexOf('?') + 1));
+    return { type: 'upi', pa: q.get('pa') || '', pn: q.get('pn') || '', am: q.get('am') || '', tn: q.get('tn') || '', raw: s };
+  }
+  if (/^WIFI:/i.test(s)) {
+    const f = {}; s.slice(5).replace(/(^|;)([A-Z]):((?:\\.|[^;])*)/gi, (_, __, k, v) => { f[k.toUpperCase()] = v.replace(/\\(.)/g, '$1'); return ''; });
+    return { type: 'wifi', ssid: f.S || '', pass: f.P || '', sec: f.T || '', raw: s };
+  }
+  if (/^https?:\/\//i.test(s)) { let host = ''; try { host = new URL(s).hostname; } catch (e) { /* bad url */ } return { type: 'url', host, raw: s }; }
+  if (/^tel:/i.test(s)) return { type: 'tel', num: s.slice(4), raw: s };
+  if (/^(smsto|sms):/i.test(s)) { const p = s.replace(/^(smsto|sms):/i, '').split(':'); return { type: 'sms', num: p[0], body: p.slice(1).join(':'), raw: s }; }
+  if (/^mailto:/i.test(s)) return { type: 'mail', to: s.slice(7).split('?')[0], raw: s };
+  if (/^BEGIN:VCARD/i.test(s)) {
+    const g = (k) => { const m = s.match(new RegExp(`^${k}[^:\\n]*:(.*)$`, 'im')); return m ? m[1].trim() : ''; };
+    return { type: 'vcard', name: g('FN') || g('N').replace(/;+/g, ' ').trim(), tel: g('TEL'), email: g('EMAIL'), raw: s };
+  }
+  if (/^www\.[^\s]+\.[a-z]{2,}/i.test(s)) return { type: 'url', host: s.split('/')[0], raw: `https://${s}` };
+  return { type: 'text', raw: s };
+};
+// pure: is this a link whose real address looks unusual (shortener, raw IP, punycode)?
+const linkRisk = (host) => {
+  const h = String(host || '').toLowerCase();
+  if (!h) return 'bad';
+  if (/^\d+\.\d+\.\d+\.\d+$/.test(h) || h.includes('xn--')) return 'high';
+  if (['bit.ly', 'tinyurl.com', 'cutt.ly', 't.ly', 'is.gd', 'rb.gy', 'shorturl.at', 'tiny.cc', 'ow.ly', 'rebrand.ly'].includes(h)) return 'short';
+  return 'ok';
+};
+
+const T = {
+  hinglish: {
+    brandSub: 'Free tools · kuch upload nahi hota', title: '📷 QR Code Scanner — camera ya photo se',
+    sub: 'Camera se QR scan kijiye ya gallery ki photo / screenshot chuniye. Link, UPI ID, Wi-Fi password ya number saaf dikhega — kholne se pehle jaanch lijiye.',
+    privacy: 'Scan aapke phone ke andar hi hota hai. Camera ki video ya photo kahin upload nahi hoti.',
+    camera: 'Camera se scan', photo: 'Photo se scan', flip: '🔄 Camera badlo', torch: '🔦 Torch', close: '✕ Band', drop: 'Ya QR wali photo yahan chhodiye (computer par).', footer: 'free QR scanner',
+    found: 'QR mil gaya', copy: 'Copy', copied: '✓ Copy ho gaya', share: 'Share', open: 'Link kholo', call: 'Call karo', sms: 'SMS likho', mail: 'Mail likho', again: 'Phir se scan',
+    kind: { url: 'Website link', upi: 'UPI payment QR', wifi: 'Wi-Fi', tel: 'Phone number', sms: 'SMS', mail: 'Email', vcard: 'Contact card', text: 'Text' },
+    f: { host: 'Website', pa: 'UPI ID', pn: 'Naam', am: 'Rakam (₹)', tn: 'Note', ssid: 'Wi-Fi naam', pass: 'Password', sec: 'Security', num: 'Number', body: 'Message', to: 'Email', name: 'Naam', tel: 'Phone', email: 'Email' },
+    risk: { high: '⚠️ Is link mein website ka naam nahi, IP number ya ajeeb akshar hain. Aise link aksar dhokhe wale hote hain — mat kholiye.', short: '⚠️ Yeh chhota (short) link hai — asli website kholne ke baad hi pata chalegi. Wahan OTP, PIN ya password kabhi mat daaliye.', ok: 'Website ka naam dhyaan se padhiye. Bank ya sarkari kaam ke liye wahi naam hona chahiye jo aap jaante hain.' },
+    upiWarn: '⚠️ Yeh QR paise <b>bhejne</b> ke liye hai. Paise <b>lene</b> ke liye kabhi QR scan nahi karna padta, na UPI PIN daalna padta. Koi kahe “scan karke PIN daalo, paise aayenge” — woh dhokha hai.',
+    wifiNote: 'Password copy karke Wi-Fi settings mein daal dijiye.',
+    noQR: 'Is photo mein QR nahi mila. QR poora, seedha aur saaf dikhe aisi photo lijiye, ya thoda paas se.', noCam: 'Camera nahi khula. Browser ko camera ki permission dijiye, ya “Photo se scan” use kijiye.', loading: 'Padh rahe hain…',
+    histH: 'Pichhle scan (sirf is phone mein)', histClear: 'List saaf karo',
+    article: `<h2>QR code scanner kya karta hai?</h2><p>QR code ek chaukor kaala-safed pattern hota hai jismein koi link, UPI payment ki jaankari, Wi-Fi ka password, phone number ya simple text chhupa hota hai. Yeh scanner camera se ya kisi photo/screenshot se us pattern ko padhkar andar likhi baat aapko saaf-saaf dikhata hai. Fark yeh hai ki yeh <b>seedha link nahi kholta</b> — pehle dikhata hai ki link kahan le jaayega, taaki aap jaanch sakein.</p>
+<h2>Kaise scan karein</h2><ul><li><b>Camera se:</b> “Camera se scan” dabaiye, permission dijiye aur QR ko safed dabbe ke andar rakhiye. Mil jaate hi phone halka sa vibrate karega aur jaankari neeche aa jaayegi.</li><li><b>Photo ya screenshot se:</b> WhatsApp par aaya QR ya gallery ki photo ho, to “Photo se scan” dabaiye aur photo chuniye. Doosra phone nahi chahiye.</li><li><b>Computer par:</b> QR wali image ko seedhe dabbe mein chhod dijiye.</li></ul>
+<h2>UPI QR: dhokhe se kaise bachein</h2><p>UPI QR mein paane wale ki UPI ID (jaise naam@bank), naam aur kabhi-kabhi rakam hoti hai. Yeh scanner yeh sab saaf dikhata hai, taaki pay karne se pehle aap mila sakein ki paisa sahi dukaan ya vyakti ko ja raha hai. Sabse zaroori niyam: <b>paise lene ke liye kabhi QR scan nahi karna padta, aur kabhi UPI PIN nahi daalna padta.</b> OLX/Marketplace par “main QR bhejta hoon, scan karke paise le lo” — yeh sabse aam dhokha hai. Dukaan par lage QR ke upar koi doosra sticker chipka ho to bhi dhyaan rakhiye.</p>
+<h2>Link wale QR</h2><p>Link dikhne par website ka naam (domain) dhyaan se padhiye. Bank, Aadhaar, income tax ya bijli bill ke liye asli naam ki spelling mein ek akshar ka fark bhi dhokha ho sakta hai. Chhote (short) link ya sirf number wale link par tool chetavani deta hai. Wahan OTP, PIN, password ya card number daalne se pehle do baar sochiye.</p>
+<h2>Wi-Fi, contact aur text</h2><p>Restaurant ya office ke Wi-Fi QR se network ka naam aur password dikh jaata hai — password copy karke settings mein daal dijiye. Visiting card wale QR se naam, number aur email milte hain. Saade text wale QR ka text aap copy ya share kar sakte hain. Pichhle kuch scan sirf aapke phone mein yaad rehte hain; “List saaf karo” se mit jaate hain.</p>
+<h2>QR scan nahi ho raha? Yeh kijiye</h2><ul><li>Phone ko QR se 15–25 cm door rakhiye aur hilne mat dijiye; QR poora safed dabbe ke andar ho.</li><li>Andhere mein “Torch” on kijiye (jin phone mein hota hai), ya roshni ki taraf ghoomiye.</li><li>Screen par chamak (glare) ho to phone thoda tircha kijiye.</li><li>Photo se scan karte samay QR ko crop karke bada kijiye — chhota ya dhundhla QR padha nahi jaata.</li><li>Phata hua ya mudha hua QR ho to seedha karke dobara photo lijiye.</li></ul>`,
+    faq: [
+      ['Kya yeh QR scanner free hai, app chahiye?', 'Haan, free hai aur koi app install nahi karni. Browser mein hi chalta hai — Android, iPhone aur computer sab par.'],
+      ['Screenshot ya WhatsApp photo ka QR kaise scan karein?', '“Photo se scan” dabaiye aur gallery se woh photo chuniye. Tool photo ke andar ka QR padh leta hai, doosre phone ki zaroorat nahi.'],
+      ['Camera nahi khul raha?', 'Browser ne camera ki permission maangi ho to “Allow” kijiye. Pehle mana kar diya tha to address bar ke taale (🔒) wale nishaan se camera permission on kijiye. Ya “Photo se scan” use kijiye.'],
+      ['Kya QR scan karne se paise kat sakte hain?', 'Sirf scan karne se nahi. Paise tab jaate hain jab aap UPI app mein rakam daalkar PIN daalte hain. Isliye scan ke baad naam aur UPI ID mila lijiye, aur paise lene ke liye kabhi PIN mat daaliye.'],
+      ['Meri scan ki hui jaankari kahin jaati hai?', 'Nahi. Scan phone ke andar hota hai aur pichhle scan bhi sirf isi phone mein rehte hain.'],
+    ],
+  },
+  hi: {
+    brandSub: 'फ़्री टूल्स · कुछ अपलोड नहीं होता', title: '📷 QR कोड स्कैनर — कैमरा या फ़ोटो से',
+    sub: 'कैमरे से QR स्कैन कीजिए या गैलरी की फ़ोटो / स्क्रीनशॉट चुनिए। लिंक, UPI ID, Wi-Fi पासवर्ड या नंबर साफ़ दिखेगा — खोलने से पहले जाँच लीजिए।',
+    privacy: 'स्कैन आपके फ़ोन के अंदर ही होता है। कैमरे का वीडियो या फ़ोटो कहीं अपलोड नहीं होती।',
+    camera: 'कैमरे से स्कैन', photo: 'फ़ोटो से स्कैन', flip: '🔄 कैमरा बदलें', torch: '🔦 टॉर्च', close: '✕ बंद', drop: 'या QR वाली फ़ोटो यहाँ छोड़िए (कंप्यूटर पर)।', footer: 'फ़्री QR स्कैनर',
+    found: 'QR मिल गया', copy: 'कॉपी', copied: '✓ कॉपी हुआ', share: 'शेयर', open: 'लिंक खोलें', call: 'कॉल करें', sms: 'SMS लिखें', mail: 'मेल लिखें', again: 'फिर से स्कैन',
+    kind: { url: 'वेबसाइट लिंक', upi: 'UPI पेमेंट QR', wifi: 'Wi-Fi', tel: 'फ़ोन नंबर', sms: 'SMS', mail: 'ईमेल', vcard: 'कॉन्टैक्ट कार्ड', text: 'टेक्स्ट' },
+    f: { host: 'वेबसाइट', pa: 'UPI ID', pn: 'नाम', am: 'रक़म (₹)', tn: 'नोट', ssid: 'Wi-Fi नाम', pass: 'पासवर्ड', sec: 'सिक्योरिटी', num: 'नंबर', body: 'मैसेज', to: 'ईमेल', name: 'नाम', tel: 'फ़ोन', email: 'ईमेल' },
+    risk: { high: '⚠️ इस लिंक में वेबसाइट का नाम नहीं, IP नंबर या अजीब अक्षर हैं। ऐसे लिंक अक्सर धोखे वाले होते हैं — मत खोलिए।', short: '⚠️ यह छोटा (short) लिंक है — असली वेबसाइट खोलने के बाद ही पता चलेगी। वहाँ OTP, PIN या पासवर्ड कभी मत डालिए।', ok: 'वेबसाइट का नाम ध्यान से पढ़िए। बैंक या सरकारी काम के लिए वही नाम होना चाहिए जो आप जानते हैं।' },
+    upiWarn: '⚠️ यह QR पैसे <b>भेजने</b> के लिए है। पैसे <b>लेने</b> के लिए कभी QR स्कैन नहीं करना पड़ता, न UPI PIN डालना पड़ता। कोई कहे “स्कैन करके PIN डालो, पैसे आएँगे” — वह धोखा है।',
+    wifiNote: 'पासवर्ड कॉपी करके Wi-Fi सेटिंग में डाल दीजिए।',
+    noQR: 'इस फ़ोटो में QR नहीं मिला। QR पूरा, सीधा और साफ़ दिखे ऐसी फ़ोटो लीजिए, या थोड़ा पास से।', noCam: 'कैमरा नहीं खुला। ब्राउज़र को कैमरे की अनुमति दीजिए, या “फ़ोटो से स्कैन” इस्तेमाल कीजिए।', loading: 'पढ़ रहे हैं…',
+    histH: 'पिछले स्कैन (सिर्फ़ इस फ़ोन में)', histClear: 'सूची साफ़ करें',
+    article: `<h2>QR कोड स्कैनर क्या करता है?</h2><p>QR कोड एक चौकोर काला-सफ़ेद पैटर्न होता है जिसमें कोई लिंक, UPI पेमेंट की जानकारी, Wi-Fi का पासवर्ड, फ़ोन नंबर या सादा टेक्स्ट छिपा होता है। यह स्कैनर कैमरे से या किसी फ़ोटो/स्क्रीनशॉट से उस पैटर्न को पढ़कर अंदर लिखी बात आपको साफ़-साफ़ दिखाता है। फ़र्क़ यह है कि यह <b>सीधे लिंक नहीं खोलता</b> — पहले दिखाता है कि लिंक कहाँ ले जाएगा, ताकि आप जाँच सकें।</p>
+<h2>कैसे स्कैन करें</h2><ul><li><b>कैमरे से:</b> “कैमरे से स्कैन” दबाइए, अनुमति दीजिए और QR को सफ़ेद डिब्बे के अंदर रखिए। मिलते ही फ़ोन हल्का-सा काँपेगा और जानकारी नीचे आ जाएगी।</li><li><b>फ़ोटो या स्क्रीनशॉट से:</b> WhatsApp पर आया QR या गैलरी की फ़ोटो हो, तो “फ़ोटो से स्कैन” दबाकर फ़ोटो चुनिए। दूसरा फ़ोन नहीं चाहिए।</li><li><b>कंप्यूटर पर:</b> QR वाली इमेज को सीधे डिब्बे में छोड़ दीजिए।</li></ul>
+<h2>UPI QR: धोखे से कैसे बचें</h2><p>UPI QR में पाने वाले की UPI ID (जैसे naam@bank), नाम और कभी-कभी रक़म होती है। यह स्कैनर यह सब साफ़ दिखाता है, ताकि पे करने से पहले आप मिला सकें कि पैसा सही दुकान या व्यक्ति को जा रहा है। सबसे ज़रूरी नियम: <b>पैसे लेने के लिए कभी QR स्कैन नहीं करना पड़ता, और कभी UPI PIN नहीं डालना पड़ता।</b> OLX/Marketplace पर “मैं QR भेजता हूँ, स्कैन करके पैसे ले लो” — यह सबसे आम धोखा है। दुकान पर लगे QR के ऊपर कोई दूसरा स्टिकर चिपका हो तो भी ध्यान रखिए।</p>
+<h2>लिंक वाले QR</h2><p>लिंक दिखने पर वेबसाइट का नाम (डोमेन) ध्यान से पढ़िए। बैंक, आधार, इनकम टैक्स या बिजली बिल के लिए असली नाम की स्पेलिंग में एक अक्षर का फ़र्क़ भी धोखा हो सकता है। छोटे (short) लिंक या सिर्फ़ नंबर वाले लिंक पर टूल चेतावनी देता है। वहाँ OTP, PIN, पासवर्ड या कार्ड नंबर डालने से पहले दो बार सोचिए।</p>
+<h2>Wi-Fi, कॉन्टैक्ट और टेक्स्ट</h2><p>रेस्टोरेंट या ऑफ़िस के Wi-Fi QR से नेटवर्क का नाम और पासवर्ड दिख जाता है — पासवर्ड कॉपी करके सेटिंग में डाल दीजिए। विज़िटिंग कार्ड वाले QR से नाम, नंबर और ईमेल मिलते हैं। सादे टेक्स्ट वाले QR का टेक्स्ट आप कॉपी या शेयर कर सकते हैं। पिछले कुछ स्कैन सिर्फ़ आपके फ़ोन में याद रहते हैं; “सूची साफ़ करें” से मिट जाते हैं।</p>
+<h2>QR स्कैन नहीं हो रहा? यह कीजिए</h2><ul><li>फ़ोन को QR से 15–25 सेमी दूर रखिए और हिलने मत दीजिए; QR पूरा सफ़ेद डिब्बे के अंदर हो।</li><li>अंधेरे में “टॉर्च” चालू कीजिए (जिन फ़ोन में होती है), या रोशनी की तरफ़ घूमिए।</li><li>स्क्रीन पर चमक (glare) हो तो फ़ोन थोड़ा तिरछा कीजिए।</li><li>फ़ोटो से स्कैन करते समय QR को क्रॉप करके बड़ा कीजिए — छोटा या धुंधला QR पढ़ा नहीं जाता।</li><li>फटा या मुड़ा हुआ QR हो तो सीधा करके दोबारा फ़ोटो लीजिए।</li></ul>`,
+    faq: [
+      ['क्या यह QR स्कैनर मुफ़्त है, ऐप चाहिए?', 'हाँ, मुफ़्त है और कोई ऐप इंस्टॉल नहीं करनी। ब्राउज़र में ही चलता है — Android, iPhone और कंप्यूटर सब पर।'],
+      ['स्क्रीनशॉट या WhatsApp फ़ोटो का QR कैसे स्कैन करें?', '“फ़ोटो से स्कैन” दबाइए और गैलरी से वह फ़ोटो चुनिए। टूल फ़ोटो के अंदर का QR पढ़ लेता है, दूसरे फ़ोन की ज़रूरत नहीं।'],
+      ['कैमरा नहीं खुल रहा?', 'ब्राउज़र ने कैमरे की अनुमति माँगी हो तो “Allow” कीजिए। पहले मना कर दिया था तो एड्रेस बार के ताले (🔒) वाले निशान से कैमरा अनुमति चालू कीजिए। या “फ़ोटो से स्कैन” इस्तेमाल कीजिए।'],
+      ['क्या QR स्कैन करने से पैसे कट सकते हैं?', 'सिर्फ़ स्कैन करने से नहीं। पैसे तब जाते हैं जब आप UPI ऐप में रक़म डालकर PIN डालते हैं। इसलिए स्कैन के बाद नाम और UPI ID मिला लीजिए, और पैसे लेने के लिए कभी PIN मत डालिए।'],
+      ['मेरी स्कैन की हुई जानकारी कहीं जाती है?', 'नहीं। स्कैन फ़ोन के अंदर होता है और पिछले स्कैन भी सिर्फ़ इसी फ़ोन में रहते हैं।'],
+    ],
+  },
+  en: {
+    brandSub: 'Free tools · nothing is uploaded', title: '📷 QR Code Scanner — camera or photo',
+    sub: 'Scan a QR with your camera or pick a photo / screenshot from your gallery. Links, UPI IDs, Wi-Fi passwords and numbers are shown clearly — check before you open.',
+    privacy: 'Scanning happens inside your phone. The camera video and photos are never uploaded.',
+    camera: 'Scan with camera', photo: 'Scan from photo', flip: '🔄 Switch camera', torch: '🔦 Torch', close: '✕ Close', drop: 'Or drop an image with a QR here (on a computer).', footer: 'free QR scanner',
+    found: 'QR found', copy: 'Copy', copied: '✓ Copied', share: 'Share', open: 'Open link', call: 'Call', sms: 'Write SMS', mail: 'Write email', again: 'Scan again',
+    kind: { url: 'Website link', upi: 'UPI payment QR', wifi: 'Wi-Fi', tel: 'Phone number', sms: 'SMS', mail: 'Email', vcard: 'Contact card', text: 'Text' },
+    f: { host: 'Website', pa: 'UPI ID', pn: 'Name', am: 'Amount (₹)', tn: 'Note', ssid: 'Wi-Fi name', pass: 'Password', sec: 'Security', num: 'Number', body: 'Message', to: 'Email', name: 'Name', tel: 'Phone', email: 'Email' },
+    risk: { high: '⚠️ This link has no website name — just an IP number or odd characters. Links like this are often scams — do not open it.', short: '⚠️ This is a short link — you only see the real website after opening it. Never enter an OTP, PIN or password there.', ok: 'Read the website name carefully. For banking or government work it should be the exact name you know.' },
+    upiWarn: '⚠️ This QR is for <b>sending</b> money. You never need to scan a QR or enter your UPI PIN to <b>receive</b> money. If someone says “scan and enter PIN to get paid”, it is a scam.',
+    wifiNote: 'Copy the password and enter it in your Wi-Fi settings.',
+    noQR: 'No QR found in this photo. Use a photo where the whole QR is straight and sharp, or take it from a little closer.', noCam: 'The camera did not open. Allow camera access for this site, or use “Scan from photo”.', loading: 'Reading…',
+    histH: 'Recent scans (on this phone only)', histClear: 'Clear list',
+    article: `<h2>What does a QR code scanner do?</h2><p>A QR code is a square black-and-white pattern that holds a link, UPI payment details, a Wi-Fi password, a phone number or plain text. This scanner reads that pattern from your camera or from any photo or screenshot and shows you clearly what is inside. The difference is that it <b>does not open the link straight away</b> — it first shows where the link goes, so you can check it.</p>
+<h2>How to scan</h2><ul><li><b>With the camera:</b> tap “Scan with camera”, allow access and keep the QR inside the white box. When it is found the phone vibrates gently and the details appear below.</li><li><b>From a photo or screenshot:</b> for a QR that came on WhatsApp or sits in your gallery, tap “Scan from photo” and pick the image. No second phone needed.</li><li><b>On a computer:</b> drop the image with the QR into the box.</li></ul>
+<h2>UPI QR: how to stay safe</h2><p>A UPI QR holds the payee’s UPI ID (like name@bank), the name and sometimes an amount. This scanner shows all of it, so before paying you can check the money is going to the right shop or person. The most important rule: <b>you never have to scan a QR or enter your UPI PIN to receive money.</b> “I’ll send a QR, scan it to get paid” on OLX or Marketplace is the most common scam. Also watch out for a different sticker pasted over a shop’s QR.</p>
+<h2>QR codes with links</h2><p>When a link is shown, read the website name (the domain) carefully. For your bank, Aadhaar, income tax or electricity bill, even a one-letter change in the real name can mean a fake site. The tool warns you about short links and links that are only numbers. Think twice before entering an OTP, PIN, password or card number on such a site.</p>
+<h2>Wi-Fi, contacts and text</h2><p>A restaurant or office Wi-Fi QR shows the network name and password — copy the password into your settings. A visiting-card QR gives the name, number and email. Plain text can be copied or shared. Your last few scans are remembered only on your phone; “Clear list” removes them.</p>
+<h2>QR not scanning? Try this</h2><ul><li>Hold the phone 15–25 cm from the QR and keep it still; the whole QR should be inside the white box.</li><li>In the dark, turn on the torch (on phones that have it), or turn towards the light.</li><li>If there is glare on a screen, tilt the phone a little.</li><li>When scanning from a photo, crop the QR so it is bigger — a tiny or blurry QR cannot be read.</li><li>If the QR is torn or folded, flatten it and take the photo again.</li></ul>`,
+    faq: [
+      ['Is this QR scanner free? Do I need an app?', 'Yes, it is free and there is nothing to install. It runs in the browser — on Android, iPhone and computers.'],
+      ['How do I scan a QR from a screenshot or WhatsApp photo?', 'Tap “Scan from photo” and choose the image from your gallery. The tool reads the QR inside the photo — no second phone needed.'],
+      ['The camera does not open?', 'Tap “Allow” when the browser asks for camera access. If you said no earlier, turn camera access on from the lock (🔒) icon in the address bar. Or use “Scan from photo”.'],
+      ['Can scanning a QR take money from my account?', 'Not by scanning alone. Money moves only when you enter an amount and your PIN in a UPI app. So check the name and UPI ID after scanning, and never enter your PIN to receive money.'],
+      ['Is my scanned data sent anywhere?', 'No. Scanning happens inside your phone, and recent scans are kept only on this phone.'],
+    ],
+  },
+  bn: {
+    brandSub: 'ফ্রি টুলস · কিছুই আপলোড হয় না', title: '📷 QR কোড স্ক্যানার — ক্যামেরা বা ছবি থেকে',
+    sub: 'ক্যামেরা দিয়ে QR স্ক্যান করুন বা গ্যালারির ছবি / স্ক্রিনশট বাছুন। লিংক, UPI ID, Wi-Fi পাসওয়ার্ড বা নম্বর পরিষ্কার দেখাবে — খোলার আগে যাচাই করুন।',
+    privacy: 'স্ক্যান আপনার ফোনের ভেতরেই হয়। ক্যামেরার ভিডিও বা ছবি কোথাও আপলোড হয় না।',
+    camera: 'ক্যামেরায় স্ক্যান', photo: 'ছবি থেকে স্ক্যান', flip: '🔄 ক্যামেরা বদলান', torch: '🔦 টর্চ', close: '✕ বন্ধ', drop: 'বা QR-এর ছবি এখানে ছাড়ুন (কম্পিউটারে)।', footer: 'ফ্রি QR স্ক্যানার',
+    found: 'QR পাওয়া গেছে', copy: 'কপি', copied: '✓ কপি হয়েছে', share: 'শেয়ার', open: 'লিংক খুলুন', call: 'কল করুন', sms: 'SMS লিখুন', mail: 'মেল লিখুন', again: 'আবার স্ক্যান',
+    kind: { url: 'ওয়েবসাইট লিংক', upi: 'UPI পেমেন্ট QR', wifi: 'Wi-Fi', tel: 'ফোন নম্বর', sms: 'SMS', mail: 'ইমেল', vcard: 'কন্টাক্ট কার্ড', text: 'লেখা' },
+    f: { host: 'ওয়েবসাইট', pa: 'UPI ID', pn: 'নাম', am: 'টাকা (₹)', tn: 'নোট', ssid: 'Wi-Fi নাম', pass: 'পাসওয়ার্ড', sec: 'সিকিউরিটি', num: 'নম্বর', body: 'মেসেজ', to: 'ইমেল', name: 'নাম', tel: 'ফোন', email: 'ইমেল' },
+    risk: { high: '⚠️ এই লিংকে ওয়েবসাইটের নাম নেই, শুধু IP নম্বর বা অদ্ভুত অক্ষর। এমন লিংক প্রায়ই প্রতারণা — খুলবেন না।', short: '⚠️ এটা ছোট (short) লিংক — খোলার পরেই আসল ওয়েবসাইট বোঝা যাবে। সেখানে OTP, PIN বা পাসওয়ার্ড কখনও দেবেন না।', ok: 'ওয়েবসাইটের নাম মন দিয়ে পড়ুন। ব্যাংক বা সরকারি কাজের জন্য ঠিক সেই নামই হওয়া উচিত।' },
+    upiWarn: '⚠️ এই QR টাকা <b>পাঠানোর</b> জন্য। টাকা <b>পেতে</b> কখনও QR স্ক্যান বা UPI PIN দিতে হয় না। কেউ বললে “স্ক্যান করে PIN দিন, টাকা আসবে” — সেটা প্রতারণা।',
+    wifiNote: 'পাসওয়ার্ড কপি করে Wi-Fi সেটিংসে দিন।',
+    noQR: 'এই ছবিতে QR পাওয়া যায়নি। পুরো QR সোজা আর পরিষ্কার দেখা যায় এমন ছবি নিন।', noCam: 'ক্যামেরা খোলেনি। ক্যামেরার অনুমতি দিন, বা “ছবি থেকে স্ক্যান” ব্যবহার করুন।', loading: 'পড়া হচ্ছে…',
+    histH: 'আগের স্ক্যান (শুধু এই ফোনে)', histClear: 'তালিকা মুছুন',
+    article: `<h2>QR কোড স্ক্যানার কী করে?</h2><p>QR কোড একটা চৌকো সাদা-কালো নকশা, যার ভেতরে লিংক, UPI পেমেন্টের তথ্য, Wi-Fi পাসওয়ার্ড, ফোন নম্বর বা সাধারণ লেখা থাকে। এই স্ক্যানার ক্যামেরা বা যেকোনো ছবি/স্ক্রিনশট থেকে সেটা পড়ে ভেতরের কথা পরিষ্কার দেখায়। এটা <b>সরাসরি লিংক খোলে না</b> — আগে দেখায় লিংক কোথায় নিয়ে যাবে, যাতে আপনি যাচাই করতে পারেন।</p>
+<h2>কীভাবে স্ক্যান করবেন</h2><ul><li><b>ক্যামেরায়:</b> “ক্যামেরায় স্ক্যান” টিপুন, অনুমতি দিন আর QR সাদা বাক্সের মধ্যে রাখুন।</li><li><b>ছবি বা স্ক্রিনশট থেকে:</b> WhatsApp-এ আসা QR বা গ্যালারির ছবি হলে “ছবি থেকে স্ক্যান” টিপে ছবি বাছুন।</li></ul>
+<h2>UPI QR: প্রতারণা থেকে বাঁচুন</h2><p>UPI QR-এ প্রাপকের UPI ID, নাম আর কখনও টাকার পরিমাণ থাকে। পেমেন্টের আগে মিলিয়ে নিন টাকা ঠিক দোকান বা মানুষের কাছে যাচ্ছে কি না। সবচেয়ে জরুরি নিয়ম: <b>টাকা পেতে কখনও QR স্ক্যান বা UPI PIN দিতে হয় না।</b></p>
+<h2>লিংকওয়ালা QR</h2><p>ওয়েবসাইটের নাম মন দিয়ে পড়ুন। ব্যাংক বা সরকারি সাইটের নামে একটা অক্ষরের তফাতও জাল সাইট হতে পারে। ছোট লিংক বা শুধু নম্বরওয়ালা লিংকে টুল সতর্ক করে।</p>`,
+    faq: [
+      ['এটা কি বিনামূল্যে, অ্যাপ লাগে?', 'হ্যাঁ, বিনামূল্যে আর কোনো অ্যাপ লাগে না। ব্রাউজারেই চলে।'],
+      ['স্ক্রিনশট বা WhatsApp ছবির QR কীভাবে স্ক্যান করব?', '“ছবি থেকে স্ক্যান” টিপে গ্যালারি থেকে ছবিটা বাছুন। দ্বিতীয় ফোন লাগে না।'],
+      ['ক্যামেরা খুলছে না?', 'ব্রাউজার অনুমতি চাইলে “Allow” দিন। আগে না বলে থাকলে অ্যাড্রেস বারের তালা (🔒) চিহ্ন থেকে ক্যামেরা চালু করুন।'],
+      ['QR স্ক্যান করলে কি টাকা কেটে যেতে পারে?', 'শুধু স্ক্যানে নয়। UPI অ্যাপে টাকা আর PIN দিলে তবেই টাকা যায়। টাকা পেতে কখনও PIN দেবেন না।'],
+      ['আমার স্ক্যানের তথ্য কি কোথাও যায়?', 'না। স্ক্যান ফোনের ভেতরে হয়, আগের স্ক্যানও শুধু এই ফোনে থাকে।'],
+    ],
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+const LANGS = ['hinglish', 'hi', 'en', 'bn'];
+const PREFIX = { hi: '', en: '/en', hinglish: '/hinglish', bn: '/bn' };
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('qrs-lang')) ? store.get('qrs-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const stripTags = (s) => s.replace(/<[^>]+>/g, ' ');
+
+// ---------- decoding: the browser's own BarcodeDetector when it has one, else jsQR (loaded only when needed)
+let detector = null, jsqrP = null;
+try { if ('BarcodeDetector' in window) detector = new window.BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { detector = null; }
+const loadJsQR = () => jsqrP || (jsqrP = new Promise((res, rej) => { if (window.jsQR) return res(window.jsQR); const s = document.createElement('script'); s.src = 'lib/jsQR.js'; s.onload = () => res(window.jsQR); s.onerror = rej; document.head.appendChild(s); }));
+const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d', { willReadFrequently: true });
+const decodeFrom = async (src, w, h) => {
+  if (detector) { try { const r = await detector.detect(src); if (r && r[0]) return r[0].rawValue; } catch (e) { /* fall back to jsQR */ } }
+  const jsQR = await loadJsQR();
+  const max = 1000, k = Math.min(1, max / Math.max(w, h));
+  canvas.width = Math.round(w * k); canvas.height = Math.round(h * k);
+  ctx.drawImage(src, 0, 0, canvas.width, canvas.height);
+  const d = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const r = jsQR(d.data, d.width, d.height, { inversionAttempts: 'attemptBoth' });
+  return r ? r.data : null;
+};
+
+// ---------- result
+let last = null;
+const showErr = (m) => { $('err').textContent = m; $('err').classList.toggle('hidden', !m); };
+const kv = (pairs) => `<dl class="kv">${pairs.filter(([, v]) => v).map(([k, v]) => `<dt>${escH(t('f')[k])}</dt><dd>${escH(v)}</dd>`).join('')}</dl>`;
+const showResult = (raw, fromHist) => {
+  last = parseQR(raw); showErr('');
+  const r = last, risk = r.type === 'url' ? linkRisk(r.host) : '';
+  let body = '', acts = '';
+  if (r.type === 'url') { body = kv([['host', r.host]]) + `<div class="val">${escH(r.raw)}</div><div class="note warn">${t('risk')[risk === 'bad' ? 'high' : risk]}</div>`; if (risk !== 'high' && risk !== 'bad') acts += `<a class="btn go" href="${escH(r.raw)}" target="_blank" rel="noopener noreferrer nofollow">${t('open')} ↗</a>`; }
+  else if (r.type === 'upi') { body = kv([['pn', r.pn], ['pa', r.pa], ['am', r.am], ['tn', r.tn]]) + `<div class="note warn">${t('upiWarn')}</div>`; }
+  else if (r.type === 'wifi') { body = kv([['ssid', r.ssid], ['pass', r.pass], ['sec', r.sec]]) + `<p>${t('wifiNote')}</p>`; }
+  else if (r.type === 'tel') { body = kv([['num', r.num]]); acts += `<a class="btn go" href="tel:${escH(r.num)}">${t('call')}</a>`; }
+  else if (r.type === 'sms') { body = kv([['num', r.num], ['body', r.body]]); acts += `<a class="btn go" href="sms:${escH(r.num)}">${t('sms')}</a>`; }
+  else if (r.type === 'mail') { body = kv([['to', r.to]]); acts += `<a class="btn go" href="mailto:${escH(r.to)}">${t('mail')}</a>`; }
+  else if (r.type === 'vcard') { body = kv([['name', r.name], ['tel', r.tel], ['email', r.email]]); }
+  else body = `<div class="val">${escH(r.raw)}</div>`;
+  const copyVal = r.type === 'wifi' ? r.pass || r.raw : r.type === 'upi' ? r.pa || r.raw : r.raw;
+  $('res').innerHTML = `<h2>✅ ${escH(t('found'))}: ${escH(t('kind')[r.type])}</h2>${body}<div class="row">${acts}<button class="btn" type="button" id="copyBtn" data-v="${escH(copyVal)}">${t('copy')}</button>${navigator.share ? `<button class="btn" type="button" id="shareBtn">${t('share')}</button>` : ''}<button class="btn" type="button" id="againBtn">${t('again')}</button></div>`;
+  $('res').classList.remove('hidden');
+  if (!fromHist) addHist(r.raw);
+  $('res').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+};
+$('res').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'copyBtn') { const v = b.dataset.v; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => { b.textContent = t('copied'); setTimeout(() => { b.textContent = t('copy'); }, 1500); }).catch(() => window.prompt(t('copy'), v)); }
+  if (b.id === 'shareBtn' && last) navigator.share({ text: last.raw }).catch(() => {});
+  if (b.id === 'againBtn') { $('res').classList.add('hidden'); startCam(); }
+});
+
+// ---------- history (this phone only)
+const HKEY = 'qrs-hist';
+const getHist = () => { try { return JSON.parse(store.get(HKEY) || '[]'); } catch (e) { return []; } };
+const renderHist = () => { const h = getHist(); $('histBox').classList.toggle('hidden', !h.length); $('hist').innerHTML = h.map((s, i) => `<li><button type="button" data-i="${i}">${escH(s.length > 90 ? `${s.slice(0, 90)}…` : s)}</button></li>`).join(''); };
+const addHist = (s) => { const h = [s, ...getHist().filter((x) => x !== s)].slice(0, 10); store.set(HKEY, JSON.stringify(h)); renderHist(); };
+$('hist').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) showResult(getHist()[+b.dataset.i], true); });
+$('histClear').addEventListener('click', () => { store.set(HKEY, '[]'); renderHist(); });
+
+// ---------- camera
+const video = $('video');
+let stream = null, facing = 'environment', scanning = false, busy = false;
+const stopCam = () => { scanning = false; if (stream) stream.getTracks().forEach((tr) => tr.stop()); stream = null; $('cam').classList.add('hidden'); };
+const tick = async () => {
+  if (!scanning) return;
+  if (!busy && video.readyState >= 2 && video.videoWidth) {
+    busy = true;
+    try { const v = await decodeFrom(video, video.videoWidth, video.videoHeight); if (v && scanning) { if (navigator.vibrate) navigator.vibrate(80); stopCam(); showResult(v); } } catch (e) { /* keep trying */ }
+    busy = false;
+  }
+  if (scanning) setTimeout(() => requestAnimationFrame(tick), 120);
+};
+const startCam = async () => {
+  showErr('');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showErr(t('noCam')); return; }
+  stopCam();
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 1280 } }, audio: false });
+    video.srcObject = stream; await video.play();
+    $('cam').classList.remove('hidden'); $('res').classList.add('hidden');
+    const track = stream.getVideoTracks()[0], caps = track.getCapabilities ? track.getCapabilities() : {};
+    $('torchBtn').classList.toggle('hidden', !caps.torch);
+    scanning = true; if (!detector) loadJsQR().catch(() => {}); tick();
+  } catch (e) { stopCam(); showErr(t('noCam')); }
+};
+let torchOn = false;
+$('camBtn').addEventListener('click', startCam);
+$('closeBtn').addEventListener('click', stopCam);
+$('flipBtn').addEventListener('click', () => { facing = facing === 'environment' ? 'user' : 'environment'; startCam(); });
+$('torchBtn').addEventListener('click', () => { const tr = stream && stream.getVideoTracks()[0]; if (tr) { torchOn = !torchOn; tr.applyConstraints({ advanced: [{ torch: torchOn }] }).catch(() => {}); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopCam(); });
+
+// ---------- photo
+const readFile = (file) => {
+  if (!file || !/^image\//.test(file.type)) return;
+  stopCam(); showErr(''); $('res').classList.add('hidden');
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = async () => {
+    let v = null;
+    try { v = await decodeFrom(img, img.naturalWidth, img.naturalHeight); } catch (e) { v = null; }
+    URL.revokeObjectURL(url);
+    if (v) showResult(v); else showErr(t('noQR'));
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); showErr(t('noQR')); };
+  img.src = url;
+};
+$('fileBtn').addEventListener('click', () => $('file').click());
+$('file').addEventListener('change', (e) => { readFile(e.target.files[0]); e.target.value = ''; });
+const drop = $('drop');
+['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', (e) => readFile(e.dataTransfer.files[0]));
+document.addEventListener('paste', (e) => { const f = [...(e.clipboardData ? e.clipboardData.files : [])].find((x) => /^image\//.test(x.type)); if (f) readFile(f); });
+
+// ---------- language
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'en-IN' : lang;
+  $('langSel').value = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('article').innerHTML = t('article');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  $('home').href = `https://nextgrade.in${PREFIX[lang]}/tools/`;
+  if (last && !$('res').classList.contains('hidden')) showResult(last.raw, true);
+};
+$('langSel').addEventListener('change', (e) => { lang = LANGS.includes(e.target.value) ? e.target.value : 'en'; store.set('qrs-lang', lang); applyLang(); });
+$('year').textContent = new Date().getFullYear();
+applyLang(); renderHist();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ?selftest: checks the pure helpers and the page set-up
+if (params.has('selftest')) {
+  const out = document.createElement('pre'); out.id = 'selftest'; document.body.appendChild(out);
+  let pass = 0, fail = 0;
+  const ok = (name, cond, info) => { if (cond) pass++; else fail++; out.textContent += `${cond ? '✓' : '✗'} ${name}${cond ? '' : ` ${info || ''}`}\n`; };
+  const eq = (name, a, b) => ok(name, JSON.stringify(a) === JSON.stringify(b), `got ${JSON.stringify(a)} want ${JSON.stringify(b)}`);
+  const u = parseQR('upi://pay?pa=shop@okaxis&pn=Ram%20Store&am=150.00&cu=INR');
+  eq('upi parts', [u.type, u.pa, u.pn, u.am], ['upi', 'shop@okaxis', 'Ram Store', '150.00']);
+  const w = parseQR('WIFI:T:WPA;S:Cafe Guest;P:pa\\;ss123;;');
+  eq('wifi parts', [w.type, w.ssid, w.pass, w.sec], ['wifi', 'Cafe Guest', 'pa;ss123', 'WPA']);
+  eq('url host', parseQR('https://nextgrade.in/tools/').host, 'nextgrade.in');
+  eq('www link', parseQR('www.example.com/x').raw, 'https://www.example.com/x');
+  eq('tel', parseQR('tel:+919800000000').num, '+919800000000');
+  eq('sms', [parseQR('SMSTO:12345:hello: there').num, parseQR('SMSTO:12345:hello: there').body], ['12345', 'hello: there']);
+  eq('vcard name', parseQR('BEGIN:VCARD\nVERSION:3.0\nFN:Asha Rao\nTEL;TYPE=CELL:98000\nEND:VCARD').name, 'Asha Rao');
+  eq('plain text', parseQR('hello world').type, 'text');
+  eq('risk ip', linkRisk('192.168.1.10'), 'high');
+  eq('risk punycode', linkRisk('xn--80ak6aa92e.com'), 'high');
+  eq('risk short', linkRisk('bit.ly'), 'short');
+  eq('risk ok', linkRisk('sbi.co.in'), 'ok');
+  ok('4 UI languages', LANGS.every((l) => T[l] && T[l].article && T[l].faq.length === 5 && Object.keys(T[l].kind).length === 8));
+  const wc = (l) => stripTags(T[l].article + T[l].faq.flat().join(' ')).split(/\s+/).filter(Boolean).length;
+  ok('article + FAQ 600+ words (en)', wc('en') >= 600, String(wc('en')));
+  ok('article + FAQ 600+ words (hinglish)', wc('hinglish') >= 600, String(wc('hinglish')));
+  ok('article + FAQ 600+ words (hi)', wc('hi') >= 600, String(wc('hi')));
+  showResult('upi://pay?pa=a@b&pn=<x>', true);
+  ok('result escapes html', !$('res').querySelector('x') && $('res').textContent.includes('<x>'));
+  $('res').classList.add('hidden');
+  out.textContent += `\n${fail ? '❌' : '✅'} ${pass} passed, ${fail} failed`;
+  document.title = `${fail ? 'FAIL' : 'PASS'} ${pass}/${pass + fail}`;
+}
+</script>
+</body>
+</html>
