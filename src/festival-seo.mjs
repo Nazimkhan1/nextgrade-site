@@ -15,6 +15,7 @@
  * 491, "when is new year", "hindu new year 2027"); January festivals written before their season.
  */
 import { fmt, weekday } from './festival-dates.mjs';
+import { FEST_SEO_FEB } from './festival-seo-feb.mjs'; // 31 Dec 2026: Vasant Panchami, Maha Shivratri, Holi
 
 const isLeap = (y) => y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
 const nextLeap = (y) => { let n = y + 1; while (!isLeap(n)) n += 1; return n; };
@@ -1088,4 +1089,5 @@ const festSeo = (slug, code, nd) => {
   };
 };
 
+Object.assign(FEST_SEO, FEST_SEO_FEB);
 export { FEST_SEO, festSeo };
