@@ -205,6 +205,18 @@ export const PAIRS = {
       ['तारीख़ निकल गई, पर दुआएँ अब भी वैसी ही हैं। बिलेटेड हैप्पी एनिवर्सरी!', 'The date has passed, but the prayers are the same. Happy belated anniversary!'],
       ['सच्चे प्यार का जश्न एक दिन का नहीं होता — इसलिए मेरी बधाई अब भी वक़्त पर है!', 'True love is not celebrated on one day only — so my wishes are still on time!'],
     ]],
+    ['two-line', H('✌️ 2 लाइन वाली शुभकामनाएँ', '✌️ 2-line wishes', '✌️ 2 line wali wishes', '✌️ ২ লাইনের শুভেচ্ছা'), [
+      ["साथ यूँ ही बना रहे, प्यार यूँ ही बढ़ता रहे।\nसालगिरह मुबारक!", "May you stay together like this and your love keep growing.\nHappy anniversary!"],
+      ["एक और साल, वही प्यार, वही साथ।\nहैप्पी एनिवर्सरी!", "One more year, the same love, the same togetherness.\nHappy anniversary!"],
+      ["आप दोनों की जोड़ी हमेशा सलामत रहे।\nशादी की सालगिरह मुबारक हो!", "May your pair always stay blessed.\nHappy wedding anniversary!"],
+      ["हर साल का साथ, हर पल की ख़ुशी।\nसालगिरह की शुभकामनाएँ!", "Together every year, happy every moment.\nHappy anniversary!"],
+      ["रिश्ता प्यार का, भरोसा उम्र भर का।\nहैप्पी एनिवर्सरी!", "A bond of love, a trust for life.\nHappy anniversary!"],
+      ["आपकी जोड़ी देखकर प्यार पर भरोसा होता है।\nसालगिरह मुबारक!", "Seeing you two makes us believe in love.\nHappy anniversary!"],
+      ["झगड़े कम, मुस्कानें ज़्यादा, साथ हमेशा।\nहैप्पी एनिवर्सरी!", "Fewer fights, more smiles, together always.\nHappy anniversary!"],
+      ["भगवान आप दोनों को हर ख़ुशी दे।\nशादी की सालगिरह की हार्दिक शुभकामनाएँ।", "May God give you both every happiness.\nHeartiest wishes on your wedding anniversary."],
+      ["तुम हो तो हर साल ख़ास है।\nहैप्पी एनिवर्सरी, मेरी जान।", "With you, every year is special.\nHappy anniversary, my love."],
+      ["साथ चले थे दो क़दम, आज पूरा सफ़र बन गया।\nसालगिरह मुबारक!", "We started with two steps; today it is a whole journey.\nHappy anniversary!"],
+    ]],
     ['short', H('✨ छोटी शुभकामनाएँ (स्टेटस)', '✨ Short wishes (status)', '✨ Chhoti wishes (status)', '✨ ছোট শুভেচ্ছা (স্ট্যাটাস)'), [
       ['सालगिरह मुबारक! 💐', 'Happy anniversary! 💐'], ['जोड़ी सलामत रहे! ❤️', 'Stay together forever! ❤️'], ['प्यार का एक और साल! 🥂', 'Cheers to another year of love! 🥂'], ['हमेशा साथ! 💑', 'Together forever! 💑'],
     ]],
@@ -606,7 +618,7 @@ export const WISH_TITLES = {
   'makar-sankranti': { hi: 'मकर संक्रांति 2027 की शुभकामनाएँ — 40+ हिंदी और English में (पतंग, तिल-गुड़, स्टेटस) | NextGrade', en: 'Happy Makar Sankranti 2027 Wishes in Hindi and English — 40+ Kite, Til-Gud and Status Messages | NextGrade', hinglish: 'Makar Sankranti 2027 Wishes — 40+ Hindi aur English (Patang, Til-Gud, Status) | NextGrade', bn: 'মকর সংক্রান্তি ২০২৭ — হিন্দি আর English-এ ৪০+ শুভেচ্ছা | NextGrade' },
   'merry-christmas': { hi: 'मेरी क्रिसमस की शुभकामनाएँ 2026 — 120+ हिंदी और English में, शायरी, कोट्स और स्टेटस | NextGrade', en: 'Merry Christmas Wishes 2026 in Hindi and English — 120+ Messages, Quotes for Friends, Family | NextGrade', hinglish: 'Merry Christmas Wishes 2026 Hindi English — 120+ Shayari, Quotes, Status, Dost, Family ke liye | NextGrade', bn: 'মেরি ক্রিসমাস শুভেচ্ছা ২০২৬ — ১২০+ হিন্দি আর English-এ, শায়েরি, কোটস আর স্ট্যাটাস | NextGrade' },
   'happy-new-year': { hi: 'हैप्पी न्यू ईयर 2027 की शुभकामनाएँ — 120+ हिंदी और English में, शायरी और स्टेटस | NextGrade', en: 'Happy New Year 2027 Wishes in Hindi and English — 120+ for Wife, Family, Friends, Boss | NextGrade', hinglish: 'Happy New Year 2027 Wishes in Hindi English — 120+ Shayari, Status, Wife, Dost, Boss ke liye | NextGrade', bn: 'হ্যাপি নিউ ইয়ার ২০২৭ শুভেচ্ছা — ১২০+ হিন্দি আর English-এ, শায়েরি ও স্ট্যাটাস | NextGrade' },
-  anniversary: { hi: 'शादी की सालगिरह की शुभकामनाएँ — 90+ रोमांटिक, पति-पत्नी, माँ-पापा के लिए (हिंदी + English) | NextGrade', en: 'Marriage Anniversary Wishes in Hindi and English — 90+ Romantic, for Wife, Husband, Parents | NextGrade', hinglish: 'Marriage Anniversary Wishes in Hindi English — 90+ Romantic, Wife, Husband, Maa-Papa, Beti-Damad ke liye | NextGrade', bn: 'বিবাহবার্ষিকীর শুভেচ্ছা — ৯০+ রোমান্টিক, স্বামী-স্ত্রী, মা-বাবার জন্য | NextGrade' },
+  anniversary: { hi: 'शादी की सालगिरह की शुभकामनाएँ — 100+ हिंदी और English में | NextGrade', en: 'Marriage Anniversary Wishes in Hindi and English — 100+ Romantic | NextGrade', hinglish: 'Marriage Anniversary Wishes in Hindi English — 100+ Romantic, 2 Line | NextGrade', bn: 'বিবাহবার্ষিকীর শুভেচ্ছা — ১০০+ রোমান্টিক, স্বামী-স্ত্রী, মা-বাবার জন্য | NextGrade' },
   'good-morning': { hi: 'गुड मॉर्निंग / सुप्रभात शुभकामनाएँ हिंदी और English में — 25+ पॉज़िटिव और भक्ति संदेश | NextGrade', en: 'Good Morning Wishes in Hindi and English — 25+ Positive and Devotional Messages | NextGrade', hinglish: 'Good Morning Wishes in Hindi English — 25+ Positive aur Bhakti Messages | NextGrade', bn: 'শুভ সকালের শুভেচ্ছা — হিন্দি, English আর বাংলায় ২৫+ | NextGrade' },
   'good-night': { hi: 'गुड नाइट / शुभ रात्रि शुभकामनाएँ हिंदी और English में — 20+ प्यारे संदेश | NextGrade', en: 'Good Night Wishes in Hindi and English — 20+ Sweet Messages | NextGrade', hinglish: 'Good Night Wishes in Hindi English — 20+ Pyaare Messages | NextGrade', bn: 'শুভ রাত্রির শুভেচ্ছা — হিন্দি, English আর বাংলায় ২০+ | NextGrade' },
 };
