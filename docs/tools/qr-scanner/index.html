@@ -1,0 +1,583 @@
+<!doctype html>
+<html data-prerendered="hi" lang="hi">
+<head>
+<!-- Google Analytics: counts visitors and tool downloads only --><script>(function(){if(!/(^|\.)nextgrade\.in$/.test(location.hostname))return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-NJ43J91EBJ';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-NJ43J91EBJ');var c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{if(this.download){var m=/\.([a-z0-9]{2,5})$/i.exec(this.download);gtag('event','tool_download',{tool_path:location.pathname,file_type:m?m[1].toLowerCase():''});}}catch(e){}return c.apply(this,arguments);};})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QR Code Scanner Online — कैमरा या फ़ोटो से स्कैन | NextGrade</title>
+<meta name="description" content="Free QR scanner: कैमरे या फ़ोटो/स्क्रीनशॉट से QR पढ़ें। लिंक, UPI ID और Wi-Fi पासवर्ड साफ़ दिखते हैं — खोलने से पहले जाँचें। कुछ अपलोड नहीं होता।">
+<meta name="theme-color" content="#1864ab">
+<link rel="canonical" href="https://nextgrade.in/tools/qr-scanner/">
+<meta property="og:title" content="QR Code Scanner — कैमरा या फ़ोटो से QR पढ़ें | NextGrade">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/css/6a45250a9a38.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QR Code Scanner","url":"https://nextgrade.in/tools/qr-scanner/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script type="application/ld+json" id="faqLd"></script>
+<style>
+:root { --bg: #e7f5ff; --card: #fff; --ink: #0b2540; --muted: #4a6078; --brand: #1864ab; --line: #c5e1fa; --soft: #f3f9ff; --ok: #2b8a3e; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px 24px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input { font: inherit; }
+.langsel { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin: 14px 0; box-shadow: 0 6px 20px rgba(24, 100, 171, .08); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.big { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1 1 180px; padding: 15px; font-size: 18px; font-weight: 800; border: 0; border-radius: 16px; background: var(--brand); color: #fff; cursor: pointer; }
+.big.alt { background: var(--card); color: var(--brand); border: 2px solid var(--brand); }
+.btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 12px; padding: 9px 14px; cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block; }
+.btn.go { background: var(--brand); color: #fff; border-color: var(--brand); }
+.cam { position: relative; margin-top: 12px; border-radius: 16px; overflow: hidden; background: #000; aspect-ratio: 1 / 1; max-height: 70vh; }
+.cam video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cam .frame { position: absolute; inset: 18%; border: 3px solid rgba(255, 255, 255, .9); border-radius: 18px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, .35); pointer-events: none; }
+.cam .camtools { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; gap: 8px; justify-content: center; }
+.cam .camtools button { background: rgba(0, 0, 0, .55); color: #fff; border: 1px solid rgba(255, 255, 255, .4); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.drop { margin-top: 12px; border: 2px dashed var(--line); border-radius: 16px; padding: 18px; text-align: center; color: var(--muted); }
+.drop.over { border-color: var(--brand); background: var(--soft); }
+@media (pointer: coarse) { .drop { display: none; } }
+.res { margin-top: 12px; border: 2px solid var(--ok); border-radius: 16px; padding: 12px; background: var(--soft); }
+.res h2 { font-size: 17px; margin: 0 0 6px; }
+.res .val { font-size: 18px; font-weight: 600; word-break: break-all; white-space: pre-wrap; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin: 6px 0; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 6px 0; }
+.kv dt { color: var(--muted); font-weight: 600; }
+.kv dd { margin: 0; font-weight: 700; word-break: break-all; }
+.note { border-radius: 12px; padding: 10px 12px; margin: 10px 0; font-size: 15px; }
+.note.err { background: #fff5f5; border: 1px solid #ffc9c9; color: #a61e1e; }
+.note.warn { background: var(--soft); border: 1px solid #ffe066; }
+.hist { margin: 8px 0 0; padding-left: 18px; }
+.hist li { margin: 4px 0; word-break: break-all; }
+.hist button { border: 0; background: none; color: var(--brand); cursor: pointer; padding: 0; text-align: left; font: inherit; }
+.hidden { display: none !important; }
+.info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 8px 0 6px; }
+details.faq { border-top: 1px solid var(--line); padding: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin: 18px 0; }
+footer a { color: var(--muted); }
+#selftest { white-space: pre-wrap; background: #111; color: #9f9; padding: 10px; font-size: 12px; border-radius: 8px; }
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script><style id="ngc-css">.ngc{font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.7;color:var(--text);-webkit-text-size-adjust:100%}.ngc *{box-sizing:border-box}.ngc a{color:var(--brand)}.ngc[hidden]{display:none!important}.ngc-top{position:sticky;top:0;z-index:1000}.ngc{width:100%;align-self:stretch;flex:0 0 auto;text-align:left}.ngc .site-head,.ngc .site-foot{display:block;margin:0;justify-content:initial;align-items:initial}.ngc .site-head{position:relative;background:var(--bg);padding:0}.ngc details{background:none;border:0;padding:0;margin:0;border-radius:0;box-shadow:none}.ngc summary{background:none;border:0;margin:0}.ngc ul,.ngc li{margin:0}.ngc h4{font-family:inherit;line-height:1.3}.ngc nav{background:none;border:0;padding:0}.ngc .site-foot{text-align:left}.ngc .theme-btn{display:none}
+.ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  --max: 1080px;
+}
+@media (prefers-color-scheme: dark){.ngc{
+    --bg: #17120e;
+    --surface: #211a14;
+    --text: #f4ebe1;
+    --muted: #b9a998;
+    --line: #3a2f25;
+    --brand: #ff8a4c;
+    --brand-ink: #1b120b;
+    --accent: #b197fc;
+    --soft: #2b2017;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }}
+:root[data-theme="light"] .ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  color-scheme: light;
+}
+:root[data-theme="dark"] .ngc{
+  --bg: #17120e;
+  --surface: #211a14;
+  --text: #f4ebe1;
+  --muted: #b9a998;
+  --line: #3a2f25;
+  --brand: #ff8a4c;
+  --brand-ink: #1b120b;
+  --accent: #b197fc;
+  --soft: #2b2017;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+.ngc .theme-btn{ display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+.ngc .theme-btn:hover{ border-color: var(--brand); }
+.ngc .theme-btn .t-sun{ display: none; }
+:root[data-theme="dark"] .ngc .theme-btn .t-sun{ display: inline; }
+:root[data-theme="dark"] .ngc .theme-btn .t-moon{ display: none; }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ngc .theme-btn .t-sun{ display: inline; }:root:not([data-theme="light"]) .ngc .theme-btn .t-moon{ display: none; }}
+.ngc .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+.ngc .site-head{ position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.ngc .site-head .wrap{ display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+.ngc .logo{ display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+.ngc .logo-mark{ width: 34px; height: 34px; display: block; filter: drop-shadow(0 3px 6px rgba(217, 72, 15, 0.3)); }
+.ngc .logo b{ color: #e8590c; font-weight: 800; }
+.ngc .nav{ display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
+.ngc .nav > a,.ngc .nav-group > summary{ color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.ngc .nav-group > summary{ list-style: none; display: flex; align-items: center; gap: 4px; user-select: none; }
+.ngc .nav-group > summary::-webkit-details-marker{ display: none; }
+.ngc .nav-group > summary::after{ content: '▾'; font-size: 11px; color: var(--muted); transition: transform .15s; }
+.ngc .nav-group[open] > summary::after{ transform: rotate(180deg); }
+.ngc .nav > a:hover,.ngc .nav > a[aria-current="page"],.ngc .nav-group > summary:hover,.ngc .nav-group > summary[aria-current="page"],.ngc .nav-group[open] > summary{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group{ position: relative; }
+.ngc .nav-group ul{ position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; list-style: none; margin: 0; padding: 6px; min-width: 210px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);; max-height: calc(100vh - 90px); overflow-y: auto; overscroll-behavior: contain; }
+.ngc .nav-group li a{ display: block; padding: 9px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.ngc .nav-group li a:hover,.ngc .nav-group li a:focus-visible{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group li a[aria-current="page"]{ color: var(--brand); }
+.ngc .nav-group li:first-child a{ border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; margin-bottom: 4px; }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: column; align-items: flex-start; padding-top: 8px; padding-bottom: 8px; gap: 4px; }.ngc .nav{ margin-left: -10px; }.ngc .nav > a,.ngc .nav-group > summary{ font-size: 14px; padding: 5px 8px; }.ngc .nav-group{ position: static; }.ngc .nav-group ul{ left: 16px; right: 16px; top: 100%; min-width: 0; }.ngc .nav-group li a{ white-space: normal; }}
+.ngc .site-foot{ border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0; font-size: 15px; color: var(--muted); }
+.ngc .site-foot .wrap{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.ngc .site-foot nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+.ngc .site-foot a{ color: var(--muted); }
+.ngc .head-right{ display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.ngc .lang-menu{ position: relative; }
+.ngc .lang-menu summary{ list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); white-space: nowrap; }
+.ngc .lang-menu summary::-webkit-details-marker{ display: none; }
+.ngc .lang-menu summary::after{ content: '▾'; font-size: 12px; color: var(--muted); }
+.ngc .lang-menu[open] summary{ border-color: var(--brand); }
+.ngc .lang-menu ul{ position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; list-style: none; margin: 0; padding: 6px; min-width: 160px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.ngc .lang-menu li a{ display: block; padding: 8px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; }
+.ngc .lang-menu li a:hover{ background: var(--soft); }
+.ngc .lang-menu li a[aria-current="true"]{ color: var(--brand); }
+@media (max-width: 640px){.ngc .site-head .wrap{ position: relative; }.ngc .head-right{ width: 100%; }.ngc .lang-menu{ position: absolute; top: 8px; right: 16px; }}
+.ngc .menu-btn{ display: none; }
+.ngc .site-foot{ background: var(--surface); }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: row; align-items: center; flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; min-height: 56px; }.ngc .head-right{ width: auto; gap: 6px; }.ngc .lang-menu{ position: relative; top: auto; right: auto; }.ngc .menu-btn{ display: grid; place-items: center; width: 42px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 20px; cursor: pointer; }.ngc .nav{ display: none; }.ngc.menu-open .nav{ display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 10px 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(0, 0, 0, .12); max-height: calc(100vh - 56px); overflow-y: auto; }.ngc.menu-open .nav > a,.ngc.menu-open .nav-group > summary{ font-size: 16px; padding: 12px 12px; }.ngc.menu-open .nav-group ul{ position: static; box-shadow: none; border: 0; padding: 0 0 6px 12px; background: transparent;; max-height: none; overflow: visible; }.ngc.menu-open .nav-group li:first-child a{ border-bottom: 0; margin-bottom: 0; }}
+.ngc main > .wrap > section:not([class]){ padding: 10px 0; }
+.ngc main > .wrap > section > h2:first-child{ margin-top: 22px; }
+.ngc .site-foot{ padding: 36px 0 24px; }
+.ngc .site-foot .wrap{ display: block; }
+.ngc .foot-cols{ display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 24px; }
+.ngc .foot-cols h4{ margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--text); }
+.ngc .foot-cols nav{ display: flex; flex-direction: column; gap: 8px; }
+.ngc .foot-cols nav a{ text-decoration: none; }
+.ngc .foot-cols nav a:hover{ color: var(--brand); }
+.ngc .foot-brand .logo{ text-decoration: none; }
+.ngc .foot-brand p{ margin: 10px 0 0; font-size: 14px; line-height: 1.6; max-width: 280px; }
+.ngc .foot-bottom{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
+.ngc .foot-bottom nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 900px){.ngc .foot-cols{ grid-template-columns: 1fr 1fr; }.ngc .foot-brand{ grid-column: 1 / -1; }}
+.ngc .foot-bottom a{ text-decoration: none; }
+.ngc .foot-bottom a:hover{ color: var(--brand); }
+@media (max-width: 440px){.ngc .head-right{ gap: 5px; }.ngc .lang-menu summary{ padding: 6px 9px; gap: 4px; }.ngc .theme-btn,.ngc .menu-btn{ width: 36px; height: 36px; }.ngc .lang-menu summary::after{ display: none; }}
+@media (max-width: 400px){.ngc .logo{ font-size: 18px; gap: 6px; }.ngc .logo-mark{ width: 30px; height: 30px; }}</style><style id="ngc-tool">header:not(.site-head):has(> a.brand):has(> select.langsel){display:none!important}footer:not(.site-foot){display:none!important}header:not(.site-head)>a.brand,header:not(.site-head) select.langsel{display:none!important}:where(h1,h2,h3):not(.ngc *){font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif!important;letter-spacing:-.01em}:where(h1):not(.ngc *){font-weight:800}.ng-busy{width:22px;height:22px;border:3px solid #eadfce;border-top-color:#e8590c;border-radius:50%;animation:ngbusy .8s linear infinite;flex:none;align-self:center;margin-right:4px}.ng-busy[hidden]{display:none!important}@keyframes ngbusy{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.ng-busy{animation-duration:2.4s}}</style><script>(function(){var n=0,t=0;function show(o){document.querySelectorAll('.ng-busy').forEach(function(b){b.hidden=!o;});}
+window.ngBusy=function(p){if(!p||typeof p.then!=='function')return p;n++;if(!t)t=setTimeout(function(){t=0;if(n)show(true);},150);var done=function(){n--;if(!n){if(t){clearTimeout(t);t=0;}show(false);}};p.then(done,done);return p;};})();</script><style id="ngc-colors">@media (prefers-color-scheme: light){:root:root:not([data-theme=dark]){--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#fffaf3!important}}@media (prefers-color-scheme: dark){:root:root:not([data-theme=light]){--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html:not([data-theme=light]),html:not([data-theme=light]) body{background:#17120e!important}}:root:root[data-theme=light]{--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html[data-theme=light],html[data-theme=light] body{background:#fffaf3!important}:root:root[data-theme=dark]{--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html[data-theme=dark],html[data-theme=dark] body{background:#17120e!important}:where(button,select,input,textarea):where(:not(.ngc *)){color:var(--ink,inherit)}</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c79c0e96af3466f826210eb91f124a0"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<div class="ngc ngc-top" data-ngc="hi"><header class="site-head"><div class="wrap">
+<a class="logo" href="/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="काम चल रहा है…" title="काम चल रहा है…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/">होम</a><details class="nav-group"><summary>कहानियाँ</summary><ul><li><a href="/kahani/">सभी कहानियाँ</a></li><li><a href="/kahani/panchatantra/">पंचतंत्र</a></li><li><a href="/kahani/akbar-birbal/">अकबर-बीरबल</a></li><li><a href="/kahani/tenali-raman/">तेनाली राम</a></li><li><a href="/kahani/jataka/">जातक कथाएँ</a></li><li><a href="/kahani/aesop/">ईसप की कहानियाँ</a></li><li><a href="/kahani/lok-katha/">लोक कथाएँ</a></li></ul></details><details class="nav-group"><summary>पढ़ाई</summary><ul><li><a href="/nibandh/">निबंध</a></li><li><a href="/speech/">भाषण</a></li><li><a href="/paheliyan/">पहेलियाँ</a></li><li><a href="/full-form/">फुल फॉर्म</a></li><li><a href="/naam/">बच्चों के नाम</a></li><li><a href="/vilom-shabd/">विलोम शब्द</a></li><li><a href="/paryayvachi-shabd/">पर्यायवाची शब्द</a></li><li><a href="/muhavare/">मुहावरे</a></li><li><a href="/application/">एप्लीकेशन फ़ॉर्मेट</a></li></ul></details><details class="nav-group"><summary>त्योहार</summary><ul><li><a href="/festivals/">सभी त्योहार</a></li><li><a href="/festivals/2027/">त्योहार 2027 कब है</a></li><li><a href="/kitne-din-baaki/">कितने दिन बाक़ी</a></li><li><a href="/calendar/2027/">कैलेंडर 2027</a></li><li><a href="/holidays/2027/">छुट्टियाँ 2027</a></li><li><a href="/bangla-tarikh/">आज की बांग्ला तारीख़</a></li><li><a href="/wishes/">शुभकामनाएँ</a></li><li><a href="/wish-card/">बधाई कार्ड</a></li><li><a href="/shaadi-card/">शादी कार्ड</a></li><li><a href="/naam-wali-image/">नाम वाली इमेज</a></li><li><a href="/islamic-calendar/">इस्लामी कैलेंडर</a></li></ul></details><details class="nav-group"><summary>गेम्स</summary><ul><li><a href="/games/">सभी गेम्स</a></li><li><a href="/khel/">देसी खेलों के नियम</a></li></ul></details><details class="nav-group"><summary>सीखो-खेलो</summary><ul><li><a href="/kids/">सभी विषय</a></li><li><a href="/kids/ginti/">गिनती 1 से 100</a></li><li><a href="/kids/pahade/">पहाड़े 2 से 20</a></li><li><a href="/kids/abc/">ABC — अंग्रेज़ी अक्षर</a></li><li><a href="/kids/hindi-varnamala/">क-ख-ग — हिंदी वर्णमाला</a></li><li><a href="/kids/barakhadi/">बारहखड़ी (क का कि की)</a></li><li><a href="/kids/matra/">मात्रा वाले शब्द</a></li><li><a href="/kids/bangla-bornomala/">बांग्ला वर्णमाला (অ-আ-ক-খ)</a></li><li><a href="/kids/urdu-haroof/">उर्दू हुरूफ़ (अलिफ़ बे पे)</a></li><li><a href="/tools/jaadui-slate/?lang=hi">जादुई स्लेट</a></li></ul></details><details class="nav-group"><summary>टूल्स</summary><ul><li><a href="/tools/">सभी टूल्स</a></li><li><a href="/tools/card-print/?lang=hi">कार्ड प्रिंट (आधार, PAN)</a></li><li><a href="/calculator/">कैलकुलेटर</a></li><li><a href="/mausam/">मौसम</a></li><li><a href="/sarkari-guide/">सरकारी गाइड</a></li><li><a href="/kaise-karein/">कैसे करें</a></li><li><a href="/number-in-words/">नंबर शब्दों में</a></li><li><a href="/desi-naap/">देसी नाप-तोल</a></li><li><a href="/ghar-banane-ka-kharcha/">घर बनाने का ख़र्च</a></li><li><a href="/solar-calculator/">सोलर कैलकुलेटर</a></li><li><a href="/inverter-calculator/">इन्वर्टर कैलकुलेटर</a></li><li><a href="/rto/">RTO कोड</a></li><li><a href="/time/">दुनिया का समय</a></li><li><a href="/sunrise-sunset/">सूर्योदय-सूर्यास्त तुलना</a></li><li><a href="/currency/">विदेशी मुद्रा → रुपया</a></li><li><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a></li><li><a href="/nuskhe/">घरेलू नुस्खे</a></li><li><a href="/surya-namaskar/">सूर्य नमस्कार</a></li><li><a href="/pranayam/">प्राणायाम</a></li><li><a href="/apps/">ऐप्स</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="भाषा">🌐 <span>हिंदी</span></summary><ul><li><a href="/tools/qr-scanner/?lang=hi" hreflang="hi" lang="hi" aria-current="true">हिंदी ✓</a></li><li><a href="/tools/qr-scanner/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/qr-scanner/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/qr-scanner/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="डार्क / लाइट मोड" title="डार्क / लाइट मोड"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="मेनू">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="en" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/en/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="Working…" title="Working…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/en/">Home</a><details class="nav-group"><summary>Stories</summary><ul><li><a href="/en/kahani/">All stories</a></li><li><a href="/en/kahani/panchatantra/">Panchatantra</a></li><li><a href="/en/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/en/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/en/kahani/jataka/">Jataka Tales</a></li><li><a href="/en/kahani/aesop/">Aesop's Fables</a></li><li><a href="/en/kahani/lok-katha/">Folk Tales</a></li></ul></details><details class="nav-group"><summary>Study</summary><ul><li><a href="/en/nibandh/">Essays</a></li><li><a href="/en/speech/">Speeches</a></li><li><a href="/en/paheliyan/">Riddles</a></li><li><a href="/en/full-form/">Full Forms</a></li><li><a href="/en/naam/">Baby Names</a></li><li><a href="/en/vilom-shabd/">Vilom Shabd</a></li><li><a href="/en/paryayvachi-shabd/">Paryayvachi Shabd</a></li><li><a href="/en/muhavare/">Muhavare</a></li><li><a href="/en/application/">Application formats</a></li></ul></details><details class="nav-group"><summary>Festivals</summary><ul><li><a href="/en/festivals/">All festivals</a></li><li><a href="/en/festivals/2027/">Festival dates 2027</a></li><li><a href="/en/kitne-din-baaki/">Days left</a></li><li><a href="/en/calendar/2027/">Calendar 2027</a></li><li><a href="/en/holidays/2027/">Holidays 2027</a></li><li><a href="/en/bangla-tarikh/">Bangla date today</a></li><li><a href="/en/wishes/">Wishes</a></li><li><a href="/en/wish-card/">Wish Card</a></li><li><a href="/en/shaadi-card/">Shaadi Card</a></li><li><a href="/en/naam-wali-image/">Name on image</a></li><li><a href="/en/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/en/games/">All games</a></li><li><a href="/en/khel/">Rules of desi games</a></li></ul></details><details class="nav-group"><summary>Learn &amp; Play</summary><ul><li><a href="/en/kids/">All topics</a></li><li><a href="/en/kids/ginti/">Numbers 1 to 100</a></li><li><a href="/en/kids/pahade/">Tables 2 to 20</a></li><li><a href="/en/kids/abc/">ABC — Alphabet</a></li><li><a href="/en/kids/hindi-varnamala/">Hindi Alphabet (Varnamala)</a></li><li><a href="/en/kids/barakhadi/">Hindi Barakhadi (Ka Kaa Ki Kee)</a></li><li><a href="/en/kids/matra/">Hindi Matra Words</a></li><li><a href="/en/kids/bangla-bornomala/">Bengali Alphabet (Bornomala)</a></li><li><a href="/en/kids/urdu-haroof/">Urdu Alphabet (Alif Be Pe)</a></li><li><a href="/tools/jaadui-slate/?lang=en">Magic Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/en/tools/">All tools</a></li><li><a href="/tools/card-print/?lang=en">Card print (Aadhaar, PAN)</a></li><li><a href="/en/calculator/">Calculators</a></li><li><a href="/en/mausam/">Weather</a></li><li><a href="/en/sarkari-guide/">Government guides</a></li><li><a href="/en/kaise-karein/">How-to guides</a></li><li><a href="/en/number-in-words/">Number in words</a></li><li><a href="/en/desi-naap/">Desi units</a></li><li><a href="/en/ghar-banane-ka-kharcha/">House construction cost</a></li><li><a href="/en/solar-calculator/">Solar calculator</a></li><li><a href="/en/inverter-calculator/">Inverter calculator</a></li><li><a href="/en/rto/">RTO codes</a></li><li><a href="/en/time/">World time</a></li><li><a href="/en/sunrise-sunset/">Sunrise-sunset compare</a></li><li><a href="/en/currency/">Currency to rupee</a></li><li><a href="/en/ghoomne-ki-jagah/">Places to visit</a></li><li><a href="/en/nuskhe/">Home remedies</a></li><li><a href="/en/surya-namaskar/">Surya Namaskar</a></li><li><a href="/en/pranayam/">Pranayam</a></li><li><a href="/en/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Language">🌐 <span>English</span></summary><ul><li><a href="/tools/qr-scanner/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/qr-scanner/?lang=en" hreflang="en" lang="en" aria-current="true">English ✓</a></li><li><a href="/tools/qr-scanner/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/qr-scanner/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="hinglish" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/hinglish/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="Kaam chal raha hai…" title="Kaam chal raha hai…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/hinglish/">Home</a><details class="nav-group"><summary>Kahaniyan</summary><ul><li><a href="/hinglish/kahani/">Sabhi kahaniyan</a></li><li><a href="/hinglish/kahani/panchatantra/">Panchatantra</a></li><li><a href="/hinglish/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/hinglish/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/hinglish/kahani/jataka/">Jataka Kathayein</a></li><li><a href="/hinglish/kahani/aesop/">Aesop ki Kahaniyan</a></li><li><a href="/hinglish/kahani/lok-katha/">Lok Kathayein</a></li></ul></details><details class="nav-group"><summary>Padhai</summary><ul><li><a href="/hinglish/nibandh/">Nibandh</a></li><li><a href="/hinglish/speech/">Bhashan</a></li><li><a href="/hinglish/paheliyan/">Paheliyan</a></li><li><a href="/hinglish/full-form/">Full Forms</a></li><li><a href="/hinglish/naam/">Baby Names</a></li></ul></details><details class="nav-group"><summary>Tyohaar</summary><ul><li><a href="/hinglish/festivals/">Sabhi tyohaar</a></li><li><a href="/hinglish/festivals/2027/">Tyohaar 2027 kab hai</a></li><li><a href="/hinglish/kitne-din-baaki/">Kitne din baaki</a></li><li><a href="/hinglish/calendar/2027/">Calendar 2027</a></li><li><a href="/hinglish/holidays/2027/">Chhuttiyan 2027</a></li><li><a href="/hinglish/bangla-tarikh/">Aaj ki Bangla tarikh</a></li><li><a href="/hinglish/wishes/">Wishes</a></li><li><a href="/hinglish/wish-card/">Wish Card</a></li><li><a href="/hinglish/shaadi-card/">Shaadi Card</a></li><li><a href="/hinglish/naam-wali-image/">Naam wali image</a></li><li><a href="/hinglish/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/hinglish/games/">Sabhi games</a></li><li><a href="/hinglish/khel/">Desi khelon ke niyam</a></li></ul></details><details class="nav-group"><summary>Seekho-Khelo</summary><ul><li><a href="/hinglish/kids/">Sabhi topics</a></li><li><a href="/hinglish/kids/ginti/">Ginti 1 se 100</a></li><li><a href="/hinglish/kids/pahade/">Pahade 2 se 20</a></li><li><a href="/hinglish/kids/abc/">ABC Alphabet</a></li><li><a href="/hinglish/kids/hindi-varnamala/">Ka Kha Ga — Hindi Varnamala</a></li><li><a href="/hinglish/kids/barakhadi/">Barakhadi — Ka Kaa Ki Kee</a></li><li><a href="/hinglish/kids/matra/">Matra wale Shabd</a></li><li><a href="/hinglish/kids/bangla-bornomala/">Bangla Bornomala</a></li><li><a href="/hinglish/kids/urdu-haroof/">Urdu Haroof — Alif Be Pe</a></li><li><a href="/tools/jaadui-slate/?lang=hinglish">Jaadui Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/hinglish/tools/">Sabhi tools</a></li><li><a href="/tools/card-print/?lang=hinglish">Card print (Aadhaar, PAN)</a></li><li><a href="/hinglish/calculator/">Calculators</a></li><li><a href="/hinglish/mausam/">Mausam</a></li><li><a href="/hinglish/sarkari-guide/">Sarkari guide</a></li><li><a href="/hinglish/kaise-karein/">Kaise karein</a></li><li><a href="/hinglish/number-in-words/">Number in words</a></li><li><a href="/hinglish/desi-naap/">Desi naap-tol</a></li><li><a href="/hinglish/ghar-banane-ka-kharcha/">Ghar banane ka kharcha</a></li><li><a href="/hinglish/solar-calculator/">Solar calculator</a></li><li><a href="/hinglish/inverter-calculator/">Inverter calculator</a></li><li><a href="/hinglish/rto/">RTO code</a></li><li><a href="/hinglish/time/">Duniya ka time</a></li><li><a href="/hinglish/sunrise-sunset/">Sunrise-sunset tulna</a></li><li><a href="/hinglish/currency/">Videshi currency → Rupaya</a></li><li><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a></li><li><a href="/hinglish/nuskhe/">Gharelu nuskhe</a></li><li><a href="/hinglish/surya-namaskar/">Surya Namaskar</a></li><li><a href="/hinglish/pranayam/">Pranayam</a></li><li><a href="/hinglish/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Bhasha">🌐 <span>Hinglish</span></summary><ul><li><a href="/tools/qr-scanner/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/qr-scanner/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/qr-scanner/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn" aria-current="true">Hinglish ✓</a></li><li><a href="/tools/qr-scanner/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="bn" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/bn/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="কাজ চলছে…" title="কাজ চলছে…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/bn/">হোম</a><details class="nav-group"><summary>গল্প</summary><ul><li><a href="/bn/kahani/">সব গল্প</a></li><li><a href="/bn/kahani/panchatantra/">পঞ্চতন্ত্র</a></li><li><a href="/bn/kahani/akbar-birbal/">আকবর-বীরবল</a></li><li><a href="/bn/kahani/tenali-raman/">তেনালি রামন</a></li><li><a href="/bn/kahani/jataka/">জাতকের গল্প</a></li><li><a href="/bn/kahani/aesop/">ঈশপের গল্প</a></li><li><a href="/bn/kahani/lok-katha/">লোককথা</a></li></ul></details><details class="nav-group"><summary>পড়াশোনা</summary><ul><li><a href="/bn/nibandh/">রচনা</a></li><li><a href="/bn/speech/">বক্তৃতা</a></li><li><a href="/bn/paheliyan/">ধাঁধা</a></li><li><a href="/bn/full-form/">ফুল ফর্ম</a></li><li><a href="/bn/naam/">শিশুর নাম</a></li></ul></details><details class="nav-group"><summary>উৎসব</summary><ul><li><a href="/bn/festivals/">সব উৎসব</a></li><li><a href="/bn/festivals/2027/">উৎসবের তারিখ 2027</a></li><li><a href="/bn/kitne-din-baaki/">আর কত দিন</a></li><li><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a></li><li><a href="/bn/holidays/2027/">ছুটি 2027</a></li><li><a href="/bn/bangla-tarikh/">আজকের বাংলা তারিখ</a></li><li><a href="/bn/wishes/">শুভেচ্ছা</a></li><li><a href="/bn/wish-card/">উইশ কার্ড</a></li><li><a href="/bn/shaadi-card/">বিয়ের কার্ড</a></li><li><a href="/bn/naam-wali-image/">নামের ছবি</a></li><li><a href="/bn/islamic-calendar/">ইসলামি ক্যালেন্ডার</a></li></ul></details><details class="nav-group"><summary>গেম</summary><ul><li><a href="/bn/games/">সব গেম</a></li><li><a href="/bn/khel/">দেশি খেলার নিয়ম</a></li></ul></details><details class="nav-group"><summary>শেখো-খেলো</summary><ul><li><a href="/bn/kids/">সব বিষয়</a></li><li><a href="/bn/kids/ginti/">সংখ্যা ১ থেকে ১০০ (গণনা)</a></li><li><a href="/bn/kids/pahade/">নামতা ২ থেকে ২০</a></li><li><a href="/bn/kids/abc/">ABC — ইংরেজি বর্ণ</a></li><li><a href="/bn/kids/hindi-varnamala/">হিন্দি বর্ণমালা (ক-খ-গ)</a></li><li><a href="/bn/kids/barakhadi/">হিন্দি বারাখড়ি (ক কা কি কী)</a></li><li><a href="/bn/kids/matra/">হিন্দি মাত্রার শব্দ</a></li><li><a href="/bn/kids/bangla-bornomala/">বাংলা বর্ণমালা — অ আ ক খ</a></li><li><a href="/bn/kids/urdu-haroof/">উর্দু বর্ণমালা (আলিফ বে পে)</a></li><li><a href="/tools/jaadui-slate/?lang=bn">জাদু স্লেট</a></li></ul></details><details class="nav-group"><summary>টুলস</summary><ul><li><a href="/bn/tools/">সব টুলস</a></li><li><a href="/tools/card-print/?lang=bn">কার্ড প্রিন্ট (আধার, PAN)</a></li><li><a href="/bn/calculator/">ক্যালকুলেটর</a></li><li><a href="/bn/mausam/">আবহাওয়া</a></li><li><a href="/bn/sarkari-guide/">সরকারি গাইড</a></li><li><a href="/bn/kaise-karein/">কীভাবে করবেন</a></li><li><a href="/bn/number-in-words/">সংখ্যা কথায়</a></li><li><a href="/bn/desi-naap/">দেশি মাপ-ওজন</a></li><li><a href="/bn/ghar-banane-ka-kharcha/">বাড়ি তৈরির খরচ</a></li><li><a href="/bn/solar-calculator/">সোলার ক্যালকুলেটর</a></li><li><a href="/bn/inverter-calculator/">ইনভার্টার ক্যালকুলেটর</a></li><li><a href="/bn/rto/">RTO কোড</a></li><li><a href="/bn/time/">বিশ্বের সময়</a></li><li><a href="/bn/sunrise-sunset/">সূর্যোদয়-সূর্যাস্ত তুলনা</a></li><li><a href="/bn/currency/">বিদেশি মুদ্রা → টাকা</a></li><li><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a></li><li><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a></li><li><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a></li><li><a href="/bn/pranayam/">প্রাণায়াম</a></li><li><a href="/bn/apps/">অ্যাপ</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="ভাষা">🌐 <span>বাংলা</span></summary><ul><li><a href="/tools/qr-scanner/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/qr-scanner/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/qr-scanner/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/qr-scanner/?lang=bn" hreflang="bn" lang="bn" aria-current="true">বাংলা ✓</a></li></ul></details><button class="theme-btn" type="button" aria-label="ডার্ক / লাইট মোড" title="ডার্ক / লাইট মোড"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="মেনু">☰</button></div>
+</div></header></div>
+<div class="wrap">
+  <header>
+    <a class="brand" id="home" href="https://nextgrade.in/tools/">📷 NextGrade Tools<small data-t="brandSub">फ़्री टूल्स · कुछ अपलोड नहीं होता</small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title">📷 QR कोड स्कैनर — कैमरा या फ़ोटो से</h1>
+  <p class="sub" data-t="sub">कैमरे से QR स्कैन कीजिए या गैलरी की फ़ोटो / स्क्रीनशॉट चुनिए। लिंक, UPI ID, Wi-Fi पासवर्ड या नंबर साफ़ दिखेगा — खोलने से पहले जाँच लीजिए।</p>
+  <div class="privacy">🔒 <span data-t="privacy">स्कैन आपके फ़ोन के अंदर ही होता है। कैमरे का वीडियो या फ़ोटो कहीं अपलोड नहीं होती।</span></div>
+
+  <div class="card">
+    <div class="row">
+      <button class="big" id="camBtn" type="button">📷 <span data-t="camera">कैमरे से स्कैन</span></button>
+      <button class="big alt" id="fileBtn" type="button">🖼️ <span data-t="photo">फ़ोटो से स्कैन</span></button>
+      <input type="file" id="file" accept="image/*" class="hidden">
+    </div>
+    <div class="cam hidden" id="cam">
+      <video id="video" playsinline muted></video>
+      <div class="frame"></div>
+      <div class="camtools"><button type="button" id="flipBtn" data-t="flip"></button><button type="button" id="torchBtn" class="hidden" data-t="torch"></button><button type="button" id="closeBtn" data-t="close"></button></div>
+    </div>
+    <div class="drop" id="drop" data-t="drop">या QR वाली फ़ोटो यहाँ छोड़िए (कंप्यूटर पर)।</div>
+    <div class="note err hidden" id="err"></div>
+    <div class="res hidden" id="res" aria-live="polite"></div>
+    <div id="histBox" class="hidden"><p style="margin:12px 0 0;font-weight:700" data-t="histH"></p><ol class="hist" id="hist"></ol><button class="btn" type="button" id="histClear" data-t="histClear" style="margin-top:6px"></button></div>
+  </div>
+
+  <section class="info" id="article"><h2>QR कोड स्कैनर क्या करता है?</h2><p>QR कोड एक चौकोर काला-सफ़ेद पैटर्न होता है जिसमें कोई लिंक, UPI पेमेंट की जानकारी, Wi-Fi का पासवर्ड, फ़ोन नंबर या सादा टेक्स्ट छिपा होता है। यह स्कैनर कैमरे से या किसी फ़ोटो/स्क्रीनशॉट से उस पैटर्न को पढ़कर अंदर लिखी बात आपको साफ़-साफ़ दिखाता है। फ़र्क़ यह है कि यह <b>सीधे लिंक नहीं खोलता</b> — पहले दिखाता है कि लिंक कहाँ ले जाएगा, ताकि आप जाँच सकें।</p>
+<h2>कैसे स्कैन करें</h2><ul><li><b>कैमरे से:</b> “कैमरे से स्कैन” दबाइए, अनुमति दीजिए और QR को सफ़ेद डिब्बे के अंदर रखिए। मिलते ही फ़ोन हल्का-सा काँपेगा और जानकारी नीचे आ जाएगी।</li><li><b>फ़ोटो या स्क्रीनशॉट से:</b> WhatsApp पर आया QR या गैलरी की फ़ोटो हो, तो “फ़ोटो से स्कैन” दबाकर फ़ोटो चुनिए। दूसरा फ़ोन नहीं चाहिए।</li><li><b>कंप्यूटर पर:</b> QR वाली इमेज को सीधे डिब्बे में छोड़ दीजिए।</li></ul>
+<h2>UPI QR: धोखे से कैसे बचें</h2><p>UPI QR में पाने वाले की UPI ID (जैसे naam@bank), नाम और कभी-कभी रक़म होती है। यह स्कैनर यह सब साफ़ दिखाता है, ताकि पे करने से पहले आप मिला सकें कि पैसा सही दुकान या व्यक्ति को जा रहा है। सबसे ज़रूरी नियम: <b>पैसे लेने के लिए कभी QR स्कैन नहीं करना पड़ता, और कभी UPI PIN नहीं डालना पड़ता।</b> OLX/Marketplace पर “मैं QR भेजता हूँ, स्कैन करके पैसे ले लो” — यह सबसे आम धोखा है। दुकान पर लगे QR के ऊपर कोई दूसरा स्टिकर चिपका हो तो भी ध्यान रखिए।</p>
+<h2>लिंक वाले QR</h2><p>लिंक दिखने पर वेबसाइट का नाम (डोमेन) ध्यान से पढ़िए। बैंक, आधार, इनकम टैक्स या बिजली बिल के लिए असली नाम की स्पेलिंग में एक अक्षर का फ़र्क़ भी धोखा हो सकता है। छोटे (short) लिंक या सिर्फ़ नंबर वाले लिंक पर टूल चेतावनी देता है। वहाँ OTP, PIN, पासवर्ड या कार्ड नंबर डालने से पहले दो बार सोचिए।</p>
+<h2>Wi-Fi, कॉन्टैक्ट और टेक्स्ट</h2><p>रेस्टोरेंट या ऑफ़िस के Wi-Fi QR से नेटवर्क का नाम और पासवर्ड दिख जाता है — पासवर्ड कॉपी करके सेटिंग में डाल दीजिए। विज़िटिंग कार्ड वाले QR से नाम, नंबर और ईमेल मिलते हैं। सादे टेक्स्ट वाले QR का टेक्स्ट आप कॉपी या शेयर कर सकते हैं। पिछले कुछ स्कैन सिर्फ़ आपके फ़ोन में याद रहते हैं; “सूची साफ़ करें” से मिट जाते हैं।</p>
+<h2>QR स्कैन नहीं हो रहा? यह कीजिए</h2><ul><li>फ़ोन को QR से 15–25 सेमी दूर रखिए और हिलने मत दीजिए; QR पूरा सफ़ेद डिब्बे के अंदर हो।</li><li>अंधेरे में “टॉर्च” चालू कीजिए (जिन फ़ोन में होती है), या रोशनी की तरफ़ घूमिए।</li><li>स्क्रीन पर चमक (glare) हो तो फ़ोन थोड़ा तिरछा कीजिए।</li><li>फ़ोटो से स्कैन करते समय QR को क्रॉप करके बड़ा कीजिए — छोटा या धुंधला QR पढ़ा नहीं जाता।</li><li>फटा या मुड़ा हुआ QR हो तो सीधा करके दोबारा फ़ोटो लीजिए।</li></ul></section>
+  <section class="info"><h2 data-t="faqH"></h2><div id="faqList"><details class="faq"><summary>क्या यह QR स्कैनर मुफ़्त है, ऐप चाहिए?</summary><p>हाँ, मुफ़्त है और कोई ऐप इंस्टॉल नहीं करनी। ब्राउज़र में ही चलता है — Android, iPhone और कंप्यूटर सब पर।</p></details><details class="faq"><summary>स्क्रीनशॉट या WhatsApp फ़ोटो का QR कैसे स्कैन करें?</summary><p>“फ़ोटो से स्कैन” दबाइए और गैलरी से वह फ़ोटो चुनिए। टूल फ़ोटो के अंदर का QR पढ़ लेता है, दूसरे फ़ोन की ज़रूरत नहीं।</p></details><details class="faq"><summary>कैमरा नहीं खुल रहा?</summary><p>ब्राउज़र ने कैमरे की अनुमति माँगी हो तो “Allow” कीजिए। पहले मना कर दिया था तो एड्रेस बार के ताले (🔒) वाले निशान से कैमरा अनुमति चालू कीजिए। या “फ़ोटो से स्कैन” इस्तेमाल कीजिए।</p></details><details class="faq"><summary>क्या QR स्कैन करने से पैसे कट सकते हैं?</summary><p>सिर्फ़ स्कैन करने से नहीं। पैसे तब जाते हैं जब आप UPI ऐप में रक़म डालकर PIN डालते हैं। इसलिए स्कैन के बाद नाम और UPI ID मिला लीजिए, और पैसे लेने के लिए कभी PIN मत डालिए।</p></details><details class="faq"><summary>मेरी स्कैन की हुई जानकारी कहीं जाती है?</summary><p>नहीं। स्कैन फ़ोन के अंदर होता है और पिछले स्कैन भी सिर्फ़ इसी फ़ोन में रहते हैं।</p></details></div></section>
+  <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer">फ़्री QR स्कैनर</span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/tools/qr-maker/">QR code maker</a> · <a href="https://nextgrade.in/tools/qr-maker/upi/">UPI QR maker</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a><br><small>QR reading on some phones uses jsQR (Apache License 2.0).</small></footer>
+</div>
+
+<script>
+'use strict';
+// pure: read what kind of QR it is and pull out the useful parts
+const parseQR = (raw) => {
+  const s = String(raw || '').trim();
+  if (/^upi:\/\/pay\?/i.test(s)) {
+    const q = new URLSearchParams(s.slice(s.indexOf('?') + 1));
+    return { type: 'upi', pa: q.get('pa') || '', pn: q.get('pn') || '', am: q.get('am') || '', tn: q.get('tn') || '', raw: s };
+  }
+  if (/^WIFI:/i.test(s)) {
+    const f = {}; s.slice(5).replace(/(^|;)([A-Z]):((?:\\.|[^;])*)/gi, (_, __, k, v) => { f[k.toUpperCase()] = v.replace(/\\(.)/g, '$1'); return ''; });
+    return { type: 'wifi', ssid: f.S || '', pass: f.P || '', sec: f.T || '', raw: s };
+  }
+  if (/^https?:\/\//i.test(s)) { let host = ''; try { host = new URL(s).hostname; } catch (e) { /* bad url */ } return { type: 'url', host, raw: s }; }
+  if (/^tel:/i.test(s)) return { type: 'tel', num: s.slice(4), raw: s };
+  if (/^(smsto|sms):/i.test(s)) { const p = s.replace(/^(smsto|sms):/i, '').split(':'); return { type: 'sms', num: p[0], body: p.slice(1).join(':'), raw: s }; }
+  if (/^mailto:/i.test(s)) return { type: 'mail', to: s.slice(7).split('?')[0], raw: s };
+  if (/^BEGIN:VCARD/i.test(s)) {
+    const g = (k) => { const m = s.match(new RegExp(`^${k}[^:\\n]*:(.*)$`, 'im')); return m ? m[1].trim() : ''; };
+    return { type: 'vcard', name: g('FN') || g('N').replace(/;+/g, ' ').trim(), tel: g('TEL'), email: g('EMAIL'), raw: s };
+  }
+  if (/^www\.[^\s]+\.[a-z]{2,}/i.test(s)) return { type: 'url', host: s.split('/')[0], raw: `https://${s}` };
+  return { type: 'text', raw: s };
+};
+// pure: is this a link whose real address looks unusual (shortener, raw IP, punycode)?
+const linkRisk = (host) => {
+  const h = String(host || '').toLowerCase();
+  if (!h) return 'bad';
+  if (/^\d+\.\d+\.\d+\.\d+$/.test(h) || h.includes('xn--')) return 'high';
+  if (['bit.ly', 'tinyurl.com', 'cutt.ly', 't.ly', 'is.gd', 'rb.gy', 'shorturl.at', 'tiny.cc', 'ow.ly', 'rebrand.ly'].includes(h)) return 'short';
+  return 'ok';
+};
+
+const T = {
+  hinglish: {
+    brandSub: 'Free tools · kuch upload nahi hota', title: '📷 QR Code Scanner — camera ya photo se',
+    sub: 'Camera se QR scan kijiye ya gallery ki photo / screenshot chuniye. Link, UPI ID, Wi-Fi password ya number saaf dikhega — kholne se pehle jaanch lijiye.',
+    privacy: 'Scan aapke phone ke andar hi hota hai. Camera ki video ya photo kahin upload nahi hoti.',
+    camera: 'Camera se scan', photo: 'Photo se scan', flip: '🔄 Camera badlo', torch: '🔦 Torch', close: '✕ Band', drop: 'Ya QR wali photo yahan chhodiye (computer par).', footer: 'free QR scanner',
+    found: 'QR mil gaya', copy: 'Copy', copied: '✓ Copy ho gaya', share: 'Share', open: 'Link kholo', call: 'Call karo', sms: 'SMS likho', mail: 'Mail likho', again: 'Phir se scan',
+    kind: { url: 'Website link', upi: 'UPI payment QR', wifi: 'Wi-Fi', tel: 'Phone number', sms: 'SMS', mail: 'Email', vcard: 'Contact card', text: 'Text' },
+    f: { host: 'Website', pa: 'UPI ID', pn: 'Naam', am: 'Rakam (₹)', tn: 'Note', ssid: 'Wi-Fi naam', pass: 'Password', sec: 'Security', num: 'Number', body: 'Message', to: 'Email', name: 'Naam', tel: 'Phone', email: 'Email' },
+    risk: { high: '⚠️ Is link mein website ka naam nahi, IP number ya ajeeb akshar hain. Aise link aksar dhokhe wale hote hain — mat kholiye.', short: '⚠️ Yeh chhota (short) link hai — asli website kholne ke baad hi pata chalegi. Wahan OTP, PIN ya password kabhi mat daaliye.', ok: 'Website ka naam dhyaan se padhiye. Bank ya sarkari kaam ke liye wahi naam hona chahiye jo aap jaante hain.' },
+    upiWarn: '⚠️ Yeh QR paise <b>bhejne</b> ke liye hai. Paise <b>lene</b> ke liye kabhi QR scan nahi karna padta, na UPI PIN daalna padta. Koi kahe “scan karke PIN daalo, paise aayenge” — woh dhokha hai.',
+    wifiNote: 'Password copy karke Wi-Fi settings mein daal dijiye.',
+    noQR: 'Is photo mein QR nahi mila. QR poora, seedha aur saaf dikhe aisi photo lijiye, ya thoda paas se.', noCam: 'Camera nahi khula. Browser ko camera ki permission dijiye, ya “Photo se scan” use kijiye.', loading: 'Padh rahe hain…',
+    histH: 'Pichhle scan (sirf is phone mein)', histClear: 'List saaf karo',
+    article: `<h2>QR code scanner kya karta hai?</h2><p>QR code ek chaukor kaala-safed pattern hota hai jismein koi link, UPI payment ki jaankari, Wi-Fi ka password, phone number ya simple text chhupa hota hai. Yeh scanner camera se ya kisi photo/screenshot se us pattern ko padhkar andar likhi baat aapko saaf-saaf dikhata hai. Fark yeh hai ki yeh <b>seedha link nahi kholta</b> — pehle dikhata hai ki link kahan le jaayega, taaki aap jaanch sakein.</p>
+<h2>Kaise scan karein</h2><ul><li><b>Camera se:</b> “Camera se scan” dabaiye, permission dijiye aur QR ko safed dabbe ke andar rakhiye. Mil jaate hi phone halka sa vibrate karega aur jaankari neeche aa jaayegi.</li><li><b>Photo ya screenshot se:</b> WhatsApp par aaya QR ya gallery ki photo ho, to “Photo se scan” dabaiye aur photo chuniye. Doosra phone nahi chahiye.</li><li><b>Computer par:</b> QR wali image ko seedhe dabbe mein chhod dijiye.</li></ul>
+<h2>UPI QR: dhokhe se kaise bachein</h2><p>UPI QR mein paane wale ki UPI ID (jaise naam@bank), naam aur kabhi-kabhi rakam hoti hai. Yeh scanner yeh sab saaf dikhata hai, taaki pay karne se pehle aap mila sakein ki paisa sahi dukaan ya vyakti ko ja raha hai. Sabse zaroori niyam: <b>paise lene ke liye kabhi QR scan nahi karna padta, aur kabhi UPI PIN nahi daalna padta.</b> OLX/Marketplace par “main QR bhejta hoon, scan karke paise le lo” — yeh sabse aam dhokha hai. Dukaan par lage QR ke upar koi doosra sticker chipka ho to bhi dhyaan rakhiye.</p>
+<h2>Link wale QR</h2><p>Link dikhne par website ka naam (domain) dhyaan se padhiye. Bank, Aadhaar, income tax ya bijli bill ke liye asli naam ki spelling mein ek akshar ka fark bhi dhokha ho sakta hai. Chhote (short) link ya sirf number wale link par tool chetavani deta hai. Wahan OTP, PIN, password ya card number daalne se pehle do baar sochiye.</p>
+<h2>Wi-Fi, contact aur text</h2><p>Restaurant ya office ke Wi-Fi QR se network ka naam aur password dikh jaata hai — password copy karke settings mein daal dijiye. Visiting card wale QR se naam, number aur email milte hain. Saade text wale QR ka text aap copy ya share kar sakte hain. Pichhle kuch scan sirf aapke phone mein yaad rehte hain; “List saaf karo” se mit jaate hain.</p>
+<h2>QR scan nahi ho raha? Yeh kijiye</h2><ul><li>Phone ko QR se 15–25 cm door rakhiye aur hilne mat dijiye; QR poora safed dabbe ke andar ho.</li><li>Andhere mein “Torch” on kijiye (jin phone mein hota hai), ya roshni ki taraf ghoomiye.</li><li>Screen par chamak (glare) ho to phone thoda tircha kijiye.</li><li>Photo se scan karte samay QR ko crop karke bada kijiye — chhota ya dhundhla QR padha nahi jaata.</li><li>Phata hua ya mudha hua QR ho to seedha karke dobara photo lijiye.</li></ul>`,
+    faq: [
+      ['Kya yeh QR scanner free hai, app chahiye?', 'Haan, free hai aur koi app install nahi karni. Browser mein hi chalta hai — Android, iPhone aur computer sab par.'],
+      ['Screenshot ya WhatsApp photo ka QR kaise scan karein?', '“Photo se scan” dabaiye aur gallery se woh photo chuniye. Tool photo ke andar ka QR padh leta hai, doosre phone ki zaroorat nahi.'],
+      ['Camera nahi khul raha?', 'Browser ne camera ki permission maangi ho to “Allow” kijiye. Pehle mana kar diya tha to address bar ke taale (🔒) wale nishaan se camera permission on kijiye. Ya “Photo se scan” use kijiye.'],
+      ['Kya QR scan karne se paise kat sakte hain?', 'Sirf scan karne se nahi. Paise tab jaate hain jab aap UPI app mein rakam daalkar PIN daalte hain. Isliye scan ke baad naam aur UPI ID mila lijiye, aur paise lene ke liye kabhi PIN mat daaliye.'],
+      ['Meri scan ki hui jaankari kahin jaati hai?', 'Nahi. Scan phone ke andar hota hai aur pichhle scan bhi sirf isi phone mein rehte hain.'],
+    ],
+  },
+  hi: {
+    brandSub: 'फ़्री टूल्स · कुछ अपलोड नहीं होता', title: '📷 QR कोड स्कैनर — कैमरा या फ़ोटो से',
+    sub: 'कैमरे से QR स्कैन कीजिए या गैलरी की फ़ोटो / स्क्रीनशॉट चुनिए। लिंक, UPI ID, Wi-Fi पासवर्ड या नंबर साफ़ दिखेगा — खोलने से पहले जाँच लीजिए।',
+    privacy: 'स्कैन आपके फ़ोन के अंदर ही होता है। कैमरे का वीडियो या फ़ोटो कहीं अपलोड नहीं होती।',
+    camera: 'कैमरे से स्कैन', photo: 'फ़ोटो से स्कैन', flip: '🔄 कैमरा बदलें', torch: '🔦 टॉर्च', close: '✕ बंद', drop: 'या QR वाली फ़ोटो यहाँ छोड़िए (कंप्यूटर पर)।', footer: 'फ़्री QR स्कैनर',
+    found: 'QR मिल गया', copy: 'कॉपी', copied: '✓ कॉपी हुआ', share: 'शेयर', open: 'लिंक खोलें', call: 'कॉल करें', sms: 'SMS लिखें', mail: 'मेल लिखें', again: 'फिर से स्कैन',
+    kind: { url: 'वेबसाइट लिंक', upi: 'UPI पेमेंट QR', wifi: 'Wi-Fi', tel: 'फ़ोन नंबर', sms: 'SMS', mail: 'ईमेल', vcard: 'कॉन्टैक्ट कार्ड', text: 'टेक्स्ट' },
+    f: { host: 'वेबसाइट', pa: 'UPI ID', pn: 'नाम', am: 'रक़म (₹)', tn: 'नोट', ssid: 'Wi-Fi नाम', pass: 'पासवर्ड', sec: 'सिक्योरिटी', num: 'नंबर', body: 'मैसेज', to: 'ईमेल', name: 'नाम', tel: 'फ़ोन', email: 'ईमेल' },
+    risk: { high: '⚠️ इस लिंक में वेबसाइट का नाम नहीं, IP नंबर या अजीब अक्षर हैं। ऐसे लिंक अक्सर धोखे वाले होते हैं — मत खोलिए।', short: '⚠️ यह छोटा (short) लिंक है — असली वेबसाइट खोलने के बाद ही पता चलेगी। वहाँ OTP, PIN या पासवर्ड कभी मत डालिए।', ok: 'वेबसाइट का नाम ध्यान से पढ़िए। बैंक या सरकारी काम के लिए वही नाम होना चाहिए जो आप जानते हैं।' },
+    upiWarn: '⚠️ यह QR पैसे <b>भेजने</b> के लिए है। पैसे <b>लेने</b> के लिए कभी QR स्कैन नहीं करना पड़ता, न UPI PIN डालना पड़ता। कोई कहे “स्कैन करके PIN डालो, पैसे आएँगे” — वह धोखा है।',
+    wifiNote: 'पासवर्ड कॉपी करके Wi-Fi सेटिंग में डाल दीजिए।',
+    noQR: 'इस फ़ोटो में QR नहीं मिला। QR पूरा, सीधा और साफ़ दिखे ऐसी फ़ोटो लीजिए, या थोड़ा पास से।', noCam: 'कैमरा नहीं खुला। ब्राउज़र को कैमरे की अनुमति दीजिए, या “फ़ोटो से स्कैन” इस्तेमाल कीजिए।', loading: 'पढ़ रहे हैं…',
+    histH: 'पिछले स्कैन (सिर्फ़ इस फ़ोन में)', histClear: 'सूची साफ़ करें',
+    article: `<h2>QR कोड स्कैनर क्या करता है?</h2><p>QR कोड एक चौकोर काला-सफ़ेद पैटर्न होता है जिसमें कोई लिंक, UPI पेमेंट की जानकारी, Wi-Fi का पासवर्ड, फ़ोन नंबर या सादा टेक्स्ट छिपा होता है। यह स्कैनर कैमरे से या किसी फ़ोटो/स्क्रीनशॉट से उस पैटर्न को पढ़कर अंदर लिखी बात आपको साफ़-साफ़ दिखाता है। फ़र्क़ यह है कि यह <b>सीधे लिंक नहीं खोलता</b> — पहले दिखाता है कि लिंक कहाँ ले जाएगा, ताकि आप जाँच सकें।</p>
+<h2>कैसे स्कैन करें</h2><ul><li><b>कैमरे से:</b> “कैमरे से स्कैन” दबाइए, अनुमति दीजिए और QR को सफ़ेद डिब्बे के अंदर रखिए। मिलते ही फ़ोन हल्का-सा काँपेगा और जानकारी नीचे आ जाएगी।</li><li><b>फ़ोटो या स्क्रीनशॉट से:</b> WhatsApp पर आया QR या गैलरी की फ़ोटो हो, तो “फ़ोटो से स्कैन” दबाकर फ़ोटो चुनिए। दूसरा फ़ोन नहीं चाहिए।</li><li><b>कंप्यूटर पर:</b> QR वाली इमेज को सीधे डिब्बे में छोड़ दीजिए।</li></ul>
+<h2>UPI QR: धोखे से कैसे बचें</h2><p>UPI QR में पाने वाले की UPI ID (जैसे naam@bank), नाम और कभी-कभी रक़म होती है। यह स्कैनर यह सब साफ़ दिखाता है, ताकि पे करने से पहले आप मिला सकें कि पैसा सही दुकान या व्यक्ति को जा रहा है। सबसे ज़रूरी नियम: <b>पैसे लेने के लिए कभी QR स्कैन नहीं करना पड़ता, और कभी UPI PIN नहीं डालना पड़ता।</b> OLX/Marketplace पर “मैं QR भेजता हूँ, स्कैन करके पैसे ले लो” — यह सबसे आम धोखा है। दुकान पर लगे QR के ऊपर कोई दूसरा स्टिकर चिपका हो तो भी ध्यान रखिए।</p>
+<h2>लिंक वाले QR</h2><p>लिंक दिखने पर वेबसाइट का नाम (डोमेन) ध्यान से पढ़िए। बैंक, आधार, इनकम टैक्स या बिजली बिल के लिए असली नाम की स्पेलिंग में एक अक्षर का फ़र्क़ भी धोखा हो सकता है। छोटे (short) लिंक या सिर्फ़ नंबर वाले लिंक पर टूल चेतावनी देता है। वहाँ OTP, PIN, पासवर्ड या कार्ड नंबर डालने से पहले दो बार सोचिए।</p>
+<h2>Wi-Fi, कॉन्टैक्ट और टेक्स्ट</h2><p>रेस्टोरेंट या ऑफ़िस के Wi-Fi QR से नेटवर्क का नाम और पासवर्ड दिख जाता है — पासवर्ड कॉपी करके सेटिंग में डाल दीजिए। विज़िटिंग कार्ड वाले QR से नाम, नंबर और ईमेल मिलते हैं। सादे टेक्स्ट वाले QR का टेक्स्ट आप कॉपी या शेयर कर सकते हैं। पिछले कुछ स्कैन सिर्फ़ आपके फ़ोन में याद रहते हैं; “सूची साफ़ करें” से मिट जाते हैं।</p>
+<h2>QR स्कैन नहीं हो रहा? यह कीजिए</h2><ul><li>फ़ोन को QR से 15–25 सेमी दूर रखिए और हिलने मत दीजिए; QR पूरा सफ़ेद डिब्बे के अंदर हो।</li><li>अंधेरे में “टॉर्च” चालू कीजिए (जिन फ़ोन में होती है), या रोशनी की तरफ़ घूमिए।</li><li>स्क्रीन पर चमक (glare) हो तो फ़ोन थोड़ा तिरछा कीजिए।</li><li>फ़ोटो से स्कैन करते समय QR को क्रॉप करके बड़ा कीजिए — छोटा या धुंधला QR पढ़ा नहीं जाता।</li><li>फटा या मुड़ा हुआ QR हो तो सीधा करके दोबारा फ़ोटो लीजिए।</li></ul>`,
+    faq: [
+      ['क्या यह QR स्कैनर मुफ़्त है, ऐप चाहिए?', 'हाँ, मुफ़्त है और कोई ऐप इंस्टॉल नहीं करनी। ब्राउज़र में ही चलता है — Android, iPhone और कंप्यूटर सब पर।'],
+      ['स्क्रीनशॉट या WhatsApp फ़ोटो का QR कैसे स्कैन करें?', '“फ़ोटो से स्कैन” दबाइए और गैलरी से वह फ़ोटो चुनिए। टूल फ़ोटो के अंदर का QR पढ़ लेता है, दूसरे फ़ोन की ज़रूरत नहीं।'],
+      ['कैमरा नहीं खुल रहा?', 'ब्राउज़र ने कैमरे की अनुमति माँगी हो तो “Allow” कीजिए। पहले मना कर दिया था तो एड्रेस बार के ताले (🔒) वाले निशान से कैमरा अनुमति चालू कीजिए। या “फ़ोटो से स्कैन” इस्तेमाल कीजिए।'],
+      ['क्या QR स्कैन करने से पैसे कट सकते हैं?', 'सिर्फ़ स्कैन करने से नहीं। पैसे तब जाते हैं जब आप UPI ऐप में रक़म डालकर PIN डालते हैं। इसलिए स्कैन के बाद नाम और UPI ID मिला लीजिए, और पैसे लेने के लिए कभी PIN मत डालिए।'],
+      ['मेरी स्कैन की हुई जानकारी कहीं जाती है?', 'नहीं। स्कैन फ़ोन के अंदर होता है और पिछले स्कैन भी सिर्फ़ इसी फ़ोन में रहते हैं।'],
+    ],
+  },
+  en: {
+    brandSub: 'Free tools · nothing is uploaded', title: '📷 QR Code Scanner — camera or photo',
+    sub: 'Scan a QR with your camera or pick a photo / screenshot from your gallery. Links, UPI IDs, Wi-Fi passwords and numbers are shown clearly — check before you open.',
+    privacy: 'Scanning happens inside your phone. The camera video and photos are never uploaded.',
+    camera: 'Scan with camera', photo: 'Scan from photo', flip: '🔄 Switch camera', torch: '🔦 Torch', close: '✕ Close', drop: 'Or drop an image with a QR here (on a computer).', footer: 'free QR scanner',
+    found: 'QR found', copy: 'Copy', copied: '✓ Copied', share: 'Share', open: 'Open link', call: 'Call', sms: 'Write SMS', mail: 'Write email', again: 'Scan again',
+    kind: { url: 'Website link', upi: 'UPI payment QR', wifi: 'Wi-Fi', tel: 'Phone number', sms: 'SMS', mail: 'Email', vcard: 'Contact card', text: 'Text' },
+    f: { host: 'Website', pa: 'UPI ID', pn: 'Name', am: 'Amount (₹)', tn: 'Note', ssid: 'Wi-Fi name', pass: 'Password', sec: 'Security', num: 'Number', body: 'Message', to: 'Email', name: 'Name', tel: 'Phone', email: 'Email' },
+    risk: { high: '⚠️ This link has no website name — just an IP number or odd characters. Links like this are often scams — do not open it.', short: '⚠️ This is a short link — you only see the real website after opening it. Never enter an OTP, PIN or password there.', ok: 'Read the website name carefully. For banking or government work it should be the exact name you know.' },
+    upiWarn: '⚠️ This QR is for <b>sending</b> money. You never need to scan a QR or enter your UPI PIN to <b>receive</b> money. If someone says “scan and enter PIN to get paid”, it is a scam.',
+    wifiNote: 'Copy the password and enter it in your Wi-Fi settings.',
+    noQR: 'No QR found in this photo. Use a photo where the whole QR is straight and sharp, or take it from a little closer.', noCam: 'The camera did not open. Allow camera access for this site, or use “Scan from photo”.', loading: 'Reading…',
+    histH: 'Recent scans (on this phone only)', histClear: 'Clear list',
+    article: `<h2>What does a QR code scanner do?</h2><p>A QR code is a square black-and-white pattern that holds a link, UPI payment details, a Wi-Fi password, a phone number or plain text. This scanner reads that pattern from your camera or from any photo or screenshot and shows you clearly what is inside. The difference is that it <b>does not open the link straight away</b> — it first shows where the link goes, so you can check it.</p>
+<h2>How to scan</h2><ul><li><b>With the camera:</b> tap “Scan with camera”, allow access and keep the QR inside the white box. When it is found the phone vibrates gently and the details appear below.</li><li><b>From a photo or screenshot:</b> for a QR that came on WhatsApp or sits in your gallery, tap “Scan from photo” and pick the image. No second phone needed.</li><li><b>On a computer:</b> drop the image with the QR into the box.</li></ul>
+<h2>UPI QR: how to stay safe</h2><p>A UPI QR holds the payee’s UPI ID (like name@bank), the name and sometimes an amount. This scanner shows all of it, so before paying you can check the money is going to the right shop or person. The most important rule: <b>you never have to scan a QR or enter your UPI PIN to receive money.</b> “I’ll send a QR, scan it to get paid” on OLX or Marketplace is the most common scam. Also watch out for a different sticker pasted over a shop’s QR.</p>
+<h2>QR codes with links</h2><p>When a link is shown, read the website name (the domain) carefully. For your bank, Aadhaar, income tax or electricity bill, even a one-letter change in the real name can mean a fake site. The tool warns you about short links and links that are only numbers. Think twice before entering an OTP, PIN, password or card number on such a site.</p>
+<h2>Wi-Fi, contacts and text</h2><p>A restaurant or office Wi-Fi QR shows the network name and password — copy the password into your settings. A visiting-card QR gives the name, number and email. Plain text can be copied or shared. Your last few scans are remembered only on your phone; “Clear list” removes them.</p>
+<h2>QR not scanning? Try this</h2><ul><li>Hold the phone 15–25 cm from the QR and keep it still; the whole QR should be inside the white box.</li><li>In the dark, turn on the torch (on phones that have it), or turn towards the light.</li><li>If there is glare on a screen, tilt the phone a little.</li><li>When scanning from a photo, crop the QR so it is bigger — a tiny or blurry QR cannot be read.</li><li>If the QR is torn or folded, flatten it and take the photo again.</li></ul>`,
+    faq: [
+      ['Is this QR scanner free? Do I need an app?', 'Yes, it is free and there is nothing to install. It runs in the browser — on Android, iPhone and computers.'],
+      ['How do I scan a QR from a screenshot or WhatsApp photo?', 'Tap “Scan from photo” and choose the image from your gallery. The tool reads the QR inside the photo — no second phone needed.'],
+      ['The camera does not open?', 'Tap “Allow” when the browser asks for camera access. If you said no earlier, turn camera access on from the lock (🔒) icon in the address bar. Or use “Scan from photo”.'],
+      ['Can scanning a QR take money from my account?', 'Not by scanning alone. Money moves only when you enter an amount and your PIN in a UPI app. So check the name and UPI ID after scanning, and never enter your PIN to receive money.'],
+      ['Is my scanned data sent anywhere?', 'No. Scanning happens inside your phone, and recent scans are kept only on this phone.'],
+    ],
+  },
+  bn: {
+    brandSub: 'ফ্রি টুলস · কিছুই আপলোড হয় না', title: '📷 QR কোড স্ক্যানার — ক্যামেরা বা ছবি থেকে',
+    sub: 'ক্যামেরা দিয়ে QR স্ক্যান করুন বা গ্যালারির ছবি / স্ক্রিনশট বাছুন। লিংক, UPI ID, Wi-Fi পাসওয়ার্ড বা নম্বর পরিষ্কার দেখাবে — খোলার আগে যাচাই করুন।',
+    privacy: 'স্ক্যান আপনার ফোনের ভেতরেই হয়। ক্যামেরার ভিডিও বা ছবি কোথাও আপলোড হয় না।',
+    camera: 'ক্যামেরায় স্ক্যান', photo: 'ছবি থেকে স্ক্যান', flip: '🔄 ক্যামেরা বদলান', torch: '🔦 টর্চ', close: '✕ বন্ধ', drop: 'বা QR-এর ছবি এখানে ছাড়ুন (কম্পিউটারে)।', footer: 'ফ্রি QR স্ক্যানার',
+    found: 'QR পাওয়া গেছে', copy: 'কপি', copied: '✓ কপি হয়েছে', share: 'শেয়ার', open: 'লিংক খুলুন', call: 'কল করুন', sms: 'SMS লিখুন', mail: 'মেল লিখুন', again: 'আবার স্ক্যান',
+    kind: { url: 'ওয়েবসাইট লিংক', upi: 'UPI পেমেন্ট QR', wifi: 'Wi-Fi', tel: 'ফোন নম্বর', sms: 'SMS', mail: 'ইমেল', vcard: 'কন্টাক্ট কার্ড', text: 'লেখা' },
+    f: { host: 'ওয়েবসাইট', pa: 'UPI ID', pn: 'নাম', am: 'টাকা (₹)', tn: 'নোট', ssid: 'Wi-Fi নাম', pass: 'পাসওয়ার্ড', sec: 'সিকিউরিটি', num: 'নম্বর', body: 'মেসেজ', to: 'ইমেল', name: 'নাম', tel: 'ফোন', email: 'ইমেল' },
+    risk: { high: '⚠️ এই লিংকে ওয়েবসাইটের নাম নেই, শুধু IP নম্বর বা অদ্ভুত অক্ষর। এমন লিংক প্রায়ই প্রতারণা — খুলবেন না।', short: '⚠️ এটা ছোট (short) লিংক — খোলার পরেই আসল ওয়েবসাইট বোঝা যাবে। সেখানে OTP, PIN বা পাসওয়ার্ড কখনও দেবেন না।', ok: 'ওয়েবসাইটের নাম মন দিয়ে পড়ুন। ব্যাংক বা সরকারি কাজের জন্য ঠিক সেই নামই হওয়া উচিত।' },
+    upiWarn: '⚠️ এই QR টাকা <b>পাঠানোর</b> জন্য। টাকা <b>পেতে</b> কখনও QR স্ক্যান বা UPI PIN দিতে হয় না। কেউ বললে “স্ক্যান করে PIN দিন, টাকা আসবে” — সেটা প্রতারণা।',
+    wifiNote: 'পাসওয়ার্ড কপি করে Wi-Fi সেটিংসে দিন।',
+    noQR: 'এই ছবিতে QR পাওয়া যায়নি। পুরো QR সোজা আর পরিষ্কার দেখা যায় এমন ছবি নিন।', noCam: 'ক্যামেরা খোলেনি। ক্যামেরার অনুমতি দিন, বা “ছবি থেকে স্ক্যান” ব্যবহার করুন।', loading: 'পড়া হচ্ছে…',
+    histH: 'আগের স্ক্যান (শুধু এই ফোনে)', histClear: 'তালিকা মুছুন',
+    article: `<h2>QR কোড স্ক্যানার কী করে?</h2><p>QR কোড একটা চৌকো সাদা-কালো নকশা, যার ভেতরে লিংক, UPI পেমেন্টের তথ্য, Wi-Fi পাসওয়ার্ড, ফোন নম্বর বা সাধারণ লেখা থাকে। এই স্ক্যানার ক্যামেরা বা যেকোনো ছবি/স্ক্রিনশট থেকে সেটা পড়ে ভেতরের কথা পরিষ্কার দেখায়। এটা <b>সরাসরি লিংক খোলে না</b> — আগে দেখায় লিংক কোথায় নিয়ে যাবে, যাতে আপনি যাচাই করতে পারেন।</p>
+<h2>কীভাবে স্ক্যান করবেন</h2><ul><li><b>ক্যামেরায়:</b> “ক্যামেরায় স্ক্যান” টিপুন, অনুমতি দিন আর QR সাদা বাক্সের মধ্যে রাখুন।</li><li><b>ছবি বা স্ক্রিনশট থেকে:</b> WhatsApp-এ আসা QR বা গ্যালারির ছবি হলে “ছবি থেকে স্ক্যান” টিপে ছবি বাছুন।</li></ul>
+<h2>UPI QR: প্রতারণা থেকে বাঁচুন</h2><p>UPI QR-এ প্রাপকের UPI ID, নাম আর কখনও টাকার পরিমাণ থাকে। পেমেন্টের আগে মিলিয়ে নিন টাকা ঠিক দোকান বা মানুষের কাছে যাচ্ছে কি না। সবচেয়ে জরুরি নিয়ম: <b>টাকা পেতে কখনও QR স্ক্যান বা UPI PIN দিতে হয় না।</b></p>
+<h2>লিংকওয়ালা QR</h2><p>ওয়েবসাইটের নাম মন দিয়ে পড়ুন। ব্যাংক বা সরকারি সাইটের নামে একটা অক্ষরের তফাতও জাল সাইট হতে পারে। ছোট লিংক বা শুধু নম্বরওয়ালা লিংকে টুল সতর্ক করে।</p>`,
+    faq: [
+      ['এটা কি বিনামূল্যে, অ্যাপ লাগে?', 'হ্যাঁ, বিনামূল্যে আর কোনো অ্যাপ লাগে না। ব্রাউজারেই চলে।'],
+      ['স্ক্রিনশট বা WhatsApp ছবির QR কীভাবে স্ক্যান করব?', '“ছবি থেকে স্ক্যান” টিপে গ্যালারি থেকে ছবিটা বাছুন। দ্বিতীয় ফোন লাগে না।'],
+      ['ক্যামেরা খুলছে না?', 'ব্রাউজার অনুমতি চাইলে “Allow” দিন। আগে না বলে থাকলে অ্যাড্রেস বারের তালা (🔒) চিহ্ন থেকে ক্যামেরা চালু করুন।'],
+      ['QR স্ক্যান করলে কি টাকা কেটে যেতে পারে?', 'শুধু স্ক্যানে নয়। UPI অ্যাপে টাকা আর PIN দিলে তবেই টাকা যায়। টাকা পেতে কখনও PIN দেবেন না।'],
+      ['আমার স্ক্যানের তথ্য কি কোথাও যায়?', 'না। স্ক্যান ফোনের ভেতরে হয়, আগের স্ক্যানও শুধু এই ফোনে থাকে।'],
+    ],
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+const LANGS = ['hinglish', 'hi', 'en', 'bn'];
+const PREFIX = { hi: '', en: '/en', hinglish: '/hinglish', bn: '/bn' };
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('qrs-lang')) ? store.get('qrs-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const stripTags = (s) => s.replace(/<[^>]+>/g, ' ');
+
+// ---------- decoding: the browser's own BarcodeDetector when it has one, else jsQR (loaded only when needed)
+let detector = null, jsqrP = null;
+try { if ('BarcodeDetector' in window) detector = new window.BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { detector = null; }
+const loadJsQR = () => jsqrP || (jsqrP = new Promise((res, rej) => { if (window.jsQR) return res(window.jsQR); const s = document.createElement('script'); s.src = 'lib/jsQR.js'; s.onload = () => res(window.jsQR); s.onerror = rej; document.head.appendChild(s); }));
+const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d', { willReadFrequently: true });
+const decodeFrom = async (src, w, h) => {
+  if (detector) { try { const r = await detector.detect(src); if (r && r[0]) return r[0].rawValue; } catch (e) { /* fall back to jsQR */ } }
+  const jsQR = await loadJsQR();
+  const max = 1000, k = Math.min(1, max / Math.max(w, h));
+  canvas.width = Math.round(w * k); canvas.height = Math.round(h * k);
+  ctx.drawImage(src, 0, 0, canvas.width, canvas.height);
+  const d = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const r = jsQR(d.data, d.width, d.height, { inversionAttempts: 'attemptBoth' });
+  return r ? r.data : null;
+};
+
+// ---------- result
+let last = null;
+const showErr = (m) => { $('err').textContent = m; $('err').classList.toggle('hidden', !m); };
+const kv = (pairs) => `<dl class="kv">${pairs.filter(([, v]) => v).map(([k, v]) => `<dt>${escH(t('f')[k])}</dt><dd>${escH(v)}</dd>`).join('')}</dl>`;
+const showResult = (raw, fromHist) => {
+  last = parseQR(raw); showErr('');
+  const r = last, risk = r.type === 'url' ? linkRisk(r.host) : '';
+  let body = '', acts = '';
+  if (r.type === 'url') { body = kv([['host', r.host]]) + `<div class="val">${escH(r.raw)}</div><div class="note warn">${t('risk')[risk === 'bad' ? 'high' : risk]}</div>`; if (risk !== 'high' && risk !== 'bad') acts += `<a class="btn go" href="${escH(r.raw)}" target="_blank" rel="noopener noreferrer nofollow">${t('open')} ↗</a>`; }
+  else if (r.type === 'upi') { body = kv([['pn', r.pn], ['pa', r.pa], ['am', r.am], ['tn', r.tn]]) + `<div class="note warn">${t('upiWarn')}</div>`; }
+  else if (r.type === 'wifi') { body = kv([['ssid', r.ssid], ['pass', r.pass], ['sec', r.sec]]) + `<p>${t('wifiNote')}</p>`; }
+  else if (r.type === 'tel') { body = kv([['num', r.num]]); acts += `<a class="btn go" href="tel:${escH(r.num)}">${t('call')}</a>`; }
+  else if (r.type === 'sms') { body = kv([['num', r.num], ['body', r.body]]); acts += `<a class="btn go" href="sms:${escH(r.num)}">${t('sms')}</a>`; }
+  else if (r.type === 'mail') { body = kv([['to', r.to]]); acts += `<a class="btn go" href="mailto:${escH(r.to)}">${t('mail')}</a>`; }
+  else if (r.type === 'vcard') { body = kv([['name', r.name], ['tel', r.tel], ['email', r.email]]); }
+  else body = `<div class="val">${escH(r.raw)}</div>`;
+  const copyVal = r.type === 'wifi' ? r.pass || r.raw : r.type === 'upi' ? r.pa || r.raw : r.raw;
+  $('res').innerHTML = `<h2>✅ ${escH(t('found'))}: ${escH(t('kind')[r.type])}</h2>${body}<div class="row">${acts}<button class="btn" type="button" id="copyBtn" data-v="${escH(copyVal)}">${t('copy')}</button>${navigator.share ? `<button class="btn" type="button" id="shareBtn">${t('share')}</button>` : ''}<button class="btn" type="button" id="againBtn">${t('again')}</button></div>`;
+  $('res').classList.remove('hidden');
+  if (!fromHist) addHist(r.raw);
+  $('res').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+};
+$('res').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'copyBtn') { const v = b.dataset.v; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => { b.textContent = t('copied'); setTimeout(() => { b.textContent = t('copy'); }, 1500); }).catch(() => window.prompt(t('copy'), v)); }
+  if (b.id === 'shareBtn' && last) navigator.share({ text: last.raw }).catch(() => {});
+  if (b.id === 'againBtn') { $('res').classList.add('hidden'); startCam(); }
+});
+
+// ---------- history (this phone only)
+const HKEY = 'qrs-hist';
+const getHist = () => { try { return JSON.parse(store.get(HKEY) || '[]'); } catch (e) { return []; } };
+const renderHist = () => { const h = getHist(); $('histBox').classList.toggle('hidden', !h.length); $('hist').innerHTML = h.map((s, i) => `<li><button type="button" data-i="${i}">${escH(s.length > 90 ? `${s.slice(0, 90)}…` : s)}</button></li>`).join(''); };
+const addHist = (s) => { const h = [s, ...getHist().filter((x) => x !== s)].slice(0, 10); store.set(HKEY, JSON.stringify(h)); renderHist(); };
+$('hist').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) showResult(getHist()[+b.dataset.i], true); });
+$('histClear').addEventListener('click', () => { store.set(HKEY, '[]'); renderHist(); });
+
+// ---------- camera
+const video = $('video');
+let stream = null, facing = 'environment', scanning = false, busy = false;
+const stopCam = () => { scanning = false; if (stream) stream.getTracks().forEach((tr) => tr.stop()); stream = null; $('cam').classList.add('hidden'); };
+const tick = async () => {
+  if (!scanning) return;
+  if (!busy && video.readyState >= 2 && video.videoWidth) {
+    busy = true;
+    try { const v = await decodeFrom(video, video.videoWidth, video.videoHeight); if (v && scanning) { if (navigator.vibrate) navigator.vibrate(80); stopCam(); showResult(v); } } catch (e) { /* keep trying */ }
+    busy = false;
+  }
+  if (scanning) setTimeout(() => requestAnimationFrame(tick), 120);
+};
+const startCam = async () => {
+  showErr('');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showErr(t('noCam')); return; }
+  stopCam();
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 1280 } }, audio: false });
+    video.srcObject = stream; await video.play();
+    $('cam').classList.remove('hidden'); $('res').classList.add('hidden');
+    const track = stream.getVideoTracks()[0], caps = track.getCapabilities ? track.getCapabilities() : {};
+    $('torchBtn').classList.toggle('hidden', !caps.torch);
+    scanning = true; if (!detector) loadJsQR().catch(() => {}); tick();
+  } catch (e) { stopCam(); showErr(t('noCam')); }
+};
+let torchOn = false;
+$('camBtn').addEventListener('click', startCam);
+$('closeBtn').addEventListener('click', stopCam);
+$('flipBtn').addEventListener('click', () => { facing = facing === 'environment' ? 'user' : 'environment'; startCam(); });
+$('torchBtn').addEventListener('click', () => { const tr = stream && stream.getVideoTracks()[0]; if (tr) { torchOn = !torchOn; tr.applyConstraints({ advanced: [{ torch: torchOn }] }).catch(() => {}); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopCam(); });
+
+// ---------- photo
+const readFile = (file) => {
+  if (!file || !/^image\//.test(file.type)) return;
+  stopCam(); showErr(''); $('res').classList.add('hidden');
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = async () => {
+    let v = null;
+    try { v = await decodeFrom(img, img.naturalWidth, img.naturalHeight); } catch (e) { v = null; }
+    URL.revokeObjectURL(url);
+    if (v) showResult(v); else showErr(t('noQR'));
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); showErr(t('noQR')); };
+  img.src = url;
+};
+$('fileBtn').addEventListener('click', () => $('file').click());
+$('file').addEventListener('change', (e) => { readFile(e.target.files[0]); e.target.value = ''; });
+const drop = $('drop');
+['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', (e) => readFile(e.dataTransfer.files[0]));
+document.addEventListener('paste', (e) => { const f = [...(e.clipboardData ? e.clipboardData.files : [])].find((x) => /^image\//.test(x.type)); if (f) readFile(f); });
+
+// ---------- language
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'en-IN' : lang;
+  $('langSel').value = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('article').innerHTML = t('article');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  $('home').href = `https://nextgrade.in${PREFIX[lang]}/tools/`;
+  if (last && !$('res').classList.contains('hidden')) showResult(last.raw, true);
+};
+$('langSel').addEventListener('change', (e) => { lang = LANGS.includes(e.target.value) ? e.target.value : 'en'; store.set('qrs-lang', lang); applyLang(); });
+$('year').textContent = new Date().getFullYear();
+applyLang(); renderHist();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ?selftest: checks the pure helpers and the page set-up
+if (params.has('selftest')) {
+  const out = document.createElement('pre'); out.id = 'selftest'; document.body.appendChild(out);
+  let pass = 0, fail = 0;
+  const ok = (name, cond, info) => { if (cond) pass++; else fail++; out.textContent += `${cond ? '✓' : '✗'} ${name}${cond ? '' : ` ${info || ''}`}\n`; };
+  const eq = (name, a, b) => ok(name, JSON.stringify(a) === JSON.stringify(b), `got ${JSON.stringify(a)} want ${JSON.stringify(b)}`);
+  const u = parseQR('upi://pay?pa=shop@okaxis&pn=Ram%20Store&am=150.00&cu=INR');
+  eq('upi parts', [u.type, u.pa, u.pn, u.am], ['upi', 'shop@okaxis', 'Ram Store', '150.00']);
+  const w = parseQR('WIFI:T:WPA;S:Cafe Guest;P:pa\\;ss123;;');
+  eq('wifi parts', [w.type, w.ssid, w.pass, w.sec], ['wifi', 'Cafe Guest', 'pa;ss123', 'WPA']);
+  eq('url host', parseQR('https://nextgrade.in/tools/').host, 'nextgrade.in');
+  eq('www link', parseQR('www.example.com/x').raw, 'https://www.example.com/x');
+  eq('tel', parseQR('tel:+919800000000').num, '+919800000000');
+  eq('sms', [parseQR('SMSTO:12345:hello: there').num, parseQR('SMSTO:12345:hello: there').body], ['12345', 'hello: there']);
+  eq('vcard name', parseQR('BEGIN:VCARD\nVERSION:3.0\nFN:Asha Rao\nTEL;TYPE=CELL:98000\nEND:VCARD').name, 'Asha Rao');
+  eq('plain text', parseQR('hello world').type, 'text');
+  eq('risk ip', linkRisk('192.168.1.10'), 'high');
+  eq('risk punycode', linkRisk('xn--80ak6aa92e.com'), 'high');
+  eq('risk short', linkRisk('bit.ly'), 'short');
+  eq('risk ok', linkRisk('sbi.co.in'), 'ok');
+  ok('4 UI languages', LANGS.every((l) => T[l] && T[l].article && T[l].faq.length === 5 && Object.keys(T[l].kind).length === 8));
+  const wc = (l) => stripTags(T[l].article + T[l].faq.flat().join(' ')).split(/\s+/).filter(Boolean).length;
+  ok('article + FAQ 600+ words (en)', wc('en') >= 600, String(wc('en')));
+  ok('article + FAQ 600+ words (hinglish)', wc('hinglish') >= 600, String(wc('hinglish')));
+  ok('article + FAQ 600+ words (hi)', wc('hi') >= 600, String(wc('hi')));
+  showResult('upi://pay?pa=a@b&pn=<x>', true);
+  ok('result escapes html', !$('res').querySelector('x') && $('res').textContent.includes('<x>'));
+  $('res').classList.add('hidden');
+  out.textContent += `\n${fail ? '❌' : '✅'} ${pass} passed, ${fail} failed`;
+  document.title = `${fail ? 'FAIL' : 'PASS'} ${pass}/${pass + fail}`;
+}
+</script>
+<nav class="ng-more-tools" data-ngc="hi" aria-label="और फ़्री टूल्स" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 और फ़्री टूल्स</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 ज़मीन नाप कन्वर्टर</a><a href="/tools/jaadui-slate/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ जादुई स्लेट</a><a href="/tools/qr-maker/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR कोड मेकर</a><a href="/tools/stylish-name/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/password-generator/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 पासवर्ड जनरेटर</a><a href="/tools/random-picker/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 रैंडम नाम चुनने वाला पहिया</a><a href="/tools/timer/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ ऑनलाइन टाइमर + स्टॉपवॉच</a><a href="/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">सारे टूल्स →</a></div></nav><nav class="ng-more-tools" data-ngc="en" hidden aria-label="More free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 More free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 Land Unit Converter</a><a href="/tools/jaadui-slate/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ Magic Slate</a><a href="/tools/qr-maker/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR Code Maker</a><a href="/tools/stylish-name/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/password-generator/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 Password Generator</a><a href="/tools/random-picker/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 Random Name Picker Wheel</a><a href="/tools/timer/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ Online Timer + Stopwatch</a><a href="/en/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">All tools →</a></div></nav><nav class="ng-more-tools" data-ngc="hinglish" hidden aria-label="Aur free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 Aur free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 Zameen Naap Converter</a><a href="/tools/jaadui-slate/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ Jaadui Slate</a><a href="/tools/qr-maker/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR Code Maker</a><a href="/tools/stylish-name/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/password-generator/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 Password Generator</a><a href="/tools/random-picker/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 Random Naam Chunne Wala Pahiya</a><a href="/tools/timer/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ Online Timer + Stopwatch</a><a href="/hinglish/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">Saare tools →</a></div></nav><nav class="ng-more-tools" data-ngc="bn" hidden aria-label="আরও ফ্রি টুলস" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 আরও ফ্রি টুলস</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 জমির মাপ কনভার্টার</a><a href="/tools/jaadui-slate/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ জাদু স্লেট</a><a href="/tools/qr-maker/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR কোড মেকার</a><a href="/tools/stylish-name/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ স্টাইলিশ নেম মেকার</a><a href="/tools/resume-maker/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 রেজিউমে মেকার</a><a href="/tools/password-generator/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 পাসওয়ার্ড জেনারেটর</a><a href="/tools/random-picker/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 র‍্যান্ডম নাম বাছার চাকা</a><a href="/tools/timer/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ অনলাইন টাইমার + স্টপওয়াচ</a><a href="/bn/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">সব টুলস →</a></div></nav>
+<div class="ngc ngc-bottom" data-ngc="hi"><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>त्योहारों की जानकारी, शुभकामनाएँ और छोटे काम के ऐप्स।</p></div>
+<nav aria-label="टूल्स"><h4>टूल्स</h4><a href="/tools/card-print/">कार्ड प्रिंट (आधार, PAN)</a><a href="/tools/image-compress/">फ़ोटो KB कम करें</a><a href="/tools/pdf-compress/">PDF छोटा करें</a><a href="/tools/passport-photo/">पासपोर्ट फ़ोटो</a><a href="/calculator/">कैलकुलेटर</a><a href="/mausam/">आज का मौसम</a><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a><a href="/creator-guide/">क्रिएटर गाइड</a><a href="/sarkari-guide/">सरकारी गाइड</a><a href="/tools/">सभी टूल्स →</a></nav><nav aria-label="पढ़ाई"><h4>पढ़ाई</h4><a href="/nibandh/">निबंध</a><a href="/tools/jaadui-slate/">जादुई स्लेट</a><a href="/speech/">भाषण</a><a href="/kahani/">कहानियाँ</a><a href="/kids/">बच्चों की पढ़ाई</a><a href="/nuskhe/">घरेलू नुस्खे</a><a href="/surya-namaskar/">सूर्य नमस्कार</a><a href="/pranayam/">प्राणायाम</a></nav><nav aria-label="त्योहार"><h4>त्योहार</h4><a href="/wishes/">शुभकामनाएँ</a><a href="/festivals/">सभी त्योहार</a><a href="/calendar/2027/">कैलेंडर 2027</a><a href="/wish-card/">बधाई कार्ड</a><a href="/aaj/">आज का दिन</a><a href="/ekadashi/">एकादशी कब है</a><a href="/purnima/">पूर्णिमा / अमावस्या</a></nav><nav aria-label="खेल और ऐप"><h4>खेल और ऐप</h4><a href="/games/">ऑनलाइन गेम्स</a><a href="https://desi-games.nextgrade.in/">देसी गेम्स ऐप</a><a href="https://nanhe-taare.nextgrade.in/">नन्हे तारे (बच्चों का ऐप)</a><a href="https://hisab.nextgrade.in/">हिसाब किताब ऐप</a><a href="https://wishes.nextgrade.in/?from=nextgrade">विश ड्रॉप ऐप</a><a href="/apps/">ऐप्स</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/about/">हमारे बारे में</a><a href="/contact/">संपर्क करें</a><a href="/editorial-policy/">हम कंटेंट कैसे बनाते हैं</a><a href="/privacy-policy/">प्राइवेसी पॉलिसी</a><a href="/terms/">इस्तेमाल की शर्तें</a><a href="/disclaimer/">डिस्क्लेमर</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="en" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Indian festivals, wishes and small useful apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Compress photo to KB</a><a href="/tools/pdf-compress/">Compress PDF</a><a href="/tools/passport-photo/">Passport photo</a><a href="/en/calculator/">Calculators</a><a href="/en/mausam/">Weather today</a><a href="/en/ghoomne-ki-jagah/">Places to visit</a><a href="/en/creator-guide/">Creator guide</a><a href="/en/sarkari-guide/">Government guides</a><a href="/en/tools/">All tools →</a></nav><nav aria-label="Learning"><h4>Learning</h4><a href="/en/nibandh/">Essays</a><a href="/tools/jaadui-slate/">Magic Slate</a><a href="/en/speech/">Speeches</a><a href="/en/kahani/">Stories</a><a href="/en/kids/">Kids learning</a><a href="/en/nuskhe/">Home remedies</a><a href="/en/surya-namaskar/">Surya Namaskar</a><a href="/en/pranayam/">Pranayama</a></nav><nav aria-label="Festivals"><h4>Festivals</h4><a href="/en/wishes/">Wishes</a><a href="/en/festivals/">All festivals</a><a href="/en/calendar/2027/">Calendar 2027</a><a href="/en/wish-card/">Wish card</a><a href="/en/aaj/">Today</a><a href="/en/ekadashi/">Ekadashi dates</a><a href="/en/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games and apps"><h4>Games and apps</h4><a href="/en/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="https://nanhe-taare.nextgrade.in/">Nanhe Taare (kids app)</a><a href="https://hisab.nextgrade.in/">Hisab Kitab app</a><a href="https://wishes.nextgrade.in/?from=nextgrade">Wish Drop app</a><a href="/en/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/en/about/">About NextGrade</a><a href="/en/contact/">Contact us</a><a href="/en/editorial-policy/">How we make content</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/en/terms/">Terms of Use</a><a href="/en/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="hinglish" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/hinglish/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Tyoharon ki jaankari, wishes aur chhote kaam ke apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Photo KB kam karo</a><a href="/tools/pdf-compress/">PDF chhota karo</a><a href="/tools/passport-photo/">Passport photo</a><a href="/hinglish/calculator/">Calculators</a><a href="/hinglish/mausam/">Aaj ka mausam</a><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a><a href="/hinglish/creator-guide/">Creator guide</a><a href="/hinglish/sarkari-guide/">Sarkari guide</a><a href="/hinglish/tools/">Sabhi tools →</a></nav><nav aria-label="Padhai"><h4>Padhai</h4><a href="/hinglish/nibandh/">Nibandh</a><a href="/tools/jaadui-slate/">Jaadui Slate</a><a href="/hinglish/speech/">Bhashan</a><a href="/hinglish/kahani/">Kahaniyan</a><a href="/hinglish/kids/">Bachchon ki padhai</a><a href="/hinglish/nuskhe/">Gharelu nuskhe</a><a href="/hinglish/surya-namaskar/">Surya Namaskar</a><a href="/hinglish/pranayam/">Pranayam</a></nav><nav aria-label="Tyohaar"><h4>Tyohaar</h4><a href="/hinglish/wishes/">Wishes</a><a href="/hinglish/festivals/">Sabhi tyohaar</a><a href="/hinglish/calendar/2027/">Calendar 2027</a><a href="/hinglish/wish-card/">Wish card</a><a href="/hinglish/aaj/">Aaj ka din</a><a href="/hinglish/ekadashi/">Ekadashi kab hai</a><a href="/hinglish/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games aur apps"><h4>Games aur apps</h4><a href="/hinglish/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="https://nanhe-taare.nextgrade.in/">Nanhe Taare (bachchon ka app)</a><a href="https://hisab.nextgrade.in/">Hisab Kitab app</a><a href="https://wishes.nextgrade.in/?from=nextgrade">Wish Drop app</a><a href="/hinglish/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/hinglish/about/">NextGrade ke baare mein</a><a href="/hinglish/contact/">Sampark karein</a><a href="/hinglish/editorial-policy/">Hum content kaise banate hain</a><a href="/hinglish/privacy-policy/">Privacy Policy (Hinglish mein)</a><a href="/hinglish/terms/">Terms of Use (Hinglish mein)</a><a href="/hinglish/disclaimer/">Disclaimer (Hinglish mein)</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="bn" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/bn/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>উৎসবের কথা, শুভেচ্ছা আর ছোট কাজের অ্যাপ।</p></div>
+<nav aria-label="টুলস"><h4>টুলস</h4><a href="/tools/card-print/">কার্ড প্রিন্ট (আধার, PAN)</a><a href="/tools/image-compress/">ছবি KB কম</a><a href="/tools/pdf-compress/">PDF ছোট করুন</a><a href="/tools/passport-photo/">পাসপোর্ট ছবি</a><a href="/bn/calculator/">ক্যালকুলেটর</a><a href="/bn/mausam/">আজকের আবহাওয়া</a><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a><a href="/bn/creator-guide/">ক্রিয়েটর গাইড</a><a href="/bn/sarkari-guide/">সরকারি গাইড</a><a href="/bn/tools/">সব টুলস →</a></nav><nav aria-label="পড়াশোনা"><h4>পড়াশোনা</h4><a href="/bn/nibandh/">রচনা</a><a href="/tools/jaadui-slate/">জাদু স্লেট</a><a href="/bn/speech/">বক্তৃতা</a><a href="/bn/kahani/">গল্প</a><a href="/bn/kids/">ছোটদের পড়া</a><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a><a href="/bn/pranayam/">প্রাণায়াম</a></nav><nav aria-label="উৎসব"><h4>উৎসব</h4><a href="/bn/wishes/">শুভেচ্ছা</a><a href="/bn/festivals/">সব উৎসব</a><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a><a href="/bn/wish-card/">শুভেচ্ছা কার্ড</a><a href="/bn/aaj/">আজকের দিন</a><a href="/bn/ekadashi/">একাদশী কবে</a><a href="/bn/purnima/">পূর্ণিমা / অমাবস্যা</a></nav><nav aria-label="গেম আর অ্যাপ"><h4>গেম আর অ্যাপ</h4><a href="/bn/games/">অনলাইন গেম</a><a href="https://desi-games.nextgrade.in/">দেশি গেমস অ্যাপ</a><a href="https://nanhe-taare.nextgrade.in/">নন্হে তারে (শিশুদের অ্যাপ)</a><a href="https://hisab.nextgrade.in/">হিসাব কিতাব অ্যাপ</a><a href="https://wishes.nextgrade.in/?from=nextgrade">উইশ ড্রপ অ্যাপ</a><a href="/bn/apps/">অ্যাপ</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2026 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/bn/about/">আমাদের কথা</a><a href="/bn/contact/">যোগাযোগ</a><a href="/bn/editorial-policy/">আমরা কীভাবে কনটেন্ট তৈরি করি</a><a href="/bn/privacy-policy/">প্রাইভেসি পলিসি</a><a href="/bn/terms/">ব্যবহারের শর্তাবলি</a><a href="/bn/disclaimer/">ডিসক্লেমার</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div>
+<script>(function(){var G={"hi":"hi","en":"en","hinglish":"hinglish","bn":"bn"};function cur(){var q=new URLSearchParams(location.search).get('lang'),h=(document.documentElement.lang||'hi').toLowerCase();if(h==='hi-latn'||q==='hinglish')return 'hinglish';if(h.indexOf('bn')===0)return 'bn';if(h.indexOf('en')===0)return 'en';if(h.indexOf('hi')===0)return 'hi';return G[q]?q:'hi';}
+function apply(){var L=cur();document.querySelectorAll('[data-ngc]').forEach(function(d){d.hidden=d.getAttribute('data-ngc')!==L;});}
+apply();document.addEventListener('DOMContentLoaded',apply);document.querySelectorAll('.ngc .theme-btn').forEach(function(b){b.addEventListener('click',function(){var r=document.documentElement,t=r.getAttribute('data-theme'),d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=d?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('ng-theme',n)}catch(e){}});});new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});var sec=location.pathname.split('/')[1];document.querySelectorAll('.ngc .nav-group').forEach(function(g){if(g.querySelector('a[href$="/'+sec+'/"]'))g.querySelector('summary').setAttribute('aria-current','page');});
+document.querySelectorAll('.ngc .lang-menu a[hreflang]').forEach(function(a){var code={hi:'hi',en:'en','hi-Latn':'hinglish',bn:'bn'}[a.getAttribute('hreflang')];if(!code)return;a.addEventListener('click',function(e){e.preventDefault();var u=new URL(location.href);u.searchParams.set('lang',G[code]||code);location.href=u.toString();});});
+document.querySelectorAll('.ngc .menu-btn').forEach(function(b){var box=b.closest('.ngc');b.addEventListener('click',function(e){e.stopPropagation();var o=!box.classList.contains('menu-open');box.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',String(o));b.textContent=o?'✕':'☰';});});
+document.addEventListener('click',function(e){document.querySelectorAll('.ngc details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});document.querySelectorAll('.ngc.menu-open').forEach(function(box){if(!e.target.closest('.nav')){box.classList.remove('menu-open');var b=box.querySelector('.menu-btn');if(b){b.textContent='☰';b.setAttribute('aria-expanded','false');}}});});})();</script>
+</body>
+</html>

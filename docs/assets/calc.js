@@ -343,6 +343,29 @@
       var pct = c * 9.5;
       show(row(S('percentage', 'Approximate percentage'), '<b>' + fmt(pct, 2) + '%</b>', true) + row(S('formula', 'Working'), fmt(c, 2) + ' × 9.5 = ' + fmt(pct, 2) + '%'));
     },
+    ppf: function () {
+      var d = num('d'), r = num('r'), n = Math.round(num('n'));
+      if (isNaN(d) || isNaN(r) || isNaN(n) || d <= 0 || n <= 0) return err(S('fill', 'Please fill the yearly deposit, rate and years.'));
+      if (d < 500 || d > 150000) return err(S('range', 'PPF allows only ₹500 to ₹1,50,000 a year.'));
+      var q = r / 100, m = q === 0 ? d * n : d * ((Math.pow(1 + q, n) - 1) / q) * (1 + q); // deposit at the start of each year
+      show(row(S('maturity', 'Maturity amount'), '₹ ' + fmt(m, 0), true) + row(S('invested', 'You deposit in total'), '₹ ' + fmt(d * n, 0)) + row(S('interest', 'Interest earned'), '₹ ' + fmt(m - d * n, 0)));
+    },
+    gratuity: function () {
+      var s = num('s'), y = num('y'), mo = num('m');
+      if (isNaN(s) || isNaN(y) || s <= 0 || y < 0) return err(S('fill', 'Please fill basic + DA and years of service.'));
+      if (isNaN(mo)) mo = 0;
+      var yrs = Math.floor(y) + (mo > 6 ? 1 : 0), g = s * 15 * yrs / 26, html = row(S('grat', 'Gratuity'), '₹ ' + fmt(Math.min(g, 2000000), 0), true) + row(S('years', 'Years counted'), String(yrs));
+      if (g > 2000000) html += '<p class="calc-note">' + S('cap', 'The legal ceiling is ₹20 lakh.') + '</p>';
+      if (yrs < 5) html += '<p class="calc-note">' + S('less5', 'Gratuity usually needs 5 years of service.') + '</p>';
+      show(html);
+    },
+    lumpsum: function () {
+      var p = num('p'), r = num('r'), t = num('t');
+      if (isNaN(p) || isNaN(r) || isNaN(t) || p <= 0 || t <= 0) return err(S('fill', 'Please fill the amount, return and years.'));
+      var v = p * Math.pow(1 + r / 100, t), html = row(S('value', 'Estimated value'), '₹ ' + fmt(v, 0), true) + row(S('invested', 'Invested'), '₹ ' + fmt(p, 0)) + row(S('gain', 'Estimated gain'), '₹ ' + fmt(v - p, 0));
+      if (r > 0) html += row(S('double', 'Years to double (rule of 72)'), fmt(72 / r, 1));
+      show(html);
+    },
     rd: function () {
       var m = num('m'), r = num('r'), months = num('n');
       if (isNaN(m) || isNaN(r) || isNaN(months) || m <= 0 || months <= 0) return err(S('fill', 'Please fill the monthly deposit, rate and months.'));
