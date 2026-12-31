@@ -1884,7 +1884,7 @@ const calculators = [
       ],
     },
     en: {
-      title: 'YouTube Money Calculator India — How Much Per 1000 Views? (YouTube, Shorts, Facebook, Blog) | NextGrade',
+      title: 'YouTube Money Calculator India — Earnings per 1000 Views | NextGrade',
       desc: 'YouTube earnings calculator for India: enter monthly views, your topic and where your viewers are, and get an estimated earning range. For YouTube videos, Shorts, Facebook video and blogs (AdSense), with RPM and CPM explained.',
       h1: '💰 YouTube Money Calculator — how much per 1000 views?',
       lead: 'Pick your monthly views, channel topic and where your viewers are. We show an estimated earning range — a guide, not a promise.',
