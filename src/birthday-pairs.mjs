@@ -92,6 +92,18 @@ export const GROUPS = [
     ['देर से आई विश में भी प्यार उतना ही है। आपका नया साल शानदार हो!', 'A late wish carries just as much love. Have a wonderful year ahead!'],
     ['तारीख़ निकल गई, पर ख़ुशियों की कोई तारीख़ नहीं होती। जन्मदिन मुबारक!', 'The date has passed, but happiness has no date. Happy birthday!'],
   ]],
+  ['two-line', { hi: '✌️ 2 लाइन वाली शुभकामनाएँ', en: '✌️ 2-line wishes', hinglish: '✌️ 2 line wali wishes', bn: '✌️ ২ লাইনের শুভেচ্ছা' }, [
+    ["आपकी हर सुबह ख़ुशियों से भरी हो।\nजन्मदिन मुबारक!", "May every morning of yours be full of joy.\nHappy birthday!"],
+    ["केक मीठा हो, और यह साल उससे भी मीठा।\nहैप्पी बर्थडे!", "May the cake be sweet, and this year even sweeter.\nHappy birthday!"],
+    ["जितनी मोमबत्तियाँ, उतनी दुआएँ।\nजन्मदिन मुबारक हो!", "As many prayers as there are candles.\nHappy birthday!"],
+    ["नया साल, नई उम्मीदें, वही प्यारी मुस्कान।\nहैप्पी बर्थडे!", "A new year, new hopes, the same lovely smile.\nHappy birthday!"],
+    ["आपको वो सब मिले जिसके आप हक़दार हैं।\nजन्मदिन मुबारक।", "May you get everything you deserve.\nHappy birthday."],
+    ["उम्र एक साल बढ़े, ख़ुशियाँ सौ गुना।\nहैप्पी बर्थडे!", "May your age grow by a year and your joys a hundredfold.\nHappy birthday!"],
+    ["आज का दिन सिर्फ़ आपका है, जी भरकर जियो।\nजन्मदिन मुबारक!", "Today belongs only to you, live it fully.\nHappy birthday!"],
+    ["सेहत अच्छी रहे, मन ख़ुश रहे, सपने पूरे हों।\nहैप्पी बर्थडे!", "Good health, a happy heart and dreams come true.\nHappy birthday!"],
+    ["आपके आने से दुनिया थोड़ी और अच्छी हो गई।\nजन्मदिन मुबारक!", "The world became a little better when you came.\nHappy birthday!"],
+    ["मुस्कान आपकी, दुआएँ हमारी।\nहैप्पी बर्थडे!", "Your smile, our prayers.\nHappy birthday!"],
+  ]],
   ['short', { hi: '✨ छोटी शुभकामनाएँ (स्टेटस के लिए)', en: '✨ Short wishes (for status)', hinglish: '✨ Chhoti wishes (status ke liye)', bn: '✨ ছোট শুভেচ্ছা (স্ট্যাটাসের জন্য)' }, [
     ['जन्मदिन मुबारक! 🎂', 'Happy birthday! 🎂'],
     ['ख़ुश रहो, आबाद रहो! 🎉', 'Stay happy, stay blessed! 🎉'],
@@ -101,8 +113,8 @@ export const GROUPS = [
   ]],
 ];
 export const UI = {
-  hi: { h: '🎂 जन्मदिन की शुभकामनाएँ हिंदी और English में (70+)', p: 'हर शुभकामना हिंदी और English दोनों में — जिसको जो भाषा पसंद हो, वही कॉपी करें। रिश्ते के हिसाब से चुनें:', both: 'दोनों कॉपी करें' },
-  en: { h: '🎂 Happy birthday wishes in Hindi and English (70+)', p: 'Every wish in both Hindi and English — copy whichever language the person likes. Pick by relation:', both: 'Copy both' },
-  hinglish: { h: '🎂 Birthday wishes Hindi aur English mein (70+)', p: 'Har wish Hindi aur English dono mein — jisko jo bhasha pasand ho, wahi copy karein. Rishte ke hisaab se chunein:', both: 'Dono copy karein' },
-  bn: { h: '🎂 জন্মদিনের শুভেচ্ছা হিন্দি আর English-এ (৭০+)', p: 'প্রতিটি শুভেচ্ছা হিন্দি আর English দুটোতেই — যার যে ভাষা পছন্দ, সেটাই কপি করুন। সম্পর্ক অনুযায়ী বাছুন:', both: 'দুটোই কপি করুন' },
+  hi: { h: '🎂 जन्मदिन की शुभकामनाएँ हिंदी और English में (80+)', p: 'हर शुभकामना हिंदी और English दोनों में — जिसको जो भाषा पसंद हो, वही कॉपी करें। रिश्ते के हिसाब से चुनें:', both: 'दोनों कॉपी करें' },
+  en: { h: '🎂 Happy birthday wishes in Hindi and English (80+)', p: 'Every wish in both Hindi and English — copy whichever language the person likes. Pick by relation:', both: 'Copy both' },
+  hinglish: { h: '🎂 Birthday wishes Hindi aur English mein (80+)', p: 'Har wish Hindi aur English dono mein — jisko jo bhasha pasand ho, wahi copy karein. Rishte ke hisaab se chunein:', both: 'Dono copy karein' },
+  bn: { h: '🎂 জন্মদিনের শুভেচ্ছা হিন্দি আর English-এ (৮০+)', p: 'প্রতিটি শুভেচ্ছা হিন্দি আর English দুটোতেই — যার যে ভাষা পছন্দ, সেটাই কপি করুন। সম্পর্ক অনুযায়ী বাছুন:', both: 'দুটোই কপি করুন' },
 };
