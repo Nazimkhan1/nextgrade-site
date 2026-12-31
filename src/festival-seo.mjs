@@ -355,7 +355,7 @@ FEST_SEO['new-year'] = {
 
 // ---- Makar Sankranti: date from festival-dates.mjs (most panchangs); the 2027 transit detail is for 2027 only
 FEST_SEO['makar-sankranti'] = {
-  updated: '2026-12-01',
+  updated: '2026-12-31', updatedLang: { bn: '2026-12-01' }, // 31 Dec additions are hi/en/hinglish only
   hi: {
     title: 'मकर संक्रांति {Y} कब है — 14 या 15 जनवरी? सही तारीख़ और शुभकामनाएँ | NextGrade',
     desc: 'मकर संक्रांति {Y} ज़्यादातर पंचांगों में {WD}, {DM} को है। 14 या 15 जनवरी क्यों, तिल-गुड़, पतंग की सावधानी और मकर संक्रांति की शुभकामनाएँ।',
@@ -375,12 +375,29 @@ FEST_SEO['makar-sankranti'] = {
           'बच्चों को छत की मुंडेर और बिजली के तारों से दूर रखें। सुबह-शाम, जब पक्षी ज़्यादा उड़ते हैं, पतंग कम उड़ाएँ, और कोई घायल पक्षी दिखे तो पास के पक्षी बचाव केंद्र को बताएँ।',
         ],
       },
+      {
+        only: "2027-01-15", h: "मकर संक्रांति 2027 का पुण्य काल (नई दिल्ली)",
+        p: [
+          "द्रिक पंचांग के अनुसार 2027 में सूर्य 14 जनवरी की रात 9:14 बजे मकर राशि में प्रवेश करेगा। यह सूर्यास्त के बाद है, इसलिए स्नान-दान का पुण्य काल अगले दिन, 15 जनवरी (शुक्रवार) की सुबह से माना गया है।",
+          "नई दिल्ली के लिए पुण्य काल सुबह 7:15 से शाम 5:46 तक और महा पुण्य काल सुबह 7:15 से 9:00 तक है। दूसरे शहरों में सूर्योदय का समय अलग होता है, इसलिए कुछ मिनटों का फ़र्क़ आ सकता है — अपने शहर का समय स्थानीय पंचांग से देखें।",
+          "कुछ पंचांग पुण्य काल छोटा (दोपहर तक) गिनते हैं, क्योंकि वे संक्रांति के क्षण से 16 घड़ी का नियम लगाते हैं। इसलिए स्नान और दान सुबह जल्दी कर लेना सबसे अच्छा है।",
+        ],
+      },
+      {
+        h: "स्नान, दान और खिचड़ी",
+        p: [
+          "संक्रांति की सुबह नदी में या घर पर स्नान करके सूर्य को जल चढ़ाने की परंपरा है। प्रयागराज के संगम, हरिद्वार और बंगाल के गंगासागर में इस दिन लाखों लोग स्नान करते हैं।",
+          "दान में आम तौर पर तिल, गुड़, चावल-दाल (खिचड़ी), कंबल और गरम कपड़े दिए जाते हैं — यानी वो चीज़ें जो सर्दी में ज़रूरतमंदों के काम आएँ।",
+          "उत्तर प्रदेश में इस दिन को \"खिचड़ी\" भी कहते हैं: घरों में उड़द दाल की खिचड़ी बनती है, और गोरखपुर के गोरखनाथ मंदिर में खिचड़ी चढ़ाने का बड़ा मेला लगता है। बिहार में दही-चूड़ा और तिलकुट खाने का रिवाज़ है।",
+        ],
+      },
     ],
     links: { h: 'संक्रांति से जुड़े पेज', items: [['/wishes/makar-sankranti/', 'मकर संक्रांति की शुभकामनाएँ'], ['/games/patang/', '🪁 पतंग उड़ाओ — गेम'], ['/festivals/lohri/', 'लोहड़ी'], ['/festivals/pongal/', 'पोंगल'], ['/wishes/happy-pongal/', '🍚 पोंगल की 50+ शुभकामनाएँ']] },
     faq: [
       { q: 'मकर संक्रांति {Y} में 14 को है या 15 को?', a: 'ज़्यादातर पंचांगों के अनुसार {DATE}, {WD} को। सूर्य मकर राशि में सूर्यास्त के बाद आए तो स्नान-दान और पुण्य काल अगले दिन की सुबह होता है; कुछ राज्यों की छुट्टी सूची में अलग तारीख़ हो सकती है।' },
       { q: 'पहले मकर संक्रांति 14 जनवरी को होती थी, अब 15 को क्यों?', a: 'सूर्य के मकर राशि में आने का समय हर साल थोड़ा आगे खिसकता है — लगभग 70 साल में एक दिन। इसलिए जो त्योहार 19वीं सदी में 12–13 जनवरी को और बीसवीं सदी में ज़्यादातर 14 जनवरी को पड़ता था, वह अब कई सालों में 15 जनवरी को पड़ता है।' },
       { q: 'क्या चाइनीज़ मांझा बैन है?', a: 'हाँ। राष्ट्रीय हरित अधिकरण (NGT) ने 2017 में नायलॉन/सिंथेटिक मांझे पर रोक लगाई थी, क्योंकि इससे लोग और पक्षी घायल होते हैं। सूती धागे का मांझा इस्तेमाल करें।' },
+      { only: "2027-01-15", q: "मकर संक्रांति 2027 का पुण्य काल कब है?", a: "द्रिक पंचांग के अनुसार नई दिल्ली में 15 जनवरी 2027 को पुण्य काल सुबह 7:15 से शाम 5:46 तक और महा पुण्य काल सुबह 7:15 से 9:00 तक है। दूसरे शहरों में समय कुछ मिनट अलग होगा।" },
     ],
   },
   en: {
@@ -402,12 +419,29 @@ FEST_SEO['makar-sankranti'] = {
           'Keep children away from roof edges and power lines. Fly less in the early morning and evening, when birds are most active, and report an injured bird to a local bird rescue centre.',
         ],
       },
+      {
+        only: "2027-01-15", h: "Makar Sankranti 2027 punya kaal (New Delhi)",
+        p: [
+          "According to Drik Panchang, in 2027 the Sun enters Makar at 9:14 PM on 14 January. That is after sunset, so the punya kaal for the holy bath and charity is kept from the next morning, Friday 15 January.",
+          "For New Delhi, the punya kaal runs from 7:15 AM to 5:46 PM and the maha punya kaal from 7:15 AM to 9:00 AM. Sunrise differs from city to city, so the times can move by a few minutes — check your local panchang.",
+          "Some panchangs count a shorter punya kaal (till about noon), because they apply the 16-ghati rule from the moment of Sankranti. So it is best to finish the bath and charity early in the morning.",
+        ],
+      },
+      {
+        h: "Holy bath, charity and khichdi",
+        p: [
+          "On the morning of Sankranti people bathe in a river or at home and offer water to the Sun. Lakhs bathe at the Sangam in Prayagraj, at Haridwar and at Gangasagar in Bengal on this day.",
+          "The usual gifts are sesame, jaggery, rice and dal (khichdi), blankets and warm clothes — things that help people in need through the winter.",
+          "In Uttar Pradesh the day is also called \"Khichdi\": homes cook urad dal khichdi, and a big fair takes place at the Gorakhnath temple in Gorakhpur, where people offer khichdi. In Bihar people eat dahi-chura and tilkut.",
+        ],
+      },
     ],
     links: { h: 'More for Sankranti', items: [['/wishes/makar-sankranti/', 'Makar Sankranti wishes'], ['/games/patang/', '🪁 Kite flying game'], ['/festivals/lohri/', 'Lohri'], ['/festivals/pongal/', 'Pongal'], ['/wishes/happy-pongal/', '🍚 50+ Pongal wishes']] },
     faq: [
       { q: 'Is Makar Sankranti {Y} on 14 or 15 January?', a: 'On {WD}, {DATE} according to most panchangs. When the Sun enters Makar after sunset, the holy bath, charity and punya kaal are on the next morning; some state holiday lists may give another date.' },
       { q: 'Makar Sankranti used to be on 14 January — why is it on 15 January now?', a: 'The moment the Sun enters Makar moves slowly later — about one day every 70 years. So a festival that fell on 12–13 January in the 19th century and mostly on 14 January in the 20th now falls on 15 January in many years.' },
       { q: 'Is Chinese manjha banned?', a: 'Yes. The National Green Tribunal (NGT) banned nylon/synthetic manjha in 2017 because it injures people and birds. Use cotton thread instead.' },
+      { only: "2027-01-15", q: "What is the Makar Sankranti 2027 punya kaal?", a: "According to Drik Panchang, for New Delhi on 15 January 2027 the punya kaal is 7:15 AM to 5:46 PM and the maha punya kaal is 7:15 AM to 9:00 AM. Other cities differ by a few minutes." },
     ],
   },
   hinglish: {
@@ -429,12 +463,29 @@ FEST_SEO['makar-sankranti'] = {
           'Bachchon ko chhat ki mundher aur bijli ke taaron se door rakhein. Subah-shaam, jab pakshi zyada udte hain, patang kam udaayein, aur koi ghayal pakshi dikhe to paas ke bird rescue centre ko batayein.',
         ],
       },
+      {
+        only: "2027-01-15", h: "Makar Sankranti 2027 ka punya kaal (New Delhi)",
+        p: [
+          "Drik Panchang ke hisaab se 2027 mein suraj 14 January ki raat 9:14 baje Makar rashi mein aayega. Yeh suryast ke baad hai, isliye snaan-daan ka punya kaal agle din, 15 January (Shukravaar) ki subah se maana gaya hai.",
+          "New Delhi ke liye punya kaal subah 7:15 se shaam 5:46 tak aur maha punya kaal subah 7:15 se 9:00 tak hai. Doosre shehron mein suryoday alag hota hai, isliye kuch minute ka farak aa sakta hai — apne sheher ka samay local panchang se dekhein.",
+          "Kuch panchang punya kaal chhota (dopahar tak) ginte hain, kyunki woh Sankranti ke pal se 16 ghadi ka niyam lagaate hain. Isliye snaan aur daan subah jaldi kar lena sabse achha hai.",
+        ],
+      },
+      {
+        h: "Snaan, daan aur khichdi",
+        p: [
+          "Sankranti ki subah nadi mein ya ghar par snaan karke Suraj ko jal chadhane ki parampara hai. Prayagraj ke Sangam, Haridwar aur Bengal ke Gangasagar mein is din laakhon log snaan karte hain.",
+          "Daan mein aam taur par til, gud, chawal-daal (khichdi), kambal aur garam kapde diye jaate hain — yaani woh cheezein jo sardi mein zarooratmandon ke kaam aayein.",
+          "Uttar Pradesh mein is din ko \"Khichdi\" bhi kehte hain: gharon mein urad daal ki khichdi banti hai, aur Gorakhpur ke Gorakhnath mandir mein khichdi chadhane ka bada mela lagta hai. Bihar mein dahi-chura aur tilkut khaane ka rivaaz hai.",
+        ],
+      },
     ],
     links: { h: 'Sankranti se jude pages', items: [['/wishes/makar-sankranti/', 'Makar Sankranti wishes'], ['/games/patang/', '🪁 Patang udao — game'], ['/festivals/lohri/', 'Lohri'], ['/festivals/pongal/', 'Pongal'], ['/wishes/happy-pongal/', '🍚 50+ Pongal wishes']] },
     faq: [
       { q: 'Makar Sankranti {Y} mein 14 ko hai ya 15 ko?', a: 'Zyadatar panchang ke hisaab se {DATE}, {WD} ko. Suraj Makar rashi mein suryast ke baad aaye to snaan-daan aur punya kaal agle din ki subah hota hai; kuch rajyon ki chhutti list mein alag tareekh ho sakti hai.' },
       { q: 'Pehle Makar Sankranti 14 January ko hoti thi, ab 15 ko kyun?', a: 'Suraj ke Makar rashi mein aane ka samay har saal thoda aage khisakta hai — lagbhag 70 saal mein ek din. Isliye jo tyohar 19vin sadi mein 12–13 January ko aur beesvin sadi mein zyadatar 14 January ko padta tha, woh ab kai saalon mein 15 January ko padta hai.' },
       { q: 'Kya Chinese manjha ban hai?', a: 'Haan. National Green Tribunal (NGT) ne 2017 mein nylon/synthetic manjhe par rok lagayi thi, kyunki isse log aur pakshi ghayal hote hain. Sooti dhaage ka manjha use karein.' },
+      { only: "2027-01-15", q: "Makar Sankranti 2027 ka punya kaal kab hai?", a: "Drik Panchang ke hisaab se New Delhi mein 15 January 2027 ko punya kaal subah 7:15 se shaam 5:46 tak aur maha punya kaal subah 7:15 se 9:00 tak hai. Doosre shehron mein samay kuch minute alag hoga." },
     ],
   },
   bn: {
@@ -468,7 +519,7 @@ FEST_SEO['makar-sankranti'] = {
 
 // ---- Lohri: the evening before Maghi; date from festival-dates.mjs
 FEST_SEO.lohri = {
-  updated: '2026-12-01',
+  updated: '2026-12-31', updatedLang: { bn: '2026-12-01' }, // 31 Dec additions are hi/en/hinglish only
   hi: {
     title: 'लोहड़ी {Y} कब है? {DM} — पहली लोहड़ी, सुंदर मुंदरिये गीत और शुभकामनाएँ | NextGrade',
     desc: 'लोहड़ी {Y} {WD}, {DM} की शाम को है। पहली लोहड़ी कैसे मनाते हैं, "सुंदर मुंदरिये" गीत, आग में क्या डालते हैं, और लोहड़ी की शुभकामनाएँ।',
@@ -494,12 +545,21 @@ FEST_SEO.lohri = {
           '"सुंदर मुंदरिये — हो! तेरा कौन विचारा — हो! दुल्ला भट्टी वाला — हो! दुल्ले दी धी व्याही — हो! सेर शक्कर पाई — हो!"',
         ],
       },
+      {
+        h: "अलाव जलाते समय सावधानी",
+        p: [
+          "अलाव खुली जगह पर, बिजली के तारों, गाड़ियों और सूखी घास से दूर जलाएँ, और पास में पानी की बाल्टी या रेत रखें।",
+          "बच्चों को आग से दो-तीन क़दम दूर रखें। ढीले दुपट्टे, शॉल और सिंथेटिक कपड़े आग जल्दी पकड़ते हैं — परिक्रमा करते समय इन्हें संभालकर रखें।",
+          "आग में पटाख़े, प्लास्टिक या टायर न डालें; इनसे ज़हरीला धुआँ निकलता है। रात को सोने से पहले अलाव पानी डालकर पूरी तरह बुझा दें।",
+        ],
+      },
     ],
     links: { h: 'लोहड़ी से जुड़े पेज', items: [['/wishes/lohri/', 'लोहड़ी की शुभकामनाएँ'], ['/festivals/makar-sankranti/', 'मकर संक्रांति'], ['/festivals/pongal/', 'पोंगल']] },
     faq: [
       { q: 'पहली लोहड़ी कैसे मनाते हैं?', a: 'नए बच्चे या नई बहू की पहली लोहड़ी पर परिवार और पड़ोसी अलाव के पास इकट्ठा होते हैं, आशीर्वाद और तोहफ़े देते हैं, भांगड़ा-गिद्दा करते हैं और सबको रेवड़ी, मूँगफली और गजक बाँटते हैं।' },
       { q: 'लोहड़ी पर कौन सा गीत गाया जाता है?', a: 'सबसे मशहूर गीत "सुंदर मुंदरिये — हो! तेरा कौन विचारा — हो! दुल्ला भट्टी वाला — हो!" है, जो दुल्ला भट्टी की याद में गाया जाता है।' },
       { q: 'लोहड़ी और मकर संक्रांति में क्या फ़र्क है?', a: 'लोहड़ी माघी/मकर संक्रांति से पहले की शाम का अलाव वाला त्योहार है, ख़ासकर पंजाब, हरियाणा, हिमाचल और दिल्ली में। मकर संक्रांति उसके बाद स्नान, दान और तिल-गुड़ का त्योहार है।' },
+      { q: "लोहड़ी का अलाव कब जलाते हैं?", a: "सूरज ढलने के बाद, शाम को। लोहड़ी का कोई तय मुहूर्त नहीं होता; परिवार और मोहल्ले के लोग इकट्ठा होकर शाम को अलाव जलाते हैं।" },
     ],
   },
   en: {
@@ -527,12 +587,21 @@ FEST_SEO.lohri = {
           '"Sundar mundriye — ho! Tera kaun vichara — ho! Dulla Bhatti wala — ho! Dulle di dhee vyahi — ho! Ser shakkar payi — ho!"',
         ],
       },
+      {
+        h: "Bonfire safety",
+        p: [
+          "Light the bonfire in an open place, away from power lines, parked vehicles and dry grass, and keep a bucket of water or sand close by.",
+          "Keep children two or three steps away from the fire. Loose dupattas, shawls and synthetic clothes catch fire quickly — hold them close while going round the fire.",
+          "Do not throw crackers, plastic or tyres into the fire; they give off poisonous smoke. Before going to bed, put the fire out fully with water.",
+        ],
+      },
     ],
     links: { h: 'More for Lohri', items: [['/wishes/lohri/', 'Lohri wishes'], ['/festivals/makar-sankranti/', 'Makar Sankranti'], ['/festivals/pongal/', 'Pongal']] },
     faq: [
       { q: 'How is the first Lohri celebrated?', a: 'For a baby\'s or a new bride\'s first Lohri, family and neighbours gather round the bonfire, give blessings and gifts, dance bhangra and giddha, and share rewari, peanuts and gajak with everyone.' },
       { q: 'Which song is sung on Lohri?', a: 'The best-known is "Sundar mundriye — ho! Tera kaun vichara — ho! Dulla Bhatti wala — ho!", sung in memory of Dulla Bhatti.' },
       { q: 'What is the difference between Lohri and Makar Sankranti?', a: 'Lohri is the bonfire festival on the evening before Maghi/Makar Sankranti, mainly in Punjab, Haryana, Himachal and Delhi. Makar Sankranti follows it — a festival of holy baths, charity and til-gur.' },
+      { q: "When is the Lohri bonfire lit?", a: "In the evening, after sunset. Lohri has no fixed muhurat; family and neighbours gather and light the bonfire in the evening." },
     ],
   },
   hinglish: {
@@ -560,12 +629,21 @@ FEST_SEO.lohri = {
           '"Sundar mundriye — ho! Tera kaun vichara — ho! Dulla Bhatti wala — ho! Dulle di dhee vyahi — ho! Ser shakkar payi — ho!"',
         ],
       },
+      {
+        h: "Alaav jalaate samay saavdhani",
+        p: [
+          "Alaav khuli jagah par, bijli ke taaron, gaadiyon aur sookhi ghaas se door jalaayein, aur paas mein paani ki baalti ya ret rakhein.",
+          "Bachchon ko aag se do-teen kadam door rakhein. Dheele dupatte, shawl aur synthetic kapde aag jaldi pakadte hain — parikrama karte samay inhein sambhaal kar rakhein.",
+          "Aag mein patakhe, plastic ya tyre na daalein; inse zehreela dhuan nikalta hai. Raat ko sone se pehle alaav paani daal kar poori tarah bujha dein.",
+        ],
+      },
     ],
     links: { h: 'Lohri se jude pages', items: [['/wishes/lohri/', 'Lohri wishes'], ['/festivals/makar-sankranti/', 'Makar Sankranti'], ['/festivals/pongal/', 'Pongal']] },
     faq: [
       { q: 'Pehli Lohri kaise manate hain?', a: 'Naye bachche ya nayi bahu ki pehli Lohri par parivaar aur padosi alaav ke paas ikattha hote hain, aashirwaad aur tohfe dete hain, bhangra-giddha karte hain aur sabko rewari, moongphali aur gajak baant-te hain.' },
       { q: 'Lohri par kaun sa geet gaaya jaata hai?', a: 'Sabse mashhoor geet "Sundar mundriye — ho! Tera kaun vichara — ho! Dulla Bhatti wala — ho!" hai, jo Dulla Bhatti ki yaad mein gaaya jaata hai.' },
       { q: 'Lohri aur Makar Sankranti mein kya fark hai?', a: 'Lohri Maghi/Makar Sankranti se pehle ki shaam ka alaav wala tyohar hai, khaaskar Punjab, Haryana, Himachal aur Delhi mein. Makar Sankranti uske baad snaan, daan aur til-gud ka tyohar hai.' },
+      { q: "Lohri ka alaav kab jalaate hain?", a: "Suraj dhalne ke baad, shaam ko. Lohri ka koi tay muhurat nahi hota; parivaar aur mohalle ke log ikattha hokar shaam ko alaav jalaate hain." },
     ],
   },
   bn: {
@@ -605,7 +683,7 @@ FEST_SEO.lohri = {
 
 // ---- Republic Day: 26 January every year; the count and Beating Retreat day are worked out from the year
 FEST_SEO['republic-day'] = {
-  updated: '2026-12-01',
+  updated: '2026-12-31', updatedLang: { bn: '2026-12-01' }, // 31 Dec additions are hi/en/hinglish only
   vars: (y, code) => {
     const n = y - 1949; // first Republic Day: 26 January 1950
     return { ORD: { hi: `${n}वाँ`, en: enOrd(n), hinglish: `${n}va`, bn: `${n}তম` }[code], BRWD: weekday(code, `${y}-01-29`) };
@@ -628,6 +706,13 @@ FEST_SEO['republic-day'] = {
           'संविधान सभा ने संविधान 26 नवंबर 1949 को अपनाया था (इसीलिए 26 नवंबर संविधान दिवस है), पर उसे लागू करने के लिए 26 जनवरी 1950 चुना गया। वजह: 26 जनवरी 1930 को कांग्रेस ने देश भर में "पूर्ण स्वराज" दिवस मनाया था, और उस दिन की याद बनाए रखने के लिए यही तारीख़ रखी गई।',
         ],
       },
+      {
+        only: "2027-01-26", h: "परेड और बीटिंग रिट्रीट के टिकट कैसे मिलेंगे?",
+        p: [
+          "पिछले सालों में गणतंत्र दिवस परेड और बीटिंग रिट्रीट के टिकट रक्षा मंत्रालय के \"आमंत्रण\" पोर्टल (aamantran.mod.gov.in) और ऐप से, और दिल्ली के कुछ काउंटरों से बिके हैं।",
+          "2026 में टिकट 5 से 14 जनवरी तक ₹20 और ₹100 की दो श्रेणियों में बिके थे, और हर दिन का कोटा ख़त्म होते ही बिक्री बंद हो जाती थी। 2027 की तारीख़ें और दाम 31 दिसंबर 2026 तक घोषित नहीं हुए हैं — घोषणा होने पर आमंत्रण पोर्टल पर ही देखें, और किसी दूसरी वेबसाइट या एजेंट से टिकट न ख़रीदें।",
+        ],
+      },
     ],
     links: { h: 'स्कूल और घर के लिए', items: [['/wishes/happy-republic-day/', '🇮🇳 गणतंत्र दिवस की 60+ शुभकामनाएँ हिंदी और English में'], ['/speech/republic-day/', '🎤 गणतंत्र दिवस पर भाषण'], ['/nibandh/gantantra-diwas/', '📝 गणतंत्र दिवस पर निबंध'], ['/26-january-quiz/', '❓ 26 जनवरी क्विज़'], ['/26-january-slogan/', '📣 26 जनवरी के नारे'], ['/tiranga-niyam/', '🇮🇳 तिरंगा फहराने के नियम'], ['/games/parade-ki-taal/', '🥁 परेड की ताल — गेम']] },
     faq: [
@@ -635,6 +720,7 @@ FEST_SEO['republic-day'] = {
       { q: 'बीटिंग रिट्रीट {Y} कब है?', a: '29 जनवरी {Y}, {BRWD} की शाम, नई दिल्ली के विजय चौक पर। इसी के साथ गणतंत्र दिवस के समारोह ख़त्म होते हैं।' },
       { q: 'गणतंत्र दिवस परेड कहाँ होती है?', a: 'नई दिल्ली में कर्तव्य पथ (पहले राजपथ) पर, जो राष्ट्रपति भवन के पास विजय चौक से इंडिया गेट की ओर जाता है।' },
       { q: 'संविधान 26 नवंबर को बना, तो गणतंत्र दिवस 26 जनवरी को क्यों?', a: 'संविधान 26 नवंबर 1949 को अपनाया गया, पर 26 जनवरी 1950 को लागू किया गया, ताकि 26 जनवरी 1930 के "पूर्ण स्वराज" दिवस की याद बनी रहे।' },
+      { only: "2027-01-26", q: "गणतंत्र दिवस परेड 2027 के टिकट कहाँ मिलेंगे?", a: "रक्षा मंत्रालय के आमंत्रण पोर्टल (aamantran.mod.gov.in) और ऐप पर। 2027 की बिक्री की तारीख़ें अभी घोषित नहीं हुई हैं; 2026 में टिकट 5–14 जनवरी तक ₹20 और ₹100 में बिके थे।" },
     ],
   },
   en: {
@@ -655,6 +741,13 @@ FEST_SEO['republic-day'] = {
           'The Constituent Assembly adopted the Constitution on 26 November 1949 (which is why 26 November is Constitution Day), but 26 January 1950 was chosen for it to come into force. The reason: on 26 January 1930 the Congress had marked "Purna Swaraj" (complete independence) day across the country, and the date was kept to honour it.',
         ],
       },
+      {
+        only: "2027-01-26", h: "How to get parade and Beating Retreat tickets",
+        p: [
+          "In past years, tickets for the Republic Day parade and Beating Retreat were sold on the Ministry of Defence \"Aamantran\" portal (aamantran.mod.gov.in) and app, and at a few counters in Delhi.",
+          "In 2026 tickets were sold from 5 to 14 January in two classes, ₹20 and ₹100, and each day's sale stopped when the quota ran out. The 2027 dates and prices had not been announced as of 31 December 2026 — check the Aamantran portal once they are, and do not buy from other websites or agents.",
+        ],
+      },
     ],
     links: { h: 'For school and home', items: [['/wishes/happy-republic-day/', '🇮🇳 60+ Republic Day wishes in Hindi and English'], ['/speech/republic-day/', '🎤 Republic Day speech'], ['/nibandh/gantantra-diwas/', '📝 Republic Day essay'], ['/26-january-quiz/', '❓ 26 January quiz'], ['/26-january-slogan/', '📣 26 January slogans'], ['/tiranga-niyam/', '🇮🇳 Flag code rules'], ['/games/parade-ki-taal/', '🥁 Parade ki Taal — game']] },
     faq: [
@@ -662,6 +755,7 @@ FEST_SEO['republic-day'] = {
       { q: 'When is Beating Retreat {Y}?', a: 'On the evening of {BRWD}, 29 January {Y}, at Vijay Chowk in New Delhi. It closes the Republic Day celebrations.' },
       { q: 'Where is the Republic Day parade held?', a: 'On Kartavya Path (formerly Rajpath) in New Delhi, which runs from Vijay Chowk near Rashtrapati Bhavan towards India Gate.' },
       { q: 'The Constitution was adopted on 26 November — so why is Republic Day on 26 January?', a: 'The Constitution was adopted on 26 November 1949 but brought into force on 26 January 1950, to honour the "Purna Swaraj" day of 26 January 1930.' },
+      { only: "2027-01-26", q: "Where can I get Republic Day parade 2027 tickets?", a: "On the Ministry of Defence Aamantran portal (aamantran.mod.gov.in) and app. The 2027 sale dates are not announced yet; in 2026 tickets were sold from 5 to 14 January at ₹20 and ₹100." },
     ],
   },
   hinglish: {
@@ -682,6 +776,13 @@ FEST_SEO['republic-day'] = {
           'Samvidhan Sabha ne Samvidhan 26 November 1949 ko apnaya tha (isiliye 26 November Samvidhan Diwas hai), par use laagu karne ke liye 26 January 1950 chuna gaya. Wajah: 26 January 1930 ko Congress ne desh bhar mein "Poorna Swaraj" diwas manaya tha, aur us din ki yaad banaye rakhne ke liye yahi tareekh rakhi gayi.',
         ],
       },
+      {
+        only: "2027-01-26", h: "Parade aur Beating Retreat ke ticket kaise milenge?",
+        p: [
+          "Pichhle saalon mein Republic Day parade aur Beating Retreat ke ticket Raksha Mantralaya ke \"Aamantran\" portal (aamantran.mod.gov.in) aur app se, aur Delhi ke kuch counters se bike hain.",
+          "2026 mein ticket 5 se 14 January tak ₹20 aur ₹100 ki do category mein bike the, aur har din ka quota khatam hote hi bikri band ho jaati thi. 2027 ki tareekhein aur daam 31 December 2026 tak ghoshit nahi hue hain — ghoshna hone par Aamantran portal par hi dekhein, aur kisi doosri website ya agent se ticket na khareedein.",
+        ],
+      },
     ],
     links: { h: 'School aur ghar ke liye', items: [['/wishes/happy-republic-day/', '🇮🇳 60+ Republic Day wishes Hindi aur English mein'], ['/speech/republic-day/', '🎤 Republic Day speech'], ['/nibandh/gantantra-diwas/', '📝 Gantantra Diwas nibandh'], ['=/26-january-quiz/', '❓ 26 January quiz (Hindi)'], ['=/26-january-slogan/', '📣 26 January slogans (Hindi)'], ['=/tiranga-niyam/', '🇮🇳 Tiranga fehraane ke niyam (Hindi)'], ['/games/parade-ki-taal/', '🥁 Parade ki Taal — game']] },
     faq: [
@@ -689,6 +790,7 @@ FEST_SEO['republic-day'] = {
       { q: 'Beating Retreat {Y} kab hai?', a: '29 January {Y}, {BRWD} ki shaam, New Delhi ke Vijay Chowk par. Isi ke saath Gantantra Diwas ke samaroh khatam hote hain.' },
       { q: 'Republic Day parade kahan hoti hai?', a: 'New Delhi mein Kartavya Path (pehle Rajpath) par, jo Rashtrapati Bhavan ke paas Vijay Chowk se India Gate ki taraf jaata hai.' },
       { q: 'Samvidhan 26 November ko bana, to Gantantra Diwas 26 January ko kyun?', a: 'Samvidhan 26 November 1949 ko apnaya gaya, par 26 January 1950 ko laagu kiya gaya, taaki 26 January 1930 ke "Poorna Swaraj" diwas ki yaad bani rahe.' },
+      { only: "2027-01-26", q: "Republic Day parade 2027 ke ticket kahan milenge?", a: "Raksha Mantralaya ke Aamantran portal (aamantran.mod.gov.in) aur app par. 2027 ki bikri ki tareekhein abhi ghoshit nahi hui hain; 2026 mein ticket 5–14 January tak ₹20 aur ₹100 mein bike the." },
     ],
   },
   bn: {

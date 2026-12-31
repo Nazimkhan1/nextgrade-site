@@ -2439,7 +2439,8 @@ const lastmodBase = (url) => {
   const path = url.replace(/^\/(en|hinglish|bn)(?=\/)/, '');
   const m = path.match(/^\/(games|kahani|celebrate|tools|festivals)\/([^/]+)\/$/);
   const rel = m && releases[`${{ games: 'game', kahani: 'story', celebrate: 'celebrate', tools: 'tool', festivals: 'festival' }[m[1]]}:${m[2]}`];
-  const fsu = m && m[1] === 'festivals' && FEST_SEO[m[2]] && FEST_SEO[m[2]].updated; // festival pages with search extras (src/festival-seo.mjs)
+  const lc = (url.match(/^\/(en|hinglish|bn)\//) || [0, 'hi'])[1];
+  const fsu = m && m[1] === 'festivals' && FEST_SEO[m[2]] && ((FEST_SEO[m[2]].updatedLang || {})[lc] || FEST_SEO[m[2]].updated); // updatedLang: a language whose text did not change keeps its own date // festival pages with search extras (src/festival-seo.mjs)
   if (rel) return fsu && fsu > rel ? fsu : rel;
   if (fsu) return [CONTENT_DATE, fsu].sort().pop();
   const mk = path.match(/^\/khel\/([^/]+)\/$/);
