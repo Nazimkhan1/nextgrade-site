@@ -2469,6 +2469,8 @@ const lastmodBase = (url) => {
   if (['/valentines-day/', '/valentine-gift-ideas/', '/valentine-week/'].includes(path) || /^\/wishes\/(rose-day|propose-day|chocolate-day|teddy-day|promise-day|hug-day|happy-valentines-day)\/$/.test(path)) return '2026-12-25'; // 25 Dec: two Valentine info pages + the pages that now link to them
   if (/^\/wishes\/(shab-e-meraj|happy-guru-gobind-singh-jayanti|happy-vasant-panchami|happy-maha-shivratri|ramzan-mubarak|rose-day|propose-day|chocolate-day|teddy-day|promise-day|hug-day|happy-valentines-day|birthday\/(boss|saas-sasur|baby))\/$/.test(path) || path === '/valentine-week/' || path === '/islamic-calendar/') return '2026-12-14'; // 15 new pages (my-plans/traffic/PLAN-15-PAGES-2026-12-14.md) + pages that now link to them
   if (path === '/wishes/happy-republic-day/' || path === '/wishes/happy-pongal/') return '2026-12-13'; // new pages, 60+ / 50+ wishes
+  // 31 Dec 2026: new Census 2027 guide (+ the guides hub that lists it)
+  if (path === '/sarkari-guide/census-2027-self-enumeration/' || path === '/sarkari-guide/') return '2026-12-31';
   // 31 Dec 2026: anniversary hub: +10 two-line wishes (own text), shorter titles
   if (path === '/wishes/anniversary/') return '2026-12-31';
   // 31 Dec 2026: birthday top-6 (hub + bhai, behen, dost, pati, patni): new heart-touching and 2-line groups (own text), shorter titles

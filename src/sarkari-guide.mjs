@@ -7,6 +7,7 @@ import { G2 } from './sarkari-more.mjs';
 import { G3 } from './sarkari-more2.mjs';
 import { G4 } from './sarkari-more3.mjs';
 import { G5 } from './sarkari-more4.mjs'; // 15 Dec 2026: RTE admission (AdSense A7)
+import { G6 } from './sarkari-more5.mjs'; // 31 Dec 2026: Census 2027 Phase II
 import { SG_EXTRA } from './sarkari-extra.mjs';
 export const CHECKED = '2026-11-26';
 // [slug, emoji, official links per step, { lang: { title, desc, h1, quick: [[label, value]], docs[], steps: [[h, body, fields[]]], status, reject[], faq[[q,a]] } }]
@@ -138,8 +139,8 @@ ${(x.intro || []).map((t) => `<p>${esc(t)}</p>`).join('')}
 <h2>${esc(U.docsH)}</h2><ul>${x.docs.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
 <div class="ad" aria-hidden="true"></div>
 ${x.steps.map(([h, b, f], i) => `<section class="sg-step"><h3><span class="n">${i + 1}</span>${esc(h)}</h3><p>${esc(b)}</p><p><b>${esc(U.fillL)}</b></p><ul>${f.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p><a href="${links[i]}" target="_blank" rel="noopener">${esc(U.open)}</a></p></section>`).join('\n')}
-<h2>${esc(U.statusH)}</h2><p>${esc(x.status)}</p>
-<h2>${esc(U.rejectH)}</h2><ul>${x.reject.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+<h2>${esc(x.statusH || U.statusH)}</h2><p>${esc(x.status)}</p>
+<h2>${esc(x.rejectH || U.rejectH)}</h2><ul>${x.reject.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
 ${ex ? ex.sections.map((e) => `<h2>${esc(e.h)}</h2>${(e.p || []).map((t) => `<p>${esc(t)}</p>`).join('')}${e.list ? `<ul>${e.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`).join('') : ''}
 <div class="sg-warn"><b>${esc(U.scamH)}</b><ul>${U.scam.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
 <h2>${esc(U.toolsH)}</h2><p class="chips">${U.tools.map(([h, t]) => `<a class="tag" href="${h}">${esc(t)}</a>`).join(' ')}</p>
@@ -152,5 +153,5 @@ ${ex ? ex.sections.map((e) => `<h2>${esc(e.h)}</h2>${(e.p || []).map((t) => `<p>
     }));
   }
 }
-G.push(...G2, ...G3, ...G4, ...G5);
+G.push(...G2, ...G3, ...G4, ...G5, ...G6);
 GUIDES_LIST.push(...G);
