@@ -1866,10 +1866,12 @@ ${faqBlock(gfaq)}
 <p class="no-print"><button class="btn btn-ghost sp-print" type="button">${esc(SU.print)}</button></p>
 ${block('nb-lines', U.linesH, `<ol>${x.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ol>`)}
 ${block('nb-short', x.shortH, paragraphs(x.short))}
+${x.mid ? block('nb-mid', x.midH, paragraphs(x.mid)) : ''}
 <div class="ad no-print" aria-hidden="true"></div>
 <section class="sp-block" id="nb-long"><h2>${esc(x.longH)}</h2>
 ${x.long.map((s) => `<h3>${esc(s.h)}</h3>\n${paragraphs(s.p)}`).join('\n')}
 <p class="sp-tools no-print"><button class="btn btn-ghost sp-listen" type="button" data-target="nb-long">${esc(SU.listen)}</button></p></section>
+${x.facts ? `<h2>${esc(x.factsH)}</h2><ul>${x.facts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
 <h2>${esc(U.faqH)}</h2>
 ${faqBlock(faq)}
 ${e.links ? `<p class="chips no-print">${e.links.map(([h, n]) => `<a class="tag" href="${L.code === 'hinglish' && ['/navratri/', '/tiranga-niyam/', '/rashtragan/jana-gana-mana/'].includes(h) ? h : P(L, h)}">${esc(n[L.code])}</a>`).join(' ')}</p>` : ''}
@@ -2456,6 +2458,10 @@ const lastmodBase = (url) => {
   // pages that got hand-written content after Search Console's "crawled, not indexed" list (plan Q, 26 Nov 2026)
   { const ff = path.match(/^\/full-form\/([^/]+)\/$/); if (ff && FF_FAQ[ff[1]]) return (FF_PLUS[ff[1]]?.updated || '') > '2026-12-18' ? FF_PLUS[ff[1]].updated : '2026-12-18'; }
   { const ff = path.match(/^\/full-form\/([^/]+)\/$/); if (ff && FF_PLUS[ff[1]]) return FF_PLUS[ff[1]].updated || '2026-12-05'; if (ff && FF_HINDI[ff[1]]) return '2026-11-30'; if (ff && FF_MORE[ff[1]]) return ffMoreDate(ff[1]); } // 30 Nov: full form in Hindi on every term page
+  // Republic Day essay: +250-word essay and a facts list (hi/en)
+  if (path === '/nibandh/gantantra-diwas/' && ['hi', 'en'].includes(lc)) return '2026-12-31';
+  // 26 January slogans: +3 en groups, +1 hi group of 2-line slogans (own text)
+  if (path === '/26-january-slogan/' && ['hi', 'en'].includes(lc)) return '2026-12-31';
   // Ramzan hub: +roza rules, taraweeh, Shab-e-Qadr/Jumu'atul Wida 2027, fitra, first roza (hi/en/bn). Set to the release date.
   if (path === '/ramzan/') return '2026-12-31';
   if (['/time/india/', '/ramzan/', '/namaz-time/', '/sarkari-guide/passport-apply/', '/desi-naap/1-tola-in-gram/', '/desi-naap/1-chhatank-in-gram/', '/wishes/happy-guru-gobind-singh-jayanti/', '/wishes/exam/', '/wishes/farewell/', '/wishes/happy-holi/', '/wishes/eid-mubarak/', '/wishes/happy-womens-day/', '/board-exam/'].includes(path)) return '2026-12-18'; // G1–G7, P7, R1 (18 Dec)

@@ -1709,6 +1709,25 @@ const essays = [
       short: [
         'गणतंत्र दिवस हमारा राष्ट्रीय पर्व है, जो हर साल 26 जनवरी को मनाया जाता है। सन 1950 में इसी दिन भारत का संविधान लागू हुआ था और भारत एक गणतंत्र बना। गणतंत्र का अर्थ है ऐसा देश, जहाँ जनता अपने प्रतिनिधि ख़ुद चुनती है और देश का मुखिया राजा नहीं, बल्कि चुना हुआ राष्ट्रपति होता है। हमारे संविधान को बनाने में डॉ. भीमराव आंबेडकर का बड़ा योगदान था। डॉ. राजेंद्र प्रसाद देश के पहले राष्ट्रपति बने। इस दिन नई दिल्ली के कर्तव्य पथ पर शानदार परेड होती है, जिसमें सेना के जवान, रंग-बिरंगी झाँकियाँ और स्कूली बच्चे भाग लेते हैं। राष्ट्रपति परेड की सलामी लेते हैं। हमारे स्कूल में भी तिरंगा फहराया जाता है, राष्ट्रगान गाया जाता है, देशभक्ति के गीत और भाषण होते हैं और अंत में मिठाई बाँटी जाती है। गणतंत्र दिवस हमें अपने देश से प्यार करना, नियमों का पालन करना और सबके साथ मिल-जुलकर रहना सिखाता है। मुझे यह दिन बहुत अच्छा लगता है।',
       ],
+      midH: "मध्यम निबंध — लगभग 250 शब्द (कक्षा 5 से 8)",
+      mid: [
+        "हर साल 26 जनवरी को पूरा भारत गणतंत्र दिवस मनाता है। 15 अगस्त 1947 को देश आज़ाद हुआ, पर देश चलाने के नियम — यानी संविधान — 26 जनवरी 1950 को लागू हुए। उसी दिन से भारत एक गणतंत्र है, जहाँ सरकार जनता चुनती है और देश का मुखिया (राष्ट्रपति) किसी राजा के घर से नहीं, चुनाव से आता है।",
+        "संविधान बनाने के लिए संविधान सभा बनी, जिसकी पहली बैठक 9 दिसंबर 1946 को हुई। सभा के अध्यक्ष डॉ. राजेंद्र प्रसाद थे और प्रारूप समिति के अध्यक्ष डॉ. भीमराव आंबेडकर। लगभग तीन साल की मेहनत के बाद 26 नवंबर 1949 को संविधान अपनाया गया। 26 जनवरी की तारीख़ इसलिए चुनी गई क्योंकि 1930 में इसी दिन पूर्ण स्वराज का संकल्प लिया गया था।",
+        "इस दिन नई दिल्ली के कर्तव्य पथ पर राष्ट्रपति तिरंगा फहराते हैं और परेड की सलामी लेते हैं। सेना की टुकड़ियाँ, राज्यों की झाँकियाँ और बच्चों के कार्यक्रम पूरे देश का मन जीत लेते हैं। स्कूलों में झंडा फहराकर राष्ट्रगान गाया जाता है और भाषण, कविता व नाटक होते हैं।",
+        "गणतंत्र दिवस हमें याद दिलाता है कि संविधान ने हमें बराबरी, आज़ादी और न्याय के अधिकार दिए हैं, और साथ में कर्तव्य भी। अगर हम क़ानून मानें, वोट दें, सफ़ाई रखें और एक-दूसरे का सम्मान करें, तो यही गणतंत्र को सच्ची सलामी होगी।",
+      ],
+      factsH: "निबंध में लिखने लायक पक्के तथ्य",
+      facts: [
+        "संविधान सभा की पहली बैठक: 9 दिसंबर 1946",
+        "संविधान सभा के अध्यक्ष: डॉ. राजेंद्र प्रसाद; प्रारूप समिति के अध्यक्ष: डॉ. भीमराव आंबेडकर",
+        "संविधान बनने में लगभग 2 साल 11 महीने 18 दिन लगे",
+        "संविधान अपनाया गया: 26 नवंबर 1949 (इस दिन अब संविधान दिवस मनाते हैं)",
+        "सदस्यों ने संविधान पर हस्ताक्षर किए और \"जन गण मन\" राष्ट्रगान के रूप में अपनाया गया: 24 जनवरी 1950",
+        "संविधान लागू हुआ और डॉ. राजेंद्र प्रसाद पहले राष्ट्रपति बने: 26 जनवरी 1950",
+        "मूल संविधान में 395 अनुच्छेद, 22 भाग और 8 अनुसूचियाँ थीं",
+        "बीटिंग रिट्रीट: 29 जनवरी, विजय चौक, नई दिल्ली",
+        "2027 में भारत 78वाँ गणतंत्र दिवस मनाएगा",
+      ],
       longH: 'लंबा निबंध — लगभग 500 शब्द (कक्षा 5 से 10)',
       long: [
         { h: 'प्रस्तावना', p: ['भारत में तीन राष्ट्रीय पर्व मनाए जाते हैं — स्वतंत्रता दिवस, गांधी जयंती और गणतंत्र दिवस। इनमें गणतंत्र दिवस का अपना ख़ास स्थान है, क्योंकि यह हमारे संविधान के लागू होने की याद दिलाता है। हर साल 26 जनवरी को पूरा देश तिरंगे के रंग में रंग जाता है। 26 जनवरी 2027 को देश अपना 78वाँ गणतंत्र दिवस मनाएगा।'] },
@@ -1746,6 +1765,25 @@ const essays = [
       shortH: 'Short essay — about 150 words (Classes 1 to 4)',
       short: [
         'Republic Day is our national festival. It is celebrated every year on 26 January. On this day in 1950, the Constitution of India came into force and India became a republic. A republic is a country where the people choose their own leaders, and the head of the country is an elected President, not a king. Dr B. R. Ambedkar played a big role in making our Constitution, and Dr Rajendra Prasad became our first President. On Republic Day a grand parade is held on Kartavya Path in New Delhi. Soldiers march, colourful tableaux roll by and school children perform. The President takes the salute. In my school we hoist the tricolour, sing the national anthem, give speeches and sing patriotic songs. At the end we get sweets. Republic Day teaches us to love our country, follow the rules and live together in peace. I feel very proud on this day.',
+      ],
+      midH: "Medium essay — about 250 words (Classes 5 to 8)",
+      mid: [
+        "Every year on 26 January, all of India celebrates Republic Day. The country became free on 15 August 1947, but the rules for running it — the Constitution — came into force on 26 January 1950. Since that day India has been a republic, where the people choose the government and the head of the country (the President) comes through an election, not from a royal family.",
+        "A Constituent Assembly was formed to write the Constitution; it first met on 9 December 1946. Dr Rajendra Prasad was its president and Dr B. R. Ambedkar chaired the Drafting Committee. After nearly three years of work the Constitution was adopted on 26 November 1949. 26 January was chosen because on that day in 1930 the pledge of Purna Swaraj (complete independence) had been taken.",
+        "On this day the President unfurls the flag on Kartavya Path in New Delhi and takes the salute at the parade. Army contingents, tableaux from the states and children’s performances win everyone’s heart. In schools the flag is hoisted, the national anthem is sung and there are speeches, poems and plays.",
+        "Republic Day reminds us that the Constitution gave us rights to equality, freedom and justice — and duties too. If we obey the law, vote, keep our surroundings clean and respect one another, that is the truest salute to the Republic.",
+      ],
+      factsH: "Sure facts to use in your essay",
+      facts: [
+        "First meeting of the Constituent Assembly: 9 December 1946",
+        "President of the Constituent Assembly: Dr Rajendra Prasad; chairman of the Drafting Committee: Dr B. R. Ambedkar",
+        "Time taken to make the Constitution: about 2 years, 11 months and 18 days",
+        "Constitution adopted: 26 November 1949 (now Constitution Day)",
+        "Members signed the Constitution and “Jana Gana Mana” was adopted as the national anthem: 24 January 1950",
+        "Constitution came into force and Dr Rajendra Prasad became the first President: 26 January 1950",
+        "The original Constitution had 395 articles, 22 parts and 8 schedules",
+        "Beating Retreat: 29 January, Vijay Chowk, New Delhi",
+        "In 2027 India celebrates its 78th Republic Day",
       ],
       longH: 'Long essay — about 500 words (Classes 5 to 10)',
       long: [

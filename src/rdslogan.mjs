@@ -12,7 +12,7 @@ const FAMOUS = {
 
 const C = {
   hi: {
-    t: '26 जनवरी पर नारे (स्लोगन) हिंदी में — गणतंत्र दिवस के 35+ नारे और कविता | NextGrade', d: 'गणतंत्र दिवस के लिए हिंदी नारे: पोस्टर के छोटे नारे, तुकबंदी वाले नारे, बच्चों के नारे, स्वतंत्रता सेनानियों के प्रसिद्ध नारे और एक छोटी कविता — टैप करके कॉपी करें, WhatsApp पर भेजें।',
+    t: '26 जनवरी पर नारे (स्लोगन) हिंदी में — 40+ नारे और कविता | NextGrade', d: 'गणतंत्र दिवस के लिए हिंदी नारे: पोस्टर के छोटे नारे, तुकबंदी वाले नारे, बच्चों के नारे, स्वतंत्रता सेनानियों के प्रसिद्ध नारे और एक छोटी कविता — टैप करके कॉपी करें, WhatsApp पर भेजें।',
     h1: '🇮🇳 26 जनवरी के नारे — गणतंत्र दिवस स्लोगन हिंदी में', lead: 'स्कूल की प्रभात फेरी, पोस्टर, चार्ट पेपर, भाषण के आख़िर में या WhatsApp स्टेटस के लिए गणतंत्र दिवस के नारे। ये नारे हमने ख़ुद लिखे हैं — किसी भी नारे पर टैप करें, वह कॉपी हो जाएगा।',
     tap: 'टैप करें = कॉपी', copied: 'कॉपी हो गया ✓',
     groups: [
@@ -20,6 +20,7 @@ const C = {
       ['तुकबंदी वाले नारे (प्रभात फेरी के लिए)', ['संविधान है देश की शान, इसका रखें हम सब मान।', 'छब्बीस जनवरी आई है, ख़ुशियाँ संग में लाई है।', 'तीन रंगों का मान बढ़ाएँ, मिलकर देश को आगे ले जाएँ।', 'वोट डालना है अधिकार, यही है गणतंत्र का आधार।', 'न जात-पात, न भेदभाव — सबको बराबर, यही संविधान का भाव।', 'एकता में है शक्ति अपार, यही है गणतंत्र का सार।', 'बेटा-बेटी एक समान, यही कहता है संविधान।', 'खेत में किसान, सीमा पर जवान — दोनों से है देश की शान।', 'अलग भाषा, अलग पहनावा, फिर भी एक है भारत हमारा।', 'वीर जवानों को सलाम, जिनसे सुरक्षित है हिंदुस्तान।', 'गणतंत्र का यही संदेश — मिलकर आगे बढ़े देश।', 'क़ानून का पालन, देश का सम्मान — यही है अच्छे नागरिक की पहचान।']],
       ['बच्चों के लिए आसान नारे', ['हर बच्चा पढ़े, हर बच्चा बढ़े — तभी मेरा भारत आगे चले।', 'किताब हाथ में, तिरंगा दिल में।', 'साफ़ रहे गली, साफ़ रहे गाँव — यही है सच्चे नागरिक का भाव।', 'हम छोटे हैं, पर सपने बड़े — भारत के लिए हम सदा खड़े।', 'देश की मिट्टी, देश का मान — इसका रखें हम सब ध्यान।', 'हम सब हैं भारत की शान, मिलकर करें देश का निर्माण।']],
       ['संविधान और कर्तव्य पर नारे', ['अधिकार भी, कर्तव्य भी — यही सिखाता संविधान सभी।', 'संविधान पढ़ें, संविधान समझें — अपने हक़ और फ़र्ज़ को जानें।', '"हम, भारत के लोग" — ये तीन शब्द, पूरे देश की ताक़त।', 'नियम सबके लिए एक — यही है गणतंत्र की टेक।']],
+      ["WhatsApp स्टेटस के लिए 2 लाइन वाले नारे", ["आसमान में तिरंगा, दिल में संविधान।\nगणतंत्र दिवस की शुभकामनाएँ!", "1947 में आज़ादी मिली, 1950 में अपना संविधान।\nदोनों की रक्षा करें हम सब इंसान।", "अलग-अलग राज्य, अलग-अलग बोली।\nफिर भी एक है भारत की टोली।", "अच्छा नागरिक वोट भी डाले, नियम भी माने।\nतभी गणतंत्र आगे बढ़े ज़माने।"]],
     ],
     famousH: 'स्वतंत्रता आंदोलन के प्रसिद्ध नारे (किसने दिया)', famousNote: 'ये ऐतिहासिक नारे भाषण में जोड़ें तो नाम ज़रूर बताएँ:',
     poemH: 'छोटी कविता: छब्बीस जनवरी प्यारी', poem: ['सुबह-सवेरे बजा नगाड़ा, आया छब्बीस जनवरी प्यारा,', 'तीन रंग का झंडा लहराया, हर आँगन में उजियारा छाया।', 'हमने अपना संविधान बनाया, हर इंसान को बराबर बताया,', 'हक़ भी दिए, फ़र्ज़ भी सिखाए, मिलकर रहना हमें सिखाया।', 'खेत में किसान, सीमा पर जवान, कक्षा में बैठा नन्हा विद्वान,', 'सब मिलकर गाएँ एक ही गान — सबसे प्यारा हिंदुस्तान।'], poemNote: 'यह कविता NextGrade की अपनी रचना है; स्कूल के कार्यक्रम में बेझिझक सुनाएँ।',
@@ -29,7 +30,7 @@ const C = {
     share: 'WhatsApp पर भेजें',
   },
   en: {
-    t: 'Republic Day Slogans in English — 30+ Slogans for 26 January + Short Poem | NextGrade', d: 'Republic Day slogans in English: short poster slogans, slogans on the Constitution and unity, easy lines for kids, famous freedom-movement slogans with who gave them, and a short poem — tap to copy, share on WhatsApp.',
+    t: 'Republic Day Slogans in English — 40+ for 26 January, 2 Line | NextGrade', d: 'Republic Day slogans in English: short poster slogans, slogans on the Constitution and unity, easy lines for kids, famous freedom-movement slogans with who gave them, and a short poem — tap to copy, share on WhatsApp.',
     h1: '🇮🇳 Republic Day Slogans — 26 January', lead: 'Slogans for school rallies, posters, chart paper, the end of a speech or a WhatsApp status. We wrote these ourselves — tap any slogan to copy it.',
     tap: 'Tap = copy', copied: 'Copied ✓',
     groups: [
@@ -37,6 +38,9 @@ const C = {
       ['Slogans on the Constitution and democracy', ['The Constitution is the voice of every Indian.', 'A republic lives when its citizens care.', 'Equal before the law, united in spirit.', 'Vote, read, respect — that is a good citizen.', 'Freedom won in 1947, a republic born in 1950.', '“We, the people” — let’s live up to those words.', 'Respect the law, respect each other.', 'Every child in school, every voice in the vote.']],
       ['Slogans on the flag, soldiers and farmers', ['Saffron for courage, white for peace, green for growth.', 'Our flag flies high when we stand together.', 'Salute the soldiers, respect the farmers, serve the nation.', 'Soldiers guard the border, farmers feed the nation — both make India strong.']],
       ['Easy slogans for kids', ['Small citizens today, builders of India tomorrow.', 'Books in my hand, the tricolour in my heart.', 'Clean streets, clear minds, a strong republic.', 'Happy Republic Day — let’s keep the promise of 1950!']],
+      ["Rhyming slogans for a prabhat pheri", ["Rights we share, duties we bear.", "One nation, one vow — the Republic is ours now.", "Vote with care, play it fair.", "From every lane and every town, we wear the tricolour as our crown.", "Read the law and know it well, a free nation’s story it will tell.", "Hand in hand and side by side, the Constitution is our guide."]],
+      ["Two-line slogans for a WhatsApp status", ["The tricolour in the sky, the Constitution in our hearts.\nHappy Republic Day!", "We got freedom in 1947 and our own laws in 1950.\nLet’s keep both safe.", "Different states, different songs.\nOne India where we all belong.", "A good citizen votes, works and cares.\nHappy 26 January!"]],
+      ["Slogans on clean India and our duties", ["A clean street is a salute to the nation.", "Save water, plant trees — serve the Republic.", "Respect women, respect elders, respect the law.", "Duties done well make a republic strong."]],
     ],
     famousH: 'Famous slogans of the freedom movement (and who gave them)', famousNote: 'If you use these historic slogans in a speech, name the person who gave them:',
     poemH: 'Short poem: The Morning of the Republic', poem: ['The drums are beating, the morning is bright,', 'Three colours rise in the winter light.', 'In nineteen-fifty we made a vow,', 'To rule ourselves — and we keep it now.', 'Rights for each, and duties too,', 'Equal for me and equal for you.', 'Farmer and soldier, students in rows,', 'One nation together — and onward it goes.'], poemNote: 'This poem is NextGrade’s own writing; feel free to recite it at school.',
@@ -75,7 +79,7 @@ var w=document.getElementById('sl-wa');if(w)w.href='https://wa.me/?text='+encode
   write(L, path, page(L, {
     path, title: U.t, description: U.d, langs, jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [U.h1.replace(/^\S+\s/, ''), path]]), faqLd],
     body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › ${esc(U.h1.replace(/^\S+\s/, ''))}</p><h1>${esc(U.h1)}</h1><p class="lead">${esc(U.lead)}</p>
-${U.groups.map(([h, list], i) => `<h2>${esc(h)}</h2><ul class="sl-list">${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${i === 1 ? '<div class="ad" aria-hidden="true"></div>' : ''}`).join('\n')}
+${U.groups.map(([h, list], i) => `<h2>${esc(h)}</h2><ul class="sl-list">${list.map((x) => `<li${x.includes('\n') ? ' style="white-space:pre-line"' : ''}>${esc(x)}</li>`).join('')}</ul>${i === 1 ? '<div class="ad" aria-hidden="true"></div>' : ''}`).join('\n')}
 <h2>${esc(U.poemH)}</h2><div class="sl-poem">${U.poem.map(esc).join('<br>')}</div><p><small>${esc(U.poemNote)}</small></p>
 <h2>${esc(U.famousH)}</h2><p>${esc(U.famousNote)}</p><ul class="sl-list">${FAMOUS[code].map(([s, who]) => `<li data-t="${esc(s)}"><strong>${esc(s)}</strong><br><small>— ${esc(who)}</small></li>`).join('')}</ul>
 <h2>${esc(U.tipsH)}</h2><ul>${U.tips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
