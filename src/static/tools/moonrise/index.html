@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>चाँद कब निकलेगा — Moonrise Time आज, आपके शहर में | NextGrade</title>
+<meta name="description" content="आज चाँद कितने बजे निकलेगा और कब डूबेगा — आपके शहर या GPS के हिसाब से, किसी भी तारीख़ के लिए। चाँद कितना रोशन, पूर्णिमा-अमावस्या कब, 7 दिन की तालिका।">
+<meta name="theme-color" content="#1f3a68">
+<link rel="canonical" href="https://nextgrade.in/tools/moonrise/">
+<meta property="og:title" content="चाँद कब निकलेगा — Moonrise Time आज, आपके शहर में | NextGrade">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Moonrise Time — चाँद कब निकलेगा","url":"https://nextgrade.in/tools/moonrise/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script type="application/ld+json" id="faqLd"></script>
+<style>
+:root { --bg: #eef2f9; --card: #fff; --ink: #14213a; --muted: #4f5d78; --brand: #1f3a68; --brand2: #2d5296; --line: #d7dfee; --soft: #f5f8fd; --moon: #f6e7a8; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px 24px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input { font: inherit; }
+.langsel, .sel { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); max-width: 100%; }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin: 14px 0; box-shadow: 0 6px 20px rgba(31, 58, 104, .08); }
+.card h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 20px; margin: 0 0 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lbl { font-weight: 700; font-size: 14px; margin: 0 0 4px; display: block; }
+.field { flex: 1 1 200px; }
+.field .sel, .field input { width: 100%; }
+input[type=date] { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font-size: 16px; }
+.btn { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 12px; padding: 9px 14px; cursor: pointer; font-weight: 600; }
+.btn.main { background: var(--brand); border-color: var(--brand); color: #fff; }
+.hero { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: center; background: linear-gradient(160deg, #14213a, #1f3a68); color: #fff; border-radius: 16px; padding: 14px; }
+.hero svg { width: 120px; height: 120px; }
+.hero .place { font-size: 14px; opacity: .85; }
+.times { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 6px; }
+.t { background: rgba(255, 255, 255, .08); border-radius: 12px; padding: 8px 10px; }
+.t .k { font-size: 13px; opacity: .85; }
+.t .v { font-size: clamp(24px, 6vw, 30px); font-weight: 700; line-height: 1.15; }
+.t .d { font-size: 12px; opacity: .8; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-top: 12px; }
+.f { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.f .k { font-size: 13px; color: var(--muted); }
+.f .v { font-weight: 700; }
+.note { border-radius: 12px; padding: 10px 12px; margin: 10px 0 0; font-size: 15px; }
+.note.tip { background: #fff9db; border: 1px solid #ffe066; }
+.note.err { background: #fff5f5; border: 1px solid #ffc9c9; color: #a61e1e; }
+table.week { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.week th, table.week td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; }
+table.week tr.today td { font-weight: 700; background: var(--soft); }
+.info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 8px 0 6px; }
+details.faq { border-top: 1px solid var(--line); padding: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin: 18px 0; }
+footer a { color: var(--muted); }
+.hidden { display: none !important; }
+#selftest { white-space: pre-wrap; background: #111; color: #9f9; padding: 10px; font-size: 12px; border-radius: 8px; }
+@media (max-width: 420px) { .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" id="home" href="https://nextgrade.in/tools/">🌙 NextGrade Tools<small data-t="brandSub"></small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+  <div class="privacy">🔒 <span data-t="privacy"></span></div>
+
+  <div class="card">
+    <div class="row">
+      <label class="field"><span class="lbl" data-t="cityL"></span><select class="sel" id="city"></select></label>
+      <label class="field"><span class="lbl" data-t="dateL"></span><input type="date" id="dt"></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="prevBtn" type="button" data-t="prev"></button>
+      <button class="btn" id="todayBtn" type="button" data-t="today"></button>
+      <button class="btn" id="nextBtn" type="button" data-t="next"></button>
+      <button class="btn main" id="gpsBtn" type="button" data-t="gps"></button>
+    </div>
+    <p class="note err hidden" id="gpsErr"></p>
+  </div>
+
+  <div class="card" id="result" aria-live="polite">
+    <div class="hero">
+      <div id="moonPic"></div>
+      <div>
+        <div class="place" id="placeLine"></div>
+        <div class="times">
+          <div class="t"><div class="k" data-t="riseK"></div><div class="v" id="riseV"></div><div class="d" id="riseD"></div></div>
+          <div class="t"><div class="k" data-t="setK"></div><div class="v" id="setV"></div><div class="d" id="setD"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="f"><div class="k" data-t="phaseK"></div><div class="v" id="phaseV"></div></div>
+      <div class="f"><div class="k" data-t="illumK"></div><div class="v" id="illumV"></div></div>
+      <div class="f"><div class="k" data-t="ageK"></div><div class="v" id="ageV"></div></div>
+      <div class="f"><div class="k" data-t="sunsetK"></div><div class="v" id="sunsetV"></div></div>
+      <div class="f"><div class="k" data-t="fullK"></div><div class="v" id="fullV"></div></div>
+      <div class="f"><div class="k" data-t="newK"></div><div class="v" id="newV"></div></div>
+      <div class="f"><div class="k" data-t="distK"></div><div class="v" id="distV"></div></div>
+    </div>
+    <p class="note tip hidden" id="crescent"></p>
+    <p class="note tip hidden" id="noEvent"></p>
+  </div>
+
+  <div class="card">
+    <h2 data-t="weekH"></h2>
+    <table class="week"><thead><tr><th data-t="colDate"></th><th data-t="colRise"></th><th data-t="colSet"></th><th data-t="colLight"></th></tr></thead><tbody id="week"></tbody></table>
+    <p class="note" style="padding:6px 0 0;color:var(--muted)" data-t="weekNote"></p>
+  </div>
+
+  <section class="info" id="article"></section>
+  <section class="info"><h2 data-t="faqH"></h2><div id="faqList"></div></section>
+  <footer>© <span id="year">2027</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/sunrise-sunset/">Sunrise sunset</a> · <a href="https://nextgrade.in/calendar/2027/">Calendar</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a></footer>
+</div>
+
+<script src="lib/moon.js"></script>
+<script>
+'use strict';
+// [slug, lat, lon, Hindi name, English name, Bangla name, UTC offset]
+const CITIES = [
+  ['delhi', 28.6139, 77.209, 'दिल्ली', 'Delhi', 'দিল্লি'], ['mumbai', 19.076, 72.8777, 'मुंबई', 'Mumbai', 'মুম্বাই'],
+  ['kolkata', 22.5726, 88.3639, 'कोलकाता', 'Kolkata', 'কলকাতা'], ['chennai', 13.0827, 80.2707, 'चेन्नई', 'Chennai', 'চেন্নাই'],
+  ['bengaluru', 12.9716, 77.5946, 'बेंगलुरु', 'Bengaluru', 'বেঙ্গালুরু'], ['hyderabad', 17.385, 78.4867, 'हैदराबाद', 'Hyderabad', 'হায়দরাবাদ'],
+  ['ahmedabad', 23.0225, 72.5714, 'अहमदाबाद', 'Ahmedabad', 'আহমেদাবাদ'], ['pune', 18.5204, 73.8567, 'पुणे', 'Pune', 'পুনে'],
+  ['jaipur', 26.9124, 75.7873, 'जयपुर', 'Jaipur', 'জয়পুর'], ['lucknow', 26.8467, 80.9462, 'लखनऊ', 'Lucknow', 'লখনউ'],
+  ['kanpur', 26.4499, 80.3319, 'कानपुर', 'Kanpur', 'কানপুর'], ['patna', 25.5941, 85.1376, 'पटना', 'Patna', 'পাটনা'],
+  ['bhopal', 23.2599, 77.4126, 'भोपाल', 'Bhopal', 'ভোপাল'], ['indore', 22.7196, 75.8577, 'इंदौर', 'Indore', 'ইন্দোর'],
+  ['nagpur', 21.1458, 79.0882, 'नागपुर', 'Nagpur', 'নাগপুর'], ['surat', 21.1702, 72.8311, 'सूरत', 'Surat', 'সুরাট'],
+  ['vadodara', 22.3072, 73.1812, 'वडोदरा', 'Vadodara', 'ভাদোদরা'], ['rajkot', 22.3039, 70.8022, 'राजकोट', 'Rajkot', 'রাজকোট'],
+  ['chandigarh', 30.7333, 76.7794, 'चंडीगढ़', 'Chandigarh', 'চণ্ডীগড়'], ['amritsar', 31.634, 74.8723, 'अमृतसर', 'Amritsar', 'অমৃতসর'],
+  ['ludhiana', 30.901, 75.8573, 'लुधियाना', 'Ludhiana', 'লুধিয়ানা'], ['dehradun', 30.3165, 78.0322, 'देहरादून', 'Dehradun', 'দেরাদুন'],
+  ['shimla', 31.1048, 77.1734, 'शिमला', 'Shimla', 'শিমলা'], ['srinagar', 34.0837, 74.7973, 'श्रीनगर', 'Srinagar', 'শ্রীনগর'],
+  ['jammu', 32.7266, 74.857, 'जम्मू', 'Jammu', 'জম্মু'], ['leh', 34.1526, 77.5771, 'लेह', 'Leh', 'লেহ'],
+  ['varanasi', 25.3176, 82.9739, 'वाराणसी', 'Varanasi', 'বারাণসী'], ['prayagraj', 25.4358, 81.8463, 'प्रयागराज', 'Prayagraj', 'প্রয়াগরাজ'],
+  ['agra', 27.1767, 78.0081, 'आगरा', 'Agra', 'আগ্রা'], ['meerut', 28.9845, 77.7064, 'मेरठ', 'Meerut', 'মিরাট'],
+  ['bareilly', 28.367, 79.4304, 'बरेली', 'Bareilly', 'বেরেলি'], ['gorakhpur', 26.7606, 83.3732, 'गोरखपुर', 'Gorakhpur', 'গোরখপুর'],
+  ['ranchi', 23.3441, 85.3096, 'रांची', 'Ranchi', 'রাঁচি'], ['dhanbad', 23.7957, 86.4304, 'धनबाद', 'Dhanbad', 'ধানবাদ'],
+  ['bhubaneswar', 20.2961, 85.8245, 'भुवनेश्वर', 'Bhubaneswar', 'ভুবনেশ্বর'], ['raipur', 21.2514, 81.6296, 'रायपुर', 'Raipur', 'রায়পুর'],
+  ['gwalior', 26.2183, 78.1828, 'ग्वालियर', 'Gwalior', 'গোয়ালিয়র'], ['jabalpur', 23.1815, 79.9864, 'जबलपुर', 'Jabalpur', 'জবলপুর'],
+  ['jodhpur', 26.2389, 73.0243, 'जोधपुर', 'Jodhpur', 'যোধপুর'], ['udaipur', 24.5854, 73.7125, 'उदयपुर', 'Udaipur', 'উদয়পুর'],
+  ['kota', 25.2138, 75.8648, 'कोटा', 'Kota', 'কোটা'], ['aurangabad', 19.8762, 75.3433, 'छत्रपति संभाजीनगर', 'Chhatrapati Sambhajinagar', 'ছত্রপতি সম্ভাজিনগর'],
+  ['nashik', 19.9975, 73.7898, 'नासिक', 'Nashik', 'নাসিক'], ['goa', 15.4909, 73.8278, 'पणजी (गोवा)', 'Panaji (Goa)', 'পানাজি (গোয়া)'],
+  ['guwahati', 26.1445, 91.7362, 'गुवाहाटी', 'Guwahati', 'গুয়াহাটি'], ['siliguri', 26.7271, 88.3953, 'सिलीगुड़ी', 'Siliguri', 'শিলিগুড়ি'],
+  ['shillong', 25.5788, 91.8933, 'शिलॉन्ग', 'Shillong', 'শিলং'], ['agartala', 23.8315, 91.2868, 'अगरतला', 'Agartala', 'আগরতলা'],
+  ['imphal', 24.817, 93.9368, 'इंफाल', 'Imphal', 'ইম্ফল'], ['port-blair', 11.6234, 92.7265, 'श्री विजयपुरम (पोर्ट ब्लेयर)', 'Sri Vijaya Puram (Port Blair)', 'শ্রী বিজয়পুরম (পোর্ট ব্লেয়ার)'],
+  ['kochi', 9.9312, 76.2673, 'कोच्चि', 'Kochi', 'কোচি'], ['thiruvananthapuram', 8.5241, 76.9366, 'तिरुवनंतपुरम', 'Thiruvananthapuram', 'তিরুবনন্তপুরম'],
+  ['kozhikode', 11.2588, 75.7804, 'कोझिकोड', 'Kozhikode', 'কোঝিকোড়'], ['coimbatore', 11.0168, 76.9558, 'कोयंबटूर', 'Coimbatore', 'কোয়েম্বাটুর'],
+  ['madurai', 9.9252, 78.1198, 'मदुरै', 'Madurai', 'মাদুরাই'], ['mangaluru', 12.9141, 74.856, 'मंगलुरु', 'Mangaluru', 'ম্যাঙ্গালুরু'],
+  ['visakhapatnam', 17.6868, 83.2185, 'विशाखापत्तनम', 'Visakhapatnam', 'বিশাখাপত্তনম'], ['vijayawada', 16.5062, 80.648, 'विजयवाड़ा', 'Vijayawada', 'বিজয়ওয়াড়া'],
+  ['dhaka', 23.8103, 90.4125, 'ढाका (बांग्लादेश)', 'Dhaka (Bangladesh)', 'ঢাকা (বাংলাদেশ)', 6],
+];
+
+const PH = {
+  hinglish: { new: 'Amavasya (naya chaand)', waxCres: 'Badhta hansiya chaand', firstQ: 'Aadha chaand (shukla paksh)', waxGib: 'Badhta, aadhe se bada', full: 'Purnima (poora chaand)', wanGib: 'Ghat-ta, aadhe se bada', lastQ: 'Aadha chaand (krishna paksh)', wanCres: 'Ghat-ta hansiya chaand' },
+  hi: { new: 'अमावस्या (नया चाँद)', waxCres: 'बढ़ता हँसिया चाँद', firstQ: 'आधा चाँद (शुक्ल पक्ष)', waxGib: 'बढ़ता, आधे से बड़ा', full: 'पूर्णिमा (पूरा चाँद)', wanGib: 'घटता, आधे से बड़ा', lastQ: 'आधा चाँद (कृष्ण पक्ष)', wanCres: 'घटता हँसिया चाँद' },
+  en: { new: 'New moon', waxCres: 'Waxing crescent', firstQ: 'First quarter', waxGib: 'Waxing gibbous', full: 'Full moon', wanGib: 'Waning gibbous', lastQ: 'Last quarter', wanCres: 'Waning crescent' },
+  bn: { new: 'অমাবস্যা (নতুন চাঁদ)', waxCres: 'বাড়ন্ত কাস্তে চাঁদ', firstQ: 'অর্ধেক চাঁদ (শুক্লপক্ষ)', waxGib: 'বাড়ন্ত, অর্ধেকের বেশি', full: 'পূর্ণিমা (পূর্ণ চাঁদ)', wanGib: 'ক্ষয়িষ্ণু, অর্ধেকের বেশি', lastQ: 'অর্ধেক চাঁদ (কৃষ্ণপক্ষ)', wanCres: 'ক্ষয়িষ্ণু কাস্তে চাঁদ' },
+};
+const DIRS = {
+  hinglish: ['Uttar', 'Uttar-purv', 'Purv', 'Dakshin-purv', 'Dakshin', 'Dakshin-pashchim', 'Pashchim', 'Uttar-pashchim'],
+  hi: ['उत्तर', 'उत्तर-पूर्व', 'पूर्व', 'दक्षिण-पूर्व', 'दक्षिण', 'दक्षिण-पश्चिम', 'पश्चिम', 'उत्तर-पश्चिम'],
+  en: ['North', 'North-east', 'East', 'South-east', 'South', 'South-west', 'West', 'North-west'],
+  bn: ['উত্তর', 'উত্তর-পূর্ব', 'পূর্ব', 'দক্ষিণ-পূর্ব', 'দক্ষিণ', 'দক্ষিণ-পশ্চিম', 'পশ্চিম', 'উত্তর-পশ্চিম'],
+};
+const LOCALE = { hinglish: 'en-IN', hi: 'hi-IN', en: 'en-IN', bn: 'bn-IN' };
+
+const T = {
+  hinglish: {
+    brandSub: 'Free tools · kuch upload nahi hota', title: '🌙 Chaand kab niklega? Moonrise aur moonset time',
+    sub: 'Apna shehar aur tareekh chuniye — chaand nikalne aur doobne ka samay, chaand kitna roshan hai, agli purnima-amavasya aur 7 din ki list turant milegi.',
+    privacy: 'Saara hisaab aapke phone mein hota hai. GPS chunein to bhi location kahin nahi bheji jaati.',
+    cityL: 'Shehar', dateL: 'Tareekh', prev: '◀ Pichhla din', today: 'Aaj', next: 'Agla din ▶', gps: '📍 Meri location',
+    gpsHere: 'Aapki location', gpsNo: 'Location nahi mil payi. Phone ki settings mein location chalu kijiye, ya list se shehar chuniye.',
+    riseK: '🌕↑ Chaand niklega', setK: '🌕↓ Chaand doobega', phaseK: 'Chaand ki kala', illumK: 'Kitna roshan', ageK: 'Naye chaand se din',
+    sunsetK: 'Suraj doobega', fullK: 'Agli purnima', newK: 'Agli amavasya', distK: 'Dharti se doori',
+    none: 'Is din nahi', dirAt: (d, a) => `${d} disha mein (${a}°)`, days: (n) => `${n} din`,
+    noRise: 'Is tareekh ko chaand nahi nikalta — pichhli raat 12 baje se pehle nikal chuka tha aur agla udaya agle din hoga. Aisa har mahine ek baar hota hai.',
+    noSet: 'Is tareekh ko chaand nahi doobta — agla astt agle din raat 12 baje ke baad hoga. Aisa har mahine ek baar hota hai.',
+    crescent: (m) => `Suraj doobne ke baad chaand lagbhag ${m} minute tak aasmaan mein rahega. Naya patla chaand (hilal) dikhega ya nahi, yeh mausam aur chaand ki umar par bhi nirbhar hai — chaand dekhne ka faisla sthaniya committee karti hai.`,
+    crescentLow: 'Aaj chaand suraj se pehle doob jayega, isliye shaam ko naya chaand dikhne ki ummeed nahi hai.',
+    weekH: 'Agle 7 din', colDate: 'Tareekh', colRise: 'Niklega', colSet: 'Doobega', colLight: 'Roshan',
+    weekNote: 'Dekhiye — chaand har din lagbhag 40–60 minute der se nikalta hai.', tzNote: (z) => `Samay: ${z}`,
+    faqH: 'Aksar pooche jaane wale sawaal', footer: 'Hisaab Meeus ke khagol formule se, ±2 minute',
+    article: `<h2>Chaand kitne baje niklega — yeh tool kaise kaam karta hai</h2>
+<p>Upar apna shehar chuniye ya “Meri location” dabaiye, phir tareekh badaliye. Tool aapke shehar ke akshansh-deshantar (latitude-longitude) se us din chaand ki asli sthiti nikalta hai aur batata hai ki chaand ka upari kinara kab kshitij (horizon) ko chhuega — wahi <b>moonrise</b> hai. Isi tarah jab chaand ka upari kinara kshitij ke neeche chala jaata hai, wahi <b>moonset</b> hai. Saath mein disha bhi milti hai, taaki pata rahe kis taraf dekhna hai — jaise “Purv (102°)”.</p>
+<p>Hisaab khagol-shastri Jean Meeus ki kitaab <i>Astronomical Algorithms</i> ke chaand ke formulon se hota hai, jismein chaand ki chaal ke sabse bade hisse shaamil hain. Hawa mein roshni ke mudne (refraction) aur dharti par hamari jagah se chaand ke thoda khiske dikhne (parallax) ka bhi dhyan rakha jaata hai. Humne poore saal 2027 ke Delhi ke samay ek alag khagol library se milaye — fark aadhe minute se kam tha.</p>
+<h2>Chaand roz der se kyun nikalta hai?</h2>
+<p>Dharti ek chakkar 24 ghante mein lagati hai, lekin is beech chaand bhi apni kaksha mein purv ki taraf lagbhag 13 degree aage badh jaata hai. Us 13 degree ko “pakadne” ke liye dharti ko roz lagbhag 50 minute aur ghoomna padta hai. Isliye chaand aam taur par har din pichhle din se lagbhag 50 minute der se nikalta hai. Yeh fark hamesha 50 minute nahi hota — mausam aur chaand ki kaksha ke kone ke hisaab se kabhi 30 minute, kabhi 70 minute tak ho jaata hai. Neeche di 7 din ki list mein aap yeh khud dekh sakte hain.</p>
+<p>Isi der ki wajah se har mahine ek din aisa aata hai jab chaand us tareekh mein nikalta hi nahi: pichhle din raat 11:50 ke aaspaas nikla, aur agla udaya agle din 12:40 ke baad hoga. Yeh koi galti nahi hai; tool aise din par saaf likh deta hai.</p>
+<h2>Din mein bhi chaand nikalta hai</h2>
+<p>Bahut log sochte hain chaand sirf raat ko nikalta hai. Asal mein amavasya ke aaspaas chaand suraj ke saath hi subah nikalta aur shaam ko doobta hai, isliye dikhta nahi. Purnima ko chaand suraj doobne ke aaspaas nikalta hai aur poori raat rehta hai. Aadha chaand (shukla paksh) dopahar mein nikalta hai aur aadhi raat tak rehta hai. Isliye “aaj chaand kitne baje niklega” ka jawab kala par bahut nirbhar karta hai.</p>
+<h2>Kala aur roshan hissa</h2>
+<p>Chaand ka aadha hissa hamesha suraj se roshan rehta hai; hum dharti se us roshan hisse ka kitna bhaag dekhte hain, wahi kala hai. Ek amavasya se agli amavasya tak lagbhag 29.5 din lagte hain. “Kitna roshan” wala number chaand ke dikhne wale gol hisse ka pratishat hai — 0% amavasya par, 100% purnima par. Yeh chaand nikalne ke samay ka maan hai; agar us din chaand nahi nikalta to dopahar 12 baje ka.</p>
+<h2>Naya chaand (hilal) aur amavasya mein fark</h2>
+<p>Khagol ki amavasya woh pal hai jab chaand aur suraj ek seedh mein hote hain — us waqt chaand bilkul nahi dikhta. Shaam ko patla naya chaand (hilal) aam taur par tab dikhta hai jab chaand amavasya ke baad kam se kam 15–20 ghante ka ho jaaye aur suraj doobne ke baad kaafi der aasmaan mein rahe. Isliye Eid jaise mauke par tool sirf yeh batata hai ki suraj doobne ke baad chaand kitne minute rahega; chaand dikha ya nahi, iska faisla aankh se dekh kar sthaniya committee hi karti hai.</p>
+<h2>Samay mein 1–2 minute ka fark kyun ho sakta hai</h2>
+<p>Hamara samay samtal kshitij ke liye hai. Agar saamne ooncha makaan, pahad ya ped hai, to chaand aapko kuch minute baad dikhega. Dhundh aur pradushan bhi chaand ko kshitij ke paas chhupa dete hain. Shehar ke andar bhi purv aur pashchim hisse mein ek-do minute ka fark hota hai. Alag-alag panchang kabhi chaand ke beech ke hisse ka samay dete hain, kinare ka nahi — isliye unse do-teen minute ka fark dikh sakta hai.</p>`,
+    faq: [
+      ['Aaj chaand kitne baje niklega?', 'Upar apna shehar chuniye — tareekh apne aap aaj ki hoti hai. Bada number chaand nikalne ka samay hai, saath mein disha bhi di gayi hai.'],
+      ['Alag shehron mein chaand ka samay alag kyun hai?', 'Bharat mein ek hi ghadi (IST) chalti hai, par purv ke shehron mein chaand pehle nikalta hai. Kolkata aur Mumbai mein lagbhag 50 minute tak ka fark ho sakta hai.'],
+      ['Kisi din moonrise “is din nahi” kyun likha hai?', 'Chaand roz lagbhag 50 minute der se nikalta hai, isliye mahine mein ek din uska udaya agli tareekh mein chala jaata hai. Yeh sahi hai, galti nahi.'],
+      ['Kya yeh samay bilkul sahi hai?', 'Khule kshitij ke liye ±2 minute tak. Makaan, pahad ya dhundh ho to chaand thoda der se dikhega.'],
+      ['Kya yeh tool chaand dikhne (Eid) ka elaan karta hai?', 'Nahi. Yeh sirf khagol ka hisaab deta hai — suraj doobne ke baad chaand kitni der rahega. Chaand dikhne ka faisla committee karti hai.'],
+      ['Kya bina internet ke chalega?', 'Haan, ek baar page khul jaaye to hisaab phone mein hi hota hai aur offline bhi chalta hai.'],
+    ],
+  },
+  hi: {
+    brandSub: 'मुफ़्त टूल · कुछ अपलोड नहीं होता', title: '🌙 चाँद कब निकलेगा? मूनराइज़ और मूनसेट का समय',
+    sub: 'अपना शहर और तारीख़ चुनिए — चाँद निकलने और डूबने का समय, चाँद कितना रोशन है, अगली पूर्णिमा-अमावस्या और 7 दिन की सूची तुरंत मिलेगी।',
+    privacy: 'सारा हिसाब आपके फ़ोन में होता है। GPS चुनें तो भी लोकेशन कहीं नहीं भेजी जाती।',
+    cityL: 'शहर', dateL: 'तारीख़', prev: '◀ पिछला दिन', today: 'आज', next: 'अगला दिन ▶', gps: '📍 मेरी लोकेशन',
+    gpsHere: 'आपकी लोकेशन', gpsNo: 'लोकेशन नहीं मिल पाई। फ़ोन की सेटिंग में लोकेशन चालू कीजिए, या सूची से शहर चुनिए।',
+    riseK: '🌕↑ चाँद निकलेगा', setK: '🌕↓ चाँद डूबेगा', phaseK: 'चाँद की कला', illumK: 'कितना रोशन', ageK: 'नए चाँद से दिन',
+    sunsetK: 'सूरज डूबेगा', fullK: 'अगली पूर्णिमा', newK: 'अगली अमावस्या', distK: 'धरती से दूरी',
+    none: 'इस दिन नहीं', dirAt: (d, a) => `${d} दिशा में (${a}°)`, days: (n) => `${n} दिन`,
+    noRise: 'इस तारीख़ को चाँद नहीं निकलता — पिछली रात 12 बजे से पहले निकल चुका था और अगला उदय अगले दिन होगा। ऐसा हर महीने एक बार होता है।',
+    noSet: 'इस तारीख़ को चाँद नहीं डूबता — अगला अस्त अगले दिन रात 12 बजे के बाद होगा। ऐसा हर महीने एक बार होता है।',
+    crescent: (m) => `सूरज डूबने के बाद चाँद लगभग ${m} मिनट तक आसमान में रहेगा। नया पतला चाँद (हिलाल) दिखेगा या नहीं, यह मौसम और चाँद की उम्र पर भी निर्भर है — चाँद देखने का फ़ैसला स्थानीय कमेटी करती है।`,
+    crescentLow: 'आज चाँद सूरज से पहले डूब जाएगा, इसलिए शाम को नया चाँद दिखने की उम्मीद नहीं है।',
+    weekH: 'अगले 7 दिन', colDate: 'तारीख़', colRise: 'निकलेगा', colSet: 'डूबेगा', colLight: 'रोशन',
+    weekNote: 'देखिए — चाँद हर दिन लगभग 40–60 मिनट देर से निकलता है।', tzNote: (z) => `समय: ${z}`,
+    faqH: 'अक्सर पूछे जाने वाले सवाल', footer: 'हिसाब Meeus के खगोल सूत्रों से, ±2 मिनट',
+    article: `<h2>चाँद कितने बजे निकलेगा — यह टूल कैसे काम करता है</h2>
+<p>ऊपर अपना शहर चुनिए या “मेरी लोकेशन” दबाइए, फिर तारीख़ बदलिए। टूल आपके शहर के अक्षांश-देशांतर से उस दिन चाँद की असली स्थिति निकालता है और बताता है कि चाँद का ऊपरी किनारा कब क्षितिज को छुएगा — वही <b>चंद्रोदय (मूनराइज़)</b> है। इसी तरह जब चाँद का ऊपरी किनारा क्षितिज के नीचे चला जाता है, वही <b>चंद्रास्त (मूनसेट)</b> है। साथ में दिशा भी मिलती है, ताकि पता रहे किस तरफ़ देखना है — जैसे “पूर्व (102°)”।</p>
+<p>हिसाब खगोलशास्त्री ज्याँ मीयस (Jean Meeus) की किताब <i>Astronomical Algorithms</i> के चंद्र-सूत्रों से होता है, जिनमें चाँद की चाल के सबसे बड़े हिस्से शामिल हैं। हवा में रोशनी के मुड़ने (अपवर्तन) और धरती पर हमारी जगह से चाँद के थोड़ा खिसके दिखने (लंबन) का भी ध्यान रखा जाता है। हमने पूरे साल 2027 के दिल्ली के समय एक अलग खगोल लाइब्रेरी से मिलाए — फ़र्क़ आधे मिनट से कम था।</p>
+<h2>चाँद रोज़ देर से क्यों निकलता है?</h2>
+<p>धरती अपना एक चक्कर 24 घंटे में लगाती है, लेकिन इस बीच चाँद भी अपनी कक्षा में पूर्व की ओर लगभग 13 डिग्री आगे बढ़ जाता है। उस 13 डिग्री को “पकड़ने” के लिए धरती को रोज़ लगभग 50 मिनट और घूमना पड़ता है। इसलिए चाँद आम तौर पर हर दिन पिछले दिन से लगभग 50 मिनट देर से निकलता है। यह फ़र्क़ हमेशा 50 मिनट नहीं होता — मौसम और चाँद की कक्षा के कोण के हिसाब से कभी 30 मिनट, कभी 70 मिनट तक हो जाता है। नीचे दी गई 7 दिन की सूची में आप यह ख़ुद देख सकते हैं।</p>
+<p>इसी देरी की वजह से हर महीने एक दिन ऐसा आता है जब चाँद उस तारीख़ में निकलता ही नहीं: पिछले दिन रात 11:50 के आसपास निकला, और अगला उदय अगले दिन 12:40 के बाद होगा। यह कोई ग़लती नहीं है; टूल ऐसे दिन पर साफ़ लिख देता है।</p>
+<h2>दिन में भी चाँद निकलता है</h2>
+<p>बहुत लोग सोचते हैं कि चाँद सिर्फ़ रात को निकलता है। असल में अमावस्या के आसपास चाँद सूरज के साथ ही सुबह निकलता और शाम को डूबता है, इसलिए दिखता नहीं। पूर्णिमा को चाँद सूरज डूबने के आसपास निकलता है और पूरी रात रहता है। शुक्ल पक्ष का आधा चाँद दोपहर में निकलता है और आधी रात तक रहता है। इसलिए “आज चाँद कितने बजे निकलेगा” का जवाब चाँद की कला पर बहुत निर्भर करता है।</p>
+<h2>कला और रोशन हिस्सा</h2>
+<p>चाँद का आधा हिस्सा हमेशा सूरज से रोशन रहता है; हम धरती से उस रोशन हिस्से का जितना भाग देखते हैं, वही कला है। एक अमावस्या से अगली अमावस्या तक लगभग 29.5 दिन लगते हैं। “कितना रोशन” वाला अंक चाँद के दिखने वाले गोल हिस्से का प्रतिशत है — अमावस्या पर 0% और पूर्णिमा पर 100%। यह चाँद निकलने के समय का मान है; अगर उस दिन चाँद नहीं निकलता तो दोपहर 12 बजे का।</p>
+<h2>नया चाँद (हिलाल) और अमावस्या में फ़र्क़</h2>
+<p>खगोल की अमावस्या वह पल है जब चाँद और सूरज एक सीध में होते हैं — उस समय चाँद बिल्कुल नहीं दिखता। शाम को पतला नया चाँद (हिलाल) आम तौर पर तब दिखता है जब चाँद अमावस्या के बाद कम से कम 15–20 घंटे का हो जाए और सूरज डूबने के बाद काफ़ी देर आसमान में रहे। इसलिए ईद जैसे मौक़े पर टूल सिर्फ़ यह बताता है कि सूरज डूबने के बाद चाँद कितने मिनट रहेगा; चाँद दिखा या नहीं, इसका फ़ैसला आँख से देखकर स्थानीय कमेटी ही करती है।</p>
+<h2>समय में 1–2 मिनट का फ़र्क़ क्यों हो सकता है</h2>
+<p>हमारा समय समतल क्षितिज के लिए है। अगर सामने ऊँचा मकान, पहाड़ या पेड़ है, तो चाँद आपको कुछ मिनट बाद दिखेगा। धुंध और प्रदूषण भी क्षितिज के पास चाँद को छिपा देते हैं। शहर के अंदर भी पूर्वी और पश्चिमी हिस्से में एक-दो मिनट का फ़र्क़ होता है। अलग-अलग पंचांग कभी चाँद के बीच के हिस्से का समय देते हैं, किनारे का नहीं — इसलिए उनसे दो-तीन मिनट का फ़र्क़ दिख सकता है।</p>`,
+    faq: [
+      ['आज चाँद कितने बजे निकलेगा?', 'ऊपर अपना शहर चुनिए — तारीख़ अपने आप आज की होती है। बड़ा अंक चाँद निकलने का समय है, साथ में दिशा भी दी गई है।'],
+      ['अलग शहरों में चाँद का समय अलग क्यों है?', 'भारत में एक ही घड़ी (IST) चलती है, पर पूर्व के शहरों में चाँद पहले निकलता है। कोलकाता और मुंबई में लगभग 50 मिनट तक का फ़र्क़ हो सकता है।'],
+      ['किसी दिन चंद्रोदय “इस दिन नहीं” क्यों लिखा है?', 'चाँद रोज़ लगभग 50 मिनट देर से निकलता है, इसलिए महीने में एक दिन उसका उदय अगली तारीख़ में चला जाता है। यह सही है, ग़लती नहीं।'],
+      ['क्या यह समय बिल्कुल सही है?', 'खुले क्षितिज के लिए ±2 मिनट तक। मकान, पहाड़ या धुंध हो तो चाँद थोड़ा देर से दिखेगा।'],
+      ['क्या यह टूल चाँद दिखने (ईद) का ऐलान करता है?', 'नहीं। यह सिर्फ़ खगोल का हिसाब देता है — सूरज डूबने के बाद चाँद कितनी देर रहेगा। चाँद दिखने का फ़ैसला कमेटी करती है।'],
+      ['क्या बिना इंटरनेट के चलेगा?', 'हाँ, एक बार पेज खुल जाए तो हिसाब फ़ोन में ही होता है और ऑफ़लाइन भी चलता है।'],
+    ],
+  },
+  en: {
+    brandSub: 'Free tools · nothing is uploaded', title: '🌙 Moonrise and Moonset Time Today — Any Indian City',
+    sub: 'Pick your city and a date to see when the Moon rises and sets, how much of it is lit, the next full and new moon, and a 7-day list.',
+    privacy: 'Everything is worked out on your phone. If you use GPS, your location is not sent anywhere.',
+    cityL: 'City', dateL: 'Date', prev: '◀ Previous day', today: 'Today', next: 'Next day ▶', gps: '📍 My location',
+    gpsHere: 'Your location', gpsNo: 'Could not get your location. Turn on location in your phone settings, or pick a city from the list.',
+    riseK: '🌕↑ Moonrise', setK: '🌕↓ Moonset', phaseK: 'Phase', illumK: 'Lit', ageK: 'Days since new moon',
+    sunsetK: 'Sunset', fullK: 'Next full moon', newK: 'Next new moon', distK: 'Distance from Earth',
+    none: 'Not on this day', dirAt: (d, a) => `towards the ${d.toLowerCase()} (${a}°)`, days: (n) => `${n} days`,
+    noRise: 'The Moon does not rise on this date — it rose just before midnight the night before, and the next rise is after midnight. This happens once a month.',
+    noSet: 'The Moon does not set on this date — the next moonset comes after midnight. This happens once a month.',
+    crescent: (m) => `After sunset the Moon stays in the sky for about ${m} minutes. Whether the thin new crescent (hilal) is actually seen also depends on the weather and the Moon’s age — the sighting is decided by the local committee.`,
+    crescentLow: 'Today the Moon sets before the Sun, so a new crescent cannot be seen this evening.',
+    weekH: 'Next 7 days', colDate: 'Date', colRise: 'Rises', colSet: 'Sets', colLight: 'Lit',
+    weekNote: 'Notice how the Moon rises about 40–60 minutes later each day.', tzNote: (z) => `Times: ${z}`,
+    faqH: 'Frequently asked questions', footer: 'Worked out with Meeus’s astronomical formulas, ±2 min',
+    article: `<h2>What time will the Moon rise — how this tool works</h2>
+<p>Pick your city above or tap “My location”, then change the date. The tool uses your latitude and longitude to find where the Moon really is that day, and tells you when its upper edge touches the horizon — that is <b>moonrise</b>. In the same way, <b>moonset</b> is when the upper edge drops below the horizon. You also get the direction to look, such as “towards the east (102°)”.</p>
+<p>The working uses the lunar formulas in Jean Meeus’s book <i>Astronomical Algorithms</i>, which include the largest parts of the Moon’s motion. It also allows for the bending of light in the air (refraction) and for the Moon looking slightly shifted from where we stand on Earth (parallax). We checked every Delhi moonrise and moonset of 2027 against a separate astronomy library: the difference was under half a minute.</p>
+<h2>Why does the Moon rise later every day?</h2>
+<p>The Earth turns once in 24 hours, but in that time the Moon also moves about 13 degrees east along its orbit. To “catch up” those 13 degrees, the Earth has to turn for about 50 more minutes. So the Moon usually rises around 50 minutes later than the day before. The gap is not always 50 minutes: depending on the season and the angle of the Moon’s path, it can be as little as 30 minutes or as much as 70. You can see it yourself in the 7-day list below.</p>
+<p>Because of this delay, once a month there is a date on which the Moon does not rise at all: it rose at about 11:50 pm the day before, and the next rise is after 12:40 am the following day. This is not a mistake; the tool says so clearly on such days.</p>
+<h2>The Moon rises in the daytime too</h2>
+<p>Many people think the Moon only comes out at night. In fact, around the new moon it rises with the Sun in the morning and sets in the evening, so you do not see it. On full moon it rises around sunset and stays up all night. At first quarter it rises around noon and sets around midnight. So the answer to “what time will the Moon rise today” depends a lot on the phase.</p>
+<h2>Phase and how much is lit</h2>
+<p>Half of the Moon is always lit by the Sun; the phase is how much of that lit half we see from Earth. One new moon to the next takes about 29.5 days. The “Lit” number is the share of the Moon’s disc that is bright — 0% at new moon and 100% at full moon. It is given for the moment of moonrise, or for noon if the Moon does not rise that day.</p>
+<h2>New crescent (hilal) versus the astronomical new moon</h2>
+<p>The astronomical new moon is the moment the Moon and Sun line up — the Moon cannot be seen at all then. A thin crescent is usually seen in the evening only when the Moon is at least 15–20 hours past new moon and stays in the sky well after sunset. So for occasions such as Eid, the tool only tells you how many minutes the Moon stays up after sunset; whether it was actually sighted is decided by people looking at the sky, through the local committee.</p>
+<h2>Why your view can differ by a minute or two</h2>
+<p>Our times are for a flat, open horizon. A tall building, a hill or trees in front of you will delay the moment you see the Moon by a few minutes. Haze and pollution also hide the Moon near the horizon. Within a big city the east and west sides can differ by a minute or two. Some almanacs give the time for the Moon’s centre rather than its upper edge, which explains a difference of two or three minutes.</p>`,
+    faq: [
+      ['What time will the Moon rise today?', 'Pick your city above — the date is set to today. The big number is the moonrise time, with the direction to look.'],
+      ['Why is moonrise different in different cities?', 'India uses one clock (IST), but the Moon rises earlier in the east. Kolkata and Mumbai can differ by about 50 minutes.'],
+      ['Why does it say “Not on this day” for moonrise?', 'The Moon rises about 50 minutes later each day, so once a month its rise slips past midnight into the next date. That is correct, not an error.'],
+      ['How accurate are these times?', 'Within about ±2 minutes for an open horizon. Buildings, hills or haze will make the Moon appear a little later.'],
+      ['Does this tool announce the Eid moon sighting?', 'No. It only gives the astronomy — how long the Moon stays up after sunset. The sighting is decided by the committee.'],
+      ['Does it work offline?', 'Yes. Once the page has opened, all the working happens on your phone, even without internet.'],
+    ],
+  },
+  bn: {
+    brandSub: 'ফ্রি টুল · কিছুই আপলোড হয় না', title: '🌙 চাঁদ কখন উঠবে? চন্দ্রোদয় ও চন্দ্রাস্তের সময়',
+    sub: 'আপনার শহর আর তারিখ বেছে নিন — চাঁদ ওঠা ও ডোবার সময়, চাঁদ কতটা আলোকিত, পরের পূর্ণিমা-অমাবস্যা আর ৭ দিনের তালিকা সঙ্গে সঙ্গে পাবেন।',
+    privacy: 'সব হিসাব আপনার ফোনেই হয়। GPS বেছে নিলেও লোকেশন কোথাও পাঠানো হয় না।',
+    cityL: 'শহর', dateL: 'তারিখ', prev: '◀ আগের দিন', today: 'আজ', next: 'পরের দিন ▶', gps: '📍 আমার লোকেশন',
+    gpsHere: 'আপনার লোকেশন', gpsNo: 'লোকেশন পাওয়া গেল না। ফোনের সেটিংসে লোকেশন চালু করুন, বা তালিকা থেকে শহর বেছে নিন।',
+    riseK: '🌕↑ চাঁদ উঠবে', setK: '🌕↓ চাঁদ ডুববে', phaseK: 'চাঁদের কলা', illumK: 'কতটা আলোকিত', ageK: 'নতুন চাঁদ থেকে দিন',
+    sunsetK: 'সূর্যাস্ত', fullK: 'পরের পূর্ণিমা', newK: 'পরের অমাবস্যা', distK: 'পৃথিবী থেকে দূরত্ব',
+    none: 'এই দিনে নয়', dirAt: (d, a) => `${d} দিকে (${a}°)`, days: (n) => `${n} দিন`,
+    noRise: 'এই তারিখে চাঁদ ওঠে না — আগের রাত ১২টার আগেই উঠে গিয়েছিল, আর পরের উদয় পরের দিন। প্রতি মাসে একবার এমন হয়।',
+    noSet: 'এই তারিখে চাঁদ ডোবে না — পরের অস্ত রাত ১২টার পরে। প্রতি মাসে একবার এমন হয়।',
+    crescent: (m) => `সূর্য ডোবার পর চাঁদ প্রায় ${m} মিনিট আকাশে থাকবে। সরু নতুন চাঁদ (হিলাল) দেখা যাবে কি না, তা আবহাওয়া আর চাঁদের বয়সের ওপরও নির্ভর করে — চাঁদ দেখার সিদ্ধান্ত স্থানীয় কমিটি নেয়।`,
+    crescentLow: 'আজ চাঁদ সূর্যের আগেই ডুবে যাবে, তাই সন্ধ্যায় নতুন চাঁদ দেখার আশা নেই।',
+    weekH: 'পরের ৭ দিন', colDate: 'তারিখ', colRise: 'উঠবে', colSet: 'ডুববে', colLight: 'আলোকিত',
+    weekNote: 'দেখুন — চাঁদ প্রতিদিন প্রায় ৪০–৬০ মিনিট দেরিতে ওঠে।', tzNote: (z) => `সময়: ${z}`,
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন', footer: 'Meeus-এর জ্যোতির্বিজ্ঞানের সূত্রে হিসাব, ±২ মিনিট',
+    article: `<h2>চাঁদ কটায় উঠবে — এই টুল কীভাবে কাজ করে</h2>
+<p>ওপরে আপনার শহর বেছে নিন বা “আমার লোকেশন” চাপুন, তারপর তারিখ বদলান। টুলটি আপনার শহরের অক্ষাংশ-দ্রাঘিমাংশ থেকে সেই দিনে চাঁদের আসল অবস্থান বের করে, আর জানায় চাঁদের ওপরের কিনারা কখন দিগন্ত ছোঁবে — সেটাই <b>চন্দ্রোদয়</b>। একইভাবে চাঁদের ওপরের কিনারা দিগন্তের নিচে নেমে গেলে সেটাই <b>চন্দ্রাস্ত</b>। সঙ্গে দিকও দেওয়া থাকে, যাতে বোঝা যায় কোন দিকে তাকাতে হবে — যেমন “পূর্ব দিকে (১০২°)”।</p>
+<p>হিসাব হয় জ্যোতির্বিজ্ঞানী জঁ মিউস (Jean Meeus)-এর বই <i>Astronomical Algorithms</i>-এর চন্দ্র-সূত্র দিয়ে, যাতে চাঁদের গতির সবচেয়ে বড় অংশগুলো ধরা আছে। বাতাসে আলো বেঁকে যাওয়া (প্রতিসরণ) আর পৃথিবীর ওপর আমাদের জায়গা থেকে চাঁদকে সামান্য সরে থাকতে দেখা (লম্বন) — দুটোই হিসাবে ধরা হয়। আমরা ২০২৭ সালের দিল্লির প্রতিটি চন্দ্রোদয়-চন্দ্রাস্ত আলাদা একটি জ্যোতির্বিজ্ঞান লাইব্রেরির সঙ্গে মিলিয়েছি — পার্থক্য আধ মিনিটেরও কম।</p>
+<h2>চাঁদ রোজ দেরিতে ওঠে কেন?</h2>
+<p>পৃথিবী ২৪ ঘণ্টায় একবার ঘোরে, কিন্তু এর মধ্যে চাঁদও তার কক্ষপথে পূর্ব দিকে প্রায় ১৩ ডিগ্রি এগিয়ে যায়। সেই ১৩ ডিগ্রি “ধরতে” পৃথিবীকে রোজ আরও প্রায় ৫০ মিনিট ঘুরতে হয়। তাই চাঁদ সাধারণত আগের দিনের চেয়ে প্রায় ৫০ মিনিট দেরিতে ওঠে। এই পার্থক্য সবসময় ৫০ মিনিট নয় — ঋতু আর চাঁদের পথের কোণ অনুযায়ী কখনো ৩০ মিনিট, কখনো ৭০ মিনিট পর্যন্ত হয়। নিচের ৭ দিনের তালিকায় আপনি নিজেই দেখতে পাবেন।</p>
+<p>এই দেরির জন্য প্রতি মাসে একটি দিন আসে যেদিন চাঁদ সেই তারিখে ওঠেই না: আগের দিন রাত প্রায় ১১:৫০-এ উঠেছিল, আর পরের উদয় পরের দিন রাত ১২:৪০-এর পরে। এটা কোনো ভুল নয়; এমন দিনে টুলটি পরিষ্কার করে লিখে দেয়।</p>
+<h2>দিনের বেলাতেও চাঁদ ওঠে</h2>
+<p>অনেকে ভাবেন চাঁদ শুধু রাতেই ওঠে। আসলে অমাবস্যার কাছাকাছি চাঁদ সূর্যের সঙ্গেই সকালে ওঠে আর সন্ধ্যায় ডোবে, তাই দেখা যায় না। পূর্ণিমায় চাঁদ সূর্যাস্তের কাছাকাছি ওঠে আর সারা রাত থাকে। শুক্লপক্ষের অর্ধেক চাঁদ দুপুরে ওঠে আর মাঝরাত পর্যন্ত থাকে। তাই “আজ চাঁদ কটায় উঠবে” প্রশ্নের উত্তর অনেকটাই চাঁদের কলার ওপর নির্ভর করে।</p>
+<h2>কলা আর আলোকিত অংশ</h2>
+<p>চাঁদের অর্ধেক সবসময় সূর্যের আলোয় আলোকিত থাকে; পৃথিবী থেকে আমরা সেই আলোকিত অর্ধেকের যতটা দেখি, সেটাই কলা। এক অমাবস্যা থেকে পরের অমাবস্যা পর্যন্ত প্রায় ২৯.৫ দিন লাগে। “কতটা আলোকিত” সংখ্যাটি চাঁদের দেখা গোল অংশের শতাংশ — অমাবস্যায় ০% আর পূর্ণিমায় ১০০%। এটি চন্দ্রোদয়ের সময়ের মান; সেদিন চাঁদ না উঠলে দুপুর ১২টার।</p>
+<h2>নতুন চাঁদ (হিলাল) আর অমাবস্যার পার্থক্য</h2>
+<p>জ্যোতির্বিজ্ঞানের অমাবস্যা হলো সেই মুহূর্ত যখন চাঁদ আর সূর্য এক সরলরেখায় থাকে — তখন চাঁদ একেবারেই দেখা যায় না। সন্ধ্যায় সরু নতুন চাঁদ সাধারণত তখনই দেখা যায় যখন অমাবস্যার পর চাঁদের বয়স অন্তত ১৫–২০ ঘণ্টা হয় আর সূর্যাস্তের পর বেশ কিছুক্ষণ আকাশে থাকে। তাই ঈদের মতো সময়ে টুলটি শুধু জানায় সূর্যাস্তের পর চাঁদ কত মিনিট থাকবে; চাঁদ দেখা গেল কি না, সেই সিদ্ধান্ত চোখে দেখে স্থানীয় কমিটিই নেয়।</p>
+<h2>সময়ে ১–২ মিনিটের পার্থক্য কেন হতে পারে</h2>
+<p>আমাদের সময় খোলা, সমতল দিগন্তের জন্য। সামনে উঁচু বাড়ি, পাহাড় বা গাছ থাকলে চাঁদ কয়েক মিনিট পরে দেখা যাবে। কুয়াশা আর দূষণও দিগন্তের কাছে চাঁদকে ঢেকে দেয়। বড় শহরের পূর্ব আর পশ্চিম অংশে এক-দুই মিনিটের পার্থক্য হয়। কিছু পঞ্জিকা চাঁদের কিনারার বদলে মাঝখানের সময় দেয় — তাই তাদের সঙ্গে দুই-তিন মিনিটের পার্থক্য দেখা যেতে পারে।</p>`,
+    faq: [
+      ['আজ চাঁদ কটায় উঠবে?', 'ওপরে আপনার শহর বেছে নিন — তারিখ নিজে থেকেই আজকের থাকে। বড় সংখ্যাটি চন্দ্রোদয়ের সময়, সঙ্গে দিকও দেওয়া আছে।'],
+      ['আলাদা শহরে চাঁদ ওঠার সময় আলাদা কেন?', 'ভারতে একটাই ঘড়ি (IST) চলে, কিন্তু পূর্বের শহরে চাঁদ আগে ওঠে। কলকাতা আর মুম্বাইয়ে প্রায় ৫০ মিনিট পর্যন্ত পার্থক্য হতে পারে।'],
+      ['কোনো দিন চন্দ্রোদয়ে “এই দিনে নয়” লেখা কেন?', 'চাঁদ রোজ প্রায় ৫০ মিনিট দেরিতে ওঠে, তাই মাসে একদিন তার উদয় পরের তারিখে চলে যায়। এটা ঠিক, ভুল নয়।'],
+      ['এই সময় কতটা নির্ভুল?', 'খোলা দিগন্তের জন্য প্রায় ±২ মিনিট। বাড়ি, পাহাড় বা কুয়াশা থাকলে চাঁদ একটু দেরিতে দেখা যাবে।'],
+      ['এই টুল কি ঈদের চাঁদ দেখার ঘোষণা করে?', 'না। এটি শুধু জ্যোতির্বিজ্ঞানের হিসাব দেয় — সূর্যাস্তের পর চাঁদ কতক্ষণ থাকবে। চাঁদ দেখার সিদ্ধান্ত কমিটি নেয়।'],
+      ['ইন্টারনেট ছাড়া চলবে?', 'হ্যাঁ, একবার পেজ খুলে গেলে সব হিসাব ফোনেই হয়, অফলাইনেও চলে।'],
+    ],
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+const M = window.MoonCalc;
+const LANGS = ['hinglish', 'hi', 'en', 'bn'];
+const PREFIX = { hi: '', en: '/en', hinglish: '/hinglish', bn: '/bn' };
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('mr-lang')) ? store.get('mr-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const stripTags = (s) => s.replace(/<[^>]+>/g, ' ');
+
+// place: { key, lat, lon, tz (hours east of UTC), name }
+const cityByKey = (k) => CITIES.find((c) => c[0] === k);
+const nameOf = (c) => (lang === 'hi' ? c[3] : lang === 'bn' ? c[5] : c[4]);
+let place = null;
+const setCity = (k) => { const c = cityByKey(k) || CITIES[0]; place = { key: c[0], lat: c[1], lon: c[2], tz: c[6] || 5.5 }; };
+const todayYmd = (tz) => new Date(Date.now() + tz * 3600e3).toISOString().slice(0, 10);
+const addDays = (ymd, n) => new Date(Date.parse(`${ymd}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+
+// time in the place's zone, e.g. "7:42 PM"
+const fmtTime = (d, tz) => { if (!d) return ''; const x = new Date(d.getTime() + tz * 3600e3); let h = x.getUTCHours(); const m = x.getUTCMinutes(), ap = h >= 12 ? 'PM' : 'AM'; h = ((h + 11) % 12) + 1; return `${h}:${String(m).padStart(2, '0')} ${ap}`; };
+// cut to the whole minute (seconds dropped), the way timeanddate.com and most almanacs show it
+const roundMin = (d) => (d ? new Date(Math.floor(d.getTime() / 60e3) * 60e3) : d);
+const fmtDate = (d, tz, opts) => new Date(d.getTime() + tz * 3600e3).toLocaleDateString(LOCALE[lang], Object.assign({ timeZone: 'UTC' }, opts || { weekday: 'short', day: 'numeric', month: 'short' }));
+const fmtYmd = (ymd, opts) => new Date(`${ymd}T12:00:00Z`).toLocaleDateString(LOCALE[lang], Object.assign({ timeZone: 'UTC' }, opts || { weekday: 'short', day: 'numeric', month: 'short' }));
+const numL = (n) => Number(n).toLocaleString(LOCALE[lang]);
+const dirName = (az) => DIRS[lang][Math.round(az / 45) % 8];
+const tzLabel = (tz) => (tz === 5.5 ? 'IST (UTC+5:30)' : `UTC${tz >= 0 ? '+' : '−'}${Math.floor(Math.abs(tz))}:${String(Math.round((Math.abs(tz) % 1) * 60)).padStart(2, '0')}`);
+
+/** SVG of the Moon with the lit part; k = lit fraction 0..1, waxing = lit on the right (as seen from India). */
+function moonSvg(k, waxing) {
+  const r = 50, cx = 60, cy = 60, rx = Math.abs(1 - 2 * k) * r;
+  const litSweep = waxing ? 1 : 0, termSweep = k < 0.5 ? (waxing ? 0 : 1) : (waxing ? 1 : 0);
+  const path = `M${cx} ${cy - r} A${r} ${r} 0 0 ${litSweep} ${cx} ${cy + r} A${rx.toFixed(2)} ${r} 0 0 ${termSweep} ${cx} ${cy - r}Z`;
+  return `<svg viewBox="0 0 120 120" role="img" aria-label="${Math.round(k * 100)}%"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#2a3550"/><path d="${path}" fill="#f6e7a8"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.25)"/></svg>`;
+}
+
+/** All numbers for one day at the current place. */
+function dayInfo(ymd) {
+  const mt = M.moonTimes(ymd, place.lat, place.lon, place.tz), st = M.sunTimes(ymd, place.lat, place.lon, place.tz);
+  const noon = new Date(Date.parse(`${ymd}T12:00:00Z`) - place.tz * 3600e3);
+  const at = mt.rise || noon, il = M.illumination(at);
+  return { mt, st, il, at, noon };
+}
+
+let ymd = null;
+function render() {
+  const d = dayInfo(ymd), tz = place.tz;
+  const name = place.key === 'gps' ? `${t('gpsHere')} (${place.lat.toFixed(2)}°, ${place.lon.toFixed(2)}°)` : nameOf(cityByKey(place.key));
+  $('placeLine').textContent = `${name} · ${fmtYmd(ymd, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · ${t('tzNote')(tzLabel(tz))}`;
+  $('moonPic').innerHTML = moonSvg(d.il.fraction, d.il.waxing);
+  $('riseV').textContent = d.mt.rise ? fmtTime(roundMin(d.mt.rise), tz) : '—';
+  $('riseD').textContent = d.mt.rise ? t('dirAt')(dirName(d.mt.riseAz), Math.round(d.mt.riseAz)) : t('none');
+  $('setV').textContent = d.mt.set ? fmtTime(roundMin(d.mt.set), tz) : '—';
+  $('setD').textContent = d.mt.set ? t('dirAt')(dirName(d.mt.setAz), Math.round(d.mt.setAz)) : t('none');
+  $('phaseV').textContent = PH[lang][M.phaseKey(d.il.elong)];
+  $('illumV').textContent = `${numL(Math.round(d.il.fraction * 100))}%`;
+  const pn = M.prevNew(d.at), age = pn ? (d.at - pn) / 864e5 : null;
+  $('ageV').textContent = age === null ? '—' : t('days')(numL(age.toFixed(1)));
+  $('sunsetV').textContent = d.st.set ? fmtTime(roundMin(d.st.set), tz) : '—';
+  const start = new Date(Date.parse(`${ymd}T00:00:00Z`) - tz * 3600e3);
+  const nf = M.nextPhase(start, 180), nn = M.nextPhase(start, 0);
+  // phase moments are shown cut to the minute, like most almanacs
+  const cut = (x) => new Date(Math.floor(x.getTime() / 60e3) * 60e3);
+  $('fullV').textContent = nf ? `${fmtDate(nf, tz)}, ${fmtTime(cut(nf), tz)}` : '—';
+  $('newV').textContent = nn ? `${fmtDate(nn, tz)}, ${fmtTime(cut(nn), tz)}` : '—';
+  $('distV').textContent = `${numL(Math.round(d.il.distKm / 100) * 100)} km`;
+  // the new-crescent note: only in the first 3 days after new moon
+  const cres = $('crescent'), ageEve = d.st.set && pn ? (d.st.set - M.prevNew(d.st.set)) / 864e5 : 99;
+  cres.classList.add('hidden');
+  if (d.st.set && ageEve < 3) {
+    const lag = d.mt.set && d.mt.set > d.st.set ? Math.round((d.mt.set - d.st.set) / 60e3) : 0;
+    cres.textContent = lag > 0 ? t('crescent')(numL(lag)) : t('crescentLow');
+    cres.classList.remove('hidden');
+  }
+  const ne = $('noEvent'), msgs = [];
+  if (!d.mt.rise && !d.mt.always) msgs.push(t('noRise'));
+  if (!d.mt.set && !d.mt.always) msgs.push(t('noSet'));
+  ne.textContent = msgs.join(' '); ne.classList.toggle('hidden', !msgs.length);
+  // 7-day table
+  let h = '';
+  for (let i = 0; i < 7; i++) {
+    const y = addDays(ymd, i), x = dayInfo(y);
+    h += `<tr${i === 0 ? ' class="today"' : ''}><td>${escH(fmtYmd(y))}</td><td>${x.mt.rise ? fmtTime(roundMin(x.mt.rise), tz) : '—'}</td><td>${x.mt.set ? fmtTime(roundMin(x.mt.set), tz) : '—'}</td><td>${numL(Math.round(x.il.fraction * 100))}%</td></tr>`;
+  }
+  $('week').innerHTML = h;
+}
+
+function fillCities() {
+  const sel = $('city'), cur = place ? place.key : null;
+  sel.innerHTML = CITIES.map((c) => `<option value="${c[0]}">${escH(nameOf(c))}</option>`).join('') + (cur === 'gps' ? `<option value="gps">${escH(t('gpsHere'))}</option>` : '');
+  sel.value = cur || 'delhi';
+}
+
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'en-IN' : lang;
+  $('langSel').value = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('article').innerHTML = t('article');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  $('home').href = `https://nextgrade.in${PREFIX[lang]}/tools/`;
+  fillCities();
+  render();
+};
+
+const setDate = (v) => { if (/^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v))) { ymd = v; $('dt').value = v; render(); } };
+
+$('langSel').addEventListener('change', (e) => { lang = LANGS.includes(e.target.value) ? e.target.value : 'en'; store.set('mr-lang', lang); applyLang(); });
+$('city').addEventListener('change', (e) => { if (e.target.value === 'gps') return; setCity(e.target.value); store.set('mr-city', place.key); fillCities(); render(); });
+$('dt').addEventListener('change', (e) => setDate(e.target.value));
+$('prevBtn').addEventListener('click', () => setDate(addDays(ymd, -1)));
+$('nextBtn').addEventListener('click', () => setDate(addDays(ymd, 1)));
+$('todayBtn').addEventListener('click', () => setDate(todayYmd(place.tz)));
+$('gpsBtn').addEventListener('click', () => {
+  const err = $('gpsErr'); err.classList.add('hidden');
+  if (!navigator.geolocation) { err.textContent = t('gpsNo'); err.classList.remove('hidden'); return; }
+  navigator.geolocation.getCurrentPosition((p) => {
+    // GPS: use the phone's own time zone for that date
+    const tz = -new Date(`${ymd}T12:00:00`).getTimezoneOffset() / 60;
+    place = { key: 'gps', lat: p.coords.latitude, lon: p.coords.longitude, tz };
+    fillCities(); render();
+  }, () => { err.textContent = t('gpsNo'); err.classList.remove('hidden'); }, { timeout: 15000, maximumAge: 600000 });
+});
+
+$('year').textContent = new Date().getFullYear();
+setCity(cityByKey(params.get('city')) ? params.get('city') : store.get('mr-city') || 'delhi');
+ymd = /^\d{4}-\d{2}-\d{2}$/.test(params.get('date') || '') ? params.get('date') : todayYmd(place.tz);
+$('dt').value = ymd;
+applyLang();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ?selftest: checks the astronomy against known times and the page set-up
+if (params.has('selftest')) {
+  const out = document.createElement('pre'); out.id = 'selftest'; document.body.appendChild(out);
+  let pass = 0, fail = 0;
+  const ok = (name, cond, info) => { if (cond) pass++; else fail++; out.textContent += `${cond ? '✓' : '✗'} ${name}${cond ? '' : ` ${info || ''}`}\n`; };
+  const hm = (d) => fmtTime(roundMin(d), 5.5);
+  const near = (d, iso, min) => d && Math.abs(d - new Date(iso)) <= min * 60e3;
+  // timeanddate.com, New Delhi: 1 Jan 2027 rise 1:25 AM (105°), set 12:41 PM (252°); 23 Oct 2024 rise 10:54 PM, set 12:38 PM
+  let m = M.moonTimes('2027-01-01', 28.6139, 77.209, 5.5);
+  ok('Delhi 1 Jan 2027 rise 1:25 AM', hm(m.rise) === '1:25 AM', hm(m.rise));
+  ok('Delhi 1 Jan 2027 set 12:41 PM', hm(m.set) === '12:41 PM', hm(m.set));
+  ok('rise azimuth ≈105°', Math.abs(m.riseAz - 105) < 1.5, String(m.riseAz));
+  m = M.moonTimes('2024-10-23', 28.6139, 77.209, 5.5);
+  ok('Delhi 23 Oct 2024 rise 10:54 PM', hm(m.rise) === '10:54 PM', hm(m.rise));
+  ok('Delhi 23 Oct 2024 set 12:38 PM', hm(m.set) === '12:38 PM', hm(m.set));
+  // new moons: timeanddate 9 Nov 2026 12:32 PM IST, 8 Jan 2027 1:54 AM IST
+  ok('new moon 9 Nov 2026 12:32 IST', near(M.nextPhase(new Date('2026-11-01T00:00:00Z'), 0), '2026-11-09T07:02:30Z', 2));
+  ok('new moon 8 Jan 2027 1:54 IST', near(M.nextPhase(new Date('2027-01-01T00:00:00Z'), 0), '2027-01-07T20:24:30Z', 2));
+  ok('full moon 22 Jan 2027 ≈17:47 IST', near(M.nextPhase(new Date('2027-01-10T00:00:00Z'), 180), '2027-01-22T12:17:50Z', 2));
+  ok('Delhi 28 Jan 2027: no moonrise', M.moonTimes('2027-01-28', 28.6139, 77.209, 5.5).rise === null);
+  ok('Delhi 15 Jan 2027: no moonset', M.moonTimes('2027-01-15', 28.6139, 77.209, 5.5).set === null);
+  const il = M.illumination(new Date('2027-01-22T12:17:50Z'));
+  ok('full moon ≈100% lit', il.fraction > 0.995, String(il.fraction));
+  ok('new moon ≈0% lit', M.illumination(new Date('2027-01-07T20:25:00Z')).fraction < 0.005);
+  ok('phase keys', M.phaseKey(0) === 'new' && M.phaseKey(45) === 'waxCres' && M.phaseKey(90) === 'firstQ' && M.phaseKey(180) === 'full' && M.phaseKey(300) === 'wanCres');
+  ok('Kolkata rises before Mumbai', M.moonTimes('2027-01-20', 22.5726, 88.3639, 5.5).rise < M.moonTimes('2027-01-20', 19.076, 72.8777, 5.5).rise);
+  const mt = M.sunTimes('2027-01-01', 28.6139, 77.209, 5.5);
+  ok('Delhi sunset 1 Jan ≈5:36 PM', Math.abs(mt.set - new Date('2027-01-01T12:06:00Z')) < 3 * 60e3, hm(mt.set));
+  ok('moon SVG draws a path', /<path d="M60 10 A50 50/.test(moonSvg(0.3, true)));
+  // page
+  setCity('delhi'); setDate('2027-01-01');
+  ok('page shows 1:25 AM', $('riseV').textContent === '1:25 AM', $('riseV').textContent);
+  ok('7-day table has 7 rows', document.querySelectorAll('#week tr').length === 7);
+  setDate('2027-01-28');
+  ok('no-rise note shown', !$('noEvent').classList.contains('hidden') && $('riseD').textContent === t('none'));
+  setDate('2027-01-09');
+  ok('new-crescent note after new moon', !$('crescent').classList.contains('hidden'));
+  ok('city list', $('city').options.length === CITIES.length && CITIES.length >= 50);
+  ok('4 UI languages', LANGS.every((l) => T[l] && T[l].article && T[l].faq.length === 6 && PH[l] && DIRS[l]));
+  const wc = (l) => stripTags(T[l].article + T[l].faq.flat().join(' ')).split(/\s+/).filter(Boolean).length;
+  LANGS.forEach((l) => ok(`article + FAQ 600+ words (${l})`, wc(l) >= 600, String(wc(l))));
+  ok('title ≤ 70 chars', document.querySelector('title').textContent.length <= 70, String(document.querySelector('title').textContent.length));
+  const dsc = document.querySelector('meta[name=description]').content.length;
+  ok('description ≤ 170 chars', dsc <= 170, String(dsc));
+  ok('FAQ JSON-LD matches list', JSON.parse($('faqLd').textContent).mainEntity.length === document.querySelectorAll('#faqList details').length);
+  out.textContent += `\n${fail ? '❌' : '✅'} ${pass} passed, ${fail} failed`;
+  document.title = `${fail ? 'FAIL' : 'PASS'} ${pass}/${pass + fail}`;
+}
+</script>
+</body>
+</html>

@@ -2107,4 +2107,6 @@ import { batch3Calcs } from './calc-batch3.mjs'; // 1 Jan 2027: hours, attendanc
 { const i = calculators.findIndex((c) => c.slug === 'pregnancy-due-date'); calculators.splice(i + 1, 0, ...batch3Calcs); }
 import { batch4Calcs } from './calc-batch4.mjs'; // 1 Jan 2027: POMIS, SCSS, NSC, KVP, step-up SIP, BMR, loan prepayment, retirement
 { const i = calculators.findIndex((c) => c.slug === 'inflation'); calculators.splice(i + 1, 0, ...batch4Calcs); }
+import { batch5Calcs } from './calc-batch5.mjs'; // 1 Jan 2027: school admission age, CBSE passing marks, financial year
+{ const i = calculators.findIndex((c) => c.slug === 'retirement'); calculators.splice(i + 1, 0, ...batch5Calcs); }
 export { calculators, CALC_UI };

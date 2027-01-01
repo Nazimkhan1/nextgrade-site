@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ट्रेसिंग वर्कशीट मेकर — हिंदी वर्णमाला, ABC, गिनती PDF | NextGrade</title>
+<meta name="description" content="अ से अः, क से ज्ञ, बारहखड़ी, ABC, 1–100 और बच्चे के नाम की ट्रेसिंग शीट बनाएँ; जोड़-घटाव शीट उत्तर कुंजी के साथ। A4 प्रिंट या PDF, मुफ़्त।">
+<meta name="theme-color" content="#2b8a3e">
+<link rel="canonical" href="https://nextgrade.in/tools/tracing-worksheet/">
+<meta property="og:title" content="ट्रेसिंग वर्कशीट मेकर — हिंदी वर्णमाला, ABC, गिनती PDF | NextGrade">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<!-- No ad script: worksheets are made for young children (same rule as /kids/). -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tracing Worksheet Maker (Hindi, English, numbers, maths)","url":"https://nextgrade.in/tools/tracing-worksheet/","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":["hi","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script type="application/ld+json" id="faqLd"></script>
+<style>
+:root { --bg: #f1f8ef; --card: #fff; --ink: #1d2b1f; --muted: #4f6152; --brand: #2b8a3e; --line: #d3e9d2; --soft: #f8fcf7; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px 24px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, "Noto Sans Devanagari", sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input, textarea { font: inherit; }
+.langsel { padding: 8px 9px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin: 14px 0; box-shadow: 0 6px 20px rgba(43, 138, 62, .08); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 14px; align-items: start; }
+.prev { position: sticky; top: 8px; }
+#cv { width: 100%; height: auto; display: block; border-radius: 6px; box-shadow: 0 2px 10px rgba(0, 0, 0, .15); background: #fff; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lbl { font-weight: 700; font-size: 14px; margin: 12px 0 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; cursor: pointer; color: var(--ink); font-size: 15px; }
+.chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid label, .full { font-size: 14px; font-weight: 600; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.full { grid-column: 1 / -1; }
+.grid input[type=number], .grid select, textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font-size: 16px; font-weight: 400; }
+.check { flex-direction: row !important; align-items: center; gap: 8px !important; font-weight: 600; }
+.big { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1 1 150px; padding: 13px; font-size: 17px; font-weight: 800; border: 0; border-radius: 14px; background: var(--brand); color: #fff; cursor: pointer; }
+.big.alt { background: #fff; color: var(--brand); border: 2px solid var(--brand); }
+.big:disabled { opacity: .6; cursor: wait; }
+.pager { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 8px 0; font-weight: 700; }
+.pager button { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 6px 14px; cursor: pointer; font-size: 18px; }
+.pager button:disabled { opacity: .4; cursor: default; }
+.note { border-radius: 12px; padding: 10px 12px; margin: 10px 0; font-size: 15px; background: #fff9db; border: 1px solid #ffe066; }
+.hidden { display: none !important; }
+.info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-size: 22px; margin: 10px 0 6px; }
+.info li { margin: 4px 0; }
+details.faq { border-top: 1px solid var(--line); padding: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin: 18px 0; }
+footer a, .info a { color: var(--brand); }
+#selftest { white-space: pre-wrap; background: #111; color: #9f9; padding: 10px; font-size: 12px; border-radius: 8px; }
+#printArea { display: none; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } .prev { position: static; } }
+@media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  body { background: #fff; }
+  body > *:not(#printArea) { display: none !important; }
+  #printArea { display: block; }
+  #printArea img { display: block; width: 210mm; height: 297mm; page-break-after: always; break-after: page; }
+  #printArea img:last-child { page-break-after: auto; break-after: auto; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" id="home" href="https://nextgrade.in/tools/">✏️ NextGrade Tools<small data-t="brandSub"></small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hi">हिंदी</option><option value="en">English</option>
+    </select>
+  </header>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+  <div class="privacy">🔒 <span data-t="privacy"></span></div>
+
+  <div class="cols">
+    <div>
+      <div class="card">
+        <p class="lbl" style="margin-top:0" data-t="modeL"></p>
+        <div class="chips" id="modes"></div>
+
+        <div id="boxMatra" class="grid" style="margin-top:12px">
+          <label class="full"><span data-t="consL"></span><select id="cons"></select></label>
+        </div>
+        <div id="boxNum" class="grid" style="margin-top:12px">
+          <label><span data-t="fromL"></span><input type="number" id="nFrom" min="0" max="100" value="1" inputmode="numeric"></label>
+          <label><span data-t="toL"></span><input type="number" id="nTo" min="0" max="100" value="10" inputmode="numeric"></label>
+        </div>
+        <div id="boxWords" class="grid" style="margin-top:12px">
+          <label class="full"><span data-t="wordsL"></span><textarea id="words" rows="4" maxlength="600"></textarea><span class="count" data-t="wordsHint" style="font-weight:400"></span></label>
+        </div>
+        <div id="boxMath" class="grid" style="margin-top:12px">
+          <label><span data-t="opL"></span><select id="op"></select></label>
+          <label><span data-t="levelL"></span><select id="level"></select></label>
+          <label><span data-t="sheetsL"></span><select id="sheets"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          <label class="check" style="align-self:end"><input type="checkbox" id="key" checked> <span data-t="keyL"></span></label>
+          <div class="full"><button type="button" class="big alt" id="newBtn" data-t="newBtn" style="flex:none;width:100%"></button></div>
+        </div>
+
+        <div id="boxTrace">
+          <p class="lbl" data-t="sizeL"></p>
+          <div class="chips" id="sizes"></div>
+          <p class="lbl" data-t="styleL"></p>
+          <div class="chips" id="styles"></div>
+          <div class="grid" style="margin-top:12px">
+            <label><span data-t="repL"></span><select id="rep"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+            <div></div>
+            <label class="check full"><input type="checkbox" id="blank" checked> <span data-t="blankL"></span></label>
+            <label class="check full"><input type="checkbox" id="guides" checked> <span data-t="guidesL"></span></label>
+          </div>
+        </div>
+        <label class="check" style="margin-top:10px;display:flex;font-size:14px;color:var(--muted)"><input type="checkbox" id="head" checked> <span data-t="headL"></span></label>
+      </div>
+    </div>
+
+    <div class="card prev">
+      <canvas id="cv" width="1240" height="1754" aria-label="Worksheet preview"></canvas>
+      <div class="pager"><button type="button" id="prevP" aria-label="Previous page">‹</button><span id="pageNo">1 / 1</span><button type="button" id="nextP" aria-label="Next page">›</button></div>
+      <div class="row">
+        <button class="big" id="printBtn" type="button" data-t="printBtn"></button>
+        <button class="big alt" id="pdfBtn" type="button" data-t="pdfBtn"></button>
+      </div>
+      <div class="note hidden" id="msg"></div>
+    </div>
+  </div>
+
+  <section class="info" id="article"></section>
+  <section class="info"><h2 data-t="faqH"></h2><div id="faqList"></div></section>
+
+  <footer>© <span id="year">2027</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/tools/certificate-maker/">Certificate maker</a> · <a href="https://nextgrade.in/kids/hindi-varnamala/">Hindi varnamala</a> · <a href="https://nextgrade.in/kids/barakhadi/">Barakhadi</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a></footer>
+</div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="lib/jspdf.umd.min.js"></script>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const W = 1240, H = 1754; // A4 portrait at 150 dpi
+const M = 70; // page margin
+const TOP = 250, BOTTOM = H - 95; // writing area
+const FONT = '"Baloo 2", "Noto Sans Devanagari", sans-serif';
+
+// ---- letter lists ----
+const SWAR = 'अ आ इ ई उ ऊ ऋ ए ऐ ओ औ अं अः'.split(' ');
+const VYANJAN = 'क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह क्ष त्र ज्ञ श्र'.split(' ');
+const MATRA = ['', 'ा', 'ि', 'ी', 'ु', 'ू', 'ृ', 'े', 'ै', 'ो', 'ौ', 'ं', 'ः'];
+const UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const LOWER = 'abcdefghijklmnopqrstuvwxyz'.split('');
+const MODES = ['swar', 'vyanjan', 'matra', 'upper', 'lower', 'num', 'ank', 'words', 'math'];
+const SIZES = { L: 175, M: 138, S: 108 }; // row height in px at 150 dpi
+const STYLES = ['grey', 'fade', 'dotted'];
+
+const toDeva = (n) => String(n).replace(/[0-9]/g, (d) => '०१२३४५६७८९'[d]);
+const barakhadi = (c) => MATRA.map((m) => c + m);
+const isDeva = (s) => /[\u0900-\u097F]/.test(s);
+const clampInt = (v, lo, hi, dflt) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : dflt; };
+const parseWords = (s) => String(s || '').split(/\r?\n/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean).slice(0, 40).map((x) => x.slice(0, 40));
+const range = (a, b) => { const lo = Math.min(a, b), hi = Math.max(a, b); return Array.from({ length: hi - lo + 1 }, (_, i) => lo + i); };
+
+// items for one tracing mode
+const itemsFor = (mode, o) => {
+  switch (mode) {
+    case 'swar': return SWAR.slice();
+    case 'vyanjan': return VYANJAN.slice();
+    case 'matra': return barakhadi(VYANJAN.includes(o.cons) ? o.cons : 'क');
+    case 'upper': return UPPER.slice();
+    case 'lower': return LOWER.slice();
+    case 'num': return range(clampInt(o.from, 0, 100, 1), clampInt(o.to, 0, 100, 10)).map(String);
+    case 'ank': return range(clampInt(o.from, 0, 100, 1), clampInt(o.to, 0, 100, 10)).map(toDeva);
+    case 'words': return parseWords(o.words);
+    default: return [];
+  }
+};
+
+// ---- maths ----
+const rngFrom = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const mathProblems = (op, level, count, seed) => {
+  const r = rngFrom(seed); const ri = (lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
+  const out = []; let guard = 0;
+  while (out.length < count && guard++ < count * 50) {
+    const o = op === 'mix' ? (r() < 0.5 ? '+' : '−') : op === 'sub' ? '−' : '+';
+    let a, b;
+    if (level === '1d') { if (o === '+') { a = ri(1, 9); b = ri(1, 9); } else { a = ri(1, 9); b = ri(0, a); } }
+    else if (level === '2d') { // no carry / no borrow
+      if (o === '+') { const ta = ri(1, 8), tb = ri(1, 9 - ta), oa = ri(0, 9), ob = ri(0, 9 - oa); a = ta * 10 + oa; b = tb * 10 + ob; }
+      else { const ta = ri(1, 9), tb = ri(1, ta), oa = ri(0, 9), ob = ri(0, oa); a = ta * 10 + oa; b = tb * 10 + ob; }
+    } else if (level === '2dc') { // with carry (हासिल) / borrow
+      if (o === '+') { const ta = ri(1, 7), tb = ri(1, 8 - ta), oa = ri(1, 9), ob = ri(10 - oa, 9); a = ta * 10 + oa; b = tb * 10 + ob; }
+      else { const ta = ri(2, 9), tb = ri(1, ta - 1), oa = ri(0, 8), ob = ri(oa + 1, 9); a = ta * 10 + oa; b = tb * 10 + ob; }
+    } else { // 3 digits
+      if (o === '+') { a = ri(100, 899); b = ri(100, 999 - a); if (b < 100) continue; }
+      else { a = ri(200, 999); b = ri(100, a); }
+    }
+    const ans = o === '+' ? a + b : a - b;
+    if (guard < count * 20 && out.some((p) => p.a === a && p.b === b && p.o === o)) continue; // repeats only when the level has too few different sums
+    out.push({ a, b, o, ans });
+  }
+  return out;
+};
+const MATH_PER_PAGE = 20;
+
+// ---- page list ----
+const buildPages = (s) => {
+  if (s.mode === 'math') {
+    const n = clampInt(s.sheets, 1, 5, 1);
+    const all = mathProblems(s.op, s.level, n * MATH_PER_PAGE, s.seed);
+    const pages = [];
+    for (let i = 0; i < n; i++) pages.push({ kind: 'math', probs: all.slice(i * MATH_PER_PAGE, (i + 1) * MATH_PER_PAGE), start: i * MATH_PER_PAGE });
+    if (s.key) pages.push({ kind: 'key', probs: all });
+    return pages;
+  }
+  const items = itemsFor(s.mode, s);
+  const rows = []; items.forEach((it) => { for (let k = 0; k < clampInt(s.rep, 1, 3, 1); k++) rows.push(it); });
+  const per = Math.max(1, Math.floor((BOTTOM - TOP) / SIZES[s.size]));
+  const pages = [];
+  for (let i = 0; i < rows.length; i += per) pages.push({ kind: 'trace', rows: rows.slice(i, i + per) });
+  if (!pages.length) pages.push({ kind: 'trace', rows: [] });
+  return pages;
+};
+
+// ---- drawing ----
+const fontAt = (px) => `600 ${Math.round(px)}px ${FONT}`;
+// vertical room a script needs, measured at 100px
+const metricsFor = (ctx, deva) => {
+  ctx.font = fontAt(100);
+  const m = (s) => ctx.measureText(s);
+  if (deva) {
+    const up = Math.max(...['कि', 'की', 'कै', 'अं', 'ॠ', 'ओ'].map((x) => m(x).actualBoundingBoxAscent));
+    const down = Math.max(...['कु', 'कू', 'कृ', 'ऋ'].map((x) => m(x).actualBoundingBoxDescent));
+    return { up, down, top: m('क').actualBoundingBoxAscent };
+  }
+  const up = Math.max(m('Hdlkfb0').actualBoundingBoxAscent, 1);
+  const down = Math.max(m('gjpqy').actualBoundingBoxDescent, 1);
+  return { up, down, cap: m('H').actualBoundingBoxAscent, x: m('x').actualBoundingBoxAscent };
+};
+
+const drawHeader = (c, title, s, pageNo, pages) => {
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+  c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillStyle = '#1d2b1f';
+  c.font = `800 46px ${FONT}`; c.fillText(title, M, 118);
+  if (s.head) {
+    c.font = `600 28px ${FONT}`; c.fillStyle = '#374151';
+    const nl = T[s.lang].nameW, dl = T[s.lang].dateW;
+    c.fillText(nl, M, 196); const nw = c.measureText(nl).width;
+    c.fillText(dl, 760, 196); const dw = c.measureText(dl).width;
+    c.strokeStyle = '#9ca3af'; c.lineWidth = 2; c.setLineDash([]);
+    c.beginPath(); c.moveTo(M + nw + 12, 200); c.lineTo(720, 200); c.moveTo(760 + dw + 12, 200); c.lineTo(W - M, 200); c.stroke();
+  }
+  c.fillStyle = '#9ca3af'; c.font = `600 20px ${FONT}`; c.textAlign = 'center';
+  c.fillText(`nextgrade.in/tools/tracing-worksheet  ·  ${pageNo} / ${pages}`, W / 2, H - 40);
+  c.textAlign = 'left';
+};
+
+// one trace copy, drawn once and stamped along the row (so overlapping parts of a glyph never look darker)
+const traceStamp = (text, fs, cw, rowH, baseY, style) => {
+  const w = Math.ceil(cw), h = Math.ceil(rowH);
+  const mask = document.createElement('canvas'); mask.width = w; mask.height = h;
+  const mc = mask.getContext('2d', { willReadFrequently: true });
+  mc.font = fontAt(fs); mc.textAlign = 'center'; mc.textBaseline = 'alphabetic';
+  mc.fillStyle = style === 'grey' ? '#c3c8cf' : '#1f2937'; mc.fillText(text, w / 2, baseY);
+  if (style !== 'dotted') return mask;
+  const px = mc.getImageData(0, 0, w, h).data;
+  const dots = document.createElement('canvas'); dots.width = w; dots.height = h;
+  const dc = dots.getContext('2d'); dc.fillStyle = '#5f6672';
+  const step = Math.max(4.5, fs * 0.058), r = Math.max(1.6, step * 0.27);
+  for (let y = step / 2, row = 0; y < h; y += step, row++) {
+    for (let x = (row % 2 ? step : step / 2); x < w; x += step) {
+      if (px[(Math.floor(y) * w + Math.floor(x)) * 4 + 3] > 140) { dc.beginPath(); dc.arc(x, y, r, 0, Math.PI * 2); dc.fill(); }
+    }
+  }
+  return dots;
+};
+
+const drawRow = (c, text, y0, rowH, s, cellWFixed) => {
+  const deva = isDeva(text);
+  const mt = metricsFor(c, deva);
+  let fs = 100 * (rowH * 0.84) / (mt.up + mt.down);
+  const usable = W - 2 * M;
+  c.font = fontAt(fs);
+  let gap = fs * 0.35;
+  let cw = cellWFixed ? cellWFixed * fs / 100 : c.measureText(text).width + gap;
+  if (!cellWFixed && cw * 3 > usable) { // a word: shrink (to half size at most) so the line has the model and at least two copies
+    fs *= Math.max(0.5, usable / (3 * cw)); c.font = fontAt(fs); gap = fs * 0.35; cw = c.measureText(text).width + gap;
+  }
+  const need = cellWFixed ? 1 : 2; // a long word still gets one copy to trace
+  if (cw * need > usable) { fs *= usable / (need * cw); c.font = fontAt(fs); gap = fs * 0.35; cw = c.measureText(text).width + gap; }
+  const k = fs / 100;
+  const base = y0 + rowH * 0.08 + mt.up * k;
+  // guide lines
+  if (s.guides) {
+    c.save(); c.lineWidth = 2;
+    const hl = (y, dash, col) => { c.strokeStyle = col; c.setLineDash(dash); c.beginPath(); c.moveTo(M, y); c.lineTo(W - M, y); c.stroke(); };
+    if (deva) { hl(base - mt.top * k + 1, [], '#e6b8b8'); hl(base, [10, 8], '#cbd5e1'); }
+    else { hl(base - mt.cap * k, [], '#e6b8b8'); hl(base - mt.x * k, [10, 8], '#cbd5e1'); hl(base, [], '#e6b8b8'); hl(base + mt.down * k * 0.9, [10, 8], '#cbd5e1'); }
+    c.restore();
+  }
+  // separator under the row
+  c.save(); c.strokeStyle = '#eef0f3'; c.lineWidth = 1; c.setLineDash([]); c.beginPath(); c.moveTo(M, y0 + rowH - 2); c.lineTo(W - M, y0 + rowH - 2); c.stroke(); c.restore();
+  const cells = Math.max(1, Math.floor(usable / cw));
+  const blanks = s.blank && cells >= 5 ? 2 : 0;
+  const copies = cells - 1 - blanks;
+  c.textBaseline = 'alphabetic'; c.textAlign = 'center';
+  const cx = (i) => M + cw * i + cw / 2;
+  c.setLineDash([]); c.fillStyle = '#1f2937'; c.fillText(text, cx(0), base); // model
+  if (copies > 0) {
+    const st = traceStamp(text, fs, cw, rowH, base - y0, s.style);
+    for (let i = 0; i < copies; i++) {
+      c.save();
+      if (s.style === 'fade') c.globalAlpha = copies <= 1 ? 0.3 : 0.42 - 0.34 * (i / (copies - 1));
+      c.drawImage(st, Math.round(M + cw * (i + 1)), Math.round(y0)); c.restore();
+    }
+  }
+  c.textAlign = 'left';
+  return { fs, cells, copies };
+};
+
+const drawMath = (c, pg, s, key) => {
+  const cols = key ? 4 : 2, per = key ? 25 : 10;
+  const colW = (W - 2 * M) / cols, rowH = (BOTTOM - TOP) / per;
+  c.fillStyle = '#1f2937'; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  pg.probs.forEach((p, i) => {
+    const col = Math.floor(i / per), row = i % per; if (col >= cols) return;
+    const x = M + col * colW, y = TOP + row * rowH + rowH * 0.62;
+    const n = (key ? i : pg.start + i) + 1;
+    if (key) { c.font = `600 26px ${FONT}`; c.fillText(`${n})  ${p.a} ${p.o} ${p.b} = ${p.ans}`, x + 6, y); }
+    else {
+      c.font = `600 30px ${FONT}`; c.fillStyle = '#6b7280'; c.fillText(`${n})`, x + 6, y); c.fillStyle = '#1f2937';
+      c.font = `600 52px ${FONT}`; const q = `${p.a} ${p.o} ${p.b} =`; c.fillText(q, x + 80, y);
+      const qw = c.measureText(q).width; c.strokeStyle = '#9ca3af'; c.lineWidth = 2; c.setLineDash([]);
+      c.beginPath(); c.moveTo(x + 80 + qw + 16, y + 6); c.lineTo(x + colW - 30, y + 6); c.stroke();
+    }
+  });
+};
+
+const sheetTitle = (s, pg) => {
+  const L = T[s.lang];
+  if (pg.kind === 'key') return L.keyT;
+  if (s.mode === 'matra') return L.sheetT.matra.replace('{c}', VYANJAN.includes(s.cons) ? s.cons : 'क');
+  if (s.mode === 'math') return L.sheetT.math[s.op] || L.sheetT.math.add;
+  return L.sheetT[s.mode];
+};
+
+// widest single item (at 100px) so every row of a letter sheet lines up
+const cellWidthFor = (c, items) => {
+  if (!items.length) return 0;
+  c.font = fontAt(100); const w = Math.max(...items.map((x) => c.measureText(x).width));
+  return Math.max(w, 60) + 35;
+};
+
+const renderPage = (c, s, pages, idx) => {
+  const pg = pages[idx];
+  drawHeader(c, sheetTitle(s, pg), s, idx + 1, pages.length);
+  if (pg.kind === 'math') return drawMath(c, pg, s, false);
+  if (pg.kind === 'key') return drawMath(c, pg, s, true);
+  const fixed = s.mode === 'words' ? 0 : cellWidthFor(c, itemsFor(s.mode, s));
+  const rowH = SIZES[s.size];
+  pg.rows.forEach((t, i) => drawRow(c, t, TOP + i * rowH, rowH, s, fixed));
+  if (!pg.rows.length) { c.fillStyle = '#9ca3af'; c.font = `600 34px ${FONT}`; c.textAlign = 'center'; c.fillText(T[s.lang].emptyW, W / 2, 500); c.textAlign = 'left'; }
+};
+
+const pageCanvases = (s) => {
+  const pages = buildPages(s);
+  return pages.map((_, i) => { const cv = document.createElement('canvas'); cv.width = W; cv.height = H; renderPage(cv.getContext('2d'), s, pages, i); return cv; });
+};
+
+const makePdf = (s) => {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
+  pageCanvases(s).forEach((cv, i) => { if (i) doc.addPage('a4', 'portrait'); doc.addImage(cv.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297); });
+  return doc;
+};
+
+// ---- UI text ----
+const T = {
+  hi: {
+    brandSub: 'मुफ़्त · फ़ोन में ही बनता है', title: 'ट्रेसिंग वर्कशीट मेकर', sub: 'हिंदी वर्णमाला, बारहखड़ी, ABC, गिनती, बच्चे का नाम और जोड़-घटाव की A4 शीट — प्रिंट करें या PDF लें।',
+    privacy: 'शीट आपके फ़ोन या कंप्यूटर में ही बनती है। नाम या शब्द कहीं भेजे नहीं जाते।',
+    modeL: 'क्या लिखवाना है?', modes: { swar: 'स्वर (अ–अः)', vyanjan: 'व्यंजन (क–ज्ञ)', matra: 'मात्रा / बारहखड़ी', upper: 'ABC (बड़े)', lower: 'abc (छोटे)', num: 'गिनती 1–100', ank: 'हिंदी अंक १–१००', words: 'नाम / शब्द', math: 'जोड़-घटाव' },
+    consL: 'किस व्यंजन की बारहखड़ी?', fromL: 'कहाँ से', toL: 'कहाँ तक (100 तक)', wordsL: 'हर लाइन में एक शब्द या नाम', wordsHint: 'हिंदी या English, 40 लाइन तक। उदाहरण: बच्चे का नाम।', wordsDefault: 'कमल\nघर\nनमक',
+    opL: 'सवाल', ops: { add: 'जोड़ (+)', sub: 'घटाव (−)', mix: 'दोनों मिले' }, levelL: 'स्तर', levels: { '1d': '1 अंक (0–9)', '2d': '2 अंक, बिना हासिल', '2dc': '2 अंक, हासिल के साथ', '3d': '3 अंक' },
+    sheetsL: 'कितनी शीट (20 सवाल हर शीट)', keyL: 'आख़िर में उत्तर कुंजी', newBtn: '🔄 नए सवाल',
+    sizeL: 'अक्षर का साइज़', sizes: { L: 'बड़ा (3–4 साल)', M: 'मध्यम', S: 'छोटा (कक्षा 1–2)' },
+    styleL: 'ट्रेस कैसा दिखे', styles: { grey: 'हल्का स्लेटी', fade: 'धीरे-धीरे हल्का', dotted: 'बिंदु वाली किनारी' },
+    repL: 'हर अक्षर की लाइन', blankL: 'लाइन के आख़िर में ख़ाली जगह (बिना सहारे लिखने के लिए)', guidesL: 'सहायक लकीरें (शिरोरेखा / चार लाइन)', headL: 'ऊपर नाम और दिनांक की जगह',
+    printBtn: '🖨️ प्रिंट करें', pdfBtn: '⬇️ PDF डाउनलोड', making: 'बन रहा है…', pdfDone: 'PDF डाउनलोड हो गई ({n} पेज)।', printNote: 'प्रिंट में "Actual size / 100%" और A4 चुनें।', err: 'कुछ गड़बड़ हुई, पेज दोबारा खोलकर कोशिश करें।',
+    nameW: 'नाम:', dateW: 'दिनांक:', emptyW: 'ऊपर कोई शब्द या नाम लिखें', keyT: 'उत्तर कुंजी',
+    sheetT: { swar: 'हिंदी स्वर — लिखने का अभ्यास', vyanjan: 'हिंदी व्यंजन — लिखने का अभ्यास', matra: '{c} की बारहखड़ी — मात्रा अभ्यास', upper: 'Capital letters — ABC', lower: 'Small letters — abc', num: 'गिनती लिखने का अभ्यास', ank: 'हिंदी अंक लिखने का अभ्यास', words: 'शब्द लिखने का अभ्यास', math: { add: 'जोड़ के सवाल', sub: 'घटाव के सवाल', mix: 'जोड़ और घटाव' } },
+    faqH: 'अक्सर पूछे जाने वाले सवाल', footer: 'शीट आपके डिवाइस में बनती है',
+    article: `<h2>यह वर्कशीट मेकर क्या करता है</h2>
+<p>बच्चे को अक्षर लिखना सिखाने का सबसे आसान रास्ता यह है कि पहले उसका हाथ अक्षर के ऊपर चले और धीरे-धीरे उसकी शक्ल याद हो जाए। इस पेज पर आप अपनी ज़रूरत की ट्रेसिंग शीट ख़ुद बना सकते हैं: हिंदी के स्वर और व्यंजन, किसी भी व्यंजन की बारहखड़ी, अंग्रेज़ी के बड़े और छोटे अक्षर, 0 से 100 तक गिनती, हिंदी अंक (१, २, ३…), बच्चे का नाम या आपके चुने शब्द, और जोड़-घटाव के सवाल। हर लाइन की शुरुआत में एक गहरा अक्षर रहता है जिसे देखकर बच्चा लिखता है; उसके बाद हल्के अक्षर आते हैं जिन पर वह पेंसिल चलाता है। शीट A4 साइज़ में बनती है — सीधे प्रिंट करें, या PDF बनाकर मोबाइल से किसी दुकान पर प्रिंट करवा लें।</p>
+<h2>शीट कैसे बनाएँ</h2>
+<ol><li>ऊपर से चुनें कि क्या लिखवाना है — स्वर, व्यंजन, मात्रा, ABC, गिनती, नाम या जोड़-घटाव।</li>
+<li>अक्षर का साइज़ चुनें। जो बच्चे अभी पेंसिल पकड़ना सीख रहे हैं, उनके लिए “बड़ा” ठीक है; पहली-दूसरी कक्षा के बच्चों के लिए “छोटा”, ताकि एक पेज में ज़्यादा लाइनें आएँ।</li>
+<li>ट्रेस का रूप चुनें: “हल्का स्लेटी” सबसे साफ़ छपता है; “धीरे-धीरे हल्का” में हर अगला अक्षर पिछले से फीका होता है, जिससे बच्चा धीरे-धीरे बिना सहारे लिखने लगता है; “बिंदु वाली किनारी” में अक्षर का बाहरी किनारा बिंदुओं से बनता है।</li>
+<li>“लाइन के आख़िर में ख़ाली जगह” चालू रहे तो हर लाइन के अंत में दो ख़ाने ख़ाली रहते हैं — वहाँ बच्चा ख़ुद से लिखकर दिखाता है कि उसे अक्षर याद हुआ या नहीं।</li>
+<li>दाईं तरफ़ पूरी शीट दिखती है। कई पेज हों तो ‹ › से देखें, फिर प्रिंट करें या PDF लें।</li></ol>
+<h2>हिंदी वर्णमाला किस क्रम में</h2>
+<p>स्कूल की किताबों में आम तौर पर 13 स्वर लिखे जाते हैं — अ से अः तक। व्याकरण में अं और अः को अयोगवाह कहा जाता है, पर बच्चों की किताबों में ये स्वरों के साथ ही आते हैं, इसलिए हमारी शीट में भी हैं। व्यंजन 33 हैं: क-वर्ग से प-वर्ग तक 25, फिर य र ल व और श ष स ह। इनके बाद क्ष, त्र, ज्ञ और श्र संयुक्त व्यंजन आते हैं, इसलिए व्यंजन शीट में कुल 37 अक्षर हैं। बच्चे को पहले <a href="/kids/hindi-varnamala/">वर्णमाला सुनाकर और दिखाकर</a> पहचान कराएँ, फिर लिखवाएँ। हर हिंदी लाइन में ऊपर एक हल्की लाल लकीर है — यह शिरोरेखा की जगह बताती है। ज़्यादातर अध्यापक सिखाते हैं कि पहले अक्षर का नीचे वाला हिस्सा बनाएँ और शिरोरेखा आख़िर में खींचें।</p>
+<p>मात्रा वाली शीट एक व्यंजन की पूरी बारहखड़ी बनाती है: क, का, कि, की, कु, कू, कृ, के, कै, को, कौ, कं, कः। “ि” की मात्रा अक्षर से पहले लिखी जाती है पर बोली बाद में जाती है — बच्चे सबसे ज़्यादा ग़लती यहीं करते हैं, इसलिए “कि” और “की” की लाइनें दो बार करवाएँ। बोलकर समझाने के लिए <a href="/kids/barakhadi/">बारहखड़ी</a> और <a href="/kids/matra/">मात्रा</a> वाले पेज भी काम आएँगे।</p>
+<h2>अंग्रेज़ी अक्षर और चार लाइन</h2>
+<p>अंग्रेज़ी शीट में चार लाइन वाली कॉपी जैसी लकीरें बनती हैं। बड़े अक्षर (A, B, C) ऊपर की लाल लकीर से नीचे की लाल लकीर तक जाते हैं। छोटे a, c, e, o बीच की दो लकीरों में रहते हैं, b, d, h, l ऊपर तक जाते हैं, और g, j, p, q, y नीचे की नीली लकीर तक उतरते हैं। पहले बड़े अक्षर करवाना आसान रहता है क्योंकि उनमें सीधी रेखाएँ ज़्यादा हैं; उसके बाद छोटे अक्षर।</p>
+<h2>गिनती और जोड़-घटाव</h2>
+<p>गिनती की शीट में “कहाँ से” और “कहाँ तक” भरें — जैसे 1 से 10 छोटे बच्चों के लिए, 11 से 50 थोड़े बड़े बच्चों के लिए। हिंदी अंक वाली शीट में वही संख्याएँ १, २, ३ के रूप में आती हैं। जोड़-घटाव शीट में हर पेज पर 20 सवाल होते हैं; स्तर चुनें — एक अंक, दो अंक बिना हासिल, दो अंक हासिल के साथ, या तीन अंक। घटाव में जवाब कभी शून्य से कम नहीं आता। “नए सवाल” दबाने पर हर बार नई शीट बनती है, और उत्तर कुंजी आख़िरी पेज पर छपती है ताकि जाँचना आसान रहे।</p>
+<h2>रोज़ कितना अभ्यास करवाएँ</h2>
+<p>छोटे बच्चे का ध्यान थोड़ी देर ही टिकता है, इसलिए रोज़ 10–15 मिनट काफ़ी हैं — एक दिन में एक-दो अक्षर की लाइनें, पूरी शीट नहीं। पेंसिल अँगूठे और पहली उँगली से पकड़ी जाए और बीच की उँगली पर टिकी रहे। तीन साल के बच्चे के लिए मोटी पेंसिल या क्रेयॉन आसान रहता है। ग़लती पर डाँटने के बजाय अगली लाइन में फिर से करवाएँ और जो अक्षर अच्छा बना उसकी तारीफ़ करें। हर बच्चा अपनी रफ़्तार से सीखता है — किसी दूसरे बच्चे से तुलना न करें।</p>
+<h2>प्रिंट करते समय</h2>
+<p>A4 काग़ज़ लगाएँ और प्रिंट सेटिंग में “Actual size” या 100% चुनें; “Fit to page” से अक्षर थोड़े छोटे हो सकते हैं। ब्लैक-एंड-व्हाइट प्रिंटर पर भी स्लेटी अक्षर साफ़ आते हैं। अगर ट्रेस वाले अक्षर बहुत फीके छपें तो “हल्का स्लेटी” चुनें; स्याही बचानी हो तो “बिंदु वाली किनारी”।</p>`,
+    faq: [
+      ['किस उम्र से ट्रेसिंग शुरू करें?', 'आम तौर पर बच्चे 3–4 साल की उम्र में पहले सीधी-तिरछी लकीरें और गोले बनाते हैं, फिर अक्षर। हर बच्चा अलग होता है — अगर बच्चा थक रहा है या मन नहीं लग रहा, तो कुछ दिन बाद फिर कोशिश करें।'],
+      ['क्या यह मुफ़्त है?', 'हाँ। शीट बनाने, प्रिंट करने और PDF लेने का कोई पैसा नहीं लगता, और कोई लॉगिन भी नहीं चाहिए।'],
+      ['क्या मैं स्कूल या ट्यूशन के बच्चों के लिए प्रिंट कर सकता हूँ?', 'हाँ, अपनी कक्षा या ट्यूशन के बच्चों के लिए जितनी चाहें शीट बनाएँ और प्रिंट करें।'],
+      ['ड़ और ढ़ व्यंजन शीट में क्यों नहीं हैं?', 'ये 33 मूल व्यंजनों में नहीं गिने जाते, इसलिए सूची में नहीं हैं। चाहें तो “नाम / शब्द” में ड़ और ढ़ या इनसे बने शब्द (पेड़, पढ़) लिखकर अलग शीट बना लें।'],
+      ['बच्चे के नाम की शीट कैसे बनाएँ?', '“नाम / शब्द” चुनें और हर लाइन में एक नाम लिखें — हिंदी या English दोनों चलेंगे। लंबा नाम अपने आप छोटा होकर लाइन में आ जाता है।'],
+      ['मोबाइल से प्रिंट कैसे करें?', '“PDF डाउनलोड” दबाएँ और फ़ाइल प्रिंट की दुकान को WhatsApp कर दें, या फ़ोन से जुड़े प्रिंटर पर खोलकर प्रिंट करें।'],
+    ],
+  },
+  en: {
+    brandSub: 'Free · made on your phone', title: 'Tracing Worksheet Maker', sub: 'A4 sheets for the Hindi alphabet, barakhadi, ABC, numbers, your child’s name and simple sums — print or save as PDF.',
+    privacy: 'The sheet is made on your phone or computer. Names and words are never sent anywhere.',
+    modeL: 'What to practise?', modes: { swar: 'Hindi vowels (अ–अः)', vyanjan: 'Hindi consonants (क–ज्ञ)', matra: 'Matra / barakhadi', upper: 'ABC (capital)', lower: 'abc (small)', num: 'Numbers 1–100', ank: 'Hindi numerals १–१००', words: 'Name / words', math: 'Addition & subtraction' },
+    consL: 'Barakhadi of which consonant?', fromL: 'From', toL: 'To (up to 100)', wordsL: 'One word or name per line', wordsHint: 'Hindi or English, up to 40 lines. For example, your child’s name.', wordsDefault: 'cat\nball\nsun',
+    opL: 'Sums', ops: { add: 'Addition (+)', sub: 'Subtraction (−)', mix: 'Mixed' }, levelL: 'Level', levels: { '1d': '1 digit (0–9)', '2d': '2 digits, no carry', '2dc': '2 digits, with carry', '3d': '3 digits' },
+    sheetsL: 'Sheets (20 sums each)', keyL: 'Answer key at the end', newBtn: '🔄 New sums',
+    sizeL: 'Letter size', sizes: { L: 'Big (age 3–4)', M: 'Medium', S: 'Small (class 1–2)' },
+    styleL: 'Trace style', styles: { grey: 'Light grey', fade: 'Fading', dotted: 'Dotted outline' },
+    repL: 'Lines per letter', blankL: 'Empty boxes at the end of each line (write without help)', guidesL: 'Guide lines (headline / four lines)', headL: 'Name and date at the top',
+    printBtn: '🖨️ Print', pdfBtn: '⬇️ Download PDF', making: 'Making…', pdfDone: 'PDF downloaded ({n} pages).', printNote: 'In print settings choose A4 and “Actual size / 100%”.', err: 'Something went wrong. Reload the page and try again.',
+    nameW: 'Name:', dateW: 'Date:', emptyW: 'Type a word or name above', keyT: 'Answer key',
+    sheetT: { swar: 'Hindi vowels — writing practice', vyanjan: 'Hindi consonants — writing practice', matra: 'Barakhadi of {c} — matra practice', upper: 'Capital letters — ABC', lower: 'Small letters — abc', num: 'Number writing practice', ank: 'Hindi numerals — writing practice', words: 'Word writing practice', math: { add: 'Addition', sub: 'Subtraction', mix: 'Addition and subtraction' } },
+    faqH: 'Frequently asked questions', footer: 'Sheets are made on your device',
+    article: `<h2>What this worksheet maker does</h2>
+<p>The easiest way to teach a child to write a letter is to let the hand move over it first, until the shape is remembered. On this page you can make exactly the tracing sheet you need: Hindi vowels and consonants, the barakhadi of any consonant, English capital and small letters, numbers from 0 to 100, Hindi numerals (१, २, ३…), your child’s name or words you choose, and addition and subtraction sums. Every line starts with one dark letter for the child to look at, followed by light letters to trace over with a pencil. Sheets are A4, so you can print them at home or save a PDF on your phone and get it printed at a shop.</p>
+<h2>How to make a sheet</h2>
+<ol><li>Pick what to practise at the top — vowels, consonants, matra, ABC, numbers, a name or sums.</li>
+<li>Choose the letter size. “Big” suits children who are only starting to hold a pencil; “Small” suits class 1–2 and fits more lines on a page.</li>
+<li>Choose a trace style. “Light grey” prints most clearly. “Fading” makes each copy lighter than the one before, so the child slowly writes without help. “Dotted outline” draws the edge of each letter in dots and saves ink.</li>
+<li>With “empty boxes at the end” on, the last two boxes of every line stay blank — the child writes there alone, and you can see whether the letter has been learnt.</li>
+<li>The full sheet shows on the right. If there are several pages, move with ‹ ›, then print or download the PDF.</li></ol>
+<h2>The Hindi alphabet, in order</h2>
+<p>School books usually list 13 vowels, from अ to अः. Grammar books call अं and अः “ayogavah”, but children’s books teach them with the vowels, so our sheet includes them too. There are 33 consonants: 25 from the क group to the प group, then य र ल व and श ष स ह. After them come the joined letters क्ष, त्र, ज्ञ and श्र, so the consonant sheet has 37 letters in all. Let the child <a href="/en/kids/hindi-varnamala/">hear and see the alphabet</a> first, then write. Each Hindi line has a light red line at the top that marks the headline (shirorekha). Most teachers ask children to draw the lower part of the letter first and the headline last.</p>
+<p>The matra sheet writes the full barakhadi of one consonant: क, का, कि, की, कु, कू, कृ, के, कै, को, कौ, कं, कः. The “ि” sign is written before the letter but spoken after it, and this is where children go wrong most often, so do the कि and की lines twice. The <a href="/en/kids/barakhadi/">barakhadi</a> page helps with the sounds.</p>
+<h2>English letters and the four lines</h2>
+<p>English sheets have four guide lines, like a four-line notebook. Capital letters go from the top red line down to the lower red line. Small a, c, e and o sit between the middle two lines; b, d, h and l reach the top; and g, j, p, q and y drop to the bottom blue line. Capitals are easier to start with because they are made of more straight lines; small letters come next.</p>
+<h2>Numbers and sums</h2>
+<p>For a numbers sheet, fill in “from” and “to” — 1 to 10 for small children, 11 to 50 for older ones. The Hindi numerals sheet shows the same numbers as १, २, ३. The sums sheet has 20 questions on each page. Pick a level: one digit, two digits without carrying, two digits with carrying, or three digits. Subtraction answers are never below zero. Press “New sums” for a fresh sheet each time; the answer key prints on the last page so checking is quick.</p>
+<h2>How much practice each day</h2>
+<p>Young children can only focus for a short while, so 10–15 minutes a day is enough — a line or two of one or two letters, not a whole sheet. The pencil should be held between the thumb and first finger and rest on the middle finger. A thick pencil or a crayon is easier for a three-year-old. When a letter goes wrong, do it again in the next line instead of scolding, and praise the ones that come out well. Every child learns at their own speed, so avoid comparing with other children.</p>
+<h2>When printing</h2>
+<p>Use A4 paper and pick “Actual size” or 100% in the print settings; “Fit to page” can make the letters a little smaller. Grey letters print clearly on black-and-white printers too. If the trace letters come out too faint, choose “Light grey”; to save ink, choose “Dotted outline”.</p>`,
+    faq: [
+      ['At what age should tracing start?', 'Most children draw straight and slanting lines and circles at around 3–4 years, and letters after that. Every child is different — if the child is tired or not interested, try again after a few days.'],
+      ['Is it free?', 'Yes. Making, printing and downloading sheets costs nothing, and no login is needed.'],
+      ['Can I print sheets for my school or tuition class?', 'Yes, make and print as many sheets as you like for the children you teach.'],
+      ['Why are ड़ and ढ़ not on the consonant sheet?', 'They are not counted among the 33 basic consonants, so they are not in the list. You can type ड़, ढ़ or words with them (पेड़, पढ़) under “Name / words” to make a separate sheet.'],
+      ['How do I make a sheet with my child’s name?', 'Choose “Name / words” and type one name per line, in Hindi or English. A long name shrinks by itself to fit the line.'],
+      ['How do I print from a phone?', 'Press “Download PDF” and send the file to a print shop on WhatsApp, or open it on a printer connected to your phone.'],
+    ],
+  },
+};
+
+// ---- state + UI ----
+const LANGS = ['hi', 'en'];
+const PREFIX = { hi: '', en: '/en' };
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); return l.startsWith('en') && !l.endsWith('-in') ? 'en' : 'hi'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('trace-lang')) ? store.get('trace-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const stripTags = (s) => s.replace(/<[^>]+>/g, ' ');
+
+let saved = {}; try { saved = JSON.parse(store.get('trace-form') || '{}') || {}; } catch (e) { saved = {}; }
+let mode = MODES.includes(saved.mode) ? saved.mode : 'swar';
+let size = SIZES[saved.size] ? saved.size : 'M';
+let style = STYLES.includes(saved.style) ? saved.style : 'grey';
+let seed = (Date.now() % 100000) + 1;
+let page = 0;
+let wordsDirty = false;
+const cv = $('cv'), ctx = cv.getContext('2d');
+
+const settings = () => ({
+  lang, mode, size, style, seed,
+  cons: $('cons').value, from: $('nFrom').value, to: $('nTo').value, words: $('words').value,
+  op: $('op').value || 'add', level: $('level').value || '1d', sheets: $('sheets').value, key: $('key').checked,
+  rep: $('rep').value, blank: $('blank').checked, guides: $('guides').checked, head: $('head').checked,
+});
+let pagesCache = [];
+const draw = () => {
+  const s = settings();
+  pagesCache = buildPages(s);
+  if (page >= pagesCache.length) page = pagesCache.length - 1;
+  if (page < 0) page = 0;
+  renderPage(ctx, s, pagesCache, page);
+  $('pageNo').textContent = `${page + 1} / ${pagesCache.length}`;
+  $('prevP').disabled = page === 0; $('nextP').disabled = page >= pagesCache.length - 1;
+  ['boxMatra', 'boxNum', 'boxWords', 'boxMath'].forEach((b) => $(b).classList.add('hidden'));
+  if (mode === 'matra') $('boxMatra').classList.remove('hidden');
+  if (mode === 'num' || mode === 'ank') $('boxNum').classList.remove('hidden');
+  if (mode === 'words') $('boxWords').classList.remove('hidden');
+  if (mode === 'math') $('boxMath').classList.remove('hidden');
+  $('boxTrace').classList.toggle('hidden', mode === 'math');
+  store.set('trace-form', JSON.stringify({ mode, size, style, cons: s.cons, op: s.op, level: s.level, rep: s.rep }));
+};
+const chips = (id, list, cur, labels, attr) => { $(id).innerHTML = list.map((k) => `<button type="button" class="chip${k === cur ? ' on' : ''}" data-${attr}="${k}">${labels[k]}</button>`).join(''); };
+const renderChips = () => { chips('modes', MODES, mode, t('modes'), 'mode'); chips('sizes', Object.keys(SIZES), size, t('sizes'), 'size'); chips('styles', STYLES, style, t('styles'), 'style'); };
+const fillSelects = () => {
+  const c = $('cons').value || saved.cons || 'क';
+  $('cons').innerHTML = VYANJAN.map((v) => `<option value="${v}">${v}</option>`).join(''); $('cons').value = VYANJAN.includes(c) ? c : 'क';
+  const o = $('op').value || saved.op || 'add', l = $('level').value || saved.level || '1d';
+  $('op').innerHTML = Object.keys(t('ops')).map((k) => `<option value="${k}">${t('ops')[k]}</option>`).join(''); $('op').value = o;
+  $('level').innerHTML = Object.keys(t('levels')).map((k) => `<option value="${k}">${t('levels')[k]}</option>`).join(''); $('level').value = l;
+};
+const showMsg = (m) => { $('msg').textContent = m; $('msg').classList.toggle('hidden', !m); };
+
+const applyLang = () => {
+  document.documentElement.lang = lang;
+  $('langSel').value = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('article').innerHTML = t('article');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  $('home').href = `https://nextgrade.in${PREFIX[lang]}/tools/`;
+  if (!wordsDirty) $('words').value = t('wordsDefault');
+  fillSelects(); renderChips(); showMsg(''); draw();
+};
+
+$('langSel').addEventListener('change', (e) => { lang = LANGS.includes(e.target.value) ? e.target.value : 'hi'; store.set('trace-lang', lang); applyLang(); });
+$('modes').addEventListener('click', (e) => { const b = e.target.closest('[data-mode]'); if (!b) return; mode = b.dataset.mode; page = 0; renderChips(); draw(); });
+$('sizes').addEventListener('click', (e) => { const b = e.target.closest('[data-size]'); if (!b) return; size = b.dataset.size; page = 0; renderChips(); draw(); });
+$('styles').addEventListener('click', (e) => { const b = e.target.closest('[data-style]'); if (!b) return; style = b.dataset.style; renderChips(); draw(); });
+['cons', 'nFrom', 'nTo', 'op', 'level', 'sheets', 'key', 'rep', 'blank', 'guides', 'head'].forEach((id) => { $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
+$('words').addEventListener('input', () => { wordsDirty = true; draw(); });
+$('newBtn').addEventListener('click', () => { seed = (seed * 7919 + 13) % 1000003 + 1; draw(); });
+$('prevP').addEventListener('click', () => { page--; draw(); });
+$('nextP').addEventListener('click', () => { page++; draw(); });
+
+const fileName = () => `tracing-${mode}.pdf`;
+$('pdfBtn').addEventListener('click', async () => {
+  const b = $('pdfBtn'); const old = b.textContent; b.disabled = true; b.textContent = t('making');
+  await new Promise((r) => setTimeout(r, 30));
+  try { const doc = makePdf(settings()); doc.save(fileName()); showMsg(t('pdfDone').replace('{n}', doc.getNumberOfPages())); }
+  catch (e) { showMsg(t('err')); }
+  b.disabled = false; b.textContent = old;
+});
+const fillPrintArea = async (s) => {
+  const area = $('printArea'); area.innerHTML = '';
+  const imgs = pageCanvases(s).map((c) => { const im = new Image(); im.alt = ''; im.src = c.toDataURL('image/png'); area.appendChild(im); return im; });
+  await Promise.all(imgs.map((im) => (im.complete ? Promise.resolve() : new Promise((r) => { im.onload = r; im.onerror = r; }))));
+  return imgs.length;
+};
+$('printBtn').addEventListener('click', async () => {
+  const b = $('printBtn'); b.disabled = true;
+  try { await fillPrintArea(settings()); showMsg(t('printNote')); window.print(); } catch (e) { showMsg(t('err')); }
+  b.disabled = false;
+});
+window.addEventListener('afterprint', () => { $('printArea').innerHTML = ''; });
+
+$('year').textContent = new Date().getFullYear();
+applyLang();
+const fontsReady = document.fonts ? Promise.all([document.fonts.load(`600 40px "Baloo 2"`, 'कअAa1'), document.fonts.load(`800 40px "Baloo 2"`, 'कअAa1')]).catch(() => {}) : Promise.resolve();
+fontsReady.then(() => draw());
+
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !params.has('selftest')) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ?selftest: lists, maths, pages for every mode, ink on the page, PDF and print pages
+if (params.has('selftest')) {
+  const out = document.createElement('pre'); out.id = 'selftest'; document.body.appendChild(out);
+  let pass = 0, fail = 0;
+  const ok = (name, cond, info) => { if (cond) pass++; else fail++; out.textContent += `${cond ? '✓' : '✗'} ${name}${cond ? '' : ` ${info || ''}`}\n`; };
+  const eq = (name, a, b) => ok(name, JSON.stringify(a) === JSON.stringify(b), `got ${JSON.stringify(a)} want ${JSON.stringify(b)}`);
+  (async () => {
+    eq('13 swar', SWAR.length, 13);
+    eq('37 vyanjan (33 + 4 joined)', VYANJAN.length, 37);
+    ok('vyanjan ends with क्ष त्र ज्ञ श्र', VYANJAN.slice(-4).join(' ') === 'क्ष त्र ज्ञ श्र');
+    eq('barakhadi of ख', barakhadi('ख'), ['ख', 'खा', 'खि', 'खी', 'खु', 'खू', 'खृ', 'खे', 'खै', 'खो', 'खौ', 'खं', 'खः']);
+    eq('matra bad consonant → क', itemsFor('matra', { cons: 'x' })[1], 'का');
+    eq('toDeva 1995', toDeva(1995), '१९९५');
+    eq('num 8–12', itemsFor('num', { from: 8, to: 12 }), ['8', '9', '10', '11', '12']);
+    eq('num reversed + clamped', itemsFor('num', { from: 103, to: 98 }), ['98', '99', '100']);
+    eq('ank 9–11', itemsFor('ank', { from: 9, to: 11 }), ['९', '१०', '११']);
+    eq('words parse', parseWords('  राम  \n\n Aarav   Sharma\r\n'), ['राम', 'Aarav Sharma']);
+    eq('words max 40', parseWords(Array.from({ length: 50 }, (_, i) => 'w' + i).join('\n')).length, 40);
+    // maths
+    const chk = (op, lvl) => { const p = mathProblems(op, lvl, 100, 42); return p.length === 100 && p.every((x) => x.ans === (x.o === '+' ? x.a + x.b : x.a - x.b) && x.ans >= 0); };
+    ok('maths answers right, never negative (all levels)', ['add', 'sub', 'mix'].every((op) => ['1d', '2d', '2dc', '3d'].every((l) => chk(op, l))));
+    ok('2d no carry', mathProblems('add', '2d', 60, 7).every((p) => (p.a % 10) + (p.b % 10) < 10 && p.a >= 10 && p.b >= 10));
+    ok('2d no borrow', mathProblems('sub', '2d', 60, 7).every((p) => (p.a % 10) >= (p.b % 10)));
+    ok('2dc carries', mathProblems('add', '2dc', 60, 7).every((p) => (p.a % 10) + (p.b % 10) >= 10 && p.ans < 100));
+    ok('2dc borrows', mathProblems('sub', '2dc', 60, 7).every((p) => (p.a % 10) < (p.b % 10) && p.a > p.b));
+    ok('3d in range', mathProblems('mix', '3d', 60, 7).every((p) => p.a >= 100 && p.a <= 999 && p.b >= 100));
+    eq('same seed same sums', mathProblems('mix', '2dc', 20, 5), mathProblems('mix', '2dc', 20, 5));
+    ok('new seed new sums', JSON.stringify(mathProblems('mix', '2dc', 20, 5)) !== JSON.stringify(mathProblems('mix', '2dc', 20, 6)));
+    // pages
+    const base = { ...settings(), lang: 'hi', size: 'M', style: 'grey', rep: '1', blank: true, guides: true, head: true, cons: 'क', from: '1', to: '10', words: 'कमल\nAarav', op: 'add', level: '2d', sheets: '2', key: true, seed: 9 };
+    const perM = Math.floor((BOTTOM - TOP) / SIZES.M);
+    eq('vyanjan pages (M)', buildPages({ ...base, mode: 'vyanjan' }).length, Math.ceil(37 / perM));
+    eq('rep 2 doubles rows', buildPages({ ...base, mode: 'swar', rep: '2' }).reduce((n, p) => n + p.rows.length, 0), 26);
+    eq('num 1–100 big pages', buildPages({ ...base, mode: 'num', from: '1', to: '100', size: 'L' }).length, Math.ceil(100 / Math.floor((BOTTOM - TOP) / SIZES.L)));
+    eq('maths 2 sheets + key', buildPages({ ...base, mode: 'math' }).map((p) => p.kind), ['math', 'math', 'key']);
+    eq('maths no key', buildPages({ ...base, mode: 'math', key: false }).length, 2);
+    // text
+    const wc = (l) => stripTags(T[l].article + T[l].faq.flat().join(' ')).split(/\s+/).filter(Boolean).length;
+    LANGS.forEach((l) => ok(`article + FAQ 600+ words (${l})`, wc(l) >= 600, String(wc(l))));
+    ok('2 UI languages complete', LANGS.every((l) => Object.keys(T.hi).every((k) => T[l][k] !== undefined) && MODES.every((m) => T[l].modes[m] && (m === 'math' || T[l].sheetT[m]))));
+    ok('FAQ JSON-LD matches list', JSON.parse($('faqLd').textContent).mainEntity.length === document.querySelectorAll('#faqList details').length);
+    ok('title ≤ 70', document.title.length <= 70, String(document.title.length));
+    const desc = document.querySelector('meta[name=description]').content; ok('description ≤ 170', desc.length <= 170, String(desc.length));
+    await fontsReady;
+    ok('Baloo 2 Devanagari ready', !document.fonts || document.fonts.check('600 40px "Baloo 2"', 'कअ'));
+    // every mode draws ink in the writing area
+    const off = document.createElement('canvas'); off.width = W; off.height = H; const oc = off.getContext('2d', { willReadFrequently: true });
+    const inkIn = (x, y, w, h) => { const im = oc.getImageData(x, y, w, h).data; let n = 0; for (let i = 0; i < im.length; i += 4) if (im[i] < 235) n++; return n; };
+    for (const m of MODES) {
+      const s = { ...base, mode: m }; const pages = buildPages(s);
+      let good = true; try { renderPage(oc, s, pages, 0); } catch (e) { good = false; }
+      ok(`mode ${m} draws`, good && inkIn(M, TOP, W - 2 * M, 300) > 2000, String(inkIn(M, TOP, W - 2 * M, 300)));
+    }
+    // model letter darker than trace copies; styles differ
+    const s1 = { ...base, mode: 'swar' }; const p1 = buildPages(s1);
+    const rowInk = (st) => { renderPage(oc, { ...s1, style: st }, p1, 0); return inkIn(M + 200, TOP, W - 2 * M - 200, SIZES.M); };
+    const g = rowInk('grey'), d = rowInk('dotted'), f = rowInk('fade');
+    ok('trace styles draw differently', g > 1000 && d > 300 && f > 300 && g !== d && g !== f, `${g} ${d} ${f}`);
+    renderPage(oc, s1, p1, 0); const px = [...oc.getImageData(0, 0, W, H).data];
+    const dark = (x0, w) => { let n = 0; for (let y = TOP; y < TOP + SIZES.M; y++) for (let x = x0; x < x0 + w; x++) { const i = (y * W + x) * 4; if (px[i] < 90) n++; } return n; };
+    const r0 = drawRow(oc, 'अ', TOP, SIZES.M, s1, cellWidthFor(oc, SWAR)); const cw = (W - 2 * M) / r0.cells;
+    ok('model letter dark, copies light', dark(M, Math.floor(cw)) > 500 && dark(Math.floor(M + cw * 2), Math.floor(cw)) < 50, `${dark(M, Math.floor(cw))} ${dark(Math.floor(M + cw * 2), Math.floor(cw))}`);
+    ok('blank boxes at the end', r0.cells - 1 - r0.copies === 2);
+    // long word shrinks into the line
+    const r1 = drawRow(oc, 'Supercalifragilistic', TOP, SIZES.L, { ...s1, size: 'L' }, 0);
+    ok('long word fits the line with copies', r1.cells >= 2 && r1.copies >= 1, `${r1.fs} ${r1.cells}`);
+    const r2 = drawRow(oc, 'आरव', TOP, SIZES.M, s1, 0); ok('short word gets 3+ copies', r2.copies >= 3, String(r2.copies));
+    // header shows name line
+    renderPage(oc, { ...s1, head: true }, p1, 0); const hOn = inkIn(M, 160, W - 2 * M, 50);
+    renderPage(oc, { ...s1, head: false }, p1, 0); const hOff = inkIn(M, 160, W - 2 * M, 50);
+    ok('name/date header toggles', hOn > 500 && hOff < 50, `${hOn} ${hOff}`);
+    // real PDF: vyanjan (multi-page) and maths with key
+    try {
+      const doc = makePdf({ ...base, mode: 'vyanjan' });
+      eq('vyanjan PDF pages', doc.getNumberOfPages(), Math.ceil(37 / perM));
+      const blob = doc.output('blob'); ok('PDF has data', blob.size > 40000, String(blob.size));
+      eq('PDF header', await blob.slice(0, 5).text(), '%PDF-');
+      const dm = makePdf({ ...base, mode: 'math', sheets: '3' }); eq('maths PDF 3 sheets + key', dm.getNumberOfPages(), 4);
+    } catch (e) { ok('PDF', false, e.message); }
+    // print area gets one image per page
+    try { const n = await fillPrintArea({ ...base, mode: 'swar' }); eq('print pages', n, Math.ceil(13 / perM)); ok('print images loaded', [...$('printArea').querySelectorAll('img')].every((im) => im.naturalWidth === W)); $('printArea').innerHTML = ''; }
+    catch (e) { ok('print area', false, e.message); }
+    // UI: mode chip click switches boxes
+    document.querySelector('[data-mode="math"]').click(); ok('math chip shows math box', !$('boxMath').classList.contains('hidden') && $('boxTrace').classList.contains('hidden'));
+    document.querySelector('[data-mode="words"]').click(); ok('words chip shows words box', !$('boxWords').classList.contains('hidden'));
+    document.querySelector('[data-mode="swar"]').click();
+    $('langSel').value = 'en'; $('langSel').dispatchEvent(new Event('change')); ok('switch to English', document.querySelector('h1').textContent === 'Tracing Worksheet Maker');
+    $('langSel').value = 'hi'; $('langSel').dispatchEvent(new Event('change'));
+    out.textContent += `\n${fail ? '❌' : '✅'} ${pass} passed, ${fail} failed`;
+    document.title = `${fail ? 'FAIL' : 'PASS'} ${pass}/${pass + fail}`;
+  })();
+}
+</script>
+</body>
+</html>

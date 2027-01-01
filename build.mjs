@@ -47,6 +47,8 @@ import { festSeo, FEST_SEO } from './src/festival-seo.mjs';
 import { rules as allRules, KHEL_UI } from './src/khel.mjs';
 import { cricketPage, CRICKET_LANGS } from './src/cricket-rules.mjs'; // 29 Dec 2026: cricket rules guide
 import { kabaddiPage, KABADDI_LANGS } from './src/kabaddi-rules.mjs'; // 30 Dec 2026: kabaddi rules guide
+import { khokhoPage, KHOKHO_LANGS } from './src/kho-kho-rules.mjs'; // 1 Jan 2027: kho-kho rules guide
+import { footballPage, FOOTBALL_LANGS } from './src/football-rules.mjs'; // 1 Jan 2027: football rules guide
 import { buildFestStrip } from './src/fest-strip.mjs'; // festival wish strip under the header (user 18 Dec 2026)
 import { LIST_YEAR, DATES, noteText, nextFestivalDate, festivalsInYear, datesRunningOut, fmt, weekday, DATE_TEXT, DATE_FIXED } from './src/festival-dates.mjs';
 import { buildWeather, WT } from './src/weather.mjs';
@@ -327,7 +329,7 @@ const TOOL_CATS = [
   { id: 'pdf', emoji: '📄', name: { hi: 'PDF और डॉक्यूमेंट', en: 'PDF and documents', hinglish: 'PDF aur documents', bn: 'PDF আর ডকুমেন্ট' }, slugs: ['card-print', 'aadhaar-print', 'pan-card-print', 'voter-id-print', 'ayushman-card-print', 'pdf-compress', 'pdf-to-jpg', 'pdf-to-text', 'pdf-merge', 'pdf-page-number', 'watermark', 'jpg-to-pdf', 'doc-scanner', 'form-helper'] },
   { id: 'photo', emoji: '🖼️', name: { hi: 'फ़ोटो टूल्स', en: 'Photo tools', hinglish: 'Photo tools', bn: 'ছবির টুলস' }, slugs: ['passport-photo', 'photo-frame', 'photo-collage', 'image-compress', 'image-convert', 'image-resize', 'image-crop', 'photo-blur', 'bg-remover', 'signature-maker', 'sticker-maker', 'hair-tryon'] },
   { id: 'hindi', emoji: '⌨️', name: { hi: 'हिंदी, बांग्ला और टाइपिंग', en: 'Hindi, Bangla and typing', hinglish: 'Hindi, Bangla aur typing', bn: 'হিন্দি, বাংলা আর টাইপিং' }, slugs: ['image-to-text', 'hindi-typing', 'voice-typing', 'text-to-speech', 'word-counter', 'text-repeater', 'krutidev', 'bijoy', 'typing-test'] },
-  { id: 'more', emoji: '🧩', name: { hi: 'और काम के टूल्स', en: 'More handy tools', hinglish: 'Aur kaam ke tools', bn: 'আরও কাজের টুলস' }, slugs: ['gst-invoice', 'visiting-card', 'unit-converter', 'roman-numerals', 'password-generator', 'case-converter', 'timer', 'random-picker', 'resume-maker', 'rent-receipt', 'salary-slip', 'marriage-biodata', 'certificate-maker', 'qr-maker', 'qr-scanner', 'barcode-maker', 'land-converter'] },
+  { id: 'more', emoji: '🧩', name: { hi: 'और काम के टूल्स', en: 'More handy tools', hinglish: 'Aur kaam ke tools', bn: 'আরও কাজের টুলস' }, slugs: ['gst-invoice', 'visiting-card', 'unit-converter', 'roman-numerals', 'moonrise', 'password-generator', 'case-converter', 'timer', 'random-picker', 'tournament-fixture', 'cricket-scoreboard', 'resume-maker', 'rent-receipt', 'salary-slip', 'marriage-biodata', 'certificate-maker', 'tracing-worksheet', 'qr-maker', 'qr-scanner', 'barcode-maker', 'land-converter'] },
 ];
 const toolsIn = (cat) => { const known = TOOL_CATS.flatMap((c) => c.slugs); return tools.filter((t) => cat.slugs.includes(t.slug) || (cat.id === 'more' && !known.includes(t.slug))); };
 const MAKERS = [
@@ -1891,6 +1893,14 @@ ${others.length ? `<h2 class="no-print">${esc(U.more)}</h2>\n<div class="grid no
       jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [KHEL_UI[L.code].hub, '/khel/'], [c.h1, c.path]]), articleLd(L, c.h1, c.path), faqLd(c.faq)],
       body: c.body }));
   }
+  for (const [LANGS_OK, fn] of [[KHOKHO_LANGS, khokhoPage], [FOOTBALL_LANGS, footballPage]]) {
+    if (!LANGS_OK.includes(L.code)) continue;
+    const c = fn(L.code, { esc, P, L });
+    const GL = LANGS.filter((l) => LANGS_OK.includes(l.code));
+    write(L, c.path, page(L, { path: c.path, title: c.title, description: c.description, langs: GL,
+      jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [KHEL_UI[L.code].hub, '/khel/'], [c.h1, c.path]]), articleLd(L, c.h1, c.path), faqLd(c.faq)],
+      body: c.body }));
+  }
   if (KHEL.length) {
     const U = KHEL_UI[L.code];
     const name = (r) => r[L.code].h1.replace(/^\S+\s/, '');
@@ -1903,7 +1913,7 @@ ${others.length ? `<h2 class="no-print">${esc(U.more)}</h2>\n<div class="grid no
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/games/')}">${esc(T.nav.games)}</a> › ${esc(U.hub)}</p>
 <h1>📜 ${esc(U.hub)}</h1>
 <p class="lead">${esc(U.hubLead)}</p>
-<div class="grid">${CRICKET_LANGS.includes(L.code) ? `<a class="card" href="${P(L, '/khel/cricket-rules/')}"><span class="emoji" aria-hidden="true">🏏</span><h3>${esc(cricketPage(L.code, { esc, P, L }).h1)}</h3><p>${esc({ hi: 'वाइड, नो बॉल, फ़्री हिट, LBW, DRS और IPL के नियम', en: 'Wide, no ball, free hit, LBW, DRS and IPL rules', hinglish: 'Wide, no ball, free hit, LBW, DRS aur IPL ke rules' }[L.code])}</p></a>` : ''}${KABADDI_LANGS.includes(L.code) ? (() => { const k = kabaddiPage(L.code, { esc, P, L }); return `<a class="card" href="${P(L, k.path)}"><span class="emoji" aria-hidden="true">🤼</span><h3>${esc(k.h1)}</h3><p>${esc(k.hub)}</p></a>`; })() : ''}${KHEL.map(card).join('')}</div>
+<div class="grid">${CRICKET_LANGS.includes(L.code) ? `<a class="card" href="${P(L, '/khel/cricket-rules/')}"><span class="emoji" aria-hidden="true">🏏</span><h3>${esc(cricketPage(L.code, { esc, P, L }).h1)}</h3><p>${esc({ hi: 'वाइड, नो बॉल, फ़्री हिट, LBW, DRS और IPL के नियम', en: 'Wide, no ball, free hit, LBW, DRS and IPL rules', hinglish: 'Wide, no ball, free hit, LBW, DRS aur IPL ke rules' }[L.code])}</p></a>` : ''}${KABADDI_LANGS.includes(L.code) ? (() => { const k = kabaddiPage(L.code, { esc, P, L }); return `<a class="card" href="${P(L, k.path)}"><span class="emoji" aria-hidden="true">🤼</span><h3>${esc(k.h1)}</h3><p>${esc(k.hub)}</p></a>`; })() : ''}${[[KHOKHO_LANGS, khokhoPage, '🏃'], [FOOTBALL_LANGS, footballPage, '⚽']].map(([LS, fn, em]) => LS.includes(L.code) ? (() => { const k = fn(L.code, { esc, P, L }); return `<a class="card" href="${P(L, k.path)}"><span class="emoji" aria-hidden="true">${em}</span><h3>${esc(k.h1)}</h3><p>${esc(k.hub)}</p></a>`; })() : '').join('')}${KHEL.map(card).join('')}</div>
 </div>`,
     }));
     KHEL.forEach((r) => {
@@ -2420,6 +2430,10 @@ const CONTENT_FIX = { '/tools/resume-maker/': '2026-12-01', '/tools/voice-typing
 Object.assign(CONTENT_FIX, { '/tools/': '2027-01-01', '/calculator/': '2027-01-01', '/tools/pdf-page-number/': '2027-01-01', '/tools/watermark/': '2027-01-01', '/tools/barcode-maker/': '2027-01-01' });
 // 1 Jan 2027: tools batch 3
 Object.assign(CONTENT_FIX, { '/tools/roman-numerals/': '2027-01-01', '/tools/text-repeater/': '2027-01-01', '/tools/certificate-maker/': '2027-01-01', '/tools/visiting-card/': '2027-01-01', '/tools/photo-blur/': '2027-01-01', '/tools/pdf-to-text/': '2027-01-01' });
+// 1 Jan 2027: kho-kho + football rules guides (khel hub lists changed)
+Object.assign(CONTENT_FIX, { '/khel/': '2027-01-01', '/khel/kho-kho-rules/': '2027-01-01', '/khel/football-rules/': '2027-01-01' });
+// 1 Jan 2027: batch 5 calculators
+Object.assign(CONTENT_FIX, { '/calculator/school-admission-age/': '2027-01-01', '/calculator/cbse-passing-marks/': '2027-01-01', '/calculator/financial-year/': '2027-01-01', '/tools/moonrise/': '2027-01-01', '/tools/tracing-worksheet/': '2027-01-01', '/tools/tournament-fixture/': '2027-01-01', '/tools/cricket-scoreboard/': '2027-01-01' });
 // whole sections changed on one day (audit 3 Dec: RTO FAQs, regional-wishes English section + FAQ, full-form letter FAQs)
 // 30 Dec 2026: real change dates for the 29–30 Dec work (sitemap lastmod + Article dateModified)
 Object.assign(CONTENT_FIX, {

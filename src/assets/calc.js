@@ -574,6 +574,71 @@
       show(row(S('corpus', 'Corpus needed at retirement'), '₹ ' + fmt(corpus, 0), true) + row(S('expR', 'Monthly expense at retirement'), '₹ ' + fmt(eR, 0)) + row(S('sip', 'Monthly SIP needed from now'), '<b>₹ ' + fmt(sip, 0) + '</b>', true) + row(S('years', 'Years to save / years in retirement'), (ra - a) + ' / ' + yrs) +
         '<p class="calc-note">' + S('note', 'Returns and inflation are assumptions, not guarantees.') + '</p>');
     },
+    admage: function () {
+      var b = val('dob'), y = Math.round(num('y')), old = val('rule') === 'old';
+      if (!b) return err(S('need', 'Please choose the date of birth.'));
+      if (isNaN(y) || y < 2000 || y > 2100) return err(S('year', 'Please enter the year the session starts, for example 2027.'));
+      var p = b.split('-'), by = +p[0], bm = +p[1], bd = +p[2];
+      if (!by || !bm || !bd) return err(S('need', 'Please choose a valid date of birth.'));
+      if (by > y || (by === y && bm > 3)) return err(S('young', 'This date of birth is after 31 March of that year.'));
+      var ageOn = function (Y, M, D) { // full years, months, days on D/M/Y
+        var yy = Y - by, mm = M - bm, dd = D - bd;
+        if (dd < 0) { mm--; dd += new Date(Date.UTC(Y, M - 1, 0)).getUTCDate(); }
+        if (mm < 0) { yy--; mm += 12; }
+        return [yy, mm, dd];
+      };
+      var a = ageOn(y, 3, 31), e = ageOn(y, 4, 1)[0]; // a child born on 1 April is also counted (KVS)
+      var one = old ? 5 : 6, keys = ['b1', 'b2', 'b3', 'c1'], names = { b1: S('b1', 'Nursery / Balvatika-1'), b2: S('b2', 'LKG / Balvatika-2'), b3: S('b3', 'UKG / Balvatika-3'), c1: S('c1', 'Class 1') };
+      var ses = function (s) { return s + '-' + String(s + 1).slice(2); };
+      var cls, k = e - (one - 3);
+      if (k < 0) cls = S('tooYoung', 'Too young for pre-school this session');
+      else if (k > 4) cls = S('older', 'Past the class 1 age: ask the school about class 2 or above');
+      else cls = names[keys[Math.min(k, 3)]];
+      var y1 = (bm < 4 || (bm === 4 && bd === 1)) ? by + one : by + one + 1; // first session in which the child is `one`+ by 1 April
+      var html = row(S('age', 'Age on 31 March') + ' ' + y, a[0] + ' ' + S('years', 'years') + ' ' + a[1] + ' ' + S('months', 'months') + ' ' + a[2] + ' ' + S('days', 'days')) +
+        row(S('cls', 'Class for session') + ' ' + ses(y), '<b>' + cls + '</b>', true) + row(S('one', 'Class 1 in session'), '<b>' + ses(y1) + '</b>');
+      html += '<p class="calc-note">' + S('plan', 'Year by year:') + '</p>';
+      for (var i = 0; i < 4; i++) html += row(names[keys[i]], ses(y1 - 3 + i));
+      if (bm === 4 && bd === 1) html += '<p class="calc-note">' + S('apr1', 'Born on 1 April: KVS counts this child as having completed the age on 31 March.') + '</p>';
+      show(html + '<p class="calc-note">' + S('note', 'Rules differ by state and school. Check the admission notice of your school.') + '</p>');
+    },
+    cbsepass: function () {
+      var c = val('cls') || '10', sp = (val('split') || '80-20').split('-'), T = +sp[0], P = +sp[1], th = num('th'), pr = num('pr');
+      var m = function (x) { return Math.round(x * 0.33); }; // CBSE quotes 26/80, 23/70, 10/30, 7/20
+      if (!isNaN(th) && (th < 0 || th > T)) return err(S('thBad', 'Theory marks must be between 0 and') + ' ' + T + '.');
+      if (!isNaN(pr) && (pr < 0 || pr > P)) return err(S('prBad', 'Practical / internal marks must be between 0 and') + ' ' + P + '.');
+      var html = row(S('total', 'Pass marks in the subject'), '<b>33 / 100</b>', true) + row(S('thMin', 'Theory: 33% of') + ' ' + T, m(T) + ' (' + fmt(T * 0.33, 1) + ')');
+      if (P) html += row(S('prMin', 'Practical / internal: 33% of') + ' ' + P, m(P) + ' (' + fmt(P * 0.33, 1) + ')');
+      if (c === '12') html += '<p class="calc-note">' + S('sep12', 'Class 12: you must get 33% in theory and 33% in practical separately.') + '</p>';
+      else html += '<p class="calc-note">' + S('comb10', 'Class 10: the 33% is counted on theory + internal assessment together.') + '</p>';
+      if (c === '10' && !isNaN(pr) && isNaN(th)) html += row(S('needTh', 'With your internal marks, theory needed'), '<b>' + Math.max(0, 33 - pr) + ' / ' + T + '</b>', true);
+      if (!isNaN(th) && (!P || !isNaN(pr))) {
+        var tot = th + (P ? pr : 0), ok, why = '';
+        if (c === '12') {
+          ok = th >= m(T) && (!P || pr >= m(P)) && tot >= 33;
+          if (th < m(T)) why += S('shortTh', 'Short in theory by') + ' ' + (m(T) - th) + '. ';
+          if (P && pr < m(P)) why += S('shortPr', 'Short in practical by') + ' ' + (m(P) - pr) + '. ';
+        } else { ok = tot >= 33; if (!ok) why = S('shortTot', 'Short in total by') + ' ' + (33 - tot) + '. '; }
+        html += row(S('yourTot', 'Your total'), fmt(tot, 0) + ' / ' + (T + P)) + row(S('result', 'Result'), '<b>' + (ok ? S('pass', 'Pass ✅') : S('fail', 'Not yet pass ❌')) + '</b>', true);
+        if (!ok) html += '<p class="calc-note">' + why + (c === '12' ? S('supp12', 'In class 12 you can take the supplementary exam in July.') : S('supp10', 'In class 10 the second board exam in May is the next chance.')) + '</p>';
+      }
+      show(html + '<p class="calc-note">' + S('note', 'Check the latest CBSE circular for your year.') + '</p>');
+    },
+    fyear: function () {
+      var d = val('d'), t = new Date(), p = d ? d.split('-') : [t.getFullYear(), t.getMonth() + 1, t.getDate()];
+      var Y = +p[0], M = +p[1], D = +p[2];
+      if (!Y || !M || !D) return err(S('need', 'Please choose a date.'));
+      var s = M >= 4 ? Y : Y - 1, yr = function (a) { return a + '-' + String(a + 1).slice(2); };
+      var html = row(S('fy', 'Financial year (FY)'), '<b>' + yr(s) + '</b>', true);
+      if (s >= 2026) html += row(S('ty', 'Tax year (Income-tax Act, 2025)'), '<b>' + S('tyw', 'Tax year') + ' ' + yr(s) + '</b>') + row(S('ayOld', 'Same year in the old AY style'), 'AY ' + yr(s + 1));
+      else html += row(S('ay', 'Assessment year (AY), Income-tax Act 1961'), '<b>AY ' + yr(s + 1) + '</b>');
+      var q = M >= 4 ? Math.floor((M - 4) / 3) + 1 : 4;
+      html += row(S('q', 'Quarter'), S('q' + q, ['', 'Q1 (April–June)', 'Q2 (July–September)', 'Q3 (October–December)', 'Q4 (January–March)'][q]));
+      var left = Math.round((Date.UTC(s + 1, 2, 31) - Date.UTC(Y, M - 1, D)) / 86400000);
+      html += row(S('left', 'Days left in this year (to 31 March)'), fmt(left, 0));
+      html += row(S('dueSal', 'Return due: salary etc., no audit'), S('jul', '31 July') + ' ' + (s + 1)) + row(S('dueBiz', 'Return due: business, no audit'), (s >= 2025 ? S('aug', '31 August') : S('jul', '31 July')) + ' ' + (s + 1)) + row(S('dueAud', 'Return due: audit cases'), S('oct', '31 October') + ' ' + (s + 1));
+      show(html + '<p class="calc-note">' + (s >= 2026 ? S('newAct', 'Income from 1 April 2026 falls under the Income-tax Act, 2025, which uses one “tax year” instead of PY and AY.') : S('oldAct', 'Income up to 31 March 2026 stays under the Income-tax Act, 1961 (PY and AY).')) + '</p>');
+    },
     rd: function () {
       var m = num('m'), r = num('r'), months = num('n');
       if (isNaN(m) || isNaN(r) || isNaN(months) || m <= 0 || months <= 0) return err(S('fill', 'Please fill the monthly deposit, rate and months.'));
