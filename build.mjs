@@ -511,10 +511,15 @@ function page(L, { path, title, description, body, jsonLd = [], scripts = [], la
   const img = ogImage ? `${SITE}${ogImage}` : 'https://nextgrade.in/og-image.jpg', imgH = ogImage ? 675 : 630; // own 16:9 image where we have one (src/og-cards.mjs)
   const url = `${SITE}${P(L, path)}`;
   const inSec = (href) => href !== '/' && path.startsWith(href);
+  // Computer: the old grouped dropdown menu (user 1 Jan 2027: "pahle jaisa hi web me header chahiye desktop me").
+  const nav = `<a href="${P(L, '/')}"${path === '/' ? ' aria-current="page"' : ''}>${esc(T.nav.home)}</a>` + menuFor(L).map(([label, items]) => {
+    const cur = items.some(([h]) => inSec(h));
+    return `<details class="nav-group"><summary${cur ? ' aria-current="page"' : ''}>${esc(label)}</summary><ul>${items.map(([h, t, app]) => `<li><a href="${app ? `${h}?lang=${L.code}` : P(L, h)}"${h === path ? ' aria-current="page"' : ''}>${esc(t)}</a></li>`).join('')}</ul></details>`;
+  }).join('');
   const X = MEGA_T[L.code];
   const mLink = (h, t, app) => `<a href="${app ? `${h}?lang=${L.code}` : P(L, h)}"${h === path ? ' aria-current="page"' : ''}>${esc(t)}</a>`;
   const searchBox = (cls) => `<form class="site-search ${cls}" role="search" action="${P(L, '/')}" onsubmit="return false"><span class="ss-ico">${icon('search', 18)}</span><input type="search" placeholder="${esc(HERO[L.code].q)}" aria-label="${esc(X.search)}" autocomplete="off" data-index="/assets/search-${L.code}.json?v=${V}" data-none="${esc(HERO[L.code].none)}"><ul class="ss-r" hidden></ul></form>`;
-  const mega = `<details class="mega"><summary class="mm-btn" aria-label="${esc(X.btn)}"><span aria-hidden="true">☰</span> <span class="mm-l">${esc(X.btn)}</span></summary><div class="mm"><div class="wrap">${searchBox('mm-s')}<nav class="mm-grid" id="main-nav" aria-label="Main">${megaFor(L).map(([ic, g, items]) => `<section class="mm-col"><h4>${ic} ${esc(g)}</h4><ul>${items.map(([h, t, app, subs]) => `<li>${mLink(h, t, app)}${subs && subs.length ? `<ul class="mm-sub">${subs.map(([sh, st]) => `<li>${mLink(sh, st)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ul></section>`).join('')}</nav></div></div></details>`;
+  const mega = `<details class="mega"><summary class="mm-btn" aria-label="${esc(X.btn)}"><span aria-hidden="true">☰</span> <span class="mm-l">${esc(X.btn)}</span></summary><div class="mm"><div class="wrap">${searchBox('mm-s')}<nav class="mm-grid" aria-label="Main">${megaFor(L).map(([ic, g, items]) => `<section class="mm-col"><h4>${ic} ${esc(g)}</h4><ul>${items.map(([h, t, app, subs]) => `<li>${mLink(h, t, app)}${subs && subs.length ? `<ul class="mm-sub">${subs.map(([sh, st]) => `<li>${mLink(sh, st)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ul></section>`).join('')}</nav></div></div></details>`;
   // Language dropdown (details/summary: works without JavaScript; site.js closes it on outside click).
   const switcher = langs.length > 1
     ? `<details class="lang-menu"><summary aria-label="${T.langLabel}">🌐 <span>${ui[L.code].langName}</span></summary><ul>${langs.map((l) => `<li><a href="${P(l, path)}" hreflang="${l.hreflang}" lang="${l.html}"${l.code === L.code ? ' aria-current="true"' : ''}>${ui[l.code].langName}${l.code === L.code ? ' ✓' : ''}</a></li>`).join('')}</ul></details>`
@@ -561,7 +566,7 @@ ${ld}
 <body>
 <header class="site-head"><div class="wrap">
 <a class="logo" href="${P(L, '/')}" aria-label="${NAME}"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
-${path === '/' ? '' : searchBox('hs-top')}<div class="head-right"><button class="srch-btn" type="button" aria-label="${esc(X.search)}">${icon('search', 20)}</button>${switcher}<button class="theme-btn" type="button" aria-label="${esc(MENU_T[L.code].theme)}" title="${esc(MENU_T[L.code].theme)}"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button>${mega}</div>
+<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main">${nav}</nav>${switcher}<button class="srch-btn" type="button" aria-label="${esc(X.search)}">${icon('search', 20)}</button><button class="theme-btn" type="button" aria-label="${esc(MENU_T[L.code].theme)}" title="${esc(MENU_T[L.code].theme)}"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button>${mega}</div>
 </div></header>
 <main>
 ${body}

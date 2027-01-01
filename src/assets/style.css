@@ -422,15 +422,9 @@ main > .wrap > section > h2:first-child { margin-top: 22px; }
 .mm-col a:hover, .mm-col a[aria-current="page"] { color: var(--brand); }
 .mm-col .mm-sub { padding-left: 14px; display: flex; flex-wrap: wrap; gap: 0 12px; }
 .mm-col .mm-sub a { font-size: 14px; font-weight: 500; color: var(--muted); padding: 3px 0; }
-.site-search.mm-s, .site-search.hs-top { margin: 0; max-width: none; }
-.site-search.mm-s input, .site-search.hs-top input { padding: 11px 14px 11px 42px; font-size: 16px; border-radius: 12px; box-shadow: none; border-width: 1px; }
-.site-search.mm-s .ss-ico, .site-search.hs-top .ss-ico { left: 14px; top: 12px; }
-.site-search.hs-top { flex: 1; max-width: 380px; margin: 0 12px; }
-.site-search.hs-top input { padding-top: 9px; padding-bottom: 9px; }
-.site-search.hs-top .ss-ico { top: 10px; }
-.site-search.hs-top .ss-r { min-width: 340px; }
-@media (min-width: 901px) { .srch-btn { display: none; } }
-@media (max-width: 900px) { .site-search.hs-top { display: none; } }
+.site-search.mm-s { margin: 0; max-width: none; }
+.site-search.mm-s input { padding: 11px 14px 11px 42px; font-size: 16px; border-radius: 12px; box-shadow: none; border-width: 1px; }
+.site-search.mm-s .ss-ico { left: 14px; top: 12px; }
 @media (max-width: 640px) {
   .site-head .wrap { position: static; }
   .head-right { width: auto; gap: 6px; }
@@ -445,4 +439,10 @@ main > .wrap > section > h2:first-child { margin-top: 22px; }
   .lang-menu summary > span { display: none; }
   .head-right .srch-btn, .head-right .theme-btn { width: 38px; }
   .site-head .head-right { gap: 5px; }
+}
+/* Computer: old dropdown menu in the header; ☰ "Sab kuch" only on phones. 🔍 opens just the search box. */
+@media (min-width: 641px) {
+  .mega > summary { display: none; }
+  .mm-grid { display: none; }
+  .mm { padding: 12px 0; max-height: none; overflow: visible; }
 }
