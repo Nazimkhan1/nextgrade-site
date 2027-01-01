@@ -2101,4 +2101,6 @@ import { moneyCalcs } from './calc-money.mjs';
 calculators.unshift(...moneyCalcs);
 import { savingsCalcs } from './calc-savings.mjs'; // 31 Dec 2026: PPF, gratuity, lumpsum
 { const i = calculators.findIndex((c) => c.slug === 'rd'); calculators.splice(i + 1, 0, ...savingsCalcs); }
+import { familyCalcs } from './calc-family.mjs'; // 1 Jan 2027: Sukanya Samriddhi, NPS, pregnancy due date
+{ const i = calculators.findIndex((c) => c.slug === 'lumpsum'); calculators.splice(i + 1, 0, ...familyCalcs); }
 export { calculators, CALC_UI };

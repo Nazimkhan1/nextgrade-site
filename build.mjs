@@ -327,10 +327,10 @@ const HOME_NEW_H = { hi: '🆕 नया और ट्रेंडिंग', en
 // Utility platform (user 24 Nov: "multi-purpose Indian utility platform — SEO accordingly"): tool categories,
 // used by the /tools/ directory, the home page and the "more tools" block on every tool page.
 const TOOL_CATS = [
-  { id: 'pdf', emoji: '📄', name: { hi: 'PDF और डॉक्यूमेंट', en: 'PDF and documents', hinglish: 'PDF aur documents', bn: 'PDF আর ডকুমেন্ট' }, slugs: ['card-print', 'aadhaar-print', 'pan-card-print', 'voter-id-print', 'ayushman-card-print', 'pdf-compress', 'pdf-to-jpg', 'pdf-merge', 'jpg-to-pdf', 'doc-scanner', 'form-helper'] },
+  { id: 'pdf', emoji: '📄', name: { hi: 'PDF और डॉक्यूमेंट', en: 'PDF and documents', hinglish: 'PDF aur documents', bn: 'PDF আর ডকুমেন্ট' }, slugs: ['card-print', 'aadhaar-print', 'pan-card-print', 'voter-id-print', 'ayushman-card-print', 'pdf-compress', 'pdf-to-jpg', 'pdf-merge', 'pdf-page-number', 'watermark', 'jpg-to-pdf', 'doc-scanner', 'form-helper'] },
   { id: 'photo', emoji: '🖼️', name: { hi: 'फ़ोटो टूल्स', en: 'Photo tools', hinglish: 'Photo tools', bn: 'ছবির টুলস' }, slugs: ['passport-photo', 'photo-frame', 'photo-collage', 'image-compress', 'image-convert', 'image-resize', 'image-crop', 'bg-remover', 'signature-maker', 'sticker-maker', 'hair-tryon'] },
   { id: 'hindi', emoji: '⌨️', name: { hi: 'हिंदी, बांग्ला और टाइपिंग', en: 'Hindi, Bangla and typing', hinglish: 'Hindi, Bangla aur typing', bn: 'হিন্দি, বাংলা আর টাইপিং' }, slugs: ['image-to-text', 'hindi-typing', 'voice-typing', 'text-to-speech', 'word-counter', 'krutidev', 'bijoy', 'typing-test'] },
-  { id: 'more', emoji: '🧩', name: { hi: 'और काम के टूल्स', en: 'More handy tools', hinglish: 'Aur kaam ke tools', bn: 'আরও কাজের টুলস' }, slugs: ['gst-invoice', 'unit-converter', 'password-generator', 'case-converter', 'timer', 'random-picker', 'resume-maker', 'rent-receipt', 'salary-slip', 'marriage-biodata', 'qr-maker', 'qr-scanner', 'land-converter'] },
+  { id: 'more', emoji: '🧩', name: { hi: 'और काम के टूल्स', en: 'More handy tools', hinglish: 'Aur kaam ke tools', bn: 'আরও কাজের টুলস' }, slugs: ['gst-invoice', 'unit-converter', 'password-generator', 'case-converter', 'timer', 'random-picker', 'resume-maker', 'rent-receipt', 'salary-slip', 'marriage-biodata', 'qr-maker', 'qr-scanner', 'barcode-maker', 'land-converter'] },
 ];
 const toolsIn = (cat) => { const known = TOOL_CATS.flatMap((c) => c.slugs); return tools.filter((t) => cat.slugs.includes(t.slug) || (cat.id === 'more' && !known.includes(t.slug))); };
 const MAKERS = [
@@ -2421,6 +2421,8 @@ const dateFixFor = (path) => {
 };
 // one-off content fixes on pages whose date otherwise comes from elsewhere (releases, festival date fixes)
 const CONTENT_FIX = { '/tools/resume-maker/': '2026-12-01', '/tools/voice-typing/': '2026-12-01', '/tools/rent-receipt/': '2026-12-01', '/tools/salary-slip/': '2026-12-01', '/tools/': '2026-12-31', '/calculator/': '2026-12-31', '/tools/text-to-speech/': '2026-12-31', '/tools/qr-scanner/': '2026-12-31', '/festivals/chhath-puja/': '2026-12-01', '/festivals/': '2026-12-01', '/games/': '2026-12-01', '/khel/chaupar/': '2026-12-01', '/khel/kanche/': '2026-12-01' }; // Chhath: stale 2026 dates removed; games: hub text for all 37 games, stale "coming soon" removed
+// 1 Jan 2027: tools batch 2 (page numbers, watermark, barcode) + Sukanya, NPS, due-date calculators; hub lists changed
+Object.assign(CONTENT_FIX, { '/tools/': '2027-01-01', '/calculator/': '2027-01-01', '/tools/pdf-page-number/': '2027-01-01', '/tools/watermark/': '2027-01-01', '/tools/barcode-maker/': '2027-01-01' });
 // whole sections changed on one day (audit 3 Dec: RTO FAQs, regional-wishes English section + FAQ, full-form letter FAQs)
 // 30 Dec 2026: real change dates for the 29–30 Dec work (sitemap lastmod + Article dateModified)
 Object.assign(CONTENT_FIX, {

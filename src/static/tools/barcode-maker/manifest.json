@@ -1,0 +1,16 @@
+{
+  "name": "Barcode Maker — NextGrade Tools",
+  "short_name": "Barcode Maker",
+  "description": "Make CODE128, EAN-13, UPC and ITF-14 barcodes, download PNG/SVG and print label sheets on A4. Nothing is uploaded.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f3f5",
+  "theme_color": "#343a40",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

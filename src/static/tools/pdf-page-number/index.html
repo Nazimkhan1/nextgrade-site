@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PDF में पेज नंबर डालें — Add Page Numbers to PDF Free | NextGrade</title>
+<meta name="description" content="PDF में पेज नंबर मुफ़्त डालें: नीचे या ऊपर, “Page 1 of 10” जैसा फ़ॉर्मेट, कवर पेज छोड़ें। टेक्स्ट वैसा ही रहता है, फ़ाइल कहीं अपलोड नहीं होती।">
+<meta name="theme-color" content="#0b7285">
+<link rel="canonical" href="https://nextgrade.in/tools/pdf-page-number/">
+<meta property="og:title" content="PDF में पेज नंबर डालें — Add Page Numbers to PDF | NextGrade">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Add Page Numbers to PDF","url":"https://nextgrade.in/tools/pdf-page-number/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script type="application/ld+json" id="faqLd"></script>
+<style>
+:root { --bg: #e3fafc; --card: #fff; --ink: #0b3036; --muted: #4a6a70; --brand: #0b7285; --line: #c3ecf1; --soft: #f1fcfd; --ok: #2b8a3e; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px 24px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input { font: inherit; }
+.langsel { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin: 14px 0; box-shadow: 0 6px 20px rgba(11, 114, 133, .08); }
+.drop { border: 2px dashed var(--line); border-radius: 16px; padding: 22px 14px; text-align: center; background: var(--soft); }
+.drop.over { border-color: var(--brand); background: #d8f5f9; }
+.pick { display: inline-block; padding: 14px 22px; font-size: 18px; font-weight: 800; border-radius: 14px; background: var(--brand); color: #fff; cursor: pointer; border: 0; }
+.dropHint { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+.fileInfo { font-weight: 600; margin: 10px 0 0; overflow-wrap: anywhere; }
+.lbl { font-weight: 700; font-size: 14px; margin: 12px 0 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; cursor: pointer; color: var(--ink); }
+.chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.grid label { font-size: 14px; font-weight: 600; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.grid input[type=number] { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; width: 100%; color: var(--ink); }
+.grid input[type=range] { width: 100%; accent-color: var(--brand); }
+.pv { margin-top: 14px; text-align: center; }
+.pv canvas { max-width: 100%; max-height: 70vh; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.08); background: #fff; }
+.pvNav { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 8px; color: var(--muted); font-size: 14px; }
+.btn { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 12px; padding: 8px 14px; cursor: pointer; font-weight: 600; }
+.go { display: block; width: 100%; margin-top: 14px; padding: 15px; font-size: 19px; font-weight: 800; border: 0; border-radius: 16px; background: var(--brand); color: #fff; cursor: pointer; }
+.go:disabled { background: #adb5bd; cursor: not-allowed; }
+.note { border-radius: 12px; padding: 10px 12px; margin: 10px 0; font-size: 15px; }
+.note.err { background: #fff5f5; border: 1px solid #ffc9c9; color: #a61e1e; }
+.note.ok { background: #ebfbee; border: 1px solid #b2f2bb; color: #1b5e20; }
+.note.tip { background: #fff9db; border: 1px solid #ffe066; }
+.hidden { display: none !important; }
+.info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 8px 0 6px; }
+details.faq { border-top: 1px solid var(--line); padding: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin: 18px 0; }
+footer a { color: var(--muted); }
+#selftest { white-space: pre-wrap; background: #111; color: #9f9; padding: 10px; font-size: 12px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" id="home" href="https://nextgrade.in/tools/">🔢 NextGrade Tools<small data-t="brandSub"></small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+  <div class="privacy">🔒 <span data-t="privacy"></span></div>
+
+  <div class="card">
+    <div class="drop" id="drop">
+      <label class="pick"><span data-t="pick"></span><input type="file" id="file" accept="application/pdf,.pdf" hidden></label>
+      <p class="dropHint" data-t="dropHint"></p>
+      <p class="fileInfo hidden" id="fileInfo"></p>
+    </div>
+    <div class="note err hidden" id="err"></div>
+
+    <div id="opts">
+      <p class="lbl" data-t="posH"></p>
+      <div class="chips" id="posChips"></div>
+      <p class="lbl" data-t="fmtH"></p>
+      <div class="chips" id="fmtChips"></div>
+      <div class="grid">
+        <label><span data-t="startL"></span><input type="number" id="start" min="0" max="99999" value="1" inputmode="numeric"></label>
+        <label><span data-t="skipL"></span><input type="number" id="skip" min="0" max="9999" value="0" inputmode="numeric"></label>
+        <label><span><span data-t="sizeL"></span> <b id="sizeV">11</b></span><input type="range" id="size" min="7" max="24" step="1" value="11"></label>
+        <label><span><span data-t="marginL"></span> <b id="marginV">10 mm</b></span><input type="range" id="margin" min="4" max="30" step="1" value="10"></label>
+      </div>
+    </div>
+
+    <div class="pv hidden" id="pv">
+      <canvas id="cv" width="10" height="10"></canvas>
+      <div class="pvNav"><button class="btn" id="prev" type="button" aria-label="Previous">◀</button><span id="pvLabel"></span><button class="btn" id="next" type="button" aria-label="Next">▶</button></div>
+    </div>
+
+    <button class="go" id="goBtn" type="button" disabled></button>
+    <div class="note ok hidden" id="done"></div>
+    <div class="note tip" id="tip"></div>
+  </div>
+
+  <section class="info" id="article"></section>
+  <section class="info"><h2 data-t="faqH"></h2><div id="faqList"></div></section>
+  <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/tools/pdf-merge/">PDF merge &amp; split</a> · <a href="https://nextgrade.in/tools/pdf-compress/">PDF compress</a> · <a href="https://nextgrade.in/tools/jpg-to-pdf/">JPG to PDF</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a></footer>
+</div>
+
+<script>
+'use strict';
+// ---------- pure helpers (checked by ?selftest)
+const POS = ['bc', 'br', 'bl', 'tc', 'tr'];
+const FMT = ['n', 'page', 'slash', 'of', 'dash'];
+// The number text. pdf-lib's built-in fonts only draw Latin letters, so the label stays in English digits.
+const label = (fmt, n, total) => ({ n: `${n}`, page: `Page ${n}`, slash: `${n} / ${total}`, of: `Page ${n} of ${total}`, dash: `- ${n} -` }[fmt] || `${n}`);
+// Page i (0-based) gets a number only after the skipped pages; numbering then starts at `start`.
+const numberFor = (i, skip, start) => (i < skip ? null : start + i - skip);
+const totalFor = (pages, skip, start) => start + Math.max(0, pages - skip) - 1;
+const MM = 72 / 25.4;
+// Where the text sits on the page as the reader sees it (x from left, y from bottom, baseline-left of the text).
+const placeVisual = (pos, vw, vh, tw, size, margin) => {
+  const x = pos[1] === 'c' ? (vw - tw) / 2 : pos[1] === 'r' ? vw - margin - tw : margin;
+  const y = pos[0] === 'b' ? margin : vh - margin - size * 0.75;
+  return { x, y };
+};
+// A page with /Rotate is drawn turned clockwise. Turn the visual point back into the page's own coordinates,
+// and turn the text by the same angle so it reads upright. w, h = the page's own (unrotated) box size.
+const toUser = (vx, vy, rot, w, h) => {
+  const r = ((Math.round(rot / 90) * 90) % 360 + 360) % 360;
+  if (r === 90) return { x: w - vy, y: vx, deg: 90 };
+  if (r === 180) return { x: w - vx, y: h - vy, deg: 180 };
+  if (r === 270) return { x: vy, y: h - vx, deg: 270 };
+  return { x: vx, y: vy, deg: 0 };
+};
+const clampInt = (v, lo, hi, def) => { const n = Math.floor(Number(v)); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : def; };
+const sizeTxt = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+const outName = (name) => `${(name || 'document').replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]+/g, '_') || 'document'}-numbered.pdf`;
+
+const T = {
+  hinglish: {
+    brandSub: 'Free tools · kuch upload nahi hota', title: '🔢 PDF mein Page Number daalein',
+    sub: 'PDF chuniye, jagah aur style chuniye — har page par number lag jaayega. Cover page chhod sakte hain, “Page 1 of 10” jaisa format bhi.',
+    privacy: 'PDF aapke phone ya computer ke andar hi badli jaati hai. File humare server par nahi jaati.',
+    pick: '📄 PDF chuniye', dropHint: 'Ya PDF ko yahan kheench kar chhodiye', posH: 'Number kahan lage', fmtH: 'Number kaisa dikhe',
+    pos: { bc: 'Neeche beech mein', br: 'Neeche daayein', bl: 'Neeche baayein', tc: 'Upar beech mein', tr: 'Upar daayein' },
+    startL: 'Shuru ka number', skipL: 'Shuru ke kitne page chhodein (cover)', sizeL: 'Akshar ka size', marginL: 'Kinare se doori',
+    go: '⬇️ Number laga kar PDF download karein', working: 'Number lag rahe hain…', pickFirst: 'Pehle PDF chuniye',
+    pages: (n) => `${n} page`, pvOf: (p, n) => `Page ${p} / ${n}`, noNum: '(is page par number nahi)',
+    done: (n, f) => `Ho gaya! ${n} page par number lage. File: ${f}`,
+    notPdf: 'Yeh PDF file nahi hai. .pdf wali file chuniye.', locked: 'Yeh PDF password ya lock wali hai, isliye isme badlaav nahi ho sakta. Pehle lock hatayi hui copy banaiye (jis app se PDF bani, wahan “password hatao” ya “Print → Save as PDF”), phir yahan chuniye.',
+    bad: 'Yeh PDF khul nahi rahi — file adhoori ya kharab lagti hai. Dobara download karke dekhiye.', libFail: 'Tool load nahi hua. Internet check karke page reload kijiye.', allSkipped: 'Aapne saare page chhod diye hain — “kitne page chhodein” kam kijiye.',
+    tip: 'Tip: project ya thesis mein cover aur index par number nahi hota — “shuru ke page chhodein” mein 1 ya 2 daaliye aur shuru ka number 1 rakhiye.',
+    faqH: 'Aksar pooche jaane wale sawal', footer: 'PDF mein page number daalne ka free tool',
+    article: `<h2>PDF mein page number kyun chahiye?</h2><p>Jab PDF print hoti hai ya kisi ko bheji jaati hai, to page number se padhne wale ko pata rehta hai ki kaunsa page kahan hai. College ki project file, thesis, dissertation, assignment, court ke kaagaz, tender ke documents, office ki report, ya school ka question paper — in sab mein page number maange jaate hain. Kai baar Word file kho jaati hai aur sirf PDF bachti hai; tab number dobara daalne ke liye yeh tool kaam aata hai. Yahan aap bina kisi app ke, seedha browser mein, PDF ke har page par saaf number laga sakte hain.</p>
+<h2>Kaise use karein</h2><ul><li>“PDF chuniye” dabaiye aur apni file chuniye. Tool batata hai ki usme kitne page hain.</li><li>Number ki jagah chuniye: neeche beech mein sabse aam hai; kitaab jaisi file ke liye neeche daayein ya upar daayein bhi chalta hai.</li><li>Format chuniye: sirf “1”, “Page 1”, “1 / 10”, “Page 1 of 10” ya “- 1 -”.</li><li>Agar cover page ya index par number nahi chahiye, to “shuru ke kitne page chhodein” mein woh sankhya daaliye.</li><li>Shuru ka number badal sakte hain — jaise doosri file ka pehla page 21 se shuru karna ho.</li><li>Neeche preview mein dekh lijiye ki number sahi jagah hai, phir download dabaiye. Nayi file ka naam “-numbered.pdf” par khatam hota hai.</li></ul>
+<h2>Text aur quality waisi hi rehti hai</h2><p>Yeh tool page ko photo mein nahi badalta. Aapki PDF ka text, link aur quality bilkul waisi hi rehti hai — bas har page par ek chhota number joda jaata hai. Isliye file ka size bhi lagbhag utna hi rehta hai aur text pehle jaisa select ya copy ho sakta hai. Ulte (rotated) page par bhi number seedha hi padhta hai, kyunki tool page ka ghumaav dekh kar number lagata hai.</p>
+<h2>Project aur thesis ke liye sahi tarika</h2><p>Zyadatar university mein niyam hota hai ki cover page, certificate aur index par number nahi hota, aur asli adhyay (chapter 1) se page 1 shuru hota hai. Aisi file ke liye “shuru ke page chhodein” mein utne page daaliye jitne cover aur index ke hain, aur shuru ka number 1 rakhiye. Agar aapke college mein shuruaati pages par roman number (i, ii, iii) chahiye, to un pages ki alag PDF banaiye — hamara PDF split tool isme madad karega — aur baad mein dono ko jod dijiye.</p>
+<h2>Court aur office ke kaagaz</h2><p>Court mein file hone wale kaagazon par aksar “Page 1 of 25” jaisa number maanga jaata hai, taaki koi page chhoot na jaaye ya badla na jaaye. Office ki report aur tender documents mein bhi yahi format achha rehta hai. Numbering ke baad PDF ko ek baar shuru se aakhir tak dekh lijiye ki har page par number aa gaya hai.</p>
+<h2>Kuch kaam ki tips</h2><ul><li>Agar page ke neeche pehle se footer ya text hai, to number upar lagaiye ya kinare se doori badhaiye taaki woh text ke upar na chadhe.</li><li>Print ke liye size 10–12 achha rehta hai; mobile par padhne wali PDF ke liye 12–14.</li><li>Kai PDF jodni hain? Pehle PDF merge tool se ek file banaiye, phir yahan number lagaiye — tab number lagataar chalenge.</li><li>File bahut badi ho to pehle PDF compress kar lijiye, phir number lagaiye.</li></ul>`,
+    faq: [
+      ['Kya PDF mein page number daalna free hai?', 'Haan, poori tarah free. Na sign-up, na watermark, na page ki limit. Tool NextGrade team ne banaya hai.'],
+      ['Kya meri PDF kahin upload hoti hai?', 'Nahi. PDF aapke device ke andar hi khulti aur badalti hai. Internet sirf page aur tool kholne ke liye chahiye; file kahin nahi jaati.'],
+      ['Hindi ya Bangla ankon (१, २, ३) mein number lag sakte hain?', 'Abhi nahi. Number English ankon (1, 2, 3) mein lagte hain, kyunki PDF ke andar likhne wale fonts sirf English akshar aur ank bana paate hain. Court, office aur university mein yahi format chalta hai.'],
+      ['Password wali PDF mein number kyun nahi lagta?', 'Lock wali PDF ke andar ka data band hota hai, isliye usme kuch joda nahi ja sakta. Jis app ne PDF banayi, usme password hatakar nayi copy banaiye, phir yahan number lagaiye.'],
+      ['Cover page par number nahi chahiye, kya karein?', '“Shuru ke kitne page chhodein” mein 1 daaliye. Tab cover par koi number nahi lagega aur agle page se 1, 2, 3 shuru honge. Shuru ka number chahein to badal bhi sakte hain.'],
+      ['Kya text select aur copy ho payega?', 'Haan. Tool page ko photo nahi banata, sirf number jodta hai. Text, link aur quality pehle jaisi rehti hai.'],
+    ],
+  },
+  hi: {
+    brandSub: 'फ़्री टूल्स · कुछ अपलोड नहीं होता', title: '🔢 PDF में पेज नंबर डालें',
+    sub: 'PDF चुनिए, जगह और स्टाइल चुनिए — हर पेज पर नंबर लग जाएगा। कवर पेज छोड़ सकते हैं, “Page 1 of 10” जैसा फ़ॉर्मेट भी।',
+    privacy: 'PDF आपके फ़ोन या कंप्यूटर के अंदर ही बदली जाती है। फ़ाइल हमारे सर्वर पर नहीं जाती।',
+    pick: '📄 PDF चुनिए', dropHint: 'या PDF को यहाँ खींचकर छोड़िए', posH: 'नंबर कहाँ लगे', fmtH: 'नंबर कैसा दिखे',
+    pos: { bc: 'नीचे बीच में', br: 'नीचे दाएँ', bl: 'नीचे बाएँ', tc: 'ऊपर बीच में', tr: 'ऊपर दाएँ' },
+    startL: 'शुरू का नंबर', skipL: 'शुरू के कितने पेज छोड़ें (कवर)', sizeL: 'अक्षर का साइज़', marginL: 'किनारे से दूरी',
+    go: '⬇️ नंबर लगाकर PDF डाउनलोड करें', working: 'नंबर लग रहे हैं…', pickFirst: 'पहले PDF चुनिए',
+    pages: (n) => `${n} पेज`, pvOf: (p, n) => `पेज ${p} / ${n}`, noNum: '(इस पेज पर नंबर नहीं)',
+    done: (n, f) => `हो गया! ${n} पेज पर नंबर लगे। फ़ाइल: ${f}`,
+    notPdf: 'यह PDF फ़ाइल नहीं है। .pdf वाली फ़ाइल चुनिए।', locked: 'यह PDF पासवर्ड या लॉक वाली है, इसलिए इसमें बदलाव नहीं हो सकता। पहले लॉक हटाई हुई कॉपी बनाइए (जिस ऐप से PDF बनी, वहाँ “पासवर्ड हटाएँ” या “Print → Save as PDF”), फिर यहाँ चुनिए।',
+    bad: 'यह PDF खुल नहीं रही — फ़ाइल अधूरी या ख़राब लगती है। दोबारा डाउनलोड करके देखिए।', libFail: 'टूल लोड नहीं हुआ। इंटरनेट देखकर पेज दोबारा खोलिए।', allSkipped: 'आपने सारे पेज छोड़ दिए हैं — “कितने पेज छोड़ें” कम कीजिए।',
+    tip: 'टिप: प्रोजेक्ट या थीसिस में कवर और इंडेक्स पर नंबर नहीं होता — “शुरू के पेज छोड़ें” में 1 या 2 डालिए और शुरू का नंबर 1 रखिए।',
+    faqH: 'अक्सर पूछे जाने वाले सवाल', footer: 'PDF में पेज नंबर डालने का फ़्री टूल',
+    article: `<h2>PDF में पेज नंबर क्यों चाहिए?</h2><p>जब PDF प्रिंट होती है या किसी को भेजी जाती है, तो पेज नंबर से पढ़ने वाले को पता रहता है कि कौन-सा पेज कहाँ है। कॉलेज की प्रोजेक्ट फ़ाइल, थीसिस, डिज़र्टेशन, असाइनमेंट, कोर्ट के काग़ज़, टेंडर के दस्तावेज़, ऑफ़िस की रिपोर्ट या स्कूल का प्रश्न-पत्र — इन सब में पेज नंबर माँगे जाते हैं। कई बार Word फ़ाइल खो जाती है और सिर्फ़ PDF बचती है; तब नंबर दोबारा डालने के लिए यह टूल काम आता है। यहाँ आप बिना किसी ऐप के, सीधे ब्राउज़र में, PDF के हर पेज पर साफ़ नंबर लगा सकते हैं।</p>
+<h2>कैसे इस्तेमाल करें</h2><ul><li>“PDF चुनिए” दबाइए और अपनी फ़ाइल चुनिए। टूल बताता है कि उसमें कितने पेज हैं।</li><li>नंबर की जगह चुनिए: नीचे बीच में सबसे आम है; किताब जैसी फ़ाइल के लिए नीचे दाएँ या ऊपर दाएँ भी चलता है।</li><li>फ़ॉर्मेट चुनिए: सिर्फ़ “1”, “Page 1”, “1 / 10”, “Page 1 of 10” या “- 1 -”।</li><li>अगर कवर पेज या इंडेक्स पर नंबर नहीं चाहिए, तो “शुरू के कितने पेज छोड़ें” में वह संख्या डालिए।</li><li>शुरू का नंबर बदल सकते हैं — जैसे दूसरी फ़ाइल का पहला पेज 21 से शुरू करना हो।</li><li>नीचे प्रीव्यू में देख लीजिए कि नंबर सही जगह है, फिर डाउनलोड दबाइए। नई फ़ाइल का नाम “-numbered.pdf” पर ख़त्म होता है।</li></ul>
+<h2>टेक्स्ट और क्वालिटी वैसी ही रहती है</h2><p>यह टूल पेज को फ़ोटो में नहीं बदलता। आपकी PDF का टेक्स्ट, लिंक और क्वालिटी बिल्कुल वैसी ही रहती है — बस हर पेज पर एक छोटा नंबर जोड़ा जाता है। इसलिए फ़ाइल का साइज़ भी लगभग उतना ही रहता है और टेक्स्ट पहले जैसा चुना या कॉपी किया जा सकता है। घुमाए हुए (rotated) पेज पर भी नंबर सीधा ही पढ़ता है, क्योंकि टूल पेज का घुमाव देखकर नंबर लगाता है।</p>
+<h2>प्रोजेक्ट और थीसिस के लिए सही तरीक़ा</h2><p>ज़्यादातर विश्वविद्यालयों में नियम होता है कि कवर पेज, सर्टिफ़िकेट और इंडेक्स पर नंबर नहीं होता, और असली अध्याय (Chapter 1) से पेज 1 शुरू होता है। ऐसी फ़ाइल के लिए “शुरू के पेज छोड़ें” में उतने पेज डालिए जितने कवर और इंडेक्स के हैं, और शुरू का नंबर 1 रखिए। अगर आपके कॉलेज में शुरुआती पेजों पर रोमन नंबर (i, ii, iii) चाहिए, तो उन पेजों की अलग PDF बनाइए — हमारा PDF split टूल इसमें मदद करेगा — और बाद में दोनों को जोड़ दीजिए।</p>
+<h2>कोर्ट और ऑफ़िस के काग़ज़</h2><p>कोर्ट में जमा होने वाले काग़ज़ों पर अक्सर “Page 1 of 25” जैसा नंबर माँगा जाता है, ताकि कोई पेज छूट न जाए या बदला न जाए। ऑफ़िस की रिपोर्ट और टेंडर दस्तावेज़ों में भी यही फ़ॉर्मेट अच्छा रहता है। नंबर लगाने के बाद PDF को एक बार शुरू से आख़िर तक देख लीजिए कि हर पेज पर नंबर आ गया है।</p>
+<h2>कुछ काम की टिप्स</h2><ul><li>अगर पेज के नीचे पहले से फ़ुटर या टेक्स्ट है, तो नंबर ऊपर लगाइए या किनारे से दूरी बढ़ाइए, ताकि वह टेक्स्ट के ऊपर न चढ़े।</li><li>प्रिंट के लिए साइज़ 10–12 अच्छा रहता है; मोबाइल पर पढ़ी जाने वाली PDF के लिए 12–14।</li><li>कई PDF जोड़नी हैं? पहले PDF merge टूल से एक फ़ाइल बनाइए, फिर यहाँ नंबर लगाइए — तब नंबर लगातार चलेंगे।</li><li>फ़ाइल बहुत बड़ी हो तो पहले PDF compress कर लीजिए, फिर नंबर लगाइए।</li></ul>`,
+    faq: [
+      ['क्या PDF में पेज नंबर डालना मुफ़्त है?', 'हाँ, पूरी तरह मुफ़्त। न साइन-अप, न वॉटरमार्क, न पेजों की सीमा। यह टूल NextGrade टीम ने बनाया है।'],
+      ['क्या मेरी PDF कहीं अपलोड होती है?', 'नहीं। PDF आपके डिवाइस के अंदर ही खुलती और बदलती है। इंटरनेट सिर्फ़ पेज और टूल खोलने के लिए चाहिए; फ़ाइल कहीं नहीं जाती।'],
+      ['क्या हिंदी या बांग्ला अंकों (१, २, ३) में नंबर लग सकते हैं?', 'अभी नहीं। नंबर English अंकों (1, 2, 3) में लगते हैं, क्योंकि PDF के अंदर लिखने वाले फ़ॉन्ट सिर्फ़ English अक्षर और अंक बना पाते हैं। कोर्ट, ऑफ़िस और विश्वविद्यालय में यही फ़ॉर्मेट चलता है।'],
+      ['पासवर्ड वाली PDF में नंबर क्यों नहीं लगता?', 'लॉक वाली PDF के अंदर का डेटा बंद होता है, इसलिए उसमें कुछ जोड़ा नहीं जा सकता। जिस ऐप ने PDF बनाई, उसमें पासवर्ड हटाकर नई कॉपी बनाइए, फिर यहाँ नंबर लगाइए।'],
+      ['कवर पेज पर नंबर नहीं चाहिए, क्या करें?', '“शुरू के कितने पेज छोड़ें” में 1 डालिए। तब कवर पर कोई नंबर नहीं लगेगा और अगले पेज से 1, 2, 3 शुरू होंगे। शुरू का नंबर चाहें तो बदल भी सकते हैं।'],
+      ['क्या टेक्स्ट चुना और कॉपी किया जा सकेगा?', 'हाँ। टूल पेज को फ़ोटो नहीं बनाता, सिर्फ़ नंबर जोड़ता है। टेक्स्ट, लिंक और क्वालिटी पहले जैसी रहती है।'],
+    ],
+  },
+  en: {
+    brandSub: 'Free tools · nothing is uploaded', title: '🔢 Add Page Numbers to a PDF',
+    sub: 'Pick a PDF, choose where and how — every page gets a number. Skip the cover page, or use a format like “Page 1 of 10”.',
+    privacy: 'The PDF is changed inside your own phone or computer. The file never goes to our server.',
+    pick: '📄 Choose PDF', dropHint: 'Or drag and drop a PDF here', posH: 'Where the number goes', fmtH: 'How the number looks',
+    pos: { bc: 'Bottom centre', br: 'Bottom right', bl: 'Bottom left', tc: 'Top centre', tr: 'Top right' },
+    startL: 'Start at number', skipL: 'Skip first pages (cover)', sizeL: 'Text size', marginL: 'Distance from edge',
+    go: '⬇️ Add numbers and download PDF', working: 'Adding numbers…', pickFirst: 'Choose a PDF first',
+    pages: (n) => `${n} pages`, pvOf: (p, n) => `Page ${p} / ${n}`, noNum: '(no number on this page)',
+    done: (n, f) => `Done! ${n} pages numbered. File: ${f}`,
+    notPdf: 'This is not a PDF file. Please choose a .pdf file.', locked: 'This PDF is locked with a password, so it cannot be changed. Make an unlocked copy first (in the app that made it, remove the password or use “Print → Save as PDF”), then choose it here.',
+    bad: 'This PDF will not open — the file looks incomplete or damaged. Try downloading it again.', libFail: 'The tool did not load. Check your internet and reload the page.', allSkipped: 'You are skipping every page — lower “skip first pages”.',
+    tip: 'Tip: in a project or thesis the cover and index have no number — put 1 or 2 in “skip first pages” and keep the start number at 1.',
+    faqH: 'Frequently asked questions', footer: 'a free tool to number PDF pages',
+    article: `<h2>Why add page numbers to a PDF?</h2><p>When a PDF is printed or shared, page numbers tell the reader where each page belongs. College project files, theses, dissertations, assignments, court papers, tender documents, office reports and school question papers all ask for them. Often the Word file is lost and only the PDF is left; that is when this tool helps you put the numbers back. Here you can add clean page numbers to every page of a PDF right in your browser, with no app to install.</p>
+<h2>How to use it</h2><ul><li>Press “Choose PDF” and pick your file. The tool shows how many pages it has.</li><li>Choose the position: bottom centre is the most common; bottom right or top right suit book-style files.</li><li>Choose a format: just “1”, “Page 1”, “1 / 10”, “Page 1 of 10” or “- 1 -”.</li><li>If the cover page or index should have no number, enter that many pages in “skip first pages”.</li><li>You can change the start number — for example, if the first page of a second file should be 21.</li><li>Check the preview to see the number in the right place, then press download. The new file name ends in “-numbered.pdf”.</li></ul>
+<h2>Text and quality stay the same</h2><p>This tool does not turn pages into pictures. The text, links and quality of your PDF stay exactly as they were — only a small number is added to each page. So the file size stays about the same, and the text can still be selected and copied. Rotated pages get an upright number too, because the tool reads each page’s rotation before placing the number.</p>
+<h2>The right way for a project or thesis</h2><p>Most universities ask that the cover page, certificate and index carry no number, and that page 1 begins with the first real chapter. For such a file, enter the number of cover and index pages in “skip first pages” and keep the start number at 1. If your college wants Roman numerals (i, ii, iii) on the opening pages, make those pages a separate PDF — our PDF split tool helps — and join the two files afterwards.</p>
+<h2>Court and office papers</h2><p>Papers filed in court are often asked to carry numbers like “Page 1 of 25”, so that no page goes missing or gets swapped. The same format works well for office reports and tender documents. After numbering, look through the PDF once from start to end to make sure every page has its number.</p>
+<h2>Useful tips</h2><ul><li>If the page already has a footer or text at the bottom, put the number at the top or increase the distance from the edge so it does not sit on the text.</li><li>For printing, a size of 10–12 works well; for PDFs read on a phone, 12–14.</li><li>Joining several PDFs? Make one file with the PDF merge tool first, then number it here — the numbers will then run straight through.</li><li>If the file is very large, compress it first, then add the numbers.</li><li>Keep the original file too, in case you want to try another position or format later.</li></ul>`,
+    faq: [
+      ['Is adding page numbers to a PDF free?', 'Yes, completely free. No sign-up, no watermark and no page limit. The tool is made by the NextGrade team.'],
+      ['Is my PDF uploaded anywhere?', 'No. The PDF is opened and changed inside your device. The internet is only needed to open the page and the tool; the file goes nowhere.'],
+      ['Can the numbers be in Hindi or Bangla digits (१, २, ३)?', 'Not yet. Numbers are added in English digits (1, 2, 3), because the fonts built into PDF writing can only draw English letters and digits. This is the format courts, offices and universities use.'],
+      ['Why can’t I number a password-protected PDF?', 'The inside of a locked PDF is sealed, so nothing can be added to it. Remove the password in the app that made the PDF, save a new copy, then number it here.'],
+      ['I don’t want a number on the cover page. What should I do?', 'Enter 1 in “skip first pages”. The cover then gets no number and the next page starts at 1. You can change the start number too.'],
+      ['Will the text still be selectable?', 'Yes. The tool does not turn pages into pictures; it only adds the number. Text, links and quality stay as they were.'],
+    ],
+  },
+  bn: {
+    brandSub: 'ফ্রি টুলস · কিছুই আপলোড হয় না', title: '🔢 PDF-এ পেজ নম্বর দিন',
+    sub: 'PDF বাছুন, জায়গা আর ধরন বাছুন — প্রতিটি পাতায় নম্বর বসে যাবে। কভার পেজ বাদ দিতে পারেন, “Page 1 of 10” ধরনও আছে।',
+    privacy: 'PDF আপনার ফোন বা কম্পিউটারের ভেতরেই বদলানো হয়। ফাইল আমাদের সার্ভারে যায় না।',
+    pick: '📄 PDF বাছুন', dropHint: 'অথবা PDF এখানে টেনে এনে ছাড়ুন', posH: 'নম্বর কোথায় বসবে', fmtH: 'নম্বর দেখতে কেমন হবে',
+    pos: { bc: 'নিচে মাঝখানে', br: 'নিচে ডানে', bl: 'নিচে বাঁয়ে', tc: 'ওপরে মাঝখানে', tr: 'ওপরে ডানে' },
+    startL: 'শুরুর নম্বর', skipL: 'প্রথম কটা পাতা বাদ (কভার)', sizeL: 'অক্ষরের মাপ', marginL: 'কিনারা থেকে দূরত্ব',
+    go: '⬇️ নম্বর বসিয়ে PDF ডাউনলোড করুন', working: 'নম্বর বসছে…', pickFirst: 'আগে PDF বাছুন',
+    pages: (n) => `${n} পাতা`, pvOf: (p, n) => `পাতা ${p} / ${n}`, noNum: '(এই পাতায় নম্বর নেই)',
+    done: (n, f) => `হয়ে গেছে! ${n} পাতায় নম্বর বসেছে। ফাইল: ${f}`,
+    notPdf: 'এটা PDF ফাইল নয়। .pdf ফাইল বাছুন।', locked: 'এই PDF পাসওয়ার্ড দিয়ে লক করা, তাই বদলানো যায় না। আগে লক ছাড়া একটা কপি বানান (যে অ্যাপে PDF বানানো, সেখানে পাসওয়ার্ড সরান বা “Print → Save as PDF”), তারপর এখানে বাছুন।',
+    bad: 'এই PDF খুলছে না — ফাইলটা অসম্পূর্ণ বা খারাপ মনে হচ্ছে। আবার ডাউনলোড করে দেখুন।', libFail: 'টুল লোড হয়নি। ইন্টারনেট দেখে পেজ আবার খুলুন।', allSkipped: 'আপনি সব পাতাই বাদ দিয়েছেন — “কটা পাতা বাদ” কমান।',
+    tip: 'টিপ: প্রজেক্ট বা থিসিসে কভার আর সূচিপত্রে নম্বর থাকে না — “প্রথম কটা পাতা বাদ”-এ 1 বা 2 দিন, শুরুর নম্বর 1 রাখুন।',
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন', footer: 'PDF-এ পেজ নম্বর দেওয়ার ফ্রি টুল',
+    article: `<h2>PDF-এ পেজ নম্বর কেন লাগে?</h2><p>PDF প্রিন্ট করলে বা কাউকে পাঠালে পেজ নম্বর দেখে পাঠক বোঝেন কোন পাতা কোথায়। কলেজের প্রজেক্ট ফাইল, থিসিস, অ্যাসাইনমেন্ট, আদালতের কাগজ, টেন্ডারের নথি, অফিসের রিপোর্ট বা স্কুলের প্রশ্নপত্র — সবেতেই পেজ নম্বর চাওয়া হয়। অনেক সময় Word ফাইল হারিয়ে যায়, শুধু PDF থাকে; তখন নম্বর আবার বসাতে এই টুল কাজে লাগে। কোনো অ্যাপ ছাড়াই, সরাসরি ব্রাউজারে, PDF-এর প্রতিটি পাতায় পরিষ্কার নম্বর দিতে পারেন।</p>
+<h2>কীভাবে ব্যবহার করবেন</h2><ul><li>“PDF বাছুন” টিপে ফাইল বাছুন। টুল জানিয়ে দেবে কটা পাতা আছে।</li><li>নম্বরের জায়গা বাছুন: নিচে মাঝখানে সবচেয়ে চলতি; বইয়ের মতো ফাইলে নিচে ডানে বা ওপরে ডানেও চলে।</li><li>ধরন বাছুন: শুধু “1”, “Page 1”, “1 / 10”, “Page 1 of 10” বা “- 1 -”।</li><li>কভার বা সূচিপত্রে নম্বর না চাইলে “প্রথম কটা পাতা বাদ”-এ সেই সংখ্যা দিন।</li><li>শুরুর নম্বর বদলাতে পারেন — যেমন দ্বিতীয় ফাইলের প্রথম পাতা 21 থেকে।</li><li>প্রিভিউতে দেখে নিন নম্বর ঠিক জায়গায় আছে, তারপর ডাউনলোড টিপুন।</li></ul>
+<h2>লেখা আর মান একই থাকে</h2><p>এই টুল পাতাকে ছবিতে বদলায় না। PDF-এর লেখা, লিংক আর মান হুবহু একই থাকে — শুধু প্রতিটি পাতায় একটা ছোট নম্বর যোগ হয়। তাই ফাইলের মাপ প্রায় একই থাকে আর লেখা আগের মতোই বাছাই ও কপি করা যায়। ঘোরানো পাতাতেও নম্বর সোজা পড়া যায়।</p>
+<h2>প্রজেক্ট, থিসিস আর অফিসের কাগজ</h2><p>বেশিরভাগ বিশ্ববিদ্যালয়ে কভার, সার্টিফিকেট আর সূচিপত্রে নম্বর থাকে না, প্রথম অধ্যায় থেকে পাতা 1 শুরু হয়। আদালতের কাগজে প্রায়ই “Page 1 of 25” ধরনের নম্বর চাওয়া হয়, যাতে কোনো পাতা বাদ না পড়ে। নম্বর বসানোর পর PDF একবার শুরু থেকে শেষ পর্যন্ত দেখে নিন।</p>
+<h2>কাজের টিপস</h2><ul><li>পাতার নিচে আগে থেকেই লেখা থাকলে নম্বর ওপরে দিন বা কিনারা থেকে দূরত্ব বাড়ান।</li><li>প্রিন্টের জন্য মাপ 10–12, ফোনে পড়ার PDF-এর জন্য 12–14 ভালো।</li><li>কয়েকটা PDF জুড়তে হলে আগে PDF merge টুলে একটা ফাইল বানান, তারপর এখানে নম্বর দিন।</li></ul>`,
+    faq: [
+      ['PDF-এ পেজ নম্বর দেওয়া কি বিনামূল্যে?', 'হ্যাঁ, পুরোপুরি বিনামূল্যে। কোনো সাইন-আপ, ওয়াটারমার্ক বা পাতার সীমা নেই। টুলটি NextGrade টিমের তৈরি।'],
+      ['আমার PDF কি কোথাও আপলোড হয়?', 'না। PDF আপনার ডিভাইসের ভেতরেই খোলে আর বদলায়। ফাইল কোথাও যায় না।'],
+      ['বাংলা বা হিন্দি অঙ্কে (১, ২, ৩) নম্বর দেওয়া যায়?', 'এখনও না। নম্বর English অঙ্কে (1, 2, 3) বসে, কারণ PDF-এ লেখার ভেতরের ফন্ট শুধু English অক্ষর আর অঙ্ক আঁকতে পারে।'],
+      ['পাসওয়ার্ড দেওয়া PDF-এ নম্বর বসে না কেন?', 'লক করা PDF-এর ভেতরটা বন্ধ থাকে, তাই কিছু যোগ করা যায় না। যে অ্যাপে PDF বানানো, সেখানে পাসওয়ার্ড সরিয়ে নতুন কপি বানান।'],
+      ['কভারে নম্বর চাই না, কী করব?', '“প্রথম কটা পাতা বাদ”-এ 1 দিন। তখন কভারে নম্বর বসবে না, পরের পাতা থেকে 1, 2, 3 শুরু হবে।'],
+      ['লেখা কি বাছাই আর কপি করা যাবে?', 'হ্যাঁ। টুল পাতাকে ছবি বানায় না, শুধু নম্বর যোগ করে।'],
+    ],
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+const LANGS = ['hinglish', 'hi', 'en', 'bn'];
+const PREFIX = { hi: '', en: '/en', hinglish: '/hinglish', bn: '/bn' };
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('pn-lang')) ? store.get('pn-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const stripTags = (s) => s.replace(/<[^>]+>/g, ' ');
+const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const opt = { pos: POS.includes(store.get('pn-pos')) ? store.get('pn-pos') : 'bc', fmt: FMT.includes(store.get('pn-fmt')) ? store.get('pn-fmt') : 'n' };
+const readOpts = () => ({
+  pos: opt.pos, fmt: opt.fmt,
+  start: clampInt($('start').value, 0, 99999, 1), skip: clampInt($('skip').value, 0, 9999, 0),
+  size: clampInt($('size').value, 7, 24, 11), margin: clampInt($('margin').value, 4, 30, 10) * MM,
+});
+
+// ---------- libraries (kept in ./lib and loaded on first use)
+const loadJs = (src) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { s.remove(); rej(new Error(`load ${src}`)); }; document.head.appendChild(s); });
+let libP = null;
+const libs = () => libP || (libP = Promise.all([loadJs('lib/pdf-lib.min.js'), loadJs('lib/pdf.min.js')])
+  .then(() => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js'; })
+  .catch((e) => { libP = null; throw Object.assign(e, { code: 'lib' }); }));
+const fail = (code) => Object.assign(new Error(code), { code });
+
+// Adds the numbers and returns the new PDF bytes. A locked PDF is refused: pdf-lib cannot write into its sealed streams.
+const numberPdf = async (bytes, o) => {
+  const { PDFDocument, StandardFonts, rgb, degrees } = window.PDFLib;
+  let doc;
+  try { doc = await PDFDocument.load(bytes, { updateMetadata: false }); } catch (e) { throw fail(/encrypt/i.test(String(e && e.message)) ? 'locked' : 'bad'); }
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const pages = doc.getPages(), total = totalFor(pages.length, o.skip, o.start);
+  let done = 0;
+  pages.forEach((page, i) => {
+    const n = numberFor(i, o.skip, o.start);
+    if (n === null) return;
+    const text = label(o.fmt, n, total), tw = font.widthOfTextAtSize(text, o.size);
+    const box = page.getCropBox(), rot = page.getRotation().angle || 0;
+    const turned = Math.abs(((Math.round(rot / 90) * 90) % 360 + 360) % 360) % 180 === 90;
+    const vw = turned ? box.height : box.width, vh = turned ? box.width : box.height;
+    const v = placeVisual(o.pos, vw, vh, tw, o.size, o.margin);
+    const u = toUser(v.x, v.y, rot, box.width, box.height);
+    page.drawText(text, { x: box.x + u.x, y: box.y + u.y, size: o.size, font, color: rgb(0.1, 0.1, 0.1), rotate: degrees(u.deg) });
+    done++;
+  });
+  doc.setProducer('NextGrade Tools');
+  return { bytes: await doc.save(), done };
+};
+
+// ---------- page state
+let file = null, bytes = null, jsDoc = null, pageCount = 0, pvPage = 1, pvTimer = 0, measureCtx = null;
+const showErr = (code) => { const m = t(code) || t('bad'); $('err').textContent = m; $('err').classList.toggle('hidden', !code); };
+const updateGo = () => {
+  const o = readOpts();
+  $('goBtn').disabled = !bytes || o.skip >= pageCount;
+  $('goBtn').textContent = bytes ? t('go') : t('pickFirst');
+  if (bytes && o.skip >= pageCount) showErr('allSkipped'); else if ($('err').textContent === t('allSkipped')) showErr('');
+};
+
+const drawPreview = async () => {
+  if (!jsDoc) return;
+  const o = readOpts(), idx = pvPage;
+  const p = await jsDoc.getPage(idx);
+  const vp1 = p.getViewport({ scale: 1 });
+  const scale = Math.min(2.5, (Math.min(560, window.innerWidth - 40) * Math.min(2, window.devicePixelRatio || 1)) / vp1.width);
+  const vp = p.getViewport({ scale });
+  const c = $('cv'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  await p.render({ canvasContext: x, viewport: vp }).promise; p.cleanup();
+  if (idx !== pvPage) return;
+  const n = numberFor(idx - 1, o.skip, o.start);
+  $('pvLabel').textContent = `${t('pvOf')(idx, pageCount)}${n === null ? ` ${t('noNum')}` : ''}`;
+  if (n === null) return;
+  const text = label(o.fmt, n, totalFor(pageCount, o.skip, o.start));
+  const font = window.PDFLib && measureCtx ? measureCtx : null;
+  const tw = font ? font.widthOfTextAtSize(text, o.size) : text.length * o.size * 0.55;
+  const v = placeVisual(o.pos, vp1.width, vp1.height, tw, o.size, o.margin);
+  x.fillStyle = '#c92a2a'; x.font = `${o.size * scale}px Helvetica, Arial, sans-serif`; x.textBaseline = 'alphabetic';
+  x.fillText(text, v.x * scale, (vp1.height - v.y) * scale);
+};
+const schedulePreview = () => { clearTimeout(pvTimer); pvTimer = setTimeout(() => drawPreview().catch(() => {}), 120); };
+
+const openFile = async (f) => {
+  showErr(''); $('done').classList.add('hidden');
+  if (!f) return;
+  if (!(f.type === 'application/pdf' || /\.pdf$/i.test(f.name || ''))) { showErr('notPdf'); return; }
+  try {
+    await libs();
+    const b = new Uint8Array(await f.arrayBuffer());
+    let probe;
+    try { probe = await window.PDFLib.PDFDocument.load(b, { updateMetadata: false }); } catch (e) { throw fail(/encrypt/i.test(String(e && e.message)) ? 'locked' : 'bad'); }
+    if (!measureCtx) { const d = await window.PDFLib.PDFDocument.create(); measureCtx = await d.embedFont(window.PDFLib.StandardFonts.Helvetica); }
+    file = f; bytes = b; pageCount = probe.getPageCount();
+    if (jsDoc) jsDoc.destroy();
+    jsDoc = await window.pdfjsLib.getDocument({ data: b.slice(0), isEvalSupported: false }).promise;
+    $('fileInfo').textContent = `📄 ${f.name} · ${t('pages')(pageCount)} · ${sizeTxt(f.size)}`;
+    $('fileInfo').classList.remove('hidden'); $('pv').classList.remove('hidden');
+    pvPage = Math.min(pageCount, readOpts().skip + 1);
+    updateGo(); schedulePreview();
+  } catch (e) { file = null; bytes = null; jsDoc = null; pageCount = 0; $('pv').classList.add('hidden'); $('fileInfo').classList.add('hidden'); updateGo(); showErr(e.code === 'lib' ? 'libFail' : e.code === 'locked' ? 'locked' : 'bad'); }
+};
+
+const download = async () => {
+  if (!bytes) return;
+  const o = readOpts(); $('goBtn').disabled = true; $('goBtn').textContent = t('working');
+  try {
+    const out = await numberPdf(bytes, o);
+    const name = outName(file && file.name);
+    const url = URL.createObjectURL(new Blob([out.bytes], { type: 'application/pdf' }));
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    $('done').textContent = t('done')(out.done, name); $('done').classList.remove('hidden');
+  } catch (e) { showErr(e.code === 'locked' ? 'locked' : 'bad'); }
+  updateGo();
+};
+
+const renderChips = () => {
+  $('posChips').innerHTML = POS.map((p) => `<button type="button" class="chip${p === opt.pos ? ' on' : ''}" data-pos="${p}">${escH(t('pos')[p])}</button>`).join('');
+  $('fmtChips').innerHTML = FMT.map((f) => `<button type="button" class="chip${f === opt.fmt ? ' on' : ''}" data-fmt="${f}">${escH(label(f, 1, 10))}</button>`).join('');
+};
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'en-IN' : lang;
+  $('langSel').value = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('article').innerHTML = t('article');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  $('tip').textContent = t('tip');
+  $('home').href = `https://nextgrade.in${PREFIX[lang]}/tools/`;
+  if (bytes) $('fileInfo').textContent = `📄 ${file.name} · ${t('pages')(pageCount)} · ${sizeTxt(file.size)}`;
+  renderChips(); updateGo(); if (jsDoc) schedulePreview();
+};
+
+$('langSel').addEventListener('change', (e) => { lang = LANGS.includes(e.target.value) ? e.target.value : 'en'; store.set('pn-lang', lang); applyLang(); });
+$('posChips').addEventListener('click', (e) => { const b = e.target.closest('[data-pos]'); if (b) { opt.pos = b.dataset.pos; store.set('pn-pos', opt.pos); renderChips(); schedulePreview(); } });
+$('fmtChips').addEventListener('click', (e) => { const b = e.target.closest('[data-fmt]'); if (b) { opt.fmt = b.dataset.fmt; store.set('pn-fmt', opt.fmt); renderChips(); schedulePreview(); } });
+$('size').addEventListener('input', (e) => { $('sizeV').textContent = e.target.value; schedulePreview(); });
+$('margin').addEventListener('input', (e) => { $('marginV').textContent = `${e.target.value} mm`; schedulePreview(); });
+['start', 'skip'].forEach((id) => $(id).addEventListener('input', () => { updateGo(); schedulePreview(); }));
+$('skip').addEventListener('change', () => { if (pageCount) { pvPage = Math.min(pageCount, readOpts().skip + 1); schedulePreview(); } });
+$('prev').addEventListener('click', () => { if (pvPage > 1) { pvPage--; schedulePreview(); } });
+$('next').addEventListener('click', () => { if (pvPage < pageCount) { pvPage++; schedulePreview(); } });
+$('file').addEventListener('change', (e) => { openFile(e.target.files[0]); e.target.value = ''; });
+const drop = $('drop');
+['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', (e) => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) openFile(f); });
+$('goBtn').addEventListener('click', download);
+
+$('year').textContent = new Date().getFullYear();
+applyLang();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ?selftest: checks the pure helpers, then numbers a small made-up PDF and reads the text back
+if (params.has('selftest')) {
+  const out = document.createElement('pre'); out.id = 'selftest'; document.body.appendChild(out);
+  let pass = 0, fail2 = 0;
+  const ok = (name, cond, info) => { if (cond) pass++; else fail2++; out.textContent += `${cond ? '✓' : '✗'} ${name}${cond ? '' : ` ${info || ''}`}\n`; };
+  const eq = (name, a, b) => ok(name, JSON.stringify(a) === JSON.stringify(b), `got ${JSON.stringify(a)} want ${JSON.stringify(b)}`);
+  const finish = () => { out.textContent += `\n${fail2 ? '❌' : '✅'} ${pass} passed, ${fail2} failed`; document.title = `${fail2 ? 'FAIL' : 'PASS'} ${pass}/${pass + fail2}`; };
+  const origTitle = document.title, origDesc = document.querySelector('meta[name=description]').content;
+  ok('title ≤ 70 chars', origTitle.length <= 70, String(origTitle.length));
+  ok('description ≤ 170 chars', origDesc.length <= 170, String(origDesc.length));
+  eq('label formats', FMT.map((f) => label(f, 3, 12)), ['3', 'Page 3', '3 / 12', 'Page 3 of 12', '- 3 -']);
+  eq('skip cover', [0, 1, 2].map((i) => numberFor(i, 1, 1)), [null, 1, 2]);
+  eq('start at 21', numberFor(0, 0, 21), 21);
+  eq('total with skip', totalFor(10, 2, 1), 8);
+  eq('total with start', totalFor(5, 0, 21), 25);
+  eq('place bottom centre', placeVisual('bc', 600, 800, 20, 10, 30), { x: 290, y: 30 });
+  eq('place top right', placeVisual('tr', 600, 800, 20, 10, 30), { x: 550, y: 762.5 });
+  eq('rotate 0', toUser(10, 20, 0, 600, 800), { x: 10, y: 20, deg: 0 });
+  eq('rotate 90', toUser(10, 20, 90, 600, 800), { x: 580, y: 10, deg: 90 });
+  eq('rotate 180', toUser(10, 20, 180, 600, 800), { x: 590, y: 780, deg: 180 });
+  eq('rotate 270', toUser(10, 20, 270, 600, 800), { x: 20, y: 790, deg: 270 });
+  eq('file name', outName('My Project.PDF'), 'My Project-numbered.pdf');
+  ok('4 UI languages', LANGS.every((l) => T[l] && T[l].article && T[l].faq.length === 6 && POS.every((p) => T[l].pos[p])));
+  const wc = (l) => stripTags(T[l].article + T[l].faq.flat().join(' ')).split(/\s+/).filter(Boolean).length;
+  ['en', 'hinglish', 'hi'].forEach((l) => ok(`article + FAQ 600+ words (${l})`, wc(l) >= 600, String(wc(l))));
+  ok('FAQ JSON-LD matches list', JSON.parse($('faqLd').textContent).mainEntity.length === document.querySelectorAll('#faqList details').length);
+  (async () => {
+    try {
+      await libs();
+      ok('libraries load from ./lib', !!window.PDFLib && !!window.pdfjsLib);
+      const { PDFDocument, StandardFonts, degrees } = window.PDFLib;
+      const src = await PDFDocument.create(); const f = await src.embedFont(StandardFonts.Helvetica);
+      for (let i = 0; i < 3; i++) { const p = src.addPage([595, 842]); p.drawText(`Hello ${i + 1}`, { x: 100, y: 700, size: 20, font: f }); }
+      src.getPage(2).setRotation(degrees(90));
+      const srcBytes = await src.save();
+      const res = await numberPdf(srcBytes, { pos: 'bc', fmt: 'of', start: 1, skip: 0, size: 11, margin: 10 * MM });
+      eq('numbered 3 pages', res.done, 3);
+      const back = await PDFDocument.load(res.bytes); eq('output has 3 pages', back.getPageCount(), 3);
+      const js = await window.pdfjsLib.getDocument({ data: res.bytes.slice(0), isEvalSupported: false }).promise;
+      const textOf = async (n) => (await (await js.getPage(n)).getTextContent()).items.map((x) => x.str).join(' ');
+      const t1 = await textOf(1), t3 = await textOf(3);
+      ok('page 1 says "Page 1 of 3"', t1.includes('Page 1 of 3'), t1);
+      ok('page 3 (rotated) says "Page 3 of 3"', t3.includes('Page 3 of 3'), t3);
+      ok('original text still selectable', t1.includes('Hello 1'), t1);
+      // the rotated page's number must sit near the bottom of the page as seen (pdf.js viewport includes rotation)
+      const p3 = await js.getPage(3), vp3 = p3.getViewport({ scale: 1 });
+      const item = (await p3.getTextContent()).items.find((x) => x.str.includes('Page 3'));
+      const [vx, vy] = vp3.convertToViewportPoint(item.transform[4], item.transform[5]);
+      const tr = item.transform, [x2, y2] = vp3.convertToViewportPoint(tr[4] + tr[0], tr[5] + tr[1]);
+      ok('rotated page: number at bottom centre', vy > vp3.height * 0.9 && Math.abs(vx + item.width / 2 - vp3.width / 2) < 30, `vx ${vx.toFixed(0)} vy ${vy.toFixed(0)} w ${item.width} of ${vp3.width}x${vp3.height}`);
+      ok('rotated page: number reads upright', x2 > vx && Math.abs(y2 - vy) < 0.5, `${x2} ${y2} vs ${vx} ${vy}`);
+      const res2 = await numberPdf(srcBytes, { pos: 'tr', fmt: 'n', start: 1, skip: 1, size: 11, margin: 10 * MM });
+      const js2 = await window.pdfjsLib.getDocument({ data: res2.bytes.slice(0), isEvalSupported: false }).promise;
+      const a1 = (await (await js2.getPage(1)).getTextContent()).items.map((x) => x.str);
+      const a2 = (await (await js2.getPage(2)).getTextContent()).items.map((x) => x.str);
+      ok('skip 1: cover has no number, page 2 gets "1"', res2.done === 2 && !a1.includes('1') && a2.includes('1'), JSON.stringify([a1, a2]));
+      let lockedCode = '';
+      try { await numberPdf(new Uint8Array([1, 2, 3]), readOpts()); } catch (e) { lockedCode = e.code; }
+      eq('broken file gives a clear error', lockedCode, 'bad');
+    } catch (e) { ok('PDF round trip', false, String(e && e.stack || e)); }
+    finish();
+  })();
+}
+</script>
+</body>
+</html>
