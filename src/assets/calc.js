@@ -494,6 +494,86 @@
       var f = Math.pow(1 + r / 100, y);
       show(row(S('future', 'Cost of the same things then'), '₹ ' + fmt(a * f, 0), true) + row(S('power', 'What today’s money will buy then'), '₹ ' + fmt(a / f, 0)) + row(S('loss', 'Value lost'), fmt((1 - 1 / f) * 100, 1) + '%'));
     },
+    pomis: function () {
+      var d = num('d'), r = num('r'), joint = val('ac') === 'joint', lim = joint ? 1500000 : 900000;
+      if (isNaN(d) || isNaN(r) || d <= 0) return err(S('fill', 'Please fill the deposit and rate.'));
+      if (d < 1000 || d > lim) return err(joint ? S('rangeJ', 'A joint MIS account takes ₹1,000 to ₹15,00,000.') : S('range', 'A single MIS account takes ₹1,000 to ₹9,00,000.'));
+      var m = d * r / 1200; // simple interest paid every month, 5 years
+      show(row(S('monthly', 'Interest every month'), '₹ ' + fmt(m, 0), true) + row(S('yearly', 'Interest in a year'), '₹ ' + fmt(m * 12, 0)) + row(S('total', 'Total interest in 5 years'), '₹ ' + fmt(m * 60, 0)) + row(S('back', 'Deposit back after 5 years'), '₹ ' + fmt(d, 0)));
+    },
+    scss: function () {
+      var d = num('d'), r = num('r');
+      if (isNaN(d) || isNaN(r) || d <= 0) return err(S('fill', 'Please fill the deposit and rate.'));
+      if (d < 1000 || d > 3000000) return err(S('range', 'SCSS takes ₹1,000 to ₹30,00,000.'));
+      var q = d * r / 400, html = row(S('quarterly', 'Interest every quarter'), '₹ ' + fmt(q, 0), true) + row(S('monthly', 'That is, per month'), '₹ ' + fmt(q / 3, 0)) + row(S('yearly', 'Interest in a year'), '₹ ' + fmt(q * 4, 0)) + row(S('total', 'Total interest in 5 years'), '₹ ' + fmt(q * 20, 0)) + row(S('back', 'Deposit back after 5 years'), '₹ ' + fmt(d, 0));
+      if (q * 4 > 100000) html += '<p class="calc-note">' + S('tds', 'Yearly interest is over ₹1 lakh, so TDS may be cut.') + '</p>';
+      show(html);
+    },
+    nsc: function () {
+      var d = num('d'), r = num('r');
+      if (isNaN(d) || isNaN(r) || d <= 0) return err(S('fill', 'Please fill the amount and rate.'));
+      if (d < 1000) return err(S('range', 'NSC starts at ₹1,000.'));
+      var q = r / 100, bal = d, rows = '';
+      for (var k = 1; k <= 5; k++) { var it = bal * q; bal += it; rows += row(S('year', 'Year') + ' ' + k, '₹ ' + fmt(it, 0)); } // compounded yearly, paid at maturity
+      show(row(S('maturity', 'Maturity value after 5 years'), '₹ ' + fmt(bal, 0), true) + row(S('invested', 'You invest'), '₹ ' + fmt(d, 0)) + row(S('interest', 'Total interest'), '₹ ' + fmt(bal - d, 0)) + '<p class="calc-note">' + S('yearH', 'Interest added each year:') + '</p>' + rows);
+    },
+    kvp: function () {
+      var d = num('d'), r = num('r');
+      if (isNaN(d) || isNaN(r) || d <= 0 || r <= 0) return err(S('fill', 'Please fill the amount and rate.'));
+      if (d < 1000) return err(S('range', 'KVP starts at ₹1,000 (in multiples of ₹100).'));
+      var mo = Math.round(12 * Math.log(2) / Math.log(1 + r / 100)); // months to double, compounded yearly
+      show(row(S('value', 'Amount at maturity'), '₹ ' + fmt(d * 2, 0), true) + row(S('period', 'Money doubles in'), mo + ' ' + S('months', 'months') + ' (' + Math.floor(mo / 12) + ' ' + S('yr', 'years') + ' ' + (mo % 12) + ' ' + S('mo', 'months') + ')') + row(S('interest', 'Interest earned'), '₹ ' + fmt(d, 0)));
+    },
+    stepupsip: function () {
+      var m = num('m'), s = num('s'), r = num('r'), y = Math.round(num('y'));
+      if (isNaN(m) || isNaN(s) || isNaN(r) || isNaN(y) || m <= 0 || y <= 0) return err(S('fill', 'Please fill the SIP, step-up, return and years.'));
+      var i = r / 1200, bal = 0, flat = 0, inv = 0, cur = m;
+      for (var k = 0; k < y * 12; k++) { if (k && k % 12 === 0) cur = cur * (1 + s / 100); bal = (bal + cur) * (1 + i); flat = (flat + m) * (1 + i); inv += cur; } // start-of-month SIP, like /calculator/sip/
+      show(row(S('fv', 'Value with step-up'), '₹ ' + fmt(bal, 0), true) + row(S('invested', 'You invest in total'), '₹ ' + fmt(inv, 0)) + row(S('gain', 'Estimated gain'), '₹ ' + fmt(bal - inv, 0)) + row(S('lastSip', 'SIP in the last year'), '₹ ' + fmt(cur, 0)) +
+        row(S('flat', 'Same SIP without step-up'), '₹ ' + fmt(flat, 0) + ' (' + S('flatInv', 'invested') + ' ₹ ' + fmt(m * y * 12, 0) + ')') + row(S('extra', 'Extra from step-up'), '₹ ' + fmt(bal - flat, 0)));
+    },
+    bmr: function () {
+      var f = val('sex') === 'f', a = num('a'), h = num('h'), w = num('w'), act = val('act') || 'sed';
+      if (isNaN(a) || isNaN(h) || isNaN(w) || a <= 0 || h <= 0 || w <= 0) return err(S('fill', 'Please fill age, height and weight.'));
+      if (a < 15 || a > 90) return err(S('age', 'This formula is for ages 15 to 90.'));
+      var F = { sed: 1.2, light: 1.375, mod: 1.55, active: 1.725, very: 1.9 }[act] || 1.2;
+      var b = 10 * w + 6.25 * h - 5 * a + (f ? -161 : 5), t = b * F, floor = f ? 1200 : 1500; // Mifflin-St Jeor
+      var R = function (k, d, kcal) { return row(S(k, d), fmt(Math.round(kcal / 10) * 10, 0) + ' kcal' + (kcal < floor ? ' ⚠️' : '')); };
+      var html = row(S('bmr', 'BMR (at complete rest)'), fmt(Math.round(b), 0) + ' kcal', false) + row(S('tdee', 'Calories to keep your weight'), '<b>' + fmt(Math.round(t / 10) * 10, 0) + ' kcal</b>', true) +
+        R('lose1', 'Slow weight loss (about 0.25 kg a week)', t - 250) + R('lose2', 'Weight loss (about 0.5 kg a week)', t - 500) + R('gain1', 'Slow weight gain', t + 250) + R('gain2', 'Weight gain', t + 500);
+      if (t - 500 < floor) html += '<p class="calc-note">⚠️ ' + S('low', 'Going below this level is not advised without a doctor or dietitian.') + '</p>';
+      show(html + '<p class="calc-note">' + S('note', 'An estimate for healthy adults. Ask a doctor or dietitian for illness, pregnancy or medicines.') + '</p>');
+    },
+    prepay: function () {
+      var P = num('p'), r = num('r'), n = Math.round(num('n') * 12), pp = num('pp'), pm = Math.round(num('pm')), yx = num('yx');
+      if (isNaN(P) || isNaN(r) || isNaN(n) || P <= 0 || r <= 0 || n <= 0) return err(S('fill', 'Please fill the loan, rate and tenure.'));
+      if (isNaN(pp)) pp = 0; if (isNaN(pm) || pm < 1) pm = 1; if (isNaN(yx)) yx = 0;
+      if (pp <= 0 && yx <= 0) return err(S('none', 'Enter a one-time prepayment or a yearly extra payment.'));
+      var i = r / 1200, amort = function (b, m) { return b * i * Math.pow(1 + i, m) / (Math.pow(1 + i, m) - 1); }, E = amort(P, n);
+      var sim = function (keepEmi) {
+        var bal = P, emi = E, int = 0, k = 0, firstEmi = 0;
+        while (bal > 0.5 && k < n) {
+          k++; var it = bal * i; int += it; var pay = Math.min(emi, bal + it); bal = bal + it - pay;
+          var extra = (k === pm ? pp : 0) + (yx > 0 && k % 12 === 0 ? yx : 0);
+          if (extra > 0 && bal > 0) { bal = Math.max(0, bal - extra); if (!keepEmi && bal > 0 && n - k > 0) { emi = amort(bal, n - k); if (!firstEmi) firstEmi = emi; } }
+        }
+        return { int: int, months: k, emi: firstEmi || E };
+      };
+      var base = E * n - P, A = sim(true), B = sim(false), ym = function (m) { return Math.floor(m / 12) + ' ' + S('yr', 'yr') + ' ' + (m % 12) + ' ' + S('mo', 'mo'); };
+      show(row(S('emi', 'Current EMI'), '₹ ' + fmt(E, 0)) + row(S('base', 'Interest without prepayment'), '₹ ' + fmt(base, 0)) +
+        '<p class="calc-note"><b>' + S('optA', 'Option 1: keep the EMI, finish sooner') + '</b></p>' + row(S('saveA', 'Interest saved'), '<b>₹ ' + fmt(base - A.int, 0) + '</b>', true) + row(S('newTenure', 'Loan ends in'), ym(A.months) + ' (' + S('cut', 'cut by') + ' ' + ym(n - A.months) + ')') +
+        '<p class="calc-note"><b>' + S('optB', 'Option 2: keep the tenure, lower the EMI') + '</b></p>' + row(S('saveB', 'Interest saved'), '₹ ' + fmt(base - B.int, 0)) + row(S('newEmi', 'EMI after the first prepayment'), '₹ ' + fmt(B.emi, 0)) + (yx > 0 ? '<p class="calc-note">' + S('yearlyNote', 'With a yearly extra payment the EMI goes down again after each one.') + '</p>' : ''));
+    },
+    retire: function () {
+      var a = Math.round(num('a')), ra = Math.round(num('ra')), le = Math.round(num('le')), e = num('e'), inf = num('inf'), pre = num('pre'), post = num('post');
+      if ([a, ra, le, e, inf, pre, post].some(isNaN) || e <= 0) return err(S('fill', 'Please fill all the fields.'));
+      if (!(a < ra && ra < le)) return err(S('ages', 'Check the ages: now < retirement < life expectancy.'));
+      var eR = e * Math.pow(1 + inf / 100, ra - a), yrs = le - ra, real = (1 + post / 100) / (1 + inf / 100) - 1, yearly = eR * 12;
+      var corpus = Math.abs(real) < 1e-9 ? yearly * yrs : yearly * (1 - Math.pow(1 + real, -yrs)) / real * (1 + real); // yearly expense at the start of each year, rising with inflation
+      var m = (ra - a) * 12, i = pre / 1200, sip = i === 0 ? corpus / m : corpus / (((Math.pow(1 + i, m) - 1) / i) * (1 + i));
+      show(row(S('corpus', 'Corpus needed at retirement'), '₹ ' + fmt(corpus, 0), true) + row(S('expR', 'Monthly expense at retirement'), '₹ ' + fmt(eR, 0)) + row(S('sip', 'Monthly SIP needed from now'), '<b>₹ ' + fmt(sip, 0) + '</b>', true) + row(S('years', 'Years to save / years in retirement'), (ra - a) + ' / ' + yrs) +
+        '<p class="calc-note">' + S('note', 'Returns and inflation are assumptions, not guarantees.') + '</p>');
+    },
     rd: function () {
       var m = num('m'), r = num('r'), months = num('n');
       if (isNaN(m) || isNaN(r) || isNaN(months) || m <= 0 || months <= 0) return err(S('fill', 'Please fill the monthly deposit, rate and months.'));

@@ -2105,4 +2105,6 @@ import { familyCalcs } from './calc-family.mjs'; // 1 Jan 2027: Sukanya Samriddh
 { const i = calculators.findIndex((c) => c.slug === 'lumpsum'); calculators.splice(i + 1, 0, ...familyCalcs); }
 import { batch3Calcs } from './calc-batch3.mjs'; // 1 Jan 2027: hours, attendance, EPF, SWP, CAGR, inflation
 { const i = calculators.findIndex((c) => c.slug === 'pregnancy-due-date'); calculators.splice(i + 1, 0, ...batch3Calcs); }
+import { batch4Calcs } from './calc-batch4.mjs'; // 1 Jan 2027: POMIS, SCSS, NSC, KVP, step-up SIP, BMR, loan prepayment, retirement
+{ const i = calculators.findIndex((c) => c.slug === 'inflation'); calculators.splice(i + 1, 0, ...batch4Calcs); }
 export { calculators, CALC_UI };
