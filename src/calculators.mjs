@@ -2109,4 +2109,6 @@ import { batch4Calcs } from './calc-batch4.mjs'; // 1 Jan 2027: POMIS, SCSS, NSC
 { const i = calculators.findIndex((c) => c.slug === 'inflation'); calculators.splice(i + 1, 0, ...batch4Calcs); }
 import { batch5Calcs } from './calc-batch5.mjs'; // 1 Jan 2027: school admission age, CBSE passing marks, financial year
 { const i = calculators.findIndex((c) => c.slug === 'retirement'); calculators.splice(i + 1, 0, ...batch5Calcs); }
+import { sehatCalcs } from './calc-sehat.mjs'; // 1 Jan 2027: protein requirement (ICMR-NIN RDA 2020)
+{ const i = calculators.findIndex((c) => c.slug === 'financial-year'); calculators.splice(i + 1, 0, ...sehatCalcs); }
 export { calculators, CALC_UI };
