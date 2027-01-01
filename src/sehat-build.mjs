@@ -14,8 +14,10 @@ import { PAGES as ROUTINE } from './sehat-routine.mjs';
 import { PAGES as EXERCISE } from './sehat-exercise.mjs';
 import { PAGES as NUTRIENTS } from './sehat-nutrients.mjs';
 import { PAGES as FOOD } from './sehat-food.mjs';
+import { PAGES as MORE1 } from './sehat-more1.mjs';
+import { PAGES as MORE2 } from './sehat-more2.mjs';
 
-export const SEHAT_PAGES = [...DIET, ...ROUTINE, ...EXERCISE, ...NUTRIENTS, ...FOOD];
+export const SEHAT_PAGES = [...DIET, ...ROUTINE, ...EXERCISE, ...NUTRIENTS, ...FOOD, ...MORE1, ...MORE2];
 export const SEHAT_LANGS = ['hi', 'en', 'hinglish'];
 
 export const SEHAT_UI = {
