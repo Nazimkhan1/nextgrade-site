@@ -70,6 +70,7 @@ import { buildManch } from './src/manch.mjs';
 import { buildTiranga } from './src/tiranga.mjs';
 import { buildRdQuiz } from './src/rdquiz.mjs';
 import { buildRdSlogan } from './src/rdslogan.mjs';
+import { buildRashi } from './src/rashi.mjs';
 import { buildNavratri, NAVRATRI_FEST_LINK } from './src/navratri.mjs';
 import { buildVyakaran, VYAKARAN_NAV } from './src/vyakaran.mjs';
 import { OG_BY_PATH } from './src/og-cards.mjs';
@@ -1018,6 +1019,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
   buildTiranga(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildRdQuiz(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildRdSlogan(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
+  buildRashi(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildNavratri(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildVyakaran(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildWorld(L, { page, write, P, esc, T, breadcrumbLd, fx: FX, indiaLive: TIME_INDIA_LIVE });
@@ -2051,6 +2053,7 @@ ${others.length ? `<h2 class="no-print">${esc(U.more)}</h2>\n<div class="grid no
 <div class="grid">
 <a class="card" href="${P(L, '/naam/boy/')}"><span class="emoji" aria-hidden="true">👦</span><h3>${esc(U.boy)}</h3><p>${esc(U.boyLead)}</p></a>
 <a class="card" href="${P(L, '/naam/girl/')}"><span class="emoji" aria-hidden="true">👧</span><h3>${esc(U.girl)}</h3><p>${esc(U.girlLead)}</p></a>
+<a class="card" href="${PL(L, ['hi', 'en', 'bn'], '/naam-se-rashi/')}"><span class="emoji" aria-hidden="true">♈</span><h3>${esc({ hi: 'नाम से राशि', en: 'Rashi from name', hinglish: 'Naam se rashi', bn: 'নাম থেকে রাশি' }[L.code])}</h3><p>${esc({ hi: 'नाम के पहले अक्षर से राशि जानें', en: 'Find the rashi from the first letter of a name', hinglish: 'Naam ke pehle akshar se rashi jaano', bn: 'নামের প্রথম অক্ষর থেকে রাশি জানুন' }[L.code])}</p></a>
 </div>
 <h2>${esc(U.popular)}</h2>
 <ul class="naam-list">${[...boys.slice(0, 6), ...girls.slice(0, 6)].map(row).join('')}</ul>
@@ -2505,7 +2508,7 @@ LANGS.forEach((L) => {
 const allUrls = [...urls, ...gameUrls, ...CELEBRATE.map((c) => `/celebrate/${c.slug}/`), ...tools.flatMap((tl) => [`/tools/${tl.slug}/`, ...(tl.pages || []).filter((pg) => { const f = `src/static/tools/${tl.slug}/${pg}/index.html`; return !(existsSync(f) && readFileSync(f, 'utf8').includes('content="noindex')); }).map((pg) => `/tools/${tl.slug}/${pg}/`)])];
 // Sitemap index (sitemap.xml) + one sitemap per section, so Search Console shows indexing per section (plan Q, 26 Nov)
 {
-  const GROUPS = [['mausam', ['mausam']], ['travel', ['ghoomne-ki-jagah']], ['kids', ['kids']], ['stories', ['kahani']], ['study', ['board-exam', 'nibandh', 'speech', 'paheliyan', 'full-form', 'naam', 'vilom-shabd', 'paryayvachi-shabd', 'muhavare', 'lokoktiyan', 'anekarthi-shabd', 'anek-shabdon-ke-liye-ek-shabd', 'application', 'manch-sanchalan', '26-january-quiz', '26-january-slogan']], ['festivals', ['festivals', 'wishes', 'wish-card', 'calendar', 'bangla-tarikh', 'celebrate', 'naam-wali-image', 'islamic-calendar', 'shaadi-card', 'aaj', 'purnima', 'amavasya', 'ekadashi', 'ramzan', 'namaz-time', 'kitne-din-baaki']], ['games', ['games', 'khel', 'apps']], ['guides', ['dua', 'rashtragan', 'tiranga-niyam', 'navratri', 'sarkari-guide', 'creator-guide', 'pranayam', 'surya-namaskar', 'nuskhe']], ['rto', ['rto']], ['world', ['time', 'currency', 'sunrise-sunset']], ['tools', ['tools', 'calculator', 'income-tax', 'loan-emi', 'sip', 'number-in-words', 'desi-naap', 'ghar-banane-ka-kharcha', 'solar-calculator', 'inverter-calculator']]];
+  const GROUPS = [['mausam', ['mausam']], ['travel', ['ghoomne-ki-jagah']], ['kids', ['kids']], ['stories', ['kahani']], ['study', ['board-exam', 'nibandh', 'speech', 'paheliyan', 'full-form', 'naam', 'naam-se-rashi', 'vilom-shabd', 'paryayvachi-shabd', 'muhavare', 'lokoktiyan', 'anekarthi-shabd', 'anek-shabdon-ke-liye-ek-shabd', 'application', 'manch-sanchalan', '26-january-quiz', '26-january-slogan']], ['festivals', ['festivals', 'wishes', 'wish-card', 'calendar', 'bangla-tarikh', 'celebrate', 'naam-wali-image', 'islamic-calendar', 'shaadi-card', 'aaj', 'purnima', 'amavasya', 'ekadashi', 'ramzan', 'namaz-time', 'kitne-din-baaki']], ['games', ['games', 'khel', 'apps']], ['guides', ['dua', 'rashtragan', 'tiranga-niyam', 'navratri', 'sarkari-guide', 'creator-guide', 'pranayam', 'surya-namaskar', 'nuskhe']], ['rto', ['rto']], ['world', ['time', 'currency', 'sunrise-sunset']], ['tools', ['tools', 'calculator', 'income-tax', 'loan-emi', 'sip', 'number-in-words', 'desi-naap', 'ghar-banane-ka-kharcha', 'solar-calculator', 'inverter-calculator']]];
   const groupOf = (u) => { const seg = u.replace(/^\/(en|hinglish|bn)(?=\/)/, '').split('/')[1] || ''; const g = GROUPS.find(([, segs]) => segs.includes(seg)); return g ? g[0] : 'pages'; };
   const by = {};
   allUrls.forEach((u) => (by[groupOf(u)] ||= []).push(u));
