@@ -50,7 +50,7 @@ FEST_SEO_FEB['vasant-panchami'] = {
         ],
       },
     ],
-    links: { h: 'वसंत पंचमी से जुड़े पेज', items: [['/mantra/saraswati-vandana/', '🙏 सरस्वती वंदना — अर्थ सहित'], ['/aarti/saraswati-ji-ki-aarti/', '🪔 सरस्वती जी की आरती'], ['/speech/saraswati-puja/', '🎤 सरस्वती पूजा पर भाषण'], ['/nibandh/vasant-panchami/', '📝 वसंत पंचमी पर निबंध']] },
+    links: { h: 'वसंत पंचमी से जुड़े पेज', items: [['/speech/saraswati-puja/', '🎤 सरस्वती पूजा पर भाषण'], ['/nibandh/vasant-panchami/', '📝 वसंत पंचमी पर निबंध']] },
     faq: [
       { only: '2027-02-11', q: 'सरस्वती पूजा 2027 का शुभ मुहूर्त क्या है?', a: 'द्रिक पंचांग के अनुसार नई दिल्ली में 11 फ़रवरी 2027 को सुबह 7:03 से दोपहर 12:36 तक। पंचमी तिथि 11 फ़रवरी सुबह 3:04 से 12 फ़रवरी सुबह 3:18 तक है।' },
       { q: 'वसंत पंचमी पर क्या करना चाहिए?', a: 'सुबह स्नान करके पीले कपड़े पहनें, माँ सरस्वती की पूजा करें, किताबें और वाद्य यंत्र पूजा में रखें, पीला भोग चढ़ाएँ और सरस्वती वंदना पढ़ें। छोटे बच्चों का विद्यारंभ भी इसी दिन कराया जाता है।' },
@@ -92,7 +92,7 @@ FEST_SEO_FEB['vasant-panchami'] = {
         ],
       },
     ],
-    links: { h: 'More for Vasant Panchami', items: [['/mantra/saraswati-vandana/', '🙏 Saraswati Vandana with meaning'], ['/aarti/saraswati-ji-ki-aarti/', '🪔 Saraswati aarti'], ['/speech/saraswati-puja/', '🎤 Speech on Saraswati Puja'], ['/nibandh/vasant-panchami/', '📝 Essay on Vasant Panchami']] },
+    links: { h: 'More for Vasant Panchami', items: [['/speech/saraswati-puja/', '🎤 Speech on Saraswati Puja'], ['/nibandh/vasant-panchami/', '📝 Essay on Vasant Panchami']] },
     faq: [
       { only: '2027-02-11', q: 'What is the Saraswati Puja 2027 muhurat?', a: 'According to Drik Panchang, for New Delhi it is 7:03 AM to 12:36 PM on 11 February 2027. The Panchami tithi runs from 3:04 AM on 11 February to 3:18 AM on 12 February.' },
       { q: 'What should we do on Vasant Panchami?', a: 'Bathe in the morning, wear yellow, worship Maa Saraswati, keep books and instruments in the puja, offer a yellow sweet and recite the Saraswati Vandana. Many families also start a small child’s learning (vidyarambh) on this day.' },
@@ -134,7 +134,7 @@ FEST_SEO_FEB['vasant-panchami'] = {
         ],
       },
     ],
-    links: { h: 'Vasant Panchami se jude page', items: [['=/mantra/saraswati-vandana/', '🙏 Saraswati Vandana — arth sahit'], ['=/aarti/saraswati-ji-ki-aarti/', '🪔 Saraswati ji ki aarti'], ['/speech/saraswati-puja/', '🎤 Saraswati Puja par bhashan'], ['/nibandh/vasant-panchami/', '📝 Vasant Panchami par nibandh']] },
+    links: { h: 'Vasant Panchami se jude page', items: [['/speech/saraswati-puja/', '🎤 Saraswati Puja par bhashan'], ['/nibandh/vasant-panchami/', '📝 Vasant Panchami par nibandh']] },
     faq: [
       { only: '2027-02-11', q: 'Saraswati Puja 2027 ka shubh muhurat kya hai?', a: 'Drik Panchang ke hisaab se New Delhi mein 11 February 2027 ko subah 7:03 se dopahar 12:36 tak. Panchami tithi 11 February subah 3:04 se 12 February subah 3:18 tak hai.' },
       { q: 'Vasant Panchami par kya karna chahiye?', a: 'Subah snaan karke peele kapde pehnein, Maa Saraswati ki puja karein, kitaabein aur vaadya yantra puja mein rakhein, peela bhog chadhaayein aur Saraswati Vandana padhein. Chhote bachchon ka vidyarambh bhi isi din karaya jaata hai.' },
@@ -179,7 +179,6 @@ FEST_SEO_FEB['maha-shivratri'] = {
         ],
       },
     ],
-    links: { h: 'महाशिवरात्रि से जुड़े पेज', items: [['/mantra/om-namah-shivaya/', '🕉️ ॐ नमः शिवाय — अर्थ और जप'], ['/mantra/mahamrityunjaya-mantra/', '🙏 महामृत्युंजय मंत्र'], ['/aarti/shiv-ji-ki-aarti/', '🪔 शिव जी की आरती']] },
     faq: [
       { only: '2027-03-06', q: 'महाशिवरात्रि 2027 का निशिता काल कब है?', a: 'द्रिक पंचांग के अनुसार नई दिल्ली में 6 मार्च 2027 की रात 12:07 से 12:57 तक (7 मार्च की शुरुआत में)। व्रत का पारण 7 मार्च सुबह 6:40 से दोपहर 1:46 के बीच।' },
       { q: 'महाशिवरात्रि का व्रत कब खोलें?', a: 'अगले दिन सुबह सूर्योदय के बाद, चतुर्दशी तिथि ख़त्म होने से पहले, शिव पूजा करके व्रत खोला जाता है। इसे पारण कहते हैं।' },
@@ -220,7 +219,6 @@ FEST_SEO_FEB['maha-shivratri'] = {
         ],
       },
     ],
-    links: { h: 'More for Maha Shivratri', items: [['/mantra/om-namah-shivaya/', '🕉️ Om Namah Shivaya — meaning and chanting'], ['/mantra/mahamrityunjaya-mantra/', '🙏 Mahamrityunjaya mantra'], ['/aarti/shiv-ji-ki-aarti/', '🪔 Shiv ji ki aarti']] },
     faq: [
       { only: '2027-03-06', q: 'When is nishita kaal on Maha Shivratri 2027?', a: 'According to Drik Panchang, for New Delhi it is 12:07 AM to 12:57 AM on the night of 6 March 2027 (the start of 7 March). Parana is on 7 March between 6:40 AM and 1:46 PM.' },
       { q: 'When should the Shivratri fast be broken?', a: 'The next morning after sunrise, before the Chaturdashi tithi ends, after a Shiva puja. This is called parana.' },
@@ -261,7 +259,6 @@ FEST_SEO_FEB['maha-shivratri'] = {
         ],
       },
     ],
-    links: { h: 'Mahashivratri se jude page', items: [['=/mantra/om-namah-shivaya/', '🕉️ Om Namah Shivaya — arth aur jaap'], ['=/mantra/mahamrityunjaya-mantra/', '🙏 Mahamrityunjaya mantra'], ['=/aarti/shiv-ji-ki-aarti/', '🪔 Shiv ji ki aarti']] },
     faq: [
       { only: '2027-03-06', q: 'Mahashivratri 2027 ka nishita kaal kab hai?', a: 'Drik Panchang ke hisaab se New Delhi mein 6 March 2027 ki raat 12:07 se 12:57 tak (7 March ki shuruaat mein). Vrat ka parana 7 March subah 6:40 se dopahar 1:46 ke beech.' },
       { q: 'Mahashivratri ka vrat kab kholein?', a: 'Agle din subah suryoday ke baad, Chaturdashi tithi khatam hone se pehle, Shiv puja karke vrat khola jaata hai. Ise parana kehte hain.' },
