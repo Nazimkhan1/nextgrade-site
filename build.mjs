@@ -97,7 +97,9 @@ import { GROUPS as BDAY, UI as BDAY_UI } from './src/birthday-pairs.mjs';
 import { RELS as BDAY_RELS1 } from './src/birthday-relations.mjs';
 import { RELS2 as BDAY_RELS2 } from './src/birthday-relations2.mjs';
 import { RELS3 as BDAY_RELS3 } from './src/birthday-relations3.mjs';
-const BDAY_RELS = [...BDAY_RELS1, ...BDAY_RELS2, ...BDAY_RELS3]; // part 2 (13 Dec 2026): bhabhi, jiju, dada-dadi, nana-nani, teacher; part 3 (14 Dec): boss, saas-sasur, baby
+import { RELS4A as BDAY_RELS4A } from './src/birthday-relations4a.mjs';
+import { RELS4B as BDAY_RELS4B } from './src/birthday-relations4b.mjs';
+const BDAY_RELS = [...BDAY_RELS1, ...BDAY_RELS2, ...BDAY_RELS3, ...BDAY_RELS4A, ...BDAY_RELS4B]; // part 2 (13 Dec 2026): bhabhi, jiju, dada-dadi, nana-nani, teacher; part 3 (14 Dec): boss, saas-sasur, baby; part 4 (1 Jan 2027): love, chacha-chachi, mama-mami, bua-mausi
 import { ARELS as ANNIV_RELS } from './src/anniversary-relations.mjs';
 import { NYRELS, NYREL_UI, NYREL_NEXT } from './src/newyear-relations.mjs';
 import { LOVE_PAGES, LOVE_SECTIONS, LOVE_UI, LOVE_LINK, LOVE_NEXT, lovePath, loveCount } from './src/love-wishes.mjs'; // 25 Dec 2026: /wishes/good-night/love/ + /wishes/good-morning/love/
@@ -2438,6 +2440,8 @@ Object.assign(CONTENT_FIX, { '/khel/': '2027-01-01', '/khel/kho-kho-rules/': '20
 Object.assign(CONTENT_FIX, { '/sehat/': '2027-01-01', '/sehat/diet-plan/': '2027-01-01', '/sehat/weight-loss-diet/': '2027-01-01', '/sehat/dincharya/': '2027-01-01', '/sehat/paani-kitna-piye/': '2027-01-01', '/sehat/ghar-par-exercise/': '2027-01-01', '/sehat/walking/': '2027-01-01', '/nuskhe/': '2027-01-01', '/nuskhe/garmi/': '2027-01-01', '/nuskhe/pet/': '2027-01-01', '/sehat/protein-wale-khane/': '2027-01-01', '/sehat/iron-wale-khane/': '2027-01-01', '/sehat/calcium-vitamin-d/': '2027-01-01', '/sehat/healthy-nashta/': '2027-01-01', '/calculator/protein-requirement/': '2027-01-01', '/sehat/weight-gain-diet/': '2027-01-01', '/sehat/achhi-neend/': '2027-01-01', '/sehat/immunity/': '2027-01-01', '/sehat/kamar-dard-exercise/': '2027-01-01' });
 // 1 Jan 2027: batch 5 calculators
 Object.assign(CONTENT_FIX, { '/calculator/school-admission-age/': '2027-01-01', '/calculator/cbse-passing-marks/': '2027-01-01', '/calculator/financial-year/': '2027-01-01', '/tools/moonrise/': '2027-01-01', '/tools/tracing-worksheet/': '2027-01-01', '/tools/tournament-fixture/': '2027-01-01', '/tools/cricket-scoreboard/': '2027-01-01' });
+// 1 Jan 2027: 4 new birthday relation pages (love, chacha-chachi, mama-mami, bua-mausi); main birthday page lists them
+Object.assign(CONTENT_FIX, { '/wishes/birthday/': '2027-01-01', '/wishes/birthday/love/': '2027-01-01', '/wishes/birthday/chacha-chachi/': '2027-01-01', '/wishes/birthday/mama-mami/': '2027-01-01', '/wishes/birthday/bua-mausi/': '2027-01-01' });
 // whole sections changed on one day (audit 3 Dec: RTO FAQs, regional-wishes English section + FAQ, full-form letter FAQs)
 // 30 Dec 2026: real change dates for the 29–30 Dec work (sitemap lastmod + Article dateModified)
 Object.assign(CONTENT_FIX, {
