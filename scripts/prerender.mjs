@@ -1,6 +1,6 @@
 // Prerender: the game and animated-wish pages fill their text (about, how to play, links)
 // with JavaScript, so the HTML that crawlers fetch is almost empty. After `node build.mjs`
-// this opens each of those pages in headless Chrome (Hindi, ?lang=hi) and writes the text
+// this opens each of those pages in headless Chrome (Hindi, ?lang=hi, unless the page sets prerender-lang) and writes the text
 // that JavaScript put into empty, visible elements back into docs/ — the same text a
 // visitor sees. On load the page's own script fills those elements again in the visitor's
 // language, so nothing changes for people. No npm packages: Chrome's --dump-dom + node http.
@@ -81,12 +81,14 @@ const elements = (html) => {
   return found;
 };
 
+// a page can ask for another language with <meta name="prerender-lang" content="en"> (1 Jan 2027: English typing test)
+const langOf = (src) => (src.match(/<meta name="prerender-lang" content="(hi|en|hinglish|bn)">/) || [, 'hi'])[1];
 const words = (s) => s.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 
 const prerender = (base, path) => {
   const file = join(OUT, path, 'index.html');
   const src = readFileSync(file, 'utf8');
-  return src.includes(MARK) ? Promise.resolve({ path, skipped: 'already' }) : dump(`${base}${path}?lang=hi`).then((dom) => {
+  return src.includes(MARK) ? Promise.resolve({ path, skipped: 'already' }) : dump(`${base}${path}?lang=${langOf(src)}`).then((dom) => {
     const own = elements(src);
     const rendered = elements(dom);
     const fills = [...own.values()]
@@ -100,7 +102,7 @@ const prerender = (base, path) => {
     const out = fills
       .sort((a, b) => b.e.start - a.e.start)
       .reduce((html, { e, inner }) => html.slice(0, e.start) + inner + html.slice(e.end), src)
-      .replace(/<html\b/, `<html ${MARK}="hi"`);
+      .replace(/<html\b/, `<html ${MARK}="${langOf(src)}"`);
     writeFileSync(file, out);
     return { path, ids: fills.map((f) => f.e.id), added: fills.reduce((n, f) => n + words(f.inner), 0) };
   });

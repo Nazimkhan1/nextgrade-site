@@ -14,10 +14,15 @@ document.addEventListener('click', (e) => {
 });
 
 // WhatsApp button next to a wish (15 Dec 2026): sends the wish text of its row.
+// 1 Jan 2027: a link to this page goes on its own line after the wish (GA4: shares bring real readers);
+// WhatsApp opens the text for editing, so the sender can remove the line before sending.
+const WA_MORE = { hi: 'और शुभकामनाएँ', bn: 'আরও শুভেচ্ছা', en: 'More wishes' };
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-wa]'); if (!b) return;
   const c = b.closest('li') && b.closest('li').querySelector('[data-copy]'); if (!c) return;
-  window.open(`https://wa.me/?text=${encodeURIComponent(c.getAttribute('data-copy'))}`, '_blank', 'noopener');
+  const lang = (document.documentElement.lang || 'en').slice(0, 2), more = WA_MORE[lang] || WA_MORE.en;
+  const link = `${location.origin}${location.pathname}?utm_source=whatsapp&utm_medium=social&utm_campaign=wish-share`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(`${c.getAttribute('data-copy')}\n\n${more} 👉 ${link}`)}`, '_blank', 'noopener');
 });
 
 // "<name> sends you …" — the name comes only from the link (?from=) and is shown as plain text.
