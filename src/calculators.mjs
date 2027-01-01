@@ -1850,7 +1850,7 @@ const calculators = [
     },
   },
   {
-    slug: 'youtube-earning', emoji: '💰', type: 'creator', updated: '2026-12-18', // Search P6: views ladder + how YouTube pays, 4 langs
+    slug: 'youtube-earning', emoji: '💰', type: 'creator', updated: '2027-01-01', // Search P6: views ladder + how YouTube pays, 4 langs; 1 Jan 2027: titles/descs answer the searched question (GSC: '1000 views' / '100k views on youtube money in india', pos ~9, CTR 0.07%)
     fields: [
       { name: 'plat', kind: 'select', options: ['yt', 'shorts', 'fb', 'blog'] },
       { name: 'views', kind: 'number', step: '1' },
@@ -1858,8 +1858,8 @@ const calculators = [
       { name: 'aud', kind: 'select', options: ['in', 'mix', 'world'] },
     ],
     hi: {
-      title: 'YouTube कमाई कैलकुलेटर — 1000 व्यूज़ पर कितने पैसे? (YouTube, Shorts, Facebook, ब्लॉग) | NextGrade',
-      desc: 'YouTube कमाई कैलकुलेटर हिंदी में: महीने के व्यूज़, टॉपिक और दर्शक कहाँ से हैं — डालें और जानें भारत में अंदाज़न कितनी कमाई हो सकती है। YouTube, Shorts, Facebook वीडियो और ब्लॉग (AdSense) के लिए; RPM और CPM का मतलब भी।',
+      title: 'YouTube पर 1000 व्यूज़ के कितने पैसे? ₹25–₹90, कैलकुलेटर | NextGrade',
+      desc: 'भारतीय दर्शकों पर लंबे वीडियो: 1,000 व्यूज़ ≈ ₹25–₹90, 1 लाख व्यूज़ ≈ ₹2,500–₹9,000। टॉपिक, Shorts और दर्शकों के हिसाब से अपना अंदाज़ा निकालें।',
       h1: '💰 YouTube कमाई कैलकुलेटर — 1000 व्यूज़ पर कितना पैसा?',
       lead: 'महीने के व्यूज़, चैनल का टॉपिक और दर्शक कहाँ से हैं — चुनें। हम बताएँगे अंदाज़न कितनी कमाई हो सकती है। यह पक्की रक़म नहीं, एक अनुमान की रेंज है।',
       label: { plat: 'कहाँ से कमाई', views: 'महीने के व्यूज़ (जैसे 100000)', niche: 'टॉपिक', aud: 'दर्शक कहाँ से' },
@@ -1884,8 +1884,8 @@ const calculators = [
       ],
     },
     en: {
-      title: 'YouTube Money Calculator India — Earnings per 1000 Views | NextGrade',
-      desc: 'YouTube earnings calculator for India: enter monthly views, your topic and where your viewers are, and get an estimated earning range. For YouTube videos, Shorts, Facebook video and blogs (AdSense), with RPM and CPM explained.',
+      title: 'YouTube Money for 1000 & 100K Views in India — Calculator | NextGrade',
+      desc: 'Indian viewers, long videos: 1,000 views ≈ ₹25–₹90 and 100K (1 lakh) views ≈ ₹2,500–₹9,000. Work out your own range by topic, Shorts and audience.',
       h1: '💰 YouTube Money Calculator — how much per 1000 views?',
       lead: 'Pick your monthly views, channel topic and where your viewers are. We show an estimated earning range — a guide, not a promise.',
       label: { plat: 'Earning from', views: 'Monthly views (e.g. 100000)', niche: 'Topic', aud: 'Where viewers are' },
@@ -1910,8 +1910,8 @@ const calculators = [
       ],
     },
     hinglish: {
-      title: 'YouTube Kamai Calculator — 1000 Views par Kitne Paise? (YouTube, Shorts, Facebook, Blog) | NextGrade',
-      desc: 'YouTube kamai calculator: mahine ke views, topic aur viewers kahan se hain — daalein aur jaanein India mein andaazan kitni kamai ho sakti hai. YouTube, Shorts, Facebook video aur blog (AdSense) ke liye; RPM aur CPM ka matlab bhi.',
+      title: 'YouTube par 1000 Views ke Kitne Paise? ₹25–₹90 | NextGrade',
+      desc: 'Indian viewers, lambe videos: 1,000 views ≈ ₹25–₹90, 1 lakh views ≈ ₹2,500–₹9,000. Topic, Shorts aur audience ke hisaab se apna andaaza nikaalein.',
       h1: '💰 YouTube Kamai Calculator — 1000 views par kitna paisa?',
       lead: 'Mahine ke views, channel ka topic aur viewers kahan se hain — chunein. Hum batayenge andaazan kitni kamai ho sakti hai. Yeh pakki rakam nahi, ek andaaze ki range hai.',
       label: { plat: 'Kahan se kamai', views: 'Mahine ke views (jaise 100000)', niche: 'Topic', aud: 'Viewers kahan se' },
@@ -1936,8 +1936,8 @@ const calculators = [
       ],
     },
     bn: {
-      title: 'YouTube আয় ক্যালকুলেটর — ১০০০ ভিউতে কত টাকা? (YouTube, Shorts, Facebook, ব্লগ) | NextGrade',
-      desc: 'YouTube আয় ক্যালকুলেটর: মাসের ভিউ, বিষয় আর দর্শক কোথা থেকে — দাও আর জেনে নাও ভারতে আনুমানিক কত আয় হতে পারে। YouTube, Shorts, Facebook ভিডিও আর ব্লগ (AdSense)-এর জন্য; RPM আর CPM-এর মানেও।',
+      title: 'YouTube-এ ১০০০ ভিউতে কত টাকা? ₹২৫–₹৯০ — আয় ক্যালকুলেটর | NextGrade',
+      desc: 'ভারতীয় দর্শক, লম্বা ভিডিও: ১,০০০ ভিউ ≈ ₹২৫–₹৯০, ১ লাখ ভিউ ≈ ₹২,৫০০–₹৯,০০০। বিষয়, Shorts আর দর্শক অনুযায়ী নিজের হিসাব করুন।',
       h1: '💰 YouTube আয় ক্যালকুলেটর — ১০০০ ভিউতে কত টাকা?',
       lead: 'মাসের ভিউ, চ্যানেলের বিষয় আর দর্শক কোথা থেকে — বেছে নাও। আমরা দেখাব আনুমানিক কত আয় হতে পারে। এটা নিশ্চিত অঙ্ক নয়, একটা আন্দাজের সীমা।',
       label: { plat: 'কোথা থেকে আয়', views: 'মাসের ভিউ (যেমন 100000)', niche: 'বিষয়', aud: 'দর্শক কোথা থেকে' },
