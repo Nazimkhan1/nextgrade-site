@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>फ़ोटो Blur करें — नंबर, चेहरा, पता छिपाएँ, Free | NextGrade</title>
+<meta name="description" content="फ़ोटो में मोबाइल नंबर, चेहरा, पता, गाड़ी नंबर या आधार नंबर पर blur, pixel या काला डिब्बा लगाएँ। Location data भी हटता है। Free, कुछ अपलोड नहीं होता।">
+<meta name="theme-color" content="#5a4e8c">
+<link rel="canonical" href="https://nextgrade.in/tools/photo-blur/">
+<meta property="og:title" content="फ़ोटो Blur करें — नंबर, चेहरा, पता छिपाएँ | NextGrade">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Photo Blur — hide numbers, faces and addresses","url":"https://nextgrade.in/tools/photo-blur/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script type="application/ld+json" id="faqLd"></script>
+<style>
+:root { --bg: #f2f0f8; --card: #fff; --ink: #1d1a33; --muted: #5b5673; --brand: #5a4e8c; --line: #d9d4ea; --soft: #f7f6fb; --ok: #2b8a3e; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px 24px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input { font: inherit; }
+.langsel { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin: 14px 0; box-shadow: 0 6px 20px rgba(90, 78, 140, .08); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.big { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1 1 180px; padding: 15px; font-size: 18px; font-weight: 800; border: 0; border-radius: 16px; background: var(--brand); color: #fff; cursor: pointer; }
+.big:disabled { opacity: .5; cursor: default; }
+.btn { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 12px; padding: 8px 12px; cursor: pointer; font-weight: 600; }
+.btn:disabled { opacity: .45; cursor: default; }
+.drop { margin-top: 12px; border: 2px dashed var(--line); border-radius: 16px; padding: 18px; text-align: center; color: var(--muted); }
+.drop.over { border-color: var(--brand); background: var(--soft); }
+@media (pointer: coarse) { .drop { display: none; } }
+label.f { display: block; font-weight: 700; margin: 12px 0 4px; }
+input[type=range] { width: 100%; accent-color: var(--brand); }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg button { flex: 1 1 90px; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 9px 8px; cursor: pointer; font-weight: 600; }
+.seg button[aria-pressed=true] { background: var(--brand); color: #fff; border-color: var(--brand); }
+.pv { margin-top: 12px; text-align: center; background: repeating-conic-gradient(#f1f3f5 0 25%, #fff 0 50%) 0 0 / 20px 20px; border: 1px solid var(--line); border-radius: 14px; padding: 8px; }
+.pv canvas { max-width: 100%; height: auto; box-shadow: 0 2px 10px rgba(0, 0, 0, .15); background: #fff; touch-action: none; cursor: crosshair; display: block; margin: 0 auto; }
+.meta { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+.note { border-radius: 12px; padding: 10px 12px; margin: 10px 0; font-size: 15px; }
+.note.err { background: #fff5f5; border: 1px solid #ffc9c9; color: #a61e1e; }
+.note.tip { background: #fff9db; border: 1px solid #ffe066; }
+.note.okay { background: #ebfbee; border: 1px solid #b2f2bb; }
+.hidden { display: none !important; }
+.info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 8px 0 6px; }
+details.faq { border-top: 1px solid var(--line); padding: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin: 18px 0; }
+footer a { color: var(--muted); }
+#selftest { white-space: pre-wrap; background: #111; color: #9f9; padding: 10px; font-size: 12px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" id="home" href="https://nextgrade.in/tools/">🫥 NextGrade Tools<small data-t="brandSub"></small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+  <div class="privacy">🔒 <span data-t="privacy"></span></div>
+
+  <div class="card">
+    <div class="row">
+      <button class="big" id="pickBtn" type="button">📂 <span data-t="pick"></span></button>
+      <input type="file" id="file" accept="image/jpeg,image/png,image/webp" class="hidden">
+    </div>
+    <div class="drop" id="drop" data-t="drop"></div>
+    <p class="meta hidden" id="fileMeta"></p>
+    <div class="note err hidden" id="err"></div>
+
+    <label class="f" data-t="modeL"></label>
+    <div class="seg" id="modeSeg"><button type="button" data-m="blur"></button><button type="button" data-m="pixel"></button><button type="button" data-m="black"></button></div>
+    <div id="strBox"><label class="f" for="str"><span data-t="strengthL"></span> <span id="strV"></span></label><input type="range" id="str" min="1" max="10" value="6"></div>
+    <div class="note tip" id="numTip"></div>
+
+    <div class="pv hidden" id="pvBox">
+      <canvas id="pv" width="10" height="10"></canvas>
+      <p class="meta" id="hint" data-t="hint"></p>
+      <div class="row" style="justify-content:center;margin-top:8px">
+        <button class="btn" id="undoBtn" type="button" disabled>↶ <span data-t="undo"></span></button>
+        <button class="btn" id="clearBtn" type="button" disabled>✕ <span data-t="clear"></span></button>
+        <button class="btn" id="wholeBtn" type="button">◼ <span data-t="whole"></span></button>
+        <span class="meta" id="count"></span>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="big" id="goBtn" type="button" disabled>⬇️ <span data-t="download"></span></button></div>
+    <div class="note okay hidden" id="done"></div>
+  </div>
+
+  <section class="info" id="article"></section>
+  <section class="info"><h2 data-t="faqH"></h2><div id="faqList"></div></section>
+  <footer>© <span id="year">2027</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/tools/watermark/">Watermark</a> · <a href="https://nextgrade.in/tools/image-crop/">Image crop</a> · <a href="https://nextgrade.in/tools/image-compress/">Image compress</a> · <a href="https://nextgrade.in/tools/aadhaar-print/">Aadhaar print</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a></footer>
+</div>
+
+<script>
+'use strict';
+const HEAD_TITLE = document.title, HEAD_DESC = (document.querySelector('meta[name=description]') || {}).content || '';
+// ---------- pure helpers (checked by ?selftest)
+// a drag from any corner to any corner → a rectangle
+const normRect = (x1, y1, x2, y2) => ({ x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h: Math.abs(y2 - y1) });
+// whole pixels, kept inside the photo
+const clampRect = (r, W, H) => {
+  const x = Math.max(0, Math.min(W, Math.floor(r.x))), y = Math.max(0, Math.min(H, Math.floor(r.y)));
+  const x2 = Math.max(0, Math.min(W, Math.ceil(r.x + r.w))), y2 = Math.max(0, Math.min(H, Math.ceil(r.y + r.h)));
+  return { x, y, w: x2 - x, h: y2 - y };
+};
+// pixel block: 1 → about 7% of the box's short side, 10 → about 34% (2–3 blocks across: text can't be read)
+const blockFor = (w, h, s) => Math.max(4, Math.round(Math.min(w, h) * (0.04 + s * 0.03)));
+// blur: shrink by this factor and grow back; measured on the whole photo so a face blurs the same in a big or small photo
+const blurFor = (W, H, s) => Math.max(2, Math.round(Math.max(W, H) * (0.002 + s * 0.0025)));
+const hitTest = (regions, x, y) => { for (let i = regions.length - 1; i >= 0; i--) { const r = regions[i]; if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) return i; } return -1; };
+const outName = (name, ext) => `${(String(name || '').replace(/\.[^.]+$/, '').replace(/[^\w\u0900-\u097F\u0980-\u09FF-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'photo')}-blur.${ext}`;
+const MAX_PX = 50e6;
+
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+// effects work on a canvas already holding the photo; each stays strictly inside its box
+const fxBlack = (ctx, r) => { ctx.save(); ctx.fillStyle = '#000'; ctx.fillRect(r.x, r.y, r.w, r.h); ctx.restore(); };
+const fxPixel = (ctx, r, s) => {
+  const b = blockFor(r.w, r.h, s), tw = Math.max(1, Math.ceil(r.w / b)), th = Math.max(1, Math.ceil(r.h / b));
+  const t = mk(tw, th), tx = t.getContext('2d'); tx.imageSmoothingEnabled = true; tx.imageSmoothingQuality = 'high';
+  tx.drawImage(ctx.canvas, r.x, r.y, r.w, r.h, 0, 0, r.w / b, r.h / b); // one colour per block (edge blocks stretched a little)
+  ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip(); ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(t, 0, 0, tw, th, r.x, r.y, tw * b, th * b); ctx.restore();
+};
+const fxBlur = (ctx, r, s) => {
+  const W = ctx.canvas.width, H = ctx.canvas.height, d = blurFor(W, H, s), pad = d * 2;
+  const sx = Math.max(0, r.x - pad), sy = Math.max(0, r.y - pad), sw = Math.min(W, r.x + r.w + pad) - sx, sh = Math.min(H, r.y + r.h + pad) - sy;
+  const tw = Math.max(1, Math.round(sw / d)), th = Math.max(1, Math.round(sh / d));
+  const t = mk(tw, th), tx = t.getContext('2d'); tx.imageSmoothingEnabled = true; tx.imageSmoothingQuality = 'high';
+  tx.drawImage(ctx.canvas, sx, sy, sw, sh, 0, 0, tw, th);
+  // grow back in two steps for a softer look
+  const mw = Math.max(1, Math.min(sw, tw * 4)), mh = Math.max(1, Math.min(sh, th * 4)), m = mk(mw, mh), mx = m.getContext('2d');
+  mx.imageSmoothingEnabled = true; mx.imageSmoothingQuality = 'high'; mx.drawImage(t, 0, 0, mw, mh);
+  ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(m, 0, 0, mw, mh, sx, sy, sw, sh); ctx.restore();
+};
+// draw the photo at `scale` and apply every box in order (boxes are in full-size photo pixels)
+const render = (canvas, img, regions, scale) => {
+  const W = Math.max(1, Math.round(img.naturalWidth * scale)), H = Math.max(1, Math.round(img.naturalHeight * scale));
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d'); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, 0, W, H);
+  for (const g of regions) {
+    const r = clampRect({ x: g.x * scale, y: g.y * scale, w: g.w * scale, h: g.h * scale }, W, H);
+    if (r.w < 1 || r.h < 1) continue;
+    if (g.mode === 'black') fxBlack(ctx, r); else if (g.mode === 'pixel') fxPixel(ctx, r, g.s); else fxBlur(ctx, r, g.s);
+  }
+  return canvas;
+};
+// full-size output, re-encoded from the canvas: no EXIF, no GPS, same width and height
+const photoOut = (img, regions, type) => new Promise((res, rej) => {
+  if (img.naturalWidth * img.naturalHeight > MAX_PX) { rej(new Error('big')); return; }
+  const c = render(mk(1, 1), img, regions, 1);
+  c.toBlob((b) => (b ? res(b) : rej(new Error('encode'))), type, 0.92);
+});
+
+const T = {
+  hinglish: {
+    brandSub: 'Free tools · kuch upload nahi hota', title: '🫥 Photo blur karo — number, chehra, pata chhupao',
+    sub: 'Photo ya screenshot chuniye aur jis hisse ko chhupana hai us par ungli se dabba kheenchiye — blur, pixel ya kaala dabba. Mobile number, Aadhaar, gaadi ka number, pata ya bachche ka chehra, sab chhup jaata hai.',
+    privacy: 'Photo aapke phone ke andar hi badalti hai. Kahin upload nahi hoti, aur nayi photo se location (GPS) jaankari bhi hat jaati hai.',
+    pick: 'Photo chuniye', drop: 'Ya photo yahan chhodiye (computer par).', footer: 'free photo blur tool',
+    modeL: 'Kaise chhupana hai', modes: { blur: '💧 Blur', pixel: '▦ Pixel', black: '⬛ Kaala dabba' }, strengthL: 'Taakat',
+    numTip: '💡 Number, OTP, UPI ID ya Aadhaar ke liye “Kaala dabba” chuniye. Halka blur kabhi-kabhi wapas padha ja sakta hai; kaala dabba asli akshar poori tarah mita deta hai.',
+    hint: 'Photo par ungli ya mouse se kheench kar dabba banaiye. Kisi dabbe par tap karein to use chun kar tarika ya taakat badal sakte hain.',
+    undo: 'Undo', clear: 'Sab hatao', whole: 'Poori photo blur', count: (n) => `${n} ${n === 1 ? 'dabba' : 'dabbe'}`,
+    download: 'Download', working: 'Bana rahe hain…', doneMsg: (n) => `✅ Ho gaya — ${n}. File aapke Downloads mein hai. Is photo mein location ya camera ki chhupi jaankari nahi hai.`,
+    errType: 'Yeh file nahi chalegi. JPG, PNG ya WebP photo chuniye.', errLoad: 'Photo khul nahi paayi. Doosri photo ya screenshot try kijiye.', errBig: 'Photo bahut badi hai — pehle use chhota kijiye (Image resize tool se).', errNone: 'Pehle photo par kam se kam ek dabba kheenchiye.',
+    faqH: 'Aksar poochhe jaane wale sawal',
+    article: `<h2>Photo mein kya chhupana chahiye?</h2><p>Hum roz screenshot aur photo WhatsApp, Facebook aur Instagram par daalte hain — UPI payment ka screenshot, parcel ki photo, chat, form ya kisi document ki copy. In mein aksar aisi jaankari hoti hai jo sabke saamne nahi aani chahiye: mobile number, ghar ka pata, gaadi ka number, Aadhaar ya PAN number, bank khaata, UPI ID, QR code, ya kisi bachche ka chehra. Yeh tool aapko photo ke kisi bhi hisse par ungli se dabba kheench kar use blur karne, pixel (mosaic) banane ya poori tarah kaale dabbe se dhakne deta hai. Baaki photo bilkul waisi hi rehti hai, aur lambai-chaudai bhi wahi rehti hai.</p>
+<h2>Kaise use karein — 4 kadam</h2><ul><li><b>Photo chuniye:</b> “Photo chuniye” dabaiye — JPG, PNG ya WebP, gallery ki photo ya screenshot.</li><li><b>Tarika chuniye:</b> Blur (dhundla), Pixel (chhote chaukor) ya Kaala dabba.</li><li><b>Dabba kheenchiye:</b> jis hisse ko chhupana hai, uske ek kone se doosre kone tak ungli ya mouse kheenchiye. Jitne chahein utne dabbe banaiye. Kisi dabbe par tap karke uska tarika ya taakat badal sakte hain; galti ho to “Undo”.</li><li><b>Download:</b> “Download” dabaiye. Nayi photo naam ke aage “-blur” ke saath aapke phone mein save hogi.</li></ul>
+<h2>Number aur likhaai ke liye kaala dabba kyun behtar hai</h2><p>Sach yeh hai ki halka blur kabhi-kabhi wapas padha ja sakta hai. Agar number bade aksharon mein ho aur blur kam ho, to koi dhyaan se dekh kar ya software se andaza laga sakta hai ki neeche kya likha tha — kyunki blur asli akshar ko sirf faila deta hai, mitaata nahi. Isliye mobile number, Aadhaar number, bank khaata, OTP, password aur UPI ID ke liye <b>kaala dabba</b> chuniye — woh asli pixel ko poori tarah hata deta hai. Pixel bhi chalega, par taakat poori (8–10) rakhiye taaki har akshar ek-do chaukor mein samaa jaaye. Chehre ke liye blur ya pixel theek hai, kyunki wahan photo ka accha dikhna bhi zaroori hota hai.</p>
+<h2>Post karne se pehle yeh zaroor chhupaiye</h2><ul><li><b>UPI payment ka screenshot:</b> transaction ID theek hai, par apna mobile number, UPI ID aur bank khaate ke ank chhupa dijiye.</li><li><b>Chat ke screenshot:</b> doosre logon ke naam, number aur profile photo — unki marzi ke bina inhe public mat kijiye.</li><li><b>Parcel aur courier:</b> dabbe par chhapa label poora pata aur phone number batata hai. Unboxing photo se pehle label dhak dijiye.</li><li><b>Documents:</b> marksheet, ticket, boarding pass, bill ya form ki photo mein roll number, PNR, barcode aur QR code bhi chhupa dijiye — barcode se poori jaankari padhi ja sakti hai.</li><li><b>Gaadi aur ghar:</b> number plate, ghar ka number aur gali ka naam.</li></ul>
+<h2>Bachchon ki photo — thoda dhyaan</h2><p>Bachchon ki photo online daalte waqt unka chehra, school ki dress par school ka naam, aur ghar ke aas-paas ki pehchaan chhupane se unki suraksha badhti hai. Public post ya bade group mein bhejni ho to chehra blur kar dijiye, ya aisi photo chuniye jismein school ka naam na dikhe. Yeh tool photo se location (GPS) jaankari bhi hata deta hai, jo aksar phone camera chupke se jod deta hai.</p>
+<h2>Aadhaar number kaise chhupayein</h2><p>Aadhaar ki copy kahin deni ho to pehle 8 ank dhak dena accha hai — sirf aakhri 4 ank dikhte rahein. Is tool mein kaala dabba chun kar pehle 8 ank par kheench dijiye. UIDAI khud bhi “masked Aadhaar” deta hai: myAadhaar website se Aadhaar download karte waqt “masked Aadhaar” chuniye, usmein pehle 8 ank pehle se chhupe hote hain aur yeh zyaadatar jagah maanya hai. Copy par “Only for ___” likhne ke liye hamara <a href="/tools/watermark/">watermark tool</a> bhi dekhiye.</p>
+<h2>Location aur chhupi jaankari (EXIF)</h2><p>Phone se kheenchi photo ke andar aksar chhupi jaankari hoti hai — kis din, kis phone se, aur kabhi-kabhi kis jagah (GPS) photo li gayi. Is tool se nikli photo naye sire se banti hai, isliye usmein yeh chhupi jaankari (EXIF, location) nahi jaati. Sirf dikhne wali photo bachti hai.</p>
+<h2>Aapki photo kahin nahi jaati</h2><p>Saara kaam aapke phone ya computer ke browser ke andar hota hai. Photo kisi server par upload nahi hoti, koi login nahi chahiye, aur ek baar page khul jaaye to internet band hone par bhi tool chalta hai. Asli photo aapke phone mein waisi hi rehti hai — nayi photo alag file mein banti hai. Yeh tool NextGrade team ne roz ki zaroorat ke liye banaya hai.</p>`,
+    faq: [
+      ['Kya yeh photo blur tool free hai, app chahiye?', 'Haan, poori tarah free hai aur koi app install nahi karni. Browser mein hi chalta hai — Android, iPhone aur computer sab par. Koi login ya sign-up nahi.'],
+      ['Kya meri photo kahin upload hoti hai?', 'Nahi. Blur, pixel aur kaala dabba sab aapke phone ke andar lagta hai. Isliye Aadhaar, bank ya parivaar ki photo par bhi bina darr ke use kar sakte hain.'],
+      ['Mobile number chhupane ke liye blur ya kaala dabba?', 'Kaala dabba. Halka blur kabhi-kabhi wapas padha ja sakta hai, kaala dabba asli akshar poori tarah mita deta hai. Pixel chunein to taakat 8–10 rakhiye.'],
+      ['Kya photo ki quality ya size kam hoga?', 'Lambai-chaudai bilkul wahi rehti hai. PNG photo PNG hi rehti hai; JPG dobara save hoti hai (acchi quality par), isliye file size thoda upar-neeche ho sakta hai.'],
+      ['Kya koi baad mein blur hata sakta hai?', 'Nayi photo mein kaala dabba ya tez pixel wapas nahi hata sakte. Asli photo sirf aapke phone mein rehti hai — use kisi ko mat bhejiye, sirf “-blur” wali photo bhejiye.'],
+    ],
+  },
+  hi: {
+    brandSub: 'फ़्री टूल्स · कुछ अपलोड नहीं होता', title: '🫥 फ़ोटो Blur करें — नंबर, चेहरा, पता छिपाएँ',
+    sub: 'फ़ोटो या स्क्रीनशॉट चुनें और जिस हिस्से को छिपाना है उस पर उँगली से डिब्बा खींचें — blur, pixel या काला डिब्बा। मोबाइल नंबर, आधार, गाड़ी का नंबर, पता या बच्चे का चेहरा, सब छिप जाता है।',
+    privacy: 'फ़ोटो आपके फ़ोन के अंदर ही बदलती है। कहीं अपलोड नहीं होती, और नई फ़ोटो से लोकेशन (GPS) की जानकारी भी हट जाती है।',
+    pick: 'फ़ोटो चुनें', drop: 'या फ़ोटो यहाँ छोड़ें (कंप्यूटर पर)।', footer: 'फ़्री फ़ोटो blur टूल',
+    modeL: 'कैसे छिपाना है', modes: { blur: '💧 Blur', pixel: '▦ Pixel', black: '⬛ काला डिब्बा' }, strengthL: 'ताक़त',
+    numTip: '💡 नंबर, OTP, UPI ID या आधार के लिए “काला डिब्बा” चुनें। हल्का blur कभी-कभी वापस पढ़ा जा सकता है; काला डिब्बा असली अक्षर पूरी तरह मिटा देता है।',
+    hint: 'फ़ोटो पर उँगली या माउस से खींचकर डिब्बा बनाएँ। किसी डिब्बे पर टैप करें तो उसे चुनकर तरीक़ा या ताक़त बदल सकते हैं।',
+    undo: 'Undo', clear: 'सब हटाएँ', whole: 'पूरी फ़ोटो blur', count: (n) => `${n} ${n === 1 ? 'डिब्बा' : 'डिब्बे'}`,
+    download: 'डाउनलोड', working: 'बना रहे हैं…', doneMsg: (n) => `✅ हो गया — ${n}। फ़ाइल आपके Downloads में है। इस फ़ोटो में लोकेशन या कैमरे की छिपी जानकारी नहीं है।`,
+    errType: 'यह फ़ाइल नहीं चलेगी। JPG, PNG या WebP फ़ोटो चुनें।', errLoad: 'फ़ोटो खुल नहीं पाई। दूसरी फ़ोटो या स्क्रीनशॉट आज़माएँ।', errBig: 'फ़ोटो बहुत बड़ी है — पहले उसे छोटा करें (Image resize टूल से)।', errNone: 'पहले फ़ोटो पर कम से कम एक डिब्बा खींचें।',
+    faqH: 'अक्सर पूछे जाने वाले सवाल',
+    article: `<h2>फ़ोटो में क्या छिपाना चाहिए?</h2><p>हम रोज़ स्क्रीनशॉट और फ़ोटो WhatsApp, Facebook और Instagram पर डालते हैं — UPI पेमेंट का स्क्रीनशॉट, पार्सल की फ़ोटो, चैट, फ़ॉर्म या किसी डॉक्यूमेंट की कॉपी। इनमें अक्सर ऐसी जानकारी होती है जो सबके सामने नहीं आनी चाहिए: मोबाइल नंबर, घर का पता, गाड़ी का नंबर, आधार या PAN नंबर, बैंक खाता, UPI ID, QR कोड, या किसी बच्चे का चेहरा। यह टूल आपको फ़ोटो के किसी भी हिस्से पर उँगली से डिब्बा खींचकर उसे blur करने, pixel (मोज़ेक) बनाने या पूरी तरह काले डिब्बे से ढकने देता है। बाक़ी फ़ोटो बिल्कुल वैसी ही रहती है, और लंबाई-चौड़ाई भी वही रहती है।</p>
+<h2>कैसे इस्तेमाल करें — 4 क़दम</h2><ul><li><b>फ़ोटो चुनें:</b> “फ़ोटो चुनें” दबाएँ — JPG, PNG या WebP, गैलरी की फ़ोटो या स्क्रीनशॉट।</li><li><b>तरीक़ा चुनें:</b> Blur (धुँधला), Pixel (छोटे चौकोर) या काला डिब्बा।</li><li><b>डिब्बा खींचें:</b> जिस हिस्से को छिपाना है, उसके एक कोने से दूसरे कोने तक उँगली या माउस खींचें। जितने चाहें उतने डिब्बे बनाएँ। किसी डिब्बे पर टैप करके उसका तरीक़ा या ताक़त बदल सकते हैं; ग़लती हो तो “Undo” दबाएँ।</li><li><b>डाउनलोड:</b> “डाउनलोड” दबाएँ। नई फ़ोटो नाम के आगे “-blur” के साथ आपके फ़ोन में सेव होगी।</li></ul>
+<h2>नंबर और लिखावट के लिए काला डिब्बा क्यों बेहतर है</h2><p>सच यह है कि हल्का blur कभी-कभी वापस पढ़ा जा सकता है। अगर नंबर बड़े अक्षरों में हो और blur कम हो, तो कोई ध्यान से देखकर या सॉफ़्टवेयर से अंदाज़ा लगा सकता है कि नीचे क्या लिखा था — क्योंकि blur असली अक्षर को सिर्फ़ फैला देता है, मिटाता नहीं। इसलिए मोबाइल नंबर, आधार नंबर, बैंक खाता, OTP, पासवर्ड और UPI ID के लिए <b>काला डिब्बा</b> चुनें — वह असली पिक्सल को पूरी तरह हटा देता है। Pixel भी चलेगा, पर ताक़त पूरी (8–10) रखें ताकि हर अक्षर एक-दो चौकोर में समा जाए। चेहरे के लिए blur या pixel ठीक है, क्योंकि वहाँ फ़ोटो का अच्छा दिखना भी ज़रूरी होता है।</p>
+<h2>पोस्ट करने से पहले यह ज़रूर छिपाएँ</h2><ul><li><b>UPI पेमेंट का स्क्रीनशॉट:</b> ट्रांज़ैक्शन ID ठीक है, पर अपना मोबाइल नंबर, UPI ID और बैंक खाते के अंक छिपा दें।</li><li><b>चैट के स्क्रीनशॉट:</b> दूसरे लोगों के नाम, नंबर और प्रोफ़ाइल फ़ोटो — उनकी मर्ज़ी के बिना इन्हें सार्वजनिक न करें।</li><li><b>पार्सल और कूरियर:</b> डिब्बे पर छपा लेबल पूरा पता और फ़ोन नंबर बताता है। अनबॉक्सिंग फ़ोटो से पहले लेबल ढक दें।</li><li><b>डॉक्यूमेंट:</b> मार्कशीट, टिकट, बोर्डिंग पास, बिल या फ़ॉर्म की फ़ोटो में रोल नंबर, PNR, बारकोड और QR कोड भी छिपा दें — बारकोड से पूरी जानकारी पढ़ी जा सकती है।</li><li><b>गाड़ी और घर:</b> नंबर प्लेट, मकान नंबर और गली का नाम।</li></ul>
+<h2>बच्चों की फ़ोटो — थोड़ा ध्यान</h2><p>बच्चों की फ़ोटो ऑनलाइन डालते समय उनका चेहरा, स्कूल की ड्रेस पर स्कूल का नाम, और घर के आस-पास की पहचान छिपाने से उनकी सुरक्षा बढ़ती है। सार्वजनिक पोस्ट या बड़े ग्रुप में भेजनी हो तो चेहरा blur कर दें, या ऐसी फ़ोटो चुनें जिसमें स्कूल का नाम न दिखे। यह टूल फ़ोटो से लोकेशन (GPS) की जानकारी भी हटा देता है, जो अक्सर फ़ोन का कैमरा चुपचाप जोड़ देता है।</p>
+<h2>आधार नंबर कैसे छिपाएँ</h2><p>आधार की कॉपी कहीं देनी हो तो पहले 8 अंक ढक देना अच्छा है — सिर्फ़ आख़िरी 4 अंक दिखते रहें। इस टूल में काला डिब्बा चुनकर पहले 8 अंकों पर खींच दें। UIDAI ख़ुद भी “मास्क्ड आधार” देता है: myAadhaar वेबसाइट से आधार डाउनलोड करते समय “masked Aadhaar” चुनें, उसमें पहले 8 अंक पहले से छिपे होते हैं और यह ज़्यादातर जगह मान्य है। कॉपी पर “Only for ___” लिखने के लिए हमारा <a href="/tools/watermark/">वॉटरमार्क टूल</a> भी देखें।</p>
+<h2>लोकेशन और छिपी जानकारी (EXIF)</h2><p>फ़ोन से खींची फ़ोटो के अंदर अक्सर छिपी जानकारी होती है — किस दिन, किस फ़ोन से, और कभी-कभी किस जगह (GPS) फ़ोटो ली गई। इस टूल से निकली फ़ोटो नए सिरे से बनती है, इसलिए उसमें यह छिपी जानकारी (EXIF, लोकेशन) नहीं जाती। सिर्फ़ दिखने वाली फ़ोटो बचती है।</p>
+<h2>आपकी फ़ोटो कहीं नहीं जाती</h2><p>सारा काम आपके फ़ोन या कंप्यूटर के ब्राउज़र के अंदर होता है। फ़ोटो किसी सर्वर पर अपलोड नहीं होती, कोई लॉगिन नहीं चाहिए, और एक बार पेज खुल जाए तो इंटरनेट बंद होने पर भी टूल चलता है। असली फ़ोटो आपके फ़ोन में वैसी ही रहती है — नई फ़ोटो अलग फ़ाइल में बनती है। यह टूल NextGrade team ने रोज़ की ज़रूरत के लिए बनाया है।</p>`,
+    faq: [
+      ['क्या यह फ़ोटो blur टूल फ़्री है, ऐप चाहिए?', 'हाँ, पूरी तरह फ़्री है और कोई ऐप इंस्टॉल नहीं करनी। ब्राउज़र में ही चलता है — Android, iPhone और कंप्यूटर सब पर। कोई लॉगिन या साइन-अप नहीं।'],
+      ['क्या मेरी फ़ोटो कहीं अपलोड होती है?', 'नहीं। Blur, pixel और काला डिब्बा सब आपके फ़ोन के अंदर लगता है। इसलिए आधार, बैंक या परिवार की फ़ोटो पर भी बिना डर के इस्तेमाल कर सकते हैं।'],
+      ['मोबाइल नंबर छिपाने के लिए blur या काला डिब्बा?', 'काला डिब्बा। हल्का blur कभी-कभी वापस पढ़ा जा सकता है, काला डिब्बा असली अक्षर पूरी तरह मिटा देता है। Pixel चुनें तो ताक़त 8–10 रखें।'],
+      ['क्या फ़ोटो की क्वालिटी या साइज़ कम होगा?', 'लंबाई-चौड़ाई बिल्कुल वही रहती है। PNG फ़ोटो PNG ही रहती है; JPG दोबारा सेव होती है (अच्छी क्वालिटी पर), इसलिए फ़ाइल साइज़ थोड़ा ऊपर-नीचे हो सकता है।'],
+      ['क्या कोई बाद में blur हटा सकता है?', 'नई फ़ोटो में काला डिब्बा या तेज़ pixel वापस नहीं हटाया जा सकता। असली फ़ोटो सिर्फ़ आपके फ़ोन में रहती है — उसे किसी को न भेजें, सिर्फ़ “-blur” वाली फ़ोटो भेजें।'],
+    ],
+  },
+  en: {
+    brandSub: 'Free tools · nothing is uploaded', title: '🫥 Blur a Photo — Hide Numbers, Faces, Addresses',
+    sub: 'Pick a photo or screenshot and drag a box over the part you want to hide — blur, pixelate or a solid black box. Mobile numbers, Aadhaar, number plates, addresses or a child’s face, all hidden.',
+    privacy: 'The photo is changed inside your phone. It is never uploaded, and the new photo also loses its location (GPS) data.',
+    pick: 'Choose a photo', drop: 'Or drop a photo here (on a computer).', footer: 'free photo blur tool',
+    modeL: 'How to hide it', modes: { blur: '💧 Blur', pixel: '▦ Pixelate', black: '⬛ Black box' }, strengthL: 'Strength',
+    numTip: '💡 For numbers, OTPs, UPI IDs or Aadhaar, use the “Black box”. A light blur can sometimes be read back; a black box wipes the real letters out completely.',
+    hint: 'Drag with your finger or mouse on the photo to draw a box. Tap a box to select it and change its style or strength.',
+    undo: 'Undo', clear: 'Remove all', whole: 'Blur whole photo', count: (n) => `${n} box${n === 1 ? '' : 'es'}`,
+    download: 'Download', working: 'Working…', doneMsg: (n) => `✅ Done — ${n}. The file is in your Downloads. This photo carries no location or camera data.`,
+    errType: 'This file won’t work. Choose a JPG, PNG or WebP photo.', errLoad: 'The photo could not be opened. Try another photo or screenshot.', errBig: 'The photo is too big — make it smaller first (with the Image resize tool).', errNone: 'First draw at least one box on the photo.',
+    faqH: 'Frequently asked questions',
+    article: `<h2>What should you hide in a photo?</h2><p>Every day we post screenshots and photos on WhatsApp, Facebook and Instagram — a UPI payment screenshot, a parcel, a chat, a form or a copy of a document. They often carry things that should not be public: a mobile number, a home address, a vehicle number, an Aadhaar or PAN number, a bank account, a UPI ID, a QR code, or a child’s face. This tool lets you drag a box over any part of the photo and blur it, pixelate it (mosaic) or cover it with a solid black box. The rest of the photo stays exactly as it was, at the same width and height.</p>
+<h2>How to use it — 4 steps</h2><ul><li><b>Choose a photo:</b> tap “Choose a photo” — a JPG, PNG or WebP from your gallery, or a screenshot.</li><li><b>Pick a style:</b> Blur (soft), Pixelate (small squares) or Black box.</li><li><b>Draw boxes:</b> drag your finger or mouse from one corner of the part to hide to the opposite corner. Draw as many boxes as you need. Tap a box to change its style or strength; use “Undo” for mistakes.</li><li><b>Download:</b> tap “Download”. The new photo is saved with “-blur” added to its name.</li></ul>
+<h2>Why a black box is better for numbers and text</h2><p>The honest truth is that a light blur can sometimes be read back. If the number is large and the blur is weak, someone looking closely — or using software — can guess what was underneath, because blur only spreads the letters out; it does not remove them. So for mobile numbers, Aadhaar numbers, bank accounts, OTPs, passwords and UPI IDs, choose the <b>black box</b>: it replaces the real pixels completely. Pixelate also works, but keep the strength high (8–10) so that each letter falls inside one or two squares. For faces, blur or pixelate is fine, because there the photo should still look good.</p>
+<h2>Hide these before you post</h2><ul><li><b>UPI payment screenshots:</b> the transaction ID is fine, but hide your mobile number, UPI ID and bank account digits.</li><li><b>Chat screenshots:</b> other people’s names, numbers and profile photos — do not make them public without their consent.</li><li><b>Parcels and couriers:</b> the label on the box shows your full address and phone number. Cover it before posting an unboxing photo.</li><li><b>Documents:</b> in photos of mark sheets, tickets, boarding passes, bills or forms, also hide roll numbers, PNRs, barcodes and QR codes — a barcode can be read in full.</li><li><b>Vehicle and home:</b> number plates, house numbers and street names.</li></ul>
+<h2>Children’s photos — a little care</h2><p>When you post children online, hiding their face, the school name on their uniform and landmarks near your home keeps them safer. For a public post or a big group, blur the face, or choose a photo where the school name does not show. This tool also removes location (GPS) data, which phone cameras often add silently.</p>
+<h2>How to hide your Aadhaar number</h2><p>When you have to hand over an Aadhaar copy, it is wise to cover the first 8 digits so that only the last 4 show. In this tool, choose the black box and drag it over the first 8 digits. UIDAI itself offers a “masked Aadhaar”: when you download your Aadhaar from the myAadhaar website, choose “masked Aadhaar” — the first 8 digits are already hidden, and it is accepted in most places. To write “Only for ___” on a copy, see our <a href="/tools/watermark/">watermark tool</a>.</p>
+<h2>Location and hidden data (EXIF)</h2><p>A photo taken on a phone often carries hidden data — the date, the phone model and sometimes the exact place (GPS) where it was taken. The photo you get from this tool is drawn afresh, so none of that hidden data (EXIF, location) goes with it. Only the visible picture remains.</p>
+<h2>Your photo goes nowhere</h2><p>All the work happens inside the browser on your phone or computer. The photo is not uploaded to any server, no login is needed, and once the page has opened the tool works even with the internet off. Your original photo stays untouched on your phone — the new one is a separate file. This tool was made by the NextGrade team for everyday needs.</p>`,
+    faq: [
+      ['Is this photo blur tool free? Do I need an app?', 'Yes, it is completely free and there is nothing to install. It runs in the browser — on Android, iPhone and computers. No login or sign-up.'],
+      ['Is my photo uploaded anywhere?', 'No. Blur, pixelate and the black box are all applied inside your phone, so you can safely use it on Aadhaar, bank or family photos.'],
+      ['Blur or black box for hiding a mobile number?', 'The black box. A light blur can sometimes be read back, while a black box wipes the real letters out completely. If you pixelate, keep the strength at 8–10.'],
+      ['Will the quality or size of the photo drop?', 'The width and height stay exactly the same. A PNG stays PNG; a JPG is saved again (at good quality), so the file size may go up or down a little.'],
+      ['Can someone remove the blur later?', 'A black box or strong pixelation cannot be undone in the new photo. The original stays only on your phone — do not send it; send only the “-blur” photo.'],
+    ],
+  },
+  bn: {
+    brandSub: 'ফ্রি টুলস · কিছুই আপলোড হয় না', title: '🫥 ছবি ব্লার করুন — নম্বর, মুখ, ঠিকানা লুকান',
+    sub: 'ছবি বা স্ক্রিনশট বাছুন আর যে অংশ লুকাতে চান তার ওপর আঙুল দিয়ে বাক্স টানুন — ব্লার, পিক্সেল বা কালো বাক্স। মোবাইল নম্বর, আধার, গাড়ির নম্বর, ঠিকানা বা শিশুর মুখ, সব লুকিয়ে যায়।',
+    privacy: 'ছবি আপনার ফোনের ভেতরেই বদলায়। কোথাও আপলোড হয় না, আর নতুন ছবি থেকে লোকেশন (GPS) তথ্যও মুছে যায়।',
+    pick: 'ছবি বাছুন', drop: 'অথবা ছবি এখানে ছাড়ুন (কম্পিউটারে)।', footer: 'ফ্রি ছবি ব্লার টুল',
+    modeL: 'কীভাবে লুকাবেন', modes: { blur: '💧 ব্লার', pixel: '▦ পিক্সেল', black: '⬛ কালো বাক্স' }, strengthL: 'জোর',
+    numTip: '💡 নম্বর, OTP, UPI ID বা আধারের জন্য “কালো বাক্স” বাছুন। হালকা ব্লার কখনো কখনো আবার পড়া যায়; কালো বাক্স আসল অক্ষর পুরোপুরি মুছে দেয়।',
+    hint: 'ছবির ওপর আঙুল বা মাউস টেনে বাক্স বানান। কোনো বাক্সে ট্যাপ করলে সেটি বেছে ধরন বা জোর বদলাতে পারবেন।',
+    undo: 'Undo', clear: 'সব সরান', whole: 'পুরো ছবি ব্লার', count: (n) => `${n}টি বাক্স`,
+    download: 'ডাউনলোড', working: 'তৈরি হচ্ছে…', doneMsg: (n) => `✅ হয়ে গেছে — ${n}। ফাইলটি আপনার Downloads-এ আছে। এই ছবিতে লোকেশন বা ক্যামেরার লুকানো তথ্য নেই।`,
+    errType: 'এই ফাইল চলবে না। JPG, PNG বা WebP ছবি বাছুন।', errLoad: 'ছবিটি খোলা গেল না। অন্য ছবি বা স্ক্রিনশট দিয়ে চেষ্টা করুন।', errBig: 'ছবিটি খুব বড় — আগে ছোট করুন (Image resize টুল দিয়ে)।', errNone: 'আগে ছবির ওপর অন্তত একটি বাক্স টানুন।',
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন',
+    article: `<h2>ছবিতে কী লুকানো উচিত?</h2><p>আমরা রোজ WhatsApp, Facebook আর Instagram-এ স্ক্রিনশট ও ছবি দিই — UPI পেমেন্টের স্ক্রিনশট, পার্সেলের ছবি, চ্যাট, ফর্ম বা কোনো নথির কপি। এগুলিতে প্রায়ই এমন তথ্য থাকে যা সবার সামনে আসা উচিত নয়: মোবাইল নম্বর, বাড়ির ঠিকানা, গাড়ির নম্বর, আধার বা PAN নম্বর, ব্যাংক অ্যাকাউন্ট, UPI ID, QR কোড, বা কোনো শিশুর মুখ। এই টুল দিয়ে ছবির যেকোনো অংশে আঙুল দিয়ে বাক্স টেনে সেটিকে ব্লার করতে, পিক্সেল (মোজাইক) বানাতে বা পুরোপুরি কালো বাক্সে ঢাকতে পারবেন। বাকি ছবি ঠিক আগের মতোই থাকে, মাপও একই থাকে।</p>
+<h2>কীভাবে ব্যবহার করবেন — ৪টি ধাপ</h2><ul><li><b>ছবি বাছুন:</b> “ছবি বাছুন” টিপুন — গ্যালারির JPG, PNG বা WebP ছবি, অথবা স্ক্রিনশট।</li><li><b>ধরন বাছুন:</b> ব্লার (ঝাপসা), পিক্সেল (ছোট চৌকো) বা কালো বাক্স।</li><li><b>বাক্স টানুন:</b> যে অংশ লুকাবেন, তার এক কোণ থেকে উল্টো কোণ পর্যন্ত আঙুল বা মাউস টানুন। যত খুশি বাক্স বানান। কোনো বাক্সে ট্যাপ করে তার ধরন বা জোর বদলাতে পারেন; ভুল হলে “Undo” টিপুন।</li><li><b>ডাউনলোড:</b> “ডাউনলোড” টিপুন। নতুন ছবি নামের সঙ্গে “-blur” যোগ হয়ে আপনার ফোনে সেভ হবে।</li></ul>
+<h2>নম্বর আর লেখার জন্য কালো বাক্স কেন ভালো</h2><p>সত্যি কথা হলো, হালকা ব্লার কখনো কখনো আবার পড়া যায়। নম্বর বড় অক্ষরে থাকলে আর ব্লার কম হলে, কেউ মন দিয়ে দেখে বা সফটওয়্যার দিয়ে আন্দাজ করতে পারে নিচে কী লেখা ছিল — কারণ ব্লার আসল অক্ষরকে শুধু ছড়িয়ে দেয়, মোছে না। তাই মোবাইল নম্বর, আধার নম্বর, ব্যাংক অ্যাকাউন্ট, OTP, পাসওয়ার্ড আর UPI ID-র জন্য <b>কালো বাক্স</b> বাছুন — এটি আসল পিক্সেল পুরোপুরি সরিয়ে দেয়। পিক্সেলও চলবে, তবে জোর পুরো (৮–১০) রাখুন যাতে প্রতিটি অক্ষর এক-দুটি চৌকোর মধ্যে পড়ে যায়। মুখের জন্য ব্লার বা পিক্সেল ঠিক আছে, কারণ সেখানে ছবিটা দেখতে ভালো লাগাও দরকার।</p>
+<h2>পোস্ট করার আগে এগুলো অবশ্যই লুকান</h2><ul><li><b>UPI পেমেন্টের স্ক্রিনশট:</b> ট্রানজ্যাকশন ID ঠিক আছে, কিন্তু নিজের মোবাইল নম্বর, UPI ID আর ব্যাংক অ্যাকাউন্টের সংখ্যা লুকিয়ে দিন।</li><li><b>চ্যাটের স্ক্রিনশট:</b> অন্যদের নাম, নম্বর আর প্রোফাইল ছবি — তাঁদের অনুমতি ছাড়া এগুলো প্রকাশ্যে আনবেন না।</li><li><b>পার্সেল আর কুরিয়ার:</b> বাক্সের লেবেলে পুরো ঠিকানা আর ফোন নম্বর থাকে। আনবক্সিং ছবি দেওয়ার আগে লেবেল ঢেকে দিন।</li><li><b>নথি:</b> মার্কশিট, টিকিট, বোর্ডিং পাস, বিল বা ফর্মের ছবিতে রোল নম্বর, PNR, বারকোড আর QR কোডও লুকান — বারকোড থেকে পুরো তথ্য পড়া যায়।</li><li><b>গাড়ি আর বাড়ি:</b> নম্বর প্লেট, বাড়ির নম্বর আর রাস্তার নাম।</li></ul>
+<h2>শিশুদের ছবি — একটু সাবধান</h2><p>শিশুদের ছবি অনলাইনে দেওয়ার সময় তাদের মুখ, স্কুলের পোশাকে স্কুলের নাম আর বাড়ির আশপাশের চিহ্ন লুকালে তারা বেশি নিরাপদ থাকে। পাবলিক পোস্ট বা বড় গ্রুপে পাঠাতে হলে মুখ ব্লার করুন, অথবা এমন ছবি বাছুন যাতে স্কুলের নাম দেখা না যায়। এই টুল ছবি থেকে লোকেশন (GPS) তথ্যও সরিয়ে দেয়, যা ফোনের ক্যামেরা প্রায়ই চুপচাপ জুড়ে দেয়।</p>
+<h2>আধার নম্বর কীভাবে লুকাবেন</h2><p>আধারের কপি কোথাও দিতে হলে প্রথম ৮টি সংখ্যা ঢেকে দেওয়া ভালো — শুধু শেষ ৪টি দেখা যাক। এই টুলে কালো বাক্স বেছে প্রথম ৮টি সংখ্যার ওপর টেনে দিন। UIDAI নিজেও “মাস্কড আধার” দেয়: myAadhaar ওয়েবসাইট থেকে আধার ডাউনলোড করার সময় “masked Aadhaar” বাছুন, তাতে প্রথম ৮টি সংখ্যা আগে থেকেই লুকানো থাকে আর বেশিরভাগ জায়গায় এটি গ্রহণযোগ্য। কপিতে “Only for ___” লিখতে আমাদের <a href="/tools/watermark/">ওয়াটারমার্ক টুল</a>-ও দেখুন।</p>
+<h2>লোকেশন আর লুকানো তথ্য (EXIF)</h2><p>ফোনে তোলা ছবির ভেতরে প্রায়ই লুকানো তথ্য থাকে — কোন দিন, কোন ফোনে, আর কখনো কখনো ঠিক কোন জায়গায় (GPS) ছবি তোলা হয়েছে। এই টুল থেকে পাওয়া ছবি নতুন করে আঁকা হয়, তাই তাতে এই লুকানো তথ্য (EXIF, লোকেশন) যায় না। শুধু দেখা যাওয়া ছবিটুকুই থাকে।</p>
+<h2>আপনার ছবি কোথাও যায় না</h2><p>সব কাজ আপনার ফোন বা কম্পিউটারের ব্রাউজারের ভেতরেই হয়। ছবি কোনো সার্ভারে আপলোড হয় না, লগইন লাগে না, আর একবার পাতা খুলে গেলে ইন্টারনেট বন্ধ থাকলেও টুল চলে। আসল ছবি আপনার ফোনে আগের মতোই থাকে — নতুন ছবি আলাদা ফাইলে তৈরি হয়। এই টুলটি NextGrade team রোজকার প্রয়োজনের জন্য বানিয়েছে।</p>`,
+    faq: [
+      ['এই ছবি ব্লার টুল কি ফ্রি? অ্যাপ লাগবে?', 'হ্যাঁ, পুরোপুরি ফ্রি, কিছুই ইনস্টল করতে হয় না। ব্রাউজারেই চলে — Android, iPhone আর কম্পিউটারে। লগইন বা সাইন-আপ নেই।'],
+      ['আমার ছবি কি কোথাও আপলোড হয়?', 'না। ব্লার, পিক্সেল আর কালো বাক্স সবই আপনার ফোনের ভেতরে লাগে। তাই আধার, ব্যাংক বা পরিবারের ছবিতেও নিশ্চিন্তে ব্যবহার করতে পারেন।'],
+      ['মোবাইল নম্বর লুকাতে ব্লার না কালো বাক্স?', 'কালো বাক্স। হালকা ব্লার কখনো কখনো আবার পড়া যায়, কালো বাক্স আসল অক্ষর পুরোপুরি মুছে দেয়। পিক্সেল বাছলে জোর ৮–১০ রাখুন।'],
+      ['ছবির মান বা মাপ কি কমে যাবে?', 'দৈর্ঘ্য-প্রস্থ ঠিক একই থাকে। PNG ছবি PNG-ই থাকে; JPG আবার সেভ হয় (ভালো মানে), তাই ফাইলের আকার একটু কমবেশি হতে পারে।'],
+      ['পরে কেউ কি ব্লার সরাতে পারবে?', 'নতুন ছবিতে কালো বাক্স বা জোরালো পিক্সেল আর সরানো যায় না। আসল ছবি শুধু আপনার ফোনে থাকে — সেটি কাউকে পাঠাবেন না, শুধু “-blur” ছবিটি পাঠান।'],
+    ],
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+const LANGS = ['hinglish', 'hi', 'en', 'bn'];
+const PREFIX = { hi: '', en: '/en', hinglish: '/hinglish', bn: '/bn' };
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('pb-lang')) ? store.get('pb-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const stripTags = (s) => s.replace(/<[^>]+>/g, ' ');
+
+// ---------- state + editor
+const S = { file: null, img: null, regions: [], hist: [], sel: -1, mode: 'blur', s: 6, scale: 1, base: null, drag: null };
+const showErr = (m) => { $('err').textContent = m; $('err').classList.toggle('hidden', !m); };
+const snapshot = () => { S.hist.push(JSON.stringify(S.regions)); if (S.hist.length > 60) S.hist.shift(); };
+const syncUI = () => {
+  document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === S.mode)));
+  $('str').value = S.s; $('strV').textContent = `${S.s}/10`;
+  $('strBox').classList.toggle('hidden', S.mode === 'black');
+  $('numTip').textContent = t('numTip'); $('numTip').classList.toggle('hidden', S.mode === 'black');
+  $('undoBtn').disabled = !S.hist.length; $('clearBtn').disabled = !S.regions.length;
+  $('goBtn').disabled = !S.img;
+  $('count').textContent = S.img ? t('count')(S.regions.length) : '';
+};
+// preview: rendered once per change at screen size, outlines drawn on top (outlines are never in the download)
+const drawPreview = () => {
+  if (!S.img) return;
+  const pv = $('pv');
+  S.base = render(S.base || mk(1, 1), S.img, S.regions, S.scale);
+  pv.width = S.base.width; pv.height = S.base.height;
+  overlay();
+};
+const overlay = () => {
+  const pv = $('pv'), x = pv.getContext('2d'); x.drawImage(S.base, 0, 0);
+  const lw = Math.max(2, Math.round(pv.width / 300));
+  S.regions.forEach((g, i) => { x.save(); x.lineWidth = lw; x.setLineDash(i === S.sel ? [] : [lw * 3, lw * 2]); x.strokeStyle = i === S.sel ? '#fab005' : 'rgba(255,255,255,.9)'; x.strokeRect(g.x * S.scale, g.y * S.scale, g.w * S.scale, g.h * S.scale); x.restore(); });
+  if (S.drag && S.drag.moved) { const r = normRect(S.drag.x0, S.drag.y0, S.drag.x1, S.drag.y1); x.save(); x.lineWidth = lw; x.strokeStyle = '#fab005'; x.fillStyle = 'rgba(250,176,5,.15)'; x.fillRect(r.x * S.scale, r.y * S.scale, r.w * S.scale, r.h * S.scale); x.strokeRect(r.x * S.scale, r.y * S.scale, r.w * S.scale, r.h * S.scale); x.restore(); }
+};
+const toImg = (e) => { const pv = $('pv'), b = pv.getBoundingClientRect(); return { x: (e.clientX - b.left) / b.width * S.img.naturalWidth, y: (e.clientY - b.top) / b.height * S.img.naturalHeight, k: S.img.naturalWidth / b.width }; };
+const pv = $('pv');
+pv.addEventListener('pointerdown', (e) => { if (!S.img) return; e.preventDefault(); pv.setPointerCapture(e.pointerId); const p = toImg(e); S.drag = { x0: p.x, y0: p.y, x1: p.x, y1: p.y, k: p.k, moved: false }; });
+pv.addEventListener('pointermove', (e) => { if (!S.drag) return; const p = toImg(e); S.drag.x1 = p.x; S.drag.y1 = p.y; if (Math.hypot(p.x - S.drag.x0, p.y - S.drag.y0) / S.drag.k > 8) S.drag.moved = true; if (S.drag.moved) overlay(); });
+const endDrag = () => {
+  const d = S.drag; S.drag = null; if (!d) return;
+  if (!d.moved) { S.sel = hitTest(S.regions, d.x0, d.y0); if (S.sel >= 0) { S.mode = S.regions[S.sel].mode; S.s = S.regions[S.sel].s; } syncUI(); overlay(); return; }
+  const r = clampRect(normRect(d.x0, d.y0, d.x1, d.y1), S.img.naturalWidth, S.img.naturalHeight);
+  if (r.w < 2 || r.h < 2) { overlay(); return; }
+  snapshot(); S.regions.push({ ...r, mode: S.mode, s: S.s }); S.sel = -1; showErr(''); // a new box is not selected: the next style pick is for the next box $('done').classList.add('hidden');
+  syncUI(); drawPreview();
+};
+pv.addEventListener('pointerup', endDrag); pv.addEventListener('pointercancel', endDrag);
+// style and strength change the selected box too
+const applyToSel = () => { if (S.sel >= 0 && S.regions[S.sel]) { const g = S.regions[S.sel]; if (g.mode !== S.mode || g.s !== S.s) { snapshot(); g.mode = S.mode; g.s = S.s; drawPreview(); } } syncUI(); };
+$('modeSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; S.mode = b.dataset.m; applyToSel(); });
+$('str').addEventListener('input', () => { S.s = +$('str').value; $('strV').textContent = `${S.s}/10`; });
+$('str').addEventListener('change', () => { S.s = +$('str').value; applyToSel(); });
+$('undoBtn').addEventListener('click', () => { if (!S.hist.length) return; S.regions = JSON.parse(S.hist.pop()); S.sel = Math.min(S.sel, S.regions.length - 1); syncUI(); drawPreview(); });
+$('clearBtn').addEventListener('click', () => { if (!S.regions.length) return; snapshot(); S.regions = []; S.sel = -1; syncUI(); drawPreview(); });
+$('wholeBtn').addEventListener('click', () => { if (!S.img) return; snapshot(); S.mode = S.mode === 'black' ? 'blur' : S.mode; S.regions.push({ x: 0, y: 0, w: S.img.naturalWidth, h: S.img.naturalHeight, mode: S.mode, s: S.s }); S.sel = -1; syncUI(); drawPreview(); });
+
+const setMeta = () => { if (!S.file || !S.img) return; $('fileMeta').textContent = `🖼️ ${S.file.name} · ${S.file.size >= 1048576 ? `${(S.file.size / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(S.file.size / 1024))} KB`} · ${S.img.naturalWidth}×${S.img.naturalHeight}`; $('fileMeta').classList.remove('hidden'); };
+const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+const readFile = async (file) => {
+  if (!file) return;
+  showErr(''); $('done').classList.add('hidden');
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type) && !/\.(jpe?g|png|webp)$/i.test(file.name)) { showErr(t('errType')); return; }
+  let img; try { img = await loadImg(URL.createObjectURL(file)); } catch (e) { showErr(t('errLoad')); return; }
+  if (img.naturalWidth * img.naturalHeight > MAX_PX) { showErr(t('errBig')); return; }
+  S.file = file; S.img = img; S.regions = []; S.hist = []; S.sel = -1;
+  S.scale = Math.min(1, 1200 / Math.max(img.naturalWidth, img.naturalHeight));
+  $('pvBox').classList.remove('hidden'); setMeta(); syncUI(); drawPreview();
+};
+const save = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+$('goBtn').addEventListener('click', async () => {
+  if (!S.img) return;
+  if (!S.regions.length) { showErr(t('errNone')); return; }
+  showErr(''); const b = $('goBtn'), old = b.innerHTML; b.disabled = true; b.textContent = t('working');
+  try {
+    const png = S.file.type === 'image/png' || /\.png$/i.test(S.file.name), blob = await photoOut(S.img, S.regions, png ? 'image/png' : 'image/jpeg');
+    const name = outName(S.file.name, png ? 'png' : 'jpg'); save(blob, name); $('done').textContent = t('doneMsg')(name); $('done').classList.remove('hidden');
+  } catch (e) { showErr(e && e.message === 'big' ? t('errBig') : t('errLoad')); }
+  b.innerHTML = old; b.disabled = false;
+});
+$('pickBtn').addEventListener('click', () => $('file').click());
+$('file').addEventListener('change', (e) => { readFile(e.target.files[0]); e.target.value = ''; });
+const drop = $('drop');
+['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', (e) => readFile(e.dataTransfer.files[0]));
+document.addEventListener('paste', (e) => { const f = [...((e.clipboardData && e.clipboardData.files) || [])].find((x) => /^image\//.test(x.type)); if (f) readFile(f); });
+
+// ---------- language
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'en-IN' : lang;
+  $('langSel').value = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  document.querySelectorAll('#modeSeg button').forEach((b) => { b.textContent = t('modes')[b.dataset.m]; });
+  $('article').innerHTML = t('article');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  $('home').href = `https://nextgrade.in${PREFIX[lang]}/tools/`;
+  setMeta(); syncUI();
+};
+$('langSel').addEventListener('change', (e) => { lang = LANGS.includes(e.target.value) ? e.target.value : 'en'; store.set('pb-lang', lang); applyLang(); });
+$('year').textContent = new Date().getFullYear();
+applyLang();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ?selftest: helpers, then a real photo through each effect, the exported PNG/JPG, and EXIF removal
+if (params.has('selftest')) (async () => {
+  const out = document.createElement('pre'); out.id = 'selftest'; document.body.appendChild(out);
+  let pass = 0, fail = 0;
+  const ok = (name, cond, info) => { if (cond) pass++; else fail++; out.textContent += `${cond ? '✓' : '✗'} ${name}${cond ? '' : ` ${info || ''}`}\n`; };
+  try {
+    ok('head title ≤70', HEAD_TITLE.length <= 70, HEAD_TITLE.length);
+    ok('head description ≤170', HEAD_DESC.length > 0 && HEAD_DESC.length <= 170, HEAD_DESC.length);
+    const nr = normRect(150, 90, 50, 10);
+    ok('drag any direction', nr.x === 50 && nr.y === 10 && nr.w === 100 && nr.h === 80, JSON.stringify(nr));
+    const cr = clampRect({ x: -20, y: 280, w: 100, h: 50 }, 400, 300);
+    ok('box kept inside photo', cr.x === 0 && cr.y === 280 && cr.w === 80 && cr.h === 20, JSON.stringify(cr));
+    ok('pixel block grows with strength', blockFor(100, 100, 1) === 7 && blockFor(100, 100, 10) === 34 && blockFor(20, 20, 1) === 4);
+    ok('blur scales with photo size', blurFor(400, 300, 6) < blurFor(4000, 3000, 6) && blurFor(100, 100, 1) === 2);
+    ok('tap finds top box', hitTest([{ x: 0, y: 0, w: 50, h: 50 }, { x: 20, y: 20, w: 50, h: 50 }], 30, 30) === 1 && hitTest([{ x: 0, y: 0, w: 10, h: 10 }], 30, 30) === -1);
+    ok('file name', outName('IMG_2027 (1).JPG', 'jpg') === 'IMG_2027-1-blur.jpg' && outName('आधार.png', 'png') === 'आधार-blur.png' && outName('', 'jpg') === 'photo-blur.jpg', outName('IMG_2027 (1).JPG', 'jpg'));
+    ok('4 UI languages', LANGS.every((l) => T[l] && T[l].article && T[l].faq.length === 5 && Object.keys(T[l].modes).length === 3 && typeof T[l].count(2) === 'string'));
+    const wc = (l) => stripTags(T[l].article + T[l].faq.flat().join(' ')).split(/\s+/).filter(Boolean).length;
+    LANGS.forEach((l) => ok(`article + FAQ 600+ words (${l})`, wc(l) >= 600, String(wc(l))));
+
+    // test photo: 400x300, busy pattern with big digits
+    const W = 400, H = 300, pc = mk(W, H), px = pc.getContext('2d');
+    for (let y = 0; y < H; y += 10) for (let x = 0; x < W; x += 10) { px.fillStyle = `rgb(${(x * 7 + y * 3) % 256},${(x * 2 + y * 5) % 256},${(x + y * 9) % 256})`; px.fillRect(x, y, 10, 10); }
+    px.fillStyle = '#fff'; px.font = 'bold 40px sans-serif'; px.fillText('98765 43210', 40, 120);
+    const orig = px.getImageData(0, 0, W, H).data;
+    const img = await loadImg(pc.toDataURL('image/png'));
+    const R = { x: 50, y: 60, w: 120, h: 96 };
+    const inR = (x, y) => x >= R.x && x < R.x + R.w && y >= R.y && y < R.y + R.h;
+    const compare = (d) => { let outMax = 0, inDiff = 0; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 4, df = Math.abs(d[i] - orig[i]) + Math.abs(d[i + 1] - orig[i + 1]) + Math.abs(d[i + 2] - orig[i + 2]); if (inR(x, y)) inDiff += df; else outMax = Math.max(outMax, df); } return { outMax, inAvg: inDiff / (R.w * R.h) }; };
+    const decode = async (blob) => { const bm = await createImageBitmap(blob), c = mk(bm.width, bm.height), x = c.getContext('2d'); x.drawImage(bm, 0, 0); return { w: bm.width, h: bm.height, d: x.getImageData(0, 0, bm.width, bm.height).data }; };
+
+    for (const mode of ['blur', 'pixel', 'black']) {
+      const blob = await photoOut(img, [{ ...R, mode, s: 7 }], 'image/png');
+      const o = await decode(blob);
+      ok(`${mode}: PNG out, same size`, blob.type === 'image/png' && o.w === W && o.h === H, `${blob.type} ${o.w}x${o.h}`);
+      const c = compare(o.d);
+      ok(`${mode}: box really changed`, c.inAvg > 20, c.inAvg.toFixed(1));
+      ok(`${mode}: pixels outside the box unchanged`, c.outMax <= 3, String(c.outMax));
+      if (mode === 'black') { let allBlack = true; for (let y = R.y; y < R.y + R.h; y++) for (let x = R.x; x < R.x + R.w; x++) { const i = (y * W + x) * 4; if (o.d[i] || o.d[i + 1] || o.d[i + 2] || o.d[i + 3] !== 255) allBlack = false; } ok('black: every pixel in the box is pure black', allBlack); }
+      if (mode === 'pixel') { const b = blockFor(R.w, R.h, 7); let same = true; const i0 = (R.y * W + R.x) * 4; for (let y = R.y; y < R.y + b; y++) for (let x = R.x; x < R.x + b; x++) { const i = (y * W + x) * 4; if (o.d[i] !== o.d[i0] || o.d[i + 1] !== o.d[i0 + 1] || o.d[i + 2] !== o.d[i0 + 2]) same = false; } ok(`pixel: first ${b}×${b} block is one colour`, same); }
+    }
+    // several boxes + whole-photo blur; JPG keeps the size
+    const jb = await photoOut(img, [{ x: 0, y: 0, w: W, h: H, mode: 'blur', s: 5 }, { x: 300, y: 200, w: 60, h: 40, mode: 'black', s: 5 }], 'image/jpeg');
+    const jo = await decode(jb);
+    ok('JPG out, same size', jb.type === 'image/jpeg' && jo.w === W && jo.h === H, `${jb.type} ${jo.w}x${jo.h}`);
+    const ji = (320 * 0 + 220 * W + 320) * 4;
+    ok('later black box drawn over whole-photo blur', jo.d[ji] < 20 && jo.d[ji + 1] < 20 && jo.d[ji + 2] < 20, `${jo.d[ji]},${jo.d[ji + 1]},${jo.d[ji + 2]}`);
+    // scale: preview render at half size gives the half-size canvas
+    const half = render(mk(1, 1), img, [{ ...R, mode: 'pixel', s: 5 }], 0.5);
+    ok('preview render at half size', half.width === 200 && half.height === 150);
+
+    // EXIF/GPS: build a JPEG carrying an APP1 Exif block, run it through, check the block is gone
+    const src = await new Promise((r) => pc.toBlob(r, 'image/jpeg', 0.9));
+    const sb = new Uint8Array(await src.arrayBuffer());
+    const tag = new TextEncoder().encode('Exif\0\0MM\0*\0\0\0\x08\0\0GPS-NG-TEST-28.6139N');
+    const seg = new Uint8Array(4 + tag.length); seg.set([0xFF, 0xE1, (tag.length + 2) >> 8, (tag.length + 2) & 255]); seg.set(tag, 4);
+    const withExif = new Uint8Array(sb.length + seg.length); withExif.set(sb.subarray(0, 2)); withExif.set(seg, 2); withExif.set(sb.subarray(2), 2 + seg.length);
+    const txt = (u8) => new TextDecoder('latin1').decode(u8);
+    ok('test JPEG really has EXIF', txt(withExif).includes('GPS-NG-TEST'));
+    const eimg = await loadImg(URL.createObjectURL(new Blob([withExif], { type: 'image/jpeg' })));
+    const eb = await photoOut(eimg, [{ ...R, mode: 'black', s: 5 }], 'image/jpeg');
+    const eo = txt(new Uint8Array(await eb.arrayBuffer()));
+    ok('output has no EXIF / GPS', !eo.includes('GPS-NG-TEST') && !eo.includes('Exif'), eo.includes('Exif') ? 'Exif found' : 'GPS found');
+
+    // editor: draw → undo → clear through the real UI state
+    await readFile(new File([await (await fetch(pc.toDataURL('image/png'))).blob()], 'test.png', { type: 'image/png' }));
+    snapshot(); S.regions.push({ ...R, mode: 'black', s: 5 }); syncUI(); drawPreview();
+    ok('editor shows 1 box', S.regions.length === 1 && !$('goBtn').disabled && !$('undoBtn').disabled);
+    $('undoBtn').click();
+    ok('undo removes it', S.regions.length === 0);
+    $('wholeBtn').click();
+    ok('whole-photo blur adds a full box', S.regions.length === 1 && S.regions[0].w === W && S.regions[0].h === H && S.regions[0].mode !== 'black');
+    $('clearBtn').click();
+    ok('remove all', S.regions.length === 0);
+  } catch (e) { ok('no exception', false, e && (e.stack || e.message)); }
+  out.textContent += `\n${fail ? '❌' : '✅'} ${pass} passed, ${fail} failed`;
+  document.title = `${fail ? 'FAIL' : 'PASS'} ${pass}/${pass + fail}`;
+})();
+</script>
+</body>
+</html>

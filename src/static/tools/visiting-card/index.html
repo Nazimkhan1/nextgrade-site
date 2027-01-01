@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visiting Card Maker — फ़्री विज़िटिंग कार्ड बनाएँ, A4 PDF | NextGrade</title>
+<meta name="description" content="दुकान, क्लिनिक, ट्यूशन, इलेक्ट्रीशियन, पार्लर के लिए 10 डिज़ाइन: नाम, नंबर, लोगो और QR डालें, PNG या A4 PDF (10 कार्ड) डाउनलोड करें। फ़्री, कुछ अपलोड नहीं होता।">
+<meta name="theme-color" content="#0b7285">
+<link rel="canonical" href="https://nextgrade.in/tools/visiting-card/">
+<meta property="og:title" content="Visiting Card Maker — फ़्री विज़िटिंग कार्ड बनाएँ, A4 PDF | NextGrade">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Baloo+Da+2:wght@600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Visiting Card Maker (Hindi, English, Bangla)","url":"https://nextgrade.in/tools/visiting-card/","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script type="application/ld+json" id="faqLd"></script>
+<style>
+:root { --bg: #e6f6f4; --card: #fff; --ink: #0d2b2e; --muted: #4f6a6d; --brand: #0b7285; --brand2: #0ca678; --line: #c3e6e3; --soft: #f1fbfa; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px 24px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input, textarea { font: inherit; }
+.langsel, .sel { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); max-width: 100%; }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin: 14px 0; box-shadow: 0 6px 20px rgba(11, 114, 133, .08); }
+.lbl { font-weight: 700; font-size: 15px; margin: 4px 0 8px; }
+.tpls { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.tpl { display: flex; align-items: center; gap: 8px; border: 2px solid var(--line); background: #fff; border-radius: 12px; padding: 7px 9px; cursor: pointer; color: var(--ink); text-align: left; font-size: 14px; font-weight: 600; line-height: 1.2; }
+.tpl i { flex: 0 0 22px; height: 22px; border-radius: 6px; }
+.tpl.on { border-color: var(--brand); background: var(--soft); }
+.colors { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 2px; align-items: center; }
+.sw { width: 32px; height: 32px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line); cursor: pointer; padding: 0; }
+.sw.on { box-shadow: 0 0 0 3px var(--brand); }
+.sw.def { background: conic-gradient(#e8590c, #0b7285, #c2255c, #fcc419, #e8590c); }
+.previews { display: grid; gap: 12px; margin-top: 12px; }
+@media (min-width: 760px) { .previews.two { grid-template-columns: 1fr 1fr; } }
+.pv figure { margin: 0; }
+.pv figcaption { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+canvas.cv { width: 100%; height: auto; aspect-ratio: 7 / 4; border-radius: 10px; box-shadow: 0 4px 16px rgba(0, 0, 0, .18); background: #fff; display: block; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+.grid label, .backbox label { display: flex; flex-direction: column; gap: 3px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.grid input, .backbox input, .backbox textarea, .backbox select { padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 16px; color: var(--ink); background: #fff; width: 100%; }
+.grid .full { grid-column: 1 / -1; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 12px; padding: 10px 14px; cursor: pointer; font-weight: 600; }
+.go { border: 0; background: var(--brand); color: #fff; border-radius: 14px; padding: 13px 16px; font-weight: 800; font-size: 16px; cursor: pointer; flex: 1 1 180px; }
+.go.alt { background: var(--brand2); }
+.go:disabled { background: #adb5bd; cursor: wait; }
+.check { display: flex; gap: 8px; align-items: center; font-weight: 700; margin: 4px 0 10px; }
+.check input { width: 20px; height: 20px; accent-color: var(--brand); }
+.backbox { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.backbox .full { grid-column: 1 / -1; }
+@media (max-width: 560px) { .backbox { grid-template-columns: 1fr; } }
+.note { border-radius: 12px; padding: 10px 12px; margin: 10px 0 0; font-size: 15px; }
+.note.err { background: #fff5f5; border: 1px solid #ffc9c9; color: #a61e1e; }
+.note.tip { background: #fff9db; border: 1px solid #ffe066; }
+.hidden { display: none !important; }
+.info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 8px 0 6px; }
+details.faq { border-top: 1px solid var(--line); padding: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin: 18px 0; }
+footer a { color: var(--muted); }
+#selftest { white-space: pre-wrap; background: #111; color: #9f9; padding: 10px; font-size: 12px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" id="home" href="https://nextgrade.in/tools/">🪪 NextGrade Tools<small data-t="brandSub"></small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+  <div class="privacy">🔒 <span data-t="privacy"></span></div>
+
+  <div class="card">
+    <div class="previews" id="previews" style="margin:0 0 12px">
+      <div class="pv"><figure><figcaption data-t="front"></figcaption><canvas class="cv" id="cvF" width="1050" height="600" role="img" aria-label="Visiting card front"></canvas></figure></div>
+      <div class="pv" id="pvB"><figure><figcaption data-t="back"></figcaption><canvas class="cv" id="cvB" width="1050" height="600" role="img" aria-label="Visiting card back"></canvas></figure></div>
+    </div>
+    <div class="note err hidden" id="msg" style="margin:0 0 12px"></div>
+    <p class="lbl" data-t="tplH"></p>
+    <div class="tpls" id="tpls"></div>
+    <div class="colors" id="colors"><span class="lbl" style="margin:0" data-t="colorH"></span></div>
+  </div>
+
+  <div class="card">
+    <p class="lbl" data-t="fieldsH"></p>
+    <div class="grid" id="fields">
+      <label class="full"><span data-t="f_biz"></span><input id="f_biz" maxlength="60" autocomplete="organization"></label>
+      <label><span data-t="f_name"></span><input id="f_name" maxlength="50" autocomplete="name"></label>
+      <label><span data-t="f_title"></span><input id="f_title" maxlength="60" autocomplete="organization-title"></label>
+      <label class="full"><span data-t="f_tag"></span><input id="f_tag" maxlength="80"></label>
+      <label><span data-t="f_ph1"></span><input id="f_ph1" maxlength="20" inputmode="tel" autocomplete="tel"></label>
+      <label><span data-t="f_ph2"></span><input id="f_ph2" maxlength="20" inputmode="tel"></label>
+      <label><span data-t="f_wa"></span><input id="f_wa" maxlength="20" inputmode="tel"></label>
+      <label><span data-t="f_email"></span><input id="f_email" maxlength="60" inputmode="email" autocomplete="email"></label>
+      <label class="full"><span data-t="f_web"></span><input id="f_web" maxlength="60" inputmode="url"></label>
+      <label class="full"><span data-t="f_addr"></span><input id="f_addr" maxlength="110" autocomplete="street-address"></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="logoBtn" type="button" data-t="logo"></button>
+      <button class="btn hidden" id="logoDel" type="button" data-t="logoDel"></button>
+      <input type="file" id="logoFile" accept="image/*" hidden>
+      <button class="btn" id="sampleBtn" type="button" data-t="sample"></button>
+      <button class="btn" id="clearBtn" type="button" data-t="clear"></button>
+    </div>
+  </div>
+
+  <div class="card">
+    <label class="check"><input type="checkbox" id="backOn" checked> <span data-t="backOn"></span></label>
+    <div class="backbox" id="backBox">
+      <label><span data-t="qrL"></span><select id="qrType"></select></label>
+      <label id="upiWrap"><span data-t="upiL"></span><input id="f_upi" maxlength="60" placeholder="name@okbank" autocapitalize="off" spellcheck="false"></label>
+      <label class="full"><span data-t="noteL"></span><textarea id="f_note" rows="2" maxlength="160"></textarea></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <button class="go" id="dlF" type="button" data-t="dlF"></button>
+      <button class="go" id="dlB" type="button" data-t="dlB"></button>
+      <button class="go alt" id="dlPdf" type="button" data-t="dlPdf"></button>
+    </div>
+    <div class="note tip" data-t="printTip"></div>
+  </div>
+
+  <section class="info" id="article"></section>
+  <section class="info"><h2 data-t="faqH"></h2><div id="faqList"></div></section>
+  <footer>© <span id="year">2027</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/tools/qr-maker/">QR code maker</a> · <a href="https://nextgrade.in/tools/gst-invoice/">GST invoice</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a></footer>
+</div>
+
+<script src="lib/qrcode.min.js"></script>
+<script>
+'use strict';
+// ---------- card geometry: 3.5 × 2 inch at 300 dpi ----------
+const W = 1050, H = 600, M = 50, DPI = 300, MM = { w: 88.9, h: 50.8 };
+const HEAD = '"Baloo 2","Baloo Da 2","Noto Sans Devanagari","Noto Sans Bengali",sans-serif';
+const BODY = 'Inter,"Noto Sans Devanagari","Noto Sans Bengali",sans-serif';
+const TAU = Math.PI * 2;
+if (window.qrcode) qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+
+// icons on a 24-unit grid, drawn as strokes (our own simple shapes)
+const ICON = {
+  phone: 'M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z',
+  wa: 'M4 20l1.3-4.2A8.2 8.2 0 1 1 8.4 19z M9 8.5c0 3.5 3 6.5 6.5 6.5',
+  mail: 'M3 6h18v12H3z M3 6l9 7 9-7',
+  web: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0z M3 12h18 M12 3c3.2 3 3.2 15 0 18 M12 3c-3.2 3-3.2 15 0 18',
+  pin: 'M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z M9.5 9a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0z',
+  shop: 'M3 9l2-5h14l2 5z M3 9c0 2.2 4.5 2.2 4.5 0c0 2.2 4.5 2.2 4.5 0c0 2.2 4.5 2.2 4.5 0c0 2.2 4.5 2.2 4.5 0 M5 11.5V20h14v-8.5 M10 20v-5h4v5',
+  cross: 'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',
+  book: 'M3 5c3-1.2 6-1.2 9 1c3-2.2 6-2.2 9-1v14c-3-1.2-6-1.2-9 1c-3-2.2-6-2.2-9-1z M12 6v14',
+  bolt: 'M13 2L4 14h7l-1 8 9-12h-7z',
+  flower: 'M12 20c-4.5 0-8-3-8-8c3.5 0 6.3 2 8 5c1.7-3 4.5-5 8-5c0 5-3.5 8-8 8z M12 16.5c-2.2-3.2-2.2-8.3 0-12.5c2.2 4.2 2.2 9.3 0 12.5z',
+  house: 'M3 11l9-8 9 8 M5 9.5V21h14V9.5 M10 21v-6h4v6',
+  case: 'M3 8h18v12H3z M8 8V5h8v3 M3 13h18 M11 13v2h2v-2',
+  mobile: 'M7 2h10v20H7z M11 18.5h2 M10 5h4',
+  food: 'M3 13h18a9 9 0 0 1-18 0z M2 13h20 M8 9c0-1.5 1.5-1.5 1.5-3S8 4.5 8 3 M12.5 9c0-1.5 1.5-1.5 1.5-3s-1.5-1.5-1.5-3',
+};
+const TPL = [
+  { id: 'kirana', layout: 'topbar', glyph: 'shop', c: { bg: '#fff8f0', main: '#e8590c', acc: '#2b8a3e', ink: '#3b1f0b', mute: '#7a5a44' } },
+  { id: 'doctor', layout: 'bandLeft', glyph: 'cross', c: { bg: '#ffffff', main: '#0b7285', acc: '#15aabf', ink: '#0b3a44', mute: '#4f6b72' } },
+  { id: 'tuition', layout: 'corner', glyph: 'book', c: { bg: '#fffbe6', main: '#f59f00', acc: '#1c7ed6', ink: '#2b2300', mute: '#6b5d2e' } },
+  { id: 'electric', layout: 'diagonal', glyph: 'bolt', c: { bg: '#1a1b1e', main: '#fcc419', acc: '#fcc419', ink: '#f8f9fa', mute: '#c1c7cd' } },
+  { id: 'beauty', layout: 'center', glyph: 'flower', c: { bg: '#fff0f6', main: '#c2255c', acc: '#e64980', ink: '#5c1a33', mute: '#8c5470' } },
+  { id: 'estate', layout: 'bottombar', glyph: 'house', c: { bg: '#ffffff', main: '#1b2a4a', acc: '#c9a227', ink: '#1b2a4a', mute: '#5c667a' } },
+  { id: 'pro', layout: 'split', glyph: 'case', c: { bg: '#ffffff', main: '#087f5b', acc: '#087f5b', ink: '#1f2d27', mute: '#5b6b64' } },
+  { id: 'mobile', layout: 'diagonal', glyph: 'mobile', c: { bg: '#f1f3f5', main: '#5f3dc4', acc: '#5f3dc4', ink: '#212529', mute: '#5c6370' } },
+  { id: 'caterer', layout: 'corner', glyph: 'food', c: { bg: '#fff4e6', main: '#c92a2a', acc: '#e8590c', ink: '#3d1010', mute: '#7a4a3a' } },
+  { id: 'minimal', layout: 'center', glyph: null, plain: true, c: { bg: '#ffffff', main: '#212529', acc: '#868e96', ink: '#212529', mute: '#6c757d' } },
+];
+const COLORS = ['', '#0b7285', '#087f5b', '#1864ab', '#5f3dc4', '#c2255c', '#e8590c', '#212529'];
+
+// sample text for each design, in the script people would print
+const SAMPLES = {
+  kirana: { en: ['Sharma Kirana Store', 'Ramesh Sharma', 'Owner', 'Grocery · Dairy · Home delivery'], hi: ['शर्मा किराना स्टोर', 'रमेश शर्मा', 'प्रोप्राइटर', 'राशन · डेयरी · होम डिलीवरी'], bn: ['দত্ত মুদি দোকান', 'সুবীর দত্ত', 'মালিক', 'মুদি · দুধ · হোম ডেলিভারি'] },
+  doctor: { en: ['Sehat Clinic', 'Dr. Anjali Verma', 'MBBS, MD (Medicine)', 'Mon–Sat: 10 am–1 pm, 6–9 pm'], hi: ['सेहत क्लिनिक', 'डॉ. अंजलि वर्मा', 'MBBS, MD (मेडिसिन)', 'सोम–शनि: सुबह 10–1, शाम 6–9'], bn: ['সুস্থ ক্লিনিক', 'ডাঃ অঞ্জলি সেন', 'MBBS, MD (মেডিসিন)', 'সোম–শনি: সকাল ১০–১, সন্ধ্যা ৬–৯'] },
+  tuition: { en: ['Bright Future Classes', 'Amit Kumar', 'M.Sc. Maths, B.Ed.', 'Class 6–12 · CBSE & State Board'], hi: ['उज्ज्वल भविष्य कोचिंग', 'अमित कुमार', 'M.Sc. गणित, B.Ed.', 'कक्षा 6–12 · CBSE और राज्य बोर्ड'], bn: ['উজ্জ্বল ভবিষ্যৎ কোচিং', 'অমিত ঘোষ', 'M.Sc. গণিত, B.Ed.', 'ক্লাস ৬–১২ · সব বোর্ড'] },
+  electric: { en: ['Power Point Electricals', 'Salim Khan', 'Licensed Electrician', 'Wiring · Inverter · AC · Plumbing'], hi: ['पावर पॉइंट इलेक्ट्रिकल्स', 'सलीम ख़ान', 'लाइसेंसधारी इलेक्ट्रीशियन', 'वायरिंग · इन्वर्टर · AC · प्लंबिंग'], bn: ['পাওয়ার পয়েন্ট ইলেকট্রিক্যালস', 'সেলিম খান', 'লাইসেন্সপ্রাপ্ত ইলেকট্রিশিয়ান', 'ওয়্যারিং · ইনভার্টার · AC · প্লাম্বিং'] },
+  beauty: { en: ['Roop Beauty Parlour', 'Neha Gupta', 'Bridal Makeup Artist', 'Facial · Threading · Mehndi · Bridal'], hi: ['रूप ब्यूटी पार्लर', 'नेहा गुप्ता', 'ब्राइडल मेकअप आर्टिस्ट', 'फ़ेशियल · थ्रेडिंग · मेहंदी · ब्राइडल'], bn: ['রূপ বিউটি পার্লার', 'নেহা দাস', 'ব্রাইডাল মেকআপ আর্টিস্ট', 'ফেসিয়াল · থ্রেডিং · মেহেন্দি · ব্রাইডাল'] },
+  estate: { en: ['Apna Ghar Properties', 'Vikram Singh', 'Property Consultant', 'Buy · Sell · Rent · Plots'], hi: ['अपना घर प्रॉपर्टीज़', 'विक्रम सिंह', 'प्रॉपर्टी सलाहकार', 'ख़रीद · बिक्री · किराया · प्लॉट'], bn: ['আপন ঘর প্রপার্টিজ', 'বিক্রম রায়', 'প্রপার্টি পরামর্শদাতা', 'কেনা · বেচা · ভাড়া · জমি'] },
+  pro: { en: ['Mehta & Associates', 'Priya Mehta', 'Chartered Accountant', 'GST · Income Tax · Audit'], hi: ['मेहता एंड एसोसिएट्स', 'प्रिया मेहता', 'चार्टर्ड अकाउंटेंट', 'GST · इनकम टैक्स · ऑडिट'], bn: ['মেহতা অ্যান্ড অ্যাসোসিয়েটস', 'প্রিয়া মেহতা', 'চার্টার্ড অ্যাকাউন্ট্যান্ট', 'GST · আয়কর · অডিট'] },
+  mobile: { en: ['Fix It Mobile Care', 'Arjun Yadav', 'Mobile Repair Expert', 'Screen · Battery · Recharge · Accessories'], hi: ['फ़िक्स इट मोबाइल केयर', 'अर्जुन यादव', 'मोबाइल रिपेयर एक्सपर्ट', 'स्क्रीन · बैटरी · रिचार्ज · एक्सेसरीज़'], bn: ['ফিক্স ইট মোবাইল কেয়ার', 'অর্জুন পাল', 'মোবাইল রিপেয়ার বিশেষজ্ঞ', 'স্ক্রিন · ব্যাটারি · রিচার্জ · এক্সেসরিজ'] },
+  caterer: { en: ['Annapurna Caterers', 'Sunita Joshi', 'Owner', 'Weddings · Parties · Tiffin service'], hi: ['अन्नपूर्णा कैटरर्स', 'सुनीता जोशी', 'संचालक', 'शादी · पार्टी · टिफ़िन सेवा'], bn: ['অন্নপূর্ণা ক্যাটারার্স', 'সুনীতা জোশী', 'পরিচালক', 'বিয়ে · পার্টি · টিফিন পরিষেবা'] },
+  minimal: { en: ['Rahul Nair', '', '', 'Graphic Designer · Freelance'], hi: ['राहुल नायर', '', '', 'ग्राफ़िक डिज़ाइनर · फ़्रीलांस'], bn: ['রাহুল নায়ার', '', '', 'গ্রাফিক ডিজাইনার · ফ্রিল্যান্স'] },
+};
+const SAMPLE_COMMON = {
+  en: { ph1: '98765 43210', ph2: '', wa: '98765 43210', email: 'hello@example.com', web: 'www.example.com', addr: 'Shop 12, Main Market, Lucknow 226001', note: 'Thank you for visiting! Call or WhatsApp anytime.' },
+  hi: { ph1: '98765 43210', ph2: '', wa: '98765 43210', email: 'hello@example.com', web: 'www.example.com', addr: 'दुकान 12, मेन मार्केट, लखनऊ 226001', note: 'आपके आने का धन्यवाद! कॉल या WhatsApp कभी भी करें।' },
+  bn: { ph1: '98765 43210', ph2: '', wa: '98765 43210', email: 'hello@example.com', web: 'www.example.com', addr: 'দোকান ১২, বড়বাজার, কলকাতা ৭০০০০৭', note: 'আসার জন্য ধন্যবাদ! যেকোনো সময় কল বা WhatsApp করুন।' },
+};
+// words printed under the QR, in the card's own language (picked from the script of the business name)
+const QR_LABEL = {
+  en: { phone: 'Scan to call', wa: 'Scan to WhatsApp', upi: 'Scan & pay by UPI', web: 'Scan to open website' },
+  hinglish: { phone: 'Scan karke call karein', wa: 'Scan karke WhatsApp karein', upi: 'Scan karke UPI se pay karein', web: 'Scan karke website kholein' },
+  hi: { phone: 'स्कैन करें, कॉल करें', wa: 'स्कैन करें, WhatsApp करें', upi: 'स्कैन करें, UPI से पेमेंट करें', web: 'स्कैन करें, वेबसाइट खोलें' },
+  bn: { phone: 'স্ক্যান করে কল করুন', wa: 'স্ক্যান করে WhatsApp করুন', upi: 'স্ক্যান করে UPI-তে পেমেন্ট করুন', web: 'স্ক্যান করে ওয়েবসাইট দেখুন' },
+};
+
+// ---------- pure helpers ----------
+const digits = (s) => String(s || '').replace(/\D/g, '');
+// Indian mobile/landline to +91…; other countries only when written with "+"
+const normPhone = (s) => {
+  const raw = String(s || '').trim(), d = digits(raw);
+  if (d.length === 10 && /^[6-9]/.test(d)) return `+91${d}`;
+  if (d.length === 12 && d.startsWith('91')) return `+${d}`;
+  if (d.length === 11 && d.startsWith('0')) return `+91${d.slice(1)}`;
+  if (raw.startsWith('+') && d.length >= 8 && d.length <= 15) return `+${d}`;
+  return null;
+};
+const upiOk = (s) => /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z][a-zA-Z0-9]{1,63}$/.test(String(s || '').trim());
+const normWeb = (s) => { const v = String(s || '').trim(); if (!v || /\s/.test(v) || !/\.[a-z]{2,}/i.test(v)) return null; return /^https?:\/\//i.test(v) ? v : `https://${v}`; };
+// what the QR holds; returns { text } or { err } (key into the UI strings)
+const qrText = (type, d) => {
+  if (type === 'phone') { const p = normPhone(d.ph1 || d.ph2); return p ? { text: `tel:${p}` } : { err: 'needPhone' }; }
+  if (type === 'wa') { const p = normPhone(d.wa || d.ph1); return p ? { text: `https://wa.me/${p.slice(1)}` } : { err: 'needPhone' }; }
+  if (type === 'upi') return upiOk(d.upi) ? { text: `upi://pay?pa=${d.upi.trim()}&pn=${encodeURIComponent((d.biz || d.name || '').trim())}&cu=INR` } : { err: 'upiBad' };
+  if (type === 'web') { const u = normWeb(d.web); return u ? { text: encodeURI(decodeURI(u)) } : { err: 'needWeb' }; }
+  return { text: '' };
+};
+const scriptLang = (s, ui) => /[\u0980-\u09FF]/.test(s) ? 'bn' : /[\u0900-\u097F]/.test(s) ? 'hi' : ui === 'hinglish' ? 'hinglish' : 'en';
+const lum = (hex) => { const n = parseInt(hex.slice(1), 16), f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(n >> 16 & 255) + 0.7152 * f(n >> 8 & 255) + 0.0722 * f(n & 255); };
+const onColor = (hex) => lum(hex) > 0.42 ? '#1a1b1e' : '#ffffff';
+// A4 sheet: 2 columns × 5 rows of 88.9 × 50.8 mm cards, centred, edges touching (one cut serves two cards)
+const sheet = () => { const cols = 2, rows = 5, x0 = (210 - cols * MM.w) / 2, y0 = (297 - rows * MM.h) / 2, out = []; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) out.push({ x: x0 + c * MM.w, y: y0 + r * MM.h, w: MM.w, h: MM.h, r, c }); return { cols, rows, x0, y0, cards: out }; };
+// PNG: add a pHYs chunk so printers read 300 dpi (otherwise they assume 72 dpi)
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = (u8) => { let c = 0xffffffff; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+const withDpi = (png, dpi) => {
+  const ppm = Math.round(dpi / 0.0254), chunk = new Uint8Array(21), dv = new DataView(chunk.buffer);
+  dv.setUint32(0, 9); chunk.set([112, 72, 89, 115], 4); dv.setUint32(8, ppm); dv.setUint32(12, ppm); chunk[16] = 1;
+  dv.setUint32(17, crc32(chunk.subarray(4, 17)));
+  const out = new Uint8Array(png.length + 21); out.set(png.subarray(0, 33)); out.set(chunk, 33); out.set(png.subarray(33), 54); return out;
+};
+
+// ---------- drawing ----------
+let logoImg = null;
+const font = (w, s, head) => `${w} ${s}px ${head ? HEAD : BODY}`;
+const chars = (s) => Array.from(s);
+const ellipsize = (ctx, s, w) => { if (ctx.measureText(s).width <= w) return s; let a = chars(s); while (a.length > 1 && ctx.measureText(`${a.join('')}…`).width > w) a.pop(); return `${a.join('').trimEnd()}…`; };
+// draw one line: shrink from size to min to fit w, then cut with … if still too long
+const put = (ctx, s, x, y, o) => {
+  if (!s) return 0;
+  let size = o.size; const min = o.min || size;
+  ctx.font = font(o.weight || 400, size, o.head);
+  while (size > min && ctx.measureText(s).width > o.w) { size -= 1; ctx.font = font(o.weight || 400, size, o.head); }
+  ctx.save(); ctx.globalAlpha = o.alpha || 1; ctx.fillStyle = o.color; ctx.textAlign = o.align || 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.fillText(ellipsize(ctx, s, o.w), x, y); ctx.restore(); return size;
+};
+const wrapLines = (ctx, s, w, max) => {
+  const out = [];
+  for (const para of String(s).split(/\n/)) {
+    let line = '';
+    for (const word of para.split(/\s+/).filter(Boolean)) { const next = line ? `${line} ${word}` : word; if (ctx.measureText(next).width <= w || !line) line = next; else { out.push(line); line = word; } }
+    if (line) out.push(line);
+  }
+  if (out.length > max) { out.length = max; out[max - 1] = ellipsize(ctx, `${out[max - 1]} …`, w); }
+  return out.map((l) => ellipsize(ctx, l, w));
+};
+const icon = (ctx, name, x, y, size, color, lw) => { if (!ICON[name]) return; ctx.save(); ctx.translate(x, y); ctx.scale(size / 24, size / 24); ctx.strokeStyle = color; ctx.lineWidth = lw || 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(new Path2D(ICON[name])); ctx.restore(); };
+const rect = (ctx, x, y, w, h, color) => { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); };
+const rrect = (ctx, x, y, w, h, r, color) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); ctx.fillStyle = color; ctx.fill(); };
+// round logo spot: the uploaded logo (cover-fit) or the design's own symbol
+const badge = (ctx, cx, cy, r, fill, stroke, glyph) => {
+  if (!logoImg && !glyph) return false;
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.fillStyle = logoImg ? '#fff' : fill; ctx.fill();
+  if (logoImg) { ctx.clip(); const s = Math.max((2 * r) / logoImg.width, (2 * r) / logoImg.height); ctx.drawImage(logoImg, cx - (logoImg.width * s) / 2, cy - (logoImg.height * s) / 2, logoImg.width * s, logoImg.height * s); }
+  else icon(ctx, glyph, cx - r * 0.56, cy - r * 0.56, r * 1.12, stroke, 2);
+  ctx.restore(); return true;
+};
+// contact lines: phone (+ WhatsApp icon when it is the same number), WhatsApp, email, website, address (2 lines)
+const rowsOf = (d, skip = []) => {
+  const same = d.wa && digits(d.wa) === digits(d.ph1), ph = [d.ph1, d.ph2].filter(Boolean).join(' / ');
+  return [
+    !skip.includes('phone') && ph && { k: 'phone', v: ph, wa: same && !skip.includes('wa') },
+    !skip.includes('wa') && d.wa && !same && { k: 'wa', v: d.wa },
+    d.email && { k: 'mail', v: d.email },
+    d.web && { k: 'web', v: d.web },
+    d.addr && { k: 'pin', v: d.addr },
+  ].filter(Boolean);
+};
+const drawRows = (ctx, d, o) => {
+  const list = rowsOf(d, o.skip); if (!list.length) return;
+  let size = o.size, lines = [], hgt = 0;
+  for (; size >= 17; size--) {
+    ctx.font = font(500, size);
+    lines = list.map((r) => { const iw = size * (r.wa ? 2.9 : 1.6); return r.k === 'pin' ? wrapLines(ctx, r.v, o.w - iw, 2) : [r.v]; });
+    hgt = lines.reduce((a, l) => a + l.length, 0) * size * 1.42 + (list.length - 1) * size * 0.2;
+    if (o.y + hgt <= o.yMax) break;
+  }
+  let y = o.center ? o.y + Math.max(0, (o.yMax - o.y - hgt) / 2) : o.y;
+  list.forEach((r, i) => {
+    const iw = size * (r.wa ? 2.9 : 1.6);
+    icon(ctx, r.k, o.x, y + size * 0.2, size * 0.95, o.icon, 2.1);
+    if (r.wa) icon(ctx, 'wa', o.x + size * 1.3, y + size * 0.2, size * 0.95, o.icon, 2.1);
+    lines[i].forEach((ln, j) => put(ctx, ln, o.x + iw, y + size * 1.02 + j * size * 1.42, { w: o.w - iw, size, weight: 500, color: o.ink }));
+    y += lines[i].length * size * 1.42 + size * 0.2;
+  });
+};
+// centred contacts for the centred designs: [phone · WhatsApp], [email · web], [address]
+const drawRowsCentered = (ctx, d, o) => {
+  const rs = rowsOf(d), by = (k) => rs.filter((r) => k.includes(r.k)), groups = [by(['phone', 'wa']), by(['mail', 'web']), by(['pin'])].filter((g) => g.length);
+  if (!groups.length) return;
+  let size = o.size;
+  const widthOf = (g) => { ctx.font = font(500, size); return g.reduce((a, r) => a + size * (r.wa ? 2.9 : 1.6) + ctx.measureText(r.v).width, 0) + (g.length - 1) * size * 1.3; };
+  while (size > 17 && (groups.some((g) => widthOf(g) > o.w) || o.y + groups.length * size * 1.55 > o.yMax)) size--;
+  let y = o.y;
+  groups.forEach((g) => {
+    let x = o.cx - Math.min(widthOf(g), o.w) / 2;
+    g.forEach((r) => {
+      const iw = size * (r.wa ? 2.9 : 1.6);
+      icon(ctx, r.k, x, y + size * 0.2, size * 0.95, o.icon, 2.1); if (r.wa) icon(ctx, 'wa', x + size * 1.3, y + size * 0.2, size * 0.95, o.icon, 2.1);
+      ctx.font = font(500, size); const tw = Math.min(ctx.measureText(r.v).width, o.w - iw);
+      put(ctx, r.v, x + iw, y + size * 1.02, { w: tw + 1, size, weight: 500, color: o.ink }); x += iw + tw + size * 1.3;
+    });
+    y += size * 1.55;
+  });
+};
+
+const LAYOUT = {
+  topbar(ctx, d, c, t) {
+    const band = 232; rect(ctx, 0, 0, W, H, c.bg); rect(ctx, 0, 0, W, band, c.main); rect(ctx, 0, band, W, 12, c.acc);
+    const has = badge(ctx, M + 64, band / 2, 68, '#fff', c.main, t.glyph), x = has ? M + 156 : M, w = W - x - M;
+    put(ctx, d.head, x, d.tag ? 122 : 140, { w, size: 64, min: 30, weight: 800, head: true, color: c.on });
+    put(ctx, d.tag, x, 180, { w, size: 28, min: 18, weight: 600, color: c.on, alpha: 0.9 });
+    const left = d.person || d.title, lw = W * 0.4 - M; let y = d.person && d.title ? 408 : 428;
+    if (d.person) { put(ctx, d.person, M, y, { w: lw, size: 38, min: 22, weight: 700, color: c.ink }); y += 42; }
+    put(ctx, d.title, M, y, { w: lw, size: 25, min: 16, weight: 500, color: c.mute });
+    const rx = left ? W * 0.43 : M; drawRows(ctx, d, { x: rx, y: 268, w: W - rx - M, yMax: H - 30, size: 28, ink: c.ink, icon: c.main, center: true });
+  },
+  bandLeft(ctx, d, c, t) {
+    const bw = 340; rect(ctx, 0, 0, W, H, c.bg); rect(ctx, 0, 0, bw, H, c.main);
+    const has = badge(ctx, bw / 2, 172, 92, '#fff', c.main, t.glyph);
+    if (d.tag) { ctx.font = font(600, 24); wrapLines(ctx, d.tag, bw - 56, 3).forEach((ln, i) => put(ctx, ln, bw / 2, (has ? 318 : 120) + i * 34, { w: bw - 56, size: 24, weight: 600, color: c.on, align: 'center' })); }
+    const x = bw + 46, w = W - x - M; let y;
+    if (d.person) { put(ctx, d.head, x, 98, { w, size: 32, min: 20, weight: 700, color: c.main }); put(ctx, d.person, x, 166, { w, size: 50, min: 26, weight: 800, head: true, color: c.ink }); y = 166; }
+    else { put(ctx, d.head, x, 140, { w, size: 52, min: 26, weight: 800, head: true, color: c.ink }); y = 140; }
+    if (d.title) { y += 44; put(ctx, d.title, x, y, { w, size: 26, min: 16, weight: 500, color: c.mute }); }
+    rect(ctx, x, y + 28, 90, 6, c.acc);
+    drawRows(ctx, d, { x, y: y + 62, w, yMax: H - 36, size: 27, ink: c.ink, icon: c.main, center: true });
+  },
+  corner(ctx, d, c, t) {
+    rect(ctx, 0, 0, W, H, c.bg); ctx.beginPath(); ctx.arc(W, 0, 272, 0, TAU); ctx.fillStyle = c.main; ctx.fill();
+    ctx.save(); ctx.globalAlpha = 0.35; ctx.beginPath(); ctx.arc(W, 0, 300, 0, TAU); ctx.strokeStyle = c.main; ctx.lineWidth = 6; ctx.stroke(); ctx.restore();
+    rect(ctx, 0, H - 16, W, 16, c.acc);
+    badge(ctx, W - 118, 112, 64, '#fff', c.main, t.glyph);
+    const w = W - 2 * M - 300; put(ctx, d.head, M, 122, { w, size: 60, min: 30, weight: 800, head: true, color: c.ink });
+    put(ctx, d.tag, M, 172, { w, size: 27, min: 17, weight: 600, color: c.acc });
+    let y = 262; const w2 = W - 2 * M - 90;
+    if (d.person) { put(ctx, d.person, M, y, { w: w2, size: 36, min: 22, weight: 700, color: c.ink }); y += 38; }
+    if (d.title) { put(ctx, d.title, M, y, { w: w2, size: 24, min: 16, weight: 500, color: c.mute }); y += 8; }
+    drawRows(ctx, d, { x: M, y: d.person || d.title ? y + 30 : 226, w: W - 2 * M, yMax: H - 40, size: 26, ink: c.ink, icon: c.main });
+  },
+  diagonal(ctx, d, c, t) {
+    rect(ctx, 0, 0, W, H, c.bg); ctx.beginPath(); ctx.moveTo(W * 0.6, 0); ctx.lineTo(W, 0); ctx.lineTo(W, H); ctx.lineTo(W * 0.47, H); ctx.closePath(); ctx.fillStyle = c.main; ctx.fill();
+    const cx = W * 0.795, pw = W * 0.36; badge(ctx, cx, 188, 84, c.bg, c.main, t.glyph);
+    const ph = [d.ph1, d.ph2].filter(Boolean), same = d.wa && digits(d.wa) === digits(d.ph1);
+    if (ph[0]) { icon(ctx, 'phone', cx - 18, 300, 36, c.on, 2.2); put(ctx, ph[0], cx, 380, { w: pw, size: 40, min: 24, weight: 800, color: c.on, align: 'center' }); }
+    if (ph[1]) put(ctx, ph[1], cx, 424, { w: pw, size: 30, min: 20, weight: 700, color: c.on, align: 'center' });
+    const waN = d.wa && !same ? d.wa : '';
+    if (waN) { icon(ctx, 'wa', cx - 14, ph[1] ? 446 : 410, 28, c.on, 2.2); put(ctx, waN, cx, ph[1] ? 508 : 472, { w: pw, size: 28, min: 18, weight: 700, color: c.on, align: 'center' }); }
+    else if (same && ph[0]) put(ctx, 'WhatsApp ✓', cx, ph[1] ? 470 : 428, { w: pw, size: 24, weight: 600, color: c.on, align: 'center', alpha: 0.9 });
+    const w = W * 0.47 - M - 24; put(ctx, d.head, M, 122, { w: W * 0.55 - M, size: 54, min: 28, weight: 800, head: true, color: c.ink });
+    put(ctx, d.tag, M, 170, { w, size: 24, min: 16, weight: 600, color: c.main === c.bg ? c.ink : (lum(c.main) > 0.42 && lum(c.bg) > 0.42 ? c.ink : c.main) });
+    let y = 262; if (d.person) { put(ctx, d.person, M, y, { w, size: 36, min: 22, weight: 700, color: c.ink }); y += 38; }
+    if (d.title) { put(ctx, d.title, M, y, { w, size: 24, min: 16, weight: 500, color: c.mute }); y += 8; }
+    drawRows(ctx, d, { x: M, y: d.person || d.title ? y + 30 : 226, w, yMax: H - 36, size: 25, ink: c.ink, icon: lum(c.bg) < 0.2 ? c.main : c.main, skip: ['phone', 'wa'] });
+  },
+  center(ctx, d, c, t) {
+    rect(ctx, 0, 0, W, H, c.bg);
+    if (!t.plain) { ctx.strokeStyle = c.main; ctx.lineWidth = 3; ctx.strokeRect(22, 22, W - 44, H - 44); ctx.lineWidth = 1.5; ctx.strokeRect(32, 32, W - 64, H - 64); }
+    const has = badge(ctx, W / 2, 96, 46, c.main, '#fff', t.glyph); let y = has ? 200 : 196;
+    put(ctx, d.head, W / 2, y, { w: W - 2 * M - 40, size: 58, min: 28, weight: 800, head: true, color: c.ink, align: 'center' }); y += 46;
+    if (d.tag) { put(ctx, d.tag, W / 2, y, { w: W - 2 * M - 60, size: 25, min: 16, weight: 600, color: t.plain ? c.mute : c.main, align: 'center' }); y += 34; }
+    rect(ctx, W / 2 - 45, y - 4, 90, 4, c.acc); y += 46;
+    const who = [d.person, d.title].filter(Boolean).join(' · ');
+    if (who) { put(ctx, who, W / 2, y, { w: W - 2 * M - 60, size: 28, min: 17, weight: 600, color: c.ink, align: 'center' }); y += 26; }
+    drawRowsCentered(ctx, d, { cx: W / 2, y: y + 4, w: W - 2 * M - 40, yMax: H - 48, size: 25, ink: c.ink, icon: c.main });
+  },
+  split(ctx, d, c, t) {
+    const pw = 430; rect(ctx, 0, 0, W, H, c.bg); rect(ctx, 0, 0, pw, H, c.main);
+    badge(ctx, M + 52, 110, 56, '#fff', c.main, t.glyph);
+    const big = d.person || d.head, w = pw - M - 30;
+    put(ctx, big, M, 300, { w, size: 46, min: 24, weight: 800, head: true, color: c.on });
+    put(ctx, d.title, M, 346, { w, size: 25, min: 16, weight: 500, color: c.on, alpha: 0.88 });
+    if (d.person) put(ctx, d.head, M, H - 58, { w, size: 27, min: 17, weight: 700, color: c.on, alpha: 0.92 });
+    const x = pw + 50, rw = W - x - M; let y = 90;
+    if (d.tag) { put(ctx, d.tag, x, 106, { w: rw, size: 26, min: 16, weight: 700, color: c.main }); rect(ctx, x, 128, 60, 5, c.acc); y = 168; }
+    drawRows(ctx, d, { x, y, w: rw, yMax: H - 40, size: 28, ink: c.ink, icon: c.main, center: true });
+  },
+  bottombar(ctx, d, c, t) {
+    const top = H - 150; rect(ctx, 0, 0, W, H, c.bg); rect(ctx, 0, top, W, 150, c.main); rect(ctx, 0, top - 8, W, 8, c.acc);
+    const has = badge(ctx, M + 64, 110, 66, c.main, c.acc, t.glyph), x = has ? M + 156 : M;
+    put(ctx, d.head, x, d.tag ? 106 : 124, { w: W - x - M, size: 54, min: 28, weight: 800, head: true, color: c.ink });
+    put(ctx, d.tag, x, 152, { w: W - x - M, size: 25, min: 16, weight: 600, color: c.mute });
+    const lw = W * 0.42 - M; let y = 262;
+    if (d.person) { put(ctx, d.person, M, y, { w: lw, size: 36, min: 22, weight: 700, color: c.ink }); y += 38; }
+    put(ctx, d.title, M, y, { w: lw, size: 24, min: 16, weight: 500, color: c.mute });
+    const rx = d.person || d.title ? W * 0.46 : M; drawRows(ctx, d, { x: rx, y: 214, w: W - rx - M, yMax: top - 20, size: 25, ink: c.ink, icon: c.main, skip: ['phone', 'wa'], center: true });
+    const ph = [d.ph1, d.ph2].filter(Boolean).join(' / '), same = d.wa && digits(d.wa) === digits(d.ph1), cy = top + 75;
+    if (ph) { icon(ctx, 'phone', M, cy - 20, 40, c.acc, 2.2); if (same) icon(ctx, 'wa', M + 50, cy - 20, 40, c.acc, 2.2); put(ctx, ph, M + (same ? 108 : 58), cy + 14, { w: W * 0.62 - M, size: 40, min: 22, weight: 800, color: c.on }); }
+    if (d.wa && !same) { ctx.font = font(700, 28); const tw = Math.min(ctx.measureText(d.wa).width, W * 0.3); icon(ctx, 'wa', W - M - tw - 44, cy - 16, 32, c.acc, 2.2); put(ctx, d.wa, W - M, cy + 10, { w: W * 0.3, size: 28, min: 18, weight: 700, color: c.on, align: 'right' }); }
+  },
+};
+const palette = (t, color) => { const c = { ...t.c }; if (color) { if (c.acc === c.main) c.acc = color; c.main = color; } c.on = onColor(c.main); return c; };
+const view = (d) => { const f = (k) => String(d[k] || '').trim(); const biz = f('biz'), name = f('name'); return { head: biz || name, person: biz ? name : '', title: f('title'), tag: f('tag'), ph1: f('ph1'), ph2: f('ph2'), wa: f('wa'), email: f('email'), web: f('web'), addr: f('addr') }; };
+const drawFront = (cv, st) => { const t = TPL.find((x) => x.id === st.tpl) || TPL[0], ctx = cv.getContext('2d'); ctx.clearRect(0, 0, W, H); LAYOUT[t.layout](ctx, view(st.d), palette(t, st.color), t); };
+const drawQR = (ctx, text, x, y, size) => {
+  const q = qrcode(0, 'M'); q.addData(text, 'Byte'); q.make();
+  const n = q.getModuleCount(), m = Math.floor(size / (n + 2)), off = Math.round((size - m * n) / 2);
+  rect(ctx, x, y, size, size, '#fff'); ctx.fillStyle = '#000';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) ctx.fillRect(x + off + c * m, y + off + r * m, m, m);
+};
+const drawBack = (cv, st, uiLang) => {
+  const t = TPL.find((x) => x.id === st.tpl) || TPL[0], c = palette(t, st.color), d = view(st.d), ctx = cv.getContext('2d');
+  const bg = t.plain ? '#212529' : c.main, on = onColor(bg), q = st.qr !== 'none' ? qrText(st.qr, st.d) : { text: '' };
+  ctx.clearRect(0, 0, W, H); rect(ctx, 0, 0, W, H, bg);
+  ctx.save(); ctx.globalAlpha = 0.1; ctx.beginPath(); ctx.arc(0, H, 320, 0, TAU); ctx.fillStyle = on; ctx.fill(); ctx.beginPath(); ctx.arc(W, 0, 180, 0, TAU); ctx.fill(); ctx.restore();
+  let tx = M, tw = W - 2 * M, align = 'center';
+  if (q.text) {
+    const s = 360, bx = W - M - s - 12, by = (H - s) / 2 - 30;
+    rrect(ctx, bx - 16, by - 16, s + 32, s + 32, 22, '#fff'); drawQR(ctx, q.text, bx, by, s);
+    put(ctx, QR_LABEL[scriptLang(d.head + d.tag, uiLang)][st.qr], bx + s / 2, by + s + 62, { w: s + 70, size: 25, min: 16, weight: 700, color: on, align: 'center' });
+    tw = bx - M - 56; align = 'left';
+  }
+  const cx = align === 'center' ? W / 2 : tx;
+  const has = badge(ctx, align === 'center' ? W / 2 : M + 48, 104, 50, '#fff', bg, t.glyph);
+  let y = has ? 218 : 160;
+  put(ctx, d.head, cx, y, { w: tw, size: 52, min: 26, weight: 800, head: true, color: on, align }); y += 46;
+  if (d.tag) { ctx.font = font(600, 25); wrapLines(ctx, d.tag, tw, 2).forEach((ln) => { put(ctx, ln, cx, y, { w: tw, size: 25, weight: 600, color: on, align, alpha: 0.9 }); y += 34; }); }
+  const note = String(st.d.note || '').trim();
+  if (note) { y += 22; rect(ctx, align === 'center' ? W / 2 - 40 : tx, y - 26, 80, 4, on); y += 18; ctx.font = font(500, 26); wrapLines(ctx, note, tw, 4).forEach((ln) => { put(ctx, ln, cx, y, { w: tw, size: 26, weight: 500, color: on, align }); y += 36; }); }
+  return q;
+};
+
+// ---------- page ----------
+const T = {
+  hinglish: {
+    brandSub: 'Free tools · kuch upload nahi hota', title: '🪪 Visiting Card Maker — apna card 2 minute mein',
+    sub: 'Apne kaam ka design chuno, naam aur number bharo, logo jodo — aur PNG ya A4 PDF (10 card, cutting marks ke saath) download karo. Hindi, English aur Bangla teeno mein.',
+    privacy: 'Card aapke phone ke browser mein hi banta hai. Aapki details sirf isi browser mein save rehti hain taaki baad mein badal sakein — “Saaf karo” se hat jaati hain.',
+    tplH: '1. Design chuno', colorH: 'Rang:', front: 'Aage', back: 'Peechhe', fieldsH: '2. Apni details bharo',
+    f_biz: 'Dukaan / business ka naam', f_name: 'Aapka naam', f_title: 'Pad / degree (jaise Owner, MBBS)', f_tag: 'Ek line: kaam ya samay (jaise Mon–Sat 10–8)', f_ph1: 'Mobile number', f_ph2: 'Doosra number (zaroori nahi)', f_wa: 'WhatsApp number', f_email: 'Email', f_web: 'Website / Instagram', f_addr: 'Pata',
+    logo: '🖼️ Logo / photo jodo', logoDel: 'Logo hatao', sample: 'Udaharan bharo', clear: 'Saaf karo',
+    backOn: 'Peechhe ki taraf bhi banao (QR code ke saath)', qrL: 'QR code mein kya ho', q_none: 'QR nahi', q_phone: 'Call karne ke liye', q_wa: 'WhatsApp chat', q_upi: 'UPI payment', q_web: 'Website', upiL: 'UPI ID', noteL: 'Peechhe likhne ke liye (services, offer, samay)',
+    dlF: '⬇️ PNG (aage)', dlB: '⬇️ PNG (peechhe)', dlPdf: '🖨️ A4 PDF — 10 card', pdfWait: 'PDF ban raha hai…',
+    printTip: 'Print karte waqt “Actual size” ya 100% chuniye — “Fit to page” se card chhote ho jaate hain. 300 GSM card paper par chhaapein aur marks par kaatein.',
+    needPhone: 'QR ke liye sahi mobile number daaliye (10 ank).', upiBad: 'UPI ID sahi nahi lagti — jaise naam@okicici. Print se pehle apne UPI app se scan karke zaroor check kijiye.', needWeb: 'QR ke liye website ka pata daaliye, jaise www.meridukaan.in', pdfFail: 'PDF nahi ban paya. Page dobara kholkar try kijiye.', logoBad: 'Yeh photo khul nahi payi. JPG ya PNG try kijiye.',
+    faqH: 'Aksar poochhe jaane wale sawal', footer: 'visiting card banane ka free tool',
+    tplNames: { kirana: 'Kirana / dukaan', doctor: 'Doctor / clinic', tuition: 'Tuition / coaching', electric: 'Electrician / plumber', beauty: 'Beauty parlour', estate: 'Property / real estate', pro: 'Professional', mobile: 'Mobile shop', caterer: 'Caterer / tiffin', minimal: 'Saada (minimal)' },
+    article: `<h2>Yeh visiting card maker kya karta hai</h2><p>Aaj bhi kisi ko apna number dene ka sabse tez tareeka visiting card hai. Is tool se aap phone par hi kuch minute mein card bana sakte hain: apne kaam ke hisaab se design chuniye, naam, dukaan aur number likhiye, logo ho to jodiye, aur download kijiye. Aapko WhatsApp ya printer ke liye 300 dpi ki saaf PNG milti hai, aur ek A4 PDF jismein 10 card aur kaatne ke marks hote hain — ise koi bhi print shop ya ghar ka printer chhaap sakta hai. Sab kuch aapke browser ke andar banta hai; aapki details kahin upload nahi hoti.</p>
+<h2>Card kaise banayein</h2><ol><li>Design chuniye: kirana aur general store, doctor aur clinic, tuition aur coaching, electrician aur plumber, beauty parlour, property, professional, mobile shop, caterer ya ek saada card.</li><li>Dukaan ka naam, apna naam aur pad, mobile number, WhatsApp, email, website aur pata bhariye. Hindi, Bangla aur English teeno chalte hain — jis lipi mein chhapwana ho usi mein likhiye.</li><li>“Logo jodo” dabakar dukaan ka logo ya apni photo lagaiye. Woh card ki gol jagah mein aa jaata hai.</li><li>Chahein to rang badliye. Peechhe ki taraf chalu karke call, WhatsApp, UPI payment ya website ka QR code lagaiye, saath mein services ki chhoti list.</li><li>Share karne ke liye PNG, aur chhapwane ke liye A4 PDF download kijiye.</li></ol>
+<h2>Visiting card par kya likhein</h2><p>Sirf woh jo customer ko aap tak dobara pahunchne ke liye chahiye: dukaan ka naam, aapka naam, ek ya do phone number, WhatsApp agar alag ho, aur ilaaka ya poora pata. Email aur website tabhi daaliye jab aap unhe sach mein dekhte hon. Naam ke neeche ek chhoti line — “Thok aur phutkar”, “Som–Shani, subah 10 se raat 8”, “Kaksha 6–12, sabhi vishay” — ek nazar mein bata deti hai ki aap kya karte hain. Lambi list mat daaliye; services ke liye peechhe ki taraf behtar hai. Aadhaar, PAN ya bank khata number card par kabhi mat chhapwaiye.</p>
+<h2>Size aur design ke niyam</h2><p>Bharat mein visiting card ka aam size 3.5 × 2 inch (lagbhag 89 × 51 mm) hai, America jaisa hi. Europe mein zyaadatar 85 × 55 mm chalta hai. Yeh tool 3.5 × 2 inch ko 300 dots per inch par banata hai, yaani 1050 × 600 pixel — saaf printing ke liye kaafi. Zaroori likhaai kinare se kam se kam 3–4 mm andar rakhiye, kyunki kataai kabhi bilkul sateek nahi hoti. Bahut chhote akshar padhne mein mushkil hote hain, isliye tool lambi line ko bas ek padhne layak size tak hi chhota karta hai. QR code kam se kam 2 cm chauda ho to aasani se scan hota hai; peechhe wala QR lagbhag 3 cm ka hai.</p>
+<h2>Chhapwane ke tips</h2><ul><li><b>Kaagaz:</b> visiting card aam taur par 300–350 GSM card paper par chhapte hain. Patla kaagaz sasta lagta hai aur mud jaata hai.</li><li><b>Matte ya gloss:</b> matte shaant dikhta hai aur us par pen se likh sakte hain; gloss mein rang chamakte hain par ungliyon ke nishaan dikhte hain. Matte lamination beech ka achha raasta hai.</li><li><b>Print shop par:</b> A4 PDF phone ya pen drive mein le jaaiye. 50–200 card ke liye digital printing theek hai; 500 ya zyada ke liye offset printing mein har card sasta padta hai. Daam shehar aur kaagaz ke hisaab se bahut badalte hain, isliye pehle rate poochhiye — 100 card ka chhota digital batch aam taur par lagbhag kuch sau rupaye mein ban jaata hai.</li><li><b>Ghar par:</b> PDF ko A4 card sheet par “Actual size” ya 100% par chhaapiye — printer “fit to page” kare to card chhote ho jaate hain. Paper cutter aur steel scale se marks par kaatiye.</li><li><b>Dono taraf:</b> PDF ke doosre page par peechhe wale card ulte kram mein rakhe hain. Page 2 ko usi sheet ke peechhe chhaapiye aur lambe kinare se palatiye. Pehle ek saade kaagaz par test kar lijiye.</li></ul>
+<h2>Chhapwane se pehle jaanch</h2><p>Har number do baar padhiye, ek baar us par call karke dekhiye, aur QR ko doosre phone se scan kijiye. Kisi dost se card padhwaiye — woh spelling ki woh galti pakad lega jo aapko nahi dikhti. Phir chhota batch chhapwaiye; aur card baad mein kabhi bhi chhap sakte hain.</p>`,
+    faq: [
+      ['Kya yeh visiting card maker free hai?', 'Haan, poori tarah free — na watermark, na sign-up. Jitne chahein utne card banaiye aur download kijiye.'],
+      ['Kya meri details upload hoti hain?', 'Nahi. Card aapke browser mein banta hai. Details sirf isi browser mein save rehti hain taaki aap baad mein aakar badal sakein; “Saaf karo” dabane se hat jaati hain.'],
+      ['Card ka size kya hai?', '3.5 × 2 inch (88.9 × 50.8 mm), jo Bharat ka aam size hai, 300 dpi par (1050 × 600 pixel).'],
+      ['Ek A4 sheet par 10 card kaise chhaapein?', 'A4 PDF download kijiye. Usmein 10 card aur kaatne ke marks hain. Ise 300 GSM card paper par “Actual size / 100%” par chhaapiye aur marks par kaatiye.'],
+      ['Kya card Hindi ya Bangla mein bana sakte hain?', 'Haan. Devanagari ya Bangla lipi mein likhiye, card usi ke font use karega. Phone number aur email English mein rakh sakte hain.'],
+      ['Kya UPI ka QR code laga sakte hain?', 'Haan. Peechhe ki taraf chalu kijiye, QR mein “UPI payment” chuniye aur apni UPI ID daaliye. Isme sirf UPI ID jaati hai, bank details nahi. Chhapwane se pehle apne UPI app se scan karke naam zaroor check kijiye.'],
+    ],
+  },
+  hi: {
+    brandSub: 'फ़्री टूल्स · कुछ अपलोड नहीं होता', title: '🪪 विज़िटिंग कार्ड मेकर — अपना कार्ड 2 मिनट में',
+    sub: 'अपने काम का डिज़ाइन चुनें, नाम और नंबर भरें, लोगो जोड़ें — और PNG या A4 PDF (10 कार्ड, कटिंग मार्क के साथ) डाउनलोड करें। हिंदी, English और বাংলা तीनों में।',
+    privacy: 'कार्ड आपके फ़ोन के ब्राउज़र में ही बनता है। आपकी जानकारी सिर्फ़ इसी ब्राउज़र में सेव रहती है ताकि बाद में बदल सकें — “साफ़ करें” से हट जाती है।',
+    tplH: '1. डिज़ाइन चुनें', colorH: 'रंग:', front: 'आगे', back: 'पीछे', fieldsH: '2. अपनी जानकारी भरें',
+    f_biz: 'दुकान / बिज़नेस का नाम', f_name: 'आपका नाम', f_title: 'पद / डिग्री (जैसे प्रोप्राइटर, MBBS)', f_tag: 'एक लाइन: काम या समय (जैसे सोम–शनि 10–8)', f_ph1: 'मोबाइल नंबर', f_ph2: 'दूसरा नंबर (ज़रूरी नहीं)', f_wa: 'WhatsApp नंबर', f_email: 'ईमेल', f_web: 'वेबसाइट / Instagram', f_addr: 'पता',
+    logo: '🖼️ लोगो / फ़ोटो जोड़ें', logoDel: 'लोगो हटाएँ', sample: 'उदाहरण भरें', clear: 'साफ़ करें',
+    backOn: 'पीछे की तरफ़ भी बनाएँ (QR कोड के साथ)', qrL: 'QR कोड में क्या हो', q_none: 'QR नहीं', q_phone: 'कॉल करने के लिए', q_wa: 'WhatsApp चैट', q_upi: 'UPI पेमेंट', q_web: 'वेबसाइट', upiL: 'UPI ID', noteL: 'पीछे लिखने के लिए (सेवाएँ, ऑफ़र, समय)',
+    dlF: '⬇️ PNG (आगे)', dlB: '⬇️ PNG (पीछे)', dlPdf: '🖨️ A4 PDF — 10 कार्ड', pdfWait: 'PDF बन रहा है…',
+    printTip: 'प्रिंट करते समय “Actual size” या 100% चुनें — “Fit to page” से कार्ड छोटे हो जाते हैं। 300 GSM कार्ड पेपर पर छापें और निशानों पर काटें।',
+    needPhone: 'QR के लिए सही मोबाइल नंबर डालें (10 अंक)।', upiBad: 'UPI ID सही नहीं लगती — जैसे naam@okicici। छपवाने से पहले अपने UPI ऐप से स्कैन करके ज़रूर जाँचें।', needWeb: 'QR के लिए वेबसाइट का पता डालें, जैसे www.meridukaan.in', pdfFail: 'PDF नहीं बन पाया। पेज दोबारा खोलकर कोशिश करें।', logoBad: 'यह फ़ोटो खुल नहीं पाई। JPG या PNG आज़माएँ।',
+    faqH: 'अक्सर पूछे जाने वाले सवाल', footer: 'विज़िटिंग कार्ड बनाने का फ़्री टूल',
+    tplNames: { kirana: 'किराना / दुकान', doctor: 'डॉक्टर / क्लिनिक', tuition: 'ट्यूशन / कोचिंग', electric: 'इलेक्ट्रीशियन / प्लंबर', beauty: 'ब्यूटी पार्लर', estate: 'प्रॉपर्टी डीलर', pro: 'प्रोफ़ेशनल', mobile: 'मोबाइल शॉप', caterer: 'कैटरर / टिफ़िन', minimal: 'सादा (मिनिमल)' },
+    article: `<h2>यह विज़िटिंग कार्ड मेकर क्या करता है</h2><p>आज भी किसी को अपना नंबर देने का सबसे तेज़ तरीक़ा विज़िटिंग कार्ड है। इस टूल से आप फ़ोन पर ही कुछ मिनट में कार्ड बना सकते हैं: अपने काम के हिसाब से डिज़ाइन चुनिए, नाम, दुकान और नंबर लिखिए, लोगो हो तो जोड़िए, और डाउनलोड कीजिए। आपको WhatsApp या प्रिंटर के लिए 300 dpi की साफ़ PNG मिलती है, और एक A4 PDF जिसमें 10 कार्ड और काटने के निशान होते हैं — इसे कोई भी प्रिंट शॉप या घर का प्रिंटर छाप सकता है। सब कुछ आपके ब्राउज़र के अंदर बनता है; आपकी जानकारी कहीं अपलोड नहीं होती।</p>
+<h2>कार्ड कैसे बनाएँ</h2><ol><li>डिज़ाइन चुनिए: किराना और जनरल स्टोर, डॉक्टर और क्लिनिक, ट्यूशन और कोचिंग, इलेक्ट्रीशियन और प्लंबर, ब्यूटी पार्लर, प्रॉपर्टी, प्रोफ़ेशनल, मोबाइल शॉप, कैटरर या एक सादा कार्ड।</li><li>दुकान का नाम, अपना नाम और पद, मोबाइल नंबर, WhatsApp, ईमेल, वेबसाइट और पता भरिए। हिंदी, বাংলা और English तीनों चलते हैं — जिस लिपि में छपवाना हो उसी में लिखिए।</li><li>“लोगो जोड़ें” दबाकर दुकान का लोगो या अपनी फ़ोटो लगाइए। वह कार्ड की गोल जगह में आ जाता है।</li><li>चाहें तो रंग बदलिए। पीछे की तरफ़ चालू करके कॉल, WhatsApp, UPI पेमेंट या वेबसाइट का QR कोड लगाइए, साथ में सेवाओं की छोटी सूची।</li><li>शेयर करने के लिए PNG, और छपवाने के लिए A4 PDF डाउनलोड कीजिए।</li></ol>
+<h2>विज़िटिंग कार्ड पर क्या लिखें</h2><p>सिर्फ़ वह जो ग्राहक को आप तक दोबारा पहुँचने के लिए चाहिए: दुकान का नाम, आपका नाम, एक या दो फ़ोन नंबर, WhatsApp अगर अलग हो, और इलाक़ा या पूरा पता। ईमेल और वेबसाइट तभी डालिए जब आप उन्हें सच में देखते हों। नाम के नीचे एक छोटी लाइन — “थोक और फुटकर”, “सोम–शनि, सुबह 10 से रात 8”, “कक्षा 6–12, सभी विषय” — एक नज़र में बता देती है कि आप क्या करते हैं। लंबी सूची मत डालिए; सेवाओं के लिए पीछे की तरफ़ बेहतर है। आधार, PAN या बैंक खाता नंबर कार्ड पर कभी मत छपवाइए।</p>
+<h2>साइज़ और डिज़ाइन के नियम</h2><p>भारत में विज़िटिंग कार्ड का आम साइज़ 3.5 × 2 इंच (लगभग 89 × 51 mm) है, अमेरिका जैसा ही। यूरोप में ज़्यादातर 85 × 55 mm चलता है। यह टूल 3.5 × 2 इंच को 300 dots per inch पर बनाता है, यानी 1050 × 600 पिक्सेल — साफ़ छपाई के लिए काफ़ी। ज़रूरी लिखाई किनारे से कम से कम 3–4 mm अंदर रखिए, क्योंकि कटाई कभी बिल्कुल सटीक नहीं होती। बहुत छोटे अक्षर पढ़ने में मुश्किल होते हैं, इसलिए टूल लंबी लाइन को बस एक पढ़ने लायक़ साइज़ तक ही छोटा करता है। QR कोड कम से कम 2 cm चौड़ा हो तो आसानी से स्कैन होता है; पीछे वाला QR लगभग 3 cm का है।</p>
+<h2>छपवाने के टिप्स</h2><ul><li><b>काग़ज़:</b> विज़िटिंग कार्ड आम तौर पर 300–350 GSM कार्ड पेपर पर छपते हैं। पतला काग़ज़ सस्ता लगता है और मुड़ जाता है।</li><li><b>मैट या ग्लॉस:</b> मैट शांत दिखता है और उस पर पेन से लिख सकते हैं; ग्लॉस में रंग चमकते हैं पर उँगलियों के निशान दिखते हैं। मैट लैमिनेशन बीच का अच्छा रास्ता है।</li><li><b>प्रिंट शॉप पर:</b> A4 PDF फ़ोन या पेन ड्राइव में ले जाइए। 50–200 कार्ड के लिए डिजिटल प्रिंटिंग ठीक है; 500 या ज़्यादा के लिए ऑफ़सेट प्रिंटिंग में हर कार्ड सस्ता पड़ता है। दाम शहर और काग़ज़ के हिसाब से बहुत बदलते हैं, इसलिए पहले रेट पूछिए — 100 कार्ड का छोटा डिजिटल बैच आम तौर पर लगभग कुछ सौ रुपये में बन जाता है।</li><li><b>घर पर:</b> PDF को A4 कार्ड शीट पर “Actual size” या 100% पर छापिए — प्रिंटर “fit to page” करे तो कार्ड छोटे हो जाते हैं। पेपर कटर और स्टील स्केल से निशानों पर काटिए।</li><li><b>दोनों तरफ़:</b> PDF के दूसरे पेज पर पीछे वाले कार्ड उल्टे क्रम में रखे हैं। पेज 2 को उसी शीट के पीछे छापिए और लंबे किनारे से पलटिए। पहले एक सादे काग़ज़ पर जाँच कर लीजिए।</li></ul>
+<h2>छपवाने से पहले जाँच</h2><p>हर नंबर दो बार पढ़िए, एक बार उस पर कॉल करके देखिए, और QR को दूसरे फ़ोन से स्कैन कीजिए। किसी दोस्त से कार्ड पढ़वाइए — वह स्पेलिंग की वह ग़लती पकड़ लेगा जो आपको नहीं दिखती। फिर छोटा बैच छपवाइए; और कार्ड बाद में कभी भी छप सकते हैं।</p>`,
+    faq: [
+      ['क्या यह विज़िटिंग कार्ड मेकर मुफ़्त है?', 'हाँ, पूरी तरह मुफ़्त — न वॉटरमार्क, न साइन-अप। जितने चाहें उतने कार्ड बनाइए और डाउनलोड कीजिए।'],
+      ['क्या मेरी जानकारी अपलोड होती है?', 'नहीं। कार्ड आपके ब्राउज़र में बनता है। जानकारी सिर्फ़ इसी ब्राउज़र में सेव रहती है ताकि आप बाद में आकर बदल सकें; “साफ़ करें” दबाने से हट जाती है।'],
+      ['कार्ड का साइज़ क्या है?', '3.5 × 2 इंच (88.9 × 50.8 mm), जो भारत का आम साइज़ है, 300 dpi पर (1050 × 600 पिक्सेल)।'],
+      ['एक A4 शीट पर 10 कार्ड कैसे छापें?', 'A4 PDF डाउनलोड कीजिए। उसमें 10 कार्ड और काटने के निशान हैं। इसे 300 GSM कार्ड पेपर पर “Actual size / 100%” पर छापिए और निशानों पर काटिए।'],
+      ['क्या कार्ड हिंदी या बांग्ला में बना सकते हैं?', 'हाँ। देवनागरी या বাংলা लिपि में लिखिए, कार्ड उसी के फ़ॉन्ट इस्तेमाल करेगा। फ़ोन नंबर और ईमेल English में रख सकते हैं।'],
+      ['क्या UPI का QR कोड लगा सकते हैं?', 'हाँ। पीछे की तरफ़ चालू कीजिए, QR में “UPI पेमेंट” चुनिए और अपनी UPI ID डालिए। इसमें सिर्फ़ UPI ID जाती है, बैंक की जानकारी नहीं। छपवाने से पहले अपने UPI ऐप से स्कैन करके नाम ज़रूर जाँचिए।'],
+    ],
+  },
+  en: {
+    brandSub: 'Free tools · nothing is uploaded', title: '🪪 Visiting Card Maker — your card in 2 minutes',
+    sub: 'Pick a design for your work, fill in your name and numbers, add a logo — and download a PNG or an A4 PDF with 10 cards and cut marks. In English, Hindi and Bangla.',
+    privacy: 'The card is made inside your phone’s browser. Your details are saved only in this browser so you can edit later — “Clear” removes them.',
+    tplH: '1. Choose a design', colorH: 'Colour:', front: 'Front', back: 'Back', fieldsH: '2. Fill in your details',
+    f_biz: 'Shop / business name', f_name: 'Your name', f_title: 'Title / degree (e.g. Owner, MBBS)', f_tag: 'One line: what you do or timings', f_ph1: 'Mobile number', f_ph2: 'Second number (optional)', f_wa: 'WhatsApp number', f_email: 'Email', f_web: 'Website / Instagram', f_addr: 'Address',
+    logo: '🖼️ Add logo / photo', logoDel: 'Remove logo', sample: 'Fill sample', clear: 'Clear',
+    backOn: 'Make the back side too (with a QR code)', qrL: 'What the QR code does', q_none: 'No QR', q_phone: 'Call me', q_wa: 'WhatsApp chat', q_upi: 'UPI payment', q_web: 'Website', upiL: 'UPI ID', noteL: 'Text for the back (services, offer, timings)',
+    dlF: '⬇️ PNG (front)', dlB: '⬇️ PNG (back)', dlPdf: '🖨️ A4 PDF — 10 cards', pdfWait: 'Making the PDF…',
+    printTip: 'When printing, choose “Actual size” or 100% — “Fit to page” makes the cards smaller. Print on 300 GSM card paper and cut along the marks.',
+    needPhone: 'Enter a valid mobile number (10 digits) for the QR.', upiBad: 'That UPI ID does not look right — like name@okicici. Scan it with your own UPI app before printing.', needWeb: 'Enter a website address for the QR, like www.myshop.in', pdfFail: 'Could not make the PDF. Please reload the page and try again.', logoBad: 'This picture could not be opened. Try a JPG or PNG.',
+    faqH: 'Frequently asked questions', footer: 'a free visiting card maker',
+    tplNames: { kirana: 'Kirana / shop', doctor: 'Doctor / clinic', tuition: 'Tuition / coaching', electric: 'Electrician / plumber', beauty: 'Beauty parlour', estate: 'Real estate', pro: 'Professional', mobile: 'Mobile shop', caterer: 'Caterer / tiffin', minimal: 'Plain (minimal)' },
+    article: `<h2>What this visiting card maker does</h2><p>A visiting card is still the quickest way to hand someone your number. This tool lets you make one on your phone in a few minutes: pick a design made for your kind of work, type your name, business and numbers, add your logo if you have one, and download. You get a sharp 300 dpi PNG for WhatsApp or the printer, and an A4 PDF with 10 cards and cut marks that any print shop or home printer can use. Everything is drawn inside your browser; your details are not uploaded anywhere.</p>
+<h2>How to make your card</h2><ol><li>Choose a design: kirana and general store, doctor and clinic, tuition and coaching, electrician and plumber, beauty parlour, real estate, professional, mobile shop, caterer or a plain minimal card.</li><li>Fill in the business name, your name and title, phone numbers, WhatsApp, email, website and address. English, Hindi and Bangla all work — type in the script you want printed.</li><li>Tap “Add logo” to put in your shop logo or a photo. It goes into the round space on the card.</li><li>Change the colour if you like. Turn on the back side to add a QR code for calling, WhatsApp, UPI payment or your website, with a short list of services.</li><li>Download the PNG to share, or the A4 PDF to print.</li></ol>
+<h2>What to put on a visiting card</h2><p>Keep it to what a customer needs to reach you again: business name, your name, one or two phone numbers, WhatsApp if it is different, and the area or full address. Add email and website only if you really check them. A short line under the business name — “Wholesale and retail”, “Mon–Sat, 10 am to 8 pm”, “Class 6–12, all subjects” — tells people what you do at a glance. Leave out long lists; the back side is better for services. Never print your Aadhaar, PAN or bank account number on a card.</p>
+<h2>Size and layout rules</h2><p>The common visiting card size in India is 3.5 × 2 inches (about 89 × 51 mm), the same as in the USA. Europe mostly uses 85 × 55 mm. This tool makes 3.5 × 2 inches at 300 dots per inch, which is 1050 × 600 pixels — enough for crisp printing. Keep important text at least 3–4 mm away from the edges, because cutting is never perfectly exact. Very small letters are hard to read, so the tool only shrinks long lines down to a readable size. A QR code should be at least 2 cm wide to scan easily; the one on the back is about 3 cm.</p>
+<h2>Printing tips</h2><ul><li><b>Paper:</b> visiting cards are usually printed on 300–350 GSM card paper. Thinner paper feels cheap and bends.</li><li><b>Matte or gloss:</b> matte looks calm and you can write on it with a pen; gloss makes colours shine but shows fingerprints. Matte lamination is a good middle way.</li><li><b>At a print shop:</b> take the A4 PDF on your phone or a pen drive. Digital printing suits 50–200 cards; for 500 or more, offset printing is cheaper per card. Prices differ a lot by city and paper, so ask for a quote first — a small digital batch of 100 cards usually costs roughly a few hundred rupees.</li><li><b>At home:</b> print the PDF on A4 card sheet at “Actual size” or 100% — if the printer does “fit to page”, the cards shrink. Cut along the marks with a paper cutter and a steel ruler.</li><li><b>Both sides:</b> the PDF puts the backs on page 2 in mirrored order. Print page 2 on the reverse of the same sheet and flip on the long edge. Test on one plain sheet first.</li></ul>
+<h2>Check before you print</h2><p>Read every number twice, call it once, and scan the QR with another phone. Ask a friend to read the card — they will spot the spelling mistake you cannot see. Then print a small batch; you can always print more later.</p>`,
+    faq: [
+      ['Is this visiting card maker free?', 'Yes, fully free — no watermark and no sign-up. Make and download as many cards as you like.'],
+      ['Are my details uploaded?', 'No. The card is drawn in your browser. Your details are saved only in this browser so you can come back and edit; press “Clear” to remove them.'],
+      ['What size is the card?', '3.5 × 2 inches (88.9 × 50.8 mm), the standard Indian size, at 300 dpi (1050 × 600 pixels).'],
+      ['How do I print 10 cards on one A4 sheet?', 'Download the A4 PDF. It has 10 cards with cut marks. Print it at “Actual size / 100%” on 300 GSM card paper and cut along the marks.'],
+      ['Can I make the card in Hindi or Bangla?', 'Yes. Type in Devanagari or Bangla script and the card uses matching fonts. You can keep the phone number and email in English.'],
+      ['Can I add a UPI QR code?', 'Yes. Turn on the back side, choose “UPI payment” and enter your UPI ID. Only the UPI ID goes into the QR, no bank details. Before printing, scan it with your own UPI app and check the name.'],
+    ],
+  },
+  bn: {
+    brandSub: 'ফ্রি টুলস · কিছুই আপলোড হয় না', title: '🪪 ভিজিটিং কার্ড মেকার — আপনার কার্ড ২ মিনিটে',
+    sub: 'আপনার কাজের ডিজাইন বাছুন, নাম আর নম্বর লিখুন, লোগো দিন — তারপর PNG বা A4 PDF (১০টি কার্ড, কাটার দাগসহ) ডাউনলোড করুন। বাংলা, হিন্দি আর English তিনটিতেই।',
+    privacy: 'কার্ড আপনার ফোনের ব্রাউজারেই তৈরি হয়। আপনার তথ্য শুধু এই ব্রাউজারে সেভ থাকে যাতে পরে বদলাতে পারেন — “মুছুন” টিপলে মুছে যায়।',
+    tplH: '১. ডিজাইন বাছুন', colorH: 'রং:', front: 'সামনে', back: 'পিছনে', fieldsH: '২. আপনার তথ্য লিখুন',
+    f_biz: 'দোকান / ব্যবসার নাম', f_name: 'আপনার নাম', f_title: 'পদ / ডিগ্রি (যেমন মালিক, MBBS)', f_tag: 'এক লাইন: কাজ বা সময় (যেমন সোম–শনি ১০–৮)', f_ph1: 'মোবাইল নম্বর', f_ph2: 'দ্বিতীয় নম্বর (ঐচ্ছিক)', f_wa: 'WhatsApp নম্বর', f_email: 'ইমেল', f_web: 'ওয়েবসাইট / Instagram', f_addr: 'ঠিকানা',
+    logo: '🖼️ লোগো / ছবি দিন', logoDel: 'লোগো সরান', sample: 'উদাহরণ ভরুন', clear: 'মুছুন',
+    backOn: 'পিছনের দিকও বানান (QR কোডসহ)', qrL: 'QR কোডে কী থাকবে', q_none: 'QR নয়', q_phone: 'কল করার জন্য', q_wa: 'WhatsApp চ্যাট', q_upi: 'UPI পেমেন্ট', q_web: 'ওয়েবসাইট', upiL: 'UPI ID', noteL: 'পিছনে লেখার জন্য (পরিষেবা, অফার, সময়)',
+    dlF: '⬇️ PNG (সামনে)', dlB: '⬇️ PNG (পিছনে)', dlPdf: '🖨️ A4 PDF — ১০টি কার্ড', pdfWait: 'PDF তৈরি হচ্ছে…',
+    printTip: 'প্রিন্টের সময় “Actual size” বা 100% বাছুন — “Fit to page” করলে কার্ড ছোট হয়ে যায়। 300 GSM কার্ড পেপারে ছাপুন আর দাগ ধরে কাটুন।',
+    needPhone: 'QR-এর জন্য সঠিক মোবাইল নম্বর দিন (১০ অঙ্ক)।', upiBad: 'UPI ID ঠিক মনে হচ্ছে না — যেমন name@okicici। ছাপার আগে নিজের UPI অ্যাপে স্ক্যান করে অবশ্যই দেখে নিন।', needWeb: 'QR-এর জন্য ওয়েবসাইটের ঠিকানা দিন, যেমন www.amardokan.in', pdfFail: 'PDF তৈরি হয়নি। পেজ আবার খুলে চেষ্টা করুন।', logoBad: 'এই ছবি খোলা গেল না। JPG বা PNG চেষ্টা করুন।',
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন', footer: 'ভিজিটিং কার্ড বানানোর ফ্রি টুল',
+    tplNames: { kirana: 'মুদি / দোকান', doctor: 'ডাক্তার / ক্লিনিক', tuition: 'টিউশন / কোচিং', electric: 'ইলেকট্রিশিয়ান / প্লাম্বার', beauty: 'বিউটি পার্লার', estate: 'প্রপার্টি', pro: 'প্রফেশনাল', mobile: 'মোবাইল দোকান', caterer: 'ক্যাটারার / টিফিন', minimal: 'সাদামাটা' },
+    article: `<h2>এই ভিজিটিং কার্ড মেকার কী করে</h2><p>আজও কাউকে নিজের নম্বর দেওয়ার সবচেয়ে সহজ উপায় হল ভিজিটিং কার্ড। এই টুল দিয়ে আপনি ফোনেই কয়েক মিনিটে কার্ড বানাতে পারেন: নিজের কাজের মতো ডিজাইন বাছুন, নাম, দোকান আর নম্বর লিখুন, লোগো থাকলে দিন, তারপর ডাউনলোড করুন। আপনি পাবেন WhatsApp বা প্রিন্টারের জন্য 300 dpi-র ঝকঝকে PNG, আর একটি A4 PDF যাতে ১০টি কার্ড আর কাটার দাগ থাকে — যেকোনো প্রিন্টের দোকান বা বাড়ির প্রিন্টার এটা ছাপতে পারে। সবকিছু আপনার ব্রাউজারের ভেতরেই তৈরি হয়; আপনার তথ্য কোথাও আপলোড হয় না।</p>
+<h2>কীভাবে কার্ড বানাবেন</h2><ol><li>ডিজাইন বাছুন: মুদি আর জেনারেল স্টোর, ডাক্তার আর ক্লিনিক, টিউশন আর কোচিং, ইলেকট্রিশিয়ান আর প্লাম্বার, বিউটি পার্লার, প্রপার্টি, প্রফেশনাল, মোবাইল দোকান, ক্যাটারার বা একটি সাদামাটা কার্ড।</li><li>দোকানের নাম, নিজের নাম আর পদ, মোবাইল নম্বর, WhatsApp, ইমেল, ওয়েবসাইট আর ঠিকানা লিখুন। বাংলা, হিন্দি আর English তিনটিই চলে — যে লিপিতে ছাপতে চান সেই লিপিতেই লিখুন।</li><li>“লোগো দিন” টিপে দোকানের লোগো বা নিজের ছবি লাগান। সেটা কার্ডের গোল জায়গায় বসে যায়।</li><li>চাইলে রং বদলান। পিছনের দিক চালু করে কল, WhatsApp, UPI পেমেন্ট বা ওয়েবসাইটের QR কোড লাগান, সঙ্গে পরিষেবার ছোট তালিকা।</li><li>শেয়ার করার জন্য PNG, আর ছাপানোর জন্য A4 PDF ডাউনলোড করুন।</li></ol>
+<h2>ভিজিটিং কার্ডে কী লিখবেন</h2><p>শুধু সেটুকু যা দিয়ে খদ্দের আবার আপনার কাছে পৌঁছাতে পারেন: দোকানের নাম, আপনার নাম, এক বা দুটি ফোন নম্বর, WhatsApp আলাদা হলে সেটা, আর এলাকা বা পুরো ঠিকানা। ইমেল আর ওয়েবসাইট তখনই দিন যখন আপনি সত্যিই সেগুলো দেখেন। নামের নিচে একটি ছোট লাইন — “পাইকারি ও খুচরো”, “সোম থেকে শনি, সকাল ১০টা থেকে রাত ৮টা”, “ক্লাস ৬ থেকে ১২, সব বিষয়” — এক নজরে বলে দেয় আপনি কী করেন। লম্বা তালিকা দেবেন না; পরিষেবার জন্য পিছনের দিক বেশি ভালো। আধার, PAN বা ব্যাংক অ্যাকাউন্ট নম্বর কখনও কার্ডে ছাপাবেন না।</p>
+<h2>মাপ আর ডিজাইনের নিয়ম</h2><p>ভারতে ভিজিটিং কার্ডের সাধারণ মাপ ৩.৫ × ২ ইঞ্চি (প্রায় ৮৯ × ৫১ মিলিমিটার), আমেরিকার মতোই। ইউরোপে বেশিরভাগ ৮৫ × ৫৫ মিলিমিটার চলে। এই টুল ৩.৫ × ২ ইঞ্চির কার্ড ৩০০ ডট পার ইঞ্চিতে বানায়, মানে ১০৫০ × ৬০০ পিক্সেল — পরিষ্কার ছাপার জন্য যথেষ্ট। জরুরি লেখা কিনারা থেকে অন্তত ৩–৪ মিলিমিটার ভেতরে রাখুন, কারণ কাটা কখনও একদম নিখুঁত হয় না। খুব ছোট অক্ষর পড়া কঠিন, তাই টুল লম্বা লাইনকে শুধু পড়ার মতো মাপ পর্যন্তই ছোট করে। QR কোড অন্তত ২ সেন্টিমিটার চওড়া হলে সহজে স্ক্যান হয়; পিছনের QR প্রায় ৩ সেন্টিমিটার।</p>
+<h2>ছাপানোর টিপস</h2><ul><li><b>কাগজ:</b> ভিজিটিং কার্ড সাধারণত ৩০০–৩৫০ GSM কার্ড পেপারে ছাপা হয়। পাতলা কাগজ সস্তা লাগে আর বেঁকে যায়।</li><li><b>ম্যাট না গ্লস:</b> ম্যাট শান্ত দেখায় আর তাতে কলম দিয়ে লেখা যায়; গ্লসে রং ঝলমল করে কিন্তু আঙুলের ছাপ দেখা যায়। ম্যাট ল্যামিনেশন মাঝামাঝি ভালো পথ।</li><li><b>প্রিন্টের দোকানে:</b> A4 PDF ফোনে বা পেন ড্রাইভে নিয়ে যান। ৫০ থেকে ২০০টি কার্ডের জন্য ডিজিটাল প্রিন্টিং ঠিক আছে; ৫০০ বা তার বেশির জন্য অফসেট প্রিন্টিংয়ে প্রতিটি কার্ড সস্তা পড়ে। দাম শহর আর কাগজ অনুযায়ী অনেক বদলায়, তাই আগে দাম জিজ্ঞেস করুন — ১০০টি কার্ডের ছোট ডিজিটাল ব্যাচ সাধারণত মোটামুটি কয়েকশো টাকায় হয়ে যায়।</li><li><b>বাড়িতে:</b> PDF-টা A4 কার্ড শিটে “Actual size” বা 100% মাপে ছাপুন — প্রিন্টার “fit to page” করলে কার্ড ছোট হয়ে যায়। পেপার কাটার আর স্টিলের স্কেল দিয়ে দাগ ধরে কাটুন।</li><li><b>দুই দিকেই:</b> PDF-এর দ্বিতীয় পাতায় পিছনের কার্ডগুলো উল্টো ক্রমে সাজানো আছে। পাতা ২ একই শিটের পিছনে ছাপুন আর লম্বা কিনারা ধরে উল্টান। আগে একটি সাদা কাগজে পরীক্ষা করে নিন।</li></ul>
+<h2>ছাপার আগে যাচাই করুন</h2><p>প্রতিটি নম্বর দুবার পড়ুন, একবার কল করে দেখুন, আর অন্য ফোন দিয়ে QR স্ক্যান করুন। কোনো বন্ধুকে কার্ডটা পড়তে দিন — তিনি সেই বানান ভুল ধরে ফেলবেন যা আপনার চোখে পড়ছে না। তারপর ছোট ব্যাচ ছাপান; পরে যখন খুশি আরও ছাপাতে পারবেন।</p>
+<h2>কার্ড কেন এখনও কাজে লাগে</h2><p>ফোনে নম্বর সেভ করতে বললে অনেকে পরে ভুলে যান, কিন্তু হাতে দেওয়া কার্ড মানিব্যাগে বা ফ্রিজের গায়ে থেকে যায়। পাড়ার দোকান, ডাক্তারের চেম্বার বা টিউশনের ব্যাচে নতুন লোককে কার্ড দিলে তাঁরা দরকারের দিনে সহজে খুঁজে পান। পিছনের QR স্ক্যান করলে সরাসরি কল বা WhatsApp খোলে, তাই নম্বর টাইপ করার ঝামেলাও থাকে না।</p>`,
+    faq: [
+      ['এই ভিজিটিং কার্ড মেকার কি বিনামূল্যে?', 'হ্যাঁ, পুরোপুরি বিনামূল্যে — কোনো ওয়াটারমার্ক বা সাইন-আপ নেই। যত খুশি কার্ড বানান আর ডাউনলোড করুন।'],
+      ['আমার তথ্য কি আপলোড হয়?', 'না। কার্ড আপনার ব্রাউজারে তৈরি হয়। তথ্য শুধু এই ব্রাউজারে সেভ থাকে যাতে পরে এসে বদলাতে পারেন; “মুছুন” টিপলে মুছে যায়।'],
+      ['কার্ডের মাপ কত?', '৩.৫ × ২ ইঞ্চি (৮৮.৯ × ৫০.৮ মিলিমিটার), যা ভারতের সাধারণ মাপ, 300 dpi-তে (১০৫০ × ৬০০ পিক্সেল)।'],
+      ['একটি A4 শিটে ১০টি কার্ড কীভাবে ছাপব?', 'A4 PDF ডাউনলোড করুন। তাতে ১০টি কার্ড আর কাটার দাগ আছে। 300 GSM কার্ড পেপারে “Actual size / 100%” মাপে ছাপুন আর দাগ ধরে কাটুন।'],
+      ['কার্ড কি বাংলা বা হিন্দিতে বানানো যায়?', 'হ্যাঁ। বাংলা বা দেবনাগরী লিপিতে লিখুন, কার্ড সেই লিপির ফন্ট ব্যবহার করবে। ফোন নম্বর আর ইমেল English-এ রাখতে পারেন।'],
+      ['UPI-র QR কোড লাগানো যায়?', 'হ্যাঁ। পিছনের দিক চালু করুন, QR-এ “UPI পেমেন্ট” বাছুন আর নিজের UPI ID দিন। এতে শুধু UPI ID যায়, ব্যাংকের তথ্য নয়। ছাপার আগে নিজের UPI অ্যাপে স্ক্যান করে নামটা অবশ্যই মিলিয়ে নিন।'],
+    ],
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+const LANGS = ['hinglish', 'hi', 'en', 'bn'];
+const PREFIX = { hi: '', en: '/en', hinglish: '/hinglish', bn: '/bn' };
+const FIELDS = ['biz', 'name', 'title', 'tag', 'ph1', 'ph2', 'wa', 'email', 'web', 'addr', 'upi', 'note'];
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }, del: (k) => { try { localStorage.removeItem(k); } catch (e) { /* */ } } };
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('vc-lang')) ? store.get('vc-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const sampleLang = () => (lang === 'hi' ? 'hi' : lang === 'bn' ? 'bn' : 'en');
+const sampleFor = (tpl) => { const sl = sampleLang(), s = SAMPLES[tpl][sl], c = SAMPLE_COMMON[sl]; return { biz: s[0], name: s[1], title: s[2], tag: s[3], ph1: c.ph1, ph2: c.ph2, wa: c.wa, email: c.email, web: c.web, addr: c.addr, upi: '', note: c.note }; };
+let st = { tpl: 'kirana', color: '', back: true, qr: 'wa', d: null, dirty: false };
+try { const s = JSON.parse(store.get('vc-data') || 'null'); if (s && s.d && TPL.some((x) => x.id === s.tpl)) st = { ...st, ...s }; } catch (e) { /* ignore */ }
+if (!st.d) st.d = sampleFor(st.tpl);
+const save = () => store.set('vc-data', JSON.stringify({ tpl: st.tpl, color: st.color, back: st.back, qr: st.qr, d: st.d, dirty: st.dirty, logo: st.logo || null }));
+
+let raf = 0;
+const render = () => {
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(() => {
+    drawFront($('cvF'), st);
+    $('pvB').classList.toggle('hidden', !st.back); $('previews').classList.toggle('two', st.back); $('dlB').classList.toggle('hidden', !st.back); $('backBox').classList.toggle('hidden', !st.back);
+    $('upiWrap').classList.toggle('hidden', st.qr !== 'upi');
+    let msg = '';
+    if (st.back) { const q = drawBack($('cvB'), st, lang); if (q.err) msg = t(q.err); }
+    $('msg').textContent = msg; $('msg').classList.toggle('hidden', !msg);
+  });
+};
+const renderTpls = () => {
+  $('tpls').innerHTML = TPL.map((x) => `<button type="button" class="tpl${x.id === st.tpl ? ' on' : ''}" data-tpl="${x.id}"><i style="background:linear-gradient(135deg,${x.c.main} 55%,${x.c.acc} 55%)"></i>${t('tplNames')[x.id]}</button>`).join('');
+  $('colors').querySelectorAll('.sw').forEach((b) => b.remove());
+  COLORS.forEach((c) => { const b = document.createElement('button'); b.type = 'button'; b.className = `sw${c ? '' : ' def'}${c === st.color ? ' on' : ''}`; b.dataset.color = c; b.setAttribute('aria-label', c || 'design'); if (c) b.style.background = c; $('colors').appendChild(b); });
+};
+const fillInputs = () => { FIELDS.forEach((k) => { $(`f_${k}`).value = st.d[k] || ''; }); $('backOn').checked = st.back; $('qrType').value = st.qr; $('logoDel').classList.toggle('hidden', !st.logo); };
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'en-IN' : lang;
+  $('langSel').value = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('qrType').innerHTML = ['wa', 'phone', 'upi', 'web', 'none'].map((k) => `<option value="${k}">${t(`q_${k}`)}</option>`).join(''); $('qrType').value = st.qr;
+  $('article').innerHTML = t('article');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  $('home').href = `https://nextgrade.in${PREFIX[lang]}/tools/`;
+  renderTpls(); render();
+};
+
+// downloads
+const fileBase = () => { const s = (st.d.biz || st.d.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40); return s || 'visiting-card'; };
+const saveBlob = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+const pngBytes = (cv) => new Promise((res) => cv.toBlob((b) => b.arrayBuffer().then((buf) => res(withDpi(new Uint8Array(buf), DPI))), 'image/png'));
+const downloadPng = async (which) => { const cv = which === 'b' ? $('cvB') : $('cvF'); if (which === 'b') drawBack(cv, st, lang); else drawFront(cv, st); saveBlob(new Blob([await pngBytes(cv)], { type: 'image/png' }), `${fileBase()}-${which === 'b' ? 'back' : 'front'}.png`); };
+let jspdfP = null;
+const loadJsPdf = () => jspdfP || (jspdfP = new Promise((res, rej) => { if (window.jspdf) return res(window.jspdf); const s = document.createElement('script'); s.src = 'lib/jspdf.umd.min.js'; s.onload = () => res(window.jspdf); s.onerror = () => { jspdfP = null; rej(new Error('jspdf')); }; document.head.appendChild(s); }));
+const cropMarks = (doc, g) => {
+  doc.setDrawColor(0); doc.setLineWidth(0.2);
+  const xEnd = g.x0 + g.cols * MM.w, yEnd = g.y0 + g.rows * MM.h;
+  for (let c = 0; c <= g.cols; c++) { const x = g.x0 + c * MM.w; doc.line(x, g.y0 - 9, x, g.y0 - 2); doc.line(x, yEnd + 2, x, yEnd + 9); }
+  for (let r = 0; r <= g.rows; r++) { const y = g.y0 + r * MM.h; doc.line(g.x0 - 9, y, g.x0 - 2, y); doc.line(xEnd + 2, y, xEnd + 9, y); }
+};
+// A4 PDF: page 1 = 10 fronts; page 2 = 10 backs with columns swapped, so they line up when the sheet is flipped on the long edge
+const makePdf = async (frontUrl, backUrl) => {
+  const { jsPDF } = await loadJsPdf(), doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' }), g = sheet();
+  const page = (url, alias, mirror) => { g.cards.forEach((p) => doc.addImage(url, 'PNG', mirror ? g.x0 + (g.cols - 1 - p.c) * MM.w : p.x, p.y, MM.w, MM.h, alias, 'FAST')); cropMarks(doc, g); doc.setFontSize(7); doc.setTextColor(120); doc.text('Print at 100% / Actual size on 300 GSM card paper. Cut along the marks. 3.5 x 2 in (88.9 x 50.8 mm).', 105, 292, { align: 'center' }); };
+  page(frontUrl, 'vcFront', false);
+  if (backUrl) { doc.addPage('a4', 'portrait'); page(backUrl, 'vcBack', true); }
+  return doc;
+};
+const downloadPdf = async () => {
+  const b = $('dlPdf'), label = b.textContent; b.disabled = true; b.textContent = t('pdfWait');
+  try { drawFront($('cvF'), st); const f = $('cvF').toDataURL('image/png'); let bk = null; if (st.back) { drawBack($('cvB'), st, lang); bk = $('cvB').toDataURL('image/png'); } const doc = await makePdf(f, bk); saveBlob(doc.output('blob'), `${fileBase()}-a4-10-cards.pdf`); }
+  catch (e) { $('msg').textContent = t('pdfFail'); $('msg').classList.remove('hidden'); }
+  finally { b.disabled = false; b.textContent = label; }
+};
+// logo: shrink to 320 px so it can be kept with the saved details
+const setLogo = (url) => new Promise((res) => { if (!url) { logoImg = null; return res(false); } const im = new Image(); im.onload = () => { logoImg = im; res(true); }; im.onerror = () => { logoImg = null; res(false); }; im.src = url; });
+$('logoFile').addEventListener('change', (e) => {
+  const f = e.target.files && e.target.files[0]; if (!f) return; const url = URL.createObjectURL(f), im = new Image();
+  im.onload = () => { const s = Math.min(1, 320 / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); st.logo = cv.toDataURL('image/png'); URL.revokeObjectURL(url); setLogo(st.logo).then(() => { $('logoDel').classList.remove('hidden'); save(); render(); }); };
+  im.onerror = () => { URL.revokeObjectURL(url); $('msg').textContent = t('logoBad'); $('msg').classList.remove('hidden'); };
+  im.src = url; e.target.value = '';
+});
+
+$('langSel').addEventListener('change', (e) => { lang = LANGS.includes(e.target.value) ? e.target.value : 'en'; store.set('vc-lang', lang); if (!st.dirty) { st.d = sampleFor(st.tpl); fillInputs(); } applyLang(); });
+$('tpls').addEventListener('click', (e) => { const b = e.target.closest('[data-tpl]'); if (!b) return; st.tpl = b.dataset.tpl; if (!st.dirty) { st.d = sampleFor(st.tpl); fillInputs(); } save(); renderTpls(); render(); });
+$('colors').addEventListener('click', (e) => { const b = e.target.closest('.sw'); if (!b) return; st.color = b.dataset.color; save(); renderTpls(); render(); });
+FIELDS.forEach((k) => $(`f_${k}`).addEventListener('input', (e) => { st.d[k] = e.target.value; st.dirty = true; save(); render(); }));
+$('backOn').addEventListener('change', (e) => { st.back = e.target.checked; save(); render(); });
+$('qrType').addEventListener('change', (e) => { st.qr = e.target.value; save(); render(); });
+$('logoBtn').addEventListener('click', () => $('logoFile').click());
+$('logoDel').addEventListener('click', () => { st.logo = null; logoImg = null; $('logoDel').classList.add('hidden'); save(); render(); });
+$('sampleBtn').addEventListener('click', () => { st.d = sampleFor(st.tpl); st.dirty = false; fillInputs(); save(); render(); });
+$('clearBtn').addEventListener('click', () => { st.d = Object.fromEntries(FIELDS.map((k) => [k, ''])); st.dirty = true; st.logo = null; logoImg = null; store.del('vc-data'); fillInputs(); render(); });
+$('dlF').addEventListener('click', () => downloadPng('f'));
+$('dlB').addEventListener('click', () => downloadPng('b'));
+$('dlPdf').addEventListener('click', downloadPdf);
+
+$('year').textContent = new Date().getFullYear();
+fillInputs(); applyLang();
+if (st.logo) setLogo(st.logo).then(render);
+// canvas text needs the web fonts loaded first; draw again once they arrive
+if (document.fonts && document.fonts.load) Promise.all(['800 40px "Baloo 2"', '800 40px "Baloo Da 2"', '700 30px Inter', '500 30px Inter', '600 30px Inter', '700 30px "Noto Sans Devanagari"', '500 30px "Noto Sans Devanagari"', '700 30px "Noto Sans Bengali"', '500 30px "Noto Sans Bengali"'].map((f) => document.fonts.load(f, 'Aअক').catch(() => null))).then(render);
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ?selftest: pure helpers, drawing, PNG dpi, A4 sheet, PDF and a real QR decode
+if (params.has('selftest')) (async () => {
+  const out = document.createElement('pre'); out.id = 'selftest'; document.body.appendChild(out);
+  let pass = 0, fail = 0;
+  const ok = (name, cond, info) => { if (cond) pass++; else fail++; out.textContent += `${cond ? '✓' : '✗'} ${name}${cond ? '' : ` ${info || ''}`}\n`; };
+  const eq = (name, a, b) => ok(name, JSON.stringify(a) === JSON.stringify(b), `got ${JSON.stringify(a)} want ${JSON.stringify(b)}`);
+  try {
+    eq('card 1050×600 px', [$('cvF').width, $('cvF').height], [1050, 600]);
+    ok('3.5×2 in at 300 dpi', Math.abs(W / DPI * 25.4 - MM.w) < 0.01 && Math.abs(H / DPI * 25.4 - MM.h) < 0.01);
+    eq('phone 10 digits', normPhone('98765 43210'), '+919876543210');
+    eq('phone +91 with dash', normPhone('+91 98765-43210'), '+919876543210');
+    eq('phone landline 0', normPhone('0522 234 5678'), '+915222345678');
+    eq('phone bad', normPhone('12345'), null);
+    eq('QR phone', qrText('phone', { ph1: '98765 43210' }).text, 'tel:+919876543210');
+    eq('QR WhatsApp', qrText('wa', { wa: '', ph1: '98765 43210' }).text, 'https://wa.me/919876543210');
+    eq('QR UPI', qrText('upi', { upi: 'shop@okicici', biz: 'Sharma Store' }).text, 'upi://pay?pa=shop@okicici&pn=Sharma%20Store&cu=INR');
+    eq('QR UPI bad', qrText('upi', { upi: 'shop okicici' }).err, 'upiBad');
+    eq('QR web adds https', qrText('web', { web: 'www.example.com' }).text, 'https://www.example.com');
+    eq('QR web bad', qrText('web', { web: 'hello' }).err, 'needWeb');
+    eq('script lang', [scriptLang('शर्मा', 'en'), scriptLang('দত্ত', 'hi'), scriptLang('Sharma', 'hinglish'), scriptLang('Sharma', 'hi')], ['hi', 'bn', 'hinglish', 'en']);
+    ok('10 designs, samples in en/hi/bn', TPL.length >= 8 && TPL.every((x) => SAMPLES[x.id] && ['en', 'hi', 'bn'].every((l) => SAMPLES[x.id][l].length === 4) && LAYOUT[x.layout]));
+    ok('design names in 4 languages', LANGS.every((l) => TPL.every((x) => T[l].tplNames[x.id])));
+    const inked = (cv) => { const px = cv.getContext('2d').getImageData(0, 0, W, H).data, seen = new Set(); for (let i = 0; i < px.length; i += 4 * 97) seen.add((px[i] << 16) | (px[i + 1] << 8) | px[i + 2]); return seen.size; };
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    for (const x of TPL) for (const l of ['en', 'hi', 'bn']) { const s = SAMPLES[x.id][l], c = SAMPLE_COMMON[l]; drawFront(cv, { tpl: x.id, color: '', d: { biz: s[0], name: s[1], title: s[2], tag: s[3], ...c } }); if (inked(cv) < 4) ok(`draws ${x.id}/${l}`, false); }
+    ok('every design draws in en/hi/bn', true);
+    drawFront(cv, { tpl: 'pro', color: '#c2255c', d: { biz: 'A'.repeat(200), name: 'B'.repeat(200), tag: 'C '.repeat(200), addr: 'D '.repeat(300), ph1: '1'.repeat(40) } });
+    ok('very long text still draws', inked(cv) > 3);
+    const ctx = cv.getContext('2d'); ctx.font = font(500, 26); const wl = wrapLines(ctx, 'word '.repeat(80), 300, 2);
+    ok('address wraps to 2 lines within width', wl.length === 2 && wl.every((ln) => ctx.measureText(ln).width <= 300.5));
+    eq('colour on light/dark', [onColor('#fcc419'), onColor('#0b7285')], ['#1a1b1e', '#ffffff']);
+    const g = sheet();
+    ok('A4 sheet holds 10 cards inside the page', g.cards.length === 10 && g.cards.every((p) => p.x >= 10 && p.y >= 10 && p.x + p.w <= 200 && p.y + p.h <= 287));
+    ok('cards do not overlap', g.cards.every((a, i) => g.cards.every((b, j) => i === j || a.x + a.w <= b.x + 1e-6 || b.x + b.w <= a.x + 1e-6 || a.y + a.h <= b.y + 1e-6 || b.y + b.h <= a.y + 1e-6)));
+    const png = await pngBytes($('cvF')), dv = new DataView(png.buffer);
+    eq('PNG is 1050×600', [dv.getUint32(16), dv.getUint32(20)], [1050, 600]);
+    eq('PNG says 300 dpi (pHYs)', [String.fromCharCode(...png.subarray(37, 41)), dv.getUint32(41), png[49]], ['pHYs', 11811, 1]);
+    ok('pHYs CRC ok', dv.getUint32(50) === crc32(png.subarray(37, 50)));
+    const bst = { tpl: 'doctor', color: '', back: true, qr: 'wa', d: { biz: 'सेहत क्लिनिक', name: 'डॉ. अंजलि', wa: '98765 43210', note: 'सोम–शनि 10–1' } };
+    const bcv = document.createElement('canvas'); bcv.width = W; bcv.height = H; const q = drawBack(bcv, bst, 'hi');
+    eq('back QR text', q.text, 'https://wa.me/919876543210');
+    let decoded = null;
+    if (!window.jsQR) await new Promise((res) => { const s = document.createElement('script'); s.src = '../qr-scanner/lib/jsQR.js'; s.onload = res; s.onerror = res; document.head.appendChild(s); });
+    if (window.jsQR) { const r = jsQR(bcv.getContext('2d').getImageData(0, 0, W, H).data, W, H); decoded = r && r.data; }
+    if (!decoded && 'BarcodeDetector' in window) { const r = await new BarcodeDetector({ formats: ['qr_code'] }).detect(bcv); decoded = r[0] && r[0].rawValue; }
+    eq('QR on the back decodes', decoded, 'https://wa.me/919876543210');
+    const upiSt = { ...bst, qr: 'upi', d: { ...bst.d, upi: 'shop@okicici' } }; drawBack(bcv, upiSt, 'hi');
+    const r2 = window.jsQR ? jsQR(bcv.getContext('2d').getImageData(0, 0, W, H).data, W, H) : null;
+    eq('UPI QR decodes', r2 && r2.data, `upi://pay?pa=shop@okicici&pn=${encodeURIComponent('सेहत क्लिनिक')}&cu=INR`);
+    const f = $('cvF').toDataURL('image/png'), doc1 = await makePdf(f, null), s1 = doc1.output();
+    eq('PDF front-only: 1 page, 10 cards', [doc1.getNumberOfPages(), (s1.match(/\/I\d+ Do/g) || []).length], [1, 10]);
+    const doc2 = await makePdf(f, bcv.toDataURL('image/png')), s2 = doc2.output();
+    eq('PDF with backs: 2 pages, 20 cards', [doc2.getNumberOfPages(), (s2.match(/\/I\d+ Do/g) || []).length], [2, 20]);
+    const imgs = (s2.match(/\/Subtype \/Image/g) || []).length, masks = (s2.match(/\/SMask \d+ 0 R/g) || []).length;
+    ok('PDF reuses one image per side (small file)', imgs - masks === 2 && s2.length < 4e6, `${imgs} images, ${masks} masks, ${s2.length} bytes`);
+    const mm = /\[0 0 ([\d.]+) ([\d.]+)\]/.exec(s1); ok('PDF page is A4', mm && Math.abs(+mm[1] - 595.28) < 1 && Math.abs(+mm[2] - 841.89) < 1, mm && mm[0]);
+    const stripTags = (s) => s.replace(/<[^>]+>/g, ' '), wc = (l) => stripTags(T[l].article + T[l].faq.flat().join(' ')).split(/\s+/).filter(Boolean).length;
+    LANGS.forEach((l) => ok(`article + FAQ 600+ words (${l})`, wc(l) >= 600, String(wc(l))));
+    ok('4 UI languages complete', LANGS.every((l) => Object.keys(T.en).every((k) => T[l][k] != null)), LANGS.map((l) => Object.keys(T.en).filter((k) => T[l][k] == null).join(',')).join(' | '));
+    ok('QR labels for every card language', ['en', 'hinglish', 'hi', 'bn'].every((l) => ['phone', 'wa', 'upi', 'web'].every((k) => QR_LABEL[l][k])));
+    ok('title ≤ 70 chars', document.title.length <= 70, String(document.title.length));
+    const desc = document.querySelector('meta[name=description]').content; ok('description ≤ 170 chars', desc.length <= 170, String(desc.length));
+    ok('FAQ JSON-LD matches list', JSON.parse($('faqLd').textContent).mainEntity.length === document.querySelectorAll('#faqList details').length);
+  } catch (e) { ok('no exception', false, e && e.stack); }
+  out.textContent += `\n${fail ? '❌' : '✅'} ${pass} passed, ${fail} failed`;
+  document.title = `${fail ? 'FAIL' : 'PASS'} ${pass}/${pass + fail}`;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Text Repeater — NextGrade Tools",
+  "short_name": "Text Repeater",
+  "description": "Repeat any text or emoji many times, with new lines, spaces or numbering. Copy or share on WhatsApp. Free.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff0f6",
+  "theme_color": "#c2255c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

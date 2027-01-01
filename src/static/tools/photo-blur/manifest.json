@@ -1,0 +1,16 @@
+{
+  "name": "Photo Blur — NextGrade Tools",
+  "short_name": "Photo Blur",
+  "description": "Blur, pixelate or black out numbers, faces and addresses in a photo. Free, nothing is uploaded.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f0f8",
+  "theme_color": "#5a4e8c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

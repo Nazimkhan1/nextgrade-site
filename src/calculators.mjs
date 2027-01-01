@@ -2103,4 +2103,6 @@ import { savingsCalcs } from './calc-savings.mjs'; // 31 Dec 2026: PPF, gratuity
 { const i = calculators.findIndex((c) => c.slug === 'rd'); calculators.splice(i + 1, 0, ...savingsCalcs); }
 import { familyCalcs } from './calc-family.mjs'; // 1 Jan 2027: Sukanya Samriddhi, NPS, pregnancy due date
 { const i = calculators.findIndex((c) => c.slug === 'lumpsum'); calculators.splice(i + 1, 0, ...familyCalcs); }
+import { batch3Calcs } from './calc-batch3.mjs'; // 1 Jan 2027: hours, attendance, EPF, SWP, CAGR, inflation
+{ const i = calculators.findIndex((c) => c.slug === 'pregnancy-due-date'); calculators.splice(i + 1, 0, ...batch3Calcs); }
 export { calculators, CALC_UI };

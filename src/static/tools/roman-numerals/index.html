@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roman Numerals Converter — रोमन अंक बदलें, तारीख़ भी | NextGrade</title>
+<meta name="description" content="नंबर को रोमन अंक (I, V, X, L, C, D, M) में और रोमन को नंबर में बदलें — हर स्टेप के साथ। तारीख़ को रोमन में, 1–100 का चार्ट, ग़लत रोमन की पहचान। मुफ़्त।">
+<meta name="theme-color" content="#862e2e">
+<link rel="canonical" href="https://nextgrade.in/tools/roman-numerals/">
+<meta property="og:title" content="Roman Numerals Converter — रोमन अंक बदलें, तारीख़ भी | NextGrade">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Roman Numerals Converter","url":"https://nextgrade.in/tools/roman-numerals/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script type="application/ld+json" id="faqLd"></script>
+<style>
+:root { --bg: #fbf1ef; --card: #fff; --ink: #2b1412; --muted: #6e5350; --brand: #862e2e; --brand2: #a83a3a; --line: #f0d9d5; --soft: #fdf7f6; --ok: #2b8a3e; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px 24px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input, textarea { font: inherit; }
+.langsel, .sel { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); max-width: 100%; }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin: 14px 0; box-shadow: 0 6px 20px rgba(134, 46, 46, .08); }
+.card h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 20px; margin: 0 0 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lbl { font-weight: 700; font-size: 14px; margin: 0 0 6px; }
+.big { width: 100%; padding: 14px; font-size: 26px; font-weight: 700; border: 2px solid var(--line); border-radius: 14px; color: var(--ink); background: #fff; letter-spacing: .04em; text-transform: uppercase; }
+.big:focus { outline: none; border-color: var(--brand); }
+.out { margin-top: 12px; padding: 14px; border-radius: 14px; background: var(--soft); border: 1px solid var(--line); min-height: 64px; }
+.out .res { font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 8vw, 46px); font-weight: 700; color: var(--brand); word-break: break-all; line-height: 1.15; }
+.out .cap { font-size: 14px; color: var(--muted); }
+.steps { margin: 8px 0 0; font-size: 15px; }
+.steps code { font-family: Georgia, serif; font-weight: 700; color: var(--brand); font-size: 17px; }
+.btn { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 12px; padding: 9px 14px; cursor: pointer; font-weight: 600; }
+.btn.main { background: var(--brand); border-color: var(--brand); color: #fff; }
+.chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; cursor: pointer; color: var(--ink); }
+.chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+input[type=date], input[type=text].sm { padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font-size: 17px; }
+.note { border-radius: 12px; padding: 10px 12px; margin: 10px 0 0; font-size: 15px; }
+.note.err { background: #fff5f5; border: 1px solid #ffc9c9; color: #a61e1e; }
+.note.tip { background: #fff9db; border: 1px solid #ffe066; }
+.hidden { display: none !important; }
+.chart { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 4px; font-size: 15px; }
+.chart div { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; display: flex; justify-content: space-between; gap: 6px; }
+.chart b { color: var(--muted); font-weight: 600; }
+.chart span { font-family: Georgia, serif; font-weight: 700; color: var(--brand); }
+.keys { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.keys button { min-width: 44px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-family: Georgia, serif; font-size: 18px; font-weight: 700; color: var(--brand); cursor: pointer; }
+.info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 8px 0 6px; }
+.info table { border-collapse: collapse; margin: 6px 0; }
+.info td, .info th { border: 1px solid var(--line); padding: 4px 10px; text-align: left; }
+details.faq { border-top: 1px solid var(--line); padding: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin: 18px 0; }
+footer a { color: var(--muted); }
+#selftest { white-space: pre-wrap; background: #111; color: #9f9; padding: 10px; font-size: 12px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" id="home" href="https://nextgrade.in/tools/">🏛️ NextGrade Tools<small data-t="brandSub"></small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+  <div class="privacy">🔒 <span data-t="privacy"></span></div>
+
+  <div class="card">
+    <p class="lbl" data-t="inL"></p>
+    <input class="big" id="inp" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Number or Roman numeral">
+    <div class="keys" id="keys"></div>
+    <div class="out" id="out"><div class="cap" data-t="hint"></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn main" id="copyBtn" type="button" data-t="copy"></button><button class="btn" id="clearBtn" type="button" data-t="clear"></button><span id="copied" class="cap"></span></div>
+  </div>
+
+  <div class="card">
+    <h2 data-t="dateH"></h2>
+    <div class="row"><input type="date" id="dt" aria-label="Date"><select class="sel" id="dOrder" aria-label="Order"><option value="dmy">DD.MM.YYYY</option><option value="mdy">MM.DD.YYYY</option><option value="ymd">YYYY.MM.DD</option></select><select class="sel" id="dSep" aria-label="Separator"><option value=".">.</option><option value=" • ">•</option><option value="-">-</option><option value="/">/</option><option value=" ">␣</option></select></div>
+    <div class="out" id="dOut"><div class="cap" data-t="dateHint"></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn main" id="dCopy" type="button" data-t="copy"></button></div>
+  </div>
+
+  <div class="card">
+    <h2 data-t="chartH"></h2>
+    <div class="chart" id="chart"></div>
+    <p class="lbl" style="margin-top:12px" data-t="bigH"></p>
+    <div class="chart" id="chart2"></div>
+  </div>
+
+  <section class="info" id="article"></section>
+  <section class="info"><h2 data-t="faqH"></h2><div id="faqList"></div></section>
+  <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/number-in-words/">Number to words</a> · <a href="https://nextgrade.in/tools/case-converter/">Case converter</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a></footer>
+</div>
+
+<script>
+'use strict';
+// ---- pure Roman numeral helpers ----
+const RV = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+const SYM = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
+// number → list of [value, symbol] parts, e.g. 1994 → [[1000,'M'],[900,'CM'],[90,'XC'],[4,'IV']]
+const parts = (n) => { const out = []; for (const [v, s] of RV) while (n >= v) { out.push([v, s]); n -= v; } return out; };
+const toRoman = (n) => (Number.isInteger(n) && n >= 1 && n <= 3999 ? parts(n).map((p) => p[1]).join('') : null);
+// Roman → { n } when valid, or { err, n?, fix? } explaining what is wrong
+const fromRoman = (raw) => {
+  const s = String(raw).trim().toUpperCase().replace(/\s+/g, '');
+  if (!s) return { err: 'empty' };
+  const bad = s.replace(/[IVXLCDM]/g, '');
+  if (bad) return { err: 'char', ch: bad[0] };
+  let n = 0;
+  for (let i = 0; i < s.length; i++) { const a = SYM[s[i]], b = SYM[s[i + 1]] || 0; n += a < b ? -a : a; }
+  if (toRoman(n) === s) return { n };
+  // find the first rule that is broken, to explain it
+  let m;
+  if ((m = s.match(/(VV|LL|DD)/))) return { err: 'fiveRepeat', bit: m[1], n, fix: toRoman(n) };
+  if ((m = s.match(/(IIII|XXXX|CCCC|MMMM)/))) return { err: 'four', bit: m[1], n, fix: toRoman(n) };
+  for (let i = 0; i < s.length - 1; i++) {
+    const a = SYM[s[i]], b = SYM[s[i + 1]];
+    if (a < b) {
+      if (a === 5 || a === 50 || a === 500) return { err: 'fiveSub', bit: s[i] + s[i + 1], n, fix: toRoman(n) };
+      if (b > a * 10) return { err: 'farSub', bit: s[i] + s[i + 1], n, fix: toRoman(n) };
+    }
+  }
+  return { err: 'order', n, fix: toRoman(n) };
+};
+// date → Roman string; order 'dmy' | 'mdy' | 'ymd'
+const dateRoman = (y, mo, d, order, sep) => {
+  const a = { d: toRoman(d), m: toRoman(mo), y: toRoman(y) };
+  if (!a.d || !a.m || !a.y) return null;
+  return order.split('').map((k) => a[k]).join(sep);
+};
+
+const T = {
+  hinglish: {
+    brandSub: 'Free tools · kuch upload nahi hota', title: '🏛️ Roman Numerals Converter — Roman ank badlo',
+    sub: 'Number likho to Roman milega, Roman likho to number — saath mein har step samjhaya jaata hai. Tareekh ko Roman mein badlo aur 1–100 ka chart dekho.',
+    privacy: 'Sab hisaab aapke phone mein hi hota hai. Kuch bhi humare server par nahi jaata.',
+    inL: 'Number (1–3999) ya Roman ank likhiye', hint: 'Jaise 2027 likhiye → MMXXVII, ya XLIV likhiye → 44.', copy: '📋 Copy', clear: 'Saaf', copied: 'Copy ho gaya ✓',
+    toR: 'Roman mein', toN: 'Number mein', stepsL: 'Kaise bana', range: 'Roman ank sirf 1 se 3999 tak likhe jaate hain (0 aur minus ke liye koi Roman ank nahi hai).', decimal: 'Sirf poore number (1, 2, 3…) — dashamlav ka Roman ank nahi hota.',
+    e_char: (c) => `“${c}” Roman ank nahi hai. Sirf I, V, X, L, C, D aur M chalte hain.`,
+    e_fiveRepeat: (b, f) => `${b} galat hai — V, L aur D kabhi dohraye nahi jaate. Sahi roop: ${f}.`,
+    e_four: (b, f) => `${b} galat hai — koi bhi ank lagatar 3 baar se zyada nahi aata. Sahi roop: ${f}.`,
+    e_fiveSub: (b, f) => `${b} galat hai — V, L aur D ko ghataane ke liye aage nahi lagate. Sahi roop: ${f}.`,
+    e_farSub: (b, f) => `${b} galat hai — I sirf V aur X se pehle, X sirf L aur C se pehle, C sirf D aur M se pehle lagta hai. Sahi roop: ${f}.`,
+    e_order: (b, f) => `Yeh Roman ank sahi kram mein nahi hai. Iska sahi roop: ${f}.`,
+    meant: (n) => `Shayad aap ${n} likhna chahte the.`,
+    dateH: '📅 Tareekh ko Roman mein badlo', dateHint: 'Tareekh chuniye — jaise janamdin ya shaadi ki tareekh (tattoo, card ya gift ke liye).', dateBad: 'Saal 1 se 3999 ke beech hona chahiye.',
+    chartH: '1 se 100 tak Roman ank', bigH: 'Saikde aur hazaar', footer: 'Roman ank badalne ka free tool', faqH: 'Aksar poochhe jaane wale sawal',
+    article: `<h2>Roman ank kya hain?</h2><p>Roman ank ginti likhne ka woh tareeka hai jo lagbhag do hazaar saal pehle Rome mein chalta tha. Ismein 0 se 9 tak ke ank nahi hote, balki saat akshar hote hain: <b>I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000</b>. Inhi ko jodkar aur kabhi-kabhi ghataakar har number banaya jaata hai. Aaj bhi ghadi ke dial, kitaab ke adhyaay, class (jaise Class IX, Class XII), film ke end credits mein saal, raja-maharajaon ke naam (Louis XIV) aur khel ke bade aayojan (Super Bowl LIX) mein Roman ank dikhte hain.</p>
+<h2>Roman ank banane ke niyam</h2><ul><li><b>Bade se chhota, baayen se daayen:</b> aam taur par bada ank pehle aata hai aur sab jod diye jaate hain. VIII = 5 + 1 + 1 + 1 = 8, LXX = 50 + 10 + 10 = 70.</li><li><b>Chhota pehle = ghataao:</b> jab chhota ank bade se pehle aaye to use ghataate hain. IV = 5 − 1 = 4, IX = 9, XL = 40, XC = 90, CD = 400, CM = 900. Bas yahi chhe jodiyaan chalti hain.</li><li><b>3 se zyada baar nahi:</b> I, X, C aur M lagatar zyada se zyada teen baar aate hain. Isliye 4 ko IIII nahi, IV likhte hain, aur 40 ko XXXX nahi, XL.</li><li><b>V, L, D dohraye nahi jaate:</b> VV (10) galat hai, X sahi hai. LL ki jagah C, DD ki jagah M.</li><li><b>V, L, D ghataane mein nahi lagte:</b> VX ya LC galat hain; 5 ke liye V aur 50 ke liye L hi likhte hain.</li><li><b>Sabse bada 3999:</b> MMMCMXCIX. Isse bade numbers ke liye purane zamaane mein ank ke upar line (vinculum) lagaate the, jo aaj aam taur par use nahi hota.</li></ul>
+<h2>Step by step udaharan</h2><p><b>1994</b> ko todiye: 1000 (M) + 900 (CM) + 90 (XC) + 4 (IV) = <b>MCMXCIV</b>. <b>2027</b>: 1000 + 1000 (MM) + 20 (XX) + 7 (VII) = <b>MMXXVII</b>. Ulta karna ho to baayen se padhiye: agar agla ank bada hai to abhi wala ghataaiye, warna jodiye. Upar ka converter har number ke saath yahi tukde dikhata hai, taaki bachche tareeka samajh sakein, sirf jawab na ratein.</p>
+<h2>Ghadi par IIII kyun?</h2><p>Kai purani ghadiyon par 4 baje ki jagah IIII likha hota hai, IV nahi. Yeh niyam ki galti nahi, ghadi banane walon ki purani parampara hai — dial par IIII aur VIII ek-doosre ke saamne santulit dikhte hain. Padhai aur exam mein hamesha IV hi sahi maana jaata hai, isliye yeh tool IIII ko galat batata hai aur sahi roop bhi dikhata hai.</p>
+<h2>Tareekh ko Roman mein (tattoo aur gift)</h2><p>Bahut log janamdin, shaadi ya bachche ke janm ki tareekh Roman ankon mein tattoo, anguthi ya photo frame par likhwaate hain. Tareekh chuniye, kram (DD.MM.YYYY ya MM.DD.YYYY) aur beech ka chinh chuniye — jaise 14 February 2027 = XIV.II.MMXXVII. Tattoo se pehle ek baar aur jaanch lijiye; ek akshar ki galti hamesha ke liye reh jaati hai.</p>
+<h2>School aur exam ke liye tips</h2><ul><li>Pehle number ko hazaar, saikde, dahaai aur ikaai mein todiye, phir har hisse ka Roman likhiye.</li><li>4 aur 9 wale hisse (4, 9, 40, 90, 400, 900) hamesha ghataane wali jodi se bante hain.</li><li>Jawab jaanchne ke liye Roman ko wapas number mein badalkar dekhiye.</li><li>Roman ankon mein zero nahi hota — isliye 0 ka koi Roman roop nahi hai.</li></ul>`,
+    faq: [
+      ['Roman mein 4 ko kaise likhte hain — IIII ya IV?', 'Sahi roop IV hai (5 − 1). Koi bhi ank lagatar teen baar se zyada nahi aata. Kuch ghadiyon par IIII likha hota hai, par woh sirf sajaavat ki parampara hai.'],
+      ['2027 ko Roman mein kya likhte hain?', 'MMXXVII — yaani 1000 + 1000 + 10 + 10 + 5 + 1 + 1.'],
+      ['Sabse bada Roman ank kaun-sa hai?', 'Aam niyamon se 3999 = MMMCMXCIX. Isse bade numbers ke liye purane zamaane mein ank ke upar line lagaate the.'],
+      ['Kya Roman ankon mein zero hota hai?', 'Nahi. Romanon ke paas zero ka koi chinh nahi tha, isliye 0 ka Roman ank nahi hota.'],
+      ['Class 9 ya Class 12 Roman mein kaise likhein?', 'Class IX aur Class XII. Class 10 = X, Class 11 = XI.'],
+      ['Kya yeh tool offline chalta hai?', 'Haan. Ek baar page khulne ke baad internet na ho tab bhi converter chalta hai, aur kuch bhi upload nahi hota.'],
+    ],
+  },
+  hi: {
+    brandSub: 'फ़्री टूल्स · कुछ अपलोड नहीं होता', title: '🏛️ रोमन अंक कन्वर्टर — Roman Numerals',
+    sub: 'नंबर लिखिए तो रोमन मिलेगा, रोमन लिखिए तो नंबर — साथ में हर स्टेप समझाया जाता है। तारीख़ को रोमन में बदलिए और 1–100 का चार्ट देखिए।',
+    privacy: 'सारा हिसाब आपके फ़ोन में ही होता है। कुछ भी हमारे सर्वर पर नहीं जाता।',
+    inL: 'नंबर (1–3999) या रोमन अंक लिखिए', hint: 'जैसे 2027 लिखिए → MMXXVII, या XLIV लिखिए → 44।', copy: '📋 कॉपी', clear: 'साफ़', copied: 'कॉपी हो गया ✓',
+    toR: 'रोमन में', toN: 'नंबर में', stepsL: 'कैसे बना', range: 'रोमन अंक सिर्फ़ 1 से 3999 तक लिखे जाते हैं (0 और माइनस के लिए कोई रोमन अंक नहीं है)।', decimal: 'सिर्फ़ पूरे नंबर (1, 2, 3…) — दशमलव का रोमन अंक नहीं होता।',
+    e_char: (c) => `“${c}” रोमन अंक नहीं है। सिर्फ़ I, V, X, L, C, D और M चलते हैं।`,
+    e_fiveRepeat: (b, f) => `${b} ग़लत है — V, L और D कभी दोहराए नहीं जाते। सही रूप: ${f}।`,
+    e_four: (b, f) => `${b} ग़लत है — कोई भी अंक लगातार 3 बार से ज़्यादा नहीं आता। सही रूप: ${f}।`,
+    e_fiveSub: (b, f) => `${b} ग़लत है — V, L और D को घटाने के लिए आगे नहीं लगाते। सही रूप: ${f}।`,
+    e_farSub: (b, f) => `${b} ग़लत है — I सिर्फ़ V और X से पहले, X सिर्फ़ L और C से पहले, C सिर्फ़ D और M से पहले लगता है। सही रूप: ${f}।`,
+    e_order: (b, f) => `यह रोमन अंक सही क्रम में नहीं है। इसका सही रूप: ${f}।`,
+    meant: (n) => `शायद आप ${n} लिखना चाहते थे।`,
+    dateH: '📅 तारीख़ को रोमन में बदलें', dateHint: 'तारीख़ चुनिए — जैसे जन्मदिन या शादी की तारीख़ (टैटू, कार्ड या गिफ़्ट के लिए)।', dateBad: 'साल 1 से 3999 के बीच होना चाहिए।',
+    chartH: '1 से 100 तक रोमन अंक', bigH: 'सैकड़े और हज़ार', footer: 'रोमन अंक बदलने का फ़्री टूल', faqH: 'अक्सर पूछे जाने वाले सवाल',
+    article: `<h2>रोमन अंक क्या हैं?</h2><p>रोमन अंक गिनती लिखने का वह तरीक़ा है जो लगभग दो हज़ार साल पहले रोम में चलता था। इसमें 0 से 9 तक के अंक नहीं होते, बल्कि सात अक्षर होते हैं: <b>I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000</b>। इन्हीं को जोड़कर और कभी-कभी घटाकर हर संख्या बनाई जाती है। आज भी घड़ी के डायल, किताब के अध्याय, कक्षा (जैसे Class IX, Class XII), फ़िल्मों के आख़िर में साल, राजाओं के नाम (Louis XIV) और बड़े खेल आयोजनों (Super Bowl LIX) में रोमन अंक दिखते हैं।</p>
+<h2>रोमन अंक बनाने के नियम</h2><ul><li><b>बड़े से छोटा, बाएँ से दाएँ:</b> आम तौर पर बड़ा अंक पहले आता है और सब जोड़ दिए जाते हैं। VIII = 5 + 1 + 1 + 1 = 8, LXX = 50 + 10 + 10 = 70।</li><li><b>छोटा पहले = घटाओ:</b> जब छोटा अंक बड़े से पहले आए तो उसे घटाते हैं। IV = 5 − 1 = 4, IX = 9, XL = 40, XC = 90, CD = 400, CM = 900। बस यही छह जोड़ियाँ चलती हैं।</li><li><b>3 से ज़्यादा बार नहीं:</b> I, X, C और M लगातार ज़्यादा से ज़्यादा तीन बार आते हैं। इसलिए 4 को IIII नहीं, IV लिखते हैं, और 40 को XXXX नहीं, XL।</li><li><b>V, L, D दोहराए नहीं जाते:</b> VV (10) ग़लत है, X सही है। LL की जगह C, DD की जगह M।</li><li><b>V, L, D घटाने में नहीं लगते:</b> VX या LC ग़लत हैं; 5 के लिए V और 50 के लिए L ही लिखते हैं।</li><li><b>सबसे बड़ा 3999:</b> MMMCMXCIX। इससे बड़ी संख्याओं के लिए पुराने ज़माने में अंक के ऊपर रेखा (विंकुलम) लगाते थे, जो आज आम तौर पर इस्तेमाल नहीं होती।</li></ul>
+<h2>स्टेप बाय स्टेप उदाहरण</h2><p><b>1994</b> को तोड़िए: 1000 (M) + 900 (CM) + 90 (XC) + 4 (IV) = <b>MCMXCIV</b>। <b>2027</b>: 1000 + 1000 (MM) + 20 (XX) + 7 (VII) = <b>MMXXVII</b>। उल्टा करना हो तो बाएँ से पढ़िए: अगर अगला अंक बड़ा है तो अभी वाला घटाइए, वरना जोड़िए। ऊपर का कन्वर्टर हर संख्या के साथ यही टुकड़े दिखाता है, ताकि बच्चे तरीक़ा समझें, सिर्फ़ जवाब न रटें।</p>
+<h2>घड़ी पर IIII क्यों?</h2><p>कई पुरानी घड़ियों पर 4 बजे की जगह IIII लिखा होता है, IV नहीं। यह नियम की ग़लती नहीं, घड़ी बनाने वालों की पुरानी परंपरा है — डायल पर IIII और VIII एक-दूसरे के सामने संतुलित दिखते हैं। पढ़ाई और परीक्षा में हमेशा IV ही सही माना जाता है, इसलिए यह टूल IIII को ग़लत बताता है और सही रूप भी दिखाता है।</p>
+<h2>तारीख़ को रोमन में (टैटू और गिफ़्ट)</h2><p>बहुत लोग जन्मदिन, शादी या बच्चे के जन्म की तारीख़ रोमन अंकों में टैटू, अँगूठी या फ़ोटो फ़्रेम पर लिखवाते हैं। तारीख़ चुनिए, क्रम (DD.MM.YYYY या MM.DD.YYYY) और बीच का चिह्न चुनिए — जैसे 14 फ़रवरी 2027 = XIV.II.MMXXVII। टैटू से पहले एक बार और जाँच लीजिए; एक अक्षर की ग़लती हमेशा के लिए रह जाती है।</p>
+<h2>स्कूल और परीक्षा के लिए टिप्स</h2><ul><li>पहले संख्या को हज़ार, सैकड़ा, दहाई और इकाई में तोड़िए, फिर हर हिस्से का रोमन लिखिए।</li><li>4 और 9 वाले हिस्से (4, 9, 40, 90, 400, 900) हमेशा घटाने वाली जोड़ी से बनते हैं।</li><li>जवाब जाँचने के लिए रोमन को वापस नंबर में बदलकर देखिए।</li><li>रोमन अंकों में शून्य नहीं होता — इसलिए 0 का कोई रोमन रूप नहीं है।</li></ul>`,
+    faq: [
+      ['रोमन में 4 को कैसे लिखते हैं — IIII या IV?', 'सही रूप IV है (5 − 1)। कोई भी अंक लगातार तीन बार से ज़्यादा नहीं आता। कुछ घड़ियों पर IIII लिखा होता है, पर वह सिर्फ़ सजावट की परंपरा है।'],
+      ['2027 को रोमन में क्या लिखते हैं?', 'MMXXVII — यानी 1000 + 1000 + 10 + 10 + 5 + 1 + 1।'],
+      ['सबसे बड़ा रोमन अंक कौन-सा है?', 'आम नियमों से 3999 = MMMCMXCIX। इससे बड़ी संख्याओं के लिए पुराने ज़माने में अंक के ऊपर रेखा लगाते थे।'],
+      ['क्या रोमन अंकों में शून्य होता है?', 'नहीं। रोमन लोगों के पास शून्य का कोई चिह्न नहीं था, इसलिए 0 का रोमन अंक नहीं होता।'],
+      ['कक्षा 9 या कक्षा 12 रोमन में कैसे लिखें?', 'Class IX और Class XII। कक्षा 10 = X, कक्षा 11 = XI।'],
+      ['क्या यह टूल ऑफ़लाइन चलता है?', 'हाँ। एक बार पेज खुलने के बाद इंटरनेट न हो तब भी कन्वर्टर चलता है, और कुछ भी अपलोड नहीं होता।'],
+    ],
+  },
+  en: {
+    brandSub: 'Free tools · nothing is uploaded', title: '🏛️ Roman Numerals Converter',
+    sub: 'Type a number to get the Roman numeral, or a Roman numeral to get the number — with every step explained. Change a date to Roman and see a 1–100 chart.',
+    privacy: 'Everything is worked out on your phone. Nothing is sent to our server.',
+    inL: 'Type a number (1–3999) or a Roman numeral', hint: 'For example, 2027 → MMXXVII, or XLIV → 44.', copy: '📋 Copy', clear: 'Clear', copied: 'Copied ✓',
+    toR: 'In Roman numerals', toN: 'As a number', stepsL: 'How it is built', range: 'Roman numerals are written only from 1 to 3999 (there is no Roman numeral for 0 or negative numbers).', decimal: 'Whole numbers only (1, 2, 3…) — there are no Roman numerals for decimals.',
+    e_char: (c) => `“${c}” is not a Roman numeral. Only I, V, X, L, C, D and M are used.`,
+    e_fiveRepeat: (b, f) => `${b} is wrong — V, L and D are never repeated. Correct form: ${f}.`,
+    e_four: (b, f) => `${b} is wrong — no symbol appears more than 3 times in a row. Correct form: ${f}.`,
+    e_fiveSub: (b, f) => `${b} is wrong — V, L and D are never placed before a bigger symbol to subtract. Correct form: ${f}.`,
+    e_farSub: (b, f) => `${b} is wrong — I goes only before V and X, X only before L and C, C only before D and M. Correct form: ${f}.`,
+    e_order: (b, f) => `These symbols are not in the right order. The correct form is ${f}.`,
+    meant: (n) => `You probably meant ${n}.`,
+    dateH: '📅 Date to Roman numerals', dateHint: 'Pick a date — a birthday or a wedding date (for a tattoo, card or gift).', dateBad: 'The year must be between 1 and 3999.',
+    chartH: 'Roman numerals 1 to 100', bigH: 'Hundreds and thousands', footer: 'a free Roman numeral converter', faqH: 'Frequently asked questions',
+    article: `<h2>What are Roman numerals?</h2><p>Roman numerals are the way numbers were written in ancient Rome, about two thousand years ago. Instead of the digits 0 to 9 they use seven letters: <b>I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000</b>. Every number is made by adding these up, and sometimes by subtracting. You still see them on clock faces, book chapters, school classes (Class IX, Class XII), the year at the end of films, the names of kings and popes (Louis XIV), and big sporting events (Super Bowl LIX).</p>
+<h2>The rules</h2><ul><li><b>Big to small, left to right:</b> normally the bigger symbol comes first and everything is added. VIII = 5 + 1 + 1 + 1 = 8, LXX = 50 + 10 + 10 = 70.</li><li><b>Small before big means subtract:</b> IV = 5 − 1 = 4, IX = 9, XL = 40, XC = 90, CD = 400, CM = 900. Only these six pairs are used.</li><li><b>Never more than three in a row:</b> I, X, C and M appear at most three times running. So 4 is IV, not IIII, and 40 is XL, not XXXX.</li><li><b>V, L and D are never repeated:</b> VV is wrong for 10 — use X. Use C instead of LL and M instead of DD.</li><li><b>V, L and D never subtract:</b> VX and LC are wrong; 5 is V and 50 is L.</li><li><b>The largest is 3999:</b> MMMCMXCIX. For bigger numbers the Romans drew a line over a symbol (a vinculum) to multiply it by 1000, which is rarely used today.</li></ul>
+<h2>A step-by-step example</h2><p>Break <b>1994</b> into parts: 1000 (M) + 900 (CM) + 90 (XC) + 4 (IV) = <b>MCMXCIV</b>. For <b>2027</b>: 1000 + 1000 (MM) + 20 (XX) + 7 (VII) = <b>MMXXVII</b>. To go the other way, read from the left: if the next symbol is bigger, subtract the current one; otherwise add it. The converter above shows these parts for every number, so students learn the method rather than memorise answers.</p>
+<h2>Why do clocks show IIII?</h2><p>Many clocks show IIII for four o’clock instead of IV. It is not a mistake in the rules but an old clockmakers’ custom — IIII balances VIII on the opposite side of the dial. In school and exams, IV is always the correct form, so this tool marks IIII as wrong and shows the right form.</p>
+<h2>Dates in Roman numerals (tattoos and gifts)</h2><p>Many people have a birthday, wedding date or a child’s birth date written in Roman numerals as a tattoo, on a ring or on a photo frame. Pick the date, the order (DD.MM.YYYY or MM.DD.YYYY) and the separator — for example, 14 February 2027 = XIV.II.MMXXVII. Check it once more before a tattoo; a one-letter mistake stays forever.</p>
+<h2>Tips for school and exams</h2><ul><li>Split the number into thousands, hundreds, tens and ones, then write the Roman numeral for each part.</li><li>Parts with a 4 or 9 (4, 9, 40, 90, 400, 900) always use a subtracting pair.</li><li>Check your answer by changing the Roman numeral back into a number.</li><li>There is no zero in Roman numerals, so 0 has no Roman form.</li><li>Lowercase (iv, xii) is also fine in book page numbers; it means the same.</li></ul>`,
+    faq: [
+      ['How do you write 4 in Roman numerals — IIII or IV?', 'IV (5 − 1) is correct. No symbol appears more than three times in a row. Some clocks show IIII, but that is only a decorative custom.'],
+      ['What is 2027 in Roman numerals?', 'MMXXVII — that is 1000 + 1000 + 10 + 10 + 5 + 1 + 1.'],
+      ['What is the largest Roman numeral?', 'Under the usual rules, 3999 = MMMCMXCIX. For bigger numbers the Romans drew a line over the symbols.'],
+      ['Is there a zero in Roman numerals?', 'No. The Romans had no symbol for zero, so 0 has no Roman numeral.'],
+      ['How do I write Class 9 or Class 12 in Roman numerals?', 'Class IX and Class XII. Class 10 is X and Class 11 is XI.'],
+      ['Does this tool work offline?', 'Yes. Once the page has opened, the converter works without internet, and nothing is uploaded.'],
+    ],
+  },
+  bn: {
+    brandSub: 'ফ্রি টুলস · কিছুই আপলোড হয় না', title: '🏛️ রোমান সংখ্যা কনভার্টার',
+    sub: 'সংখ্যা লিখলে রোমান পাবেন, রোমান লিখলে সংখ্যা — প্রতিটি ধাপ বুঝিয়ে দেওয়া হয়। তারিখকে রোমানে বদলান আর ১–১০০-র চার্ট দেখুন।',
+    privacy: 'সব হিসাব আপনার ফোনেই হয়। কিছুই আমাদের সার্ভারে যায় না।',
+    inL: 'সংখ্যা (1–3999) বা রোমান সংখ্যা লিখুন', hint: 'যেমন 2027 লিখুন → MMXXVII, বা XLIV লিখুন → 44।', copy: '📋 কপি', clear: 'মুছুন', copied: 'কপি হয়েছে ✓',
+    toR: 'রোমানে', toN: 'সংখ্যায়', stepsL: 'কীভাবে তৈরি', range: 'রোমান সংখ্যা কেবল 1 থেকে 3999 পর্যন্ত লেখা হয় (0 বা ঋণাত্মক সংখ্যার রোমান নেই)।', decimal: 'কেবল পূর্ণসংখ্যা (1, 2, 3…) — দশমিকের রোমান হয় না।',
+    e_char: (c) => `“${c}” রোমান সংখ্যা নয়। কেবল I, V, X, L, C, D আর M ব্যবহার হয়।`,
+    e_fiveRepeat: (b, f) => `${b} ভুল — V, L আর D কখনও পুনরাবৃত্তি হয় না। সঠিক রূপ: ${f}।`,
+    e_four: (b, f) => `${b} ভুল — কোনো চিহ্ন পরপর ৩ বারের বেশি আসে না। সঠিক রূপ: ${f}।`,
+    e_fiveSub: (b, f) => `${b} ভুল — V, L আর D বিয়োগের জন্য আগে বসে না। সঠিক রূপ: ${f}।`,
+    e_farSub: (b, f) => `${b} ভুল — I কেবল V আর X-এর আগে, X কেবল L আর C-র আগে, C কেবল D আর M-এর আগে বসে। সঠিক রূপ: ${f}।`,
+    e_order: (b, f) => `চিহ্নগুলো সঠিক ক্রমে নেই। সঠিক রূপ: ${f}।`,
+    meant: (n) => `সম্ভবত আপনি ${n} লিখতে চেয়েছিলেন।`,
+    dateH: '📅 তারিখকে রোমানে বদলান', dateHint: 'তারিখ বাছুন — জন্মদিন বা বিয়ের তারিখ (ট্যাটু, কার্ড বা উপহারের জন্য)।', dateBad: 'বছর 1 থেকে 3999-এর মধ্যে হতে হবে।',
+    chartH: '১ থেকে ১০০ পর্যন্ত রোমান সংখ্যা', bigH: 'শতক আর হাজার', footer: 'রোমান সংখ্যা বদলানোর ফ্রি টুল', faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন',
+    article: `<h2>রোমান সংখ্যা কী?</h2><p>রোমান সংখ্যা হলো প্রায় দুই হাজার বছর আগে প্রাচীন রোমে সংখ্যা লেখার পদ্ধতি। এতে ০ থেকে ৯ পর্যন্ত অঙ্ক নেই, আছে সাতটি অক্ষর: <b>I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000</b>। এগুলো যোগ করে, কখনও বিয়োগ করে, প্রতিটি সংখ্যা তৈরি হয়। আজও ঘড়ির ডায়াল, বইয়ের অধ্যায়, শ্রেণি (Class IX, Class XII), সিনেমার শেষে সাল, রাজাদের নাম (Louis XIV) আর বড় খেলার আসরে (Super Bowl LIX) রোমান সংখ্যা দেখা যায়।</p>
+<h2>রোমান সংখ্যার নিয়ম</h2><ul><li><b>বড় থেকে ছোট, বাঁ থেকে ডানে:</b> সাধারণত বড় চিহ্ন আগে আসে আর সব যোগ হয়। VIII = 5 + 1 + 1 + 1 = 8, LXX = 50 + 10 + 10 = 70।</li><li><b>ছোট আগে মানে বিয়োগ:</b> IV = 5 − 1 = 4, IX = 9, XL = 40, XC = 90, CD = 400, CM = 900। কেবল এই ছয়টি জোড়া চলে।</li><li><b>পরপর তিনবারের বেশি নয়:</b> I, X, C আর M পরপর সর্বোচ্চ তিনবার আসে। তাই 4 হলো IV, IIII নয়; 40 হলো XL, XXXX নয়।</li><li><b>V, L, D পুনরাবৃত্তি হয় না:</b> 10-এর জন্য VV ভুল, X ঠিক। LL-এর বদলে C, DD-র বদলে M।</li><li><b>V, L, D বিয়োগে বসে না:</b> VX বা LC ভুল; 5 হলো V আর 50 হলো L।</li><li><b>সবচেয়ে বড় 3999:</b> MMMCMXCIX। এর চেয়ে বড় সংখ্যার জন্য পুরনো দিনে চিহ্নের ওপরে রেখা টানা হতো, যা আজ প্রায় ব্যবহার হয় না।</li></ul>
+<h2>ধাপে ধাপে উদাহরণ</h2><p><b>1994</b> ভাঙুন: 1000 (M) + 900 (CM) + 90 (XC) + 4 (IV) = <b>MCMXCIV</b>। <b>2027</b>: 1000 + 1000 (MM) + 20 (XX) + 7 (VII) = <b>MMXXVII</b>। উল্টো দিকে যেতে বাঁ দিক থেকে পড়ুন: পরের চিহ্ন বড় হলে এখনকারটা বিয়োগ করুন, নইলে যোগ করুন। ওপরের কনভার্টার প্রতিটি সংখ্যার সঙ্গে এই টুকরোগুলো দেখায়, যাতে ছাত্রছাত্রীরা পদ্ধতিটা বোঝে, কেবল উত্তর মুখস্থ না করে।</p>
+<h2>ঘড়িতে IIII কেন?</h2><p>অনেক পুরনো ঘড়িতে চারটের জায়গায় IV নয়, IIII লেখা থাকে। এটা নিয়মের ভুল নয়, ঘড়ি-নির্মাতাদের পুরনো রীতি — ডায়ালে IIII আর VIII মুখোমুখি ভারসাম্য রাখে। পড়াশোনা আর পরীক্ষায় সবসময় IV-ই ঠিক, তাই এই টুল IIII-কে ভুল বলে আর সঠিক রূপও দেখায়।</p>
+<h2>তারিখ রোমানে (ট্যাটু আর উপহার)</h2><p>অনেকে জন্মদিন, বিয়ে বা সন্তানের জন্মের তারিখ রোমান সংখ্যায় ট্যাটু, আংটি বা ফটো ফ্রেমে লেখান। তারিখ, ক্রম (DD.MM.YYYY বা MM.DD.YYYY) আর মাঝের চিহ্ন বাছুন — যেমন ১৪ ফেব্রুয়ারি ২০২৭ = XIV.II.MMXXVII। ট্যাটুর আগে আরেকবার মিলিয়ে নিন; একটা অক্ষরের ভুল চিরকাল থেকে যায়।</p>
+<h2>স্কুল আর পরীক্ষার জন্য টিপস</h2><ul><li>প্রথমে সংখ্যাটাকে হাজার, শতক, দশক আর এককে ভাঙুন, তারপর প্রতিটি অংশের রোমান লিখুন।</li><li>4 বা 9 যুক্ত অংশ (4, 9, 40, 90, 400, 900) সবসময় বিয়োগের জোড়া দিয়ে লেখা হয়।</li><li>উত্তর মেলাতে রোমানকে আবার সংখ্যায় বদলে দেখুন।</li><li>রোমান সংখ্যায় শূন্য নেই — তাই 0-এর কোনো রোমান রূপ নেই।</li><li>বইয়ের ভূমিকার পাতায় ছোট হাতের রোমান (i, ii, iii, iv) দেখা যায় — এর মানও একই।</li><li>ঘড়ি, সিনেমার সাল বা বইয়ের অধ্যায় দেখে রোমান পড়ার অভ্যাস করুন; কয়েক দিনেই সহজ হয়ে যাবে।</li></ul>`,
+    faq: [
+      ['রোমানে 4 কীভাবে লেখে — IIII না IV?', 'IV (5 − 1) ঠিক। কোনো চিহ্ন পরপর তিনবারের বেশি আসে না। কিছু ঘড়িতে IIII থাকে, সেটা কেবল সাজের রীতি।'],
+      ['2027 রোমানে কী?', 'MMXXVII — অর্থাৎ 1000 + 1000 + 10 + 10 + 5 + 1 + 1।'],
+      ['সবচেয়ে বড় রোমান সংখ্যা কোনটি?', 'সাধারণ নিয়মে 3999 = MMMCMXCIX। এর বড় সংখ্যার জন্য রোমানরা চিহ্নের ওপরে রেখা টানত।'],
+      ['রোমান সংখ্যায় কি শূন্য আছে?', 'না। রোমানদের শূন্যের কোনো চিহ্ন ছিল না, তাই 0-এর রোমান সংখ্যা নেই।'],
+      ['ক্লাস 9 বা ক্লাস 12 রোমানে কীভাবে লিখব?', 'Class IX আর Class XII। ক্লাস 10 = X, ক্লাস 11 = XI।'],
+      ['এই টুল কি অফলাইনে চলে?', 'হ্যাঁ। একবার পেজ খোলার পরে ইন্টারনেট না থাকলেও কনভার্টার চলে, আর কিছুই আপলোড হয় না।'],
+    ],
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+const LANGS = ['hinglish', 'hi', 'en', 'bn'];
+const PREFIX = { hi: '', en: '/en', hinglish: '/hinglish', bn: '/bn' };
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('rn-lang')) ? store.get('rn-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const stripTags = (s) => s.replace(/<[^>]+>/g, ' ');
+const inp = $('inp');
+let result = '', dResult = '';
+
+// decide what the box holds and render the answer
+const render = () => {
+  const v = inp.value.trim();
+  const out = $('out');
+  result = '';
+  if (!v) { out.innerHTML = `<div class="cap">${escH(t('hint'))}</div>`; return; }
+  if (/^[\d\s.,-]+$/.test(v)) {
+    const num = Number(v.replace(/[\s,]/g, ''));
+    if (!Number.isFinite(num)) { out.innerHTML = `<div class="note err">${escH(t('range'))}</div>`; return; }
+    if (!Number.isInteger(num)) { out.innerHTML = `<div class="note err">${escH(t('decimal'))}</div>`; return; }
+    if (num < 1 || num > 3999) { out.innerHTML = `<div class="note err">${escH(t('range'))}</div>`; return; }
+    result = toRoman(num);
+    const p = parts(num), groups = [];
+    p.forEach(([val, s]) => { const g = groups[groups.length - 1]; if (g && g.s === s) { g.v += val; g.txt += s; } else groups.push({ s, v: val, txt: s }); });
+    out.innerHTML = `<div class="cap">${escH(t('toR'))}</div><div class="res">${result}</div><p class="steps"><b>${escH(t('stepsL'))}:</b> ${groups.map((g) => `${g.v.toLocaleString('en-IN')} = <code>${g.txt}</code>`).join(' + ')}</p>`;
+    return;
+  }
+  const r = fromRoman(v);
+  if (r.err === 'char') { out.innerHTML = `<div class="note err">${escH(t('e_char')(r.ch))}</div>`; return; }
+  if (r.err) {
+    const msg = t(`e_${r.err}`)(r.bit || v.toUpperCase(), r.fix || '');
+    out.innerHTML = `<div class="note err">${escH(msg)}</div>${r.fix ? `<p class="steps">${escH(t('meant')(r.n))}</p>` : ''}`;
+    return;
+  }
+  result = String(r.n);
+  const s = v.toUpperCase().replace(/\s+/g, ''), steps = [];
+  for (let i = 0; i < s.length; i++) { const a = SYM[s[i]], b = SYM[s[i + 1]] || 0; if (a < b) { steps.push(`<code>${s[i]}${s[i + 1]}</code> = ${b - a}`); i++; } else steps.push(`<code>${s[i]}</code> = ${a}`); }
+  out.innerHTML = `<div class="cap">${escH(t('toN'))}</div><div class="res">${r.n.toLocaleString('en-IN')}</div><p class="steps"><b>${escH(t('stepsL'))}:</b> ${steps.join(' + ')}</p>`;
+};
+const renderDate = () => {
+  const v = $('dt').value, out = $('dOut');
+  dResult = '';
+  if (!v) { out.innerHTML = `<div class="cap">${escH(t('dateHint'))}</div>`; return; }
+  const [y, m, d] = v.split('-').map(Number);
+  const r = dateRoman(y, m, d, $('dOrder').value, $('dSep').value);
+  if (!r) { out.innerHTML = `<div class="note err">${escH(t('dateBad'))}</div>`; return; }
+  dResult = r;
+  out.innerHTML = `<div class="res">${escH(r)}</div><p class="steps">${[d, m, y].map((n) => `${n} = <code>${toRoman(n)}</code>`).join(' · ')}</p>`;
+};
+const renderCharts = () => {
+  let h = '';
+  for (let i = 1; i <= 100; i++) h += `<div><b>${i}</b><span>${toRoman(i)}</span></div>`;
+  $('chart').innerHTML = h;
+  $('chart2').innerHTML = [200, 300, 400, 500, 600, 700, 800, 900, 1000, 1500, 2000, 2026, 2027, 2028, 2030, 3000, 3999].map((i) => `<div><b>${i}</b><span>${toRoman(i)}</span></div>`).join('');
+  $('keys').innerHTML = ['I', 'V', 'X', 'L', 'C', 'D', 'M', '⌫'].map((k) => `<button type="button" data-k="${k}">${k}</button>`).join('');
+};
+const copy = (s, el) => {
+  if (!s) return;
+  const done = () => { if (el) { el.textContent = t('copied'); setTimeout(() => { el.textContent = ''; }, 1500); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(done).catch(done); else done();
+};
+
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'en-IN' : lang;
+  $('langSel').value = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('article').innerHTML = t('article');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  $('home').href = `https://nextgrade.in${PREFIX[lang]}/tools/`;
+  inp.placeholder = '2027 / MMXXVII';
+  render(); renderDate();
+};
+
+$('langSel').addEventListener('change', (e) => { lang = LANGS.includes(e.target.value) ? e.target.value : 'en'; store.set('rn-lang', lang); applyLang(); });
+inp.addEventListener('input', render);
+$('keys').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; if (/\d/.test(inp.value)) inp.value = ''; inp.value = k === '⌫' ? inp.value.slice(0, -1) : inp.value + k; render(); });
+$('copyBtn').addEventListener('click', () => copy(result, $('copied')));
+$('clearBtn').addEventListener('click', () => { inp.value = ''; render(); inp.focus(); });
+['dt', 'dOrder', 'dSep'].forEach((id) => $(id).addEventListener('change', renderDate));
+$('dt').addEventListener('input', renderDate);
+$('dCopy').addEventListener('click', () => copy(dResult, null));
+
+$('year').textContent = new Date().getFullYear();
+renderCharts();
+if (params.get('n')) inp.value = params.get('n').slice(0, 20);
+applyLang();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ?selftest: checks the pure helpers and the page set-up
+if (params.has('selftest')) {
+  const out = document.createElement('pre'); out.id = 'selftest'; document.body.appendChild(out);
+  let pass = 0, fail = 0;
+  const ok = (name, cond, info) => { if (cond) pass++; else fail++; out.textContent += `${cond ? '✓' : '✗'} ${name}${cond ? '' : ` ${info || ''}`}\n`; };
+  const eq = (name, a, b) => ok(name, JSON.stringify(a) === JSON.stringify(b), `got ${JSON.stringify(a)} want ${JSON.stringify(b)}`);
+  eq('1 → I', toRoman(1), 'I');
+  eq('4 → IV', toRoman(4), 'IV');
+  eq('9 → IX', toRoman(9), 'IX');
+  eq('1994 → MCMXCIV', toRoman(1994), 'MCMXCIV');
+  eq('2027 → MMXXVII', toRoman(2027), 'MMXXVII');
+  eq('3999 → MMMCMXCIX', toRoman(3999), 'MMMCMXCIX');
+  eq('0 → null', toRoman(0), null);
+  eq('4000 → null', toRoman(4000), null);
+  eq('2.5 → null', toRoman(2.5), null);
+  let round = true; for (let i = 1; i <= 3999; i++) if (fromRoman(toRoman(i)).n !== i) { round = false; break; }
+  ok('round trip 1–3999', round);
+  eq('xliv lowercase → 44', fromRoman('xliv').n, 44);
+  eq('IIII is wrong (four)', fromRoman('IIII').err, 'four');
+  eq('IIII fix IV', fromRoman('IIII').fix, 'IV');
+  eq('VX is wrong (fiveSub)', fromRoman('VX').err, 'fiveSub');
+  eq('VV is wrong (fiveRepeat)', fromRoman('VV').err, 'fiveRepeat');
+  eq('IC is wrong (farSub), means 99', [fromRoman('IC').err, fromRoman('IC').fix], ['farSub', 'XCIX']);
+  eq('IIV is wrong (order)', fromRoman('IIV').err, 'order');
+  eq('bad letter', fromRoman('XA').err, 'char');
+  eq('empty', fromRoman('  ').err, 'empty');
+  eq('breakdown 1994', parts(1994).map((p) => p[1]), ['M', 'CM', 'XC', 'IV']);
+  eq('date 14.02.2027', dateRoman(2027, 2, 14, 'dmy', '.'), 'XIV.II.MMXXVII');
+  eq('date mdy with bullet', dateRoman(2027, 2, 14, 'mdy', ' • '), 'II • XIV • MMXXVII');
+  inp.value = '1994'; render(); ok('page shows MCMXCIV', $('out').textContent.includes('MCMXCIV') && $('out').textContent.includes('CM'));
+  inp.value = 'IIII'; render(); ok('page explains IIII', $('out').querySelector('.err') && $('out').textContent.includes('IV'));
+  inp.value = ''; render();
+  ok('chart has 100 rows', document.querySelectorAll('#chart div').length === 100 && $('chart').textContent.includes('XCIX'));
+  ok('4 UI languages', LANGS.every((l) => T[l] && T[l].article && T[l].faq.length === 6 && typeof T[l].e_order === 'function'));
+  const wc = (l) => stripTags(T[l].article + T[l].faq.flat().join(' ')).split(/\s+/).filter(Boolean).length;
+  LANGS.forEach((l) => ok(`article + FAQ 600+ words (${l})`, wc(l) >= 600, String(wc(l))));
+  ok('title ≤ 70 chars', document.querySelector('title').textContent.length <= 70, String(document.querySelector('title').textContent.length));
+  const dsc = document.querySelector('meta[name=description]').content.length;
+  ok('description ≤ 170 chars', dsc <= 170, String(dsc));
+  ok('FAQ JSON-LD matches list', JSON.parse($('faqLd').textContent).mainEntity.length === document.querySelectorAll('#faqList details').length);
+  out.textContent += `\n${fail ? '❌' : '✅'} ${pass} passed, ${fail} failed`;
+  document.title = `${fail ? 'FAIL' : 'PASS'} ${pass}/${pass + fail}`;
+}
+</script>
+</body>
+</html>

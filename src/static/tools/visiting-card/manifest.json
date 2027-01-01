@@ -1,0 +1,16 @@
+{
+  "name": "Visiting Card Maker — NextGrade Tools",
+  "short_name": "Visiting Card",
+  "description": "Make a visiting card in Hindi, English or Bangla and download a PNG or an A4 PDF with 10 cards. Free, nothing is uploaded.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e6f6f4",
+  "theme_color": "#0b7285",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

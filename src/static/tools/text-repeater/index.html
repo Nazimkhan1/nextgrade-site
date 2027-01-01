@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Text Repeater — टेक्स्ट और इमोजी को कई बार दोहराएँ | NextGrade</title>
+<meta name="description" content="किसी भी टेक्स्ट, नाम या इमोजी को 10 से 10,000 बार दोहराएँ — नई लाइन, स्पेस या नंबर के साथ। एक टैप में कॉपी या WhatsApp पर भेजें। हिंदी-বাংলা भी, मुफ़्त।">
+<meta name="theme-color" content="#c2255c">
+<link rel="canonical" href="https://nextgrade.in/tools/text-repeater/">
+<meta property="og:title" content="Text Repeater — टेक्स्ट और इमोजी को कई बार दोहराएँ | NextGrade">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Text Repeater","url":"https://nextgrade.in/tools/text-repeater/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script type="application/ld+json" id="faqLd"></script>
+<style>
+:root { --bg: #fff0f6; --card: #fff; --ink: #2b0f1c; --muted: #6e4a5a; --brand: #c2255c; --brand2: #d6336c; --line: #fcc2d7; --soft: #fff5f9; --ok: #2b8a3e; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px 24px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input, textarea { font: inherit; }
+.langsel { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); max-width: 100%; }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin: 14px 0; box-shadow: 0 6px 20px rgba(194, 37, 92, .08); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lbl { font-weight: 700; font-size: 14px; margin: 10px 0 6px; }
+textarea { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 14px; font-size: 18px; line-height: 1.6; resize: vertical; color: var(--ink); background: #fff; }
+#src { min-height: 90px; }
+#res { min-height: 180px; background: var(--soft); font-size: 16px; }
+.num { width: 130px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; font-size: 20px; font-weight: 700; color: var(--ink); }
+.chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; cursor: pointer; color: var(--ink); }
+.chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.custom { padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; width: 120px; }
+.btn { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 12px; padding: 10px 14px; cursor: pointer; font-weight: 700; }
+.btn.main { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn.wa { background: #25d366; border-color: #25d366; color: #073b1c; }
+.stats { color: var(--muted); font-size: 14px; }
+.check { display: flex; align-items: center; gap: 6px; font-size: 15px; }
+.note { border-radius: 12px; padding: 10px 12px; margin: 10px 0 0; font-size: 15px; }
+.note.err { background: #fff5f5; border: 1px solid #ffc9c9; color: #a61e1e; }
+.note.tip { background: #fff9db; border: 1px solid #ffe066; }
+.hidden { display: none !important; }
+.info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 8px 0 6px; }
+details.faq { border-top: 1px solid var(--line); padding: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin: 18px 0; }
+footer a { color: var(--muted); }
+#selftest { white-space: pre-wrap; background: #111; color: #9f9; padding: 10px; font-size: 12px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" id="home" href="https://nextgrade.in/tools/">🔁 NextGrade Tools<small data-t="brandSub"></small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+  <div class="privacy">🔒 <span data-t="privacy"></span></div>
+
+  <div class="card">
+    <p class="lbl" style="margin-top:0" data-t="srcL"></p>
+    <textarea id="src" aria-label="Text"></textarea>
+    <div class="row" style="margin-top:6px" id="samples"></div>
+    <p class="lbl" data-t="timesL"></p>
+    <div class="row"><input class="num" id="times" type="number" inputmode="numeric" min="1" max="10000" value="10" aria-label="Times"><span id="quick" class="row"></span></div>
+    <p class="lbl" data-t="sepL"></p>
+    <div class="row" id="seps"></div>
+    <input class="custom hidden" id="customSep" type="text" aria-label="Custom separator" maxlength="20">
+    <div class="row" style="margin-top:10px"><label class="check"><input type="checkbox" id="numbered"> <span data-t="numL"></span></label></div>
+    <div class="note err hidden" id="err"></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><p class="lbl" style="margin:0" data-t="resL"></p><span class="stats" id="stats" style="margin-left:auto"></span></div>
+    <textarea id="res" readonly aria-label="Result"></textarea>
+    <div class="note tip hidden" id="warn"></div>
+    <div class="row" style="margin-top:10px"><button class="btn main" id="copyBtn" type="button" data-t="copy"></button><button class="btn wa" id="waBtn" type="button" data-t="wa"></button><button class="btn" id="dlBtn" type="button" data-t="dl"></button><button class="btn" id="clearBtn" type="button" data-t="clear"></button><span class="stats" id="copied"></span></div>
+  </div>
+
+  <section class="info" id="article"></section>
+  <section class="info"><h2 data-t="faqH"></h2><div id="faqList"></div></section>
+  <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer"></span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/tools/stylish-name/">Stylish name</a> · <a href="https://nextgrade.in/tools/word-counter/">Word counter</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a></footer>
+</div>
+
+<script>
+'use strict';
+const MAX_TIMES = 10000, MAX_CHARS = 2000000, WA_LIMIT = 65536, WA_LINK_MAX = 1800;
+// separators: id → string (custom is read from the input)
+const SEPS = { nl: '\n', space: ' ', none: '', comma: ', ', custom: null };
+// pure: repeat text n times with a separator and optional numbering. Returns { out } or { err }.
+const repeatText = (text, n, sep, numbered) => {
+  if (!text || !String(text).trim()) return { err: 'empty' };
+  n = Math.floor(Number(n));
+  if (!Number.isFinite(n) || n < 1) return { err: 'times' };
+  if (n > MAX_TIMES) return { err: 'max' };
+  const one = String(text), est = (one.length + sep.length + (numbered ? String(n).length + 2 : 0)) * n;
+  if (est > MAX_CHARS) return { err: 'size' };
+  const items = new Array(n);
+  for (let i = 0; i < n; i++) items[i] = numbered ? `${i + 1}. ${one}` : one;
+  return { out: items.join(sep) };
+};
+// pure: count characters the way people see them (emoji and matras count as one where the browser can tell)
+const countChars = (s) => {
+  if (typeof Intl !== 'undefined' && Intl.Segmenter) { let c = 0; for (const _ of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(s)) c++; return c; }
+  return Array.from(s).length;
+};
+const countWords = (s) => (s.trim() ? s.trim().split(/\s+/).length : 0);
+
+const T = {
+  hinglish: {
+    brandSub: 'Free tools · kuch upload nahi hota', title: '🔁 Text Repeater — text ko kai baar dohraao',
+    sub: 'Koi bhi shabd, naam, line ya emoji likho, kitni baar chahiye chuno — nayi line, space ya number ke saath turant taiyaar. Ek tap mein copy ya WhatsApp.',
+    privacy: 'Sab aapke phone mein hi banta hai. Aapka text humare server par nahi jaata.',
+    srcL: 'Kya dohraana hai', timesL: 'Kitni baar (1 se 10,000)', sepL: 'Har baar ke beech', numL: 'Aage number lagao (1. 2. 3.)', resL: 'Nateeja',
+    sep: { nl: 'Nayi line', space: 'Space', none: 'Kuch nahi', comma: 'Comma', custom: 'Apna chinh' },
+    copy: '📋 Copy', wa: 'WhatsApp', dl: '⬇️ .txt', clear: 'Saaf', copied: 'Copy ho gaya ✓',
+    stats: (c, w, n) => `${c.toLocaleString('en-IN')} akshar · ${w.toLocaleString('en-IN')} shabd · ${n} baar`,
+    e_empty: 'Upar kuch text ya emoji likhiye.', e_times: 'Kitni baar — 1 ya usse zyada number likhiye.', e_max: 'Ek baar mein zyada se zyada 10,000 baar dohra sakte hain.', e_size: 'Nateeja bahut bada ho raha hai (20 lakh akshar se zyada) — phone atak sakta hai. Text chhota kijiye ya baar kam kijiye.',
+    waLong: 'Yeh nateeja WhatsApp ki ek message ki seema (lagbhag 65,000 akshar) se bada hai — WhatsApp use kaat dega ya bhejne nahi dega. Baar kam kijiye.',
+    waCopy: 'Lamba text link se nahi jaata — text copy ho gaya hai. WhatsApp khulne par chat mein paste kar dijiye.',
+    samples: ['❤️', 'Happy Birthday 🎂', 'Jai Shri Ram 🙏', 'Sorry 😔', 'I love you'], footer: 'text dohraane ka free tool', faqH: 'Aksar poochhe jaane wale sawal',
+    article: `<h2>Text repeater kya hai?</h2><p>Text repeater ek chhota sa tool hai jo kisi bhi shabd, line, naam ya emoji ko aapki chuni hui ginti jitni baar dohra deta hai. Haath se 100 baar “Happy Birthday” ya 500 dil wale emoji copy-paste karna thaka dene wala kaam hai; yahan ek box mein text likhiye, ginti daaliye aur nateeja turant taiyaar. Hindi, English, Bangla, Urdu — har lipi aur har emoji sahi chalta hai, kyunki sab kuch aapke browser mein hi banta hai.</p>
+<h2>Kaise use karein</h2><ul><li>Upar ke box mein woh text likhiye ya paste kijiye jise dohraana hai. Chaahein to neeche diye udaharan par tap kijiye.</li><li>Kitni baar — 10, 50, 100, 500 ke button dabaaiye ya apni ginti (10,000 tak) likhiye.</li><li>Beech mein kya chahiye chuniye: har baar nayi line, space, comma, kuch nahi, ya apna chinh (jaise “ | ” ya “ 🌸 ”).</li><li>Number chahiye to “Aage number lagao” chuniye — har line ke aage 1. 2. 3. lag jaayega.</li><li>Nateeja copy kijiye, WhatsApp par bhejiye ya .txt file ke roop mein download kijiye.</li></ul>
+<h2>Kahan kaam aata hai</h2><p><b>Likhne ka abhyaas:</b> bachche ya pariksha ki taiyaari karne wale kisi shabd ki spelling 20 baar likhkar yaad karte hain — yahan namoona bana ke print kar sakte hain. <b>Jaap aur mantra:</b> kai log “Ram Ram” ya koi mantra 108 baar likhte hain; ginti ke saath number lagakar aasaan ho jaata hai. <b>Form aur website testing:</b> developers aur data entry wale jaanchte hain ki lamba naam ya lamba pata box mein theek dikhta hai ya nahi. <b>Sajaavat:</b> status, bio ya poster ke liye emoji ki line (🌸🌸🌸) ya border banane mein. <b>Masti:</b> dost ke janamdin par 100 baar “Happy Birthday 🎂” bhejna ek purana mazaak hai.</p>
+<h2>Ek vinamra nivedan</h2><p>Yeh tool mazaak aur kaam ke liye hai, kisi ko pareshaan karne ke liye nahi. Kisi anjaan vyakti ya group mein baar-baar lamba message bhejna spam maana jaata hai — isse log aapko block ya report kar sakte hain, aur WhatsApp aapka number band bhi kar sakta hai. Sirf unhi ko bhejiye jo mazaak samjhein, aur group ke niyam maaniye.</p>
+<h2>WhatsApp ki seema</h2><p>WhatsApp mein ek message lagbhag 65,000 akshar tak ka hi ja sakta hai. Isse lamba text kat jaata hai ya bhejne ka button kaam nahi karta. Tool akshar ginkar pehle hi bata deta hai. Chhota text (kuch sau akshar) seedha WhatsApp button se chala jaata hai; lamba ho to tool use copy kar deta hai, aap chat mein paste kar dijiye.</p>
+<h2>Kuch kaam ki baatein</h2><ul><li>Bahut bada nateeja (jaise 10,000 baar lambi line) purane phone ko dheema kar sakta hai; tool 20 lakh akshar se upar rok deta hai.</li><li>Emoji ko ek akshar gina jaata hai, chaahe woh andar se kai hisson ka bana ho (jaise 👨‍👩‍👧).</li><li>Aapka text kahin save nahi hota — page band karte hi sab mit jaata hai.</li><li>Stylish naam chahiye to humara Stylish Name tool dekhiye, aur shabd ginne ke liye Word Counter.</li></ul>`,
+    faq: [
+      ['Text ko 100 baar kaise dohraayein?', 'Upar text likhiye, “100” dabaaiye aur beech mein “Nayi line” ya “Space” chuniye. Nateeja neeche turant aa jaata hai — Copy dabaakar kahin bhi paste kijiye.'],
+      ['Kya emoji aur Hindi text bhi dohra sakte hain?', 'Haan. ❤️, 🙏, 🎂 jaise emoji aur Hindi, Bangla, Urdu — sab lipiyan sahi dohraayi jaati hain.'],
+      ['Zyada se zyada kitni baar dohra sakte hain?', 'Ek baar mein 10,000 baar tak, jab tak nateeja 20 lakh akshar se chhota ho. WhatsApp ke liye 65,000 akshar se kam rakhiye.'],
+      ['WhatsApp button kaam kyun nahi karta?', 'Lamba text link mein nahi samaata. Tab tool text copy kar deta hai — WhatsApp khulne par chat mein lamba dabaakar Paste kijiye.'],
+      ['Kya mera text save hota hai?', 'Nahi. Sab aapke phone ke browser mein banta hai aur kahin bheja ya save nahi kiya jaata.'],
+      ['Kya baar-baar message bhejna theek hai?', 'Dost ke saath mazaak theek hai, par anjaan logon ya groups mein baar-baar bhejna spam hai aur aapka number block ho sakta hai.'],
+    ],
+  },
+  hi: {
+    brandSub: 'फ़्री टूल्स · कुछ अपलोड नहीं होता', title: '🔁 टेक्स्ट रिपीटर — टेक्स्ट को कई बार दोहराएँ',
+    sub: 'कोई भी शब्द, नाम, लाइन या इमोजी लिखिए, कितनी बार चाहिए चुनिए — नई लाइन, स्पेस या नंबर के साथ तुरंत तैयार। एक टैप में कॉपी या WhatsApp।',
+    privacy: 'सब आपके फ़ोन में ही बनता है। आपका टेक्स्ट हमारे सर्वर पर नहीं जाता।',
+    srcL: 'क्या दोहराना है', timesL: 'कितनी बार (1 से 10,000)', sepL: 'हर बार के बीच', numL: 'आगे नंबर लगाएँ (1. 2. 3.)', resL: 'नतीजा',
+    sep: { nl: 'नई लाइन', space: 'स्पेस', none: 'कुछ नहीं', comma: 'कॉमा', custom: 'अपना चिह्न' },
+    copy: '📋 कॉपी', wa: 'WhatsApp', dl: '⬇️ .txt', clear: 'साफ़', copied: 'कॉपी हो गया ✓',
+    stats: (c, w, n) => `${c.toLocaleString('en-IN')} अक्षर · ${w.toLocaleString('en-IN')} शब्द · ${n} बार`,
+    e_empty: 'ऊपर कुछ टेक्स्ट या इमोजी लिखिए।', e_times: 'कितनी बार — 1 या उससे ज़्यादा संख्या लिखिए।', e_max: 'एक बार में ज़्यादा से ज़्यादा 10,000 बार दोहरा सकते हैं।', e_size: 'नतीजा बहुत बड़ा हो रहा है (20 लाख अक्षर से ज़्यादा) — फ़ोन अटक सकता है। टेक्स्ट छोटा कीजिए या बार कम कीजिए।',
+    waLong: 'यह नतीजा WhatsApp के एक मैसेज की सीमा (लगभग 65,000 अक्षर) से बड़ा है — WhatsApp उसे काट देगा या भेजने नहीं देगा। बार कम कीजिए।',
+    waCopy: 'लंबा टेक्स्ट लिंक से नहीं जाता — टेक्स्ट कॉपी हो गया है। WhatsApp खुलने पर चैट में पेस्ट कर दीजिए।',
+    samples: ['❤️', 'Happy Birthday 🎂', 'जय श्री राम 🙏', 'Sorry 😔', 'I love you'], footer: 'टेक्स्ट दोहराने का फ़्री टूल', faqH: 'अक्सर पूछे जाने वाले सवाल',
+    article: `<h2>टेक्स्ट रिपीटर क्या है?</h2><p>टेक्स्ट रिपीटर एक छोटा-सा टूल है जो किसी भी शब्द, लाइन, नाम या इमोजी को आपकी चुनी हुई गिनती जितनी बार दोहरा देता है। हाथ से 100 बार “Happy Birthday” या 500 दिल वाले इमोजी कॉपी-पेस्ट करना थका देने वाला काम है; यहाँ एक बॉक्स में टेक्स्ट लिखिए, गिनती डालिए और नतीजा तुरंत तैयार। हिंदी, English, বাংলা, اردو — हर लिपि और हर इमोजी सही चलता है, क्योंकि सब कुछ आपके ब्राउज़र में ही बनता है।</p>
+<h2>कैसे इस्तेमाल करें</h2><ul><li>ऊपर के बॉक्स में वह टेक्स्ट लिखिए या पेस्ट कीजिए जिसे दोहराना है। चाहें तो नीचे दिए उदाहरण पर टैप कीजिए।</li><li>कितनी बार — 10, 50, 100, 500 के बटन दबाइए या अपनी गिनती (10,000 तक) लिखिए।</li><li>बीच में क्या चाहिए चुनिए: हर बार नई लाइन, स्पेस, कॉमा, कुछ नहीं, या अपना चिह्न (जैसे “ | ” या “ 🌸 ”)।</li><li>नंबर चाहिए तो “आगे नंबर लगाएँ” चुनिए — हर लाइन के आगे 1. 2. 3. लग जाएगा।</li><li>नतीजा कॉपी कीजिए, WhatsApp पर भेजिए या .txt फ़ाइल के रूप में डाउनलोड कीजिए।</li></ul>
+<h2>कहाँ काम आता है</h2><p><b>लिखने का अभ्यास:</b> बच्चे या परीक्षा की तैयारी करने वाले किसी शब्द की वर्तनी 20 बार लिखकर याद करते हैं — यहाँ नमूना बनाकर प्रिंट कर सकते हैं। <b>जाप और मंत्र:</b> कई लोग “राम राम” या कोई मंत्र 108 बार लिखते हैं; नंबर लगाकर गिनती आसान हो जाती है। <b>फ़ॉर्म और वेबसाइट टेस्टिंग:</b> डेवलपर और डेटा एंट्री वाले जाँचते हैं कि लंबा नाम या पता बॉक्स में ठीक दिखता है या नहीं। <b>सजावट:</b> स्टेटस, बायो या पोस्टर के लिए इमोजी की लाइन (🌸🌸🌸) या बॉर्डर बनाने में। <b>मस्ती:</b> दोस्त के जन्मदिन पर 100 बार “Happy Birthday 🎂” भेजना एक पुराना मज़ाक है।</p>
+<h2>एक विनम्र निवेदन</h2><p>यह टूल मज़ाक और काम के लिए है, किसी को परेशान करने के लिए नहीं। किसी अनजान व्यक्ति या ग्रुप में बार-बार लंबा मैसेज भेजना स्पैम माना जाता है — इससे लोग आपको ब्लॉक या रिपोर्ट कर सकते हैं, और WhatsApp आपका नंबर बंद भी कर सकता है। सिर्फ़ उन्हीं को भेजिए जो मज़ाक समझें, और ग्रुप के नियम मानिए।</p>
+<h2>WhatsApp की सीमा</h2><p>WhatsApp में एक मैसेज लगभग 65,000 अक्षर तक का ही जा सकता है। इससे लंबा टेक्स्ट कट जाता है या भेजने का बटन काम नहीं करता। टूल अक्षर गिनकर पहले ही बता देता है। छोटा टेक्स्ट (कुछ सौ अक्षर) सीधे WhatsApp बटन से चला जाता है; लंबा हो तो टूल उसे कॉपी कर देता है, आप चैट में पेस्ट कर दीजिए।</p>
+<h2>कुछ काम की बातें</h2><ul><li>बहुत बड़ा नतीजा (जैसे 10,000 बार लंबी लाइन) पुराने फ़ोन को धीमा कर सकता है; टूल 20 लाख अक्षर से ऊपर रोक देता है।</li><li>इमोजी को एक अक्षर गिना जाता है, चाहे वह अंदर से कई हिस्सों का बना हो (जैसे 👨‍👩‍👧)।</li><li>आपका टेक्स्ट कहीं सेव नहीं होता — पेज बंद करते ही सब मिट जाता है।</li><li>स्टाइलिश नाम चाहिए तो हमारा Stylish Name टूल देखिए, और शब्द गिनने के लिए Word Counter।</li></ul>`,
+    faq: [
+      ['टेक्स्ट को 100 बार कैसे दोहराएँ?', 'ऊपर टेक्स्ट लिखिए, “100” दबाइए और बीच में “नई लाइन” या “स्पेस” चुनिए। नतीजा नीचे तुरंत आ जाता है — कॉपी दबाकर कहीं भी पेस्ट कीजिए।'],
+      ['क्या इमोजी और हिंदी टेक्स्ट भी दोहरा सकते हैं?', 'हाँ। ❤️, 🙏, 🎂 जैसे इमोजी और हिंदी, বাংলা, اردو — सब लिपियाँ सही दोहराई जाती हैं।'],
+      ['ज़्यादा से ज़्यादा कितनी बार दोहरा सकते हैं?', 'एक बार में 10,000 बार तक, जब तक नतीजा 20 लाख अक्षर से छोटा हो। WhatsApp के लिए 65,000 अक्षर से कम रखिए।'],
+      ['WhatsApp बटन काम क्यों नहीं करता?', 'लंबा टेक्स्ट लिंक में नहीं समाता। तब टूल टेक्स्ट कॉपी कर देता है — WhatsApp खुलने पर चैट में देर तक दबाकर पेस्ट कीजिए।'],
+      ['क्या मेरा टेक्स्ट सेव होता है?', 'नहीं। सब आपके फ़ोन के ब्राउज़र में बनता है और कहीं भेजा या सेव नहीं किया जाता।'],
+      ['क्या बार-बार मैसेज भेजना ठीक है?', 'दोस्त के साथ मज़ाक ठीक है, पर अनजान लोगों या ग्रुप में बार-बार भेजना स्पैम है और आपका नंबर ब्लॉक हो सकता है।'],
+    ],
+  },
+  en: {
+    brandSub: 'Free tools · nothing is uploaded', title: '🔁 Text Repeater — repeat text many times',
+    sub: 'Type any word, name, line or emoji, choose how many times — ready at once with new lines, spaces or numbers. Copy or send on WhatsApp in one tap.',
+    privacy: 'Everything is made on your phone. Your text is not sent to our server.',
+    srcL: 'Text to repeat', timesL: 'How many times (1 to 10,000)', sepL: 'Between each one', numL: 'Add numbers in front (1. 2. 3.)', resL: 'Result',
+    sep: { nl: 'New line', space: 'Space', none: 'Nothing', comma: 'Comma', custom: 'Custom' },
+    copy: '📋 Copy', wa: 'WhatsApp', dl: '⬇️ .txt', clear: 'Clear', copied: 'Copied ✓',
+    stats: (c, w, n) => `${c.toLocaleString('en-IN')} characters · ${w.toLocaleString('en-IN')} words · ${n} times`,
+    e_empty: 'Type some text or an emoji above.', e_times: 'How many times — enter 1 or more.', e_max: 'You can repeat at most 10,000 times at once.', e_size: 'The result is getting too big (over 2 million characters) and may freeze your phone. Use shorter text or fewer times.',
+    waLong: 'This result is bigger than WhatsApp’s limit for one message (about 65,000 characters) — WhatsApp will cut it or refuse to send it. Use fewer times.',
+    waCopy: 'Long text cannot go through a link — it has been copied. Paste it into the chat when WhatsApp opens.',
+    samples: ['❤️', 'Happy Birthday 🎂', 'Jai Shri Ram 🙏', 'Sorry 😔', 'I love you'], footer: 'a free text repeater', faqH: 'Frequently asked questions',
+    article: `<h2>What is a text repeater?</h2><p>A text repeater is a small tool that repeats any word, line, name or emoji as many times as you choose. Copying and pasting “Happy Birthday” 100 times or 500 heart emojis by hand is tiring; here you type the text once, enter the count, and the result is ready instantly. Hindi, English, Bangla, Urdu — every script and every emoji works, because everything is made inside your browser.</p>
+<h2>How to use it</h2><ul><li>Type or paste the text you want to repeat in the top box, or tap one of the samples below it.</li><li>Choose how many times — tap 10, 50, 100 or 500, or type your own number (up to 10,000).</li><li>Choose what goes between each copy: a new line, a space, a comma, nothing, or your own mark (such as “ | ” or “ 🌸 ”).</li><li>Tick “Add numbers” to put 1. 2. 3. in front of each line.</li><li>Copy the result, send it on WhatsApp, or download it as a .txt file.</li></ul>
+<h2>Where it helps</h2><p><b>Writing practice:</b> children and exam students learn a spelling by writing it 20 times — make a practice sheet here and print it. <b>Chanting and prayers:</b> many people write “Ram Ram” or a mantra 108 times; numbering makes the count easy. <b>Testing forms and websites:</b> developers and data-entry staff check whether a long name or address fits a box. <b>Decoration:</b> a line of emojis (🌸🌸🌸) or a border for a status, bio or poster. <b>Fun:</b> sending a friend “Happy Birthday 🎂” 100 times is an old joke.</p>
+<h2>A polite request</h2><p>This tool is for fun and work, not for bothering people. Sending long repeated messages to strangers or groups again and again is spam — people can block or report you, and WhatsApp may ban your number. Send it only to friends who will enjoy the joke, and follow each group’s rules.</p>
+<h2>WhatsApp’s limit</h2><p>A WhatsApp message can hold about 65,000 characters. Longer text is cut off or the send button does nothing. The tool counts the characters and warns you first. Short text (a few hundred characters) goes straight through the WhatsApp button; for longer text the tool copies it so you can paste it into the chat.</p>
+<h2>Good to know</h2><ul><li>A very large result (like a long line 10,000 times) can slow an older phone; the tool stops above 2 million characters.</li><li>An emoji counts as one character, even when it is made of several parts inside (like 👨‍👩‍👧).</li><li>Your text is not saved anywhere — it is gone when you close the page.</li><li>For fancy fonts try our Stylish Name tool, and to count words use the Word Counter.</li><li>To repeat a whole paragraph, paste it in the box — line breaks inside it are kept in every copy.</li></ul>`,
+    faq: [
+      ['How do I repeat text 100 times?', 'Type the text above, tap “100” and choose “New line” or “Space”. The result appears below at once — tap Copy and paste it anywhere.'],
+      ['Can I repeat emojis and Hindi text?', 'Yes. Emojis like ❤️, 🙏 and 🎂 and Hindi, Bangla or Urdu text are all repeated correctly.'],
+      ['What is the most times I can repeat?', 'Up to 10,000 times at once, as long as the result stays under 2 million characters. For WhatsApp keep it under 65,000 characters.'],
+      ['Why does the WhatsApp button not send it?', 'Long text does not fit in a link. The tool copies it instead — long-press in the WhatsApp chat and tap Paste.'],
+      ['Is my text saved?', 'No. It is made in your phone’s browser and is never sent or saved anywhere.'],
+      ['Is it okay to send repeated messages?', 'A joke with a friend is fine, but repeatedly sending them to strangers or groups is spam and can get your number blocked.'],
+    ],
+  },
+  bn: {
+    brandSub: 'ফ্রি টুলস · কিছুই আপলোড হয় না', title: '🔁 টেক্সট রিপিটার — লেখা বারবার লিখুন',
+    sub: 'যেকোনো শব্দ, নাম, লাইন বা ইমোজি লিখুন, কতবার চাই বাছুন — নতুন লাইন, স্পেস বা নম্বর দিয়ে সঙ্গে সঙ্গে তৈরি। এক ট্যাপে কপি বা WhatsApp।',
+    privacy: 'সব আপনার ফোনেই তৈরি হয়। আপনার লেখা আমাদের সার্ভারে যায় না।',
+    srcL: 'কী বারবার লিখবেন', timesL: 'কতবার (১ থেকে ১০,০০০)', sepL: 'প্রতিটির মাঝে', numL: 'সামনে নম্বর দিন (1. 2. 3.)', resL: 'ফলাফল',
+    sep: { nl: 'নতুন লাইন', space: 'স্পেস', none: 'কিছু না', comma: 'কমা', custom: 'নিজের চিহ্ন' },
+    copy: '📋 কপি', wa: 'WhatsApp', dl: '⬇️ .txt', clear: 'মুছুন', copied: 'কপি হয়েছে ✓',
+    stats: (c, w, n) => `${c.toLocaleString('en-IN')} অক্ষর · ${w.toLocaleString('en-IN')} শব্দ · ${n} বার`,
+    e_empty: 'ওপরে কিছু লেখা বা ইমোজি দিন।', e_times: 'কতবার — ১ বা তার বেশি লিখুন।', e_max: 'একবারে সর্বোচ্চ ১০,০০০ বার করা যায়।', e_size: 'ফলাফল খুব বড় হচ্ছে (২০ লাখ অক্ষরের বেশি) — ফোন আটকে যেতে পারে। লেখা ছোট করুন বা কম বার দিন।',
+    waLong: 'এই ফলাফল WhatsApp-এর এক মেসেজের সীমার (প্রায় ৬৫,০০০ অক্ষর) চেয়ে বড় — WhatsApp কেটে দেবে বা পাঠাতে দেবে না। কম বার দিন।',
+    waCopy: 'লম্বা লেখা লিংকে যায় না — লেখা কপি হয়েছে। WhatsApp খুললে চ্যাটে পেস্ট করুন।',
+    samples: ['❤️', 'শুভ জন্মদিন 🎂', 'জয় মা দুর্গা 🙏', 'Sorry 😔', 'ভালোবাসি'], footer: 'লেখা বারবার লেখার ফ্রি টুল', faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন',
+    article: `<h2>টেক্সট রিপিটার কী?</h2><p>টেক্সট রিপিটার একটা ছোট টুল, যা যেকোনো শব্দ, লাইন, নাম বা ইমোজিকে আপনার বাছাই করা সংখ্যক বার লিখে দেয়। হাতে ১০০ বার “শুভ জন্মদিন” বা ৫০০টা হার্ট ইমোজি কপি-পেস্ট করা ক্লান্তিকর; এখানে একবার লিখুন, সংখ্যা দিন, আর ফলাফল সঙ্গে সঙ্গে তৈরি। বাংলা, হিন্দি, English, উর্দু — সব লিপি আর সব ইমোজি ঠিকঠাক চলে, কারণ সবকিছু আপনার ব্রাউজারেই তৈরি হয়।</p>
+<h2>কীভাবে ব্যবহার করবেন</h2><ul><li>ওপরের বাক্সে যে লেখা বারবার চাই তা লিখুন বা পেস্ট করুন, অথবা নিচের উদাহরণে ট্যাপ করুন।</li><li>কতবার — 10, 50, 100, 500 বোতাম টিপুন বা নিজের সংখ্যা (১০,০০০ পর্যন্ত) লিখুন।</li><li>মাঝে কী থাকবে বাছুন: নতুন লাইন, স্পেস, কমা, কিছু না, বা নিজের চিহ্ন (যেমন “ | ” বা “ 🌸 ”)।</li><li>নম্বর চাইলে “সামনে নম্বর দিন” বাছুন — প্রতিটি লাইনের আগে 1. 2. 3. বসবে।</li><li>ফলাফল কপি করুন, WhatsApp-এ পাঠান বা .txt ফাইল হিসেবে ডাউনলোড করুন।</li></ul>
+<h2>কোথায় কাজে লাগে</h2><p><b>লেখার অনুশীলন:</b> ছোটরা বা পরীক্ষার্থীরা কোনো শব্দের বানান ২০ বার লিখে মনে রাখে — এখানে নমুনা বানিয়ে প্রিন্ট করতে পারেন। <b>জপ আর মন্ত্র:</b> অনেকে “হরে কৃষ্ণ” বা কোনো মন্ত্র ১০৮ বার লেখেন; নম্বর দিলে গোনা সহজ হয়। <b>ফর্ম আর ওয়েবসাইট পরীক্ষা:</b> ডেভেলপার আর ডেটা এন্ট্রির কাজে দেখা যায় লম্বা নাম বা ঠিকানা বাক্সে ঠিক দেখায় কি না। <b>সাজসজ্জা:</b> স্ট্যাটাস, বায়ো বা পোস্টারের জন্য ইমোজির লাইন (🌸🌸🌸) বা বর্ডার। <b>মজা:</b> বন্ধুর জন্মদিনে ১০০ বার “শুভ জন্মদিন 🎂” পাঠানো একটা পুরনো মজা।</p>
+<h2>একটি বিনীত অনুরোধ</h2><p>এই টুল মজা আর কাজের জন্য, কাউকে বিরক্ত করার জন্য নয়। অচেনা মানুষ বা গ্রুপে বারবার লম্বা মেসেজ পাঠানো স্প্যাম — এতে লোকে আপনাকে ব্লক বা রিপোর্ট করতে পারে, আর WhatsApp আপনার নম্বর বন্ধও করে দিতে পারে। কেবল সেই বন্ধুদের পাঠান যাঁরা মজাটা বুঝবেন, আর গ্রুপের নিয়ম মানুন।</p>
+<h2>WhatsApp-এর সীমা</h2><p>WhatsApp-এ একটা মেসেজে প্রায় ৬৫,০০০ অক্ষর ধরে। এর বেশি হলে লেখা কেটে যায় বা পাঠানোর বোতাম কাজ করে না। টুল অক্ষর গুনে আগেই জানিয়ে দেয়। ছোট লেখা (কয়েকশো অক্ষর) সরাসরি WhatsApp বোতামে চলে যায়; লম্বা হলে টুল সেটা কপি করে দেয়, আপনি চ্যাটে পেস্ট করুন।</p>
+<h2>জেনে রাখুন</h2><ul><li>খুব বড় ফলাফল (যেমন লম্বা লাইন ১০,০০০ বার) পুরনো ফোনকে ধীর করতে পারে; টুল ২০ লাখ অক্ষরের ওপরে থামিয়ে দেয়।</li><li>একটা ইমোজি এক অক্ষর হিসেবে গোনা হয়, যদিও ভেতরে কয়েকটা অংশ থাকে (যেমন 👨‍👩‍👧)।</li><li>আপনার লেখা কোথাও সেভ হয় না — পেজ বন্ধ করলেই মুছে যায়।</li><li>পুরো অনুচ্ছেদ বারবার চাইলে সেটা বাক্সে পেস্ট করুন — ভেতরের লাইন ভাঙা প্রতিটি কপিতে থেকে যায়।</li><li>স্টাইলিশ নাম চাইলে আমাদের Stylish Name টুল দেখুন, আর শব্দ গুনতে Word Counter।</li></ul>
+<h2>ছোট কিছু উদাহরণ</h2><p>ধরুন আপনি “জয় মা দুর্গা 🙏” ১০৮ বার নম্বরসহ চান: লেখা দিন, “108” টিপুন, “নতুন লাইন” বাছুন আর “সামনে নম্বর দিন” চালু করুন — ১ থেকে ১০৮ পর্যন্ত সাজানো তালিকা তৈরি। পোস্টারের বর্ডার চাইলে “🌸” লিখে ৩০ বার “কিছু না” দিয়ে করুন — একটানা ফুলের সারি পাবেন। ফর্মের ঘর পরীক্ষা করতে “ক” অক্ষর ২৫০ বার দিয়ে দেখুন লম্বা নাম কোথায় কেটে যায়। বাচ্চার বানান অনুশীলনের জন্য একটা শব্দ ২০ বার নতুন লাইনে দিয়ে .txt ডাউনলোড করে প্রিন্ট নিন, তারপর প্রতিটি লাইনের পাশে সে নিজে লিখবে।</p>`,
+    faq: [
+      ['লেখা ১০০ বার কীভাবে করব?', 'ওপরে লেখা দিন, “100” টিপুন আর মাঝে “নতুন লাইন” বা “স্পেস” বাছুন। ফলাফল নিচে সঙ্গে সঙ্গে আসে — কপি টিপে যেকোনো জায়গায় পেস্ট করুন।'],
+      ['ইমোজি আর বাংলা লেখাও কি হয়?', 'হ্যাঁ। ❤️, 🙏, 🎂 জাতীয় ইমোজি আর বাংলা, হিন্দি, উর্দু — সব লিপি ঠিকঠাক হয়।'],
+      ['সর্বোচ্চ কতবার করা যায়?', 'একবারে ১০,০০০ বার পর্যন্ত, যদি ফলাফল ২০ লাখ অক্ষরের কম থাকে। WhatsApp-এর জন্য ৬৫,০০০ অক্ষরের কম রাখুন।'],
+      ['WhatsApp বোতাম কেন পাঠায় না?', 'লম্বা লেখা লিংকে ধরে না। তখন টুল লেখা কপি করে দেয় — WhatsApp চ্যাটে লম্বা চেপে পেস্ট করুন।'],
+      ['আমার লেখা কি সেভ হয়?', 'না। সব আপনার ফোনের ব্রাউজারে তৈরি হয়, কোথাও পাঠানো বা সেভ হয় না।'],
+      ['বারবার মেসেজ পাঠানো কি ঠিক?', 'বন্ধুর সঙ্গে মজা ঠিক আছে, কিন্তু অচেনা লোক বা গ্রুপে বারবার পাঠানো স্প্যাম, আর নম্বর ব্লক হতে পারে।'],
+    ],
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+const LANGS = ['hinglish', 'hi', 'en', 'bn'];
+const PREFIX = { hi: '', en: '/en', hinglish: '/hinglish', bn: '/bn' };
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('tr-lang')) ? store.get('tr-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const stripTags = (s) => s.replace(/<[^>]+>/g, ' ');
+let sepId = 'nl', result = '', timer = 0;
+
+const sepValue = () => (sepId === 'custom' ? $('customSep').value : SEPS[sepId]);
+const showErr = (m) => { $('err').textContent = m || ''; $('err').classList.toggle('hidden', !m); };
+const update = () => {
+  const n = $('times').value, r = repeatText($('src').value, n, sepValue(), $('numbered').checked);
+  if (r.err) { result = ''; $('res').value = ''; showErr(r.err === 'empty' && !$('src').value ? '' : t(`e_${r.err}`)); $('stats').textContent = ''; $('warn').classList.add('hidden'); return; }
+  showErr('');
+  result = r.out; $('res').value = result;
+  $('stats').textContent = t('stats')(countChars(result), countWords(result), Math.floor(Number(n)).toLocaleString('en-IN'));
+  const long = result.length > WA_LIMIT;
+  $('warn').textContent = long ? t('waLong') : ''; $('warn').classList.toggle('hidden', !long);
+};
+const later = () => { clearTimeout(timer); timer = setTimeout(update, 120); };
+const renderControls = () => {
+  $('seps').innerHTML = Object.keys(SEPS).map((k) => `<button type="button" class="chip${k === sepId ? ' on' : ''}" data-sep="${k}">${escH(t('sep')[k])}</button>`).join('');
+  $('quick').innerHTML = [10, 50, 100, 108, 500, 1000].map((n) => `<button type="button" class="chip" data-n="${n}">${n}</button>`).join('');
+  $('samples').innerHTML = t('samples').map((s) => `<button type="button" class="chip" data-s="${escH(s)}">${escH(s)}</button>`).join('');
+  $('customSep').classList.toggle('hidden', sepId !== 'custom');
+};
+const flash = (m) => { $('copied').textContent = m; setTimeout(() => { $('copied').textContent = ''; }, 2500); };
+const copyText = (s) => new Promise((res) => {
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(() => res(true)).catch(() => res(false));
+  else { $('res').select(); try { res(document.execCommand('copy')); } catch (e) { res(false); } }
+});
+
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'en-IN' : lang;
+  $('langSel').value = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('article').innerHTML = t('article');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  $('home').href = `https://nextgrade.in${PREFIX[lang]}/tools/`;
+  renderControls(); update();
+};
+
+$('langSel').addEventListener('change', (e) => { lang = LANGS.includes(e.target.value) ? e.target.value : 'en'; store.set('tr-lang', lang); applyLang(); });
+['src', 'times', 'customSep'].forEach((id) => $(id).addEventListener('input', later));
+$('numbered').addEventListener('change', update);
+$('seps').addEventListener('click', (e) => { const b = e.target.closest('[data-sep]'); if (!b) return; sepId = b.dataset.sep; renderControls(); update(); if (sepId === 'custom') $('customSep').focus(); });
+$('quick').addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (b) { $('times').value = b.dataset.n; update(); } });
+$('samples').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (b) { $('src').value = b.dataset.s; update(); } });
+$('copyBtn').addEventListener('click', () => { if (result) copyText(result).then((ok) => flash(ok ? t('copied') : '')); });
+$('waBtn').addEventListener('click', () => {
+  if (!result) { update(); return; }
+  if (result.length <= WA_LINK_MAX) { window.open(`https://wa.me/?text=${encodeURIComponent(result)}`, '_blank', 'noopener'); return; }
+  copyText(result).then(() => { flash(t('waCopy')); setTimeout(() => window.open('https://wa.me/', '_blank', 'noopener'), 600); });
+});
+$('dlBtn').addEventListener('click', () => { if (!result) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([result], { type: 'text/plain;charset=utf-8' })); a.download = 'repeated-text.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); });
+$('clearBtn').addEventListener('click', () => { $('src').value = ''; update(); $('src').focus(); });
+
+$('year').textContent = new Date().getFullYear();
+if (params.get('text')) $('src').value = params.get('text').slice(0, 500);
+applyLang();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ?selftest: checks the pure helpers and the page set-up
+if (params.has('selftest')) {
+  const out = document.createElement('pre'); out.id = 'selftest'; document.body.appendChild(out);
+  let pass = 0, fail = 0;
+  const ok = (name, cond, info) => { if (cond) pass++; else fail++; out.textContent += `${cond ? '✓' : '✗'} ${name}${cond ? '' : ` ${info || ''}`}\n`; };
+  const eq = (name, a, b) => ok(name, JSON.stringify(a) === JSON.stringify(b), `got ${JSON.stringify(a)} want ${JSON.stringify(b)}`);
+  eq('3 × new line', repeatText('hi', 3, '\n', false).out, 'hi\nhi\nhi');
+  eq('3 × space', repeatText('a', 3, ' ', false).out, 'a a a');
+  eq('none', repeatText('❤️', 4, '', false).out, '❤️❤️❤️❤️');
+  eq('comma', repeatText('x', 2, ', ', false).out, 'x, x');
+  eq('numbered', repeatText('राम', 3, '\n', true).out, '1. राम\n2. राम\n3. राम');
+  eq('bangla kept', repeatText('শুভ জন্মদিন', 2, ' | ', false).out, 'শুভ জন্মদিন | শুভ জন্মদিন');
+  eq('multi-line text kept', repeatText('a\nb', 2, '\n---\n', false).out, 'a\nb\n---\na\nb');
+  eq('empty text error', repeatText('  ', 5, '\n', false).err, 'empty');
+  eq('zero times error', repeatText('a', 0, '\n', false).err, 'times');
+  eq('over 10,000 error', repeatText('a', 10001, '\n', false).err, 'max');
+  eq('size guard', repeatText('x'.repeat(500), 10000, '\n', false).err, 'size');
+  eq('10,000 short ok', repeatText('ok', 10000, '\n', false).out.split('\n').length, 10000);
+  eq('fraction floored', repeatText('a', 2.9, '-', false).out, 'a-a');
+  eq('emoji counted as 1', countChars('👨‍👩‍👧❤️'), typeof Intl !== 'undefined' && Intl.Segmenter ? 2 : Array.from('👨‍👩‍👧❤️').length);
+  eq('words', countWords(' one  two\nthree '), 3);
+  $('src').value = 'Hi'; $('times').value = '5'; sepId = 'space'; update();
+  eq('page result', $('res').value, 'Hi Hi Hi Hi Hi');
+  ok('stats shown', /5/.test($('stats').textContent));
+  $('src').value = 'x'.repeat(100); $('times').value = '700'; sepId = 'nl'; update();
+  ok('WhatsApp warning over 65,536', !$('warn').classList.contains('hidden'));
+  $('src').value = ''; $('times').value = '10'; update();
+  ok('4 UI languages', LANGS.every((l) => T[l] && T[l].article && T[l].faq.length === 6 && typeof T[l].stats === 'function'));
+  const wc = (l) => stripTags(T[l].article + T[l].faq.flat().join(' ')).split(/\s+/).filter(Boolean).length;
+  LANGS.forEach((l) => ok(`article + FAQ 600+ words (${l})`, wc(l) >= 600, String(wc(l))));
+  ok('title ≤ 70 chars', document.querySelector('title').textContent.length <= 70, String(document.querySelector('title').textContent.length));
+  const dsc = document.querySelector('meta[name=description]').content.length;
+  ok('description ≤ 170 chars', dsc <= 170, String(dsc));
+  ok('FAQ JSON-LD matches list', JSON.parse($('faqLd').textContent).mainEntity.length === document.querySelectorAll('#faqList details').length);
+  out.textContent += `\n${fail ? '❌' : '✅'} ${pass} passed, ${fail} failed`;
+  document.title = `${fail ? 'FAIL' : 'PASS'} ${pass}/${pass + fail}`;
+}
+</script>
+</body>
+</html>
