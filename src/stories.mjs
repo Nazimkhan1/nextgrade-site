@@ -7,6 +7,7 @@ import { moreStories } from './stories-more.mjs';
 import { moreStories2 } from './stories-more2.mjs';
 import { moreStories3 } from './stories-more3.mjs';
 import { moreStories4 } from './stories-more4.mjs';
+import { moreStories5 } from './stories-more5.mjs';
 
 const stories = [
   {
@@ -511,6 +512,6 @@ const stories = [
   },
 ];
 
-stories.push(...moreStories, ...moreStories2, ...moreStories3, ...moreStories4);
+stories.push(...moreStories, ...moreStories2, ...moreStories3, ...moreStories4, ...moreStories5);
 
 export { stories };

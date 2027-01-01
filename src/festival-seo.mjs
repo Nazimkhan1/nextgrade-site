@@ -1089,5 +1089,261 @@ const festSeo = (slug, code, nd) => {
   };
 };
 
+// ---- Pongal (1 Jan 2027): the four days with their own dates (Thai Pongal = the festival date in festival-dates.mjs;
+// Bhogi the day before, Mattu and Kaanum the two days after), what is done each day, Jallikattu (neutral, with the
+// 2017 Tamil Nadu law upheld by the Supreme Court in 2023), how it sits with Makar Sankranti, Lohri and Bihu.
+const addD = (ymd, n) => { const d = new Date(`${ymd}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+FEST_SEO.pongal = {
+  updated: '2027-01-01',
+  vars: (y, code, nd) => {
+    const b = addD(nd.ymd, -1), m = addD(nd.ymd, 1), k = addD(nd.ymd, 2);
+    return { BD: dm(code, b), BW: weekday(code, b), MD: dm(code, m), MW: weekday(code, m), KD: dm(code, k), KW: weekday(code, k) };
+  },
+  hi: {
+    title: 'पोंगल {Y} कब है? {DM} — भोगी से काणुम पोंगल तक | NextGrade',
+    desc: 'पोंगल {Y}: भोगी {BD}, थाई पोंगल {DM} ({WD}), मट्टू पोंगल {MD}, काणुम पोंगल {KD}। हर दिन क्या होता है और मीठा पोंगल कैसे बनाएँ।',
+    top: ['/wishes/happy-pongal/', 'पोंगल की शुभकामनाएँ — हिंदी, English और तमिल में'],
+    sections: [
+      {
+        h: 'पोंगल {Y} के चारों दिन और तारीख़ें',
+        p: ['पोंगल चार दिन का त्योहार है। {Y} में मुख्य दिन थाई पोंगल {DATE}, {WD} को है। पूरा कैलेंडर:'],
+        list: ['भोगी — {BD}, {BW}', 'थाई पोंगल (सूर्य पोंगल) — {DM}, {WD}', 'मट्टू पोंगल — {MD}, {MW}', 'काणुम पोंगल — {KD}, {KW}'],
+      },
+      {
+        h: 'भोगी: पुराना छोड़ो, नया अपनाओ',
+        p: [
+          'पहले दिन घर की पूरी सफ़ाई होती है। टूटी-फूटी और बेकार चीज़ें निकाली जाती हैं, दीवारें पोती जाती हैं और दरवाज़े पर आम के पत्तों का तोरण लगता है। कई जगह सुबह-सुबह पुरानी लकड़ी और सूखे पत्तों से छोटा अलाव जलाया जाता है — इसका भाव है कि पुरानी बातें पीछे छूटें और नया साल साफ़ मन से शुरू हो।',
+          'आजकल शहरों में लोगों से कहा जाता है कि अलाव में प्लास्टिक, टायर या रबर न जलाएँ, क्योंकि इनका धुआँ हवा को बहुत गंदा करता है। सिर्फ़ सूखी लकड़ी और पत्ते ही ठीक हैं।',
+        ],
+      },
+      {
+        h: 'थाई पोंगल: उफनता दूध और सूर्य को धन्यवाद',
+        p: [
+          'मुख्य दिन सुबह नहाकर आँगन में चावल के आटे से बड़ा कोलम बनाया जाता है। खुले में, धूप में, नए मिट्टी या पीतल के बर्तन में पोंगल पकता है — बर्तन के गले में हल्दी की गाँठ वाला पौधा और अदरक का पत्ता बाँधा जाता है। जैसे ही दूध उफनकर बाहर गिरता है, घर के लोग शंख बजाते हैं और "पोंगलो पोंगल!" बोलते हैं।',
+          'पहला भोग सूर्य देव को लगता है — केले के पत्ते पर पोंगल, गन्ना, केला, नारियल और हल्दी। फिर पूरा परिवार साथ बैठकर खाता है। तमिल में एक कहावत है "थाई पिरंदाल वड़ी पिरक्कुम" — यानी थाई का महीना आया तो नया रास्ता भी खुलेगा।',
+        ],
+      },
+      {
+        h: 'सक्करई पोंगल (मीठा पोंगल) घर पर कैसे बनाएँ',
+        p: ['यह 4 लोगों के लिए आसान घरेलू तरीक़ा है; स्वाद के हिसाब से गुड़ कम-ज़्यादा करें।'],
+        list: [
+          'एक कटोरी नए चावल और चौथाई कटोरी मूँग दाल को हल्का भूनकर धो लें।',
+          'दो कटोरी दूध और दो कटोरी पानी में इन्हें नरम होने तक पकाएँ, बीच-बीच में चलाते रहें।',
+          'एक कटोरी गुड़ थोड़े पानी में घोलकर छान लें और पके चावल में मिलाएँ।',
+          'घी में काजू और किशमिश तलकर डालें, ऊपर से इलायची पाउडर — और पोंगल तैयार।',
+        ],
+      },
+      {
+        h: 'मट्टू पोंगल और जल्लीकट्टू',
+        p: [
+          'तीसरा दिन गाय-बैलों का है, जो खेती में किसान के सबसे बड़े साथी हैं। उन्हें नहलाकर सींग रंगे जाते हैं, गले में घंटियाँ और फूलों की माला पहनाई जाती है, और उन्हें भी पोंगल खिलाया जाता है।',
+          'तमिलनाडु के कुछ हिस्सों में, ख़ासकर मदुरै के पास अलंगनल्लूर और पालमेडु में, इन दिनों जल्लीकट्टू होता है — इसमें युवक दौड़ते बैल के कूबड़ को कुछ दूर तक पकड़े रहने की कोशिश करते हैं। यह खेल तमिलनाडु के 2017 के क़ानून और उसके नियमों के तहत होता है, और 2023 में सुप्रीम कोर्ट ने इस क़ानून को सही माना। इसमें पशु-कल्याण और सुरक्षा को लेकर बहस भी होती रही है।',
+        ],
+      },
+      {
+        h: 'काणुम पोंगल: घूमना और मिलना-जुलना',
+        p: ['"काणुम" का मतलब है देखना या मिलना। आख़िरी दिन परिवार रिश्तेदारों के घर जाते हैं, बड़ों का आशीर्वाद लेते हैं और नदी किनारे, समुद्र तट या पार्क में पिकनिक मनाते हैं। कई घरों में बहनें भाइयों की सलामती के लिए पूजा करती हैं और हल्दी के पत्ते पर पके चावल के रंग-बिरंगे गोले रखकर पक्षियों को खिलाती हैं।'],
+      },
+      {
+        h: 'पोंगल, मकर संक्रांति, लोहड़ी और बिहू',
+        p: [
+          'ये सब एक ही मौसम के फ़सल के त्योहार हैं — जब सूर्य मकर राशि में जाता है और सर्दी की फ़सल घर आती है। उत्तर भारत में मकर संक्रांति (तिल-गुड़, पतंग), पंजाब में उससे पहले की शाम लोहड़ी (अलाव), असम में माघ बिहू (भोगाली बिहू), गुजरात में उत्तरायण, और आंध्र प्रदेश-तेलंगाना में भोगी, संक्रांति और कनुमा के तीन दिन।',
+          'तमिल कैलेंडर में यही दिन "थाई" महीने का पहला दिन है, इसलिए तमिलनाडु में पोंगल को नए साल की शुरुआत जैसा भी माना जाता है।',
+        ],
+      },
+    ],
+    links: { h: 'पोंगल से जुड़े पेज', items: [['/wishes/happy-pongal/', 'पोंगल की शुभकामनाएँ'], ['/festivals/makar-sankranti/', 'मकर संक्रांति'], ['/festivals/lohri/', 'लोहड़ी']] },
+    faq: [
+      { q: 'पोंगल {Y} कब है?', a: 'मुख्य दिन थाई पोंगल {DATE}, {WD} को है। भोगी {BD} को, मट्टू पोंगल {MD} को और काणुम पोंगल {KD} को है।' },
+      { q: 'थाई महीना क्या है?', a: 'तमिल कैलेंडर का दसवाँ महीना, जो सूर्य के मकर राशि में आने पर शुरू होता है। थाई का पहला दिन ही थाई पोंगल होता है।' },
+      { q: 'सक्करई पोंगल और वेन पोंगल में क्या फ़र्क है?', a: 'सक्करई पोंगल मीठा होता है — चावल, मूँग दाल, दूध, गुड़, घी और काजू से। वेन पोंगल नमकीन होता है — चावल-मूँग दाल में काली मिर्च, जीरा, अदरक और घी।' },
+      { q: 'क्या पोंगल पर छुट्टी होती है?', a: 'तमिलनाडु और पुदुचेरी में पोंगल के दिनों में सरकारी छुट्टी रहती है। केंद्र सरकार की सूची में पोंगल एक वैकल्पिक (restricted) छुट्टी है, और कुछ शहरों में बैंक भी बंद रहते हैं।' },
+    ],
+  },
+  en: {
+    title: 'Pongal {Y} Date: {DM} — All 4 Days, Bhogi to Kaanum | NextGrade',
+    desc: 'Pongal {Y}: Bhogi {BD}, Thai Pongal {DM} ({WD}), Mattu Pongal {MD}, Kaanum Pongal {KD}. What happens each day, and a recipe.',
+    top: ['/wishes/happy-pongal/', 'Pongal wishes in Hindi, English and Tamil'],
+    sections: [
+      {
+        h: 'The four days of Pongal {Y}',
+        p: ['Pongal is a four-day festival. In {Y} the main day, Thai Pongal, falls on {WD}, {DATE}. The full calendar:'],
+        list: ['Bhogi — {BD}, {BW}', 'Thai Pongal (Surya Pongal) — {DM}, {WD}', 'Mattu Pongal — {MD}, {MW}', 'Kaanum Pongal — {KD}, {KW}'],
+      },
+      {
+        h: 'Bhogi: let go of the old',
+        p: [
+          'The first day is for cleaning the whole house. Broken and unused things go out, walls are whitewashed and a string of mango leaves is tied over the door. In many places a small early-morning bonfire of old wood and dry leaves is lit — a way of saying that old troubles stay behind and the new year starts with a clean mind.',
+          'In cities today people are asked not to burn plastic, tyres or rubber in the Bhogi fire, because the smoke badly pollutes the air. Dry wood and leaves only.',
+        ],
+      },
+      {
+        h: 'Thai Pongal: the pot that boils over',
+        p: [
+          'On the main day the family bathes early and draws a large kolam with rice flour in front of the house. Pongal is cooked outdoors in the sun, in a new clay or brass pot with a fresh turmeric plant and ginger leaves tied round its neck. The moment the milk boils over, the family blows a conch and calls out "Pongalo Pongal!"',
+          'The first offering goes to the Sun on a banana leaf — pongal, sugarcane, bananas, coconut and turmeric — and then everyone eats together. A Tamil saying goes "Thai pirandhal vazhi pirakkum": when Thai arrives, a new way opens.',
+        ],
+      },
+      {
+        h: 'How to make sakkarai pongal at home',
+        p: ['A simple home method for four; add more or less jaggery to taste.'],
+        list: [
+          'Lightly roast one cup of new rice and a quarter cup of moong dal, then wash them.',
+          'Cook them in two cups of milk and two cups of water until soft, stirring now and then.',
+          'Melt one cup of jaggery in a little water, strain it and stir it into the cooked rice.',
+          'Fry cashews and raisins in ghee, pour them over, add cardamom powder — and it is ready.',
+        ],
+      },
+      {
+        h: 'Mattu Pongal and Jallikattu',
+        p: [
+          'The third day belongs to cows and bullocks, the farmer\'s closest partners. They are bathed, their horns are painted, bells and flower garlands go round their necks, and they are fed pongal too.',
+          'In parts of Tamil Nadu — best known at Alanganallur and Palamedu near Madurai — Jallikattu is held in these days: young men try to hold on to the hump of a running bull for a set distance. It is held under a 2017 Tamil Nadu law and its rules, which the Supreme Court upheld in 2023; animal welfare and safety have long been debated around it.',
+        ],
+      },
+      {
+        h: 'Kaanum Pongal: going out and meeting family',
+        p: ['"Kaanum" means to see or to visit. On the last day families visit relatives, take the blessings of elders and go for picnics by rivers, beaches and parks. In many homes sisters pray for their brothers\' well-being and set out coloured balls of cooked rice on turmeric leaves for the birds.'],
+      },
+      {
+        h: 'Pongal, Makar Sankranti, Lohri and Bihu',
+        p: [
+          'All of these are harvest festivals of the same season — when the Sun moves into Makar and the winter crop comes home. North India has Makar Sankranti (til-gud and kites), Punjab has Lohri on the evening before (the bonfire), Assam has Magh Bihu (Bhogali Bihu), Gujarat has Uttarayan, and Andhra Pradesh and Telangana have three days of Bhogi, Sankranti and Kanuma.',
+          'In the Tamil calendar the same day is the first of the month of Thai, which is why Pongal in Tamil Nadu also feels like the start of a new year.',
+        ],
+      },
+    ],
+    links: { h: 'More for Pongal', items: [['/wishes/happy-pongal/', 'Pongal wishes'], ['/festivals/makar-sankranti/', 'Makar Sankranti'], ['/festivals/lohri/', 'Lohri']] },
+    faq: [
+      { q: 'When is Pongal {Y}?', a: 'The main day, Thai Pongal, is on {WD}, {DATE}. Bhogi is on {BD}, Mattu Pongal on {MD} and Kaanum Pongal on {KD}.' },
+      { q: 'What is the month of Thai?', a: 'The tenth month of the Tamil calendar, which begins when the Sun enters Makar. The first day of Thai is Thai Pongal.' },
+      { q: 'What is the difference between sakkarai pongal and ven pongal?', a: 'Sakkarai pongal is sweet — rice, moong dal, milk, jaggery, ghee and cashews. Ven pongal is savoury — rice and moong dal with black pepper, cumin, ginger and ghee.' },
+      { q: 'Is Pongal a holiday?', a: 'Tamil Nadu and Puducherry give government holidays for the Pongal days. In the central government list Pongal is a restricted (optional) holiday, and banks close in some cities.' },
+    ],
+  },
+  hinglish: {
+    title: 'Pongal {Y} Kab Hai? {DM} — Bhogi se Kaanum, 4 Din | NextGrade',
+    desc: 'Pongal {Y}: Bhogi {BD}, Thai Pongal {DM} ({WD}), Mattu {MD}, Kaanum {KD}. Har din kya hota hai aur meetha pongal kaise banayein.',
+    top: ['/wishes/happy-pongal/', 'Pongal wishes — Hindi, English aur Tamil mein'],
+    sections: [
+      {
+        h: 'Pongal {Y} ke chaaron din aur tareekhen',
+        p: ['Pongal chaar din ka tyohar hai. {Y} mein main din Thai Pongal {DATE}, {WD} ko hai. Poora calendar:'],
+        list: ['Bhogi — {BD}, {BW}', 'Thai Pongal (Surya Pongal) — {DM}, {WD}', 'Mattu Pongal — {MD}, {MW}', 'Kaanum Pongal — {KD}, {KW}'],
+      },
+      {
+        h: 'Bhogi: purana chhodo, naya apnao',
+        p: [
+          'Pehle din ghar ki poori safai hoti hai. Tooti-phooti aur bekaar cheezein nikaali jaati hain, deewarein poti jaati hain aur darwaaze par aam ke patton ka toran lagta hai. Kai jagah subah-subah purani lakdi aur sookhe patton se chhota alaav jalaaya jaata hai — matlab purani baatein peeche chhootein aur naya saal saaf mann se shuru ho.',
+          'Aajkal shehron mein logon se kaha jaata hai ki alaav mein plastic, tyre ya rubber na jalaayein, kyunki inka dhuaan hawa ko bahut ganda karta hai. Sirf sookhi lakdi aur patte hi theek hain.',
+        ],
+      },
+      {
+        h: 'Thai Pongal: ufanta doodh aur Surya ko dhanyavaad',
+        p: [
+          'Main din subah nahaakar aangan mein chawal ke aate se bada kolam banaaya jaata hai. Khule mein, dhoop mein, naye mitti ya peetal ke bartan mein pongal pakta hai — bartan ke gale mein haldi ka paudha aur adrak ke patte baandhe jaate hain. Jaise hi doodh ufankar bahar girta hai, ghar ke log shankh bajaate hain aur "Pongalo Pongal!" bolte hain.',
+          'Pehla bhog Surya Dev ko lagta hai — kele ke patte par pongal, ganna, kela, nariyal aur haldi. Phir poora parivaar saath baithkar khaata hai. Tamil mein ek kahawat hai "Thai pirandhal vazhi pirakkum" — yaani Thai ka mahina aaya to naya raasta bhi khulega.',
+        ],
+      },
+      {
+        h: 'Sakkarai pongal (meetha pongal) ghar par kaise banayein',
+        p: ['Yeh 4 logon ke liye aasaan gharelu tareeka hai; swaad ke hisaab se gud kam-zyada karein.'],
+        list: [
+          'Ek katori naye chawal aur chauthai katori moong dal ko halka bhoonkar dho lein.',
+          'Do katori doodh aur do katori paani mein inhe naram hone tak pakaayein, beech-beech mein chalaate rahein.',
+          'Ek katori gud thode paani mein gholkar chhaan lein aur pake chawal mein milaayein.',
+          'Ghee mein kaaju aur kishmish talkar daalein, upar se elaichi powder — aur pongal taiyaar.',
+        ],
+      },
+      {
+        h: 'Mattu Pongal aur Jallikattu',
+        p: [
+          'Teesra din gaay-bailon ka hai, jo kheti mein kisaan ke sabse bade saathi hain. Unhe nahlaakar seeng range jaate hain, gale mein ghantiyan aur phoolon ki maala pehnaayi jaati hai, aur unhe bhi pongal khilaaya jaata hai.',
+          'Tamil Nadu ke kuch hisson mein, khaaskar Madurai ke paas Alanganallur aur Palamedu mein, in dinon Jallikattu hota hai — isme yuvak daudte bail ke koobad ko kuch door tak pakde rehne ki koshish karte hain. Yeh khel Tamil Nadu ke 2017 ke kanoon aur uske niyamon ke tahat hota hai, aur 2023 mein Supreme Court ne is kanoon ko sahi maana. Isme pashu-kalyan aur suraksha ko lekar bahas bhi hoti rahi hai.',
+        ],
+      },
+      {
+        h: 'Kaanum Pongal: ghoomna aur milna-julna',
+        p: ['"Kaanum" ka matlab hai dekhna ya milna. Aakhri din parivaar rishtedaaron ke ghar jaate hain, badon ka aashirvaad lete hain aur nadi kinaare, samudra tat ya park mein picnic manaate hain. Kai gharon mein behnein bhaiyon ki salaamati ke liye pooja karti hain aur haldi ke patte par pake chawal ke rang-birange gole rakhkar panchhiyon ko khilaati hain.'],
+      },
+      {
+        h: 'Pongal, Makar Sankranti, Lohri aur Bihu',
+        p: [
+          'Yeh sab ek hi mausam ke fasal ke tyohar hain — jab Surya Makar rashi mein jaata hai aur sardi ki fasal ghar aati hai. Uttar Bharat mein Makar Sankranti (til-gud, patang), Punjab mein usse pehle ki shaam Lohri (alaav), Assam mein Magh Bihu (Bhogali Bihu), Gujarat mein Uttarayan, aur Andhra Pradesh-Telangana mein Bhogi, Sankranti aur Kanuma ke teen din.',
+          'Tamil calendar mein yahi din "Thai" mahine ka pehla din hai, isliye Tamil Nadu mein Pongal ko naye saal ki shuruaat jaisa bhi maana jaata hai.',
+        ],
+      },
+    ],
+    links: { h: 'Pongal se jude pages', items: [['/wishes/happy-pongal/', 'Pongal wishes'], ['/festivals/makar-sankranti/', 'Makar Sankranti'], ['/festivals/lohri/', 'Lohri']] },
+    faq: [
+      { q: 'Pongal {Y} kab hai?', a: 'Main din Thai Pongal {DATE}, {WD} ko hai. Bhogi {BD} ko, Mattu Pongal {MD} ko aur Kaanum Pongal {KD} ko hai.' },
+      { q: 'Thai mahina kya hai?', a: 'Tamil calendar ka dasvaan mahina, jo Surya ke Makar rashi mein aane par shuru hota hai. Thai ka pehla din hi Thai Pongal hota hai.' },
+      { q: 'Sakkarai pongal aur ven pongal mein kya farq hai?', a: 'Sakkarai pongal meetha hota hai — chawal, moong dal, doodh, gud, ghee aur kaaju se. Ven pongal namkeen hota hai — chawal-moong dal mein kaali mirch, jeera, adrak aur ghee.' },
+      { q: 'Kya Pongal par chhutti hoti hai?', a: 'Tamil Nadu aur Puducherry mein Pongal ke dinon mein sarkari chhutti rehti hai. Kendra sarkar ki list mein Pongal ek restricted (vaikalpik) chhutti hai, aur kuch shehron mein bank bhi band rehte hain.' },
+    ],
+  },
+  bn: {
+    title: 'পোঙ্গল {Y} কবে? {DM} — ভোগী থেকে কানুম, চার দিন | NextGrade',
+    desc: 'পোঙ্গল {Y}: ভোগী {BD}, থাই পোঙ্গল {DM} ({WD}), মাট্টু {MD}, কানুম {KD}। প্রতিদিন কী হয় আর মিষ্টি পোঙ্গলের রেসিপি।',
+    top: ['/wishes/happy-pongal/', 'পোঙ্গলের শুভেচ্ছা — হিন্দি, English আর তামিলে'],
+    sections: [
+      {
+        h: 'পোঙ্গল {Y}-এর চার দিন আর তারিখ',
+        p: ['পোঙ্গল চার দিনের উৎসব। {Y}-এ মূল দিন থাই পোঙ্গল {DATE}, {WD}। পুরো তালিকা:'],
+        list: ['ভোগী — {BD}, {BW}', 'থাই পোঙ্গল (সূর্য পোঙ্গল) — {DM}, {WD}', 'মাট্টু পোঙ্গল — {MD}, {MW}', 'কানুম পোঙ্গল — {KD}, {KW}'],
+      },
+      {
+        h: 'ভোগী: পুরোনো ছাড়ো, নতুনকে নাও',
+        p: [
+          'প্রথম দিনে গোটা বাড়ি পরিষ্কার হয়। ভাঙা আর অকেজো জিনিস বাইরে যায়, দেওয়াল চুনকাম হয়, দরজায় আমপাতার মালা ঝোলে। অনেক জায়গায় ভোরে পুরোনো কাঠ আর শুকনো পাতা দিয়ে ছোট আগুন জ্বালানো হয় — মানে পুরোনো দুঃখ পেছনে থাকুক, নতুন বছর শুরু হোক পরিষ্কার মনে।',
+          'এখন শহরে সবাইকে বলা হয়, এই আগুনে প্লাস্টিক, টায়ার বা রবার পোড়াবেন না, কারণ তার ধোঁয়া বাতাস খুব দূষিত করে। শুধু শুকনো কাঠ আর পাতা।',
+        ],
+      },
+      {
+        h: 'থাই পোঙ্গল: উথলে ওঠা দুধ আর সূর্যকে ধন্যবাদ',
+        p: [
+          'মূল দিনে ভোরে স্নান করে উঠোনে চালের গুঁড়ো দিয়ে বড় কোলম আঁকা হয়। খোলা রোদে নতুন মাটির বা পেতলের হাঁড়িতে পোঙ্গল রান্না হয় — হাঁড়ির গলায় কাঁচা হলুদ গাছ আর আদাপাতা বাঁধা থাকে। দুধ উথলে পড়তেই বাড়ির সবাই শাঁখ বাজিয়ে বলে ওঠে "পোঙ্গলো পোঙ্গল!"',
+          'প্রথম ভোগ সূর্যদেবকে — কলাপাতায় পোঙ্গল, আখ, কলা, নারকেল আর হলুদ। তারপর গোটা পরিবার একসঙ্গে খায়। তামিলে একটা কথা আছে, "থাই পিরন্দাল ভড়ি পিরক্কুম" — থাই মাস এলে নতুন পথও খুলবে।',
+        ],
+      },
+      {
+        h: 'বাড়িতে মিষ্টি পোঙ্গল (শক্করই পোঙ্গল)',
+        p: ['চারজনের জন্য সহজ ঘরোয়া পদ্ধতি; স্বাদমতো গুড় কম-বেশি করুন।'],
+        list: [
+          'এক বাটি নতুন চাল আর সিকি বাটি মুগ ডাল হালকা ভেজে ধুয়ে নিন।',
+          'দু বাটি দুধ আর দু বাটি জলে নরম হওয়া পর্যন্ত রাঁধুন, মাঝে মাঝে নাড়ুন।',
+          'এক বাটি গুড় অল্প জলে গলিয়ে ছেঁকে রান্না করা চালে মেশান।',
+          'ঘিয়ে কাজু আর কিশমিশ ভেজে ওপরে দিন, এলাচ গুঁড়ো ছড়িয়ে দিন — পোঙ্গল তৈরি।',
+        ],
+      },
+      {
+        h: 'মাট্টু পোঙ্গল আর জাল্লিকাট্টু',
+        p: [
+          'তৃতীয় দিন গরু-বলদের, যারা চাষে কৃষকের সবচেয়ে বড় সঙ্গী। তাদের স্নান করিয়ে শিং রাঙানো হয়, গলায় ঘণ্টা আর ফুলের মালা পরানো হয়, তাদেরও পোঙ্গল খাওয়ানো হয়।',
+          'তামিলনাড়ুর কিছু জায়গায়, বিশেষ করে মাদুরাইয়ের কাছে আলঙ্গানাল্লুর আর পালামেডুতে, এই সময় জাল্লিকাট্টু হয় — যুবকেরা দৌড়ন্ত ষাঁড়ের কুঁজ কিছুটা দূর ধরে থাকার চেষ্টা করে। এটি তামিলনাড়ুর 2017 সালের আইন আর তার নিয়ম মেনে হয়, আর 2023-এ সুপ্রিম কোর্ট সেই আইন বহাল রেখেছে। পশুকল্যাণ আর নিরাপত্তা নিয়ে এর চারপাশে বিতর্কও চলেছে।',
+        ],
+      },
+      {
+        h: 'কানুম পোঙ্গল: বেড়ানো আর দেখা-সাক্ষাৎ',
+        p: ['"কানুম" মানে দেখা বা দেখা করা। শেষ দিনে পরিবার আত্মীয়দের বাড়ি যায়, বড়দের আশীর্বাদ নেয়, নদীর ধারে, সমুদ্রসৈকতে বা পার্কে পিকনিক করে। অনেক বাড়িতে বোনেরা ভাইদের মঙ্গল কামনায় পুজো করে আর হলুদপাতায় রঙিন ভাতের ছোট ছোট গোলা রেখে পাখিদের খাওয়ায়।'],
+      },
+      {
+        h: 'পোঙ্গল, মকর সংক্রান্তি, লোহরি আর বিহু',
+        p: [
+          'এগুলো সব একই ঋতুর ফসলের উৎসব — যখন সূর্য মকর রাশিতে যায় আর শীতের ফসল ঘরে ওঠে। বাংলায় এই দিনেই পৌষ সংক্রান্তি আর পিঠেপুলি, উত্তর ভারতে মকর সংক্রান্তি (তিল-গুড়, ঘুড়ি), পাঞ্জাবে তার আগের সন্ধ্যায় লোহরি, আসামে মাঘ বিহু (ভোগালি বিহু), গুজরাটে উত্তরায়ণ, আর অন্ধ্র-তেলেঙ্গানায় ভোগী, সংক্রান্তি আর কানুমা।',
+          'তামিল ক্যালেন্ডারে এই দিনটাই "থাই" মাসের প্রথম দিন, তাই তামিলনাড়ুতে পোঙ্গলকে নতুন বছরের শুরুর মতোই দেখা হয়।',
+        ],
+      },
+    ],
+    links: { h: 'পোঙ্গলের আরও পাতা', items: [['/wishes/happy-pongal/', 'পোঙ্গলের শুভেচ্ছা'], ['/festivals/makar-sankranti/', 'মকর সংক্রান্তি'], ['/festivals/lohri/', 'লোহরি']] },
+    faq: [
+      { q: 'পোঙ্গল {Y} কবে?', a: 'মূল দিন থাই পোঙ্গল {DATE}, {WD}। ভোগী {BD}, মাট্টু পোঙ্গল {MD} আর কানুম পোঙ্গল {KD}।' },
+      { q: 'থাই মাস কী?', a: 'তামিল ক্যালেন্ডারের দশম মাস, যা সূর্য মকর রাশিতে ঢুকলে শুরু হয়। থাইয়ের প্রথম দিনটাই থাই পোঙ্গল।' },
+      { q: 'মিষ্টি পোঙ্গল আর ভেন পোঙ্গলে তফাত কী?', a: 'শক্করই পোঙ্গল মিষ্টি — চাল, মুগ ডাল, দুধ, গুড়, ঘি আর কাজু দিয়ে। ভেন পোঙ্গল নোনতা — চাল-মুগ ডালে গোলমরিচ, জিরে, আদা আর ঘি।' },
+      { q: 'পোঙ্গলে কি ছুটি থাকে?', a: 'তামিলনাড়ু আর পুদুচেরিতে পোঙ্গলের দিনগুলোয় সরকারি ছুটি থাকে। কেন্দ্রীয় সরকারের তালিকায় পোঙ্গল ঐচ্ছিক (restricted) ছুটি, আর কিছু শহরে ব্যাংকও বন্ধ থাকে।' },
+    ],
+  },
+};
+
 Object.assign(FEST_SEO, FEST_SEO_FEB);
 export { FEST_SEO, festSeo };

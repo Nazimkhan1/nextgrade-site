@@ -404,3 +404,45 @@ main > .wrap > section > h2:first-child { margin-top: 22px; }
 .ntc a{grid-column:1;justify-self:start;color:var(--brand);font-weight:700;text-decoration:none;border:2px solid var(--brand);border-radius:10px;padding:7px 12px;margin-top:6px}
 .ntc a:hover{background:var(--brand);color:var(--brand-ink)}
 @media(max-width:420px){.ntc{padding:14px}.ntc img{width:60px;height:60px}}
+
+/* "Sab kuch" menu (user 1 Jan 2027, design C): ☰ opens search + every category; 🔍 opens it with the search ready */
+.site-head .wrap { position: static; }
+.site-head .head-right { display: flex; align-items: center; gap: 8px; }
+.srch-btn { display: grid; place-items: center; width: 42px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
+.mega > summary { list-style: none; }
+.mega > summary::-webkit-details-marker { display: none; }
+.mm-btn { display: flex; gap: 6px; align-items: center; height: 40px; padding: 0 14px; border-radius: 12px; background: var(--brand); color: #fff; font-weight: 700; cursor: pointer; user-select: none; white-space: nowrap; }
+.mega[open] .mm-btn { filter: brightness(.92); }
+.mm { position: absolute; left: 0; right: 0; top: 100%; z-index: 40; background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); box-shadow: 0 18px 36px rgba(0, 0, 0, .14); max-height: calc(100vh - 64px); overflow-y: auto; overscroll-behavior: contain; padding: 14px 0 22px; }
+.site-head .mm .wrap { display: block; min-height: 0; }
+.mm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 4px 22px; margin-top: 10px; }
+.mm-col h4 { margin: 12px 0 4px; font-size: 15px; }
+.mm-col ul { list-style: none; margin: 0; padding: 0; }
+.mm-col a { display: block; padding: 6px 0; color: var(--text); text-decoration: none; font-size: 15px; font-weight: 600; }
+.mm-col a:hover, .mm-col a[aria-current="page"] { color: var(--brand); }
+.mm-col .mm-sub { padding-left: 14px; display: flex; flex-wrap: wrap; gap: 0 12px; }
+.mm-col .mm-sub a { font-size: 14px; font-weight: 500; color: var(--muted); padding: 3px 0; }
+.site-search.mm-s, .site-search.hs-top { margin: 0; max-width: none; }
+.site-search.mm-s input, .site-search.hs-top input { padding: 11px 14px 11px 42px; font-size: 16px; border-radius: 12px; box-shadow: none; border-width: 1px; }
+.site-search.mm-s .ss-ico, .site-search.hs-top .ss-ico { left: 14px; top: 12px; }
+.site-search.hs-top { flex: 1; max-width: 380px; margin: 0 12px; }
+.site-search.hs-top input { padding-top: 9px; padding-bottom: 9px; }
+.site-search.hs-top .ss-ico { top: 10px; }
+.site-search.hs-top .ss-r { min-width: 340px; }
+@media (min-width: 901px) { .srch-btn { display: none; } }
+@media (max-width: 900px) { .site-search.hs-top { display: none; } }
+@media (max-width: 640px) {
+  .site-head .wrap { position: static; }
+  .head-right { width: auto; gap: 6px; }
+  .mm-l { display: none; }
+  .mm-btn { padding: 0 13px; font-size: 18px; }
+  .mm { max-height: calc(100vh - 56px); }
+  .mm-grid { grid-template-columns: 1fr 1fr; gap: 2px 14px; }
+  .mm-col a { font-size: 15px; padding: 7px 0; }
+  .mm-col .mm-sub { display: block; }
+}
+@media (max-width: 420px) {
+  .lang-menu summary > span { display: none; }
+  .head-right .srch-btn, .head-right .theme-btn { width: 38px; }
+  .site-head .head-right { gap: 5px; }
+}

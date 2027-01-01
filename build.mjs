@@ -426,6 +426,36 @@ const menuFor = (L) => {
   ];
   return groups.filter(([, items]) => items.length);
 };
+// "Sab kuch" menu (user 1 Jan 2027: design C — one button opens search + every category with its pages,
+// phone and computer). Built from menuFor's live links plus wishes, sehat, sarkari and money groups.
+const MEGA_T = {
+  hi: { btn: 'सब कुछ', search: 'खोजें', g: ['शुभकामनाएँ', 'त्योहार और कैलेंडर', 'पढ़ाई', 'कहानियाँ', 'टूल्स और कैलकुलेटर', 'सेहत', 'सरकारी काम और पैसा', 'गेम्स और खेल', 'बच्चों के लिए', 'और'], bday: 'जन्मदिन की शुभकामनाएँ', anniv: 'शादी की सालगिरह', allWishes: 'सभी शुभकामनाएँ', mausam: 'मौसम', home: 'होम' },
+  en: { btn: 'Everything', search: 'Search', g: ['Wishes', 'Festivals and calendar', 'Study', 'Stories', 'Tools and calculators', 'Health', 'Government work and money', 'Games and sports', 'For kids', 'More'], bday: 'Birthday wishes', anniv: 'Anniversary wishes', allWishes: 'All wishes', mausam: 'Weather', home: 'Home' },
+  hinglish: { btn: 'Sab kuch', search: 'Search', g: ['Wishes', 'Tyohaar aur calendar', 'Padhai', 'Kahaniyan', 'Tools aur calculators', 'Sehat', 'Sarkari kaam aur paisa', 'Games aur khel', 'Bachchon ke liye', 'Aur'], bday: 'Birthday wishes', anniv: 'Anniversary wishes', allWishes: 'Sabhi wishes', mausam: 'Mausam', home: 'Home' },
+  bn: { btn: 'সব কিছু', search: 'খুঁজুন', g: ['শুভেচ্ছা', 'উৎসব আর ক্যালেন্ডার', 'পড়াশোনা', 'গল্প', 'টুলস আর ক্যালকুলেটর', 'স্বাস্থ্য', 'সরকারি কাজ আর টাকা', 'গেম আর খেলা', 'ছোটদের জন্য', 'আরও'], bday: 'জন্মদিনের শুভেচ্ছা', anniv: 'বিবাহবার্ষিকীর শুভেচ্ছা', allWishes: 'সব শুভেচ্ছা', mausam: 'আবহাওয়া', home: 'হোম' },
+};
+const MEGA_ICON = ['🎉', '📅', '📚', '📖', '🧰', '💪', '🏛️', '🎮', '🧒', '🌦️'];
+// items: [href, label, app?, subs?] — subs: [[href, label]]
+const megaFor = (L) => {
+  const M = MENU_T[L.code], X = MEGA_T[L.code], hl = (k) => (HUB_LINKS[k][L.code] || []).map(([t, h]) => [h, t.replace(/^\S+\s/, '')]);
+  const old = Object.fromEntries(menuFor(L).map(([label, items]) => [label, items]));
+  const take = (label, hrefs) => (old[label] || []).filter(([h]) => hrefs.includes(h));
+  const tools = old[M.tools] || [];
+  const pick = (hrefs) => tools.filter(([h]) => hrefs.includes(h));
+  const groups = [
+    [[['/wishes/birthday/', X.bday, false, BDAY_RELS.slice(0, 10).map((r) => [`/wishes/birthday/${r.slug}/`, r.name[L.code]])], ['/wishes/anniversary/', X.anniv], ['/wishes/', X.allWishes], ...take(M.fest, ['/wish-card/', '/shaadi-card/', '/naam-wali-image/'])]],
+    [[...take(M.fest, ['/festivals/', `/festivals/${LIST_YEAR}/`, `/calendar/${CAL_YEAR}/`, `/holidays/${HOL_Y}/`, '/kitne-din-baaki/', '/bangla-tarikh/']), ...take(M.fest, ['/islamic-calendar/']).map(([h, t]) => [h, t, false, L.code === 'hinglish' ? [] : hl('islamic')])]],
+    [[...(old[M.study] || [])]],
+    [[...(old[M.stories] || [])]],
+    [[...pick(['/tools/', '/tools/card-print/', '/calculator/', '/number-in-words/', '/desi-naap/', '/ghar-banane-ka-kharcha/', '/solar-calculator/', '/inverter-calculator/', '/time/', '/sunrise-sunset/', '/currency/', '/apps/'])]],
+    [[...pick(['/sehat/', '/nuskhe/', '/surya-namaskar/', '/pranayam/'])]],
+    [[...pick(['/rto/', '/sarkari-guide/', '/kaise-karein/']), ...(HUB_LINKS.money[L.code] ? hl('money') : [])]],
+    [[...(old[M.games] || [])]],
+    [[...(old[M.kids] || [])]],
+    [[['/mausam/', X.mausam], ...pick(['/ghoomne-ki-jagah/'])]],
+  ];
+  return groups.map(([items], i) => [MEGA_ICON[i], X.g[i], items]).filter(([, , items]) => items.length);
+};
 // Voice used by the browser to read stories aloud.
 const SPEECH = { hi: 'hi-IN', en: 'en-IN', hinglish: 'en-IN', bn: 'bn-IN' };
 
@@ -481,10 +511,10 @@ function page(L, { path, title, description, body, jsonLd = [], scripts = [], la
   const img = ogImage ? `${SITE}${ogImage}` : 'https://nextgrade.in/og-image.jpg', imgH = ogImage ? 675 : 630; // own 16:9 image where we have one (src/og-cards.mjs)
   const url = `${SITE}${P(L, path)}`;
   const inSec = (href) => href !== '/' && path.startsWith(href);
-  const nav = `<a href="${P(L, '/')}"${path === '/' ? ' aria-current="page"' : ''}>${esc(T.nav.home)}</a>` + menuFor(L).map(([label, items]) => {
-    const cur = items.some(([h]) => inSec(h));
-    return `<details class="nav-group"><summary${cur ? ' aria-current="page"' : ''}>${esc(label)}</summary><ul>${items.map(([h, t, app]) => `<li><a href="${app ? `${h}?lang=${L.code}` : P(L, h)}"${h === path ? ' aria-current="page"' : ''}>${esc(t)}</a></li>`).join('')}</ul></details>`;
-  }).join('');
+  const X = MEGA_T[L.code];
+  const mLink = (h, t, app) => `<a href="${app ? `${h}?lang=${L.code}` : P(L, h)}"${h === path ? ' aria-current="page"' : ''}>${esc(t)}</a>`;
+  const searchBox = (cls) => `<form class="site-search ${cls}" role="search" action="${P(L, '/')}" onsubmit="return false"><span class="ss-ico">${icon('search', 18)}</span><input type="search" placeholder="${esc(HERO[L.code].q)}" aria-label="${esc(X.search)}" autocomplete="off" data-index="/assets/search-${L.code}.json?v=${V}" data-none="${esc(HERO[L.code].none)}"><ul class="ss-r" hidden></ul></form>`;
+  const mega = `<details class="mega"><summary class="mm-btn" aria-label="${esc(X.btn)}"><span aria-hidden="true">☰</span> <span class="mm-l">${esc(X.btn)}</span></summary><div class="mm"><div class="wrap">${searchBox('mm-s')}<nav class="mm-grid" id="main-nav" aria-label="Main">${megaFor(L).map(([ic, g, items]) => `<section class="mm-col"><h4>${ic} ${esc(g)}</h4><ul>${items.map(([h, t, app, subs]) => `<li>${mLink(h, t, app)}${subs && subs.length ? `<ul class="mm-sub">${subs.map(([sh, st]) => `<li>${mLink(sh, st)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ul></section>`).join('')}</nav></div></div></details>`;
   // Language dropdown (details/summary: works without JavaScript; site.js closes it on outside click).
   const switcher = langs.length > 1
     ? `<details class="lang-menu"><summary aria-label="${T.langLabel}">🌐 <span>${ui[L.code].langName}</span></summary><ul>${langs.map((l) => `<li><a href="${P(l, path)}" hreflang="${l.hreflang}" lang="${l.html}"${l.code === L.code ? ' aria-current="true"' : ''}>${ui[l.code].langName}${l.code === L.code ? ' ✓' : ''}</a></li>`).join('')}</ul></details>`
@@ -531,7 +561,7 @@ ${ld}
 <body>
 <header class="site-head"><div class="wrap">
 <a class="logo" href="${P(L, '/')}" aria-label="${NAME}"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
-<div class="head-right"><nav class="nav" id="main-nav" aria-label="Main">${nav}</nav>${switcher}<button class="theme-btn" type="button" aria-label="${esc(MENU_T[L.code].theme)}" title="${esc(MENU_T[L.code].theme)}"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="${esc(MENU_T[L.code].menu)}">☰</button></div>
+${path === '/' ? '' : searchBox('hs-top')}<div class="head-right"><button class="srch-btn" type="button" aria-label="${esc(X.search)}">${icon('search', 20)}</button>${switcher}<button class="theme-btn" type="button" aria-label="${esc(MENU_T[L.code].theme)}" title="${esc(MENU_T[L.code].theme)}"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button>${mega}</div>
 </div></header>
 <main>
 ${body}
@@ -544,6 +574,7 @@ ${FOOT_COLS.map(([h, items]) => `<nav aria-label="${esc(h[L.code])}"><h4>${esc(h
 <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${NAME} · nextgrade.in</span><nav aria-label="Footer"><a href="${P(L, '/about/')}">${esc(T.about.title)}</a><a href="${P(L, '/contact/')}">${esc(T.contact.title)}</a><a href="${P(L, '/editorial-policy/')}">${esc((EDITORIAL[L.code] || EDITORIAL.en).footer)}</a><a href="${P(L, '/privacy-policy/')}">${esc(POLICY[L.code].privacy.title)}</a><a href="${P(L, '/terms/')}">${esc(POLICY[L.code].terms.title)}</a><a href="${P(L, '/disclaimer/')}">${esc(POLICY[L.code].disclaimer.title)}</a><a href="/sitemap.xml">Sitemap</a></nav></div>
 </div></footer>
 <script src="/assets/site.js?v=${V}" defer></script>
+<script src="/assets/site-search.js?v=${V}" defer></script>
 <script src="/assets/fest-strip.js?v=${V}" defer></script>
 ${scripts.map((s) => `<script src="${s}?v=${V}" defer></script>`).join('\n')}
 </body>
@@ -2442,6 +2473,10 @@ Object.assign(CONTENT_FIX, { '/sehat/': '2027-01-01', '/sehat/diet-plan/': '2027
 Object.assign(CONTENT_FIX, { '/calculator/school-admission-age/': '2027-01-01', '/calculator/cbse-passing-marks/': '2027-01-01', '/calculator/financial-year/': '2027-01-01', '/tools/moonrise/': '2027-01-01', '/tools/tracing-worksheet/': '2027-01-01', '/tools/tournament-fixture/': '2027-01-01', '/tools/cricket-scoreboard/': '2027-01-01' });
 // 1 Jan 2027: 4 new birthday relation pages (love, chacha-chachi, mama-mami, bua-mausi); main birthday page lists them
 Object.assign(CONTENT_FIX, { '/wishes/birthday/': '2027-01-01', '/wishes/birthday/love/': '2027-01-01', '/wishes/birthday/chacha-chachi/': '2027-01-01', '/wishes/birthday/mama-mami/': '2027-01-01', '/wishes/birthday/bua-mausi/': '2027-01-01' });
+// 1 Jan 2027: 6 new stories (collection hubs list them)
+Object.assign(CONTENT_FIX, { '/kahani/': '2027-01-01', '/kahani/panchatantra/': '2027-01-01', '/kahani/aesop/': '2027-01-01', '/kahani/akbar-birbal/': '2027-01-01', '/kahani/tenali-raman/': '2027-01-01', '/kahani/jataka/': '2027-01-01', '/kahani/lok-katha/': '2027-01-01', '/kahani/bandar-aur-khoonta/': '2027-01-01', '/kahani/chuhon-ki-sabha/': '2027-01-01', '/kahani/birbal-chor-ki-chhadi/': '2027-01-01', '/kahani/tenali-rasgulle-ki-jad/': '2027-01-01', '/kahani/sone-ke-pankh-wala-hans/': '2027-01-01', '/kahani/budhiya-aur-kaddu/': '2027-01-01' });
+// 1 Jan 2027: Pongal page: 4 days, recipe, Jallikattu, FAQs
+Object.assign(CONTENT_FIX, { '/festivals/pongal/': '2027-01-01' });
 // 1 Jan 2027: 10 essays, 4 speeches, 6 application letters (hubs list them)
 Object.assign(CONTENT_FIX, { '/nibandh/': '2027-01-01', '/speech/': '2027-01-01', '/application/': '2027-01-01', '/nibandh/mera-priya-tyohar/': '2027-01-01', '/nibandh/rashtriya-dhwaj/': '2027-01-01', '/nibandh/rashtriya-pakshi-mor/': '2027-01-01', '/nibandh/pustakalaya/': '2027-01-01', '/nibandh/samachar-patra/': '2027-01-01', '/nibandh/vasant-ritu/': '2027-01-01', '/nibandh/garmi-ka-mausam/': '2027-01-01', '/nibandh/dr-bhimrao-ambedkar/': '2027-01-01', '/nibandh/rani-laxmibai/': '2027-01-01', '/nibandh/mera-priya-phal-aam/': '2027-01-01', '/speech/farewell-speech/': '2027-01-01', '/speech/swagat-bhashan/': '2027-01-01', '/speech/rashtriya-balika-diwas/': '2027-01-01', '/speech/rashtriya-vigyan-diwas/': '2027-01-01', '/application/character-certificate-application/': '2027-01-01', '/application/bank-statement-application/': '2027-01-01', '/application/name-correction-application/': '2027-01-01', '/application/principal-half-day-leave-application/': '2027-01-01', '/application/society-maintenance-complaint-application/': '2027-01-01', '/application/electricity-bill-complaint-application/': '2027-01-01' });
 // whole sections changed on one day (audit 3 Dec: RTO FAQs, regional-wishes English section + FAQ, full-form letter FAQs)
@@ -2621,7 +2656,7 @@ tools.forEach((t) => {
 // site's header/footer CSS copied and scoped under .ngc so each app keeps its own design. The language menu switches ?lang=.
 {
   const scope = (css) => {
-    const KEEP = /(site-head|\.logo|\.nav\b|nav-group|head-right|lang-menu|menu-btn|site-foot|foot-|\.wrap\b|menu-open|theme-btn)/;
+    const KEEP = /(site-head|\.logo|\.nav\b|nav-group|head-right|lang-menu|menu-btn|site-foot|foot-|\.wrap\b|menu-open|theme-btn|mega|\.mm\b|mm-|srch-btn|site-search|ss-)/;
     const out = [];
     const rule = (sel, body) => {
       if (sel.trim() === ':root') return `.ngc{${body}}`;
@@ -2775,7 +2810,7 @@ document.addEventListener('click',function(e){document.querySelectorAll('.ngc de
       if (ttl) html = html.replace('</head>', `<meta property="og:type" content="website">\n<meta property="og:site_name" content="${NAME}">\n<meta property="og:title" content="${ttl}">\n${dsc ? `<meta property="og:description" content="${dsc}">\n` : ''}<meta property="og:url" content="${can}">\n<meta property="og:image" content="https://nextgrade.in/og-image.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n</head>`);
     }
     else if (!/property="og:image"/.test(html)) html = html.replace('</head>', '<meta property="og:image" content="https://nextgrade.in/og-image.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n</head>'); // og: tags written by hand but no picture (games/morning-exercise)
-    html = html.replace('</head>', `${css}${isTool ? toolCss + busyJs + toolColors(html) : isGame ? toolCss + gameColors(html) : ''}\n</head>`).replace(/<body([^>]*)>/, `<body$1>\n${fix(isTool ? toolTop : top)}`).replace(/<\/body>(?![\s\S]*<\/body>)/, `${fix(bottom)}\n${js}\n</body>`);
+    html = html.replace('</head>', `${css}${isTool ? toolCss + busyJs + toolColors(html) : isGame ? toolCss + gameColors(html) : ''}\n</head>`).replace(/<body([^>]*)>/, `<body$1>\n${fix(isTool ? toolTop : top)}`).replace(/<\/body>(?![\s\S]*<\/body>)/, `${fix(bottom)}\n${js}\n<script src="/assets/site-search.js?v=${V}" defer></script>\n</body>`);
     writeFileSync(f, html);
   });
   ['tools', 'games', 'celebrate'].forEach((d) => { if (existsSync(join(OUT, d))) walk(join(OUT, d), d); });

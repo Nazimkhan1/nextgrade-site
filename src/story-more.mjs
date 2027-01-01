@@ -7,6 +7,7 @@ import { HL } from './story-more-hinglish.mjs';
  * Format per language: 'q1?|a1 ;; q2?|a2 ;; q3?|a3 ## word=meaning ;; word=meaning ;; word=meaning ## life text'
  */
 import { S2 } from './story-more2.mjs';
+import { S3, HL3 } from './story-more3.mjs';
 const S = {
   'sone-ka-hiran': {
     hi: 'रुरु ने नदी में किसकी जान बचाई?|डूबते हुए एक आदमी की, जिसे वह पीठ पर बिठाकर किनारे लाया। ;; आदमी ने अपना वादा क्यों तोड़ा?|राजा ने इनाम में एक गाँव देने की घोषणा की थी — लालच में आकर। ;; राजा ने आख़िर में क्या आदेश दिया?|कि उस जंगल के जानवरों का कोई शिकार नहीं करेगा। ## धारा=पानी का तेज़ बहाव ;; घोषणा=सबके सामने कही गई बात ;; एहसान=किसी की की हुई भलाई ## जब कोई मुसीबत में हमारी मदद करे, तो उसे याद रखना और उसका भरोसा न तोड़ना ही असली शुक्रिया है। किसी दोस्त की छुपाने वाली बात को इनाम या तारीफ़ के लिए कभी न बताएँ।',
@@ -138,3 +139,6 @@ export function storyMore(slug, code, esc) {
 }
 Object.assign(S, S2);
 export const STORY_MORE_SLUGS = Object.keys(S);
+// 1 Jan 2027 batch: added after STORY_MORE_SLUGS so these pages keep their own date (not the 27 Nov extras date)
+Object.assign(S, S3);
+Object.assign(HL, HL3);
