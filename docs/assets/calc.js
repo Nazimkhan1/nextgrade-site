@@ -639,6 +639,25 @@
       html += row(S('dueSal', 'Return due: salary etc., no audit'), S('jul', '31 July') + ' ' + (s + 1)) + row(S('dueBiz', 'Return due: business, no audit'), (s >= 2025 ? S('aug', '31 August') : S('jul', '31 July')) + ' ' + (s + 1)) + row(S('dueAud', 'Return due: audit cases'), S('oct', '31 October') + ' ' + (s + 1));
       show(html + '<p class="calc-note">' + (s >= 2026 ? S('newAct', 'Income from 1 April 2026 falls under the Income-tax Act, 2025, which uses one “tax year” instead of PY and AY.') : S('oldAct', 'Income up to 31 March 2026 stays under the Income-tax Act, 1961 (PY and AY).')) + '</p>');
     },
+    protein: function () { // ICMR-NIN RDA 2020, Table 2a (g/kg/day; reference body weight and g/day)
+      var w = num('w'), g = val('g') || 'man', st = val('st') || 'none', q = val('q') || 'good';
+      var T = { man: [0.83, 65, 54.0], woman: [0.83, 55, 45.7], b16: [0.86, 64.4, 55.4], g16: [0.83, 55.7, 46.2], b13: [0.89, 50.5, 44.9], g13: [0.87, 49.6, 43.2], b10: [0.91, 34.9, 31.8], g10: [0.90, 36.4, 32.8], c7: [0.92, 25.3, 23.3], c4: [0.87, 18.3, 15.9], c1: [0.97, 12.9, 12.5] };
+      var ADD = { none: 0, p1: 0, p2: 9.5, p3: 22.0, l1: 16.9, l2: 13.2 };
+      if (isNaN(w) || w < 5 || w > 250) return err(S('w', 'Please enter your weight in kg (5–250).'));
+      if (!T[g]) g = 'man';
+      if (st !== 'none' && g !== 'woman') return err(S('stOnly', 'Pregnancy and breastfeeding apply only to the “adult woman” option.'));
+      var adult = g === 'man' || g === 'woman', perKg = (adult && q === 'cereal') ? 1.0 : T[g][0], base = perKg * w, add = ADD[st] || 0, total = base + add;
+      var html = row(S('total', 'Protein a day'), '<b>' + fmt(Math.round(total), 0) + ' g</b>', true) +
+        row(S('perKg', 'Per kg of body weight'), fmt(perKg, 2) + ' g × ' + fmt(w, 1) + ' kg = ' + fmt(base, 1) + ' g');
+      if (add) html += row(S('extra', 'Extra for pregnancy / breastfeeding'), '+ ' + fmt(add, 1) + ' g');
+      html += row(S('ref', 'ICMR-NIN figure for this group (reference weight)'), fmt(T[g][2], 1) + ' g (' + fmt(T[g][1], 1) + ' kg)');
+      html += row(S('meal', 'Spread over 3 meals, about'), fmt(Math.round(total / 3), 0) + ' g ' + S('each', 'each'));
+      if (st === 'p1') html += '<p class="calc-note">' + S('p1', 'ICMR-NIN adds extra protein from the second trimester; in the first three months the need is the same as before pregnancy.') + '</p>';
+      if (adult && w > T[g][1] * 1.3) html += '<p class="calc-note">' + S('heavy', 'ICMR-NIN figures are for a healthy body weight. If you are overweight, a dietitian may base your protein on a healthy weight instead.') + '</p>';
+      if (adult && q === 'cereal') html += '<p class="calc-note">' + S('cereal', 'Mostly cereal-based diet: ICMR-NIN uses 1 g per kg, because cereal protein is of lower quality.') + '</p>';
+      html += '<p class="calc-note">' + S('act', 'ICMR-NIN gives the same protein per kg for sedentary, moderate and heavy work — more activity raises the energy (calorie) need, not protein.') + '</p>';
+      show(html + '<p class="calc-note">' + S('note', 'For healthy people. With kidney disease or on a special diet, ask your doctor.') + '</p>');
+    },
     rd: function () {
       var m = num('m'), r = num('r'), months = num('n');
       if (isNaN(m) || isNaN(r) || isNaN(months) || m <= 0 || months <= 0) return err(S('fill', 'Please fill the monthly deposit, rate and months.'));
