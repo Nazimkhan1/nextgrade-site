@@ -1,0 +1,788 @@
+<!doctype html>
+<html data-prerendered="hi" lang="hi">
+<head>
+<!-- Google Analytics: counts visitors and tool downloads only --><script>(function(){if(!/(^|\.)nextgrade\.in$/.test(location.hostname))return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-NJ43J91EBJ';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-NJ43J91EBJ');var c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{if(this.download){var m=/\.([a-z0-9]{2,5})$/i.exec(this.download);gtag('event','tool_download',{tool_path:location.pathname,file_type:m?m[1].toLowerCase():''});}}catch(e){}return c.apply(this,arguments);};})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Certificate Maker — सर्टिफ़िकेट बनाएँ, नाम के साथ PDF | NextGrade</title>
+<meta name="description" content="Free certificate maker: भागीदारी, विजेता, प्रशंसा और ट्रेनिंग सर्टिफ़िकेट हिंदी, English या বাংলা में बनाएँ। PNG/PDF, एक साथ पूरी क्लास के नाम। कुछ अपलोड नहीं होता।">
+<meta name="theme-color" content="#c77700">
+<link rel="canonical" href="https://nextgrade.in/tools/certificate-maker/">
+<meta property="og:title" content="Certificate Maker — सर्टिफ़िकेट बनाएँ, नाम के साथ PDF | NextGrade">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/css/ef020bc1c48c.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Certificate Maker (Hindi, English, Bangla)","url":"https://nextgrade.in/tools/certificate-maker/","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script type="application/ld+json" id="faqLd"></script>
+<style>
+:root { --bg: #fff8e6; --card: #fff; --ink: #2d2006; --muted: #6b5a2e; --brand: #c77700; --brand2: #f59f00; --line: #f1dfb0; --soft: #fffcf2; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px 24px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input, textarea { font: inherit; }
+.langsel, .sel { padding: 8px 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); max-width: 100%; }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin: 14px 0; box-shadow: 0 6px 20px rgba(199, 119, 0, .08); }
+.preview { position: sticky; top: 0; z-index: 2; }
+#cv { width: 100%; height: auto; display: block; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, .12); background: var(--card); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lbl { font-weight: 700; font-size: 14px; margin: 10px 0 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 12px; cursor: pointer; color: var(--ink); }
+.chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.tpls { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.tpl { border: 2px solid var(--line); border-radius: 10px; padding: 4px; background: var(--card); cursor: pointer; text-align: center; font-size: 12px; color: var(--muted); }
+.tpl canvas { width: 100%; height: auto; display: block; border-radius: 4px; }
+.tpl.on { border-color: var(--brand); color: var(--ink); font-weight: 700; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid label, .full { font-size: 14px; font-weight: 600; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.full { grid-column: 1 / -1; }
+.grid input[type=text], .grid input[type=date], .grid select, textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font-size: 16px; font-weight: 400; }
+textarea { resize: vertical; }
+.mini { font-size: 13px; color: var(--brand); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; align-self: flex-start; }
+.file { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-weight: 400; }
+.file input { font-size: 13px; max-width: 100%; }
+.big { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1 1 180px; padding: 14px; font-size: 18px; font-weight: 800; border: 0; border-radius: 14px; background: var(--brand); color: #fff; cursor: pointer; }
+.big.alt { background: var(--card); color: var(--brand); border: 2px solid var(--brand); }
+.big:disabled { opacity: .6; cursor: wait; }
+.note { border-radius: 12px; padding: 10px 12px; margin: 10px 0; font-size: 15px; }
+.note.err { background: #fff5f5; border: 1px solid #ffc9c9; color: #a61e1e; }
+.note.tip { background: var(--soft); border: 1px solid #ffe066; }
+.note.safe { background: #f1f3f5; border: 1px solid #dee2e6; color: #343a40; }
+.count { color: var(--muted); font-size: 14px; }
+.hidden { display: none !important; }
+.info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 8px 0 6px; }
+details.faq { border-top: 1px solid var(--line); padding: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin: 18px 0; }
+footer a { color: var(--muted); }
+#selftest { white-space: pre-wrap; background: #111; color: #9f9; padding: 10px; font-size: 12px; border-radius: 8px; }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .preview { position: static; } }
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script><style id="ngc-css">.ngc{font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.7;color:var(--text);-webkit-text-size-adjust:100%}.ngc *{box-sizing:border-box}.ngc a{color:var(--brand)}.ngc[hidden]{display:none!important}.ngc-top{position:sticky;top:0;z-index:1000}.ngc{width:100%;align-self:stretch;flex:0 0 auto;text-align:left}.ngc .site-head,.ngc .site-foot{display:block;margin:0;justify-content:initial;align-items:initial}.ngc .site-head{position:relative;background:var(--bg);padding:0}.ngc details{background:none;border:0;padding:0;margin:0;border-radius:0;box-shadow:none}.ngc summary{background:none;border:0;margin:0}.ngc ul,.ngc li{margin:0}.ngc h4{font-family:inherit;line-height:1.3}.ngc nav{background:none;border:0;padding:0}.ngc .site-foot{text-align:left}.ngc .theme-btn{display:none}
+.ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  --max: 1080px;
+}
+@media (prefers-color-scheme: dark){.ngc{
+    --bg: #17120e;
+    --surface: #211a14;
+    --text: #f4ebe1;
+    --muted: #b9a998;
+    --line: #3a2f25;
+    --brand: #ff8a4c;
+    --brand-ink: #1b120b;
+    --accent: #b197fc;
+    --soft: #2b2017;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }}
+:root[data-theme="light"] .ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  color-scheme: light;
+}
+:root[data-theme="dark"] .ngc{
+  --bg: #17120e;
+  --surface: #211a14;
+  --text: #f4ebe1;
+  --muted: #b9a998;
+  --line: #3a2f25;
+  --brand: #ff8a4c;
+  --brand-ink: #1b120b;
+  --accent: #b197fc;
+  --soft: #2b2017;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+.ngc .theme-btn{ display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+.ngc .theme-btn:hover{ border-color: var(--brand); }
+.ngc .theme-btn .t-sun{ display: none; }
+:root[data-theme="dark"] .ngc .theme-btn .t-sun{ display: inline; }
+:root[data-theme="dark"] .ngc .theme-btn .t-moon{ display: none; }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ngc .theme-btn .t-sun{ display: inline; }:root:not([data-theme="light"]) .ngc .theme-btn .t-moon{ display: none; }}
+.ngc .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+.ngc .site-head{ position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.ngc .site-head .wrap{ display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+.ngc .logo{ display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+.ngc .logo-mark{ width: 34px; height: 34px; display: block; filter: drop-shadow(0 3px 6px rgba(217, 72, 15, 0.3)); }
+.ngc .logo b{ color: #e8590c; font-weight: 800; }
+.ngc .nav{ display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
+.ngc .nav > a,.ngc .nav-group > summary{ color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.ngc .nav-group > summary{ list-style: none; display: flex; align-items: center; gap: 4px; user-select: none; }
+.ngc .nav-group > summary::-webkit-details-marker{ display: none; }
+.ngc .nav-group > summary::after{ content: '▾'; font-size: 11px; color: var(--muted); transition: transform .15s; }
+.ngc .nav-group[open] > summary::after{ transform: rotate(180deg); }
+.ngc .nav > a:hover,.ngc .nav > a[aria-current="page"],.ngc .nav-group > summary:hover,.ngc .nav-group > summary[aria-current="page"],.ngc .nav-group[open] > summary{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group{ position: relative; }
+.ngc .nav-group ul{ position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; list-style: none; margin: 0; padding: 6px; min-width: 210px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);; max-height: calc(100vh - 90px); overflow-y: auto; overscroll-behavior: contain; }
+.ngc .nav-group li a{ display: block; padding: 9px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.ngc .nav-group li a:hover,.ngc .nav-group li a:focus-visible{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group li a[aria-current="page"]{ color: var(--brand); }
+.ngc .nav-group li:first-child a{ border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; margin-bottom: 4px; }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: column; align-items: flex-start; padding-top: 8px; padding-bottom: 8px; gap: 4px; }.ngc .nav{ margin-left: -10px; }.ngc .nav > a,.ngc .nav-group > summary{ font-size: 14px; padding: 5px 8px; }.ngc .nav-group{ position: static; }.ngc .nav-group ul{ left: 16px; right: 16px; top: 100%; min-width: 0; }.ngc .nav-group li a{ white-space: normal; }}
+.ngc .site-foot{ border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0; font-size: 15px; color: var(--muted); }
+.ngc .site-foot .wrap{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.ngc .site-foot nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+.ngc .site-foot a{ color: var(--muted); }
+.ngc .head-right{ display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.ngc .lang-menu{ position: relative; }
+.ngc .lang-menu summary{ list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); white-space: nowrap; }
+.ngc .lang-menu summary::-webkit-details-marker{ display: none; }
+.ngc .lang-menu summary::after{ content: '▾'; font-size: 12px; color: var(--muted); }
+.ngc .lang-menu[open] summary{ border-color: var(--brand); }
+.ngc .lang-menu ul{ position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; list-style: none; margin: 0; padding: 6px; min-width: 160px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.ngc .lang-menu li a{ display: block; padding: 8px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; }
+.ngc .lang-menu li a:hover{ background: var(--soft); }
+.ngc .lang-menu li a[aria-current="true"]{ color: var(--brand); }
+@media (max-width: 640px){.ngc .site-head .wrap{ position: relative; }.ngc .head-right{ width: 100%; }.ngc .lang-menu{ position: absolute; top: 8px; right: 16px; }}
+.ngc .menu-btn{ display: none; }
+.ngc .site-foot{ background: var(--surface); }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: row; align-items: center; flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; min-height: 56px; }.ngc .head-right{ width: auto; gap: 6px; }.ngc .lang-menu{ position: relative; top: auto; right: auto; }.ngc .menu-btn{ display: grid; place-items: center; width: 42px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 20px; cursor: pointer; }.ngc .nav{ display: none; }.ngc.menu-open .nav{ display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 10px 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(0, 0, 0, .12); max-height: calc(100vh - 56px); overflow-y: auto; }.ngc.menu-open .nav > a,.ngc.menu-open .nav-group > summary{ font-size: 16px; padding: 12px 12px; }.ngc.menu-open .nav-group ul{ position: static; box-shadow: none; border: 0; padding: 0 0 6px 12px; background: transparent;; max-height: none; overflow: visible; }.ngc.menu-open .nav-group li:first-child a{ border-bottom: 0; margin-bottom: 0; }}
+.ngc main > .wrap > section:not([class]){ padding: 10px 0; }
+.ngc main > .wrap > section > h2:first-child{ margin-top: 22px; }
+.ngc .site-foot{ padding: 36px 0 24px; }
+.ngc .site-foot .wrap{ display: block; }
+.ngc .foot-cols{ display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 24px; }
+.ngc .foot-cols h4{ margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--text); }
+.ngc .foot-cols nav{ display: flex; flex-direction: column; gap: 8px; }
+.ngc .foot-cols nav a{ text-decoration: none; }
+.ngc .foot-cols nav a:hover{ color: var(--brand); }
+.ngc .foot-brand .logo{ text-decoration: none; }
+.ngc .foot-brand p{ margin: 10px 0 0; font-size: 14px; line-height: 1.6; max-width: 280px; }
+.ngc .foot-bottom{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
+.ngc .foot-bottom nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 900px){.ngc .foot-cols{ grid-template-columns: 1fr 1fr; }.ngc .foot-brand{ grid-column: 1 / -1; }}
+.ngc .foot-bottom a{ text-decoration: none; }
+.ngc .foot-bottom a:hover{ color: var(--brand); }
+@media (max-width: 440px){.ngc .head-right{ gap: 5px; }.ngc .lang-menu summary{ padding: 6px 9px; gap: 4px; }.ngc .theme-btn,.ngc .menu-btn{ width: 36px; height: 36px; }.ngc .lang-menu summary::after{ display: none; }}
+@media (max-width: 400px){.ngc .logo{ font-size: 18px; gap: 6px; }.ngc .logo-mark{ width: 30px; height: 30px; }}</style><style id="ngc-tool">header:not(.site-head):has(> a.brand):has(> select.langsel){display:none!important}footer:not(.site-foot){display:none!important}header:not(.site-head)>a.brand,header:not(.site-head) select.langsel{display:none!important}:where(h1,h2,h3):not(.ngc *){font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif!important;letter-spacing:-.01em}:where(h1):not(.ngc *){font-weight:800}.ng-busy{width:22px;height:22px;border:3px solid #eadfce;border-top-color:#e8590c;border-radius:50%;animation:ngbusy .8s linear infinite;flex:none;align-self:center;margin-right:4px}.ng-busy[hidden]{display:none!important}@keyframes ngbusy{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.ng-busy{animation-duration:2.4s}}</style><script>(function(){var n=0,t=0;function show(o){document.querySelectorAll('.ng-busy').forEach(function(b){b.hidden=!o;});}
+window.ngBusy=function(p){if(!p||typeof p.then!=='function')return p;n++;if(!t)t=setTimeout(function(){t=0;if(n)show(true);},150);var done=function(){n--;if(!n){if(t){clearTimeout(t);t=0;}show(false);}};p.then(done,done);return p;};})();</script><style id="ngc-colors">@media (prefers-color-scheme: light){:root:root:not([data-theme=dark]){--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#fffaf3!important}}@media (prefers-color-scheme: dark){:root:root:not([data-theme=light]){--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html:not([data-theme=light]),html:not([data-theme=light]) body{background:#17120e!important}}:root:root[data-theme=light]{--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html[data-theme=light],html[data-theme=light] body{background:#fffaf3!important}:root:root[data-theme=dark]{--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html[data-theme=dark],html[data-theme=dark] body{background:#17120e!important}:where(button,select,input,textarea):where(:not(.ngc *)){color:var(--ink,inherit)}</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c79c0e96af3466f826210eb91f124a0"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<div class="ngc ngc-top" data-ngc="hi"><header class="site-head"><div class="wrap">
+<a class="logo" href="/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="काम चल रहा है…" title="काम चल रहा है…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/">होम</a><details class="nav-group"><summary>कहानियाँ</summary><ul><li><a href="/kahani/">सभी कहानियाँ</a></li><li><a href="/kahani/panchatantra/">पंचतंत्र</a></li><li><a href="/kahani/akbar-birbal/">अकबर-बीरबल</a></li><li><a href="/kahani/tenali-raman/">तेनाली राम</a></li><li><a href="/kahani/jataka/">जातक कथाएँ</a></li><li><a href="/kahani/aesop/">ईसप की कहानियाँ</a></li><li><a href="/kahani/lok-katha/">लोक कथाएँ</a></li></ul></details><details class="nav-group"><summary>पढ़ाई</summary><ul><li><a href="/nibandh/">निबंध</a></li><li><a href="/speech/">भाषण</a></li><li><a href="/paheliyan/">पहेलियाँ</a></li><li><a href="/full-form/">फुल फॉर्म</a></li><li><a href="/naam/">बच्चों के नाम</a></li><li><a href="/vilom-shabd/">विलोम शब्द</a></li><li><a href="/paryayvachi-shabd/">पर्यायवाची शब्द</a></li><li><a href="/muhavare/">मुहावरे</a></li><li><a href="/application/">एप्लीकेशन फ़ॉर्मेट</a></li></ul></details><details class="nav-group"><summary>त्योहार</summary><ul><li><a href="/festivals/">सभी त्योहार</a></li><li><a href="/festivals/2027/">त्योहार 2027 कब है</a></li><li><a href="/kitne-din-baaki/">कितने दिन बाक़ी</a></li><li><a href="/calendar/2027/">कैलेंडर 2027</a></li><li><a href="/holidays/2027/">छुट्टियाँ 2027</a></li><li><a href="/bangla-tarikh/">आज की बांग्ला तारीख़</a></li><li><a href="/wishes/">शुभकामनाएँ</a></li><li><a href="/wish-card/">बधाई कार्ड</a></li><li><a href="/shaadi-card/">शादी कार्ड</a></li><li><a href="/naam-wali-image/">नाम वाली इमेज</a></li><li><a href="/islamic-calendar/">इस्लामी कैलेंडर</a></li></ul></details><details class="nav-group"><summary>गेम्स</summary><ul><li><a href="/games/">सभी गेम्स</a></li><li><a href="/khel/">देसी खेलों के नियम</a></li></ul></details><details class="nav-group"><summary>सीखो-खेलो</summary><ul><li><a href="/kids/">सभी विषय</a></li><li><a href="/kids/ginti/">गिनती 1 से 100</a></li><li><a href="/kids/pahade/">पहाड़े 2 से 20</a></li><li><a href="/kids/abc/">ABC — अंग्रेज़ी अक्षर</a></li><li><a href="/kids/hindi-varnamala/">क-ख-ग — हिंदी वर्णमाला</a></li><li><a href="/kids/barakhadi/">बारहखड़ी (क का कि की)</a></li><li><a href="/kids/matra/">मात्रा वाले शब्द</a></li><li><a href="/kids/bangla-bornomala/">बांग्ला वर्णमाला (অ-আ-ক-খ)</a></li><li><a href="/kids/urdu-haroof/">उर्दू हुरूफ़ (अलिफ़ बे पे)</a></li><li><a href="/tools/jaadui-slate/?lang=hi">जादुई स्लेट</a></li></ul></details><details class="nav-group"><summary>टूल्स</summary><ul><li><a href="/tools/">सभी टूल्स</a></li><li><a href="/tools/card-print/?lang=hi">कार्ड प्रिंट (आधार, PAN)</a></li><li><a href="/calculator/">कैलकुलेटर</a></li><li><a href="/mausam/">मौसम</a></li><li><a href="/sarkari-guide/">सरकारी गाइड</a></li><li><a href="/kaise-karein/">कैसे करें</a></li><li><a href="/number-in-words/">नंबर शब्दों में</a></li><li><a href="/desi-naap/">देसी नाप-तोल</a></li><li><a href="/ghar-banane-ka-kharcha/">घर बनाने का ख़र्च</a></li><li><a href="/solar-calculator/">सोलर कैलकुलेटर</a></li><li><a href="/inverter-calculator/">इन्वर्टर कैलकुलेटर</a></li><li><a href="/rto/">RTO कोड</a></li><li><a href="/time/">दुनिया का समय</a></li><li><a href="/sunrise-sunset/">सूर्योदय-सूर्यास्त तुलना</a></li><li><a href="/currency/">विदेशी मुद्रा → रुपया</a></li><li><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a></li><li><a href="/nuskhe/">घरेलू नुस्खे</a></li><li><a href="/surya-namaskar/">सूर्य नमस्कार</a></li><li><a href="/pranayam/">प्राणायाम</a></li><li><a href="/apps/">ऐप्स</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="भाषा">🌐 <span>हिंदी</span></summary><ul><li><a href="/tools/certificate-maker/?lang=hi" hreflang="hi" lang="hi" aria-current="true">हिंदी ✓</a></li><li><a href="/tools/certificate-maker/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/certificate-maker/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/certificate-maker/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="डार्क / लाइट मोड" title="डार्क / लाइट मोड"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="मेनू">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="en" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/en/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="Working…" title="Working…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/en/">Home</a><details class="nav-group"><summary>Stories</summary><ul><li><a href="/en/kahani/">All stories</a></li><li><a href="/en/kahani/panchatantra/">Panchatantra</a></li><li><a href="/en/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/en/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/en/kahani/jataka/">Jataka Tales</a></li><li><a href="/en/kahani/aesop/">Aesop's Fables</a></li><li><a href="/en/kahani/lok-katha/">Folk Tales</a></li></ul></details><details class="nav-group"><summary>Study</summary><ul><li><a href="/en/nibandh/">Essays</a></li><li><a href="/en/speech/">Speeches</a></li><li><a href="/en/paheliyan/">Riddles</a></li><li><a href="/en/full-form/">Full Forms</a></li><li><a href="/en/naam/">Baby Names</a></li><li><a href="/en/vilom-shabd/">Vilom Shabd</a></li><li><a href="/en/paryayvachi-shabd/">Paryayvachi Shabd</a></li><li><a href="/en/muhavare/">Muhavare</a></li><li><a href="/en/application/">Application formats</a></li></ul></details><details class="nav-group"><summary>Festivals</summary><ul><li><a href="/en/festivals/">All festivals</a></li><li><a href="/en/festivals/2027/">Festival dates 2027</a></li><li><a href="/en/kitne-din-baaki/">Days left</a></li><li><a href="/en/calendar/2027/">Calendar 2027</a></li><li><a href="/en/holidays/2027/">Holidays 2027</a></li><li><a href="/en/bangla-tarikh/">Bangla date today</a></li><li><a href="/en/wishes/">Wishes</a></li><li><a href="/en/wish-card/">Wish Card</a></li><li><a href="/en/shaadi-card/">Shaadi Card</a></li><li><a href="/en/naam-wali-image/">Name on image</a></li><li><a href="/en/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/en/games/">All games</a></li><li><a href="/en/khel/">Rules of desi games</a></li></ul></details><details class="nav-group"><summary>Learn &amp; Play</summary><ul><li><a href="/en/kids/">All topics</a></li><li><a href="/en/kids/ginti/">Numbers 1 to 100</a></li><li><a href="/en/kids/pahade/">Tables 2 to 20</a></li><li><a href="/en/kids/abc/">ABC — Alphabet</a></li><li><a href="/en/kids/hindi-varnamala/">Hindi Alphabet (Varnamala)</a></li><li><a href="/en/kids/barakhadi/">Hindi Barakhadi (Ka Kaa Ki Kee)</a></li><li><a href="/en/kids/matra/">Hindi Matra Words</a></li><li><a href="/en/kids/bangla-bornomala/">Bengali Alphabet (Bornomala)</a></li><li><a href="/en/kids/urdu-haroof/">Urdu Alphabet (Alif Be Pe)</a></li><li><a href="/tools/jaadui-slate/?lang=en">Magic Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/en/tools/">All tools</a></li><li><a href="/tools/card-print/?lang=en">Card print (Aadhaar, PAN)</a></li><li><a href="/en/calculator/">Calculators</a></li><li><a href="/en/mausam/">Weather</a></li><li><a href="/en/sarkari-guide/">Government guides</a></li><li><a href="/en/kaise-karein/">How-to guides</a></li><li><a href="/en/number-in-words/">Number in words</a></li><li><a href="/en/desi-naap/">Desi units</a></li><li><a href="/en/ghar-banane-ka-kharcha/">House construction cost</a></li><li><a href="/en/solar-calculator/">Solar calculator</a></li><li><a href="/en/inverter-calculator/">Inverter calculator</a></li><li><a href="/en/rto/">RTO codes</a></li><li><a href="/en/time/">World time</a></li><li><a href="/en/sunrise-sunset/">Sunrise-sunset compare</a></li><li><a href="/en/currency/">Currency to rupee</a></li><li><a href="/en/ghoomne-ki-jagah/">Places to visit</a></li><li><a href="/en/nuskhe/">Home remedies</a></li><li><a href="/en/surya-namaskar/">Surya Namaskar</a></li><li><a href="/en/pranayam/">Pranayam</a></li><li><a href="/en/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Language">🌐 <span>English</span></summary><ul><li><a href="/tools/certificate-maker/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/certificate-maker/?lang=en" hreflang="en" lang="en" aria-current="true">English ✓</a></li><li><a href="/tools/certificate-maker/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/certificate-maker/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="hinglish" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/hinglish/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="Kaam chal raha hai…" title="Kaam chal raha hai…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/hinglish/">Home</a><details class="nav-group"><summary>Kahaniyan</summary><ul><li><a href="/hinglish/kahani/">Sabhi kahaniyan</a></li><li><a href="/hinglish/kahani/panchatantra/">Panchatantra</a></li><li><a href="/hinglish/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/hinglish/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/hinglish/kahani/jataka/">Jataka Kathayein</a></li><li><a href="/hinglish/kahani/aesop/">Aesop ki Kahaniyan</a></li><li><a href="/hinglish/kahani/lok-katha/">Lok Kathayein</a></li></ul></details><details class="nav-group"><summary>Padhai</summary><ul><li><a href="/hinglish/nibandh/">Nibandh</a></li><li><a href="/hinglish/speech/">Bhashan</a></li><li><a href="/hinglish/paheliyan/">Paheliyan</a></li><li><a href="/hinglish/full-form/">Full Forms</a></li><li><a href="/hinglish/naam/">Baby Names</a></li></ul></details><details class="nav-group"><summary>Tyohaar</summary><ul><li><a href="/hinglish/festivals/">Sabhi tyohaar</a></li><li><a href="/hinglish/festivals/2027/">Tyohaar 2027 kab hai</a></li><li><a href="/hinglish/kitne-din-baaki/">Kitne din baaki</a></li><li><a href="/hinglish/calendar/2027/">Calendar 2027</a></li><li><a href="/hinglish/holidays/2027/">Chhuttiyan 2027</a></li><li><a href="/hinglish/bangla-tarikh/">Aaj ki Bangla tarikh</a></li><li><a href="/hinglish/wishes/">Wishes</a></li><li><a href="/hinglish/wish-card/">Wish Card</a></li><li><a href="/hinglish/shaadi-card/">Shaadi Card</a></li><li><a href="/hinglish/naam-wali-image/">Naam wali image</a></li><li><a href="/hinglish/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/hinglish/games/">Sabhi games</a></li><li><a href="/hinglish/khel/">Desi khelon ke niyam</a></li></ul></details><details class="nav-group"><summary>Seekho-Khelo</summary><ul><li><a href="/hinglish/kids/">Sabhi topics</a></li><li><a href="/hinglish/kids/ginti/">Ginti 1 se 100</a></li><li><a href="/hinglish/kids/pahade/">Pahade 2 se 20</a></li><li><a href="/hinglish/kids/abc/">ABC Alphabet</a></li><li><a href="/hinglish/kids/hindi-varnamala/">Ka Kha Ga — Hindi Varnamala</a></li><li><a href="/hinglish/kids/barakhadi/">Barakhadi — Ka Kaa Ki Kee</a></li><li><a href="/hinglish/kids/matra/">Matra wale Shabd</a></li><li><a href="/hinglish/kids/bangla-bornomala/">Bangla Bornomala</a></li><li><a href="/hinglish/kids/urdu-haroof/">Urdu Haroof — Alif Be Pe</a></li><li><a href="/tools/jaadui-slate/?lang=hinglish">Jaadui Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/hinglish/tools/">Sabhi tools</a></li><li><a href="/tools/card-print/?lang=hinglish">Card print (Aadhaar, PAN)</a></li><li><a href="/hinglish/calculator/">Calculators</a></li><li><a href="/hinglish/mausam/">Mausam</a></li><li><a href="/hinglish/sarkari-guide/">Sarkari guide</a></li><li><a href="/hinglish/kaise-karein/">Kaise karein</a></li><li><a href="/hinglish/number-in-words/">Number in words</a></li><li><a href="/hinglish/desi-naap/">Desi naap-tol</a></li><li><a href="/hinglish/ghar-banane-ka-kharcha/">Ghar banane ka kharcha</a></li><li><a href="/hinglish/solar-calculator/">Solar calculator</a></li><li><a href="/hinglish/inverter-calculator/">Inverter calculator</a></li><li><a href="/hinglish/rto/">RTO code</a></li><li><a href="/hinglish/time/">Duniya ka time</a></li><li><a href="/hinglish/sunrise-sunset/">Sunrise-sunset tulna</a></li><li><a href="/hinglish/currency/">Videshi currency → Rupaya</a></li><li><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a></li><li><a href="/hinglish/nuskhe/">Gharelu nuskhe</a></li><li><a href="/hinglish/surya-namaskar/">Surya Namaskar</a></li><li><a href="/hinglish/pranayam/">Pranayam</a></li><li><a href="/hinglish/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Bhasha">🌐 <span>Hinglish</span></summary><ul><li><a href="/tools/certificate-maker/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/certificate-maker/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/certificate-maker/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn" aria-current="true">Hinglish ✓</a></li><li><a href="/tools/certificate-maker/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="bn" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/bn/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="কাজ চলছে…" title="কাজ চলছে…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/bn/">হোম</a><details class="nav-group"><summary>গল্প</summary><ul><li><a href="/bn/kahani/">সব গল্প</a></li><li><a href="/bn/kahani/panchatantra/">পঞ্চতন্ত্র</a></li><li><a href="/bn/kahani/akbar-birbal/">আকবর-বীরবল</a></li><li><a href="/bn/kahani/tenali-raman/">তেনালি রামন</a></li><li><a href="/bn/kahani/jataka/">জাতকের গল্প</a></li><li><a href="/bn/kahani/aesop/">ঈশপের গল্প</a></li><li><a href="/bn/kahani/lok-katha/">লোককথা</a></li></ul></details><details class="nav-group"><summary>পড়াশোনা</summary><ul><li><a href="/bn/nibandh/">রচনা</a></li><li><a href="/bn/speech/">বক্তৃতা</a></li><li><a href="/bn/paheliyan/">ধাঁধা</a></li><li><a href="/bn/full-form/">ফুল ফর্ম</a></li><li><a href="/bn/naam/">শিশুর নাম</a></li></ul></details><details class="nav-group"><summary>উৎসব</summary><ul><li><a href="/bn/festivals/">সব উৎসব</a></li><li><a href="/bn/festivals/2027/">উৎসবের তারিখ 2027</a></li><li><a href="/bn/kitne-din-baaki/">আর কত দিন</a></li><li><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a></li><li><a href="/bn/holidays/2027/">ছুটি 2027</a></li><li><a href="/bn/bangla-tarikh/">আজকের বাংলা তারিখ</a></li><li><a href="/bn/wishes/">শুভেচ্ছা</a></li><li><a href="/bn/wish-card/">উইশ কার্ড</a></li><li><a href="/bn/shaadi-card/">বিয়ের কার্ড</a></li><li><a href="/bn/naam-wali-image/">নামের ছবি</a></li><li><a href="/bn/islamic-calendar/">ইসলামি ক্যালেন্ডার</a></li></ul></details><details class="nav-group"><summary>গেম</summary><ul><li><a href="/bn/games/">সব গেম</a></li><li><a href="/bn/khel/">দেশি খেলার নিয়ম</a></li></ul></details><details class="nav-group"><summary>শেখো-খেলো</summary><ul><li><a href="/bn/kids/">সব বিষয়</a></li><li><a href="/bn/kids/ginti/">সংখ্যা ১ থেকে ১০০ (গণনা)</a></li><li><a href="/bn/kids/pahade/">নামতা ২ থেকে ২০</a></li><li><a href="/bn/kids/abc/">ABC — ইংরেজি বর্ণ</a></li><li><a href="/bn/kids/hindi-varnamala/">হিন্দি বর্ণমালা (ক-খ-গ)</a></li><li><a href="/bn/kids/barakhadi/">হিন্দি বারাখড়ি (ক কা কি কী)</a></li><li><a href="/bn/kids/matra/">হিন্দি মাত্রার শব্দ</a></li><li><a href="/bn/kids/bangla-bornomala/">বাংলা বর্ণমালা — অ আ ক খ</a></li><li><a href="/bn/kids/urdu-haroof/">উর্দু বর্ণমালা (আলিফ বে পে)</a></li><li><a href="/tools/jaadui-slate/?lang=bn">জাদু স্লেট</a></li></ul></details><details class="nav-group"><summary>টুলস</summary><ul><li><a href="/bn/tools/">সব টুলস</a></li><li><a href="/tools/card-print/?lang=bn">কার্ড প্রিন্ট (আধার, PAN)</a></li><li><a href="/bn/calculator/">ক্যালকুলেটর</a></li><li><a href="/bn/mausam/">আবহাওয়া</a></li><li><a href="/bn/sarkari-guide/">সরকারি গাইড</a></li><li><a href="/bn/kaise-karein/">কীভাবে করবেন</a></li><li><a href="/bn/number-in-words/">সংখ্যা কথায়</a></li><li><a href="/bn/desi-naap/">দেশি মাপ-ওজন</a></li><li><a href="/bn/ghar-banane-ka-kharcha/">বাড়ি তৈরির খরচ</a></li><li><a href="/bn/solar-calculator/">সোলার ক্যালকুলেটর</a></li><li><a href="/bn/inverter-calculator/">ইনভার্টার ক্যালকুলেটর</a></li><li><a href="/bn/rto/">RTO কোড</a></li><li><a href="/bn/time/">বিশ্বের সময়</a></li><li><a href="/bn/sunrise-sunset/">সূর্যোদয়-সূর্যাস্ত তুলনা</a></li><li><a href="/bn/currency/">বিদেশি মুদ্রা → টাকা</a></li><li><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a></li><li><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a></li><li><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a></li><li><a href="/bn/pranayam/">প্রাণায়াম</a></li><li><a href="/bn/apps/">অ্যাপ</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="ভাষা">🌐 <span>বাংলা</span></summary><ul><li><a href="/tools/certificate-maker/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/certificate-maker/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/certificate-maker/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/certificate-maker/?lang=bn" hreflang="bn" lang="bn" aria-current="true">বাংলা ✓</a></li></ul></details><button class="theme-btn" type="button" aria-label="ডার্ক / লাইট মোড" title="ডার্ক / লাইট মোড"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="মেনু">☰</button></div>
+</div></header></div>
+<div class="wrap">
+  <header>
+    <a class="brand" id="home" href="https://nextgrade.in/tools/">🏅 NextGrade Tools<small data-t="brandSub">सर्टिफ़िकेट मेकर</small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title">Certificate Maker — नाम के साथ सर्टिफ़िकेट बनाएँ</h1>
+  <p class="sub" data-t="sub">भागीदारी, विजेता, प्रशंसा या ट्रेनिंग सर्टिफ़िकेट — हिंदी, English या বাংলা में। डिज़ाइन चुनें, नाम लिखें, PNG या PDF डाउनलोड करें। पूरी क्लास के नाम एक साथ भी।</p>
+  <div class="privacy">🔒 <span data-t="privacy">सब कुछ आपके फ़ोन में बनता है। नाम, लोगो या हस्ताक्षर कहीं अपलोड नहीं होते।</span></div>
+
+  <div class="card preview">
+    <canvas id="cv" width="1754" height="1240" aria-label="Certificate preview"></canvas>
+    <div class="row" style="margin-top:10px">
+      <button class="big" id="pngBtn" type="button" data-t="dlPng"></button>
+      <button class="big alt" id="pdfBtn" type="button" data-t="dlPdf"></button>
+    </div>
+    <div class="note err hidden" id="err"></div>
+  </div>
+
+  <div class="card">
+    <p class="lbl" data-t="langL">सर्टिफ़िकेट किस भाषा में</p>
+    <div class="chips" id="clChips"><button type="button" class="chip" data-cl="en">English</button><button type="button" class="chip on" data-cl="hi">हिंदी</button><button type="button" class="chip" data-cl="bn">বাংলা</button></div>
+    <p class="lbl" data-t="tplL">डिज़ाइन चुनें</p>
+    <div class="tpls" id="tpls"><button type="button" class="tpl on" data-id="classic"><canvas width="240" height="170" data-id="classic"></canvas>क्लासिक सुनहरा</button><button type="button" class="tpl" data-id="royal"><canvas width="240" height="170" data-id="royal"></canvas>रॉयल नीला</button><button type="button" class="tpl" data-id="wave"><canvas width="240" height="170" data-id="wave"></canvas>मॉडर्न</button><button type="button" class="tpl" data-id="kids"><canvas width="240" height="170" data-id="kids"></canvas>बच्चों वाला</button><button type="button" class="tpl" data-id="leaf"><canvas width="240" height="170" data-id="leaf"></canvas>हरा पत्ता</button><button type="button" class="tpl" data-id="minimal"><canvas width="240" height="170" data-id="minimal"></canvas>सादा</button><button type="button" class="tpl" data-id="mandala"><canvas width="240" height="170" data-id="mandala"></canvas>मंडला</button></div>
+    <div class="grid" style="margin-top:12px">
+      <label><span data-t="typeL">सर्टिफ़िकेट का प्रकार</span><select id="type"></select></label>
+      <label id="posWrap"><span data-t="posL"></span><select id="pos"></select></label>
+      <label class="full"><span data-t="nameL">पाने वाले का नाम</span><input type="text" id="name" maxlength="80" autocomplete="off"></label>
+      <label class="full"><span data-t="eventL">कार्यक्रम / प्रतियोगिता / कोर्स का नाम</span><input type="text" id="event" maxlength="120"></label>
+      <label class="full"><span data-t="lineL">सर्टिफ़िकेट की पंक्ति (बदल सकते हैं)</span><textarea id="line" rows="2" maxlength="300"></textarea><button type="button" class="mini" id="resetLine" data-t="resetLine"></button></label>
+      <label><span data-t="dateL">तारीख़</span><input type="date" id="date"></label>
+      <label><span data-t="placeL">स्थान (शहर)</span><input type="text" id="place" maxlength="60"></label>
+      <label class="full"><span data-t="orgL">स्कूल / संस्था / कंपनी का नाम</span><input type="text" id="org" maxlength="90"></label>
+      <div class="full"><span data-t="logoL">लोगो (ज़रूरी नहीं)</span><span class="file"><input type="file" id="logoF" accept="image/*"><button type="button" class="mini hidden" id="logoX" data-t="removeImg"></button></span></div>
+      <label><span data-t="sig1L">हस्ताक्षर 1 — नाम</span><input type="text" id="sig1" maxlength="50"></label>
+      <label><span data-t="sig1tL">हस्ताक्षर 1 — पद</span><input type="text" id="sig1t" maxlength="50"></label>
+      <div class="full"><span data-t="sigImg1L">हस्ताक्षर 1 की फ़ोटो (ज़रूरी नहीं)</span><span class="file"><input type="file" id="sig1F" accept="image/*"><button type="button" class="mini hidden" id="sig1X" data-t="removeImg"></button></span></div>
+      <label><span data-t="sig2L">हस्ताक्षर 2 — नाम</span><input type="text" id="sig2" maxlength="50"></label>
+      <label><span data-t="sig2tL">हस्ताक्षर 2 — पद</span><input type="text" id="sig2t" maxlength="50"></label>
+      <div class="full"><span data-t="sigImg2L">हस्ताक्षर 2 की फ़ोटो (ज़रूरी नहीं)</span><span class="file"><input type="file" id="sig2F" accept="image/*"><button type="button" class="mini hidden" id="sig2X" data-t="removeImg"></button></span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="lbl" data-t="bulkH">👥 एक साथ कई नाम (पूरी क्लास)</p>
+    <p class="count" data-t="bulkL">हर लाइन में एक नाम लिखिए या Excel से कॉलम कॉपी करके पेस्ट कीजिए। हर नाम का अलग पेज बनेगा, सब एक PDF में (ज़्यादा से ज़्यादा 200)।</p>
+    <textarea id="names" rows="6" aria-label="Names"></textarea>
+    <div class="row" style="margin-top:8px"><span class="count" id="nameCount">0 नाम</span></div>
+    <div class="row" style="margin-top:8px"><button class="big" id="bulkBtn" type="button" data-t="bulkBtn"></button></div>
+    <div class="note tip hidden" id="bulkMsg"></div>
+  </div>
+
+  <div class="note safe" id="safety">⚠️ यह टूल स्कूल, कोचिंग, क्लब, कार्यक्रम और ऑफ़िस के सर्टिफ़िकेट के लिए है। इसमें सरकारी चिह्न, यूनिवर्सिटी की मुहर या डिग्री जैसा डिज़ाइन नहीं है। नकली डिग्री, मार्कशीट, अनुभव पत्र या कोई सरकारी काग़ज़ बनाना क़ानून के ख़िलाफ़ है — ऐसा न करें।</div>
+
+  <section class="info" id="article"><h2>सर्टिफ़िकेट मेकर कैसे इस्तेमाल करें</h2><ol><li>सबसे पहले चुनिए कि सर्टिफ़िकेट किस भाषा में चाहिए — English, हिंदी या বাংলা।</li><li>नीचे दिए 7 डिज़ाइन में से एक पर टैप कीजिए। ऊपर का प्रीव्यू तुरंत बदल जाता है।</li><li>प्रकार चुनिए: भागीदारी, विजेता, प्रशंसा, खेल दिवस, महीने का सर्वश्रेष्ठ कर्मचारी, ट्रेनिंग या धन्यवाद। विजेता चुनने पर प्रथम, द्वितीय या तृतीय का मेडल भी लग जाता है।</li><li>नाम, कार्यक्रम का नाम, तारीख़ और स्थान लिखिए। सर्टिफ़िकेट की पंक्ति अपने-आप बन जाती है; चाहें तो उसे बदल दीजिए।</li><li>स्कूल या कंपनी का नाम, लोगो और एक या दो हस्ताक्षर जोड़िए — हस्ताक्षर की फ़ोटो भी लगा सकते हैं।</li><li>“PNG डाउनलोड” या “PDF डाउनलोड” दबाइए। PDF सीधे A4 काग़ज़ पर प्रिंट हो जाती है।</li></ol>
+<h2>पूरी क्लास के सर्टिफ़िकेट एक साथ</h2><p>वार्षिक उत्सव, खेल दिवस या विज्ञान प्रदर्शनी में अक्सर 30–40 बच्चों के सर्टिफ़िकेट चाहिए होते हैं। एक-एक करके बनाना थकाने वाला काम है। नीचे “एक साथ कई नाम” वाले बॉक्स में हर लाइन में एक नाम लिखिए, या Excel / Google Sheet से नाम वाला कॉलम कॉपी करके पेस्ट कर दीजिए। बटन दबाते ही हर नाम का अलग पेज बन जाता है और सब एक ही PDF में डाउनलोड होते हैं — बाक़ी सब (डिज़ाइन, कार्यक्रम, तारीख़, हस्ताक्षर) वही रहता है जो ऊपर भरा है। एक बार में 200 नाम तक बन सकते हैं।</p>
+<h2>कहाँ काम आता है</h2><p><b>स्कूल और कोचिंग:</b> क्विज़, ड्रॉइंग, निबंध, रंगोली, साइंस मॉडल, 15 अगस्त और 26 जनवरी के कार्यक्रम, खेल दिवस और वार्षिक उत्सव। <b>ऑफ़िस:</b> महीने का सर्वश्रेष्ठ कर्मचारी, बेस्ट परफ़ॉर्मर, ट्रेनिंग या वर्कशॉप पूरी करने पर। <b>क्लब और समाज:</b> रक्तदान शिविर, सफ़ाई अभियान, क्रिकेट टूर्नामेंट, स्वयंसेवकों को धन्यवाद। <b>ऑनलाइन कोर्स और ट्यूशन:</b> कोर्स पूरा होने पर “समापन प्रमाण पत्र”। सर्टिफ़िकेट छोटा-सा काग़ज़ है, पर बच्चों और कर्मचारियों के लिए बहुत बड़ा हौसला होता है।</p>
+<h2>अच्छा सर्टिफ़िकेट बनाने के टिप्स</h2><ul><li>नाम की स्पेलिंग दो बार जाँचिए — सर्टिफ़िकेट पर ग़लत नाम सबसे ज़्यादा बुरा लगता है।</li><li>कार्यक्रम का पूरा नाम लिखिए, जैसे “वार्षिक विज्ञान प्रदर्शनी 2027”, सिर्फ़ “प्रदर्शनी” नहीं।</li><li>लोगो का PNG बिना बैकग्राउंड वाला हो तो सबसे साफ़ दिखता है।</li><li>हस्ताक्षर की फ़ोटो सफ़ेद काग़ज़ पर काले पेन से लीजिए; हमारा <a href="/tools/signature-maker/">सिग्नेचर मेकर</a> बैकग्राउंड हटा देता है।</li><li>प्रिंट के लिए PDF चुनिए और प्रिंटर में “Landscape” और “Fit to page” रखिए। मोटे (200–300 GSM) काग़ज़ पर प्रिंट सबसे अच्छा लगता है।</li><li>WhatsApp पर भेजना हो तो PNG भेजिए।</li></ul>
+<h2>क्या नहीं करना चाहिए</h2><p>यह टूल ख़ुशी और हौसला बढ़ाने वाले सर्टिफ़िकेट के लिए है। इसमें कोई सरकारी चिह्न, यूनिवर्सिटी की मुहर या बोर्ड की मार्कशीट जैसा डिज़ाइन नहीं दिया गया है, और आगे भी नहीं दिया जाएगा। नकली डिग्री, मार्कशीट, अनुभव पत्र, जाति या आय प्रमाण पत्र जैसे काग़ज़ बनाना धोखा है और क़ानून में सज़ा हो सकती है। सरकारी प्रमाण पत्र हमेशा सही दफ़्तर या पोर्टल से ही लीजिए।</p>
+<p>यह टूल NextGrade team ने बनाया है। सब कुछ आपके ब्राउज़र में बनता है; नाम, लोगो और हस्ताक्षर हमारे पास नहीं आते।</p></section>
+  <section class="info"><h2 data-t="faqH">अक्सर पूछे जाने वाले सवाल</h2><div id="faqList"><details class="faq"><summary>क्या यह सर्टिफ़िकेट मेकर मुफ़्त है?</summary><p>हाँ, पूरी तरह मुफ़्त। कोई साइन-अप, वॉटरमार्क या सीमा नहीं। PNG और PDF दोनों मुफ़्त हैं, और एक बार में 200 नामों के सर्टिफ़िकेट बना सकते हैं।</p></details><details class="faq"><summary>क्या हिंदी में सर्टिफ़िकेट बन सकता है?</summary><p>हाँ। ऊपर “सर्टिफ़िकेट किस भाषा में” से हिंदी चुनिए — सारी पंक्तियाँ हिंदी में आ जाती हैं। नाम और बाक़ी ख़ाने भी हिंदी में लिख सकते हैं। বাংলা और English भी है।</p></details><details class="faq"><summary>पूरी क्लास के सर्टिफ़िकेट एक साथ कैसे बनाएँ?</summary><p>“एक साथ कई नाम” बॉक्स में हर लाइन में एक नाम लिखिए या Excel से कॉलम पेस्ट कीजिए, फिर “सबके सर्टिफ़िकेट — एक PDF” दबाइए। हर नाम का अलग पेज बनेगा।</p></details><details class="faq"><summary>क्या मेरा लोगो और हस्ताक्षर कहीं अपलोड होता है?</summary><p>नहीं। फ़ोटो आपके फ़ोन में ही सर्टिफ़िकेट पर लगती है। कुछ भी हमारे सर्वर पर नहीं जाता।</p></details><details class="faq"><summary>प्रिंट कैसे करें?</summary><p>PDF डाउनलोड करके प्रिंट कीजिए। प्रिंटर सेटिंग में A4, Landscape और “Fit to page” चुनिए। अच्छे लुक के लिए मोटी कार्ड शीट लीजिए।</p></details><details class="faq"><summary>क्या इससे सरकारी या यूनिवर्सिटी सर्टिफ़िकेट बना सकते हैं?</summary><p>नहीं। यह सिर्फ़ स्कूल, क्लब, कार्यक्रम और ऑफ़िस के सर्टिफ़िकेट के लिए है। नकली डिग्री, मार्कशीट या अनुभव पत्र बनाना क़ानून के ख़िलाफ़ है।</p></details></div></section>
+  <footer>© <span id="year">2027</span> NextGrade Tools · <span data-t="footer">फ़्री सर्टिफ़िकेट मेकर</span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/tools/resume-maker/">Resume maker</a> · <a href="https://nextgrade.in/tools/signature-maker/">Signature maker</a> · <a href="https://nextgrade.in/tools/jpg-to-pdf/">JPG to PDF</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a></footer>
+</div>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const W = 1754, H = 1240; // A4 landscape at 150 dpi
+const HEAD = '"Baloo 2", "Baloo Da 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif';
+const BODY = '"Inter", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif';
+const TYPES = ['participation', 'appreciation', 'winner', 'competition', 'sports', 'employee', 'training', 'thanks'];
+const CL = [['en', 'English'], ['hi', 'हिंदी'], ['bn', 'বাংলা']]; // certificate text languages
+
+// Certificate wording per certificate language. {event} and {pos} are filled in.
+const CT = {
+  en: {
+    pre: 'This certificate is proudly presented to', date: 'Date', place: 'Place', pos: ['first', 'second', 'third'], medal: ['1st', '2nd', '3rd'],
+    t: {
+      participation: ['Certificate of Participation', 'for taking part in {event}. We appreciate your enthusiasm and effort.'],
+      appreciation: ['Certificate of Appreciation', 'in recognition of your valuable contribution to {event}.'],
+      winner: ['Certificate of Achievement', 'for securing the {pos} position in {event}. Congratulations on this success!'],
+      competition: ['Certificate of Merit', 'for outstanding performance in {event}.'],
+      sports: ['Sports Certificate', 'for excellent participation and true sportsmanship in {event}.'],
+      employee: ['Employee of the Month', 'for outstanding dedication and hard work — {event}.'],
+      training: ['Certificate of Completion', 'for successfully completing {event}.'],
+      thanks: ['Certificate of Thanks', 'with heartfelt thanks for your kind support and help in {event}.'],
+    },
+    sample: { name: 'Aarav Sharma', event: 'Annual Science Exhibition 2027', org: 'Sunrise Public School', place: 'Patna', sig1: 'R. K. Verma', sig1t: 'Principal', sig2: 'S. Gupta', sig2t: 'Class Teacher' },
+  },
+  hi: {
+    pre: 'यह प्रमाण पत्र सम्मानपूर्वक प्रदान किया जाता है', date: 'दिनांक', place: 'स्थान', pos: ['प्रथम', 'द्वितीय', 'तृतीय'], medal: ['प्रथम', 'द्वितीय', 'तृतीय'],
+    t: {
+      participation: ['सहभागिता प्रमाण पत्र', '{event} में भाग लेने के लिए। आपके उत्साह और मेहनत की हम सराहना करते हैं।'],
+      appreciation: ['प्रशंसा पत्र', '{event} में आपके अमूल्य योगदान के लिए।'],
+      winner: ['उपलब्धि प्रमाण पत्र', '{event} में {pos} स्थान प्राप्त करने के लिए। हार्दिक बधाई!'],
+      competition: ['योग्यता प्रमाण पत्र', '{event} में उत्कृष्ट प्रदर्शन के लिए।'],
+      sports: ['खेल प्रमाण पत्र', '{event} में शानदार भागीदारी और सच्ची खेल भावना के लिए।'],
+      employee: ['महीने का सर्वश्रेष्ठ कर्मचारी', 'उत्कृष्ट लगन और मेहनत के लिए — {event}।'],
+      training: ['समापन प्रमाण पत्र', '{event} सफलतापूर्वक पूरा करने के लिए।'],
+      thanks: ['आभार पत्र', '{event} में आपके सहयोग और मदद के लिए हार्दिक धन्यवाद।'],
+    },
+    sample: { name: 'आरव शर्मा', event: 'वार्षिक विज्ञान प्रदर्शनी 2027', org: 'सनराइज़ पब्लिक स्कूल', place: 'पटना', sig1: 'आर. के. वर्मा', sig1t: 'प्रधानाचार्य', sig2: 'एस. गुप्ता', sig2t: 'कक्षा अध्यापिका' },
+  },
+  bn: {
+    pre: 'এই শংসাপত্র সসম্মানে প্রদান করা হলো', date: 'তারিখ', place: 'স্থান', pos: ['প্রথম', 'দ্বিতীয়', 'তৃতীয়'], medal: ['প্রথম', 'দ্বিতীয়', 'তৃতীয়'],
+    t: {
+      participation: ['অংশগ্রহণের শংসাপত্র', '{event}-এ অংশগ্রহণের জন্য। আপনার উৎসাহ ও পরিশ্রমকে আমরা সাধুবাদ জানাই।'],
+      appreciation: ['প্রশংসাপত্র', '{event}-এ আপনার মূল্যবান অবদানের জন্য।'],
+      winner: ['কৃতিত্বের শংসাপত্র', '{event}-এ {pos} স্থান অর্জনের জন্য। আন্তরিক অভিনন্দন!'],
+      competition: ['মেধা শংসাপত্র', '{event}-এ অসাধারণ পারফরম্যান্সের জন্য।'],
+      sports: ['ক্রীড়া শংসাপত্র', '{event}-এ চমৎকার অংশগ্রহণ ও খেলোয়াড়সুলভ মনোভাবের জন্য।'],
+      employee: ['মাসের সেরা কর্মী', 'অসাধারণ নিষ্ঠা ও পরিশ্রমের জন্য — {event}।'],
+      training: ['সমাপ্তির শংসাপত্র', 'সফলভাবে {event} সম্পূর্ণ করার জন্য।'],
+      thanks: ['ধন্যবাদ পত্র', '{event}-এ আপনার সহযোগিতা ও সাহায্যের জন্য আন্তরিক ধন্যবাদ।'],
+    },
+    sample: { name: 'আরভ শর্মা', event: 'বার্ষিক বিজ্ঞান প্রদর্শনী ২০২৭', org: 'সানরাইজ পাবলিক স্কুল', place: 'কলকাতা', sig1: 'আর. কে. বর্মা', sig1t: 'প্রধান শিক্ষক', sig2: 'এস. গুপ্তা', sig2t: 'শ্রেণি শিক্ষিকা' },
+  },
+};
+
+// ---- pure helpers (tested in ?selftest) ----
+const fillLine = (cl, type, event, pos) => CT[cl].t[type][1].replace('{event}', (event || '').trim()).replace('{pos}', CT[cl].pos[pos] || CT[cl].pos[0]).replace(/\s+/g, ' ').trim();
+const parseNames = (s, max = 200) => String(s || '').split(/\r?\n/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean).slice(0, max);
+const slugName = (s) => (String(s || '').trim().replace(/[\\/:*?"<>|.,'’]+/g, '').replace(/\s+/g, '-').slice(0, 40)) || 'certificate';
+const fmtDate = (iso, cl) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!m) return '';
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  return d.toLocaleDateString(cl === 'hi' ? 'hi-IN' : cl === 'bn' ? 'bn-IN' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+};
+// biggest font size (≤ start, ≥ min) at which text fits in maxW
+const fitSize = (ctx, text, font, maxW, start, min) => { let s = start; for (; s > min; s -= 2) { ctx.font = font(s); if (ctx.measureText(text).width <= maxW) return s; } return min; };
+// word wrap; keeps every word, breaks over-long words by characters
+const wrap = (ctx, text, maxW) => {
+  const out = []; let cur = '';
+  for (const w of String(text).split(/\s+/).filter(Boolean)) {
+    const test = cur ? `${cur} ${w}` : w;
+    if (ctx.measureText(test).width <= maxW) { cur = test; continue; }
+    if (cur) out.push(cur);
+    cur = w;
+    while (ctx.measureText(cur).width > maxW && cur.length > 1) { let i = cur.length - 1; while (i > 1 && ctx.measureText(cur.slice(0, i)).width > maxW) i--; out.push(cur.slice(0, i)); cur = cur.slice(i); }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+
+// ---- drawing ----
+const rectPath = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+const starPath = (c, cx, cy, ro, ri, n = 5) => { c.beginPath(); for (let i = 0; i < n * 2; i++) { const r = i % 2 ? ri : ro, a = -Math.PI / 2 + i * Math.PI / n; c.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a)); } c.closePath(); };
+const corners = (fn, inset) => [[inset, inset, 1, 1], [W - inset, inset, -1, 1], [inset, H - inset, 1, -1], [W - inset, H - inset, -1, -1]].forEach(([x, y, sx, sy]) => fn(x, y, sx, sy));
+
+// Templates: own designs drawn in code. bg() paints the background and border; colours are used for the text.
+const TPL = [
+  { id: 'classic', ink: '#3b2a05', accent: '#9c6f00', muted: '#6b5a2e', bg(c) {
+    c.fillStyle = '#fffaf0'; c.fillRect(0, 0, W, H);
+    const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#b8860b'); g.addColorStop(.5, '#f0c75e'); g.addColorStop(1, '#a87400');
+    c.strokeStyle = g; c.lineWidth = 18; c.strokeRect(40, 40, W - 80, H - 80);
+    c.strokeStyle = '#d4a017'; c.lineWidth = 4; c.strokeRect(72, 72, W - 144, H - 144);
+    c.lineWidth = 3; corners((x, y, sx, sy) => {
+      for (const r of [46, 70]) { c.beginPath(); c.arc(x + sx * 32, y + sy * 32, r, sx > 0 ? (sy > 0 ? 0 : -Math.PI / 2) : (sy > 0 ? Math.PI / 2 : Math.PI), sx > 0 ? (sy > 0 ? Math.PI / 2 : 0) : (sy > 0 ? Math.PI : Math.PI * 1.5)); c.stroke(); }
+      c.save(); c.translate(x + sx * 32, y + sy * 32); c.rotate(Math.PI / 4); c.fillStyle = '#b8860b'; c.fillRect(-11, -11, 22, 22); c.restore();
+    }, 72);
+  } },
+  { id: 'royal', ink: '#1b2a4a', accent: '#a8780a', muted: '#4a5673', bg(c) {
+    c.fillStyle = '#1b2a4a'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#fffdf7'; c.fillRect(52, 52, W - 104, H - 104);
+    c.strokeStyle = '#c9a227'; c.lineWidth = 6; c.strokeRect(68, 68, W - 136, H - 136);
+    c.lineWidth = 2; c.strokeRect(82, 82, W - 164, H - 164);
+    corners((x, y) => { c.save(); c.translate(x, y); c.rotate(Math.PI / 4); c.fillStyle = '#c9a227'; c.fillRect(-20, -20, 40, 40); c.fillStyle = '#1b2a4a'; c.fillRect(-9, -9, 18, 18); c.restore(); }, 68);
+    c.fillStyle = '#c9a227'; for (let x = 300; x < W - 280; x += 60) { starPath(c, x, 26, 7, 3); c.fill(); starPath(c, x, H - 26, 7, 3); c.fill(); }
+  } },
+  { id: 'wave', ink: '#212529', accent: '#0b7285', muted: '#495057', bg(c) {
+    c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H);
+    const blob = (flip) => {
+      c.save(); if (flip) { c.translate(W, H); c.rotate(Math.PI); }
+      c.fillStyle = '#f59f00'; c.beginPath(); c.moveTo(0, 0); c.lineTo(430, 0); c.bezierCurveTo(330, 90, 200, 120, 0, 300); c.closePath(); c.fill();
+      c.globalAlpha = .85; c.fillStyle = '#0b7285'; c.beginPath(); c.moveTo(0, 0); c.lineTo(260, 0); c.bezierCurveTo(200, 60, 120, 120, 0, 190); c.closePath(); c.fill();
+      c.globalAlpha = 1; c.restore();
+    };
+    blob(false); blob(true);
+    c.strokeStyle = '#f59f00'; c.lineWidth = 3; c.strokeRect(36, 36, W - 72, H - 72);
+  } },
+  { id: 'kids', ink: '#2b2d42', accent: '#e8590c', muted: '#495057', bg(c) {
+    c.fillStyle = '#fff9e6'; c.fillRect(0, 0, W, H);
+    const cols = ['#e03131', '#f59f00', '#37b24d', '#1c7ed6', '#ae3ec9']; let k = 0;
+    const dot = (x, y) => { c.fillStyle = cols[k++ % cols.length]; c.beginPath(); c.arc(x, y, 15, 0, Math.PI * 2); c.fill(); };
+    const nx = Math.round((W - 120) / 46), sx = (W - 120) / nx, ny = Math.round((H - 120) / 46), sy = (H - 120) / ny; // spacing that ends exactly on the corners
+    for (let i = 0; i <= nx; i++) { dot(60 + i * sx, 60); dot(60 + i * sx, H - 60); }
+    for (let j = 1; j < ny; j++) { dot(60, 60 + j * sy); dot(W - 60, 60 + j * sy); }
+    c.strokeStyle = '#ffd43b'; c.lineWidth = 5; rectPath(c, 100, 100, W - 200, H - 200, 30); c.stroke();
+    [[170, 190, 36], [250, 150, 18], [W - 170, 190, 36], [W - 250, 150, 18], [170, H - 190, 30], [W - 170, H - 190, 30]].forEach(([x, y, r], i) => { c.fillStyle = cols[i % cols.length]; starPath(c, x, y, r, r * .45); c.fill(); });
+  } },
+  { id: 'leaf', ink: '#1e3a23', accent: '#2b8a3e', muted: '#3f5d45', bg(c) {
+    c.fillStyle = '#f4fbf4'; c.fillRect(0, 0, W, H);
+    c.strokeStyle = '#2f9e44'; c.lineWidth = 10; c.strokeRect(45, 45, W - 90, H - 90);
+    c.lineWidth = 2; c.strokeRect(66, 66, W - 132, H - 132);
+    const leaf = (x, y, a, s) => { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = '#40c057'; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(s * .5, -s * .35, s, 0); c.quadraticCurveTo(s * .5, s * .35, 0, 0); c.fill(); c.strokeStyle = '#2b8a3e'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, 0); c.lineTo(s * .9, 0); c.stroke(); c.restore(); };
+    corners((x, y, sx, sy) => { const base = Math.atan2(sy, sx); for (let i = -2; i <= 2; i++) leaf(x, y, base + i * .32, 70 + (2 - Math.abs(i)) * 22); c.fillStyle = '#2f9e44'; c.beginPath(); c.arc(x, y, 9, 0, Math.PI * 2); c.fill(); }, 66);
+  } },
+  { id: 'minimal', ink: '#212529', accent: '#d9480f', muted: '#495057', bg(c) {
+    c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#f08c00'; c.fillRect(0, 0, 96, H);
+    c.fillStyle = '#ffd8a8'; c.fillRect(96, 0, 14, H);
+    c.strokeStyle = '#dee2e6'; c.lineWidth = 2; c.strokeRect(150, 44, W - 194, H - 88);
+  } },
+  { id: 'mandala', ink: '#4a1024', accent: '#7b1e3a', muted: '#6b3a4a', bg(c) {
+    c.fillStyle = '#fffaf3'; c.fillRect(0, 0, W, H);
+    c.strokeStyle = '#7b1e3a'; c.lineWidth = 14; c.strokeRect(40, 40, W - 80, H - 80);
+    c.strokeStyle = '#c08a2b'; c.lineWidth = 3; c.strokeRect(64, 64, W - 128, H - 128);
+    corners((x, y) => {
+      c.save(); c.beginPath(); c.rect(66, 66, W - 132, H - 132); c.clip(); c.translate(x, y);
+      for (let i = 0; i < 16; i++) { c.save(); c.rotate(i * Math.PI / 8); c.fillStyle = i % 2 ? '#c08a2b' : '#7b1e3a'; c.globalAlpha = .85; c.beginPath(); c.ellipse(70, 0, 48, 14, 0, 0, Math.PI * 2); c.fill(); c.restore(); }
+      c.globalAlpha = 1; c.fillStyle = '#fffaf3'; c.beginPath(); c.arc(0, 0, 28, 0, Math.PI * 2); c.fill(); c.strokeStyle = '#7b1e3a'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 130, 0, Math.PI * 2); c.stroke(); c.restore();
+    }, 64);
+  } },
+];
+
+const MEDAL = [['#f6d365', '#c99700'], ['#e9ecef', '#868e96'], ['#f4b183', '#a0522d']];
+const drawMedal = (c, pos, label) => {
+  const x = W - 250, y = 280, [l, d] = MEDAL[pos] || MEDAL[0];
+  c.fillStyle = '#c92a2a'; c.beginPath(); c.moveTo(x - 40, y + 40); c.lineTo(x - 70, y + 150); c.lineTo(x - 40, y + 130); c.lineTo(x - 20, y + 160); c.lineTo(x, y + 50); c.fill();
+  c.fillStyle = '#1c7ed6'; c.beginPath(); c.moveTo(x + 40, y + 40); c.lineTo(x + 70, y + 150); c.lineTo(x + 40, y + 130); c.lineTo(x + 20, y + 160); c.lineTo(x, y + 50); c.fill();
+  const g = c.createRadialGradient(x - 20, y - 20, 10, x, y, 85); g.addColorStop(0, l); g.addColorStop(1, d);
+  c.fillStyle = g; c.beginPath(); c.arc(x, y, 80, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = '#fff'; c.lineWidth = 4; c.beginPath(); c.arc(x, y, 64, 0, Math.PI * 2); c.stroke();
+  c.fillStyle = '#3b2a05'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  const s = fitSize(c, label, (z) => `800 ${z}px ${HEAD}`, 110, 52, 24); c.font = `800 ${s}px ${HEAD}`; c.fillText(label, x, y + 4);
+  c.textBaseline = 'alphabetic';
+};
+const drawImg = (c, img, cx, bottom, maxW, maxH) => { const k = Math.min(maxW / img.width, maxH / img.height, 1.5); const w = img.width * k, h = img.height * k; c.drawImage(img, cx - w / 2, bottom - h, w, h); };
+
+// d = { tpl, type, cl, pos, name, line, date, place, org, sig1, sig1t, sig2, sig2t, logo, sig1Img, sig2Img }
+const render = (c, d) => {
+  const T2 = TPL.find((x) => x.id === d.tpl) || TPL[0], L = CT[d.cl] || CT.en, cx = d.tpl === 'minimal' ? W / 2 + 60 : W / 2;
+  c.save(); c.textAlign = 'center'; c.textBaseline = 'alphabetic'; T2.bg(c);
+  let y = d.logo ? 255 : 190;
+  if (d.logo) drawImg(c, d.logo, cx, 200, 260, 120);
+  if (d.org) { c.fillStyle = T2.ink; const s = fitSize(c, d.org, (z) => `700 ${z}px ${BODY}`, 1000, 46, 26); c.font = `700 ${s}px ${BODY}`; c.fillText(d.org, cx, y); }
+  y = d.logo ? 350 : 300;
+  const title = L.t[d.type] ? L.t[d.type][0] : L.t.participation[0]; // winner titles are kept narrower to leave room for the medal
+  c.fillStyle = T2.accent; const ts = fitSize(c, title, (z) => `800 ${z}px ${HEAD}`, d.type === 'winner' ? 1000 : 1240, 88, 40); c.font = `800 ${ts}px ${HEAD}`; c.fillText(title, cx, y);
+  c.strokeStyle = T2.accent; c.lineWidth = 3; c.beginPath(); c.moveTo(cx - 150, y + 36); c.lineTo(cx - 14, y + 36); c.moveTo(cx + 14, y + 36); c.lineTo(cx + 150, y + 36); c.stroke();
+  c.save(); c.translate(cx, y + 36); c.rotate(Math.PI / 4); c.fillStyle = T2.accent; c.fillRect(-8, -8, 16, 16); c.restore();
+  c.fillStyle = T2.muted; c.font = `400 34px ${BODY}`; c.fillText(L.pre, cx, 470);
+  const name = d.name || ' ';
+  c.fillStyle = T2.ink; const ns = fitSize(c, name, (z) => `800 ${z}px ${HEAD}`, 1240, 110, 48); c.font = `800 ${ns}px ${HEAD}`; c.fillText(name, cx, 590);
+  const nw = Math.min(Math.max(c.measureText(name).width + 100, 520), 1300);
+  c.strokeStyle = T2.accent; c.globalAlpha = .6; c.lineWidth = 2; c.beginPath(); c.moveTo(cx - nw / 2, 622); c.lineTo(cx + nw / 2, 622); c.stroke(); c.globalAlpha = 1;
+  if (d.line) {
+    let fs = 36, lines; do { c.font = `400 ${fs}px ${BODY}`; lines = wrap(c, d.line, 1240); fs -= 2; } while (lines.length > 3 && fs >= 26);
+    if (lines.length > 3) { lines = lines.slice(0, 3); lines[2] = `${lines[2].replace(/.$/, '')}…`; }
+    c.fillStyle = T2.ink; lines.forEach((ln, i) => c.fillText(ln, cx, 700 + i * (fs + 16)));
+  }
+  const dp = [d.date ? `${L.date}: ${fmtDate(d.date, d.cl)}` : '', d.place ? `${L.place}: ${d.place}` : ''].filter(Boolean).join('     ');
+  if (dp) { c.fillStyle = T2.muted; c.font = `600 30px ${BODY}`; c.fillText(dp, cx, 880); }
+  const sigs = [[d.sig1, d.sig1t, d.sig1Img], [d.sig2, d.sig2t, d.sig2Img]].filter(([n, t, im]) => n || t || im);
+  const xs = sigs.length === 2 ? [W * 0.27, W * 0.73] : [W * 0.72];
+  sigs.forEach(([n, t, im], i) => {
+    const x = xs[i];
+    if (im) drawImg(c, im, x, 1022, 300, 100);
+    c.strokeStyle = T2.ink; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 170, 1030); c.lineTo(x + 170, 1030); c.stroke();
+    if (n) { c.fillStyle = T2.ink; const s = fitSize(c, n, (z) => `700 ${z}px ${BODY}`, 380, 30, 20); c.font = `700 ${s}px ${BODY}`; c.fillText(n, x, 1072); }
+    if (t) { c.fillStyle = T2.muted; const s = fitSize(c, t, (z) => `400 ${z}px ${BODY}`, 380, 26, 18); c.font = `400 ${s}px ${BODY}`; c.fillText(t, x, 1108); }
+  });
+  if (d.type === 'winner') drawMedal(c, d.pos, L.medal[d.pos] || L.medal[0]);
+  c.restore();
+};
+
+// ---- UI text ----
+const T = {
+  hinglish: {
+    brandSub: 'Certificate Maker', title: 'Certificate Maker — Naam ke saath Certificate banao', sub: 'Participation, winner, appreciation ya training certificate — Hindi, English ya Bangla mein. Design chuno, naam likho, PNG ya PDF download karo. Poori class ke naam ek saath bhi.',
+    privacy: 'Sab kuch aapke phone mein banta hai. Naam, logo ya signature kahin upload nahi hote.',
+    langL: 'Certificate kis bhasha mein', tplL: 'Design chuno', typeL: 'Certificate ka prakaar', posL: 'Sthaan (winner ke liye)', nameL: 'Paane wale ka naam', eventL: 'Event / pratiyogita / course ka naam', lineL: 'Certificate ki line (badal sakte hain)', resetLine: '↺ Line dobara banao',
+    dateL: 'Tareekh', placeL: 'Jagah (shehar)', orgL: 'School / sanstha / company ka naam', logoL: 'Logo (optional)', sig1L: 'Signature 1 — naam', sig1tL: 'Signature 1 — pad', sigImg1L: 'Signature 1 ki photo (optional)', sig2L: 'Signature 2 — naam', sig2tL: 'Signature 2 — pad', sigImg2L: 'Signature 2 ki photo (optional)', removeImg: 'Hatao',
+    dlPng: '⬇️ PNG download', dlPdf: '📄 PDF download', bulkH: '👥 Ek saath kai naam (poori class)', bulkL: 'Har line mein ek naam likhiye ya Excel se column copy karke paste kijiye. Har naam ka alag page banega, sab ek PDF mein (zyada se zyada 200).', bulkBtn: '📄 Sabke certificate — ek PDF', bulkCount: (n) => `${n} naam`, bulkNone: 'Pehle kam se kam ek naam likhiye.', making: (i, n) => `Ban raha hai… ${i} / ${n}`, done: (n) => `Ho gaya — ${n} page ki PDF download ho gayi.`,
+    imgErr: 'Yeh photo khul nahi paayi. JPG ya PNG try kijiye.', pdfErr: 'PDF banane wali file load nahi hui. Internet check karke dobara try kijiye.', footer: 'free certificate maker',
+    types: { participation: 'Participation (bhaag lene ka)', appreciation: 'Appreciation (prashansa)', winner: 'Winner — 1st / 2nd / 3rd', competition: 'School competition / merit', sports: 'Sports day', employee: 'Employee of the month', training: 'Workshop / training poora', thanks: 'Thank-you (aabhaar)' },
+    posN: ['1st (pratham)', '2nd (dvitiya)', '3rd (tritiya)'], tplN: { classic: 'Classic sunehra', royal: 'Royal neela', wave: 'Modern', kids: 'Bachchon wala', leaf: 'Hara patta', minimal: 'Saada', mandala: 'Mandala' },
+    safety: '⚠️ Yeh tool school, coaching, club, event aur office ke certificate ke liye hai. Ismein sarkari chinh (emblem), university ki mohar ya degree jaisa design nahi hai. Nakli degree, marksheet, experience letter ya koi sarkari kaagaz banana kanoon ke khilaaf hai — aisa mat kijiye.',
+    faqH: 'Aksar poochhe jaane wale sawal',
+    article: `<h2>Certificate maker kaise use karein</h2><ol><li>Sabse pehle chuniye ki certificate kis bhasha mein chahiye — English, Hindi ya Bangla.</li><li>Neeche diye 7 design mein se ek par tap kijiye. Upar preview turant badal jaata hai.</li><li>Prakaar chuniye: participation, winner, appreciation, sports day, employee of the month, training ya thank-you. Winner chunne par 1st, 2nd ya 3rd ka medal bhi lag jaata hai.</li><li>Naam, event ka naam, tareekh aur jagah likhiye. Certificate ki line apne aap ban jaati hai; chahein to use badal dijiye.</li><li>School ya company ka naam, logo aur ek ya do signature jodiye — signature ki photo bhi laga sakte hain.</li><li>“PNG download” ya “PDF download” dabaiye. PDF seedha A4 kaagaz par print ho jaati hai.</li></ol>
+<h2>Poori class ke certificate ek saath</h2><p>Annual function, sports day ya science exhibition mein aksar 30–40 bachchon ke certificate chahiye hote hain. Ek-ek karke banana thakaane wala kaam hai. Neeche “Ek saath kai naam” wale box mein har line mein ek naam likhiye, ya Excel / Google Sheet se naam wala column copy karke paste kar dijiye. Button dabate hi har naam ka alag page ban jaata hai aur sab ek hi PDF mein download hote hain — baaki sab (design, event, tareekh, signature) wahi rehta hai jo upar bhara hai. Ek baar mein 200 naam tak ban sakte hain.</p>
+<h2>Kahan kaam aata hai</h2><p><b>School aur coaching:</b> quiz, drawing, essay, rangoli, science model, 15 August aur 26 January ke programme, sports day aur annual function. <b>Office:</b> employee of the month, best performer, training ya workshop poora karne par. <b>Club aur samaj:</b> blood donation camp, safai abhiyaan, cricket tournament, volunteer ko dhanyavaad. <b>Online course aur tuition:</b> course poora hone par “Certificate of Completion”. Certificate chhota sa kaagaz hai, par bachchon aur karmchariyon ke liye bahut bada hausla hota hai.</p>
+<h2>Achha certificate banane ke tips</h2><ul><li>Naam ki spelling do baar jaanchiye — certificate par galat naam sabse zyada bura lagta hai.</li><li>Event ka poora naam likhiye, jaise “Annual Science Exhibition 2027”, sirf “Exhibition” nahi.</li><li>Logo ka PNG bina background wala ho to sabse saaf lagta hai.</li><li>Signature ki photo safed kaagaz par kaale pen se lijiye; hamara <a href="/tools/signature-maker/">signature maker</a> background hata deta hai.</li><li>Print ke liye PDF chuniye aur printer mein “Landscape” aur “Fit to page” rakhiye. Moti (200–300 GSM) shaandaar kaagaz par print sabse achha lagta hai.</li><li>WhatsApp par bhejna ho to PNG bhejiye.</li></ul>
+<h2>Kya nahi karna chahiye</h2><p>Yeh tool khushi aur hausla badhane wale certificate ke liye hai. Ismein koi sarkari chinh, university ki mohar ya board ki marksheet jaisa design nahi diya gaya hai, aur aage bhi nahi diya jaayega. Nakli degree, marksheet, experience letter, caste ya income certificate jaise kaagaz banana dhokha hai aur kanoon mein saza ho sakti hai. Sarkari certificate hamesha sahi daftar ya portal se hi lijiye.</p>
+<p>Yeh tool NextGrade team ne banaya hai. Sab kuch aapke browser mein banta hai; naam, logo aur signature hamare paas nahi aate.</p>`,
+    faq: [
+      ['Kya yeh certificate maker free hai?', 'Haan, poori tarah free. Koi sign-up, watermark ya limit nahi. PNG aur PDF dono free hain, aur ek baar mein 200 naam ke certificate bana sakte hain.'],
+      ['Kya Hindi mein certificate ban sakta hai?', 'Haan. Upar “Certificate kis bhasha mein” se Hindi chuniye — sab line Hindi mein aa jaati hain. Naam aur baaki khaane bhi Hindi mein likh sakte hain. Bangla aur English bhi hai.'],
+      ['Poori class ke certificate ek saath kaise banayein?', '“Ek saath kai naam” box mein har line mein ek naam likhiye ya Excel se column paste kijiye, phir “Sabke certificate — ek PDF” dabaiye. Har naam ka alag page banega.'],
+      ['Kya mera logo aur signature kahin upload hota hai?', 'Nahi. Photo aapke phone mein hi certificate par lagti hai. Kuch bhi hamare server par nahi jaata.'],
+      ['Print kaise karein?', 'PDF download karke print kijiye. Printer settings mein A4, Landscape aur “Fit to page” chuniye. Achhe look ke liye moti card sheet use kijiye.'],
+      ['Kya isse sarkari ya university certificate bana sakte hain?', 'Nahi. Yeh sirf school, club, event aur office ke certificate ke liye hai. Nakli degree, marksheet ya experience letter banana kanoon ke khilaaf hai.'],
+    ],
+  },
+  hi: {
+    brandSub: 'सर्टिफ़िकेट मेकर', title: 'Certificate Maker — नाम के साथ सर्टिफ़िकेट बनाएँ', sub: 'भागीदारी, विजेता, प्रशंसा या ट्रेनिंग सर्टिफ़िकेट — हिंदी, English या বাংলা में। डिज़ाइन चुनें, नाम लिखें, PNG या PDF डाउनलोड करें। पूरी क्लास के नाम एक साथ भी।',
+    privacy: 'सब कुछ आपके फ़ोन में बनता है। नाम, लोगो या हस्ताक्षर कहीं अपलोड नहीं होते।',
+    langL: 'सर्टिफ़िकेट किस भाषा में', tplL: 'डिज़ाइन चुनें', typeL: 'सर्टिफ़िकेट का प्रकार', posL: 'स्थान (विजेता के लिए)', nameL: 'पाने वाले का नाम', eventL: 'कार्यक्रम / प्रतियोगिता / कोर्स का नाम', lineL: 'सर्टिफ़िकेट की पंक्ति (बदल सकते हैं)', resetLine: '↺ पंक्ति दोबारा बनाएँ',
+    dateL: 'तारीख़', placeL: 'स्थान (शहर)', orgL: 'स्कूल / संस्था / कंपनी का नाम', logoL: 'लोगो (ज़रूरी नहीं)', sig1L: 'हस्ताक्षर 1 — नाम', sig1tL: 'हस्ताक्षर 1 — पद', sigImg1L: 'हस्ताक्षर 1 की फ़ोटो (ज़रूरी नहीं)', sig2L: 'हस्ताक्षर 2 — नाम', sig2tL: 'हस्ताक्षर 2 — पद', sigImg2L: 'हस्ताक्षर 2 की फ़ोटो (ज़रूरी नहीं)', removeImg: 'हटाएँ',
+    dlPng: '⬇️ PNG डाउनलोड', dlPdf: '📄 PDF डाउनलोड', bulkH: '👥 एक साथ कई नाम (पूरी क्लास)', bulkL: 'हर लाइन में एक नाम लिखिए या Excel से कॉलम कॉपी करके पेस्ट कीजिए। हर नाम का अलग पेज बनेगा, सब एक PDF में (ज़्यादा से ज़्यादा 200)।', bulkBtn: '📄 सबके सर्टिफ़िकेट — एक PDF', bulkCount: (n) => `${n} नाम`, bulkNone: 'पहले कम से कम एक नाम लिखिए।', making: (i, n) => `बन रहा है… ${i} / ${n}`, done: (n) => `हो गया — ${n} पेज की PDF डाउनलोड हो गई।`,
+    imgErr: 'यह फ़ोटो खुल नहीं पाई। JPG या PNG आज़माइए।', pdfErr: 'PDF बनाने वाली फ़ाइल लोड नहीं हुई। इंटरनेट देखकर दोबारा कोशिश कीजिए।', footer: 'फ़्री सर्टिफ़िकेट मेकर',
+    types: { participation: 'भागीदारी (Participation)', appreciation: 'प्रशंसा (Appreciation)', winner: 'विजेता — प्रथम / द्वितीय / तृतीय', competition: 'स्कूल प्रतियोगिता / योग्यता', sports: 'खेल दिवस (Sports day)', employee: 'महीने का सर्वश्रेष्ठ कर्मचारी', training: 'वर्कशॉप / ट्रेनिंग पूरी', thanks: 'धन्यवाद / आभार' },
+    posN: ['प्रथम (1st)', 'द्वितीय (2nd)', 'तृतीय (3rd)'], tplN: { classic: 'क्लासिक सुनहरा', royal: 'रॉयल नीला', wave: 'मॉडर्न', kids: 'बच्चों वाला', leaf: 'हरा पत्ता', minimal: 'सादा', mandala: 'मंडला' },
+    safety: '⚠️ यह टूल स्कूल, कोचिंग, क्लब, कार्यक्रम और ऑफ़िस के सर्टिफ़िकेट के लिए है। इसमें सरकारी चिह्न, यूनिवर्सिटी की मुहर या डिग्री जैसा डिज़ाइन नहीं है। नकली डिग्री, मार्कशीट, अनुभव पत्र या कोई सरकारी काग़ज़ बनाना क़ानून के ख़िलाफ़ है — ऐसा न करें।',
+    faqH: 'अक्सर पूछे जाने वाले सवाल',
+    article: `<h2>सर्टिफ़िकेट मेकर कैसे इस्तेमाल करें</h2><ol><li>सबसे पहले चुनिए कि सर्टिफ़िकेट किस भाषा में चाहिए — English, हिंदी या বাংলা।</li><li>नीचे दिए 7 डिज़ाइन में से एक पर टैप कीजिए। ऊपर का प्रीव्यू तुरंत बदल जाता है।</li><li>प्रकार चुनिए: भागीदारी, विजेता, प्रशंसा, खेल दिवस, महीने का सर्वश्रेष्ठ कर्मचारी, ट्रेनिंग या धन्यवाद। विजेता चुनने पर प्रथम, द्वितीय या तृतीय का मेडल भी लग जाता है।</li><li>नाम, कार्यक्रम का नाम, तारीख़ और स्थान लिखिए। सर्टिफ़िकेट की पंक्ति अपने-आप बन जाती है; चाहें तो उसे बदल दीजिए।</li><li>स्कूल या कंपनी का नाम, लोगो और एक या दो हस्ताक्षर जोड़िए — हस्ताक्षर की फ़ोटो भी लगा सकते हैं।</li><li>“PNG डाउनलोड” या “PDF डाउनलोड” दबाइए। PDF सीधे A4 काग़ज़ पर प्रिंट हो जाती है।</li></ol>
+<h2>पूरी क्लास के सर्टिफ़िकेट एक साथ</h2><p>वार्षिक उत्सव, खेल दिवस या विज्ञान प्रदर्शनी में अक्सर 30–40 बच्चों के सर्टिफ़िकेट चाहिए होते हैं। एक-एक करके बनाना थकाने वाला काम है। नीचे “एक साथ कई नाम” वाले बॉक्स में हर लाइन में एक नाम लिखिए, या Excel / Google Sheet से नाम वाला कॉलम कॉपी करके पेस्ट कर दीजिए। बटन दबाते ही हर नाम का अलग पेज बन जाता है और सब एक ही PDF में डाउनलोड होते हैं — बाक़ी सब (डिज़ाइन, कार्यक्रम, तारीख़, हस्ताक्षर) वही रहता है जो ऊपर भरा है। एक बार में 200 नाम तक बन सकते हैं।</p>
+<h2>कहाँ काम आता है</h2><p><b>स्कूल और कोचिंग:</b> क्विज़, ड्रॉइंग, निबंध, रंगोली, साइंस मॉडल, 15 अगस्त और 26 जनवरी के कार्यक्रम, खेल दिवस और वार्षिक उत्सव। <b>ऑफ़िस:</b> महीने का सर्वश्रेष्ठ कर्मचारी, बेस्ट परफ़ॉर्मर, ट्रेनिंग या वर्कशॉप पूरी करने पर। <b>क्लब और समाज:</b> रक्तदान शिविर, सफ़ाई अभियान, क्रिकेट टूर्नामेंट, स्वयंसेवकों को धन्यवाद। <b>ऑनलाइन कोर्स और ट्यूशन:</b> कोर्स पूरा होने पर “समापन प्रमाण पत्र”। सर्टिफ़िकेट छोटा-सा काग़ज़ है, पर बच्चों और कर्मचारियों के लिए बहुत बड़ा हौसला होता है।</p>
+<h2>अच्छा सर्टिफ़िकेट बनाने के टिप्स</h2><ul><li>नाम की स्पेलिंग दो बार जाँचिए — सर्टिफ़िकेट पर ग़लत नाम सबसे ज़्यादा बुरा लगता है।</li><li>कार्यक्रम का पूरा नाम लिखिए, जैसे “वार्षिक विज्ञान प्रदर्शनी 2027”, सिर्फ़ “प्रदर्शनी” नहीं।</li><li>लोगो का PNG बिना बैकग्राउंड वाला हो तो सबसे साफ़ दिखता है।</li><li>हस्ताक्षर की फ़ोटो सफ़ेद काग़ज़ पर काले पेन से लीजिए; हमारा <a href="/tools/signature-maker/">सिग्नेचर मेकर</a> बैकग्राउंड हटा देता है।</li><li>प्रिंट के लिए PDF चुनिए और प्रिंटर में “Landscape” और “Fit to page” रखिए। मोटे (200–300 GSM) काग़ज़ पर प्रिंट सबसे अच्छा लगता है।</li><li>WhatsApp पर भेजना हो तो PNG भेजिए।</li></ul>
+<h2>क्या नहीं करना चाहिए</h2><p>यह टूल ख़ुशी और हौसला बढ़ाने वाले सर्टिफ़िकेट के लिए है। इसमें कोई सरकारी चिह्न, यूनिवर्सिटी की मुहर या बोर्ड की मार्कशीट जैसा डिज़ाइन नहीं दिया गया है, और आगे भी नहीं दिया जाएगा। नकली डिग्री, मार्कशीट, अनुभव पत्र, जाति या आय प्रमाण पत्र जैसे काग़ज़ बनाना धोखा है और क़ानून में सज़ा हो सकती है। सरकारी प्रमाण पत्र हमेशा सही दफ़्तर या पोर्टल से ही लीजिए।</p>
+<p>यह टूल NextGrade team ने बनाया है। सब कुछ आपके ब्राउज़र में बनता है; नाम, लोगो और हस्ताक्षर हमारे पास नहीं आते।</p>`,
+    faq: [
+      ['क्या यह सर्टिफ़िकेट मेकर मुफ़्त है?', 'हाँ, पूरी तरह मुफ़्त। कोई साइन-अप, वॉटरमार्क या सीमा नहीं। PNG और PDF दोनों मुफ़्त हैं, और एक बार में 200 नामों के सर्टिफ़िकेट बना सकते हैं।'],
+      ['क्या हिंदी में सर्टिफ़िकेट बन सकता है?', 'हाँ। ऊपर “सर्टिफ़िकेट किस भाषा में” से हिंदी चुनिए — सारी पंक्तियाँ हिंदी में आ जाती हैं। नाम और बाक़ी ख़ाने भी हिंदी में लिख सकते हैं। বাংলা और English भी है।'],
+      ['पूरी क्लास के सर्टिफ़िकेट एक साथ कैसे बनाएँ?', '“एक साथ कई नाम” बॉक्स में हर लाइन में एक नाम लिखिए या Excel से कॉलम पेस्ट कीजिए, फिर “सबके सर्टिफ़िकेट — एक PDF” दबाइए। हर नाम का अलग पेज बनेगा।'],
+      ['क्या मेरा लोगो और हस्ताक्षर कहीं अपलोड होता है?', 'नहीं। फ़ोटो आपके फ़ोन में ही सर्टिफ़िकेट पर लगती है। कुछ भी हमारे सर्वर पर नहीं जाता।'],
+      ['प्रिंट कैसे करें?', 'PDF डाउनलोड करके प्रिंट कीजिए। प्रिंटर सेटिंग में A4, Landscape और “Fit to page” चुनिए। अच्छे लुक के लिए मोटी कार्ड शीट लीजिए।'],
+      ['क्या इससे सरकारी या यूनिवर्सिटी सर्टिफ़िकेट बना सकते हैं?', 'नहीं। यह सिर्फ़ स्कूल, क्लब, कार्यक्रम और ऑफ़िस के सर्टिफ़िकेट के लिए है। नकली डिग्री, मार्कशीट या अनुभव पत्र बनाना क़ानून के ख़िलाफ़ है।'],
+    ],
+  },
+  en: {
+    brandSub: 'Certificate Maker', title: 'Certificate Maker — Make Certificates with Names', sub: 'Participation, winner, appreciation or training certificates — in English, Hindi or Bangla. Pick a design, type the name, download PNG or PDF. A whole class at once too.',
+    privacy: 'Everything is made on your phone. Names, logos and signatures are never uploaded.',
+    langL: 'Certificate language', tplL: 'Pick a design', typeL: 'Certificate type', posL: 'Position (for winners)', nameL: 'Recipient’s name', eventL: 'Event / competition / course name', lineL: 'Certificate line (you can edit it)', resetLine: '↺ Rebuild the line',
+    dateL: 'Date', placeL: 'Place (city)', orgL: 'School / organisation / company name', logoL: 'Logo (optional)', sig1L: 'Signature 1 — name', sig1tL: 'Signature 1 — title', sigImg1L: 'Signature 1 image (optional)', sig2L: 'Signature 2 — name', sig2tL: 'Signature 2 — title', sigImg2L: 'Signature 2 image (optional)', removeImg: 'Remove',
+    dlPng: '⬇️ Download PNG', dlPdf: '📄 Download PDF', bulkH: '👥 Many names at once (a whole class)', bulkL: 'Type one name per line, or copy a column from Excel and paste it. Each name gets its own page, all in one PDF (up to 200).', bulkBtn: '📄 Everyone’s certificates — one PDF', bulkCount: (n) => `${n} names`, bulkNone: 'Please type at least one name first.', making: (i, n) => `Making… ${i} / ${n}`, done: (n) => `Done — a ${n}-page PDF has been downloaded.`,
+    imgErr: 'This image could not be opened. Try a JPG or PNG.', pdfErr: 'The PDF library did not load. Check your internet and try again.', footer: 'free certificate maker',
+    types: { participation: 'Participation', appreciation: 'Appreciation', winner: 'Winner — 1st / 2nd / 3rd', competition: 'School competition / merit', sports: 'Sports day', employee: 'Employee of the month', training: 'Workshop / training completion', thanks: 'Thank-you' },
+    posN: ['1st', '2nd', '3rd'], tplN: { classic: 'Classic gold', royal: 'Royal blue', wave: 'Modern', kids: 'Kids', leaf: 'Green leaf', minimal: 'Minimal', mandala: 'Mandala' },
+    safety: '⚠️ This tool is for school, coaching, club, event and office certificates. It has no government emblems, university seals or degree-style designs. Making fake degrees, marksheets, experience letters or any official document is against the law — please don’t.',
+    faqH: 'Frequently asked questions',
+    article: `<h2>How to use the certificate maker</h2><ol><li>First choose the language of the certificate — English, Hindi or Bangla.</li><li>Tap one of the 7 designs below. The preview at the top changes at once.</li><li>Pick the type: participation, winner, appreciation, sports day, employee of the month, training or thank-you. Choosing winner also adds a 1st, 2nd or 3rd medal.</li><li>Type the name, the event, the date and the place. The certificate line is written for you; change it if you like.</li><li>Add the school or company name, a logo and one or two signatures — you can add a photo of a real signature too.</li><li>Press “Download PNG” or “Download PDF”. The PDF prints straight onto A4 paper.</li></ol>
+<h2>A whole class in one go</h2><p>An annual day, sports day or science fair often needs 30 to 40 certificates. Making them one by one is tiring. In the “Many names at once” box, type one name per line, or copy the name column from Excel or Google Sheets and paste it. Press the button and each name gets its own page, all downloaded as a single PDF — everything else (design, event, date, signatures) stays as you set it above. You can make up to 200 names at a time.</p>
+<h2>Where it helps</h2><p><b>Schools and coaching:</b> quizzes, drawing, essay and rangoli competitions, science models, Independence Day and Republic Day programmes, sports day and the annual function. <b>Offices:</b> employee of the month, best performer, finishing a training or workshop. <b>Clubs and community groups:</b> blood donation camps, clean-up drives, cricket tournaments, thanking volunteers. <b>Online courses and tuition:</b> a “Certificate of Completion” when a course ends. A certificate is a small piece of paper, but for children and staff it is a big boost.</p>
+<h2>Tips for a good certificate</h2><ul><li>Check the spelling of the name twice — a wrong name on a certificate hurts the most.</li><li>Write the full event name, such as “Annual Science Exhibition 2027”, not just “Exhibition”.</li><li>A logo PNG with no background looks cleanest.</li><li>Photograph the signature in black pen on white paper; our <a href="/tools/signature-maker/">signature maker</a> removes the background.</li><li>For printing choose PDF and set the printer to “Landscape” and “Fit to page”. Thick (200–300 GSM) paper looks best.</li><li>To send on WhatsApp, share the PNG.</li></ul>
+<h2>What not to do</h2><p>This tool is for certificates that celebrate and encourage. It has no government emblem, university seal or board-marksheet style design, and it never will. Making fake degrees, marksheets, experience letters, caste or income certificates is fraud and can be punished under the law. Always get official certificates from the right office or portal.</p>
+<p>This tool is made by the NextGrade team. Everything is made in your browser; names, logos and signatures never reach us.</p>`,
+    faq: [
+      ['Is this certificate maker free?', 'Yes, completely free. No sign-up, no watermark and no limit. Both PNG and PDF are free, and you can make certificates for up to 200 names at a time.'],
+      ['Can I make a certificate in Hindi?', 'Yes. Choose Hindi under “Certificate language” and all the lines switch to Hindi. You can type the name and other fields in Hindi too. Bangla and English are there as well.'],
+      ['How do I make certificates for a whole class?', 'Type one name per line in the “Many names at once” box, or paste a column from Excel, then press “Everyone’s certificates — one PDF”. Each name gets its own page.'],
+      ['Are my logo and signature uploaded anywhere?', 'No. The images are placed on the certificate inside your phone. Nothing goes to our server.'],
+      ['How do I print it?', 'Download the PDF and print it. In the printer settings choose A4, Landscape and “Fit to page”. Thick card sheets give the best look.'],
+      ['Can I make government or university certificates with this?', 'No. It is only for school, club, event and office certificates. Making fake degrees, marksheets or experience letters is against the law.'],
+    ],
+  },
+  bn: {
+    brandSub: 'সার্টিফিকেট মেকার', title: 'সার্টিফিকেট মেকার — নাম দিয়ে সার্টিফিকেট বানান', sub: 'অংশগ্রহণ, বিজয়ী, প্রশংসা বা প্রশিক্ষণের সার্টিফিকেট — বাংলা, হিন্দি বা English-এ। ডিজাইন বাছুন, নাম লিখুন, PNG বা PDF ডাউনলোড করুন। পুরো ক্লাসের নাম একসঙ্গেও।',
+    privacy: 'সবকিছু আপনার ফোনেই তৈরি হয়। নাম, লোগো বা সই কোথাও আপলোড হয় না।',
+    langL: 'সার্টিফিকেটের ভাষা', tplL: 'ডিজাইন বাছুন', typeL: 'সার্টিফিকেটের ধরন', posL: 'স্থান (বিজয়ীর জন্য)', nameL: 'প্রাপকের নাম', eventL: 'অনুষ্ঠান / প্রতিযোগিতা / কোর্সের নাম', lineL: 'সার্টিফিকেটের লাইন (বদলাতে পারেন)', resetLine: '↺ লাইন আবার বানান',
+    dateL: 'তারিখ', placeL: 'স্থান (শহর)', orgL: 'স্কুল / সংস্থা / কোম্পানির নাম', logoL: 'লোগো (ঐচ্ছিক)', sig1L: 'সই ১ — নাম', sig1tL: 'সই ১ — পদ', sigImg1L: 'সই ১-এর ছবি (ঐচ্ছিক)', sig2L: 'সই ২ — নাম', sig2tL: 'সই ২ — পদ', sigImg2L: 'সই ২-এর ছবি (ঐচ্ছিক)', removeImg: 'সরান',
+    dlPng: '⬇️ PNG ডাউনলোড', dlPdf: '📄 PDF ডাউনলোড', bulkH: '👥 একসঙ্গে অনেক নাম (পুরো ক্লাস)', bulkL: 'প্রতি লাইনে একটি নাম লিখুন বা Excel থেকে কলাম কপি করে পেস্ট করুন। প্রতিটি নামের আলাদা পাতা, সব এক PDF-এ (সর্বোচ্চ ২০০)।', bulkBtn: '📄 সবার সার্টিফিকেট — এক PDF', bulkCount: (n) => `${n}টি নাম`, bulkNone: 'আগে অন্তত একটি নাম লিখুন।', making: (i, n) => `তৈরি হচ্ছে… ${i} / ${n}`, done: (n) => `হয়ে গেছে — ${n} পাতার PDF ডাউনলোড হয়েছে।`,
+    imgErr: 'এই ছবি খোলা গেল না। JPG বা PNG চেষ্টা করুন।', pdfErr: 'PDF বানানোর ফাইল লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।', footer: 'ফ্রি সার্টিফিকেট মেকার',
+    types: { participation: 'অংশগ্রহণ', appreciation: 'প্রশংসা', winner: 'বিজয়ী — প্রথম / দ্বিতীয় / তৃতীয়', competition: 'স্কুল প্রতিযোগিতা / মেধা', sports: 'ক্রীড়া দিবস', employee: 'মাসের সেরা কর্মী', training: 'ওয়ার্কশপ / প্রশিক্ষণ সমাপ্তি', thanks: 'ধন্যবাদ' },
+    posN: ['প্রথম (1st)', 'দ্বিতীয় (2nd)', 'তৃতীয় (3rd)'], tplN: { classic: 'ক্লাসিক সোনালি', royal: 'রয়্যাল নীল', wave: 'মডার্ন', kids: 'ছোটদের', leaf: 'সবুজ পাতা', minimal: 'সাদামাটা', mandala: 'মণ্ডলা' },
+    safety: '⚠️ এই টুল স্কুল, কোচিং, ক্লাব, অনুষ্ঠান আর অফিসের সার্টিফিকেটের জন্য। এতে কোনো সরকারি প্রতীক, বিশ্ববিদ্যালয়ের সিলমোহর বা ডিগ্রির মতো ডিজাইন নেই। জাল ডিগ্রি, মার্কশিট, অভিজ্ঞতার চিঠি বা কোনো সরকারি কাগজ বানানো আইনবিরুদ্ধ — দয়া করে করবেন না।',
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন',
+    article: `<h2>সার্টিফিকেট মেকার কীভাবে ব্যবহার করবেন</h2><ol><li>প্রথমে বাছুন সার্টিফিকেট কোন ভাষায় চাই — English, হিন্দি বা বাংলা।</li><li>নিচের ৭টি ডিজাইনের একটিতে ট্যাপ করুন। ওপরের প্রিভিউ সঙ্গে সঙ্গে বদলে যায়।</li><li>ধরন বাছুন: অংশগ্রহণ, বিজয়ী, প্রশংসা, ক্রীড়া দিবস, মাসের সেরা কর্মী, প্রশিক্ষণ বা ধন্যবাদ। বিজয়ী বাছলে প্রথম, দ্বিতীয় বা তৃতীয়ের মেডেলও যোগ হয়।</li><li>নাম, অনুষ্ঠানের নাম, তারিখ আর স্থান লিখুন। সার্টিফিকেটের লাইন নিজে থেকেই তৈরি হয়; চাইলে বদলে দিন।</li><li>স্কুল বা কোম্পানির নাম, লোগো আর এক বা দুটি সই যোগ করুন — আসল সইয়ের ছবিও লাগাতে পারেন।</li><li>“PNG ডাউনলোড” বা “PDF ডাউনলোড” টিপুন। PDF সরাসরি A4 কাগজে প্রিন্ট হয়।</li></ol>
+<h2>পুরো ক্লাসের সার্টিফিকেট একসঙ্গে</h2><p>বার্ষিক অনুষ্ঠান, ক্রীড়া দিবস বা বিজ্ঞান প্রদর্শনীতে প্রায়ই ৩০–৪০ জনের সার্টিফিকেট লাগে। একটা একটা করে বানানো ক্লান্তিকর। নিচের “একসঙ্গে অনেক নাম” বাক্সে প্রতি লাইনে একটি নাম লিখুন, বা Excel / Google Sheet থেকে নামের কলাম কপি করে পেস্ট করুন। বোতাম টিপলেই প্রতিটি নামের আলাদা পাতা তৈরি হয় আর সব একটি PDF-এ ডাউনলোড হয় — বাকি সব (ডিজাইন, অনুষ্ঠান, তারিখ, সই) ওপরে যেমন দিয়েছেন তেমনই থাকে। একবারে ২০০টি নাম পর্যন্ত বানানো যায়।</p>
+<h2>কোথায় কাজে লাগে</h2><p><b>স্কুল আর কোচিং:</b> কুইজ, আঁকা, রচনা, আলপনা, বিজ্ঞান মডেল, ১৫ আগস্ট আর ২৬ জানুয়ারির অনুষ্ঠান, ক্রীড়া দিবস আর বার্ষিক অনুষ্ঠান। <b>অফিস:</b> মাসের সেরা কর্মী, সেরা পারফরমার, প্রশিক্ষণ বা ওয়ার্কশপ শেষ করা। <b>ক্লাব আর পাড়া:</b> রক্তদান শিবির, পরিচ্ছন্নতা অভিযান, ক্রিকেট টুর্নামেন্ট, স্বেচ্ছাসেবকদের ধন্যবাদ। <b>অনলাইন কোর্স আর টিউশন:</b> কোর্স শেষে “সমাপ্তির শংসাপত্র”। সার্টিফিকেট ছোট্ট একটা কাগজ, কিন্তু শিশু আর কর্মীদের কাছে তা বড় উৎসাহ।</p>
+<h2>ভালো সার্টিফিকেট বানানোর টিপস</h2><ul><li>নামের বানান দুবার মিলিয়ে নিন — সার্টিফিকেটে ভুল নাম সবচেয়ে খারাপ লাগে।</li><li>অনুষ্ঠানের পুরো নাম লিখুন, যেমন “বার্ষিক বিজ্ঞান প্রদর্শনী ২০২৭”, শুধু “প্রদর্শনী” নয়।</li><li>ব্যাকগ্রাউন্ড ছাড়া PNG লোগো সবচেয়ে পরিষ্কার দেখায়।</li><li>সাদা কাগজে কালো কলমে সই করে ছবি তুলুন; আমাদের <a href="/tools/signature-maker/">সিগনেচার মেকার</a> ব্যাকগ্রাউন্ড সরিয়ে দেয়।</li><li>প্রিন্টের জন্য PDF বাছুন আর প্রিন্টারে “Landscape” ও “Fit to page” রাখুন। মোটা (২০০–৩০০ GSM) কাগজে সবচেয়ে সুন্দর লাগে।</li><li>WhatsApp-এ পাঠাতে PNG পাঠান।</li></ul>
+<h2>কোন ধরন কখন বাছবেন</h2><ul><li><b>অংশগ্রহণ:</b> যারা প্রতিযোগিতা বা অনুষ্ঠানে যোগ দিয়েছে, সবার জন্য — কেউ যেন খালি হাতে না ফেরে।</li><li><b>বিজয়ী:</b> প্রথম, দ্বিতীয় আর তৃতীয় স্থানের জন্য; মেডেলের রং নিজে থেকেই সোনালি, রুপোলি বা ব্রোঞ্জ হয়।</li><li><b>মেধা:</b> স্কুলের পরীক্ষা বা প্রতিযোগিতায় ভালো ফলের জন্য।</li><li><b>প্রশংসা আর ধন্যবাদ:</b> শিক্ষক, অভিভাবক, স্বেচ্ছাসেবক বা অতিথিদের জন্য, যাঁরা অনুষ্ঠান সফল করতে সাহায্য করেছেন।</li><li><b>সমাপ্তি:</b> ওয়ার্কশপ, প্রশিক্ষণ বা অনলাইন কোর্স শেষ হলে।</li></ul><h2>যা করবেন না</h2><p>এই টুল আনন্দ আর উৎসাহ দেওয়ার সার্টিফিকেটের জন্য। এতে কোনো সরকারি প্রতীক, বিশ্ববিদ্যালয়ের সিলমোহর বা বোর্ডের মার্কশিটের মতো ডিজাইন নেই, আর কখনো থাকবে না। জাল ডিগ্রি, মার্কশিট, অভিজ্ঞতার চিঠি, জাতি বা আয়ের শংসাপত্র বানানো প্রতারণা, আর আইনে শাস্তি হতে পারে। সরকারি শংসাপত্র সবসময় সঠিক দপ্তর বা পোর্টাল থেকেই নিন।</p>
+<p>এই টুল NextGrade team বানিয়েছে। সবকিছু আপনার ব্রাউজারেই তৈরি হয়; নাম, লোগো আর সই আমাদের কাছে আসে না।</p>`,
+    faq: [
+      ['এই সার্টিফিকেট মেকার কি বিনামূল্যে?', 'হ্যাঁ, পুরোপুরি বিনামূল্যে। কোনো সাইন-আপ, ওয়াটারমার্ক বা সীমা নেই। PNG আর PDF দুটোই ফ্রি, আর একবারে ২০০টি নামের সার্টিফিকেট বানানো যায়।'],
+      ['বাংলায় সার্টিফিকেট বানানো যায়?', 'হ্যাঁ। ওপরে “সার্টিফিকেটের ভাষা” থেকে বাংলা বাছুন — সব লাইন বাংলায় চলে আসে। নাম আর অন্য ঘরও বাংলায় লিখতে পারেন। হিন্দি আর English-ও আছে।'],
+      ['পুরো ক্লাসের সার্টিফিকেট একসঙ্গে কীভাবে বানাব?', '“একসঙ্গে অনেক নাম” বাক্সে প্রতি লাইনে একটি নাম লিখুন বা Excel থেকে কলাম পেস্ট করুন, তারপর “সবার সার্টিফিকেট — এক PDF” টিপুন। প্রতিটি নামের আলাদা পাতা হবে।'],
+      ['আমার লোগো আর সই কি কোথাও আপলোড হয়?', 'না। ছবি আপনার ফোনের ভেতরেই সার্টিফিকেটে বসানো হয়। কিছুই আমাদের সার্ভারে যায় না।'],
+      ['কীভাবে প্রিন্ট করব?', 'PDF ডাউনলোড করে প্রিন্ট করুন। প্রিন্টার সেটিংসে A4, Landscape আর “Fit to page” বাছুন। মোটা কার্ড শিটে সবচেয়ে সুন্দর দেখায়।'],
+      ['এটা দিয়ে কি সরকারি বা বিশ্ববিদ্যালয়ের সার্টিফিকেট বানানো যায়?', 'না। এটা কেবল স্কুল, ক্লাব, অনুষ্ঠান আর অফিসের সার্টিফিকেটের জন্য। জাল ডিগ্রি, মার্কশিট বা অভিজ্ঞতার চিঠি বানানো আইনবিরুদ্ধ।'],
+    ],
+  },
+};
+
+const LANGS = ['hinglish', 'hi', 'en', 'bn'];
+const PREFIX = { hi: '', en: '/en', hinglish: '/hinglish', bn: '/bn' };
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('cert-lang')) ? store.get('cert-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const stripTags = (s) => s.replace(/<[^>]+>/g, ' ');
+
+const KEEP = ['org', 'place', 'sig1', 'sig1t', 'sig2', 'sig2t']; // remembered on this phone for next time
+let saved = {}; try { saved = JSON.parse(store.get('cert-form') || '{}') || {}; } catch (e) { saved = {}; }
+let cl = ['en', 'hi', 'bn'].includes(saved.cl) ? saved.cl : (lang === 'bn' ? 'bn' : lang === 'hi' ? 'hi' : 'en');
+let tpl = TPL.some((x) => x.id === saved.tpl) ? saved.tpl : 'classic';
+let lineDirty = false;
+const imgs = { logo: null, sig1Img: null, sig2Img: null };
+const cv = $('cv'), ctx = cv.getContext('2d');
+
+const data = () => ({ tpl, cl, type: $('type').value, pos: +$('pos').value || 0, name: $('name').value.trim(), line: $('line').value.trim(), date: $('date').value, place: $('place').value.trim(), org: $('org').value.trim(), sig1: $('sig1').value.trim(), sig1t: $('sig1t').value.trim(), sig2: $('sig2').value.trim(), sig2t: $('sig2t').value.trim(), logo: imgs.logo, sig1Img: imgs.sig1Img, sig2Img: imgs.sig2Img });
+const autoLine = () => { if (!lineDirty) $('line').value = fillLine(cl, $('type').value, $('event').value, +$('pos').value || 0); };
+let thumbTimer = 0;
+const draw = () => {
+  autoLine(); ctx.clearRect(0, 0, W, H); render(ctx, data());
+  $('posWrap').classList.toggle('hidden', $('type').value !== 'winner');
+  clearTimeout(thumbTimer); thumbTimer = setTimeout(drawThumbs, 200);
+  const s = { cl, tpl, type: $('type').value }; KEEP.forEach((k) => { s[k] = $(k).value; }); store.set('cert-form', JSON.stringify(s));
+};
+const drawThumbs = () => { const d = data(); document.querySelectorAll('.tpl canvas').forEach((c) => { const x = c.getContext('2d'); x.setTransform(c.width / W, 0, 0, c.height / H, 0, 0); render(x, { ...d, tpl: c.dataset.id }); }); };
+const renderTpls = () => {
+  $('tpls').innerHTML = TPL.map((x) => `<button type="button" class="tpl${x.id === tpl ? ' on' : ''}" data-id="${x.id}"><canvas width="240" height="170" data-id="${x.id}"></canvas>${t('tplN')[x.id]}</button>`).join('');
+  drawThumbs();
+};
+const renderCl = () => { $('clChips').innerHTML = CL.map(([c, l]) => `<button type="button" class="chip${c === cl ? ' on' : ''}" data-cl="${c}">${l}</button>`).join(''); };
+const fillSelects = () => {
+  const ty = $('type').value || saved.type || 'participation', ps = $('pos').value || '0';
+  $('type').innerHTML = TYPES.map((k) => `<option value="${k}">${t('types')[k]}</option>`).join(''); $('type').value = TYPES.includes(ty) ? ty : 'participation';
+  $('pos').innerHTML = t('posN').map((n, i) => `<option value="${i}">${n}</option>`).join(''); $('pos').value = ps;
+};
+const setCl = (c) => {
+  const old = CT[cl].sample, nu = CT[c].sample;
+  ['name', 'event', 'org', 'place', 'sig1', 'sig1t', 'sig2', 'sig2t'].forEach((k) => { if ($(k).value === old[k]) $(k).value = nu[k]; });
+  cl = c; lineDirty = false; renderCl(); draw();
+};
+const showErr = (m) => { $('err').textContent = m; $('err').classList.toggle('hidden', !m); };
+
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'en-IN' : lang;
+  $('langSel').value = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('article').innerHTML = t('article');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  $('safety').textContent = t('safety');
+  $('home').href = `https://nextgrade.in${PREFIX[lang]}/tools/`;
+  fillSelects(); renderTpls(); countNames();
+};
+const countNames = () => { $('nameCount').textContent = t('bulkCount')(parseNames($('names').value).length); };
+
+// jsPDF is loaded only when a PDF is asked for
+let libP = null;
+const loadScript = (src) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = () => (window.jspdf ? res() : rej(new Error('jspdf'))); s.onerror = () => rej(new Error('load')); document.head.appendChild(s); });
+const loadPdf = () => { if (window.jspdf) return Promise.resolve(); if (!libP) libP = loadScript('lib/jspdf.umd.min.js').catch((e) => { libP = null; throw e; }); return libP; };
+const newDoc = () => new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+const addPage = (doc, canvas, first, q = 0.9) => { if (!first) doc.addPage('a4', 'landscape'); doc.addImage(canvas.toDataURL('image/jpeg', q), 'JPEG', 0, 0, 297, 210); };
+// one PDF, one page per name (same design and details)
+const makeBulkPdf = async (names, onStep) => {
+  await loadPdf();
+  const doc = newDoc(), off = document.createElement('canvas'); off.width = W; off.height = H; const oc = off.getContext('2d'), base = data();
+  for (let i = 0; i < names.length; i++) {
+    oc.clearRect(0, 0, W, H); render(oc, { ...base, name: names[i] }); addPage(doc, off, i === 0, 0.85);
+    if (onStep) onStep(i + 1, names.length);
+    if (i % 5 === 4) await new Promise((r) => setTimeout(r, 0)); // keep the page responsive
+  }
+  return doc;
+};
+const saveBlob = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+const readImg = (file) => new Promise((res, rej) => { const u = URL.createObjectURL(file); const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('img')); im.src = u; });
+
+['name', 'event', 'date', 'place', 'org', 'sig1', 'sig1t', 'sig2', 'sig2t', 'type', 'pos'].forEach((id) => $(id).addEventListener('input', draw));
+['type', 'pos'].forEach((id) => $(id).addEventListener('change', () => { lineDirty = false; draw(); }));
+$('line').addEventListener('input', () => { lineDirty = true; draw(); });
+$('resetLine').addEventListener('click', () => { lineDirty = false; draw(); });
+$('clChips').addEventListener('click', (e) => { const b = e.target.closest('[data-cl]'); if (b) setCl(b.dataset.cl); });
+$('tpls').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; tpl = b.dataset.id; document.querySelectorAll('.tpl').forEach((x) => x.classList.toggle('on', x.dataset.id === tpl)); draw(); });
+[['logoF', 'logo', 'logoX'], ['sig1F', 'sig1Img', 'sig1X'], ['sig2F', 'sig2Img', 'sig2X']].forEach(([inp, key, x]) => {
+  $(inp).addEventListener('change', (e) => { const f = e.target.files[0]; if (!f) return; readImg(f).then((im) => { imgs[key] = im; showErr(''); $(x).classList.remove('hidden'); draw(); }).catch(() => showErr(t('imgErr'))); });
+  $(x).addEventListener('click', () => { imgs[key] = null; $(inp).value = ''; $(x).classList.add('hidden'); draw(); });
+});
+$('pngBtn').addEventListener('click', () => { draw(); cv.toBlob((b) => b && saveBlob(b, `certificate-${slugName($('name').value)}.png`), 'image/png'); });
+$('pdfBtn').addEventListener('click', () => { draw(); loadPdf().then(() => { const doc = newDoc(); addPage(doc, cv, true, 0.92); saveBlob(doc.output('blob'), `certificate-${slugName($('name').value)}.pdf`); showErr(''); }).catch(() => showErr(t('pdfErr'))); });
+$('names').addEventListener('input', countNames);
+$('bulkBtn').addEventListener('click', async () => {
+  const names = parseNames($('names').value), msg = $('bulkMsg');
+  msg.classList.remove('hidden');
+  if (!names.length) { msg.textContent = t('bulkNone'); return; }
+  $('bulkBtn').disabled = true;
+  try {
+    const doc = await makeBulkPdf(names, (i, n) => { msg.textContent = t('making')(i, n); });
+    saveBlob(doc.output('blob'), `certificates-${names.length}.pdf`); msg.textContent = t('done')(names.length);
+  } catch (e) { msg.textContent = t('pdfErr'); }
+  $('bulkBtn').disabled = false;
+});
+$('langSel').addEventListener('change', (e) => { lang = LANGS.includes(e.target.value) ? e.target.value : 'en'; store.set('cert-lang', lang); applyLang(); });
+
+// first fill: sample text in the certificate language, remembered school details on top
+const S0 = CT[cl].sample;
+['name', 'event', 'org', 'place', 'sig1', 'sig1t', 'sig2', 'sig2t'].forEach((k) => { $(k).value = KEEP.includes(k) && typeof saved[k] === 'string' ? saved[k] : S0[k]; });
+$('date').value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+$('year').textContent = new Date().getFullYear();
+renderCl(); applyLang(); draw();
+// redraw once the fonts have arrived (canvas does not wait for web fonts by itself)
+const FONTS = ['800 80px "Baloo 2"', '800 80px "Baloo Da 2"', '400 30px Inter', '600 30px Inter', '700 30px Inter', '400 30px "Noto Sans Devanagari"', '700 30px "Noto Sans Devanagari"', '400 30px "Noto Sans Bengali"', '700 30px "Noto Sans Bengali"'];
+const fontsReady = document.fonts ? Promise.all(FONTS.map((f) => document.fonts.load(f, 'Aaअআ১'))).catch(() => {}) : Promise.resolve();
+fontsReady.then(() => draw());
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ?selftest: pure helpers, page set-up, drawing and a real 3-page bulk PDF
+if (params.has('selftest')) {
+  const out = document.createElement('pre'); out.id = 'selftest'; document.body.appendChild(out);
+  let pass = 0, fail = 0;
+  const ok = (name, cond, info) => { if (cond) pass++; else fail++; out.textContent += `${cond ? '✓' : '✗'} ${name}${cond ? '' : ` ${info || ''}`}\n`; };
+  const eq = (name, a, b) => ok(name, JSON.stringify(a) === JSON.stringify(b), `got ${JSON.stringify(a)} want ${JSON.stringify(b)}`);
+  (async () => {
+    eq('line en winner 2nd', fillLine('en', 'winner', 'Quiz 2027', 1), 'for securing the second position in Quiz 2027. Congratulations on this success!');
+    eq('line hi participation', fillLine('hi', 'participation', 'रंगोली प्रतियोगिता', 0), 'रंगोली प्रतियोगिता में भाग लेने के लिए। आपके उत्साह और मेहनत की हम सराहना करते हैं।');
+    ok('line bn winner has প্রথম', fillLine('bn', 'winner', 'দৌড়', 0).includes('প্রথম'));
+    eq('parse names', parseNames('  Aarav  Sharma \n\n राहुल\r\nC '), ['Aarav Sharma', 'राहुल', 'C']);
+    eq('parse names max', parseNames(Array.from({ length: 250 }, (_, i) => `N${i}`).join('\n')).length, 200);
+    eq('slug hindi', slugName('राहुल शर्मा'), 'राहुल-शर्मा');
+    eq('slug empty', slugName('  '), 'certificate');
+    eq('slug unsafe', slugName('A/B: C?'), 'AB-C');
+    eq('date en', fmtDate('2027-01-26', 'en'), '26 January 2027');
+    ok('date hi', /जनवरी/.test(fmtDate('2027-01-26', 'hi')), fmtDate('2027-01-26', 'hi'));
+    eq('date bad', fmtDate('26/01/2027', 'en'), '');
+    ok('8 types in 3 certificate languages', ['en', 'hi', 'bn'].every((c) => TYPES.every((k) => CT[c].t[k] && CT[c].t[k][0] && CT[c].t[k][1].includes('{event}'))));
+    ok('7 templates', TPL.length >= 6 && TPL.length === new Set(TPL.map((x) => x.id)).size, String(TPL.length));
+    ok('4 UI languages complete', LANGS.every((l) => Object.keys(T.en).every((k) => T[l][k] !== undefined) && TYPES.every((k) => T[l].types[k]) && TPL.every((x) => T[l].tplN[x.id]) && T[l].faq.length === 6));
+    const wc = (l) => stripTags(T[l].article + T[l].faq.flat().join(' ')).split(/\s+/).filter(Boolean).length;
+    LANGS.forEach((l) => ok(`article + FAQ 600+ words (${l})`, wc(l) >= 600, String(wc(l))));
+    ok('FAQ JSON-LD matches list', JSON.parse($('faqLd').textContent).mainEntity.length === document.querySelectorAll('#faqList details').length);
+    ok('title ≤ 70', document.title.length <= 70, String(document.title.length));
+    const desc = document.querySelector('meta[name=description]').content; ok('description ≤ 170', desc.length <= 170, String(desc.length));
+    ok('safety note shown', $('safety').textContent.length > 80);
+    ok('no government words in templates', !/emblem|ashoka|satyamev|university/i.test(TPL.map((x) => x.id).join(' ')));
+    const w2 = document.createElement('canvas').getContext('2d'); w2.font = '30px sans-serif';
+    ok('wrap keeps every word', wrap(w2, 'one two three four five six seven eight nine ten '.repeat(4), 300).join(' ').split(' ').length === 40);
+    ok('wrap fits width', wrap(w2, 'word '.repeat(60), 300).every((l) => w2.measureText(l).width <= 300));
+    ok('wrap breaks a long word', wrap(w2, 'x'.repeat(200), 300).length > 1);
+    await fontsReady;
+    ok('Devanagari font ready', !document.fonts || document.fonts.check('800 40px "Baloo 2"', 'राहुल'));
+    // every template draws without error and is not blank
+    const off = document.createElement('canvas'); off.width = W; off.height = H; const oc = off.getContext('2d', { willReadFrequently: true });
+    let allOk = true;
+    for (const x of TPL) { try { oc.clearRect(0, 0, W, H); render(oc, { ...data(), tpl: x.id }); const px = oc.getImageData(W / 2, 40, 1, 1).data; if (px[3] === 0) allOk = false; } catch (e) { allOk = false; } }
+    ok('all templates draw', allOk);
+    // Hindi name actually puts ink on the page
+    const inkIn = (d) => { oc.clearRect(0, 0, W, H); render(oc, d); const im = oc.getImageData(300, 500, W - 600, 110).data; let s = 0; for (let i = 0; i < im.length; i += 4) s += im[i] + im[i + 1] + im[i + 2]; return s; };
+    const base = { ...data(), tpl: 'classic', cl: 'hi', type: 'participation' };
+    ok('Hindi name renders', inkIn({ ...base, name: '' }) - inkIn({ ...base, name: 'राहुल शर्मा' }) > 100000);
+    ok('Bangla name renders', inkIn({ ...base, cl: 'bn', name: '' }) - inkIn({ ...base, cl: 'bn', name: 'আরভ শর্মা' }) > 100000);
+    // winner medal appears
+    oc.clearRect(0, 0, W, H); render(oc, { ...base, type: 'winner', pos: 0 }); const m = oc.getImageData(W - 250, 250, 1, 1).data;
+    ok('winner medal drawn', m[0] > 150 && m[2] < 150, String([...m]));
+    // real bulk PDF with 3 names → 3 pages
+    try {
+      const doc = await makeBulkPdf(['Aarav Sharma', 'राहुल शर्मा', 'আরভ শর্মা']);
+      ok('bulk 3 names → 3-page PDF', doc.getNumberOfPages() === 3, String(doc.getNumberOfPages()));
+      const blob = doc.output('blob'); ok('bulk PDF has data', blob.size > 50000, String(blob.size));
+      const head = await blob.slice(0, 5).text(); eq('PDF header', head, '%PDF-');
+    } catch (e) { ok('bulk PDF', false, e.message); }
+    out.textContent += `\n${fail ? '❌' : '✅'} ${pass} passed, ${fail} failed`;
+    document.title = `${fail ? 'FAIL' : 'PASS'} ${pass}/${pass + fail}`;
+  })();
+}
+</script>
+<nav class="ng-more-tools" data-ngc="hi" aria-label="और फ़्री टूल्स" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 और फ़्री टूल्स</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 ज़मीन नाप कन्वर्टर</a><a href="/tools/jaadui-slate/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ जादुई स्लेट</a><a href="/tools/qr-maker/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR कोड मेकर</a><a href="/tools/stylish-name/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/password-generator/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 पासवर्ड जनरेटर</a><a href="/tools/random-picker/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 रैंडम नाम चुनने वाला पहिया</a><a href="/tools/timer/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ ऑनलाइन टाइमर + स्टॉपवॉच</a><a href="/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">सारे टूल्स →</a></div></nav><nav class="ng-more-tools" data-ngc="en" hidden aria-label="More free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 More free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 Land Unit Converter</a><a href="/tools/jaadui-slate/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ Magic Slate</a><a href="/tools/qr-maker/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR Code Maker</a><a href="/tools/stylish-name/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/password-generator/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 Password Generator</a><a href="/tools/random-picker/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 Random Name Picker Wheel</a><a href="/tools/timer/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ Online Timer + Stopwatch</a><a href="/en/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">All tools →</a></div></nav><nav class="ng-more-tools" data-ngc="hinglish" hidden aria-label="Aur free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 Aur free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 Zameen Naap Converter</a><a href="/tools/jaadui-slate/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ Jaadui Slate</a><a href="/tools/qr-maker/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR Code Maker</a><a href="/tools/stylish-name/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/password-generator/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 Password Generator</a><a href="/tools/random-picker/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 Random Naam Chunne Wala Pahiya</a><a href="/tools/timer/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ Online Timer + Stopwatch</a><a href="/hinglish/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">Saare tools →</a></div></nav><nav class="ng-more-tools" data-ngc="bn" hidden aria-label="আরও ফ্রি টুলস" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 আরও ফ্রি টুলস</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 জমির মাপ কনভার্টার</a><a href="/tools/jaadui-slate/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ জাদু স্লেট</a><a href="/tools/qr-maker/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR কোড মেকার</a><a href="/tools/stylish-name/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ স্টাইলিশ নেম মেকার</a><a href="/tools/resume-maker/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 রেজিউমে মেকার</a><a href="/tools/password-generator/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 পাসওয়ার্ড জেনারেটর</a><a href="/tools/random-picker/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 র‍্যান্ডম নাম বাছার চাকা</a><a href="/tools/timer/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ অনলাইন টাইমার + স্টপওয়াচ</a><a href="/bn/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">সব টুলস →</a></div></nav>
+<div class="ngc ngc-bottom" data-ngc="hi"><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>त्योहारों की जानकारी, शुभकामनाएँ और छोटे काम के ऐप्स।</p></div>
+<nav aria-label="टूल्स"><h4>टूल्स</h4><a href="/tools/card-print/">कार्ड प्रिंट (आधार, PAN)</a><a href="/tools/image-compress/">फ़ोटो KB कम करें</a><a href="/tools/pdf-compress/">PDF छोटा करें</a><a href="/tools/passport-photo/">पासपोर्ट फ़ोटो</a><a href="/calculator/">कैलकुलेटर</a><a href="/mausam/">आज का मौसम</a><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a><a href="/creator-guide/">क्रिएटर गाइड</a><a href="/sarkari-guide/">सरकारी गाइड</a><a href="/tools/">सभी टूल्स →</a></nav><nav aria-label="पढ़ाई"><h4>पढ़ाई</h4><a href="/nibandh/">निबंध</a><a href="/tools/jaadui-slate/">जादुई स्लेट</a><a href="/speech/">भाषण</a><a href="/kahani/">कहानियाँ</a><a href="/kids/">बच्चों की पढ़ाई</a><a href="/nuskhe/">घरेलू नुस्खे</a><a href="/surya-namaskar/">सूर्य नमस्कार</a><a href="/pranayam/">प्राणायाम</a></nav><nav aria-label="त्योहार"><h4>त्योहार</h4><a href="/wishes/">शुभकामनाएँ</a><a href="/festivals/">सभी त्योहार</a><a href="/calendar/2027/">कैलेंडर 2027</a><a href="/wish-card/">बधाई कार्ड</a><a href="/aaj/">आज का दिन</a><a href="/ekadashi/">एकादशी कब है</a><a href="/purnima/">पूर्णिमा / अमावस्या</a></nav><nav aria-label="खेल और ऐप"><h4>खेल और ऐप</h4><a href="/games/">ऑनलाइन गेम्स</a><a href="https://desi-games.nextgrade.in/">देसी गेम्स ऐप</a><a href="https://nanhe-taare.nextgrade.in/">नन्हे तारे (बच्चों का ऐप)</a><a href="https://hisab.nextgrade.in/">हिसाब किताब ऐप</a><a href="https://wishes.nextgrade.in/?from=nextgrade">विश ड्रॉप ऐप</a><a href="/apps/">ऐप्स</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/about/">हमारे बारे में</a><a href="/contact/">संपर्क करें</a><a href="/editorial-policy/">हम कंटेंट कैसे बनाते हैं</a><a href="/privacy-policy/">प्राइवेसी पॉलिसी</a><a href="/terms/">इस्तेमाल की शर्तें</a><a href="/disclaimer/">डिस्क्लेमर</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="en" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Indian festivals, wishes and small useful apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Compress photo to KB</a><a href="/tools/pdf-compress/">Compress PDF</a><a href="/tools/passport-photo/">Passport photo</a><a href="/en/calculator/">Calculators</a><a href="/en/mausam/">Weather today</a><a href="/en/ghoomne-ki-jagah/">Places to visit</a><a href="/en/creator-guide/">Creator guide</a><a href="/en/sarkari-guide/">Government guides</a><a href="/en/tools/">All tools →</a></nav><nav aria-label="Learning"><h4>Learning</h4><a href="/en/nibandh/">Essays</a><a href="/tools/jaadui-slate/">Magic Slate</a><a href="/en/speech/">Speeches</a><a href="/en/kahani/">Stories</a><a href="/en/kids/">Kids learning</a><a href="/en/nuskhe/">Home remedies</a><a href="/en/surya-namaskar/">Surya Namaskar</a><a href="/en/pranayam/">Pranayama</a></nav><nav aria-label="Festivals"><h4>Festivals</h4><a href="/en/wishes/">Wishes</a><a href="/en/festivals/">All festivals</a><a href="/en/calendar/2027/">Calendar 2027</a><a href="/en/wish-card/">Wish card</a><a href="/en/aaj/">Today</a><a href="/en/ekadashi/">Ekadashi dates</a><a href="/en/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games and apps"><h4>Games and apps</h4><a href="/en/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="https://nanhe-taare.nextgrade.in/">Nanhe Taare (kids app)</a><a href="https://hisab.nextgrade.in/">Hisab Kitab app</a><a href="https://wishes.nextgrade.in/?from=nextgrade">Wish Drop app</a><a href="/en/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/en/about/">About NextGrade</a><a href="/en/contact/">Contact us</a><a href="/en/editorial-policy/">How we make content</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/en/terms/">Terms of Use</a><a href="/en/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="hinglish" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/hinglish/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Tyoharon ki jaankari, wishes aur chhote kaam ke apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Photo KB kam karo</a><a href="/tools/pdf-compress/">PDF chhota karo</a><a href="/tools/passport-photo/">Passport photo</a><a href="/hinglish/calculator/">Calculators</a><a href="/hinglish/mausam/">Aaj ka mausam</a><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a><a href="/hinglish/creator-guide/">Creator guide</a><a href="/hinglish/sarkari-guide/">Sarkari guide</a><a href="/hinglish/tools/">Sabhi tools →</a></nav><nav aria-label="Padhai"><h4>Padhai</h4><a href="/hinglish/nibandh/">Nibandh</a><a href="/tools/jaadui-slate/">Jaadui Slate</a><a href="/hinglish/speech/">Bhashan</a><a href="/hinglish/kahani/">Kahaniyan</a><a href="/hinglish/kids/">Bachchon ki padhai</a><a href="/hinglish/nuskhe/">Gharelu nuskhe</a><a href="/hinglish/surya-namaskar/">Surya Namaskar</a><a href="/hinglish/pranayam/">Pranayam</a></nav><nav aria-label="Tyohaar"><h4>Tyohaar</h4><a href="/hinglish/wishes/">Wishes</a><a href="/hinglish/festivals/">Sabhi tyohaar</a><a href="/hinglish/calendar/2027/">Calendar 2027</a><a href="/hinglish/wish-card/">Wish card</a><a href="/hinglish/aaj/">Aaj ka din</a><a href="/hinglish/ekadashi/">Ekadashi kab hai</a><a href="/hinglish/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games aur apps"><h4>Games aur apps</h4><a href="/hinglish/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="https://nanhe-taare.nextgrade.in/">Nanhe Taare (bachchon ka app)</a><a href="https://hisab.nextgrade.in/">Hisab Kitab app</a><a href="https://wishes.nextgrade.in/?from=nextgrade">Wish Drop app</a><a href="/hinglish/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/hinglish/about/">NextGrade ke baare mein</a><a href="/hinglish/contact/">Sampark karein</a><a href="/hinglish/editorial-policy/">Hum content kaise banate hain</a><a href="/hinglish/privacy-policy/">Privacy Policy (Hinglish mein)</a><a href="/hinglish/terms/">Terms of Use (Hinglish mein)</a><a href="/hinglish/disclaimer/">Disclaimer (Hinglish mein)</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="bn" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/bn/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>উৎসবের কথা, শুভেচ্ছা আর ছোট কাজের অ্যাপ।</p></div>
+<nav aria-label="টুলস"><h4>টুলস</h4><a href="/tools/card-print/">কার্ড প্রিন্ট (আধার, PAN)</a><a href="/tools/image-compress/">ছবি KB কম</a><a href="/tools/pdf-compress/">PDF ছোট করুন</a><a href="/tools/passport-photo/">পাসপোর্ট ছবি</a><a href="/bn/calculator/">ক্যালকুলেটর</a><a href="/bn/mausam/">আজকের আবহাওয়া</a><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a><a href="/bn/creator-guide/">ক্রিয়েটর গাইড</a><a href="/bn/sarkari-guide/">সরকারি গাইড</a><a href="/bn/tools/">সব টুলস →</a></nav><nav aria-label="পড়াশোনা"><h4>পড়াশোনা</h4><a href="/bn/nibandh/">রচনা</a><a href="/tools/jaadui-slate/">জাদু স্লেট</a><a href="/bn/speech/">বক্তৃতা</a><a href="/bn/kahani/">গল্প</a><a href="/bn/kids/">ছোটদের পড়া</a><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a><a href="/bn/pranayam/">প্রাণায়াম</a></nav><nav aria-label="উৎসব"><h4>উৎসব</h4><a href="/bn/wishes/">শুভেচ্ছা</a><a href="/bn/festivals/">সব উৎসব</a><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a><a href="/bn/wish-card/">শুভেচ্ছা কার্ড</a><a href="/bn/aaj/">আজকের দিন</a><a href="/bn/ekadashi/">একাদশী কবে</a><a href="/bn/purnima/">পূর্ণিমা / অমাবস্যা</a></nav><nav aria-label="গেম আর অ্যাপ"><h4>গেম আর অ্যাপ</h4><a href="/bn/games/">অনলাইন গেম</a><a href="https://desi-games.nextgrade.in/">দেশি গেমস অ্যাপ</a><a href="https://nanhe-taare.nextgrade.in/">নন্হে তারে (শিশুদের অ্যাপ)</a><a href="https://hisab.nextgrade.in/">হিসাব কিতাব অ্যাপ</a><a href="https://wishes.nextgrade.in/?from=nextgrade">উইশ ড্রপ অ্যাপ</a><a href="/bn/apps/">অ্যাপ</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/bn/about/">আমাদের কথা</a><a href="/bn/contact/">যোগাযোগ</a><a href="/bn/editorial-policy/">আমরা কীভাবে কনটেন্ট তৈরি করি</a><a href="/bn/privacy-policy/">প্রাইভেসি পলিসি</a><a href="/bn/terms/">ব্যবহারের শর্তাবলি</a><a href="/bn/disclaimer/">ডিসক্লেমার</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div>
+<script>(function(){var G={"hi":"hi","en":"en","hinglish":"hinglish","bn":"bn"};function cur(){var q=new URLSearchParams(location.search).get('lang'),h=(document.documentElement.lang||'hi').toLowerCase();if(h==='hi-latn'||q==='hinglish')return 'hinglish';if(h.indexOf('bn')===0)return 'bn';if(h.indexOf('en')===0)return 'en';if(h.indexOf('hi')===0)return 'hi';return G[q]?q:'hi';}
+function apply(){var L=cur();document.querySelectorAll('[data-ngc]').forEach(function(d){d.hidden=d.getAttribute('data-ngc')!==L;});}
+apply();document.addEventListener('DOMContentLoaded',apply);document.querySelectorAll('.ngc .theme-btn').forEach(function(b){b.addEventListener('click',function(){var r=document.documentElement,t=r.getAttribute('data-theme'),d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=d?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('ng-theme',n)}catch(e){}});});new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});var sec=location.pathname.split('/')[1];document.querySelectorAll('.ngc .nav-group').forEach(function(g){if(g.querySelector('a[href$="/'+sec+'/"]'))g.querySelector('summary').setAttribute('aria-current','page');});
+document.querySelectorAll('.ngc .lang-menu a[hreflang]').forEach(function(a){var code={hi:'hi',en:'en','hi-Latn':'hinglish',bn:'bn'}[a.getAttribute('hreflang')];if(!code)return;a.addEventListener('click',function(e){e.preventDefault();var u=new URL(location.href);u.searchParams.set('lang',G[code]||code);location.href=u.toString();});});
+document.querySelectorAll('.ngc .menu-btn').forEach(function(b){var box=b.closest('.ngc');b.addEventListener('click',function(e){e.stopPropagation();var o=!box.classList.contains('menu-open');box.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',String(o));b.textContent=o?'✕':'☰';});});
+document.addEventListener('click',function(e){document.querySelectorAll('.ngc details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});document.querySelectorAll('.ngc.menu-open').forEach(function(box){if(!e.target.closest('.nav')){box.classList.remove('menu-open');var b=box.querySelector('.menu-btn');if(b){b.textContent='☰';b.setAttribute('aria-expanded','false');}}});});})();</script>
+</body>
+</html>

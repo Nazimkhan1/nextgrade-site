@@ -1,0 +1,709 @@
+<!doctype html>
+<html data-prerendered="hi" lang="hi">
+<head>
+<!-- Google Analytics: counts visitors and tool downloads only --><script>(function(){if(!/(^|\.)nextgrade\.in$/.test(location.hostname))return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-NJ43J91EBJ';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-NJ43J91EBJ');var c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{if(this.download){var m=/\.([a-z0-9]{2,5})$/i.exec(this.download);gtag('event','tool_download',{tool_path:location.pathname,file_type:m?m[1].toLowerCase():''});}}catch(e){}return c.apply(this,arguments);};})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PDF से टेक्स्ट निकालें — PDF to Text Converter Free | NextGrade</title>
+<meta name="description" content="PDF का पूरा टेक्स्ट एक टैप में निकालें: पेज चुनें, लाइनें वैसी ही रहती हैं, कॉपी करें या .txt डाउनलोड करें, अंदर खोजें। फ़ाइल कहीं अपलोड नहीं होती।">
+<meta name="theme-color" content="#d9480f">
+<link rel="canonical" href="https://nextgrade.in/tools/pdf-to-text/">
+<meta property="og:title" content="PDF से टेक्स्ट निकालें — PDF to Text | NextGrade">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/css/6a45250a9a38.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PDF to Text Converter","url":"https://nextgrade.in/tools/pdf-to-text/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script type="application/ld+json" id="faqLd"></script>
+<style>
+:root { --bg: #fff4e6; --card: #fff; --ink: #3d1a05; --muted: #7a4a2a; --brand: #d9480f; --line: #ffd8a8; --soft: #fff9f0; --ok: #2b8a3e; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px 24px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input { font: inherit; }
+.langsel { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin: 14px 0; box-shadow: 0 6px 20px rgba(217, 72, 15, .08); }
+.drop { border: 2px dashed var(--line); border-radius: 16px; padding: 22px 14px; text-align: center; background: var(--soft); }
+.drop.over { border-color: var(--brand); background: var(--soft); }
+.pick { display: inline-block; padding: 14px 22px; font-size: 18px; font-weight: 800; border-radius: 14px; background: var(--brand); color: #fff; cursor: pointer; border: 0; }
+.dropHint { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+.fileInfo { font-weight: 600; margin: 10px 0 0; overflow-wrap: anywhere; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-top: 12px; }
+.row label { font-size: 14px; font-weight: 600; color: var(--muted); display: flex; flex-direction: column; gap: 4px; flex: 1 1 200px; }
+.row input[type=text], .row input[type=search] { padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; width: 100%; color: var(--ink); }
+.chk { flex-direction: row !important; align-items: center; gap: 8px !important; flex: 0 1 auto !important; }
+.chk input { width: 18px; height: 18px; accent-color: var(--brand); }
+.btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 12px; padding: 9px 14px; cursor: pointer; font-weight: 700; }
+.btn.main { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.go { display: block; width: 100%; margin-top: 14px; padding: 15px; font-size: 19px; font-weight: 800; border: 0; border-radius: 16px; background: var(--brand); color: #fff; cursor: pointer; }
+.go:disabled { background: #adb5bd; cursor: not-allowed; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.stats { color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+.out { margin-top: 12px; max-height: 70vh; overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); padding: 4px 12px 12px; }
+.pg h3 { font-size: 14px; margin: 12px 0 4px; color: var(--brand); position: sticky; top: 0; background: var(--soft); padding: 4px 0; }
+.pg pre { white-space: pre-wrap; word-break: break-word; font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; font-size: 15px; margin: 0; }
+.pg .empty { color: var(--warn); font-size: 14px; font-style: italic; }
+mark { background: #ffe066; color: inherit; border-radius: 3px; }
+mark.cur { background: #ff922b; }
+.note { border-radius: 12px; padding: 10px 12px; margin: 10px 0; font-size: 15px; }
+.note.err { background: #fff5f5; border: 1px solid #ffc9c9; color: #a61e1e; }
+.note.ok { background: #ebfbee; border: 1px solid #b2f2bb; color: #1b5e20; }
+.note.tip { background: var(--soft); border: 1px solid #ffe066; }
+.note.warn { background: var(--soft); border: 1px solid #ffc078; }
+.note a, .info a { color: var(--brand); font-weight: 600; }
+.hidden { display: none !important; }
+.prog { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 10px; }
+.prog i { display: block; height: 100%; width: 0; background: var(--brand); transition: width .15s; }
+.info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 8px 0 6px; }
+details.faq { border-top: 1px solid var(--line); padding: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin: 18px 0; }
+footer a { color: var(--muted); }
+#selftest { white-space: pre-wrap; background: #111; color: #9f9; padding: 10px; font-size: 12px; border-radius: 8px; }
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script><style id="ngc-css">.ngc{font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.7;color:var(--text);-webkit-text-size-adjust:100%}.ngc *{box-sizing:border-box}.ngc a{color:var(--brand)}.ngc[hidden]{display:none!important}.ngc-top{position:sticky;top:0;z-index:1000}.ngc{width:100%;align-self:stretch;flex:0 0 auto;text-align:left}.ngc .site-head,.ngc .site-foot{display:block;margin:0;justify-content:initial;align-items:initial}.ngc .site-head{position:relative;background:var(--bg);padding:0}.ngc details{background:none;border:0;padding:0;margin:0;border-radius:0;box-shadow:none}.ngc summary{background:none;border:0;margin:0}.ngc ul,.ngc li{margin:0}.ngc h4{font-family:inherit;line-height:1.3}.ngc nav{background:none;border:0;padding:0}.ngc .site-foot{text-align:left}.ngc .theme-btn{display:none}
+.ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  --max: 1080px;
+}
+@media (prefers-color-scheme: dark){.ngc{
+    --bg: #17120e;
+    --surface: #211a14;
+    --text: #f4ebe1;
+    --muted: #b9a998;
+    --line: #3a2f25;
+    --brand: #ff8a4c;
+    --brand-ink: #1b120b;
+    --accent: #b197fc;
+    --soft: #2b2017;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }}
+:root[data-theme="light"] .ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  color-scheme: light;
+}
+:root[data-theme="dark"] .ngc{
+  --bg: #17120e;
+  --surface: #211a14;
+  --text: #f4ebe1;
+  --muted: #b9a998;
+  --line: #3a2f25;
+  --brand: #ff8a4c;
+  --brand-ink: #1b120b;
+  --accent: #b197fc;
+  --soft: #2b2017;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+.ngc .theme-btn{ display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+.ngc .theme-btn:hover{ border-color: var(--brand); }
+.ngc .theme-btn .t-sun{ display: none; }
+:root[data-theme="dark"] .ngc .theme-btn .t-sun{ display: inline; }
+:root[data-theme="dark"] .ngc .theme-btn .t-moon{ display: none; }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ngc .theme-btn .t-sun{ display: inline; }:root:not([data-theme="light"]) .ngc .theme-btn .t-moon{ display: none; }}
+.ngc .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+.ngc .site-head{ position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.ngc .site-head .wrap{ display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+.ngc .logo{ display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+.ngc .logo-mark{ width: 34px; height: 34px; display: block; filter: drop-shadow(0 3px 6px rgba(217, 72, 15, 0.3)); }
+.ngc .logo b{ color: #e8590c; font-weight: 800; }
+.ngc .nav{ display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
+.ngc .nav > a,.ngc .nav-group > summary{ color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.ngc .nav-group > summary{ list-style: none; display: flex; align-items: center; gap: 4px; user-select: none; }
+.ngc .nav-group > summary::-webkit-details-marker{ display: none; }
+.ngc .nav-group > summary::after{ content: '▾'; font-size: 11px; color: var(--muted); transition: transform .15s; }
+.ngc .nav-group[open] > summary::after{ transform: rotate(180deg); }
+.ngc .nav > a:hover,.ngc .nav > a[aria-current="page"],.ngc .nav-group > summary:hover,.ngc .nav-group > summary[aria-current="page"],.ngc .nav-group[open] > summary{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group{ position: relative; }
+.ngc .nav-group ul{ position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; list-style: none; margin: 0; padding: 6px; min-width: 210px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);; max-height: calc(100vh - 90px); overflow-y: auto; overscroll-behavior: contain; }
+.ngc .nav-group li a{ display: block; padding: 9px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.ngc .nav-group li a:hover,.ngc .nav-group li a:focus-visible{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group li a[aria-current="page"]{ color: var(--brand); }
+.ngc .nav-group li:first-child a{ border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; margin-bottom: 4px; }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: column; align-items: flex-start; padding-top: 8px; padding-bottom: 8px; gap: 4px; }.ngc .nav{ margin-left: -10px; }.ngc .nav > a,.ngc .nav-group > summary{ font-size: 14px; padding: 5px 8px; }.ngc .nav-group{ position: static; }.ngc .nav-group ul{ left: 16px; right: 16px; top: 100%; min-width: 0; }.ngc .nav-group li a{ white-space: normal; }}
+.ngc .site-foot{ border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0; font-size: 15px; color: var(--muted); }
+.ngc .site-foot .wrap{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.ngc .site-foot nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+.ngc .site-foot a{ color: var(--muted); }
+.ngc .head-right{ display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.ngc .lang-menu{ position: relative; }
+.ngc .lang-menu summary{ list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); white-space: nowrap; }
+.ngc .lang-menu summary::-webkit-details-marker{ display: none; }
+.ngc .lang-menu summary::after{ content: '▾'; font-size: 12px; color: var(--muted); }
+.ngc .lang-menu[open] summary{ border-color: var(--brand); }
+.ngc .lang-menu ul{ position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; list-style: none; margin: 0; padding: 6px; min-width: 160px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.ngc .lang-menu li a{ display: block; padding: 8px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; }
+.ngc .lang-menu li a:hover{ background: var(--soft); }
+.ngc .lang-menu li a[aria-current="true"]{ color: var(--brand); }
+@media (max-width: 640px){.ngc .site-head .wrap{ position: relative; }.ngc .head-right{ width: 100%; }.ngc .lang-menu{ position: absolute; top: 8px; right: 16px; }}
+.ngc .menu-btn{ display: none; }
+.ngc .site-foot{ background: var(--surface); }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: row; align-items: center; flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; min-height: 56px; }.ngc .head-right{ width: auto; gap: 6px; }.ngc .lang-menu{ position: relative; top: auto; right: auto; }.ngc .menu-btn{ display: grid; place-items: center; width: 42px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 20px; cursor: pointer; }.ngc .nav{ display: none; }.ngc.menu-open .nav{ display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 10px 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(0, 0, 0, .12); max-height: calc(100vh - 56px); overflow-y: auto; }.ngc.menu-open .nav > a,.ngc.menu-open .nav-group > summary{ font-size: 16px; padding: 12px 12px; }.ngc.menu-open .nav-group ul{ position: static; box-shadow: none; border: 0; padding: 0 0 6px 12px; background: transparent;; max-height: none; overflow: visible; }.ngc.menu-open .nav-group li:first-child a{ border-bottom: 0; margin-bottom: 0; }}
+.ngc main > .wrap > section:not([class]){ padding: 10px 0; }
+.ngc main > .wrap > section > h2:first-child{ margin-top: 22px; }
+.ngc .site-foot{ padding: 36px 0 24px; }
+.ngc .site-foot .wrap{ display: block; }
+.ngc .foot-cols{ display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 24px; }
+.ngc .foot-cols h4{ margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--text); }
+.ngc .foot-cols nav{ display: flex; flex-direction: column; gap: 8px; }
+.ngc .foot-cols nav a{ text-decoration: none; }
+.ngc .foot-cols nav a:hover{ color: var(--brand); }
+.ngc .foot-brand .logo{ text-decoration: none; }
+.ngc .foot-brand p{ margin: 10px 0 0; font-size: 14px; line-height: 1.6; max-width: 280px; }
+.ngc .foot-bottom{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
+.ngc .foot-bottom nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 900px){.ngc .foot-cols{ grid-template-columns: 1fr 1fr; }.ngc .foot-brand{ grid-column: 1 / -1; }}
+.ngc .foot-bottom a{ text-decoration: none; }
+.ngc .foot-bottom a:hover{ color: var(--brand); }
+@media (max-width: 440px){.ngc .head-right{ gap: 5px; }.ngc .lang-menu summary{ padding: 6px 9px; gap: 4px; }.ngc .theme-btn,.ngc .menu-btn{ width: 36px; height: 36px; }.ngc .lang-menu summary::after{ display: none; }}
+@media (max-width: 400px){.ngc .logo{ font-size: 18px; gap: 6px; }.ngc .logo-mark{ width: 30px; height: 30px; }}</style><style id="ngc-tool">header:not(.site-head):has(> a.brand):has(> select.langsel){display:none!important}footer:not(.site-foot){display:none!important}header:not(.site-head)>a.brand,header:not(.site-head) select.langsel{display:none!important}:where(h1,h2,h3):not(.ngc *){font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif!important;letter-spacing:-.01em}:where(h1):not(.ngc *){font-weight:800}.ng-busy{width:22px;height:22px;border:3px solid #eadfce;border-top-color:#e8590c;border-radius:50%;animation:ngbusy .8s linear infinite;flex:none;align-self:center;margin-right:4px}.ng-busy[hidden]{display:none!important}@keyframes ngbusy{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.ng-busy{animation-duration:2.4s}}</style><script>(function(){var n=0,t=0;function show(o){document.querySelectorAll('.ng-busy').forEach(function(b){b.hidden=!o;});}
+window.ngBusy=function(p){if(!p||typeof p.then!=='function')return p;n++;if(!t)t=setTimeout(function(){t=0;if(n)show(true);},150);var done=function(){n--;if(!n){if(t){clearTimeout(t);t=0;}show(false);}};p.then(done,done);return p;};})();</script><style id="ngc-colors">@media (prefers-color-scheme: light){:root:root:not([data-theme=dark]){--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#fffaf3!important}}@media (prefers-color-scheme: dark){:root:root:not([data-theme=light]){--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html:not([data-theme=light]),html:not([data-theme=light]) body{background:#17120e!important}}:root:root[data-theme=light]{--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html[data-theme=light],html[data-theme=light] body{background:#fffaf3!important}:root:root[data-theme=dark]{--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html[data-theme=dark],html[data-theme=dark] body{background:#17120e!important}:where(button,select,input,textarea):where(:not(.ngc *)){color:var(--ink,inherit)}</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c79c0e96af3466f826210eb91f124a0"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<div class="ngc ngc-top" data-ngc="hi"><header class="site-head"><div class="wrap">
+<a class="logo" href="/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="काम चल रहा है…" title="काम चल रहा है…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/">होम</a><details class="nav-group"><summary>कहानियाँ</summary><ul><li><a href="/kahani/">सभी कहानियाँ</a></li><li><a href="/kahani/panchatantra/">पंचतंत्र</a></li><li><a href="/kahani/akbar-birbal/">अकबर-बीरबल</a></li><li><a href="/kahani/tenali-raman/">तेनाली राम</a></li><li><a href="/kahani/jataka/">जातक कथाएँ</a></li><li><a href="/kahani/aesop/">ईसप की कहानियाँ</a></li><li><a href="/kahani/lok-katha/">लोक कथाएँ</a></li></ul></details><details class="nav-group"><summary>पढ़ाई</summary><ul><li><a href="/nibandh/">निबंध</a></li><li><a href="/speech/">भाषण</a></li><li><a href="/paheliyan/">पहेलियाँ</a></li><li><a href="/full-form/">फुल फॉर्म</a></li><li><a href="/naam/">बच्चों के नाम</a></li><li><a href="/vilom-shabd/">विलोम शब्द</a></li><li><a href="/paryayvachi-shabd/">पर्यायवाची शब्द</a></li><li><a href="/muhavare/">मुहावरे</a></li><li><a href="/application/">एप्लीकेशन फ़ॉर्मेट</a></li></ul></details><details class="nav-group"><summary>त्योहार</summary><ul><li><a href="/festivals/">सभी त्योहार</a></li><li><a href="/festivals/2027/">त्योहार 2027 कब है</a></li><li><a href="/kitne-din-baaki/">कितने दिन बाक़ी</a></li><li><a href="/calendar/2027/">कैलेंडर 2027</a></li><li><a href="/holidays/2027/">छुट्टियाँ 2027</a></li><li><a href="/bangla-tarikh/">आज की बांग्ला तारीख़</a></li><li><a href="/wishes/">शुभकामनाएँ</a></li><li><a href="/wish-card/">बधाई कार्ड</a></li><li><a href="/shaadi-card/">शादी कार्ड</a></li><li><a href="/naam-wali-image/">नाम वाली इमेज</a></li><li><a href="/islamic-calendar/">इस्लामी कैलेंडर</a></li></ul></details><details class="nav-group"><summary>गेम्स</summary><ul><li><a href="/games/">सभी गेम्स</a></li><li><a href="/khel/">देसी खेलों के नियम</a></li></ul></details><details class="nav-group"><summary>सीखो-खेलो</summary><ul><li><a href="/kids/">सभी विषय</a></li><li><a href="/kids/ginti/">गिनती 1 से 100</a></li><li><a href="/kids/pahade/">पहाड़े 2 से 20</a></li><li><a href="/kids/abc/">ABC — अंग्रेज़ी अक्षर</a></li><li><a href="/kids/hindi-varnamala/">क-ख-ग — हिंदी वर्णमाला</a></li><li><a href="/kids/barakhadi/">बारहखड़ी (क का कि की)</a></li><li><a href="/kids/matra/">मात्रा वाले शब्द</a></li><li><a href="/kids/bangla-bornomala/">बांग्ला वर्णमाला (অ-আ-ক-খ)</a></li><li><a href="/kids/urdu-haroof/">उर्दू हुरूफ़ (अलिफ़ बे पे)</a></li><li><a href="/tools/jaadui-slate/?lang=hi">जादुई स्लेट</a></li></ul></details><details class="nav-group"><summary>टूल्स</summary><ul><li><a href="/tools/">सभी टूल्स</a></li><li><a href="/tools/card-print/?lang=hi">कार्ड प्रिंट (आधार, PAN)</a></li><li><a href="/calculator/">कैलकुलेटर</a></li><li><a href="/mausam/">मौसम</a></li><li><a href="/sarkari-guide/">सरकारी गाइड</a></li><li><a href="/kaise-karein/">कैसे करें</a></li><li><a href="/number-in-words/">नंबर शब्दों में</a></li><li><a href="/desi-naap/">देसी नाप-तोल</a></li><li><a href="/ghar-banane-ka-kharcha/">घर बनाने का ख़र्च</a></li><li><a href="/solar-calculator/">सोलर कैलकुलेटर</a></li><li><a href="/inverter-calculator/">इन्वर्टर कैलकुलेटर</a></li><li><a href="/rto/">RTO कोड</a></li><li><a href="/time/">दुनिया का समय</a></li><li><a href="/sunrise-sunset/">सूर्योदय-सूर्यास्त तुलना</a></li><li><a href="/currency/">विदेशी मुद्रा → रुपया</a></li><li><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a></li><li><a href="/nuskhe/">घरेलू नुस्खे</a></li><li><a href="/surya-namaskar/">सूर्य नमस्कार</a></li><li><a href="/pranayam/">प्राणायाम</a></li><li><a href="/apps/">ऐप्स</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="भाषा">🌐 <span>हिंदी</span></summary><ul><li><a href="/tools/pdf-to-text/?lang=hi" hreflang="hi" lang="hi" aria-current="true">हिंदी ✓</a></li><li><a href="/tools/pdf-to-text/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/pdf-to-text/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/pdf-to-text/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="डार्क / लाइट मोड" title="डार्क / लाइट मोड"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="मेनू">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="en" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/en/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="Working…" title="Working…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/en/">Home</a><details class="nav-group"><summary>Stories</summary><ul><li><a href="/en/kahani/">All stories</a></li><li><a href="/en/kahani/panchatantra/">Panchatantra</a></li><li><a href="/en/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/en/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/en/kahani/jataka/">Jataka Tales</a></li><li><a href="/en/kahani/aesop/">Aesop's Fables</a></li><li><a href="/en/kahani/lok-katha/">Folk Tales</a></li></ul></details><details class="nav-group"><summary>Study</summary><ul><li><a href="/en/nibandh/">Essays</a></li><li><a href="/en/speech/">Speeches</a></li><li><a href="/en/paheliyan/">Riddles</a></li><li><a href="/en/full-form/">Full Forms</a></li><li><a href="/en/naam/">Baby Names</a></li><li><a href="/en/vilom-shabd/">Vilom Shabd</a></li><li><a href="/en/paryayvachi-shabd/">Paryayvachi Shabd</a></li><li><a href="/en/muhavare/">Muhavare</a></li><li><a href="/en/application/">Application formats</a></li></ul></details><details class="nav-group"><summary>Festivals</summary><ul><li><a href="/en/festivals/">All festivals</a></li><li><a href="/en/festivals/2027/">Festival dates 2027</a></li><li><a href="/en/kitne-din-baaki/">Days left</a></li><li><a href="/en/calendar/2027/">Calendar 2027</a></li><li><a href="/en/holidays/2027/">Holidays 2027</a></li><li><a href="/en/bangla-tarikh/">Bangla date today</a></li><li><a href="/en/wishes/">Wishes</a></li><li><a href="/en/wish-card/">Wish Card</a></li><li><a href="/en/shaadi-card/">Shaadi Card</a></li><li><a href="/en/naam-wali-image/">Name on image</a></li><li><a href="/en/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/en/games/">All games</a></li><li><a href="/en/khel/">Rules of desi games</a></li></ul></details><details class="nav-group"><summary>Learn &amp; Play</summary><ul><li><a href="/en/kids/">All topics</a></li><li><a href="/en/kids/ginti/">Numbers 1 to 100</a></li><li><a href="/en/kids/pahade/">Tables 2 to 20</a></li><li><a href="/en/kids/abc/">ABC — Alphabet</a></li><li><a href="/en/kids/hindi-varnamala/">Hindi Alphabet (Varnamala)</a></li><li><a href="/en/kids/barakhadi/">Hindi Barakhadi (Ka Kaa Ki Kee)</a></li><li><a href="/en/kids/matra/">Hindi Matra Words</a></li><li><a href="/en/kids/bangla-bornomala/">Bengali Alphabet (Bornomala)</a></li><li><a href="/en/kids/urdu-haroof/">Urdu Alphabet (Alif Be Pe)</a></li><li><a href="/tools/jaadui-slate/?lang=en">Magic Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/en/tools/">All tools</a></li><li><a href="/tools/card-print/?lang=en">Card print (Aadhaar, PAN)</a></li><li><a href="/en/calculator/">Calculators</a></li><li><a href="/en/mausam/">Weather</a></li><li><a href="/en/sarkari-guide/">Government guides</a></li><li><a href="/en/kaise-karein/">How-to guides</a></li><li><a href="/en/number-in-words/">Number in words</a></li><li><a href="/en/desi-naap/">Desi units</a></li><li><a href="/en/ghar-banane-ka-kharcha/">House construction cost</a></li><li><a href="/en/solar-calculator/">Solar calculator</a></li><li><a href="/en/inverter-calculator/">Inverter calculator</a></li><li><a href="/en/rto/">RTO codes</a></li><li><a href="/en/time/">World time</a></li><li><a href="/en/sunrise-sunset/">Sunrise-sunset compare</a></li><li><a href="/en/currency/">Currency to rupee</a></li><li><a href="/en/ghoomne-ki-jagah/">Places to visit</a></li><li><a href="/en/nuskhe/">Home remedies</a></li><li><a href="/en/surya-namaskar/">Surya Namaskar</a></li><li><a href="/en/pranayam/">Pranayam</a></li><li><a href="/en/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Language">🌐 <span>English</span></summary><ul><li><a href="/tools/pdf-to-text/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/pdf-to-text/?lang=en" hreflang="en" lang="en" aria-current="true">English ✓</a></li><li><a href="/tools/pdf-to-text/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/pdf-to-text/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="hinglish" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/hinglish/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="Kaam chal raha hai…" title="Kaam chal raha hai…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/hinglish/">Home</a><details class="nav-group"><summary>Kahaniyan</summary><ul><li><a href="/hinglish/kahani/">Sabhi kahaniyan</a></li><li><a href="/hinglish/kahani/panchatantra/">Panchatantra</a></li><li><a href="/hinglish/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/hinglish/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/hinglish/kahani/jataka/">Jataka Kathayein</a></li><li><a href="/hinglish/kahani/aesop/">Aesop ki Kahaniyan</a></li><li><a href="/hinglish/kahani/lok-katha/">Lok Kathayein</a></li></ul></details><details class="nav-group"><summary>Padhai</summary><ul><li><a href="/hinglish/nibandh/">Nibandh</a></li><li><a href="/hinglish/speech/">Bhashan</a></li><li><a href="/hinglish/paheliyan/">Paheliyan</a></li><li><a href="/hinglish/full-form/">Full Forms</a></li><li><a href="/hinglish/naam/">Baby Names</a></li></ul></details><details class="nav-group"><summary>Tyohaar</summary><ul><li><a href="/hinglish/festivals/">Sabhi tyohaar</a></li><li><a href="/hinglish/festivals/2027/">Tyohaar 2027 kab hai</a></li><li><a href="/hinglish/kitne-din-baaki/">Kitne din baaki</a></li><li><a href="/hinglish/calendar/2027/">Calendar 2027</a></li><li><a href="/hinglish/holidays/2027/">Chhuttiyan 2027</a></li><li><a href="/hinglish/bangla-tarikh/">Aaj ki Bangla tarikh</a></li><li><a href="/hinglish/wishes/">Wishes</a></li><li><a href="/hinglish/wish-card/">Wish Card</a></li><li><a href="/hinglish/shaadi-card/">Shaadi Card</a></li><li><a href="/hinglish/naam-wali-image/">Naam wali image</a></li><li><a href="/hinglish/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/hinglish/games/">Sabhi games</a></li><li><a href="/hinglish/khel/">Desi khelon ke niyam</a></li></ul></details><details class="nav-group"><summary>Seekho-Khelo</summary><ul><li><a href="/hinglish/kids/">Sabhi topics</a></li><li><a href="/hinglish/kids/ginti/">Ginti 1 se 100</a></li><li><a href="/hinglish/kids/pahade/">Pahade 2 se 20</a></li><li><a href="/hinglish/kids/abc/">ABC Alphabet</a></li><li><a href="/hinglish/kids/hindi-varnamala/">Ka Kha Ga — Hindi Varnamala</a></li><li><a href="/hinglish/kids/barakhadi/">Barakhadi — Ka Kaa Ki Kee</a></li><li><a href="/hinglish/kids/matra/">Matra wale Shabd</a></li><li><a href="/hinglish/kids/bangla-bornomala/">Bangla Bornomala</a></li><li><a href="/hinglish/kids/urdu-haroof/">Urdu Haroof — Alif Be Pe</a></li><li><a href="/tools/jaadui-slate/?lang=hinglish">Jaadui Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/hinglish/tools/">Sabhi tools</a></li><li><a href="/tools/card-print/?lang=hinglish">Card print (Aadhaar, PAN)</a></li><li><a href="/hinglish/calculator/">Calculators</a></li><li><a href="/hinglish/mausam/">Mausam</a></li><li><a href="/hinglish/sarkari-guide/">Sarkari guide</a></li><li><a href="/hinglish/kaise-karein/">Kaise karein</a></li><li><a href="/hinglish/number-in-words/">Number in words</a></li><li><a href="/hinglish/desi-naap/">Desi naap-tol</a></li><li><a href="/hinglish/ghar-banane-ka-kharcha/">Ghar banane ka kharcha</a></li><li><a href="/hinglish/solar-calculator/">Solar calculator</a></li><li><a href="/hinglish/inverter-calculator/">Inverter calculator</a></li><li><a href="/hinglish/rto/">RTO code</a></li><li><a href="/hinglish/time/">Duniya ka time</a></li><li><a href="/hinglish/sunrise-sunset/">Sunrise-sunset tulna</a></li><li><a href="/hinglish/currency/">Videshi currency → Rupaya</a></li><li><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a></li><li><a href="/hinglish/nuskhe/">Gharelu nuskhe</a></li><li><a href="/hinglish/surya-namaskar/">Surya Namaskar</a></li><li><a href="/hinglish/pranayam/">Pranayam</a></li><li><a href="/hinglish/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Bhasha">🌐 <span>Hinglish</span></summary><ul><li><a href="/tools/pdf-to-text/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/pdf-to-text/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/pdf-to-text/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn" aria-current="true">Hinglish ✓</a></li><li><a href="/tools/pdf-to-text/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="bn" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/bn/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="কাজ চলছে…" title="কাজ চলছে…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/bn/">হোম</a><details class="nav-group"><summary>গল্প</summary><ul><li><a href="/bn/kahani/">সব গল্প</a></li><li><a href="/bn/kahani/panchatantra/">পঞ্চতন্ত্র</a></li><li><a href="/bn/kahani/akbar-birbal/">আকবর-বীরবল</a></li><li><a href="/bn/kahani/tenali-raman/">তেনালি রামন</a></li><li><a href="/bn/kahani/jataka/">জাতকের গল্প</a></li><li><a href="/bn/kahani/aesop/">ঈশপের গল্প</a></li><li><a href="/bn/kahani/lok-katha/">লোককথা</a></li></ul></details><details class="nav-group"><summary>পড়াশোনা</summary><ul><li><a href="/bn/nibandh/">রচনা</a></li><li><a href="/bn/speech/">বক্তৃতা</a></li><li><a href="/bn/paheliyan/">ধাঁধা</a></li><li><a href="/bn/full-form/">ফুল ফর্ম</a></li><li><a href="/bn/naam/">শিশুর নাম</a></li></ul></details><details class="nav-group"><summary>উৎসব</summary><ul><li><a href="/bn/festivals/">সব উৎসব</a></li><li><a href="/bn/festivals/2027/">উৎসবের তারিখ 2027</a></li><li><a href="/bn/kitne-din-baaki/">আর কত দিন</a></li><li><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a></li><li><a href="/bn/holidays/2027/">ছুটি 2027</a></li><li><a href="/bn/bangla-tarikh/">আজকের বাংলা তারিখ</a></li><li><a href="/bn/wishes/">শুভেচ্ছা</a></li><li><a href="/bn/wish-card/">উইশ কার্ড</a></li><li><a href="/bn/shaadi-card/">বিয়ের কার্ড</a></li><li><a href="/bn/naam-wali-image/">নামের ছবি</a></li><li><a href="/bn/islamic-calendar/">ইসলামি ক্যালেন্ডার</a></li></ul></details><details class="nav-group"><summary>গেম</summary><ul><li><a href="/bn/games/">সব গেম</a></li><li><a href="/bn/khel/">দেশি খেলার নিয়ম</a></li></ul></details><details class="nav-group"><summary>শেখো-খেলো</summary><ul><li><a href="/bn/kids/">সব বিষয়</a></li><li><a href="/bn/kids/ginti/">সংখ্যা ১ থেকে ১০০ (গণনা)</a></li><li><a href="/bn/kids/pahade/">নামতা ২ থেকে ২০</a></li><li><a href="/bn/kids/abc/">ABC — ইংরেজি বর্ণ</a></li><li><a href="/bn/kids/hindi-varnamala/">হিন্দি বর্ণমালা (ক-খ-গ)</a></li><li><a href="/bn/kids/barakhadi/">হিন্দি বারাখড়ি (ক কা কি কী)</a></li><li><a href="/bn/kids/matra/">হিন্দি মাত্রার শব্দ</a></li><li><a href="/bn/kids/bangla-bornomala/">বাংলা বর্ণমালা — অ আ ক খ</a></li><li><a href="/bn/kids/urdu-haroof/">উর্দু বর্ণমালা (আলিফ বে পে)</a></li><li><a href="/tools/jaadui-slate/?lang=bn">জাদু স্লেট</a></li></ul></details><details class="nav-group"><summary>টুলস</summary><ul><li><a href="/bn/tools/">সব টুলস</a></li><li><a href="/tools/card-print/?lang=bn">কার্ড প্রিন্ট (আধার, PAN)</a></li><li><a href="/bn/calculator/">ক্যালকুলেটর</a></li><li><a href="/bn/mausam/">আবহাওয়া</a></li><li><a href="/bn/sarkari-guide/">সরকারি গাইড</a></li><li><a href="/bn/kaise-karein/">কীভাবে করবেন</a></li><li><a href="/bn/number-in-words/">সংখ্যা কথায়</a></li><li><a href="/bn/desi-naap/">দেশি মাপ-ওজন</a></li><li><a href="/bn/ghar-banane-ka-kharcha/">বাড়ি তৈরির খরচ</a></li><li><a href="/bn/solar-calculator/">সোলার ক্যালকুলেটর</a></li><li><a href="/bn/inverter-calculator/">ইনভার্টার ক্যালকুলেটর</a></li><li><a href="/bn/rto/">RTO কোড</a></li><li><a href="/bn/time/">বিশ্বের সময়</a></li><li><a href="/bn/sunrise-sunset/">সূর্যোদয়-সূর্যাস্ত তুলনা</a></li><li><a href="/bn/currency/">বিদেশি মুদ্রা → টাকা</a></li><li><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a></li><li><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a></li><li><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a></li><li><a href="/bn/pranayam/">প্রাণায়াম</a></li><li><a href="/bn/apps/">অ্যাপ</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="ভাষা">🌐 <span>বাংলা</span></summary><ul><li><a href="/tools/pdf-to-text/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/pdf-to-text/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/pdf-to-text/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/pdf-to-text/?lang=bn" hreflang="bn" lang="bn" aria-current="true">বাংলা ✓</a></li></ul></details><button class="theme-btn" type="button" aria-label="ডার্ক / লাইট মোড" title="ডার্ক / লাইট মোড"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="মেনু">☰</button></div>
+</div></header></div>
+<div class="wrap">
+  <header>
+    <a class="brand" id="home" href="https://nextgrade.in/tools/">📝 NextGrade Tools<small data-t="brandSub">फ़्री टूल्स · कुछ अपलोड नहीं होता</small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title">📝 PDF से टेक्स्ट निकालें</h1>
+  <p class="sub" data-t="sub">PDF चुनिए — उसका सारा टेक्स्ट लाइन-दर-लाइन यहाँ आ जाएगा। कॉपी कीजिए, .txt डाउनलोड कीजिए या अंदर कोई शब्द खोजिए।</p>
+  <div class="privacy">🔒 <span data-t="privacy">PDF आपके फ़ोन या कंप्यूटर के अंदर ही पढ़ी जाती है। फ़ाइल हमारे सर्वर पर नहीं जाती।</span></div>
+
+  <div class="card">
+    <div class="drop" id="drop">
+      <label class="pick"><span data-t="pick">📄 PDF चुनिए</span><input type="file" id="file" accept="application/pdf,.pdf" hidden></label>
+      <p class="dropHint" data-t="dropHint">या PDF को यहाँ खींचकर छोड़िए</p>
+      <p class="fileInfo hidden" id="fileInfo"></p>
+    </div>
+    <div class="note err hidden" id="err"></div>
+
+    <div class="row">
+      <label><span data-t="rangeL">कौन-से पेज (ख़ाली = सारे; जैसे 1-3, 5)</span><input type="text" id="range" inputmode="text" autocomplete="off" placeholder="1-3, 5"></label>
+      <label class="chk"><input type="checkbox" id="heads" checked><span data-t="headsL">हर पेज का नाम ऊपर लिखें</span></label>
+    </div>
+    <button class="go" id="goBtn" type="button" disabled></button>
+    <div class="prog hidden" id="prog"><i id="progBar"></i></div>
+
+    <div id="result" class="hidden">
+      <p class="stats" id="stats"></p>
+      <div class="note warn hidden" id="scanNote"></div>
+      <div class="note warn hidden" id="kdNote"></div>
+      <div class="row">
+        <label><span data-t="findL"></span><input type="search" id="find" autocomplete="off"></label>
+      </div>
+      <p class="stats" id="findInfo"></p>
+      <div class="acts">
+        <button class="btn main" id="copyBtn" type="button" data-t="copy"></button>
+        <button class="btn" id="dlBtn" type="button" data-t="dl"></button>
+      </div>
+      <div class="note ok hidden" id="done"></div>
+      <div class="out" id="out"></div>
+    </div>
+    <div class="note tip" id="tip">टिप: हिंदी या बांग्ला टेक्स्ट में कभी-कभी मात्रा आगे-पीछे दिखती है — यह PDF बनाने वाले फ़ॉन्ट की वजह से होता है। ऐसे में image-to-text (OCR) से निकला टेक्स्ट अक्सर ज़्यादा साफ़ आता है।</div>
+  </div>
+
+  <section class="info" id="article"><h2>PDF से टेक्स्ट क्यों निकालें?</h2><p>PDF पढ़ने के लिए अच्छी है, पर उसका टेक्स्ट बदलना मुश्किल होता है। कभी किसी नोटिस का पैराग्राफ़ WhatsApp पर भेजना होता है, कभी पुराने रिज़्यूमे का टेक्स्ट नए फ़ॉर्मेट में डालना होता है, कभी सरकारी सर्कुलर की कुछ लाइनें अपनी अर्ज़ी में चाहिए होती हैं, और कभी ई-बुक के नोट्स बनाने होते हैं। हर बार PDF से एक-एक लाइन चुनकर कॉपी करना फ़ोन पर बहुत थकाने वाला काम है — और अक्सर लाइन बीच में टूट जाती है। यह टूल पूरी PDF या आपके चुने हुए पेज एक साथ पढ़कर सारा टेक्स्ट साफ़ लाइनों में दे देता है, जिसे आप एक टैप में कॉपी या .txt फ़ाइल में सेव कर सकते हैं।</p>
+<h2>कैसे इस्तेमाल करें</h2><ul><li>“PDF चुनिए” दबाइए और फ़ाइल चुनिए। टूल बताता है कि उसमें कितने पेज हैं।</li><li>सारे पेज चाहिए तो पेज वाला ख़ाना ख़ाली छोड़िए। सिर्फ़ कुछ पेज चाहिए तो लिखिए, जैसे “2-4” या “1, 3, 7-9”।</li><li>“टेक्स्ट निकालें” दबाइए। हर पेज का टेक्स्ट अलग हिस्से में दिखेगा, ऊपर पेज का नंबर लिखा होगा।</li><li>“टेक्स्ट में खोजें” में कोई शब्द लिखिए — जैसे नाम, रोल नंबर या तारीख़ — और वह पीला होकर दिख जाएगा।</li><li>“सारा टेक्स्ट कॉपी करें” से क्लिपबोर्ड में लीजिए, या “.txt डाउनलोड करें” से फ़ाइल सेव कीजिए।</li></ul>
+<h2>लाइन और पैराग्राफ़ वैसे ही रहते हैं</h2><p>PDF के अंदर टेक्स्ट टुकड़ों में रखा होता है — हर टुकड़े के साथ बस उसकी जगह (x और y) लिखी होती है। इसलिए सीधे कॉपी करने पर कभी शब्द चिपक जाते हैं या लाइनें उलट-पुलट हो जाती हैं। यह टूल हर टुकड़े की जगह देखकर एक ही लाइन के टुकड़ों को बाएँ से दाएँ जोड़ता है, लाइनों को ऊपर से नीचे लगाता है, और जहाँ दो लाइनों के बीच बड़ा फ़ासला हो वहाँ नया पैराग्राफ़ बना देता है। टेबल वाली PDF में हर पंक्ति एक लाइन में आ जाती है, जिससे Excel या Google Sheet में डालना भी आसान रहता है।</p>
+<h2>स्कैन की हुई PDF में टेक्स्ट क्यों नहीं आता</h2><p>बहुत-सी PDF असल में फ़ोटो होती हैं — जैसे मोबाइल स्कैनर ऐप से बनी मार्कशीट, प्रिंटर से स्कैन किया हुआ हलफ़नामा, या फ़ोटोकॉपी की PDF। इनमें टेक्स्ट “लिखा” नहीं होता, सिर्फ़ अक्षरों की तस्वीर होती है। ऐसे पेज पर यह टूल साफ़ बता देता है कि टेक्स्ट नहीं मिला। इसका हल है OCR: पहले <a href="/tools/pdf-to-jpg/">PDF to JPG</a> से पेज को फ़ोटो बनाइए, फिर <a href="/tools/image-to-text/">Image to Text</a> टूल में डालिए, जो फ़ोटो से हिंदी, English और বাংলা अक्षर पहचान लेता है। वह भी आपके फ़ोन में ही चलता है।</p>
+<h2>पुरानी हिंदी PDF और कृतिदेव</h2><p>सरकारी दफ़्तरों, कोर्ट और कोचिंग की बहुत-सी पुरानी हिंदी PDF कृतिदेव (KrutiDev) जैसे फ़ॉन्ट में टाइप हुई हैं। दिखने में वे सही हिंदी लगती हैं, पर अंदर से उनका टेक्स्ट English अक्षर होता है — इसलिए निकालने पर “vkSj”, “gS”, “esa” जैसा अजीब टेक्स्ट आता है। यह PDF की कमी है, टूल की नहीं। यह टूल ऐसा टेक्स्ट पहचानकर आपको चेतावनी देता है। टेक्स्ट कॉपी करके <a href="/tools/krutidev/">KrutiDev से Unicode</a> टूल में डालिए, और सही हिंदी मिल जाएगी जिसे Google, WhatsApp और Word सब पढ़ सकते हैं।</p>
+<h2>कुछ काम की टिप्स</h2><ul><li>पासवर्ड वाली PDF (बैंक स्टेटमेंट, आधार, e-PAN) पहले पासवर्ड डालकर खोलिए और “Print → Save as PDF” से नई कॉपी बनाइए।</li><li>लंबी PDF है तो पहले सिर्फ़ ज़रूरी पेज चुनिए — फ़ोन पर जल्दी होगा।</li><li>निकाले गए टेक्स्ट के शब्द गिनने हैं? <a href="/tools/word-counter/">वर्ड काउंटर</a> में पेस्ट कीजिए।</li><li>टेक्स्ट सुनना है? <a href="/tools/text-to-speech/">टेक्स्ट टू स्पीच</a> में डाल दीजिए।</li><li>हिंदी टेक्स्ट में मात्रा गड़बड़ लगे, तो OCR वाला तरीक़ा आज़माइए।</li></ul>
+<p>यह टूल NextGrade team ने बनाया है। इसमें न साइन-अप है, न वॉटरमार्क, न पेज की सीमा — बस PDF चुनिए और टेक्स्ट लीजिए।</p></section>
+  <section class="info"><h2 data-t="faqH">अक्सर पूछे जाने वाले सवाल</h2><div id="faqList"><details class="faq"><summary>क्या PDF से टेक्स्ट निकालना फ़्री है?</summary><p>हाँ, पूरी तरह फ़्री। न साइन-अप, न सीमा, न वॉटरमार्क। टूल NextGrade team ने बनाया है।</p></details><details class="faq"><summary>क्या मेरी PDF कहीं अपलोड होती है?</summary><p>नहीं। PDF आपके फ़ोन या कंप्यूटर के ब्राउज़र में ही पढ़ी जाती है। इंटरनेट सिर्फ़ टूल खोलने के लिए चाहिए; फ़ाइल कहीं नहीं जाती।</p></details><details class="faq"><summary>स्कैन की हुई PDF से टेक्स्ट क्यों नहीं आया?</summary><p>स्कैन वाली PDF के पेज असल में फ़ोटो होते हैं, उनमें लिखा हुआ टेक्स्ट नहीं होता। PDF to JPG से पेज को फ़ोटो बनाइए, फिर Image to Text (OCR) टूल से टेक्स्ट निकालिए।</p></details><details class="faq"><summary>हिंदी PDF से अजीब English जैसा टेक्स्ट क्यों आया?</summary><p>वह PDF पुराने कृतिदेव फ़ॉन्ट में टाइप हुई है। टेक्स्ट कॉपी करके KrutiDev से Unicode टूल में डालिए, सही हिंदी मिल जाएगी।</p></details><details class="faq"><summary>क्या सिर्फ़ कुछ पेज का टेक्स्ट निकाल सकते हैं?</summary><p>हाँ। पेज वाले ख़ाने में “2-5” या “1, 4, 9” जैसा लिखिए। ख़ाली छोड़ने पर सारे पेज पढ़े जाते हैं।</p></details><details class="faq"><summary>पासवर्ड वाली PDF का टेक्स्ट कैसे निकालें?</summary><p>पहले PDF को पासवर्ड डालकर खोलिए और “Print → Save as PDF” से बिना पासवर्ड की कॉपी बनाइए। फिर वह कॉपी यहाँ चुनिए।</p></details></div></section>
+  <footer>© <span id="year">2027</span> NextGrade Tools · <span data-t="footer">PDF से टेक्स्ट निकालने का फ़्री टूल</span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/tools/image-to-text/">Image to text (OCR)</a> · <a href="https://nextgrade.in/tools/pdf-to-jpg/">PDF to JPG</a> · <a href="https://nextgrade.in/tools/krutidev/">KrutiDev to Unicode</a> · <a href="https://nextgrade.in/tools/word-counter/">Word counter</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a></footer>
+</div>
+<script>
+'use strict';
+// ---------- pure helpers (checked by ?selftest)
+// "1-3, 5, 8-" → sorted page numbers inside 1..max. Empty text = every page. Returns null if nothing valid.
+const parseRange = (s, max) => {
+  const str = String(s || '').trim();
+  if (!str) return Array.from({ length: max }, (_, i) => i + 1);
+  const set = new Set();
+  for (const part of str.split(/[,;\s]+/).filter(Boolean)) {
+    const m = part.match(/^(\d*)\s*[-–]\s*(\d*)$/);
+    if (m) {
+      let a = m[1] ? +m[1] : 1, b = m[2] ? +m[2] : max;
+      if (a > b) [a, b] = [b, a];
+      for (let p = Math.max(1, a); p <= Math.min(max, b); p++) set.add(p);
+    } else if (/^\d+$/.test(part)) { const p = +part; if (p >= 1 && p <= max) set.add(p); }
+  }
+  return set.size ? [...set].sort((x, y) => x - y) : null;
+};
+// pdf.js gives loose pieces of text with x/y. Put pieces on the same baseline into one line (left to right),
+// lines top to bottom, and leave a blank line where the gap between lines is big (a new paragraph).
+const toLines = (items) => {
+  const it = items.filter((i) => typeof i.str === 'string' && i.str.length).map((i) => ({
+    s: i.str, x: i.transform[4], y: i.transform[5], w: i.width || 0, h: Math.abs(i.transform[3]) || Math.abs(i.height) || 10,
+  }));
+  it.sort((a, b) => (Math.abs(b.y - a.y) > Math.min(a.h, b.h) * 0.5 ? b.y - a.y : a.x - b.x));
+  const lines = [];
+  for (const p of it) {
+    const L = lines[lines.length - 1];
+    if (L && Math.abs(L.y - p.y) <= Math.max(2, Math.min(L.h, p.h) * 0.5)) L.parts.push(p);
+    else lines.push({ y: p.y, h: p.h, parts: [p] });
+  }
+  let out = '', prevY = null, prevH = 0;
+  for (const L of lines) {
+    L.parts.sort((a, b) => a.x - b.x);
+    let txt = '', end = null;
+    for (const p of L.parts) {
+      if (end !== null && p.x - end > p.h * 0.2 && !/\s$/.test(txt) && !/^\s/.test(p.s)) txt += ' ';
+      txt += p.s; end = p.x + p.w;
+    }
+    txt = txt.replace(/[ \t]+$/g, '');
+    if (prevY !== null) out += (prevY - L.y > Math.max(prevH, L.h) * 1.9 ? '\n\n' : '\n');
+    out += txt; prevY = L.y; prevH = L.h;
+  }
+  return out.replace(/\n{3,}/g, '\n\n').trim();
+};
+const isEmptyText = (s) => !String(s || '').replace(/\s+/g, '');
+// Old Hindi PDFs typed in the KrutiDev font store Hindi as English letters ("vkSj" = "और"). Spot the common words.
+const KD_WORDS = ['vkSj', 'gS', 'esa', 'dks', 'ds', 'dh', 'dk', 'ls', 'fd', 'ugha', 'Hkh', 'rd', 'tks', 'Fkk', 'jgk', 'fy,', 'dj', 'gSa', 'ij', 'bl'];
+const looksKrutiDev = (s) => {
+  const words = String(s || '').split(/[\s.,;:!?()"'\u2018\u2019\u201c\u201d-]+/).filter(Boolean);
+  if (words.length < 8) return false;
+  const kd = words.filter((w) => KD_WORDS.includes(w)).length;
+  return kd >= 4 && kd / words.length > 0.08;
+};
+const countWords = (s) => String(s || '').split(/\s+/).filter(Boolean).length;
+const buildTxt = (pages, heads, label) => pages.map((p) => (heads ? `----- ${label(p.n)} -----\n` : '') + p.text).join(heads ? '\n\n' : '\n\n');
+const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Escaped HTML with every match of q (case-insensitive) in <mark>. Returns { html, n }.
+const markText = (text, q) => {
+  if (!q) return { html: escH(text), n: 0 };
+  const re = new RegExp(escRe(q), 'gi'); let n = 0, html = '', last = 0, m;
+  while ((m = re.exec(text))) { html += `${escH(text.slice(last, m.index))}<mark>${escH(m[0])}</mark>`; last = m.index + m[0].length; n++; if (!m[0].length) re.lastIndex++; }
+  return { html: html + escH(text.slice(last)), n };
+};
+const sizeTxt = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+const outName = (name) => `${(name || 'document').replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]+/g, '_') || 'document'}.txt`;
+
+const T = {
+  hinglish: {
+    brandSub: 'Free tools · kuch upload nahi hota', title: '📝 PDF se Text nikaalein',
+    sub: 'PDF chuniye — uska saara text line-by-line yahan aa jaayega. Copy kijiye, .txt download kijiye ya andar koi shabd khojiye.',
+    privacy: 'PDF aapke phone ya computer ke andar hi padhi jaati hai. File humare server par nahi jaati.',
+    pick: '📄 PDF chuniye', dropHint: 'Ya PDF ko yahan kheench kar chhodiye',
+    rangeL: 'Kaunse page (khaali = saare; jaise 1-3, 5)', headsL: 'Har page ka naam upar likho',
+    go: '📝 Text nikaalein', working: (d, n) => `Padh rahe hain… ${d} / ${n}`, pickFirst: 'Pehle PDF chuniye',
+    pages: (n) => `${n} page`, pageL: (n) => `Page ${n}`,
+    stats: (p, w, c) => `${p} page se ${w} shabd (${c} akshar) nikle.`,
+    findL: 'Text mein khojein', found: (n) => (n ? `${n} jagah mila` : 'Nahi mila'),
+    copy: '📋 Saara text copy karein', dl: '⬇️ .txt download karein', copied: 'Copy ho gaya! Ab WhatsApp, Word ya kahin bhi paste kijiye.', saved: (f) => `Download ho gaya: ${f}`,
+    emptyPg: 'Is page par padhne layak text nahi mila — yeh scan ki hui photo ya khaali page ho sakta hai.',
+    scanNote: (list) => `Page ${list} par text nahi mila. Aisa tab hota hai jab PDF scan karke bani ho (page asal mein photo hai). Inke liye <a href="/tools/pdf-to-jpg/">PDF ko JPG banaiye</a>, phir <a href="/tools/image-to-text/">Image to Text (OCR)</a> se text nikaaliye — Hindi, English aur Bangla teeno chalte hain.`,
+    kdNote: 'Yeh text ajeeb English jaisa dikh raha hai (jaise “vkSj”, “gS”, “esa”)? To yeh PDF purane KrutiDev font mein type hui hai. Text copy karke <a href="/tools/krutidev/">KrutiDev se Unicode</a> tool mein daaliye — sahi Hindi mil jaayegi.',
+    notPdf: 'Yeh PDF file nahi hai. .pdf wali file chuniye.', locked: 'Yeh PDF password se band hai. Jis app ya bank se PDF aayi, uska password (aksar DOB ya PAN ke akshar) daal kar kholiye aur “Print → Save as PDF” se bina password ki copy banaiye, phir yahan chuniye.',
+    bad: 'Yeh PDF khul nahi rahi — file adhoori ya kharab lagti hai. Dobara download karke dekhiye.', libFail: 'Tool load nahi hua. Internet check karke page reload kijiye.', badRange: 'Page number sahi nahi. Aise likhiye: 1-3, 5 (PDF mein kul {n} page hain).',
+    tip: 'Tip: Hindi ya Bangla text mein kabhi-kabhi maatra aage-peeche dikhti hai — yeh PDF banane wale font ki wajah se hota hai. Aise mein image-to-text (OCR) se nikaala text aksar zyada saaf aata hai.',
+    faqH: 'Aksar pooche jaane wale sawal', footer: 'PDF se text nikaalne ka free tool',
+    article: `<h2>PDF se text kyun nikaalein?</h2><p>PDF padhne ke liye achhi hai, par uska text badalna mushkil hota hai. Kabhi kisi notice ka paragraph WhatsApp par bhejna hota hai, kabhi purane resume ka text naye format mein daalna hota hai, kabhi sarkari circular ki kuch lines apni application mein chahiye hoti hain, aur kabhi e-book ke notes banane hote hain. Har baar PDF se ek-ek line select karke copy karna phone par bahut thakaane wala kaam hai — aur aksar line beech mein toot jaati hai. Yeh tool poori PDF ya aapke chune hue page ek saath padh kar saara text saaf lines mein de deta hai, jise aap ek tap mein copy ya .txt file mein save kar sakte hain.</p>
+<h2>Kaise use karein</h2><ul><li>“PDF chuniye” dabaiye aur file chuniye. Tool batata hai ki usmein kitne page hain.</li><li>Saare page chahiye to page wala khaana khaali chhodiye. Sirf kuch page chahiye to likhiye, jaise “2-4” ya “1, 3, 7-9”.</li><li>“Text nikaalein” dabaiye. Har page ka text alag hisse mein dikhega, upar page ka number likha hoga.</li><li>“Text mein khojein” mein koi shabd likhiye — jaise naam, roll number ya tareekh — aur woh peela ho kar dikh jaayega.</li><li>“Saara text copy karein” se clipboard mein lijiye, ya “.txt download karein” se file save kijiye.</li></ul>
+<h2>Line aur paragraph waise hi rehte hain</h2><p>PDF ke andar text tukdon mein rakha hota hai — har tukde ke saath bas uski jagah (x aur y) likhi hoti hai. Isliye seedha copy karne par kabhi shabd chipak jaate hain ya lines ulti-pulti ho jaati hain. Yeh tool har tukde ki jagah dekh kar ek hi line ke tukdon ko baayein se daayein jodta hai, lines ko upar se neeche lagata hai, aur jahan do lines ke beech bada gap ho wahan naya paragraph bana deta hai. Table wali PDF mein har row ek line mein aa jaati hai, jisse Excel ya Google Sheet mein daalna bhi aasaan rehta hai.</p>
+<h2>Scan ki hui PDF mein text kyun nahi aata</h2><p>Bahut si PDF asal mein photo hoti hain — jaise mobile scanner app se bani marksheet, printer se scan kiya hua affidavit, ya photocopy ka PDF. Inmein text “likha” nahi hota, sirf akshar ki tasveer hoti hai. Aise page par yeh tool saaf bata deta hai ki text nahi mila. Iska hal hai OCR: pehle <a href="/tools/pdf-to-jpg/">PDF to JPG</a> se page ko photo banaiye, phir <a href="/tools/image-to-text/">Image to Text</a> tool mein daaliye, jo photo se Hindi, English aur Bangla akshar pehchaan leta hai. Woh bhi aapke phone mein hi chalta hai.</p>
+<h2>Purani Hindi PDF aur KrutiDev</h2><p>Sarkari daftaron, court aur coaching ki bahut si purani Hindi PDF KrutiDev jaise font mein type hui hain. Dikhne mein woh sahi Hindi lagti hain, par andar se unka text English akshar hota hai — isliye nikaalne par “vkSj”, “gS”, “esa” jaisa ajeeb text aata hai. Yeh PDF ki galti hai, tool ki nahi. Yeh tool aisa text pehchaan kar aapko chetavani deta hai. Text copy karke <a href="/tools/krutidev/">KrutiDev se Unicode</a> tool mein daaliye, aur sahi Hindi mil jaayegi jise Google, WhatsApp aur Word sab padh sakte hain.</p>
+<h2>Kuch kaam ki tips</h2><ul><li>Password wali PDF (bank statement, Aadhaar, e-PAN) pehle password daal kar kholiye aur “Print → Save as PDF” se nayi copy banaiye.</li><li>Lambi PDF hai to pehle sirf zaroori page chuniye — phone par jaldi hoga.</li><li>Nikaale gaye text ke shabd ginne hain? <a href="/tools/word-counter/">Word counter</a> mein paste kijiye.</li><li>Text ko sunna hai? <a href="/tools/text-to-speech/">Text to speech</a> mein daal dijiye.</li><li>Hindi text mein maatra gadbad lage, to OCR wala tareeka aazmaaiye.</li></ul>
+<p>Yeh tool NextGrade team ne banaya hai. Isme na sign-up hai, na watermark, na page ki limit — bas PDF chuniye aur text lijiye.</p>`,
+    faq: [
+      ['Kya PDF se text nikaalna free hai?', 'Haan, poori tarah free. Na sign-up, na limit, na watermark. Tool NextGrade team ne banaya hai.'],
+      ['Kya meri PDF kahin upload hoti hai?', 'Nahi. PDF aapke phone ya computer ke browser mein hi padhi jaati hai. Internet sirf tool kholne ke liye chahiye; file kahin nahi jaati.'],
+      ['Scan ki hui PDF se text kyun nahi aaya?', 'Scan wali PDF ke page asal mein photo hote hain, unmein likha hua text nahi hota. PDF to JPG se page ko photo banaiye, phir Image to Text (OCR) tool se text nikaaliye.'],
+      ['Hindi PDF se ajeeb English jaisa text kyun aaya?', 'Woh PDF purane KrutiDev font mein type hui hai. Text copy karke KrutiDev se Unicode tool mein daaliye, sahi Hindi mil jaayegi.'],
+      ['Kya sirf kuch page ka text nikaal sakte hain?', 'Haan. Page wale khaane mein “2-5” ya “1, 4, 9” jaisa likhiye. Khaali chhodne par saare page padhe jaate hain.'],
+      ['Password wali PDF ka text kaise nikaalein?', 'Pehle PDF ko password daal kar kholiye aur “Print → Save as PDF” se bina password ki copy banaiye. Phir woh copy yahan chuniye.'],
+    ],
+  },
+  hi: {
+    brandSub: 'फ़्री टूल्स · कुछ अपलोड नहीं होता', title: '📝 PDF से टेक्स्ट निकालें',
+    sub: 'PDF चुनिए — उसका सारा टेक्स्ट लाइन-दर-लाइन यहाँ आ जाएगा। कॉपी कीजिए, .txt डाउनलोड कीजिए या अंदर कोई शब्द खोजिए।',
+    privacy: 'PDF आपके फ़ोन या कंप्यूटर के अंदर ही पढ़ी जाती है। फ़ाइल हमारे सर्वर पर नहीं जाती।',
+    pick: '📄 PDF चुनिए', dropHint: 'या PDF को यहाँ खींचकर छोड़िए',
+    rangeL: 'कौन-से पेज (ख़ाली = सारे; जैसे 1-3, 5)', headsL: 'हर पेज का नाम ऊपर लिखें',
+    go: '📝 टेक्स्ट निकालें', working: (d, n) => `पढ़ रहे हैं… ${d} / ${n}`, pickFirst: 'पहले PDF चुनिए',
+    pages: (n) => `${n} पेज`, pageL: (n) => `पेज ${n}`,
+    stats: (p, w, c) => `${p} पेज से ${w} शब्द (${c} अक्षर) निकले।`,
+    findL: 'टेक्स्ट में खोजें', found: (n) => (n ? `${n} जगह मिला` : 'नहीं मिला'),
+    copy: '📋 सारा टेक्स्ट कॉपी करें', dl: '⬇️ .txt डाउनलोड करें', copied: 'कॉपी हो गया! अब WhatsApp, Word या कहीं भी पेस्ट कीजिए।', saved: (f) => `डाउनलोड हो गया: ${f}`,
+    emptyPg: 'इस पेज पर पढ़ने लायक़ टेक्स्ट नहीं मिला — यह स्कैन की हुई फ़ोटो या ख़ाली पेज हो सकता है।',
+    scanNote: (list) => `पेज ${list} पर टेक्स्ट नहीं मिला। ऐसा तब होता है जब PDF स्कैन करके बनी हो (पेज असल में फ़ोटो है)। इनके लिए <a href="/tools/pdf-to-jpg/">PDF को JPG बनाइए</a>, फिर <a href="/tools/image-to-text/">Image to Text (OCR)</a> से टेक्स्ट निकालिए — हिंदी, English और বাংলা तीनों चलते हैं।`,
+    kdNote: 'क्या यह टेक्स्ट अजीब English जैसा दिख रहा है (जैसे “vkSj”, “gS”, “esa”)? तो यह PDF पुराने कृतिदेव (KrutiDev) फ़ॉन्ट में टाइप हुई है। टेक्स्ट कॉपी करके <a href="/tools/krutidev/">KrutiDev से Unicode</a> टूल में डालिए — सही हिंदी मिल जाएगी।',
+    notPdf: 'यह PDF फ़ाइल नहीं है। .pdf वाली फ़ाइल चुनिए।', locked: 'यह PDF पासवर्ड से बंद है। जिस ऐप या बैंक से PDF आई, उसका पासवर्ड (अक्सर जन्मतिथि या PAN के अक्षर) डालकर खोलिए और “Print → Save as PDF” से बिना पासवर्ड की कॉपी बनाइए, फिर यहाँ चुनिए।',
+    bad: 'यह PDF खुल नहीं रही — फ़ाइल अधूरी या ख़राब लगती है। दोबारा डाउनलोड करके देखिए।', libFail: 'टूल लोड नहीं हुआ। इंटरनेट देखकर पेज दोबारा खोलिए।', badRange: 'पेज नंबर सही नहीं। ऐसे लिखिए: 1-3, 5 (PDF में कुल {n} पेज हैं)।',
+    tip: 'टिप: हिंदी या बांग्ला टेक्स्ट में कभी-कभी मात्रा आगे-पीछे दिखती है — यह PDF बनाने वाले फ़ॉन्ट की वजह से होता है। ऐसे में image-to-text (OCR) से निकला टेक्स्ट अक्सर ज़्यादा साफ़ आता है।',
+    faqH: 'अक्सर पूछे जाने वाले सवाल', footer: 'PDF से टेक्स्ट निकालने का फ़्री टूल',
+    article: `<h2>PDF से टेक्स्ट क्यों निकालें?</h2><p>PDF पढ़ने के लिए अच्छी है, पर उसका टेक्स्ट बदलना मुश्किल होता है। कभी किसी नोटिस का पैराग्राफ़ WhatsApp पर भेजना होता है, कभी पुराने रिज़्यूमे का टेक्स्ट नए फ़ॉर्मेट में डालना होता है, कभी सरकारी सर्कुलर की कुछ लाइनें अपनी अर्ज़ी में चाहिए होती हैं, और कभी ई-बुक के नोट्स बनाने होते हैं। हर बार PDF से एक-एक लाइन चुनकर कॉपी करना फ़ोन पर बहुत थकाने वाला काम है — और अक्सर लाइन बीच में टूट जाती है। यह टूल पूरी PDF या आपके चुने हुए पेज एक साथ पढ़कर सारा टेक्स्ट साफ़ लाइनों में दे देता है, जिसे आप एक टैप में कॉपी या .txt फ़ाइल में सेव कर सकते हैं।</p>
+<h2>कैसे इस्तेमाल करें</h2><ul><li>“PDF चुनिए” दबाइए और फ़ाइल चुनिए। टूल बताता है कि उसमें कितने पेज हैं।</li><li>सारे पेज चाहिए तो पेज वाला ख़ाना ख़ाली छोड़िए। सिर्फ़ कुछ पेज चाहिए तो लिखिए, जैसे “2-4” या “1, 3, 7-9”।</li><li>“टेक्स्ट निकालें” दबाइए। हर पेज का टेक्स्ट अलग हिस्से में दिखेगा, ऊपर पेज का नंबर लिखा होगा।</li><li>“टेक्स्ट में खोजें” में कोई शब्द लिखिए — जैसे नाम, रोल नंबर या तारीख़ — और वह पीला होकर दिख जाएगा।</li><li>“सारा टेक्स्ट कॉपी करें” से क्लिपबोर्ड में लीजिए, या “.txt डाउनलोड करें” से फ़ाइल सेव कीजिए।</li></ul>
+<h2>लाइन और पैराग्राफ़ वैसे ही रहते हैं</h2><p>PDF के अंदर टेक्स्ट टुकड़ों में रखा होता है — हर टुकड़े के साथ बस उसकी जगह (x और y) लिखी होती है। इसलिए सीधे कॉपी करने पर कभी शब्द चिपक जाते हैं या लाइनें उलट-पुलट हो जाती हैं। यह टूल हर टुकड़े की जगह देखकर एक ही लाइन के टुकड़ों को बाएँ से दाएँ जोड़ता है, लाइनों को ऊपर से नीचे लगाता है, और जहाँ दो लाइनों के बीच बड़ा फ़ासला हो वहाँ नया पैराग्राफ़ बना देता है। टेबल वाली PDF में हर पंक्ति एक लाइन में आ जाती है, जिससे Excel या Google Sheet में डालना भी आसान रहता है।</p>
+<h2>स्कैन की हुई PDF में टेक्स्ट क्यों नहीं आता</h2><p>बहुत-सी PDF असल में फ़ोटो होती हैं — जैसे मोबाइल स्कैनर ऐप से बनी मार्कशीट, प्रिंटर से स्कैन किया हुआ हलफ़नामा, या फ़ोटोकॉपी की PDF। इनमें टेक्स्ट “लिखा” नहीं होता, सिर्फ़ अक्षरों की तस्वीर होती है। ऐसे पेज पर यह टूल साफ़ बता देता है कि टेक्स्ट नहीं मिला। इसका हल है OCR: पहले <a href="/tools/pdf-to-jpg/">PDF to JPG</a> से पेज को फ़ोटो बनाइए, फिर <a href="/tools/image-to-text/">Image to Text</a> टूल में डालिए, जो फ़ोटो से हिंदी, English और বাংলা अक्षर पहचान लेता है। वह भी आपके फ़ोन में ही चलता है।</p>
+<h2>पुरानी हिंदी PDF और कृतिदेव</h2><p>सरकारी दफ़्तरों, कोर्ट और कोचिंग की बहुत-सी पुरानी हिंदी PDF कृतिदेव (KrutiDev) जैसे फ़ॉन्ट में टाइप हुई हैं। दिखने में वे सही हिंदी लगती हैं, पर अंदर से उनका टेक्स्ट English अक्षर होता है — इसलिए निकालने पर “vkSj”, “gS”, “esa” जैसा अजीब टेक्स्ट आता है। यह PDF की कमी है, टूल की नहीं। यह टूल ऐसा टेक्स्ट पहचानकर आपको चेतावनी देता है। टेक्स्ट कॉपी करके <a href="/tools/krutidev/">KrutiDev से Unicode</a> टूल में डालिए, और सही हिंदी मिल जाएगी जिसे Google, WhatsApp और Word सब पढ़ सकते हैं।</p>
+<h2>कुछ काम की टिप्स</h2><ul><li>पासवर्ड वाली PDF (बैंक स्टेटमेंट, आधार, e-PAN) पहले पासवर्ड डालकर खोलिए और “Print → Save as PDF” से नई कॉपी बनाइए।</li><li>लंबी PDF है तो पहले सिर्फ़ ज़रूरी पेज चुनिए — फ़ोन पर जल्दी होगा।</li><li>निकाले गए टेक्स्ट के शब्द गिनने हैं? <a href="/tools/word-counter/">वर्ड काउंटर</a> में पेस्ट कीजिए।</li><li>टेक्स्ट सुनना है? <a href="/tools/text-to-speech/">टेक्स्ट टू स्पीच</a> में डाल दीजिए।</li><li>हिंदी टेक्स्ट में मात्रा गड़बड़ लगे, तो OCR वाला तरीक़ा आज़माइए।</li></ul>
+<p>यह टूल NextGrade team ने बनाया है। इसमें न साइन-अप है, न वॉटरमार्क, न पेज की सीमा — बस PDF चुनिए और टेक्स्ट लीजिए।</p>`,
+    faq: [
+      ['क्या PDF से टेक्स्ट निकालना फ़्री है?', 'हाँ, पूरी तरह फ़्री। न साइन-अप, न सीमा, न वॉटरमार्क। टूल NextGrade team ने बनाया है।'],
+      ['क्या मेरी PDF कहीं अपलोड होती है?', 'नहीं। PDF आपके फ़ोन या कंप्यूटर के ब्राउज़र में ही पढ़ी जाती है। इंटरनेट सिर्फ़ टूल खोलने के लिए चाहिए; फ़ाइल कहीं नहीं जाती।'],
+      ['स्कैन की हुई PDF से टेक्स्ट क्यों नहीं आया?', 'स्कैन वाली PDF के पेज असल में फ़ोटो होते हैं, उनमें लिखा हुआ टेक्स्ट नहीं होता। PDF to JPG से पेज को फ़ोटो बनाइए, फिर Image to Text (OCR) टूल से टेक्स्ट निकालिए।'],
+      ['हिंदी PDF से अजीब English जैसा टेक्स्ट क्यों आया?', 'वह PDF पुराने कृतिदेव फ़ॉन्ट में टाइप हुई है। टेक्स्ट कॉपी करके KrutiDev से Unicode टूल में डालिए, सही हिंदी मिल जाएगी।'],
+      ['क्या सिर्फ़ कुछ पेज का टेक्स्ट निकाल सकते हैं?', 'हाँ। पेज वाले ख़ाने में “2-5” या “1, 4, 9” जैसा लिखिए। ख़ाली छोड़ने पर सारे पेज पढ़े जाते हैं।'],
+      ['पासवर्ड वाली PDF का टेक्स्ट कैसे निकालें?', 'पहले PDF को पासवर्ड डालकर खोलिए और “Print → Save as PDF” से बिना पासवर्ड की कॉपी बनाइए। फिर वह कॉपी यहाँ चुनिए।'],
+    ],
+  },
+  en: {
+    brandSub: 'Free tools · nothing is uploaded', title: '📝 PDF to Text',
+    sub: 'Pick a PDF — all its text appears here, line by line. Copy it, download a .txt file or search inside it.',
+    privacy: 'The PDF is read inside your own phone or computer. The file never goes to our server.',
+    pick: '📄 Choose PDF', dropHint: 'Or drag and drop a PDF here',
+    rangeL: 'Which pages (empty = all; e.g. 1-3, 5)', headsL: 'Put a page heading above each page',
+    go: '📝 Extract text', working: (d, n) => `Reading… ${d} / ${n}`, pickFirst: 'Choose a PDF first',
+    pages: (n) => `${n} pages`, pageL: (n) => `Page ${n}`,
+    stats: (p, w, c) => `${w} words (${c} characters) taken from ${p} pages.`,
+    findL: 'Search in the text', found: (n) => (n ? `Found in ${n} places` : 'Not found'),
+    copy: '📋 Copy all text', dl: '⬇️ Download .txt', copied: 'Copied! Now paste it in WhatsApp, Word or anywhere.', saved: (f) => `Downloaded: ${f}`,
+    emptyPg: 'No readable text on this page — it may be a scanned photo or a blank page.',
+    scanNote: (list) => `No text on page ${list}. This happens when a PDF was made by scanning (the page is really a photo). For these pages, <a href="/tools/pdf-to-jpg/">turn the PDF into JPG</a>, then use <a href="/tools/image-to-text/">Image to Text (OCR)</a> — it reads Hindi, English and Bangla.`,
+    kdNote: 'Does this text look like odd English (such as “vkSj”, “gS”, “esa”)? Then the PDF was typed in the old KrutiDev Hindi font. Copy the text into the <a href="/tools/krutidev/">KrutiDev to Unicode</a> tool to get proper Hindi.',
+    notPdf: 'This is not a PDF file. Please choose a .pdf file.', locked: 'This PDF is locked with a password. Open it with its password (often your date of birth or PAN letters) and use “Print → Save as PDF” to make a copy without the password, then choose that here.',
+    bad: 'This PDF will not open — the file looks incomplete or damaged. Try downloading it again.', libFail: 'The tool did not load. Check your internet and reload the page.', badRange: 'Page numbers are not right. Write them like 1-3, 5 (this PDF has {n} pages).',
+    tip: 'Tip: Hindi or Bangla text from some PDFs shows vowel signs in the wrong place — that comes from the font used to make the PDF. In such cases text from image-to-text (OCR) is often cleaner.',
+    faqH: 'Frequently asked questions', footer: 'A free tool to get text out of a PDF',
+    article: `<h2>Why take text out of a PDF?</h2><p>A PDF is good for reading, but hard to edit. Sometimes you need to send a paragraph of a notice on WhatsApp, move the text of an old resume into a new format, put a few lines of a government circular into your own application, or make notes from an e-book. Selecting and copying a PDF line by line on a phone is tiring — and lines often break in the middle. This tool reads the whole PDF, or just the pages you choose, and gives you all the text in clean lines that you can copy in one tap or save as a .txt file.</p>
+<h2>How to use it</h2><ul><li>Press “Choose PDF” and pick the file. The tool shows how many pages it has.</li><li>For every page, leave the page box empty. For some pages only, write them, like “2-4” or “1, 3, 7-9”.</li><li>Press “Extract text”. Each page’s text appears in its own section with the page number on top.</li><li>Type a word in “Search in the text” — a name, roll number or date — and it lights up in yellow.</li><li>Use “Copy all text” to put it on the clipboard, or “Download .txt” to save a file.</li></ul>
+<h2>Lines and paragraphs stay in place</h2><p>Inside a PDF, text is stored in small pieces, each with only its position (x and y). That is why a plain copy sometimes glues words together or mixes up lines. This tool looks at where each piece sits, joins the pieces on the same line from left to right, puts the lines in order from top to bottom, and starts a new paragraph wherever there is a big gap between lines. In a PDF with a table, each row comes out on one line, which makes it easier to paste into Excel or Google Sheets.</p>
+<h2>Why a scanned PDF gives no text</h2><p>Many PDFs are really photos — a marksheet made with a phone scanner app, an affidavit scanned on a printer, or a PDF of a photocopy. They have no typed text inside, only pictures of letters. On such pages this tool tells you clearly that no text was found. The answer is OCR: first turn the page into a photo with <a href="/tools/pdf-to-jpg/">PDF to JPG</a>, then put it in the <a href="/tools/image-to-text/">Image to Text</a> tool, which recognises Hindi, English and Bangla letters in a photo. That also runs on your own phone.</p>
+<h2>Old Hindi PDFs and KrutiDev</h2><p>Many older Hindi PDFs from government offices, courts and coaching centres were typed in fonts like KrutiDev. They look like proper Hindi, but the text inside is English letters — so extracting gives odd text such as “vkSj”, “gS” and “esa”. That is a limit of the PDF, not of this tool. The tool spots such text and warns you. Copy it into the <a href="/tools/krutidev/">KrutiDev to Unicode</a> tool and you get real Hindi that Google, WhatsApp and Word can all read.</p>
+<h2>Useful tips</h2><ul><li>For a password PDF (bank statement, Aadhaar, e-PAN), open it with the password first and make a new copy with “Print → Save as PDF”.</li><li>For a long PDF, pick only the pages you need first — it is quicker on a phone.</li><li>Want to count the words you got? Paste them into the <a href="/tools/word-counter/">word counter</a>.</li><li>Want to listen to the text? Put it in <a href="/tools/text-to-speech/">text to speech</a>.</li><li>If vowel signs in Hindi text look wrong, try the OCR route.</li></ul>
+<p>This tool is made by the NextGrade team. There is no sign-up, no watermark and no page limit — just pick a PDF and take the text.</p>`,
+    faq: [
+      ['Is it free to get text from a PDF?', 'Yes, completely free. No sign-up, no limit and no watermark. The tool is made by the NextGrade team.'],
+      ['Is my PDF uploaded anywhere?', 'No. The PDF is read inside the browser on your phone or computer. The internet is needed only to open the tool; the file goes nowhere.'],
+      ['Why did a scanned PDF give no text?', 'The pages of a scanned PDF are really photos with no typed text. Turn the page into a photo with PDF to JPG, then get the text with the Image to Text (OCR) tool.'],
+      ['Why did a Hindi PDF give odd English-like text?', 'That PDF was typed in the old KrutiDev font. Copy the text into the KrutiDev to Unicode tool to get proper Hindi.'],
+      ['Can I take text from only some pages?', 'Yes. In the page box write something like “2-5” or “1, 4, 9”. Leave it empty to read every page.'],
+      ['How do I get text from a password-protected PDF?', 'Open the PDF with its password first and use “Print → Save as PDF” to make a copy without the password. Then choose that copy here.'],
+    ],
+  },
+  bn: {
+    brandSub: 'ফ্রি টুলস · কিছুই আপলোড হয় না', title: '📝 PDF থেকে লেখা বের করুন',
+    sub: 'PDF বাছুন — তার সব লেখা লাইন ধরে এখানে চলে আসবে। কপি করুন, .txt ডাউনলোড করুন বা ভেতরে কোনো শব্দ খুঁজুন।',
+    privacy: 'PDF আপনার ফোন বা কম্পিউটারের ভেতরেই পড়া হয়। ফাইল আমাদের সার্ভারে যায় না।',
+    pick: '📄 PDF বাছুন', dropHint: 'অথবা PDF এখানে টেনে এনে ছাড়ুন',
+    rangeL: 'কোন পাতা (ফাঁকা = সব; যেমন 1-3, 5)', headsL: 'প্রতিটি পাতার ওপরে পাতার নাম লিখুন',
+    go: '📝 লেখা বের করুন', working: (d, n) => `পড়া হচ্ছে… ${d} / ${n}`, pickFirst: 'আগে PDF বাছুন',
+    pages: (n) => `${n} পাতা`, pageL: (n) => `পাতা ${n}`,
+    stats: (p, w, c) => `${p} পাতা থেকে ${w} শব্দ (${c} অক্ষর) পাওয়া গেছে।`,
+    findL: 'লেখায় খুঁজুন', found: (n) => (n ? `${n} জায়গায় পাওয়া গেছে` : 'পাওয়া যায়নি'),
+    copy: '📋 সব লেখা কপি করুন', dl: '⬇️ .txt ডাউনলোড করুন', copied: 'কপি হয়ে গেছে! এবার WhatsApp, Word বা যেকোনো জায়গায় পেস্ট করুন।', saved: (f) => `ডাউনলোড হয়েছে: ${f}`,
+    emptyPg: 'এই পাতায় পড়ার মতো লেখা নেই — এটা স্ক্যান করা ছবি বা ফাঁকা পাতা হতে পারে।',
+    scanNote: (list) => `পাতা ${list}-এ লেখা পাওয়া যায়নি। PDF স্ক্যান করে বানানো হলে এমন হয় (পাতাটা আসলে ছবি)। এসব পাতার জন্য <a href="/tools/pdf-to-jpg/">PDF-কে JPG বানান</a>, তারপর <a href="/tools/image-to-text/">Image to Text (OCR)</a> দিয়ে লেখা বের করুন — বাংলা, হিন্দি আর English তিনটেই চলে।`,
+    kdNote: 'লেখাটা কি অদ্ভুত English-এর মতো দেখাচ্ছে (যেমন “vkSj”, “gS”, “esa”)? তাহলে PDF-টা পুরনো KrutiDev হিন্দি ফন্টে টাইপ করা। লেখা কপি করে <a href="/tools/krutidev/">KrutiDev থেকে Unicode</a> টুলে দিন — ঠিক হিন্দি পাবেন।',
+    notPdf: 'এটা PDF ফাইল নয়। .pdf ফাইল বাছুন।', locked: 'এই PDF পাসওয়ার্ড দিয়ে বন্ধ। পাসওয়ার্ড দিয়ে খুলে “Print → Save as PDF” করে পাসওয়ার্ড ছাড়া কপি বানান, তারপর এখানে বাছুন।',
+    bad: 'এই PDF খুলছে না — ফাইলটা অসম্পূর্ণ বা খারাপ মনে হচ্ছে। আবার ডাউনলোড করে দেখুন।', libFail: 'টুল লোড হয়নি। ইন্টারনেট দেখে পেজ আবার খুলুন।', badRange: 'পাতার নম্বর ঠিক নয়। এভাবে লিখুন: 1-3, 5 (এই PDF-এ মোট {n} পাতা)।',
+    tip: 'টিপ: কিছু PDF-এর বাংলা বা হিন্দি লেখায় কার-চিহ্ন আগে-পিছে দেখায় — এটা PDF বানানোর ফন্টের কারণে। তখন image-to-text (OCR) দিয়ে বের করা লেখা প্রায়ই বেশি পরিষ্কার হয়।',
+    faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন', footer: 'PDF থেকে লেখা বের করার ফ্রি টুল',
+    article: `<h2>PDF থেকে লেখা কেন বের করবেন?</h2><p>PDF পড়ার জন্য ভালো, কিন্তু তার লেখা বদলানো কঠিন। কখনো কোনো নোটিসের অনুচ্ছেদ WhatsApp-এ পাঠাতে হয়, কখনো পুরনো রেজিউমের লেখা নতুন ফরম্যাটে বসাতে হয়, কখনো সরকারি সার্কুলারের কয়েকটা লাইন নিজের আবেদনে লাগে, আবার কখনো ই-বুক থেকে নোট বানাতে হয়। ফোনে PDF থেকে লাইন ধরে ধরে বেছে কপি করা খুব ক্লান্তিকর — আর প্রায়ই লাইন মাঝখানে ভেঙে যায়। এই টুল পুরো PDF বা আপনার বাছা পাতাগুলো একসঙ্গে পড়ে সব লেখা পরিষ্কার লাইনে দেয়, যা এক ট্যাপে কপি বা .txt ফাইলে সেভ করা যায়।</p>
+<h2>কীভাবে ব্যবহার করবেন</h2><ul><li>“PDF বাছুন” টিপে ফাইল বাছুন। টুল জানিয়ে দেবে কটা পাতা আছে।</li><li>সব পাতা চাইলে পাতার ঘর ফাঁকা রাখুন। কিছু পাতা চাইলে লিখুন, যেমন “2-4” বা “1, 3, 7-9”।</li><li>“লেখা বের করুন” টিপুন। প্রতিটি পাতার লেখা আলাদা অংশে দেখাবে, ওপরে পাতার নম্বর থাকবে।</li><li>“লেখায় খুঁজুন”-এ কোনো শব্দ লিখুন — নাম, রোল নম্বর বা তারিখ — সেটা হলুদ হয়ে দেখাবে।</li><li>“সব লেখা কপি করুন” দিয়ে ক্লিপবোর্ডে নিন, বা “.txt ডাউনলোড করুন” দিয়ে ফাইল সেভ করুন।</li></ul>
+<h2>লাইন আর অনুচ্ছেদ একই থাকে</h2><p>PDF-এর ভেতরে লেখা টুকরো টুকরো করে রাখা থাকে — প্রতিটি টুকরোর সঙ্গে শুধু তার জায়গা (x আর y) লেখা থাকে। তাই সরাসরি কপি করলে কখনো শব্দ জুড়ে যায় বা লাইন উল্টোপাল্টা হয়। এই টুল প্রতিটি টুকরোর জায়গা দেখে একই লাইনের টুকরোগুলো বাঁ থেকে ডানে জোড়ে, লাইনগুলো ওপর থেকে নিচে সাজায়, আর দুই লাইনের মাঝে বড় ফাঁক থাকলে নতুন অনুচ্ছেদ করে। টেবিলওয়ালা PDF-এ প্রতিটি সারি এক লাইনে আসে, তাই Excel বা Google Sheet-এ বসানোও সহজ।</p>
+<h2>স্ক্যান করা PDF-এ লেখা কেন আসে না</h2><p>অনেক PDF আসলে ছবি — যেমন ফোনের স্ক্যানার অ্যাপে বানানো মার্কশিট, প্রিন্টারে স্ক্যান করা হলফনামা বা ফটোকপির PDF। এগুলোর ভেতরে টাইপ করা লেখা নেই, শুধু অক্ষরের ছবি। এমন পাতায় এই টুল পরিষ্কার জানিয়ে দেয় যে লেখা পাওয়া যায়নি। সমাধান OCR: আগে <a href="/tools/pdf-to-jpg/">PDF to JPG</a> দিয়ে পাতাকে ছবি বানান, তারপর <a href="/tools/image-to-text/">Image to Text</a> টুলে দিন, যা ছবি থেকে বাংলা, হিন্দি আর English অক্ষর চিনে নেয়। সেটাও আপনার ফোনেই চলে।</p>
+<h2>পুরনো হিন্দি PDF আর KrutiDev</h2><p>সরকারি অফিস, আদালত আর কোচিংয়ের অনেক পুরনো হিন্দি PDF KrutiDev-এর মতো ফন্টে টাইপ করা। দেখতে ঠিক হিন্দি লাগে, কিন্তু ভেতরের লেখা আসলে English অক্ষর — তাই বের করলে “vkSj”, “gS”, “esa”-র মতো অদ্ভুত লেখা আসে। এটা PDF-এর সীমা, টুলের নয়। টুল এমন লেখা চিনে আপনাকে সতর্ক করে। লেখা কপি করে <a href="/tools/krutidev/">KrutiDev থেকে Unicode</a> টুলে দিন, আসল হিন্দি পাবেন।</p>
+<h2>কাজের টিপস</h2><ul><li>পাসওয়ার্ডওয়ালা PDF (ব্যাংক স্টেটমেন্ট, আধার, e-PAN) আগে পাসওয়ার্ড দিয়ে খুলে “Print → Save as PDF” দিয়ে নতুন কপি বানান।</li><li>লম্বা PDF হলে আগে শুধু দরকারি পাতাগুলো বাছুন — ফোনে তাড়াতাড়ি হবে।</li><li>পাওয়া লেখার শব্দ গুনতে চান? <a href="/tools/word-counter/">ওয়ার্ড কাউন্টারে</a> পেস্ট করুন।</li><li>লেখা শুনতে চান? <a href="/tools/text-to-speech/">টেক্সট টু স্পিচে</a> দিন।</li><li>বাংলা বা হিন্দি লেখায় কার-চিহ্ন গোলমাল লাগলে OCR-এর পথ চেষ্টা করুন।</li></ul>
+<p>এই টুল NextGrade team বানিয়েছে। সাইন-আপ নেই, ওয়াটারমার্ক নেই, পাতার সীমা নেই — শুধু PDF বাছুন আর লেখা নিন।</p>`,
+    faq: [
+      ['PDF থেকে লেখা বের করা কি ফ্রি?', 'হ্যাঁ, পুরোপুরি ফ্রি। সাইন-আপ, সীমা বা ওয়াটারমার্ক নেই। টুলটি NextGrade team বানিয়েছে।'],
+      ['আমার PDF কি কোথাও আপলোড হয়?', 'না। PDF আপনার ফোন বা কম্পিউটারের ব্রাউজারেই পড়া হয়। ইন্টারনেট শুধু টুল খোলার জন্য লাগে; ফাইল কোথাও যায় না।'],
+      ['স্ক্যান করা PDF থেকে লেখা কেন এল না?', 'স্ক্যান করা PDF-এর পাতা আসলে ছবি, তাতে টাইপ করা লেখা নেই। PDF to JPG দিয়ে পাতাকে ছবি বানিয়ে Image to Text (OCR) টুলে লেখা বের করুন।'],
+      ['হিন্দি PDF থেকে অদ্ভুত English-এর মতো লেখা কেন এল?', 'PDF-টা পুরনো KrutiDev ফন্টে টাইপ করা। লেখা কপি করে KrutiDev থেকে Unicode টুলে দিন, ঠিক হিন্দি পাবেন।'],
+      ['শুধু কয়েকটা পাতার লেখা কি বের করা যায়?', 'হ্যাঁ। পাতার ঘরে “2-5” বা “1, 4, 9”-এর মতো লিখুন। ফাঁকা রাখলে সব পাতা পড়া হয়।'],
+      ['পাসওয়ার্ডওয়ালা PDF-এর লেখা কীভাবে বের করব?', 'আগে পাসওয়ার্ড দিয়ে PDF খুলে “Print → Save as PDF” দিয়ে পাসওয়ার্ড ছাড়া কপি বানান। তারপর সেই কপি এখানে বাছুন।'],
+    ],
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+const LANGS = ['hinglish', 'hi', 'en', 'bn'];
+const PREFIX = { hi: '', en: '/en', hinglish: '/hinglish', bn: '/bn' };
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('pt-lang')) ? store.get('pt-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const stripTags = (s) => s.replace(/<[^>]+>/g, ' ');
+
+// ---------- library (pdf.js, kept in ./lib and loaded on first use)
+const loadJs = (src) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { s.remove(); rej(new Error(`load ${src}`)); }; document.head.appendChild(s); });
+let libP = null;
+const libs = () => libP || (libP = loadJs('lib/pdf.min.js')
+  .then(() => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js'; })
+  .catch((e) => { libP = null; throw Object.assign(e, { code: 'lib' }); }));
+const fail = (code) => Object.assign(new Error(code), { code });
+
+const openPdf = async (data) => {
+  try { return await window.pdfjsLib.getDocument({ data, isEvalSupported: false }).promise; } catch (e) {
+    throw fail(e && (e.name === 'PasswordException' || /password/i.test(String(e.message))) ? 'locked' : 'bad');
+  }
+};
+// Reads the chosen pages: [{ n, text, empty }]. onStep(done, total) for the progress bar.
+const extractPages = async (doc, pageNums, onStep) => {
+  const res = [];
+  for (let i = 0; i < pageNums.length; i++) {
+    const p = await doc.getPage(pageNums[i]);
+    const tc = await p.getTextContent();
+    const text = toLines(tc.items); p.cleanup();
+    res.push({ n: pageNums[i], text, empty: isEmptyText(text) });
+    if (onStep) onStep(i + 1, pageNums.length);
+    if (i % 5 === 4) await new Promise((r) => setTimeout(r, 0));
+  }
+  return res;
+};
+
+// ---------- page state
+let file = null, jsDoc = null, pageCount = 0, result = null;
+const showErr = (code, extra) => { let m = code ? (t(code) || t('bad')) : ''; if (extra) m = m.replace('{n}', extra); $('err').textContent = m; $('err').classList.toggle('hidden', !code); };
+const updateGo = () => { $('goBtn').disabled = !jsDoc; $('goBtn').textContent = jsDoc ? t('go') : t('pickFirst'); };
+const fileLine = () => `📄 ${file.name} · ${t('pages')(pageCount)} · ${sizeTxt(file.size)}`;
+const allText = () => (result ? buildTxt(result.filter((p) => !p.empty), $('heads').checked, t('pageL')) : '');
+
+const render = () => {
+  if (!result) return;
+  const q = $('find').value.trim(); let hits = 0;
+  $('out').innerHTML = result.map((p) => {
+    const m = markText(p.text, q); hits += m.n;
+    return `<div class="pg"><h3>${escH(t('pageL')(p.n))}</h3>${p.empty ? `<p class="empty">${escH(t('emptyPg'))}</p>` : `<pre>${m.html}</pre>`}</div>`;
+  }).join('');
+  $('findInfo').textContent = q ? t('found')(hits) : '';
+  const firstMark = $('out').querySelector('mark'); if (firstMark && q) { firstMark.classList.add('cur'); firstMark.scrollIntoView({ block: 'nearest' }); }
+  const txt = result.filter((p) => !p.empty).map((p) => p.text).join('\n');
+  $('stats').textContent = t('stats')(result.length, countWords(txt), txt.replace(/\s/g, '').length);
+  const empty = result.filter((p) => p.empty).map((p) => p.n);
+  $('scanNote').innerHTML = empty.length ? t('scanNote')(empty.length > 12 ? `${empty.slice(0, 12).join(', ')}…` : empty.join(', ')) : '';
+  $('scanNote').classList.toggle('hidden', !empty.length);
+  const kd = looksKrutiDev(txt);
+  $('kdNote').innerHTML = kd ? t('kdNote') : ''; $('kdNote').classList.toggle('hidden', !kd);
+  const none = !txt.trim(); $('copyBtn').disabled = none; $('dlBtn').disabled = none;
+  $('result').classList.remove('hidden');
+};
+
+const openFile = async (f) => {
+  showErr(''); $('done').classList.add('hidden'); result = null; $('result').classList.add('hidden');
+  if (!f) return;
+  if (!(f.type === 'application/pdf' || /\.pdf$/i.test(f.name || ''))) { showErr('notPdf'); return; }
+  try {
+    await libs();
+    const b = new Uint8Array(await f.arrayBuffer());
+    if (jsDoc) { jsDoc.destroy(); jsDoc = null; }
+    jsDoc = await openPdf(b);
+    file = f; pageCount = jsDoc.numPages;
+    $('fileInfo').textContent = fileLine(); $('fileInfo').classList.remove('hidden');
+    updateGo();
+    if (pageCount <= 30) run();
+  } catch (e) { file = null; jsDoc = null; pageCount = 0; $('fileInfo').classList.add('hidden'); updateGo(); showErr(e.code === 'lib' ? 'libFail' : e.code === 'locked' ? 'locked' : 'bad'); }
+};
+
+const run = async () => {
+  if (!jsDoc) return;
+  const nums = parseRange($('range').value, pageCount);
+  if (!nums) { showErr('badRange', String(pageCount)); return; }
+  showErr(''); $('done').classList.add('hidden');
+  $('goBtn').disabled = true; $('prog').classList.remove('hidden'); $('progBar').style.width = '0';
+  try {
+    result = await extractPages(jsDoc, nums, (d, n) => { $('goBtn').textContent = t('working')(d, n); $('progBar').style.width = `${Math.round((d / n) * 100)}%`; });
+    render();
+  } catch (e) { showErr('bad'); }
+  $('prog').classList.add('hidden'); updateGo();
+};
+
+const copyAll = async () => {
+  const txt = allText(); if (!txt) return;
+  try { await navigator.clipboard.writeText(txt); } catch (e) {
+    const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e2) { /* ignore */ } ta.remove();
+  }
+  $('done').textContent = t('copied'); $('done').classList.remove('hidden');
+};
+const downloadTxt = () => {
+  const txt = allText(); if (!txt) return;
+  const name = outName(file && file.name);
+  const url = URL.createObjectURL(new Blob(['\ufeff' + txt.replace(/\n/g, '\r\n')], { type: 'text/plain;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  $('done').textContent = t('saved')(name); $('done').classList.remove('hidden');
+};
+
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'en-IN' : lang;
+  $('langSel').value = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('article').innerHTML = t('article');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  $('tip').textContent = t('tip');
+  $('home').href = `https://nextgrade.in${PREFIX[lang]}/tools/`;
+  if (jsDoc) $('fileInfo').textContent = fileLine();
+  updateGo(); render();
+};
+
+$('langSel').addEventListener('change', (e) => { lang = LANGS.includes(e.target.value) ? e.target.value : 'en'; store.set('pt-lang', lang); applyLang(); });
+$('file').addEventListener('change', (e) => { openFile(e.target.files[0]); e.target.value = ''; });
+const drop = $('drop');
+['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', (e) => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) openFile(f); });
+$('goBtn').addEventListener('click', run);
+$('range').addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); });
+let findTimer = 0; $('find').addEventListener('input', () => { clearTimeout(findTimer); findTimer = setTimeout(render, 150); });
+$('heads').addEventListener('change', () => $('done').classList.add('hidden'));
+$('copyBtn').addEventListener('click', copyAll);
+$('dlBtn').addEventListener('click', downloadTxt);
+
+$('year').textContent = new Date().getFullYear();
+applyLang();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ?selftest: checks the pure helpers, then makes a small PDF (pdf-lib from the PDF merge tool) and reads it back
+if (params.has('selftest')) {
+  const out = document.createElement('pre'); out.id = 'selftest'; document.body.appendChild(out);
+  let pass = 0, fail2 = 0;
+  const ok = (name, cond, info) => { if (cond) pass++; else fail2++; out.textContent += `${cond ? '✓' : '✗'} ${name}${cond ? '' : ` ${info || ''}`}\n`; };
+  const eq = (name, a, b) => ok(name, JSON.stringify(a) === JSON.stringify(b), `got ${JSON.stringify(a)} want ${JSON.stringify(b)}`);
+  const finish = () => { out.textContent += `\n${fail2 ? '❌' : '✅'} ${pass} passed, ${fail2} failed`; document.title = `${fail2 ? 'FAIL' : 'PASS'} ${pass}/${pass + fail2}`; };
+  const origTitle = document.title, origDesc = document.querySelector('meta[name=description]').content;
+  ok('title ≤ 70 chars', origTitle.length <= 70, String(origTitle.length));
+  ok('description ≤ 170 chars', origDesc.length <= 170, String(origDesc.length));
+  eq('range empty = all', parseRange('', 4), [1, 2, 3, 4]);
+  eq('range list', parseRange('1-3, 5', 10), [1, 2, 3, 5]);
+  eq('range open end + clamp', parseRange('8-, 2', 9), [2, 8, 9]);
+  eq('range reversed + dupes', parseRange('4-2 3', 5), [2, 3, 4]);
+  eq('range out of PDF', parseRange('12-14', 10), null);
+  eq('range rubbish', parseRange('abc', 10), null);
+  const it = (s, x, y, w, h = 10) => ({ str: s, transform: [h, 0, 0, h, x, y], width: w, height: h });
+  eq('lines: same row joined with space, rows top to bottom', toLines([it('world', 60, 700, 25), it('Hello', 20, 700, 25), it('Next', 20, 686, 20)]), 'Hello world\nNext');
+  eq('lines: big gap = new paragraph', toLines([it('One', 20, 700, 15), it('Two', 20, 650, 15)]), 'One\n\nTwo');
+  eq('lines: touching pieces not split', toLines([it('Nex', 20, 700, 15), it('tGrade', 35, 700, 30)]), 'NextGrade');
+  ok('empty text detection', isEmptyText(' \n ') && !isEmptyText(' a '));
+  ok('KrutiDev spotted', looksKrutiDev(';g ,d vkSj mnkgj.k gS ftlesa dks ds ckn dh ckr gS vkSj ;gka rd fd'));
+  ok('normal English not flagged', !looksKrutiDev('This is a normal English sentence about the PDF tool and how it reads text from pages.'));
+  ok('Hindi Unicode not flagged', !looksKrutiDev('यह एक सामान्य हिंदी वाक्य है और इसमें कोई गड़बड़ नहीं है, सब ठीक है।'));
+  eq('search marks + escapes', markText('a<b> A', 'a'), { html: '<mark>a</mark>&lt;b&gt; <mark>A</mark>', n: 2 });
+  eq('txt with headings', buildTxt([{ n: 1, text: 'x' }, { n: 3, text: 'y' }], true, (n) => `Page ${n}`), '----- Page 1 -----\nx\n\n----- Page 3 -----\ny');
+  eq('file name', outName('My Notes.PDF'), 'My Notes.txt');
+  ok('4 UI languages', LANGS.every((l) => T[l] && T[l].article && T[l].faq.length === 6 && typeof T[l].scanNote === 'function'));
+  const wc = (l) => stripTags(T[l].article + T[l].faq.flat().join(' ')).split(/\s+/).filter(Boolean).length;
+  LANGS.forEach((l) => ok(`article + FAQ 600+ words (${l})`, wc(l) >= 600, String(wc(l))));
+  ok('FAQ JSON-LD matches list', JSON.parse($('faqLd').textContent).mainEntity.length === document.querySelectorAll('#faqList details').length);
+  (async () => {
+    try {
+      await libs(); await loadJs('../pdf-merge/lib/pdf-lib.min.js');
+      ok('libraries load', !!window.pdfjsLib && !!window.PDFLib);
+      const { PDFDocument, StandardFonts } = window.PDFLib;
+      const src = await PDFDocument.create(); const f = await src.embedFont(StandardFonts.Helvetica);
+      const p1 = src.addPage([595, 842]);
+      p1.drawText('Roll No 12345', { x: 60, y: 760, size: 14, font: f }); p1.drawText('Name: Asha', { x: 260, y: 760, size: 14, font: f });
+      p1.drawText('Second line here', { x: 60, y: 742, size: 14, font: f });
+      p1.drawText('New paragraph', { x: 60, y: 680, size: 14, font: f });
+      src.addPage([595, 842]); // page 2: nothing on it, like a scanned photo page
+      const p3 = src.addPage([595, 842]); p3.drawText('Third page text', { x: 60, y: 760, size: 14, font: f });
+      const bytes = await src.save();
+      const doc = await openPdf(bytes.slice(0));
+      eq('3 pages seen', doc.numPages, 3);
+      const res = await extractPages(doc, parseRange('', doc.numPages));
+      eq('page 1 lines', res[0].text, 'Roll No 12345 Name: Asha\nSecond line here\n\nNew paragraph');
+      ok('page 2 detected as no text', res[1].empty === true);
+      eq('page 3 text kept apart', res[2].text, 'Third page text');
+      const only3 = await extractPages(doc, parseRange('3', doc.numPages));
+      ok('range picks only page 3', only3.length === 1 && only3[0].n === 3);
+      let code = ''; try { await openPdf(new Uint8Array([37, 80, 68, 70, 1, 2, 3])); } catch (e) { code = e.code; }
+      eq('broken file gives a clear error', code, 'bad');
+      // full UI path: load the made PDF through the page and check the notes
+      await openFile(new File([bytes], 'test.pdf', { type: 'application/pdf' }));
+      await new Promise((r) => setTimeout(r, 300));
+      ok('UI shows result', !$('result').classList.contains('hidden') && $('out').querySelectorAll('.pg').length === 3);
+      ok('UI scan note names page 2', !$('scanNote').classList.contains('hidden') && /\b2\b/.test($('scanNote').textContent));
+      $('find').value = 'asha'; render();
+      ok('UI search finds name', $('out').querySelectorAll('mark').length === 1);
+      $('find').value = ''; render();
+    } catch (e) { ok('PDF round trip', false, String(e && e.stack || e)); }
+    finish();
+  })();
+}
+</script>
+<nav class="ng-more-tools" data-ngc="hi" aria-label="और फ़्री टूल्स" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 और फ़्री टूल्स</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/doc-scanner/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 डॉक्यूमेंट स्कैनर → PDF</a><a href="/tools/pdf-compress/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📉 PDF कंप्रेसर</a><a href="/tools/jpg-to-pdf/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗂️ JPG / फ़ोटो से PDF</a><a href="/tools/pdf-to-jpg/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖼️ PDF से JPG</a><a href="/tools/pdf-merge/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📎 PDF जोड़ो / अलग करो</a><a href="/tools/card-print/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖨️ कार्ड प्रिंट स्टूडियो</a><a href="/tools/pan-card-print/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">💳 PAN कार्ड प्रिंट</a><a href="/tools/voter-id-print/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗳️ वोटर ID प्रिंट</a><a href="/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">सारे टूल्स →</a></div></nav><nav class="ng-more-tools" data-ngc="en" hidden aria-label="More free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 More free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/doc-scanner/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Document Scanner → PDF</a><a href="/tools/pdf-compress/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📉 PDF Compressor</a><a href="/tools/jpg-to-pdf/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗂️ JPG / Photo to PDF</a><a href="/tools/pdf-to-jpg/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖼️ PDF to JPG</a><a href="/tools/pdf-merge/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📎 PDF Merge &amp; Split</a><a href="/tools/card-print/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖨️ Card Print Studio</a><a href="/tools/pan-card-print/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">💳 PAN Card Print</a><a href="/tools/voter-id-print/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗳️ Voter ID Print</a><a href="/en/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">All tools →</a></div></nav><nav class="ng-more-tools" data-ngc="hinglish" hidden aria-label="Aur free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 Aur free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/doc-scanner/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Document Scanner → PDF</a><a href="/tools/pdf-compress/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📉 PDF Compressor</a><a href="/tools/jpg-to-pdf/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗂️ JPG / Photo se PDF</a><a href="/tools/pdf-to-jpg/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖼️ PDF se JPG</a><a href="/tools/pdf-merge/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📎 PDF Jodo / Alag Karo</a><a href="/tools/card-print/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖨️ Card Print Studio</a><a href="/tools/pan-card-print/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">💳 PAN Card Print</a><a href="/tools/voter-id-print/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗳️ Voter ID Print</a><a href="/hinglish/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">Saare tools →</a></div></nav><nav class="ng-more-tools" data-ngc="bn" hidden aria-label="আরও ফ্রি টুলস" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 আরও ফ্রি টুলস</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/doc-scanner/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 ডকুমেন্ট স্ক্যানার → PDF</a><a href="/tools/pdf-compress/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📉 PDF কম্প্রেসর</a><a href="/tools/jpg-to-pdf/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗂️ JPG / ছবি থেকে PDF</a><a href="/tools/pdf-to-jpg/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖼️ PDF থেকে JPG</a><a href="/tools/pdf-merge/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📎 PDF জোড়া / আলাদা করা</a><a href="/tools/card-print/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖨️ কার্ড প্রিন্ট স্টুডিও</a><a href="/tools/pan-card-print/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">💳 PAN কার্ড প্রিন্ট</a><a href="/tools/voter-id-print/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗳️ ভোটার কার্ড প্রিন্ট</a><a href="/bn/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">সব টুলস →</a></div></nav>
+<div class="ngc ngc-bottom" data-ngc="hi"><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>त्योहारों की जानकारी, शुभकामनाएँ और छोटे काम के ऐप्स।</p></div>
+<nav aria-label="टूल्स"><h4>टूल्स</h4><a href="/tools/card-print/">कार्ड प्रिंट (आधार, PAN)</a><a href="/tools/image-compress/">फ़ोटो KB कम करें</a><a href="/tools/pdf-compress/">PDF छोटा करें</a><a href="/tools/passport-photo/">पासपोर्ट फ़ोटो</a><a href="/calculator/">कैलकुलेटर</a><a href="/mausam/">आज का मौसम</a><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a><a href="/creator-guide/">क्रिएटर गाइड</a><a href="/sarkari-guide/">सरकारी गाइड</a><a href="/tools/">सभी टूल्स →</a></nav><nav aria-label="पढ़ाई"><h4>पढ़ाई</h4><a href="/nibandh/">निबंध</a><a href="/tools/jaadui-slate/">जादुई स्लेट</a><a href="/speech/">भाषण</a><a href="/kahani/">कहानियाँ</a><a href="/kids/">बच्चों की पढ़ाई</a><a href="/nuskhe/">घरेलू नुस्खे</a><a href="/surya-namaskar/">सूर्य नमस्कार</a><a href="/pranayam/">प्राणायाम</a></nav><nav aria-label="त्योहार"><h4>त्योहार</h4><a href="/wishes/">शुभकामनाएँ</a><a href="/festivals/">सभी त्योहार</a><a href="/calendar/2027/">कैलेंडर 2027</a><a href="/wish-card/">बधाई कार्ड</a><a href="/aaj/">आज का दिन</a><a href="/ekadashi/">एकादशी कब है</a><a href="/purnima/">पूर्णिमा / अमावस्या</a></nav><nav aria-label="खेल और ऐप"><h4>खेल और ऐप</h4><a href="/games/">ऑनलाइन गेम्स</a><a href="https://desi-games.nextgrade.in/">देसी गेम्स ऐप</a><a href="https://nanhe-taare.nextgrade.in/">नन्हे तारे (बच्चों का ऐप)</a><a href="https://hisab.nextgrade.in/">हिसाब किताब ऐप</a><a href="https://wishes.nextgrade.in/?from=nextgrade">विश ड्रॉप ऐप</a><a href="/apps/">ऐप्स</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/about/">हमारे बारे में</a><a href="/contact/">संपर्क करें</a><a href="/editorial-policy/">हम कंटेंट कैसे बनाते हैं</a><a href="/privacy-policy/">प्राइवेसी पॉलिसी</a><a href="/terms/">इस्तेमाल की शर्तें</a><a href="/disclaimer/">डिस्क्लेमर</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="en" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Indian festivals, wishes and small useful apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Compress photo to KB</a><a href="/tools/pdf-compress/">Compress PDF</a><a href="/tools/passport-photo/">Passport photo</a><a href="/en/calculator/">Calculators</a><a href="/en/mausam/">Weather today</a><a href="/en/ghoomne-ki-jagah/">Places to visit</a><a href="/en/creator-guide/">Creator guide</a><a href="/en/sarkari-guide/">Government guides</a><a href="/en/tools/">All tools →</a></nav><nav aria-label="Learning"><h4>Learning</h4><a href="/en/nibandh/">Essays</a><a href="/tools/jaadui-slate/">Magic Slate</a><a href="/en/speech/">Speeches</a><a href="/en/kahani/">Stories</a><a href="/en/kids/">Kids learning</a><a href="/en/nuskhe/">Home remedies</a><a href="/en/surya-namaskar/">Surya Namaskar</a><a href="/en/pranayam/">Pranayama</a></nav><nav aria-label="Festivals"><h4>Festivals</h4><a href="/en/wishes/">Wishes</a><a href="/en/festivals/">All festivals</a><a href="/en/calendar/2027/">Calendar 2027</a><a href="/en/wish-card/">Wish card</a><a href="/en/aaj/">Today</a><a href="/en/ekadashi/">Ekadashi dates</a><a href="/en/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games and apps"><h4>Games and apps</h4><a href="/en/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="https://nanhe-taare.nextgrade.in/">Nanhe Taare (kids app)</a><a href="https://hisab.nextgrade.in/">Hisab Kitab app</a><a href="https://wishes.nextgrade.in/?from=nextgrade">Wish Drop app</a><a href="/en/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/en/about/">About NextGrade</a><a href="/en/contact/">Contact us</a><a href="/en/editorial-policy/">How we make content</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/en/terms/">Terms of Use</a><a href="/en/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="hinglish" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/hinglish/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Tyoharon ki jaankari, wishes aur chhote kaam ke apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Photo KB kam karo</a><a href="/tools/pdf-compress/">PDF chhota karo</a><a href="/tools/passport-photo/">Passport photo</a><a href="/hinglish/calculator/">Calculators</a><a href="/hinglish/mausam/">Aaj ka mausam</a><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a><a href="/hinglish/creator-guide/">Creator guide</a><a href="/hinglish/sarkari-guide/">Sarkari guide</a><a href="/hinglish/tools/">Sabhi tools →</a></nav><nav aria-label="Padhai"><h4>Padhai</h4><a href="/hinglish/nibandh/">Nibandh</a><a href="/tools/jaadui-slate/">Jaadui Slate</a><a href="/hinglish/speech/">Bhashan</a><a href="/hinglish/kahani/">Kahaniyan</a><a href="/hinglish/kids/">Bachchon ki padhai</a><a href="/hinglish/nuskhe/">Gharelu nuskhe</a><a href="/hinglish/surya-namaskar/">Surya Namaskar</a><a href="/hinglish/pranayam/">Pranayam</a></nav><nav aria-label="Tyohaar"><h4>Tyohaar</h4><a href="/hinglish/wishes/">Wishes</a><a href="/hinglish/festivals/">Sabhi tyohaar</a><a href="/hinglish/calendar/2027/">Calendar 2027</a><a href="/hinglish/wish-card/">Wish card</a><a href="/hinglish/aaj/">Aaj ka din</a><a href="/hinglish/ekadashi/">Ekadashi kab hai</a><a href="/hinglish/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games aur apps"><h4>Games aur apps</h4><a href="/hinglish/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="https://nanhe-taare.nextgrade.in/">Nanhe Taare (bachchon ka app)</a><a href="https://hisab.nextgrade.in/">Hisab Kitab app</a><a href="https://wishes.nextgrade.in/?from=nextgrade">Wish Drop app</a><a href="/hinglish/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/hinglish/about/">NextGrade ke baare mein</a><a href="/hinglish/contact/">Sampark karein</a><a href="/hinglish/editorial-policy/">Hum content kaise banate hain</a><a href="/hinglish/privacy-policy/">Privacy Policy (Hinglish mein)</a><a href="/hinglish/terms/">Terms of Use (Hinglish mein)</a><a href="/hinglish/disclaimer/">Disclaimer (Hinglish mein)</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="bn" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/bn/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>উৎসবের কথা, শুভেচ্ছা আর ছোট কাজের অ্যাপ।</p></div>
+<nav aria-label="টুলস"><h4>টুলস</h4><a href="/tools/card-print/">কার্ড প্রিন্ট (আধার, PAN)</a><a href="/tools/image-compress/">ছবি KB কম</a><a href="/tools/pdf-compress/">PDF ছোট করুন</a><a href="/tools/passport-photo/">পাসপোর্ট ছবি</a><a href="/bn/calculator/">ক্যালকুলেটর</a><a href="/bn/mausam/">আজকের আবহাওয়া</a><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a><a href="/bn/creator-guide/">ক্রিয়েটর গাইড</a><a href="/bn/sarkari-guide/">সরকারি গাইড</a><a href="/bn/tools/">সব টুলস →</a></nav><nav aria-label="পড়াশোনা"><h4>পড়াশোনা</h4><a href="/bn/nibandh/">রচনা</a><a href="/tools/jaadui-slate/">জাদু স্লেট</a><a href="/bn/speech/">বক্তৃতা</a><a href="/bn/kahani/">গল্প</a><a href="/bn/kids/">ছোটদের পড়া</a><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a><a href="/bn/pranayam/">প্রাণায়াম</a></nav><nav aria-label="উৎসব"><h4>উৎসব</h4><a href="/bn/wishes/">শুভেচ্ছা</a><a href="/bn/festivals/">সব উৎসব</a><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a><a href="/bn/wish-card/">শুভেচ্ছা কার্ড</a><a href="/bn/aaj/">আজকের দিন</a><a href="/bn/ekadashi/">একাদশী কবে</a><a href="/bn/purnima/">পূর্ণিমা / অমাবস্যা</a></nav><nav aria-label="গেম আর অ্যাপ"><h4>গেম আর অ্যাপ</h4><a href="/bn/games/">অনলাইন গেম</a><a href="https://desi-games.nextgrade.in/">দেশি গেমস অ্যাপ</a><a href="https://nanhe-taare.nextgrade.in/">নন্হে তারে (শিশুদের অ্যাপ)</a><a href="https://hisab.nextgrade.in/">হিসাব কিতাব অ্যাপ</a><a href="https://wishes.nextgrade.in/?from=nextgrade">উইশ ড্রপ অ্যাপ</a><a href="/bn/apps/">অ্যাপ</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/bn/about/">আমাদের কথা</a><a href="/bn/contact/">যোগাযোগ</a><a href="/bn/editorial-policy/">আমরা কীভাবে কনটেন্ট তৈরি করি</a><a href="/bn/privacy-policy/">প্রাইভেসি পলিসি</a><a href="/bn/terms/">ব্যবহারের শর্তাবলি</a><a href="/bn/disclaimer/">ডিসক্লেমার</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div>
+<script>(function(){var G={"hi":"hi","en":"en","hinglish":"hinglish","bn":"bn"};function cur(){var q=new URLSearchParams(location.search).get('lang'),h=(document.documentElement.lang||'hi').toLowerCase();if(h==='hi-latn'||q==='hinglish')return 'hinglish';if(h.indexOf('bn')===0)return 'bn';if(h.indexOf('en')===0)return 'en';if(h.indexOf('hi')===0)return 'hi';return G[q]?q:'hi';}
+function apply(){var L=cur();document.querySelectorAll('[data-ngc]').forEach(function(d){d.hidden=d.getAttribute('data-ngc')!==L;});}
+apply();document.addEventListener('DOMContentLoaded',apply);document.querySelectorAll('.ngc .theme-btn').forEach(function(b){b.addEventListener('click',function(){var r=document.documentElement,t=r.getAttribute('data-theme'),d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=d?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('ng-theme',n)}catch(e){}});});new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});var sec=location.pathname.split('/')[1];document.querySelectorAll('.ngc .nav-group').forEach(function(g){if(g.querySelector('a[href$="/'+sec+'/"]'))g.querySelector('summary').setAttribute('aria-current','page');});
+document.querySelectorAll('.ngc .lang-menu a[hreflang]').forEach(function(a){var code={hi:'hi',en:'en','hi-Latn':'hinglish',bn:'bn'}[a.getAttribute('hreflang')];if(!code)return;a.addEventListener('click',function(e){e.preventDefault();var u=new URL(location.href);u.searchParams.set('lang',G[code]||code);location.href=u.toString();});});
+document.querySelectorAll('.ngc .menu-btn').forEach(function(b){var box=b.closest('.ngc');b.addEventListener('click',function(e){e.stopPropagation();var o=!box.classList.contains('menu-open');box.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',String(o));b.textContent=o?'✕':'☰';});});
+document.addEventListener('click',function(e){document.querySelectorAll('.ngc details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});document.querySelectorAll('.ngc.menu-open').forEach(function(box){if(!e.target.closest('.nav')){box.classList.remove('menu-open');var b=box.querySelector('.menu-btn');if(b){b.textContent='☰';b.setAttribute('aria-expanded','false');}}});});})();</script>
+</body>
+</html>

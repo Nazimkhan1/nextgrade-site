@@ -410,6 +410,90 @@
         '<p class="calc-note">' + S('note', 'This is only an estimate.') + '</p>';
       show(html);
     },
+    hours: function () {
+      var mode = val('mode') || 'span', H = S('h', 'h'), M = S('m', 'min');
+      var hm = function (t) { var neg = t < 0; t = Math.abs(Math.round(t)); return (neg ? '−' : '') + Math.floor(t / 60) + ' ' + H + ' ' + (t % 60) + ' ' + M; };
+      if (mode === 'span') {
+        var a = val('t1'), b = val('t2'), brk = num('brk'), rate = num('rate');
+        if (!/^\d\d:\d\d/.test(a) || !/^\d\d:\d\d/.test(b)) return err(S('fill', 'Please fill the start and end time.'));
+        var toMin = function (x) { return +x.slice(0, 2) * 60 + +x.slice(3, 5); };
+        var st = toMin(a), en = toMin(b), over = en < st, d = (en - st + 1440) % 1440;
+        if (isNaN(brk) || brk < 0) brk = 0;
+        if (brk > d) return err(S('brkBig', 'The break is longer than the time worked.'));
+        var w = d - brk, html = row(S('worked', 'Time worked'), '<b>' + hm(w) + '</b>', true) + row(S('dec', 'In decimal hours'), fmt(w / 60, 2)) + row(S('span', 'Start to end'), hm(d));
+        if (!isNaN(rate) && rate > 0) html += row(S('pay', 'Pay'), '₹ ' + fmt(rate * w / 60, 2));
+        if (over) html += '<p class="calc-note">' + S('overnight', 'The end time is before the start, so it is taken as the next day (night shift).') + '</p>';
+        return show(html);
+      }
+      var h1 = num('h1'), m1 = num('m1'), h2 = num('h2'), m2 = num('m2'), minus = val('op') === 'minus';
+      if (isNaN(h1) && isNaN(m1)) return err(S('fill2', 'Please fill the first duration.'));
+      var x = (h1 || 0) * 60 + (m1 || 0), y = (h2 || 0) * 60 + (m2 || 0), t = minus ? x - y : x + y;
+      show(row(S('result', 'Result'), '<b>' + hm(t) + '</b>', true) + row(S('dec', 'In decimal hours'), fmt(t / 60, 2)) + row(S('inMin', 'In minutes'), fmt(t, 0)));
+    },
+    attend: function () {
+      var h = Math.round(num('h')), a = Math.round(num('a')), t = num('t');
+      if (isNaN(h) || isNaN(a) || h <= 0 || a < 0) return err(S('fill', 'Please fill classes held and attended.'));
+      if (a > h) return err(S('more', 'Attended classes cannot be more than classes held.'));
+      if (isNaN(t) || t <= 0 || t > 100) t = 75;
+      var pct = a * 100 / h, html = row(S('now', 'Your attendance now'), '<b>' + fmt(pct, 2) + '%</b>', true);
+      if (pct >= t) {
+        var k = Math.floor((a * 100 - t * h) / t + 1e-9);
+        html += row(S('canMiss', 'Classes you can still miss'), String(k)) + '<p class="calc-note">' + S('safe', 'You are above the target. After missing these, attend every class to stay safe.') + '</p>';
+      } else if (t >= 100) {
+        html += '<p class="calc-note">' + S('never', 'A 100% target cannot be reached once a class is missed.') + '</p>';
+      } else {
+        var n = Math.ceil((t * h - 100 * a) / (100 - t) - 1e-9);
+        html += row(S('need', 'Classes to attend in a row'), '<b>' + n + '</b>') + row(S('after', 'Attendance after that'), fmt((a + n) * 100 / (h + n), 2) + '%');
+      }
+      show(html);
+    },
+    epf: function () {
+      var b = num('b'), age = Math.round(num('a')), ra = Math.round(num('ra')), inc = num('inc'), r = num('r'), bal = num('bal'), eps = val('eps') !== 'no';
+      if (isNaN(b) || isNaN(age) || isNaN(r) || b <= 0) return err(S('fill', 'Please fill basic + DA, age and rate.'));
+      if (isNaN(ra)) ra = 58;
+      if (age < 15 || age >= ra) return err(S('age', 'Age must be below the retirement age.'));
+      if (isNaN(inc) || inc < 0) inc = 0;
+      if (isNaN(bal) || bal < 0) bal = 0;
+      var CEIL = 25000, emp = 0, er = 0, interest = 0, epsTot = 0, sal = b, i = r / 1200, open = bal;
+      for (var y = age; y < ra; y++) {
+        var e = sal * 0.12, pen = eps ? Math.min(sal, CEIL) * 0.0833 : 0, erEpf = sal * 0.12 - pen, yInt = 0;
+        for (var mo = 0; mo < 12; mo++) { bal += e + erEpf; yInt += bal * i; } // interest on the month-end running balance, credited once a year
+        bal += yInt; emp += 12 * e; er += 12 * erEpf; interest += yInt; epsTot += 12 * pen; sal *= 1 + inc / 100;
+      }
+      var html = row(S('corpus', 'EPF balance at retirement'), '₹ ' + fmt(bal, 0), true) + row(S('emp', 'Your share (12%)'), '₹ ' + fmt(emp, 0)) + row(S('er', 'Employer share to EPF'), '₹ ' + fmt(er, 0)) + row(S('int', 'Interest earned'), '₹ ' + fmt(interest, 0));
+      if (open > 0) html += row(S('open', 'Balance you started with'), '₹ ' + fmt(open, 0));
+      if (eps) html += row(S('eps', 'Went to EPS (pension), not in this balance'), '₹ ' + fmt(epsTot, 0));
+      show(html + '<p class="calc-note">' + S('note', 'Estimate. The rate is set every year.') + '</p>');
+    },
+    swp: function () {
+      var c = num('c'), w = num('w'), r = num('r'), y = num('y');
+      if (isNaN(c) || isNaN(w) || isNaN(r) || isNaN(y) || c <= 0 || w <= 0 || y <= 0) return err(S('fill', 'Please fill the amount, withdrawal, return and years.'));
+      var i = r / 1200, n = Math.round(y * 12), bal = c, out = 0, end = 0;
+      for (var k = 1; k <= n; k++) { bal = bal * (1 + i); if (bal < w) { out += bal; bal = 0; end = k; break; } bal -= w; out += w; } // growth for the month, then the withdrawal
+      var html = row(S('left', 'Balance left after the period'), '₹ ' + fmt(bal, 0), true) + row(S('total', 'Total withdrawn'), '₹ ' + fmt(out, 0));
+      if (end) html += row(S('runs', 'Money runs out in'), Math.floor((end - 1) / 12) + ' ' + S('yr', 'years') + ' ' + ((end - 1) % 12 + 1) + ' ' + S('mo', 'months')) + '<p class="calc-note">' + S('lower', 'Lower the monthly withdrawal to make the money last.') + '</p>';
+      else if (w <= c * i) html += '<p class="calc-note">' + S('forever', 'Your withdrawal is within the monthly return, so the amount does not shrink.') + '</p>';
+      show(html);
+    },
+    cagr: function () {
+      var mode = val('mode') || 'rate';
+      if (mode === 'rate') {
+        var s = num('s'), e = num('e'), t = num('t');
+        if (isNaN(s) || isNaN(e) || isNaN(t) || s <= 0 || e <= 0 || t <= 0) return err(S('fill', 'Please fill the start value, end value and years.'));
+        var g = (Math.pow(e / s, 1 / t) - 1) * 100;
+        return show(row(S('cagr', 'CAGR (yearly growth)'), '<b>' + fmt(g, 2) + '%</b>', true) + row(S('abs', 'Total (absolute) return'), fmt((e / s - 1) * 100, 2) + '%') + row(S('gain', 'Gain'), '₹ ' + fmt(e - s, 0)));
+      }
+      var p = num('p'), g2 = num('g'), t2 = num('t2');
+      if (isNaN(p) || isNaN(g2) || isNaN(t2) || p <= 0 || t2 <= 0) return err(S('fill2', 'Please fill the amount, growth rate and years.'));
+      var v = p * Math.pow(1 + g2 / 100, t2);
+      show(row(S('fv', 'Value after the years'), '₹ ' + fmt(v, 0), true) + row(S('gain', 'Gain'), '₹ ' + fmt(v - p, 0)));
+    },
+    inflation: function () {
+      var a = num('a'), r = num('r'), y = num('y');
+      if (isNaN(a) || isNaN(r) || isNaN(y) || a <= 0 || y <= 0) return err(S('fill', 'Please fill the amount, inflation and years.'));
+      var f = Math.pow(1 + r / 100, y);
+      show(row(S('future', 'Cost of the same things then'), '₹ ' + fmt(a * f, 0), true) + row(S('power', 'What today’s money will buy then'), '₹ ' + fmt(a / f, 0)) + row(S('loss', 'Value lost'), fmt((1 - 1 / f) * 100, 1) + '%'));
+    },
     rd: function () {
       var m = num('m'), r = num('r'), months = num('n');
       if (isNaN(m) || isNaN(r) || isNaN(months) || m <= 0 || months <= 0) return err(S('fill', 'Please fill the monthly deposit, rate and months.'));
