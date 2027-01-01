@@ -1,0 +1,696 @@
+<!doctype html>
+<html data-prerendered="hi" lang="hi">
+<head>
+<!-- Google Analytics: counts visitors and tool downloads only --><script>(function(){if(!/(^|\.)nextgrade\.in$/.test(location.hostname))return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-NJ43J91EBJ';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-NJ43J91EBJ');var c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{if(this.download){var m=/\.([a-z0-9]{2,5})$/i.exec(this.download);gtag('event','tool_download',{tool_path:location.pathname,file_type:m?m[1].toLowerCase():''});}}catch(e){}return c.apply(this,arguments);};})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cricket Scoreboard और Toss — गली क्रिकेट स्कोर ऐप | NextGrade</title>
+<meta name="description" content="सिक्का उछालें और गली या स्कूल क्रिकेट का स्कोर रखें: रन, वाइड, नो बॉल, विकेट, ओवर, रन रेट, टारगेट और undo। फ़ोन में सेव, इंटरनेट बिना भी। मुफ़्त।">
+<meta name="theme-color" content="#1d4f91">
+<link rel="canonical" href="https://nextgrade.in/tools/cricket-scoreboard/">
+<meta property="og:title" content="Cricket Scoreboard और Toss — गली क्रिकेट स्कोर ऐप | NextGrade">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/css/6a45250a9a38.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cricket Scoreboard and Toss","url":"https://nextgrade.in/tools/cricket-scoreboard/","applicationCategory":"SportsApplication","operatingSystem":"Any","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script type="application/ld+json" id="faqLd"></script>
+<style>
+:root { --bg: #eef3fb; --card: #fff; --ink: #132238; --muted: #52627a; --brand: #1d4f91; --brand2: #2a64b3; --line: #d3def0; --soft: #f5f8fd; --ok: #2b8a3e; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 14px 24px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input { font: inherit; }
+.langsel, .sel { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(25px, 6vw, 33px); line-height: 1.15; margin: 6px 0 4px; }
+h2.ch { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 20px; margin: 0 0 8px; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin: 14px 0; box-shadow: 0 6px 20px rgba(29, 79, 145, .08); }
+.lbl { font-weight: 700; font-size: 14px; margin: 0 0 4px; display: block; }
+input[type=text], input[type=number] { width: 100%; padding: 9px 11px; border: 2px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font-size: 16px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 15px; margin-top: 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 12px; padding: 10px 14px; cursor: pointer; font-weight: 700; }
+.btn.main { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn:disabled { opacity: .45; cursor: default; }
+.hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.coin { width: 120px; height: 120px; border-radius: 50%; margin: 6px auto 10px; display: grid; place-items: center; font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; font-weight: 800; font-size: 20px; color: #5b4300; background: radial-gradient(circle at 35% 30%, #fff3bf, #f2c230 55%, #c79a00); border: 4px solid #b08900; cursor: pointer; user-select: none; }
+.coin.spin { animation: flip .9s ease-out; }
+@keyframes flip { 0% { transform: rotateY(0) scale(1); } 50% { transform: rotateY(900deg) scale(1.15); } 100% { transform: rotateY(1800deg) scale(1); } }
+.center { text-align: center; }
+.score { text-align: center; }
+.score .team { font-weight: 700; color: var(--muted); }
+.score .big { font-family: "Baloo 2", sans-serif; font-size: clamp(48px, 15vw, 72px); font-weight: 800; color: var(--brand); line-height: 1; margin: 2px 0; }
+.score .ov { font-size: 18px; font-weight: 700; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 10px 0; }
+.stats div { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px; text-align: center; }
+.stats b { display: block; font-size: 20px; color: var(--ink); }
+.stats span { font-size: 12px; color: var(--muted); }
+.balls { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; min-height: 36px; margin: 6px 0; }
+.balls span { min-width: 34px; height: 34px; padding: 0 6px; border-radius: 17px; display: grid; place-items: center; background: var(--soft); border: 1px solid var(--line); font-weight: 700; font-size: 14px; }
+.balls span.b4 { background: var(--soft); border-color: #8ce99a; }
+.balls span.b6 { background: var(--soft); border-color: #66d9e8; }
+.balls span.bw { background: #ffe3e3; border-color: #ffa8a8; color: #c92a2a; }
+.balls span.bx { background: var(--soft); border-color: #ffd43b; }
+.pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+.pad button { padding: 16px 0; font-size: 22px; font-weight: 800; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.pad button.x { background: var(--soft); font-size: 17px; }
+.pad button.x.on { background: #fab005; border-color: #f08c00; }
+.pad button.w { background: var(--soft); color: var(--warn); }
+.pad button.u { background: var(--soft); font-size: 17px; }
+.pad button:disabled { opacity: .4; }
+.banner { border-radius: 12px; padding: 10px 12px; margin: 8px 0; font-weight: 700; text-align: center; }
+.banner.fh { background: var(--soft); border: 1px solid #ffd43b; }
+.banner.end { background: var(--soft); border: 1px solid #8ce99a; }
+.banner.tip { background: var(--soft); border: 1px solid var(--line); font-weight: 600; }
+.overs { font-size: 14px; color: var(--muted); }
+.overs li { margin: 2px 0; }
+.info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 8px 0 6px; }
+.info table { border-collapse: collapse; margin: 6px 0; }
+.info td, .info th { border: 1px solid var(--line); padding: 4px 10px; text-align: left; }
+details.faq { border-top: 1px solid var(--line); padding: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin: 18px 0; }
+footer a { color: var(--muted); }
+.hidden { display: none !important; }
+#selftest { white-space: pre-wrap; background: #111; color: #9f9; padding: 10px; font-size: 12px; border-radius: 8px; }
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script><style id="ngc-css">.ngc{font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.7;color:var(--text);-webkit-text-size-adjust:100%}.ngc *{box-sizing:border-box}.ngc a{color:var(--brand)}.ngc[hidden]{display:none!important}.ngc-top{position:sticky;top:0;z-index:1000}.ngc{width:100%;align-self:stretch;flex:0 0 auto;text-align:left}.ngc .site-head,.ngc .site-foot{display:block;margin:0;justify-content:initial;align-items:initial}.ngc .site-head{position:relative;background:var(--bg);padding:0}.ngc details{background:none;border:0;padding:0;margin:0;border-radius:0;box-shadow:none}.ngc summary{background:none;border:0;margin:0}.ngc ul,.ngc li{margin:0}.ngc h4{font-family:inherit;line-height:1.3}.ngc nav{background:none;border:0;padding:0}.ngc .site-foot{text-align:left}.ngc .theme-btn{display:none}
+.ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  --max: 1080px;
+}
+@media (prefers-color-scheme: dark){.ngc{
+    --bg: #17120e;
+    --surface: #211a14;
+    --text: #f4ebe1;
+    --muted: #b9a998;
+    --line: #3a2f25;
+    --brand: #ff8a4c;
+    --brand-ink: #1b120b;
+    --accent: #b197fc;
+    --soft: #2b2017;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }}
+:root[data-theme="light"] .ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  color-scheme: light;
+}
+:root[data-theme="dark"] .ngc{
+  --bg: #17120e;
+  --surface: #211a14;
+  --text: #f4ebe1;
+  --muted: #b9a998;
+  --line: #3a2f25;
+  --brand: #ff8a4c;
+  --brand-ink: #1b120b;
+  --accent: #b197fc;
+  --soft: #2b2017;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+.ngc .theme-btn{ display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+.ngc .theme-btn:hover{ border-color: var(--brand); }
+.ngc .theme-btn .t-sun{ display: none; }
+:root[data-theme="dark"] .ngc .theme-btn .t-sun{ display: inline; }
+:root[data-theme="dark"] .ngc .theme-btn .t-moon{ display: none; }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ngc .theme-btn .t-sun{ display: inline; }:root:not([data-theme="light"]) .ngc .theme-btn .t-moon{ display: none; }}
+.ngc .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+.ngc .site-head{ position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.ngc .site-head .wrap{ display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+.ngc .logo{ display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+.ngc .logo-mark{ width: 34px; height: 34px; display: block; filter: drop-shadow(0 3px 6px rgba(217, 72, 15, 0.3)); }
+.ngc .logo b{ color: #e8590c; font-weight: 800; }
+.ngc .nav{ display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
+.ngc .nav > a,.ngc .nav-group > summary{ color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.ngc .nav-group > summary{ list-style: none; display: flex; align-items: center; gap: 4px; user-select: none; }
+.ngc .nav-group > summary::-webkit-details-marker{ display: none; }
+.ngc .nav-group > summary::after{ content: '▾'; font-size: 11px; color: var(--muted); transition: transform .15s; }
+.ngc .nav-group[open] > summary::after{ transform: rotate(180deg); }
+.ngc .nav > a:hover,.ngc .nav > a[aria-current="page"],.ngc .nav-group > summary:hover,.ngc .nav-group > summary[aria-current="page"],.ngc .nav-group[open] > summary{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group{ position: relative; }
+.ngc .nav-group ul{ position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; list-style: none; margin: 0; padding: 6px; min-width: 210px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);; max-height: calc(100vh - 90px); overflow-y: auto; overscroll-behavior: contain; }
+.ngc .nav-group li a{ display: block; padding: 9px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.ngc .nav-group li a:hover,.ngc .nav-group li a:focus-visible{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group li a[aria-current="page"]{ color: var(--brand); }
+.ngc .nav-group li:first-child a{ border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; margin-bottom: 4px; }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: column; align-items: flex-start; padding-top: 8px; padding-bottom: 8px; gap: 4px; }.ngc .nav{ margin-left: -10px; }.ngc .nav > a,.ngc .nav-group > summary{ font-size: 14px; padding: 5px 8px; }.ngc .nav-group{ position: static; }.ngc .nav-group ul{ left: 16px; right: 16px; top: 100%; min-width: 0; }.ngc .nav-group li a{ white-space: normal; }}
+.ngc .site-foot{ border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0; font-size: 15px; color: var(--muted); }
+.ngc .site-foot .wrap{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.ngc .site-foot nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+.ngc .site-foot a{ color: var(--muted); }
+.ngc .head-right{ display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.ngc .lang-menu{ position: relative; }
+.ngc .lang-menu summary{ list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); white-space: nowrap; }
+.ngc .lang-menu summary::-webkit-details-marker{ display: none; }
+.ngc .lang-menu summary::after{ content: '▾'; font-size: 12px; color: var(--muted); }
+.ngc .lang-menu[open] summary{ border-color: var(--brand); }
+.ngc .lang-menu ul{ position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; list-style: none; margin: 0; padding: 6px; min-width: 160px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.ngc .lang-menu li a{ display: block; padding: 8px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; }
+.ngc .lang-menu li a:hover{ background: var(--soft); }
+.ngc .lang-menu li a[aria-current="true"]{ color: var(--brand); }
+@media (max-width: 640px){.ngc .site-head .wrap{ position: relative; }.ngc .head-right{ width: 100%; }.ngc .lang-menu{ position: absolute; top: 8px; right: 16px; }}
+.ngc .menu-btn{ display: none; }
+.ngc .site-foot{ background: var(--surface); }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: row; align-items: center; flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; min-height: 56px; }.ngc .head-right{ width: auto; gap: 6px; }.ngc .lang-menu{ position: relative; top: auto; right: auto; }.ngc .menu-btn{ display: grid; place-items: center; width: 42px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 20px; cursor: pointer; }.ngc .nav{ display: none; }.ngc.menu-open .nav{ display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 10px 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(0, 0, 0, .12); max-height: calc(100vh - 56px); overflow-y: auto; }.ngc.menu-open .nav > a,.ngc.menu-open .nav-group > summary{ font-size: 16px; padding: 12px 12px; }.ngc.menu-open .nav-group ul{ position: static; box-shadow: none; border: 0; padding: 0 0 6px 12px; background: transparent;; max-height: none; overflow: visible; }.ngc.menu-open .nav-group li:first-child a{ border-bottom: 0; margin-bottom: 0; }}
+.ngc main > .wrap > section:not([class]){ padding: 10px 0; }
+.ngc main > .wrap > section > h2:first-child{ margin-top: 22px; }
+.ngc .site-foot{ padding: 36px 0 24px; }
+.ngc .site-foot .wrap{ display: block; }
+.ngc .foot-cols{ display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 24px; }
+.ngc .foot-cols h4{ margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--text); }
+.ngc .foot-cols nav{ display: flex; flex-direction: column; gap: 8px; }
+.ngc .foot-cols nav a{ text-decoration: none; }
+.ngc .foot-cols nav a:hover{ color: var(--brand); }
+.ngc .foot-brand .logo{ text-decoration: none; }
+.ngc .foot-brand p{ margin: 10px 0 0; font-size: 14px; line-height: 1.6; max-width: 280px; }
+.ngc .foot-bottom{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
+.ngc .foot-bottom nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 900px){.ngc .foot-cols{ grid-template-columns: 1fr 1fr; }.ngc .foot-brand{ grid-column: 1 / -1; }}
+.ngc .foot-bottom a{ text-decoration: none; }
+.ngc .foot-bottom a:hover{ color: var(--brand); }
+@media (max-width: 440px){.ngc .head-right{ gap: 5px; }.ngc .lang-menu summary{ padding: 6px 9px; gap: 4px; }.ngc .theme-btn,.ngc .menu-btn{ width: 36px; height: 36px; }.ngc .lang-menu summary::after{ display: none; }}
+@media (max-width: 400px){.ngc .logo{ font-size: 18px; gap: 6px; }.ngc .logo-mark{ width: 30px; height: 30px; }}</style><style id="ngc-tool">header:not(.site-head):has(> a.brand):has(> select.langsel){display:none!important}footer:not(.site-foot){display:none!important}header:not(.site-head)>a.brand,header:not(.site-head) select.langsel{display:none!important}:where(h1,h2,h3):not(.ngc *){font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif!important;letter-spacing:-.01em}:where(h1):not(.ngc *){font-weight:800}.ng-busy{width:22px;height:22px;border:3px solid #eadfce;border-top-color:#e8590c;border-radius:50%;animation:ngbusy .8s linear infinite;flex:none;align-self:center;margin-right:4px}.ng-busy[hidden]{display:none!important}@keyframes ngbusy{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.ng-busy{animation-duration:2.4s}}</style><script>(function(){var n=0,t=0;function show(o){document.querySelectorAll('.ng-busy').forEach(function(b){b.hidden=!o;});}
+window.ngBusy=function(p){if(!p||typeof p.then!=='function')return p;n++;if(!t)t=setTimeout(function(){t=0;if(n)show(true);},150);var done=function(){n--;if(!n){if(t){clearTimeout(t);t=0;}show(false);}};p.then(done,done);return p;};})();</script><style id="ngc-colors">@media (prefers-color-scheme: light){:root:root:not([data-theme=dark]){--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#fffaf3!important}}@media (prefers-color-scheme: dark){:root:root:not([data-theme=light]){--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html:not([data-theme=light]),html:not([data-theme=light]) body{background:#17120e!important}}:root:root[data-theme=light]{--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html[data-theme=light],html[data-theme=light] body{background:#fffaf3!important}:root:root[data-theme=dark]{--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html[data-theme=dark],html[data-theme=dark] body{background:#17120e!important}:where(button,select,input,textarea):where(:not(.ngc *)){color:var(--ink,inherit)}</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c79c0e96af3466f826210eb91f124a0"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<div class="ngc ngc-top" data-ngc="hi"><header class="site-head"><div class="wrap">
+<a class="logo" href="/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="काम चल रहा है…" title="काम चल रहा है…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/">होम</a><details class="nav-group"><summary>कहानियाँ</summary><ul><li><a href="/kahani/">सभी कहानियाँ</a></li><li><a href="/kahani/panchatantra/">पंचतंत्र</a></li><li><a href="/kahani/akbar-birbal/">अकबर-बीरबल</a></li><li><a href="/kahani/tenali-raman/">तेनाली राम</a></li><li><a href="/kahani/jataka/">जातक कथाएँ</a></li><li><a href="/kahani/aesop/">ईसप की कहानियाँ</a></li><li><a href="/kahani/lok-katha/">लोक कथाएँ</a></li></ul></details><details class="nav-group"><summary>पढ़ाई</summary><ul><li><a href="/nibandh/">निबंध</a></li><li><a href="/speech/">भाषण</a></li><li><a href="/paheliyan/">पहेलियाँ</a></li><li><a href="/full-form/">फुल फॉर्म</a></li><li><a href="/naam/">बच्चों के नाम</a></li><li><a href="/vilom-shabd/">विलोम शब्द</a></li><li><a href="/paryayvachi-shabd/">पर्यायवाची शब्द</a></li><li><a href="/muhavare/">मुहावरे</a></li><li><a href="/application/">एप्लीकेशन फ़ॉर्मेट</a></li></ul></details><details class="nav-group"><summary>त्योहार</summary><ul><li><a href="/festivals/">सभी त्योहार</a></li><li><a href="/festivals/2027/">त्योहार 2027 कब है</a></li><li><a href="/kitne-din-baaki/">कितने दिन बाक़ी</a></li><li><a href="/calendar/2027/">कैलेंडर 2027</a></li><li><a href="/holidays/2027/">छुट्टियाँ 2027</a></li><li><a href="/bangla-tarikh/">आज की बांग्ला तारीख़</a></li><li><a href="/wishes/">शुभकामनाएँ</a></li><li><a href="/wish-card/">बधाई कार्ड</a></li><li><a href="/shaadi-card/">शादी कार्ड</a></li><li><a href="/naam-wali-image/">नाम वाली इमेज</a></li><li><a href="/islamic-calendar/">इस्लामी कैलेंडर</a></li></ul></details><details class="nav-group"><summary>गेम्स</summary><ul><li><a href="/games/">सभी गेम्स</a></li><li><a href="/khel/">देसी खेलों के नियम</a></li></ul></details><details class="nav-group"><summary>सीखो-खेलो</summary><ul><li><a href="/kids/">सभी विषय</a></li><li><a href="/kids/ginti/">गिनती 1 से 100</a></li><li><a href="/kids/pahade/">पहाड़े 2 से 20</a></li><li><a href="/kids/abc/">ABC — अंग्रेज़ी अक्षर</a></li><li><a href="/kids/hindi-varnamala/">क-ख-ग — हिंदी वर्णमाला</a></li><li><a href="/kids/barakhadi/">बारहखड़ी (क का कि की)</a></li><li><a href="/kids/matra/">मात्रा वाले शब्द</a></li><li><a href="/kids/bangla-bornomala/">बांग्ला वर्णमाला (অ-আ-ক-খ)</a></li><li><a href="/kids/urdu-haroof/">उर्दू हुरूफ़ (अलिफ़ बे पे)</a></li><li><a href="/tools/jaadui-slate/?lang=hi">जादुई स्लेट</a></li></ul></details><details class="nav-group"><summary>टूल्स</summary><ul><li><a href="/tools/">सभी टूल्स</a></li><li><a href="/tools/card-print/?lang=hi">कार्ड प्रिंट (आधार, PAN)</a></li><li><a href="/calculator/">कैलकुलेटर</a></li><li><a href="/mausam/">मौसम</a></li><li><a href="/sarkari-guide/">सरकारी गाइड</a></li><li><a href="/kaise-karein/">कैसे करें</a></li><li><a href="/number-in-words/">नंबर शब्दों में</a></li><li><a href="/desi-naap/">देसी नाप-तोल</a></li><li><a href="/ghar-banane-ka-kharcha/">घर बनाने का ख़र्च</a></li><li><a href="/solar-calculator/">सोलर कैलकुलेटर</a></li><li><a href="/inverter-calculator/">इन्वर्टर कैलकुलेटर</a></li><li><a href="/rto/">RTO कोड</a></li><li><a href="/time/">दुनिया का समय</a></li><li><a href="/sunrise-sunset/">सूर्योदय-सूर्यास्त तुलना</a></li><li><a href="/currency/">विदेशी मुद्रा → रुपया</a></li><li><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a></li><li><a href="/nuskhe/">घरेलू नुस्खे</a></li><li><a href="/surya-namaskar/">सूर्य नमस्कार</a></li><li><a href="/pranayam/">प्राणायाम</a></li><li><a href="/apps/">ऐप्स</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="भाषा">🌐 <span>हिंदी</span></summary><ul><li><a href="/tools/cricket-scoreboard/?lang=hi" hreflang="hi" lang="hi" aria-current="true">हिंदी ✓</a></li><li><a href="/tools/cricket-scoreboard/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/cricket-scoreboard/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/cricket-scoreboard/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="डार्क / लाइट मोड" title="डार्क / लाइट मोड"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="मेनू">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="en" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/en/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="Working…" title="Working…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/en/">Home</a><details class="nav-group"><summary>Stories</summary><ul><li><a href="/en/kahani/">All stories</a></li><li><a href="/en/kahani/panchatantra/">Panchatantra</a></li><li><a href="/en/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/en/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/en/kahani/jataka/">Jataka Tales</a></li><li><a href="/en/kahani/aesop/">Aesop's Fables</a></li><li><a href="/en/kahani/lok-katha/">Folk Tales</a></li></ul></details><details class="nav-group"><summary>Study</summary><ul><li><a href="/en/nibandh/">Essays</a></li><li><a href="/en/speech/">Speeches</a></li><li><a href="/en/paheliyan/">Riddles</a></li><li><a href="/en/full-form/">Full Forms</a></li><li><a href="/en/naam/">Baby Names</a></li><li><a href="/en/vilom-shabd/">Vilom Shabd</a></li><li><a href="/en/paryayvachi-shabd/">Paryayvachi Shabd</a></li><li><a href="/en/muhavare/">Muhavare</a></li><li><a href="/en/application/">Application formats</a></li></ul></details><details class="nav-group"><summary>Festivals</summary><ul><li><a href="/en/festivals/">All festivals</a></li><li><a href="/en/festivals/2027/">Festival dates 2027</a></li><li><a href="/en/kitne-din-baaki/">Days left</a></li><li><a href="/en/calendar/2027/">Calendar 2027</a></li><li><a href="/en/holidays/2027/">Holidays 2027</a></li><li><a href="/en/bangla-tarikh/">Bangla date today</a></li><li><a href="/en/wishes/">Wishes</a></li><li><a href="/en/wish-card/">Wish Card</a></li><li><a href="/en/shaadi-card/">Shaadi Card</a></li><li><a href="/en/naam-wali-image/">Name on image</a></li><li><a href="/en/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/en/games/">All games</a></li><li><a href="/en/khel/">Rules of desi games</a></li></ul></details><details class="nav-group"><summary>Learn &amp; Play</summary><ul><li><a href="/en/kids/">All topics</a></li><li><a href="/en/kids/ginti/">Numbers 1 to 100</a></li><li><a href="/en/kids/pahade/">Tables 2 to 20</a></li><li><a href="/en/kids/abc/">ABC — Alphabet</a></li><li><a href="/en/kids/hindi-varnamala/">Hindi Alphabet (Varnamala)</a></li><li><a href="/en/kids/barakhadi/">Hindi Barakhadi (Ka Kaa Ki Kee)</a></li><li><a href="/en/kids/matra/">Hindi Matra Words</a></li><li><a href="/en/kids/bangla-bornomala/">Bengali Alphabet (Bornomala)</a></li><li><a href="/en/kids/urdu-haroof/">Urdu Alphabet (Alif Be Pe)</a></li><li><a href="/tools/jaadui-slate/?lang=en">Magic Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/en/tools/">All tools</a></li><li><a href="/tools/card-print/?lang=en">Card print (Aadhaar, PAN)</a></li><li><a href="/en/calculator/">Calculators</a></li><li><a href="/en/mausam/">Weather</a></li><li><a href="/en/sarkari-guide/">Government guides</a></li><li><a href="/en/kaise-karein/">How-to guides</a></li><li><a href="/en/number-in-words/">Number in words</a></li><li><a href="/en/desi-naap/">Desi units</a></li><li><a href="/en/ghar-banane-ka-kharcha/">House construction cost</a></li><li><a href="/en/solar-calculator/">Solar calculator</a></li><li><a href="/en/inverter-calculator/">Inverter calculator</a></li><li><a href="/en/rto/">RTO codes</a></li><li><a href="/en/time/">World time</a></li><li><a href="/en/sunrise-sunset/">Sunrise-sunset compare</a></li><li><a href="/en/currency/">Currency to rupee</a></li><li><a href="/en/ghoomne-ki-jagah/">Places to visit</a></li><li><a href="/en/nuskhe/">Home remedies</a></li><li><a href="/en/surya-namaskar/">Surya Namaskar</a></li><li><a href="/en/pranayam/">Pranayam</a></li><li><a href="/en/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Language">🌐 <span>English</span></summary><ul><li><a href="/tools/cricket-scoreboard/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/cricket-scoreboard/?lang=en" hreflang="en" lang="en" aria-current="true">English ✓</a></li><li><a href="/tools/cricket-scoreboard/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/cricket-scoreboard/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="hinglish" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/hinglish/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="Kaam chal raha hai…" title="Kaam chal raha hai…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/hinglish/">Home</a><details class="nav-group"><summary>Kahaniyan</summary><ul><li><a href="/hinglish/kahani/">Sabhi kahaniyan</a></li><li><a href="/hinglish/kahani/panchatantra/">Panchatantra</a></li><li><a href="/hinglish/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/hinglish/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/hinglish/kahani/jataka/">Jataka Kathayein</a></li><li><a href="/hinglish/kahani/aesop/">Aesop ki Kahaniyan</a></li><li><a href="/hinglish/kahani/lok-katha/">Lok Kathayein</a></li></ul></details><details class="nav-group"><summary>Padhai</summary><ul><li><a href="/hinglish/nibandh/">Nibandh</a></li><li><a href="/hinglish/speech/">Bhashan</a></li><li><a href="/hinglish/paheliyan/">Paheliyan</a></li><li><a href="/hinglish/full-form/">Full Forms</a></li><li><a href="/hinglish/naam/">Baby Names</a></li></ul></details><details class="nav-group"><summary>Tyohaar</summary><ul><li><a href="/hinglish/festivals/">Sabhi tyohaar</a></li><li><a href="/hinglish/festivals/2027/">Tyohaar 2027 kab hai</a></li><li><a href="/hinglish/kitne-din-baaki/">Kitne din baaki</a></li><li><a href="/hinglish/calendar/2027/">Calendar 2027</a></li><li><a href="/hinglish/holidays/2027/">Chhuttiyan 2027</a></li><li><a href="/hinglish/bangla-tarikh/">Aaj ki Bangla tarikh</a></li><li><a href="/hinglish/wishes/">Wishes</a></li><li><a href="/hinglish/wish-card/">Wish Card</a></li><li><a href="/hinglish/shaadi-card/">Shaadi Card</a></li><li><a href="/hinglish/naam-wali-image/">Naam wali image</a></li><li><a href="/hinglish/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/hinglish/games/">Sabhi games</a></li><li><a href="/hinglish/khel/">Desi khelon ke niyam</a></li></ul></details><details class="nav-group"><summary>Seekho-Khelo</summary><ul><li><a href="/hinglish/kids/">Sabhi topics</a></li><li><a href="/hinglish/kids/ginti/">Ginti 1 se 100</a></li><li><a href="/hinglish/kids/pahade/">Pahade 2 se 20</a></li><li><a href="/hinglish/kids/abc/">ABC Alphabet</a></li><li><a href="/hinglish/kids/hindi-varnamala/">Ka Kha Ga — Hindi Varnamala</a></li><li><a href="/hinglish/kids/barakhadi/">Barakhadi — Ka Kaa Ki Kee</a></li><li><a href="/hinglish/kids/matra/">Matra wale Shabd</a></li><li><a href="/hinglish/kids/bangla-bornomala/">Bangla Bornomala</a></li><li><a href="/hinglish/kids/urdu-haroof/">Urdu Haroof — Alif Be Pe</a></li><li><a href="/tools/jaadui-slate/?lang=hinglish">Jaadui Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/hinglish/tools/">Sabhi tools</a></li><li><a href="/tools/card-print/?lang=hinglish">Card print (Aadhaar, PAN)</a></li><li><a href="/hinglish/calculator/">Calculators</a></li><li><a href="/hinglish/mausam/">Mausam</a></li><li><a href="/hinglish/sarkari-guide/">Sarkari guide</a></li><li><a href="/hinglish/kaise-karein/">Kaise karein</a></li><li><a href="/hinglish/number-in-words/">Number in words</a></li><li><a href="/hinglish/desi-naap/">Desi naap-tol</a></li><li><a href="/hinglish/ghar-banane-ka-kharcha/">Ghar banane ka kharcha</a></li><li><a href="/hinglish/solar-calculator/">Solar calculator</a></li><li><a href="/hinglish/inverter-calculator/">Inverter calculator</a></li><li><a href="/hinglish/rto/">RTO code</a></li><li><a href="/hinglish/time/">Duniya ka time</a></li><li><a href="/hinglish/sunrise-sunset/">Sunrise-sunset tulna</a></li><li><a href="/hinglish/currency/">Videshi currency → Rupaya</a></li><li><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a></li><li><a href="/hinglish/nuskhe/">Gharelu nuskhe</a></li><li><a href="/hinglish/surya-namaskar/">Surya Namaskar</a></li><li><a href="/hinglish/pranayam/">Pranayam</a></li><li><a href="/hinglish/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Bhasha">🌐 <span>Hinglish</span></summary><ul><li><a href="/tools/cricket-scoreboard/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/cricket-scoreboard/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/cricket-scoreboard/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn" aria-current="true">Hinglish ✓</a></li><li><a href="/tools/cricket-scoreboard/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="bn" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/bn/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="কাজ চলছে…" title="কাজ চলছে…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/bn/">হোম</a><details class="nav-group"><summary>গল্প</summary><ul><li><a href="/bn/kahani/">সব গল্প</a></li><li><a href="/bn/kahani/panchatantra/">পঞ্চতন্ত্র</a></li><li><a href="/bn/kahani/akbar-birbal/">আকবর-বীরবল</a></li><li><a href="/bn/kahani/tenali-raman/">তেনালি রামন</a></li><li><a href="/bn/kahani/jataka/">জাতকের গল্প</a></li><li><a href="/bn/kahani/aesop/">ঈশপের গল্প</a></li><li><a href="/bn/kahani/lok-katha/">লোককথা</a></li></ul></details><details class="nav-group"><summary>পড়াশোনা</summary><ul><li><a href="/bn/nibandh/">রচনা</a></li><li><a href="/bn/speech/">বক্তৃতা</a></li><li><a href="/bn/paheliyan/">ধাঁধা</a></li><li><a href="/bn/full-form/">ফুল ফর্ম</a></li><li><a href="/bn/naam/">শিশুর নাম</a></li></ul></details><details class="nav-group"><summary>উৎসব</summary><ul><li><a href="/bn/festivals/">সব উৎসব</a></li><li><a href="/bn/festivals/2027/">উৎসবের তারিখ 2027</a></li><li><a href="/bn/kitne-din-baaki/">আর কত দিন</a></li><li><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a></li><li><a href="/bn/holidays/2027/">ছুটি 2027</a></li><li><a href="/bn/bangla-tarikh/">আজকের বাংলা তারিখ</a></li><li><a href="/bn/wishes/">শুভেচ্ছা</a></li><li><a href="/bn/wish-card/">উইশ কার্ড</a></li><li><a href="/bn/shaadi-card/">বিয়ের কার্ড</a></li><li><a href="/bn/naam-wali-image/">নামের ছবি</a></li><li><a href="/bn/islamic-calendar/">ইসলামি ক্যালেন্ডার</a></li></ul></details><details class="nav-group"><summary>গেম</summary><ul><li><a href="/bn/games/">সব গেম</a></li><li><a href="/bn/khel/">দেশি খেলার নিয়ম</a></li></ul></details><details class="nav-group"><summary>শেখো-খেলো</summary><ul><li><a href="/bn/kids/">সব বিষয়</a></li><li><a href="/bn/kids/ginti/">সংখ্যা ১ থেকে ১০০ (গণনা)</a></li><li><a href="/bn/kids/pahade/">নামতা ২ থেকে ২০</a></li><li><a href="/bn/kids/abc/">ABC — ইংরেজি বর্ণ</a></li><li><a href="/bn/kids/hindi-varnamala/">হিন্দি বর্ণমালা (ক-খ-গ)</a></li><li><a href="/bn/kids/barakhadi/">হিন্দি বারাখড়ি (ক কা কি কী)</a></li><li><a href="/bn/kids/matra/">হিন্দি মাত্রার শব্দ</a></li><li><a href="/bn/kids/bangla-bornomala/">বাংলা বর্ণমালা — অ আ ক খ</a></li><li><a href="/bn/kids/urdu-haroof/">উর্দু বর্ণমালা (আলিফ বে পে)</a></li><li><a href="/tools/jaadui-slate/?lang=bn">জাদু স্লেট</a></li></ul></details><details class="nav-group"><summary>টুলস</summary><ul><li><a href="/bn/tools/">সব টুলস</a></li><li><a href="/tools/card-print/?lang=bn">কার্ড প্রিন্ট (আধার, PAN)</a></li><li><a href="/bn/calculator/">ক্যালকুলেটর</a></li><li><a href="/bn/mausam/">আবহাওয়া</a></li><li><a href="/bn/sarkari-guide/">সরকারি গাইড</a></li><li><a href="/bn/kaise-karein/">কীভাবে করবেন</a></li><li><a href="/bn/number-in-words/">সংখ্যা কথায়</a></li><li><a href="/bn/desi-naap/">দেশি মাপ-ওজন</a></li><li><a href="/bn/ghar-banane-ka-kharcha/">বাড়ি তৈরির খরচ</a></li><li><a href="/bn/solar-calculator/">সোলার ক্যালকুলেটর</a></li><li><a href="/bn/inverter-calculator/">ইনভার্টার ক্যালকুলেটর</a></li><li><a href="/bn/rto/">RTO কোড</a></li><li><a href="/bn/time/">বিশ্বের সময়</a></li><li><a href="/bn/sunrise-sunset/">সূর্যোদয়-সূর্যাস্ত তুলনা</a></li><li><a href="/bn/currency/">বিদেশি মুদ্রা → টাকা</a></li><li><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a></li><li><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a></li><li><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a></li><li><a href="/bn/pranayam/">প্রাণায়াম</a></li><li><a href="/bn/apps/">অ্যাপ</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="ভাষা">🌐 <span>বাংলা</span></summary><ul><li><a href="/tools/cricket-scoreboard/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/cricket-scoreboard/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/cricket-scoreboard/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/cricket-scoreboard/?lang=bn" hreflang="bn" lang="bn" aria-current="true">বাংলা ✓</a></li></ul></details><button class="theme-btn" type="button" aria-label="ডার্ক / লাইট মোড" title="ডার্ক / লাইট মোড"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="মেনু">☰</button></div>
+</div></header></div>
+<div class="wrap">
+  <header>
+    <a class="brand" id="home" href="https://nextgrade.in/tools/">🏏 NextGrade Tools<small data-t="brandSub">मुफ़्त · फ़ोन में सेव</small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title">क्रिकेट स्कोरबोर्ड और टॉस — गली क्रिकेट का स्कोर</h1>
+  <p class="sub" data-t="sub">सिक्का उछालें, टीमें और ओवर चुनें, फिर हर गेंद पर एक टैप। रन, वाइड, नो बॉल, विकेट, रन रेट और टारगेट अपने आप।</p>
+  <div class="privacy">🔒 <span data-t="privacy">स्कोर सिर्फ़ आपके फ़ोन में सेव होता है। पेज बंद हो जाए तो भी मैच वहीं से चलता है।</span></div>
+
+  <!-- set-up -->
+  <div class="card" id="setupCard">
+    <h2 class="ch" data-t="setupH">मैच सेट करें</h2>
+    <div class="grid2">
+      <div><label class="lbl" for="teamA" data-t="teamAL">पहली टीम</label><input type="text" id="teamA" maxlength="30"></div>
+      <div><label class="lbl" for="teamB" data-t="teamBL">दूसरी टीम</label><input type="text" id="teamB" maxlength="30"></div>
+      <div><label class="lbl" for="overs" data-t="oversL">ओवर (हर पारी)</label><input type="number" id="overs" min="1" max="50" value="5" inputmode="numeric"></div>
+      <div><label class="lbl" for="players" data-t="playersL">हर टीम में खिलाड़ी</label><input type="number" id="players" min="2" max="11" value="11" inputmode="numeric"></div>
+      <div><label class="lbl" for="wideRuns" data-t="wideL">वाइड पर रन</label><select class="sel" id="wideRuns"><option value="1">1</option><option value="0">0</option><option value="2">2</option></select></div>
+      <div><label class="lbl" for="nbRuns" data-t="nbL">नो बॉल पर रन</label><select class="sel" id="nbRuns"><option value="1">1</option><option value="0">0</option><option value="2">2</option></select></div>
+    </div>
+    <label class="check"><input type="checkbox" id="wideReball" checked> <span data-t="wideReL">वाइड पर गेंद दोबारा डालनी होगी</span></label>
+    <label class="check"><input type="checkbox" id="nbReball" checked> <span data-t="nbReL">नो बॉल पर गेंद दोबारा डालनी होगी</span></label>
+    <label class="check"><input type="checkbox" id="freeHit" checked> <span data-t="fhL">नो बॉल के बाद फ़्री हिट</span></label>
+    <label class="check"><input type="checkbox" id="lastMan"> <span data-t="lastManL">आख़िरी खिलाड़ी अकेले बैटिंग कर सकता है</span></label>
+
+    <h2 class="ch" style="margin-top:16px" data-t="tossH">टॉस</h2>
+    <div class="center"><div class="coin" id="coin" role="button" tabindex="0" aria-label="Toss">🪙</div><p class="hint" id="tossOut" data-t="tossHint">सिक्के पर टैप करें</p></div>
+    <p class="lbl" data-t="tossWinL">टॉस किसने जीता?</p>
+    <div class="row" id="tossWin"><button type="button" class="btn" data-w="A" id="twA"></button><button type="button" class="btn" data-w="B" id="twB"></button></div>
+    <p class="lbl" style="margin-top:8px" data-t="choseL">उसने क्या चुना?</p>
+    <div class="row" id="tossChoice"><button type="button" class="btn" data-c="bat" data-t="bat"></button><button type="button" class="btn" data-c="bowl" data-t="bowl"></button></div>
+    <p class="hint" id="firstBat">पहले बैटिंग: टीम A</p>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn main" id="startBtn" data-t="start"></button></div>
+  </div>
+
+  <!-- play -->
+  <div class="card hidden" id="playCard">
+    <div class="score">
+      <div class="team" id="batTeam"></div>
+      <div class="big" id="bigScore">0/0</div>
+      <div class="ov" id="ovLine"></div>
+    </div>
+    <div id="fh" class="banner fh hidden">FREE HIT</div>
+    <div id="chase" class="banner tip hidden"></div>
+    <div class="stats" id="stats"></div>
+    <p class="lbl center" data-t="thisOver"></p>
+    <div class="balls" id="balls"></div>
+    <div id="pending" class="banner tip hidden"></div>
+    <div id="endBox" class="hidden"><div class="banner end" id="endMsg"></div><div class="row" style="justify-content:center"><button type="button" class="btn main" id="nextInn" data-t="nextInn"></button></div></div>
+    <div class="pad" id="pad">
+      <button type="button" data-r="0">0</button><button type="button" data-r="1">1</button><button type="button" data-r="2">2</button><button type="button" data-r="3">3</button>
+      <button type="button" data-r="4">4</button><button type="button" data-r="6">6</button><button type="button" data-r="5">5</button><button type="button" class="w" data-k="w">W</button>
+      <button type="button" class="x" data-x="wd">Wd</button><button type="button" class="x" data-x="nb">Nb</button><button type="button" class="x" data-x="b">Bye</button><button type="button" class="u" id="undo">↶ Undo</button>
+    </div>
+    <details style="margin-top:12px"><summary class="lbl" data-t="oversH"></summary><ol class="overs" id="overList"></ol></details>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="shareBtn" data-t="share"></button><button type="button" class="btn" id="newBtn" data-t="newMatch"></button></div>
+  </div>
+
+  <section class="info" id="article"><h2>यह स्कोरबोर्ड किसके लिए है?</h2><p>गली, छत, स्कूल ग्राउंड या कॉलोनी के मैदान में क्रिकेट खेलते समय सबसे ज़्यादा झगड़ा स्कोर पर होता है: "कितने रन हुए?", "यह कौन-सा ओवर है?", "वाइड गिना या नहीं?"। यह पेज एक फ़ोन को पूरा स्कोरबोर्ड बना देता है। कोई ऐप इंस्टॉल नहीं करना, कोई लॉगिन नहीं। हर गेंद के बाद एक बटन दबाइए और रन, विकेट, ओवर, रन रेट, और दूसरी पारी में टारगेट व ज़रूरी रन रेट अपने आप दिखते हैं। स्कोर फ़ोन में सेव रहता है, इसलिए फ़ोन लॉक हो जाए या पेज बंद हो जाए तो भी मैच वहीं से चलता है।</p>
+<h2>कैसे इस्तेमाल करें</h2><ul><li>दोनों टीमों के नाम, ओवर और खिलाड़ियों की संख्या लिखें। 11 खिलाड़ी हों तो 10 विकेट पर पारी ख़त्म होती है।</li><li>सिक्के पर टैप करके टॉस करें, फिर चुनें कि टॉस किसने जीता और उसने बैटिंग ली या बॉलिंग।</li><li>हर गेंद पर रन का बटन (0, 1, 2, 3, 4, 6) दबाएँ। विकेट गिरे तो W।</li><li>वाइड, नो बॉल या बाई हो तो पहले Wd, Nb या Bye दबाएँ, फिर उस गेंद पर बने रन। गलती हो जाए तो Undo।</li></ul>
+<h2>गली क्रिकेट के अपने नियम</h2><p>हर मोहल्ले के नियम अलग होते हैं, इसलिए सेटिंग आपके हाथ में है। कहीं वाइड पर 1 रन मिलता है और गेंद दोबारा डाली जाती है, कहीं वाइड पर रन नहीं मिलता पर गेंद दोबारा होती है, और कहीं बच्चों के मैच में वाइड पर रन भी नहीं और गेंद भी गिनी जाती है। ऊपर के विकल्पों से अपने मैदान का नियम चुन लीजिए। "आख़िरी खिलाड़ी अकेले बैटिंग" वाला विकल्प उन मैचों के लिए है जहाँ टीम में खिलाड़ी कम हैं और आख़िरी बचा बल्लेबाज़ अकेले दौड़कर खेलता है; तब विकेट उतने ही गिने जाते हैं जितने खिलाड़ी हैं। "एक टप्पा एक हाथ" या "दीवार पर सीधा लगा तो आउट" जैसे नियमों में स्कोरर बस W दबा दे।</p>
+<h2>रन रेट कैसे निकलता है?</h2><p>रन रेट = कुल रन ÷ खेले गए ओवर। ध्यान रहे, 4.2 ओवर का मतलब 4.2 नहीं है, बल्कि 4 ओवर और 2 गेंद, यानी 26 गेंद। इसलिए सही हिसाब है: रन रेट = रन × 6 ÷ गेंदें। जैसे 26 गेंद में 40 रन हों तो रन रेट 40 × 6 ÷ 26 = 9.23 होगा, 40 ÷ 4.2 = 9.52 नहीं। यह टूल हमेशा गेंदों से ही हिसाब लगाता है। दूसरी पारी में ज़रूरी रन रेट = बचे हुए रन × 6 ÷ बची हुई गेंदें।</p>
+<h2>नतीजा कैसे लिखा जाता है?</h2><p>अगर पीछा करने वाली टीम टारगेट पार कर ले तो वह बचे हुए विकेटों से जीतती है, जैसे "टीम B 4 विकेट से जीती"। अगर वह पीछे रह जाए तो पहले बैटिंग करने वाली टीम रनों के अंतर से जीतती है, जैसे "टीम A 12 रन से जीती"। दोनों का स्कोर बराबर हो तो मैच टाई होता है, और फ़ैसले के लिए एक-एक सुपर ओवर खेला जा सकता है। बारिश वाले बड़े मैचों में DLS नियम लगता है, पर गली क्रिकेट में आम तौर पर ओवर घटाकर नया टारगेट आपस में तय कर लिया जाता है।</p>
+<h2>टॉस का सही तरीक़ा</h2><p>एक कप्तान सिक्का उछालता है और दूसरा हवा में रहते हुए "चित" या "पट" बोलता है। जो जीते, वह बैटिंग या बॉलिंग चुनता है। यहाँ सिक्का फ़ोन का रैंडम नंबर जनरेटर उछालता है, इसलिए दोनों तरफ़ का मौक़ा बिल्कुल बराबर है।</p></section>
+  <section class="info"><h2 data-t="faqH">अक्सर पूछे जाने वाले सवाल</h2><div id="faqList"><details class="faq"><summary>वाइड बॉल पर कितने रन मिलते हैं?</summary><p>असली क्रिकेट में वाइड पर 1 रन मिलता है और गेंद दोबारा डाली जाती है; बल्लेबाज़ भाग कर जो रन बनाएँ वे भी वाइड में जुड़ते हैं। गली क्रिकेट में आप सेटिंग बदल सकते हैं।</p></details><details class="faq"><summary>फ़्री हिट क्या होता है?</summary><p>नो बॉल के बाद वाली गेंद फ़्री हिट होती है। उस पर बल्लेबाज़ सिर्फ़ रन आउट जैसे कुछ तरीक़ों से आउट हो सकता है, कैच या बोल्ड से नहीं।</p></details><details class="faq"><summary>ग़लत बटन दब गया तो क्या करें?</summary><p>Undo दबाएँ। आख़िरी गेंद हट जाती है और स्कोर, ओवर, रन रेट सब फिर से सही हो जाते हैं।</p></details><details class="faq"><summary>फ़ोन बंद हो गया तो स्कोर मिट जाएगा?</summary><p>नहीं। हर गेंद के बाद स्कोर फ़ोन के ब्राउज़र में सेव होता है। पेज फिर खोलेंगे तो मैच वहीं मिलेगा।</p></details><details class="faq"><summary>क्या इंटरनेट चाहिए?</summary><p>पेज एक बार खुलने के बाद इंटरनेट न हो तब भी स्कोरबोर्ड चलता है।</p></details><details class="faq"><summary>क्या यह बल्लेबाज़ों के अलग-अलग रन रखता है?</summary><p>नहीं, यह टीम का स्कोर रखता है ताकि हर गेंद पर एक ही टैप लगे। गली और स्कूल मैच के लिए इतना काफ़ी रहता है।</p></details></div></section>
+  <footer>© <span id="year">2027</span> NextGrade Tools · <span data-t="footer">गली, स्कूल और कॉलोनी क्रिकेट के लिए</span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/khel/cricket-rules/">Cricket rules</a> · <a href="https://nextgrade.in/tools/tournament-fixture/">Tournament fixture</a> · <a href="https://nextgrade.in/tools/random-picker/">Random picker</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a></footer>
+</div>
+
+<script>
+'use strict';
+// ---- pure scoring helpers ----
+// A ball is { k, r }: k = 'r' (runs off the bat), 'wd' (wide; r = runs taken on it), 'nb' (no-ball; r = runs off the bat),
+// 'b' (bye / leg-bye; r runs, legal ball), 'w' (wicket; r = runs completed before a run-out, usually 0).
+const BPO = 6;
+const maxWickets = (s) => (s.lastMan ? s.players : s.players - 1);
+const ballRuns = (e, s) => (e.k === 'wd' ? s.wideRuns + e.r : e.k === 'nb' ? s.nbRuns + e.r : e.r);
+const isLegal = (e, s) => (e.k === 'wd' ? !s.wideReball : e.k === 'nb' ? !s.nbReball : true);
+const oversText = (legal) => `${Math.floor(legal / BPO)}.${legal % BPO}`;
+const label = (e) => (e.k === 'w' ? (e.r ? `W+${e.r}` : 'W') : e.k === 'wd' ? (e.r ? `Wd+${e.r}` : 'Wd') : e.k === 'nb' ? (e.r ? `Nb+${e.r}` : 'Nb') : e.k === 'b' ? `${e.r}b` : e.r === 0 ? '•' : String(e.r));
+// whole innings from its list of balls; target = runs needed to win (or 0 in the first innings)
+const innings = (events, s, target) => {
+  let runs = 0, wkts = 0, legal = 0, extras = 0, fours = 0, sixes = 0, fh = false, done = false;
+  const overs = [[]];
+  for (const e of events) {
+    const r = ballRuns(e, s);
+    runs += r;
+    if (e.k === 'wd' || e.k === 'b') extras += r; else if (e.k === 'nb') extras += s.nbRuns;
+    if (e.k === 'r' && e.r === 4) fours++;
+    if ((e.k === 'r' || e.k === 'nb') && e.r === 6) sixes++;
+    if (e.k === 'w') wkts++;
+    overs[overs.length - 1].push(e);
+    if (isLegal(e, s)) { legal++; if (legal % BPO === 0) overs.push([]); }
+    fh = s.freeHit && (e.k === 'nb' || (e.k === 'wd' && fh));
+  }
+  const maxBalls = s.overs * BPO, mw = maxWickets(s);
+  const reason = target && runs >= target ? 'chased' : wkts >= mw ? 'allout' : legal >= maxBalls ? 'overs' : '';
+  done = !!reason;
+  if (overs.length > 1 && !overs[overs.length - 1].length) overs.pop();
+  const cur = legal % BPO === 0 && legal > 0 && !done ? [] : overs[overs.length - 1];
+  return { runs, wkts, legal, extras, fours, sixes, fh: fh && !done, done, reason, overs, cur, oversTxt: oversText(legal), rr: legal ? runs * BPO / legal : 0, ballsLeft: Math.max(0, maxBalls - legal), need: target ? Math.max(0, target - runs) : 0, rrr: target && maxBalls > legal ? Math.max(0, target - runs) * BPO / (maxBalls - legal) : 0 };
+};
+// result once the second innings is over: { win: 'first'|'second'|'tie', by, unit }
+const result = (first, second, s) => {
+  const target = first.runs + 1;
+  if (second.runs >= target) return { win: 'second', by: maxWickets(s) - second.wkts, unit: 'wkts' };
+  if (second.runs === first.runs) return { win: 'tie', by: 0, unit: '' };
+  return { win: 'first', by: first.runs - second.runs, unit: 'runs' };
+};
+
+// ---- words ----
+const T = {
+  hi: {
+    brandSub: 'मुफ़्त · फ़ोन में सेव',
+    title: 'क्रिकेट स्कोरबोर्ड और टॉस — गली क्रिकेट का स्कोर',
+    sub: 'सिक्का उछालें, टीमें और ओवर चुनें, फिर हर गेंद पर एक टैप। रन, वाइड, नो बॉल, विकेट, रन रेट और टारगेट अपने आप।',
+    privacy: 'स्कोर सिर्फ़ आपके फ़ोन में सेव होता है। पेज बंद हो जाए तो भी मैच वहीं से चलता है।',
+    setupH: 'मैच सेट करें', teamAL: 'पहली टीम', teamBL: 'दूसरी टीम', defA: 'टीम A', defB: 'टीम B',
+    oversL: 'ओवर (हर पारी)', playersL: 'हर टीम में खिलाड़ी', wideL: 'वाइड पर रन', nbL: 'नो बॉल पर रन',
+    wideReL: 'वाइड पर गेंद दोबारा डालनी होगी', nbReL: 'नो बॉल पर गेंद दोबारा डालनी होगी', fhL: 'नो बॉल के बाद फ़्री हिट', lastManL: 'आख़िरी खिलाड़ी अकेले बैटिंग कर सकता है',
+    tossH: 'टॉस', tossHint: 'सिक्के पर टैप करें', heads: 'चित (Heads)', tails: 'पट (Tails)', tossWinL: 'टॉस किसने जीता?', choseL: 'उसने क्या चुना?', bat: '🏏 बैटिंग', bowl: '⚾ बॉलिंग',
+    firstBat: (x) => `पहले बैटिंग: ${x}`, start: 'मैच शुरू करें ▶',
+    thisOver: 'यह ओवर', runs: 'रन', rrL: 'रन रेट', extrasL: 'एक्स्ट्रा', foursL: 'चौके', sixesL: 'छक्के', wktsL: 'विकेट',
+    inn1: 'पहली पारी', inn2: 'दूसरी पारी', oversOf: (o, m) => `ओवर ${o} / ${m}`,
+    chase: (need, balls, rrr) => `जीत के लिए ${need} रन, ${balls} गेंद में · ज़रूरी रन रेट ${rrr}`, target: (x) => `टारगेट ${x}`,
+    pendWd: 'वाइड: अब भागे हुए रन चुनें (कोई नहीं तो 0)', pendNb: 'नो बॉल: अब बल्ले से बने रन चुनें (कोई नहीं तो 0)', pendB: 'बाई / लेग बाई: अब भागे हुए रन चुनें',
+    endInn1: (team, r, w, o, tgt) => `${team}: ${r}/${w} (${o} ओवर)। टारगेट ${tgt} रन।`, nextInn: 'दूसरी पारी शुरू करें ▶',
+    won: (team, by, unit) => `🏆 ${team} ${by} ${unit === 'wkts' ? 'विकेट' : 'रन'} से जीती!`, tie: '🤝 मैच टाई! सुपर ओवर खेल सकते हैं।',
+    oversH: 'ओवर-दर-ओवर', overRow: (n, txt, r) => `ओवर ${n}: ${txt} = ${r} रन`, share: 'स्कोर शेयर करें', newMatch: 'नया मैच', sure: 'यह मैच मिटा कर नया शुरू करें?',
+    footer: 'गली, स्कूल और कॉलोनी क्रिकेट के लिए', faqH: 'अक्सर पूछे जाने वाले सवाल',
+    article: `<h2>यह स्कोरबोर्ड किसके लिए है?</h2><p>गली, छत, स्कूल ग्राउंड या कॉलोनी के मैदान में क्रिकेट खेलते समय सबसे ज़्यादा झगड़ा स्कोर पर होता है: "कितने रन हुए?", "यह कौन-सा ओवर है?", "वाइड गिना या नहीं?"। यह पेज एक फ़ोन को पूरा स्कोरबोर्ड बना देता है। कोई ऐप इंस्टॉल नहीं करना, कोई लॉगिन नहीं। हर गेंद के बाद एक बटन दबाइए और रन, विकेट, ओवर, रन रेट, और दूसरी पारी में टारगेट व ज़रूरी रन रेट अपने आप दिखते हैं। स्कोर फ़ोन में सेव रहता है, इसलिए फ़ोन लॉक हो जाए या पेज बंद हो जाए तो भी मैच वहीं से चलता है।</p>
+<h2>कैसे इस्तेमाल करें</h2><ul><li>दोनों टीमों के नाम, ओवर और खिलाड़ियों की संख्या लिखें। 11 खिलाड़ी हों तो 10 विकेट पर पारी ख़त्म होती है।</li><li>सिक्के पर टैप करके टॉस करें, फिर चुनें कि टॉस किसने जीता और उसने बैटिंग ली या बॉलिंग।</li><li>हर गेंद पर रन का बटन (0, 1, 2, 3, 4, 6) दबाएँ। विकेट गिरे तो W।</li><li>वाइड, नो बॉल या बाई हो तो पहले Wd, Nb या Bye दबाएँ, फिर उस गेंद पर बने रन। गलती हो जाए तो Undo।</li></ul>
+<h2>गली क्रिकेट के अपने नियम</h2><p>हर मोहल्ले के नियम अलग होते हैं, इसलिए सेटिंग आपके हाथ में है। कहीं वाइड पर 1 रन मिलता है और गेंद दोबारा डाली जाती है, कहीं वाइड पर रन नहीं मिलता पर गेंद दोबारा होती है, और कहीं बच्चों के मैच में वाइड पर रन भी नहीं और गेंद भी गिनी जाती है। ऊपर के विकल्पों से अपने मैदान का नियम चुन लीजिए। "आख़िरी खिलाड़ी अकेले बैटिंग" वाला विकल्प उन मैचों के लिए है जहाँ टीम में खिलाड़ी कम हैं और आख़िरी बचा बल्लेबाज़ अकेले दौड़कर खेलता है; तब विकेट उतने ही गिने जाते हैं जितने खिलाड़ी हैं। "एक टप्पा एक हाथ" या "दीवार पर सीधा लगा तो आउट" जैसे नियमों में स्कोरर बस W दबा दे।</p>
+<h2>रन रेट कैसे निकलता है?</h2><p>रन रेट = कुल रन ÷ खेले गए ओवर। ध्यान रहे, 4.2 ओवर का मतलब 4.2 नहीं है, बल्कि 4 ओवर और 2 गेंद, यानी 26 गेंद। इसलिए सही हिसाब है: रन रेट = रन × 6 ÷ गेंदें। जैसे 26 गेंद में 40 रन हों तो रन रेट 40 × 6 ÷ 26 = 9.23 होगा, 40 ÷ 4.2 = 9.52 नहीं। यह टूल हमेशा गेंदों से ही हिसाब लगाता है। दूसरी पारी में ज़रूरी रन रेट = बचे हुए रन × 6 ÷ बची हुई गेंदें।</p>
+<h2>नतीजा कैसे लिखा जाता है?</h2><p>अगर पीछा करने वाली टीम टारगेट पार कर ले तो वह बचे हुए विकेटों से जीतती है, जैसे "टीम B 4 विकेट से जीती"। अगर वह पीछे रह जाए तो पहले बैटिंग करने वाली टीम रनों के अंतर से जीतती है, जैसे "टीम A 12 रन से जीती"। दोनों का स्कोर बराबर हो तो मैच टाई होता है, और फ़ैसले के लिए एक-एक सुपर ओवर खेला जा सकता है। बारिश वाले बड़े मैचों में DLS नियम लगता है, पर गली क्रिकेट में आम तौर पर ओवर घटाकर नया टारगेट आपस में तय कर लिया जाता है।</p>
+<h2>टॉस का सही तरीक़ा</h2><p>एक कप्तान सिक्का उछालता है और दूसरा हवा में रहते हुए "चित" या "पट" बोलता है। जो जीते, वह बैटिंग या बॉलिंग चुनता है। यहाँ सिक्का फ़ोन का रैंडम नंबर जनरेटर उछालता है, इसलिए दोनों तरफ़ का मौक़ा बिल्कुल बराबर है।</p>`,
+    faq: [
+      ['वाइड बॉल पर कितने रन मिलते हैं?', 'असली क्रिकेट में वाइड पर 1 रन मिलता है और गेंद दोबारा डाली जाती है; बल्लेबाज़ भाग कर जो रन बनाएँ वे भी वाइड में जुड़ते हैं। गली क्रिकेट में आप सेटिंग बदल सकते हैं।'],
+      ['फ़्री हिट क्या होता है?', 'नो बॉल के बाद वाली गेंद फ़्री हिट होती है। उस पर बल्लेबाज़ सिर्फ़ रन आउट जैसे कुछ तरीक़ों से आउट हो सकता है, कैच या बोल्ड से नहीं।'],
+      ['ग़लत बटन दब गया तो क्या करें?', 'Undo दबाएँ। आख़िरी गेंद हट जाती है और स्कोर, ओवर, रन रेट सब फिर से सही हो जाते हैं।'],
+      ['फ़ोन बंद हो गया तो स्कोर मिट जाएगा?', 'नहीं। हर गेंद के बाद स्कोर फ़ोन के ब्राउज़र में सेव होता है। पेज फिर खोलेंगे तो मैच वहीं मिलेगा।'],
+      ['क्या इंटरनेट चाहिए?', 'पेज एक बार खुलने के बाद इंटरनेट न हो तब भी स्कोरबोर्ड चलता है।'],
+      ['क्या यह बल्लेबाज़ों के अलग-अलग रन रखता है?', 'नहीं, यह टीम का स्कोर रखता है ताकि हर गेंद पर एक ही टैप लगे। गली और स्कूल मैच के लिए इतना काफ़ी रहता है।'],
+    ],
+  },
+  en: {
+    brandSub: 'Free · saved on your phone',
+    title: 'Cricket Scoreboard and Toss — Score Gully Cricket',
+    sub: 'Toss the coin, set the teams and overs, then one tap a ball. Runs, wides, no-balls, wickets, run rate and target are worked out for you.',
+    privacy: 'The score is saved only on your phone. If the page closes, the match carries on from the same ball.',
+    setupH: 'Set up the match', teamAL: 'First team', teamBL: 'Second team', defA: 'Team A', defB: 'Team B',
+    oversL: 'Overs (each innings)', playersL: 'Players in each team', wideL: 'Runs for a wide', nbL: 'Runs for a no-ball',
+    wideReL: 'A wide must be bowled again', nbReL: 'A no-ball must be bowled again', fhL: 'Free hit after a no-ball', lastManL: 'The last player may bat alone',
+    tossH: 'Toss', tossHint: 'Tap the coin', heads: 'Heads', tails: 'Tails', tossWinL: 'Who won the toss?', choseL: 'What did they choose?', bat: '🏏 Bat', bowl: '⚾ Bowl',
+    firstBat: (x) => `Batting first: ${x}`, start: 'Start the match ▶',
+    thisOver: 'This over', runs: 'Runs', rrL: 'Run rate', extrasL: 'Extras', foursL: 'Fours', sixesL: 'Sixes', wktsL: 'Wickets',
+    inn1: 'First innings', inn2: 'Second innings', oversOf: (o, m) => `Overs ${o} / ${m}`,
+    chase: (need, balls, rrr) => `Need ${need} runs from ${balls} balls · required rate ${rrr}`, target: (x) => `Target ${x}`,
+    pendWd: 'Wide: now pick the runs taken (0 if none)', pendNb: 'No-ball: now pick the runs off the bat (0 if none)', pendB: 'Bye / leg-bye: now pick the runs taken',
+    endInn1: (team, r, w, o, tgt) => `${team}: ${r}/${w} (${o} overs). Target ${tgt} runs.`, nextInn: 'Start the second innings ▶',
+    won: (team, by, unit) => `🏆 ${team} won by ${by} ${unit === 'wkts' ? (by === 1 ? 'wicket' : 'wickets') : (by === 1 ? 'run' : 'runs')}!`, tie: '🤝 The match is a tie! You can play a super over.',
+    oversH: 'Over by over', overRow: (n, txt, r) => `Over ${n}: ${txt} = ${r} runs`, share: 'Share the score', newMatch: 'New match', sure: 'Clear this match and start a new one?',
+    footer: 'For gully, school and colony cricket', faqH: 'Frequently asked questions',
+    article: `<h2>Who this scoreboard is for</h2><p>When cricket is played in a lane, on a roof, on a school ground or in a colony park, most arguments are about the score: "how many runs?", "which over is this?", "did that wide count?". This page turns one phone into a full scoreboard. There is no app to install and no login. Press one button after each ball and the runs, wickets, overs, run rate, and in the second innings the target and the required rate, all show up by themselves. The score is saved on the phone, so if the screen locks or the page closes, the match carries on from the same ball.</p>
+<h2>How to use it</h2><ul><li>Type both team names, the number of overs and the number of players. With 11 players the innings ends at 10 wickets.</li><li>Tap the coin to toss, then choose who won the toss and whether they chose to bat or bowl.</li><li>After each ball press the runs (0, 1, 2, 3, 4, 6). If a wicket falls press W.</li><li>For a wide, no-ball or bye press Wd, Nb or Bye first, then the runs made on that ball. Made a mistake? Press Undo.</li></ul>
+<h2>Your own gully rules</h2><p>Every neighbourhood has its own rules, so the settings are in your hands. In one place a wide gives 1 run and is bowled again; in another it gives no run but is still bowled again; and in a children’s game a wide may give no run and still count as a ball. Pick your ground’s rule with the options above. "The last player may bat alone" is for matches with few players, where the last batter left runs alone; then the number of wickets equals the number of players. For rules such as "one bounce one hand" or "out if it hits the wall straight", the scorer simply presses W.</p>
+<h2>How run rate is worked out</h2><p>Run rate = total runs ÷ overs played. But note that 4.2 overs does not mean 4.2; it means 4 overs and 2 balls, that is 26 balls. So the right sum is run rate = runs × 6 ÷ balls. With 40 runs off 26 balls the run rate is 40 × 6 ÷ 26 = 9.23, not 40 ÷ 4.2 = 9.52. This tool always counts in balls. In the second innings, required rate = runs still needed × 6 ÷ balls left.</p>
+<h2>How the result is written</h2><p>If the chasing team passes the target, it wins by the wickets it has left, as in "Team B won by 4 wickets". If it falls short, the team that batted first wins by the gap in runs, as in "Team A won by 12 runs". If both scores are equal the match is a tie, and one super over each can settle it. Big rain-hit matches use the DLS method, but in gully cricket players usually cut the overs and agree a new target among themselves.</p>
+<h2>The fair way to toss</h2><p>One captain tosses the coin and the other calls "heads" or "tails" while it is in the air. The winner chooses to bat or bowl. Here the phone’s random number generator tosses the coin, so both sides have exactly the same chance.</p>`,
+    faq: [
+      ['How many runs does a wide give?', 'In proper cricket a wide gives 1 run and is bowled again, and any runs the batters take are added to the wide. In gully cricket you can change the setting.'],
+      ['What is a free hit?', 'The ball after a no-ball is a free hit. On it the batter can only be out in a few ways, such as run out, not caught or bowled.'],
+      ['What if I press the wrong button?', 'Press Undo. The last ball is removed and the score, overs and run rate are right again.'],
+      ['Will the score be lost if my phone switches off?', 'No. After each ball the score is saved in the phone’s browser. Open the page again and the match is there.'],
+      ['Do I need the internet?', 'After the page has opened once, the scoreboard works even without the internet.'],
+      ['Does it keep each batter’s runs?', 'No. It keeps the team score so that every ball needs just one tap. For gully and school matches that is usually enough.'],
+    ],
+  },
+  hinglish: {
+    brandSub: 'Free · phone mein save',
+    title: 'Cricket Scoreboard aur Toss — Gully Cricket ka Score',
+    sub: 'Sikka uchhalo, teams aur overs chuno, phir har ball par ek tap. Runs, wide, no ball, wicket, run rate aur target apne aap.',
+    privacy: 'Score sirf aapke phone mein save hota hai. Page band ho jaaye to bhi match wahin se chalta hai.',
+    setupH: 'Match set karo', teamAL: 'Pehli team', teamBL: 'Doosri team', defA: 'Team A', defB: 'Team B',
+    oversL: 'Overs (har innings)', playersL: 'Har team mein players', wideL: 'Wide par runs', nbL: 'No ball par runs',
+    wideReL: 'Wide par ball dobara daalni hogi', nbReL: 'No ball par ball dobara daalni hogi', fhL: 'No ball ke baad free hit', lastManL: 'Aakhri player akele batting kar sakta hai',
+    tossH: 'Toss', tossHint: 'Sikke par tap karo', heads: 'Heads (chit)', tails: 'Tails (pat)', tossWinL: 'Toss kisne jeeta?', choseL: 'Usne kya chuna?', bat: '🏏 Batting', bowl: '⚾ Bowling',
+    firstBat: (x) => `Pehle batting: ${x}`, start: 'Match shuru karo ▶',
+    thisOver: 'Yeh over', runs: 'Runs', rrL: 'Run rate', extrasL: 'Extras', foursL: 'Chauke', sixesL: 'Chhakke', wktsL: 'Wickets',
+    inn1: 'Pehli innings', inn2: 'Doosri innings', oversOf: (o, m) => `Overs ${o} / ${m}`,
+    chase: (need, balls, rrr) => `Jeet ke liye ${need} runs, ${balls} ball mein · zaroori run rate ${rrr}`, target: (x) => `Target ${x}`,
+    pendWd: 'Wide: ab bhaage hue runs chuno (koi nahi to 0)', pendNb: 'No ball: ab bat se bane runs chuno (koi nahi to 0)', pendB: 'Bye / leg bye: ab bhaage hue runs chuno',
+    endInn1: (team, r, w, o, tgt) => `${team}: ${r}/${w} (${o} overs). Target ${tgt} runs.`, nextInn: 'Doosri innings shuru karo ▶',
+    won: (team, by, unit) => `🏆 ${team} ${by} ${unit === 'wkts' ? 'wicket' : 'run'} se jeeti!`, tie: '🤝 Match tie! Super over khel sakte ho.',
+    oversH: 'Over-by-over', overRow: (n, txt, r) => `Over ${n}: ${txt} = ${r} runs`, share: 'Score share karo', newMatch: 'Naya match', sure: 'Yeh match mita kar naya shuru karein?',
+    footer: 'Gully, school aur colony cricket ke liye', faqH: 'Aksar poochhe jaane wale sawaal',
+    article: `<h2>Yeh scoreboard kiske liye hai?</h2><p>Gully, chhat, school ground ya colony ke maidan mein cricket khelte samay sabse zyada jhagda score par hota hai: "kitne run hue?", "yeh kaunsa over hai?", "wide gina ya nahi?". Yeh page ek phone ko poora scoreboard bana deta hai. Koi app install nahi karna, koi login nahi. Har ball ke baad ek button dabaiye aur runs, wickets, overs, run rate, aur doosri innings mein target aur zaroori run rate apne aap dikhte hain. Score phone mein save rehta hai, isliye phone lock ho jaaye ya page band ho jaaye to bhi match wahin se chalta hai.</p>
+<h2>Kaise use karein</h2><ul><li>Dono teams ke naam, overs aur players ki ginti likho. 11 players hon to 10 wicket par innings khatam hoti hai.</li><li>Sikke par tap karke toss karo, phir chuno ki toss kisne jeeta aur usne batting li ya bowling.</li><li>Har ball par run ka button (0, 1, 2, 3, 4, 6) dabao. Wicket gire to W.</li><li>Wide, no ball ya bye ho to pehle Wd, Nb ya Bye dabao, phir us ball par bane runs. Galti ho jaaye to Undo.</li></ul>
+<h2>Gully cricket ke apne rules</h2><p>Har mohalle ke rules alag hote hain, isliye settings aapke haath mein hain. Kahin wide par 1 run milta hai aur ball dobara daali jaati hai, kahin wide par run nahi milta par ball dobara hoti hai, aur kahin bachchon ke match mein wide par run bhi nahi aur ball bhi gini jaati hai. Upar ke options se apne maidan ka rule chun lijiye. "Aakhri player akele batting" wala option un matches ke liye hai jahan team mein players kam hain aur aakhri bacha batsman akele daud kar khelta hai; tab wickets utne hi gine jaate hain jitne players hain. "Ek tappa ek haath" ya "deewar par seedha laga to out" jaise rules mein scorer bas W daba de.</p>
+<h2>Run rate kaise nikalta hai?</h2><p>Run rate = kul runs ÷ khele gaye overs. Dhyaan rahe, 4.2 over ka matlab 4.2 nahi hai, balki 4 over aur 2 ball, yaani 26 ball. Isliye sahi hisaab hai: run rate = runs × 6 ÷ balls. Jaise 26 ball mein 40 runs hon to run rate 40 × 6 ÷ 26 = 9.23 hoga, 40 ÷ 4.2 = 9.52 nahi. Yeh tool hamesha balls se hi hisaab lagata hai. Doosri innings mein zaroori run rate = bache hue runs × 6 ÷ bachi hui balls.</p>
+<h2>Result kaise likha jaata hai?</h2><p>Agar peechha karne wali team target paar kar le to woh bache hue wickets se jeetti hai, jaise "Team B 4 wicket se jeeti". Agar woh peeche reh jaaye to pehle batting karne wali team runs ke antar se jeetti hai, jaise "Team A 12 run se jeeti". Dono ka score barabar ho to match tie hota hai, aur faisle ke liye ek-ek super over khela ja sakta hai. Baarish wale bade matches mein DLS rule lagta hai, par gully cricket mein aam taur par overs ghata kar naya target aapas mein tay kar liya jaata hai.</p>
+<h2>Toss ka sahi tareeka</h2><p>Ek captain sikka uchhalta hai aur doosra hawa mein rehte hue "heads" ya "tails" bolta hai. Jo jeete, woh batting ya bowling chunta hai. Yahan sikka phone ka random number generator uchhalta hai, isliye dono taraf ka mauka bilkul barabar hai.</p>`,
+    faq: [
+      ['Wide ball par kitne run milte hain?', 'Asli cricket mein wide par 1 run milta hai aur ball dobara daali jaati hai; batsman bhaag kar jo runs banayein woh bhi wide mein judte hain. Gully cricket mein aap setting badal sakte ho.'],
+      ['Free hit kya hota hai?', 'No ball ke baad wali ball free hit hoti hai. Us par batsman sirf run out jaise kuch tareekon se out ho sakta hai, catch ya bowled se nahi.'],
+      ['Galat button dab gaya to kya karein?', 'Undo dabao. Aakhri ball hat jaati hai aur score, overs, run rate sab phir se sahi ho jaate hain.'],
+      ['Phone band ho gaya to score mit jaayega?', 'Nahi. Har ball ke baad score phone ke browser mein save hota hai. Page phir khologe to match wahin milega.'],
+      ['Kya internet chahiye?', 'Page ek baar khulne ke baad internet na ho tab bhi scoreboard chalta hai.'],
+      ['Kya yeh har batsman ke alag runs rakhta hai?', 'Nahi, yeh team ka score rakhta hai taaki har ball par ek hi tap lage. Gully aur school match ke liye itna kaafi rehta hai.'],
+    ],
+  },
+  bn: {
+    brandSub: 'বিনামূল্যে · ফোনে সেভ',
+    title: 'ক্রিকেট স্কোরবোর্ড আর টস — পাড়ার ক্রিকেটের স্কোর',
+    sub: 'কয়েন টস করুন, দল আর ওভার বেছে নিন, তারপর প্রতি বলে একটা ট্যাপ। রান, ওয়াইড, নো বল, উইকেট, রান রেট আর টার্গেট নিজে থেকেই।',
+    privacy: 'স্কোর শুধু আপনার ফোনে সেভ হয়। পেজ বন্ধ হয়ে গেলেও ম্যাচ সেখান থেকেই চলে।',
+    setupH: 'ম্যাচ সাজান', teamAL: 'প্রথম দল', teamBL: 'দ্বিতীয় দল', defA: 'দল A', defB: 'দল B',
+    oversL: 'ওভার (প্রতি ইনিংস)', playersL: 'প্রতি দলে খেলোয়াড়', wideL: 'ওয়াইডে রান', nbL: 'নো বলে রান',
+    wideReL: 'ওয়াইড হলে বল আবার করতে হবে', nbReL: 'নো বল হলে বল আবার করতে হবে', fhL: 'নো বলের পরে ফ্রি হিট', lastManL: 'শেষ খেলোয়াড় একা ব্যাট করতে পারবে',
+    tossH: 'টস', tossHint: 'কয়েনে ট্যাপ করুন', heads: 'হেড', tails: 'টেল', tossWinL: 'টস কে জিতল?', choseL: 'কী বেছে নিল?', bat: '🏏 ব্যাটিং', bowl: '⚾ বোলিং',
+    firstBat: (x) => `আগে ব্যাটিং: ${x}`, start: 'ম্যাচ শুরু করুন ▶',
+    thisOver: 'এই ওভার', runs: 'রান', rrL: 'রান রেট', extrasL: 'অতিরিক্ত', foursL: 'চার', sixesL: 'ছয়', wktsL: 'উইকেট',
+    inn1: 'প্রথম ইনিংস', inn2: 'দ্বিতীয় ইনিংস', oversOf: (o, m) => `ওভার ${o} / ${m}`,
+    chase: (need, balls, rrr) => `জিততে ${need} রান, ${balls} বলে · দরকারি রান রেট ${rrr}`, target: (x) => `টার্গেট ${x}`,
+    pendWd: 'ওয়াইড: এবার দৌড়ে নেওয়া রান বাছুন (না হলে 0)', pendNb: 'নো বল: এবার ব্যাট থেকে আসা রান বাছুন (না হলে 0)', pendB: 'বাই / লেগ বাই: এবার দৌড়ে নেওয়া রান বাছুন',
+    endInn1: (team, r, w, o, tgt) => `${team}: ${r}/${w} (${o} ওভার)। টার্গেট ${tgt} রান।`, nextInn: 'দ্বিতীয় ইনিংস শুরু করুন ▶',
+    won: (team, by, unit) => `🏆 ${team} ${by} ${unit === 'wkts' ? 'উইকেটে' : 'রানে'} জিতেছে!`, tie: '🤝 ম্যাচ টাই! সুপার ওভার খেলতে পারেন।',
+    oversH: 'ওভার ধরে ধরে', overRow: (n, txt, r) => `ওভার ${n}: ${txt} = ${r} রান`, share: 'স্কোর শেয়ার করুন', newMatch: 'নতুন ম্যাচ', sure: 'এই ম্যাচ মুছে নতুন শুরু করবেন?',
+    footer: 'পাড়া, স্কুল আর কলোনির ক্রিকেটের জন্য', faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন',
+    article: `<h2>এই স্কোরবোর্ড কার জন্য?</h2><p>গলি, ছাদ, স্কুলের মাঠ বা পাড়ার মাঠে ক্রিকেট খেলার সময় সবচেয়ে বেশি ঝগড়া হয় স্কোর নিয়ে: "কত রান হলো?", "এটা কোন ওভার?", "ওয়াইডটা ধরা হলো কি না?"। এই পেজ একটা ফোনকেই পুরো স্কোরবোর্ড বানিয়ে দেয়। কোনো অ্যাপ ইনস্টল করতে হয় না, কোনো লগইন নেই। প্রতি বলের পরে একটা বোতাম চাপুন, আর রান, উইকেট, ওভার, রান রেট, আর দ্বিতীয় ইনিংসে টার্গেট ও দরকারি রান রেট নিজে থেকেই দেখা যায়। স্কোর ফোনে সেভ থাকে, তাই ফোন লক হয়ে গেলে বা পেজ বন্ধ হলেও ম্যাচ সেই বল থেকেই চলে।</p>
+<h2>কীভাবে ব্যবহার করবেন</h2><ul><li>দুই দলের নাম, ওভার আর খেলোয়াড়ের সংখ্যা লিখুন। ১১ জন খেলোয়াড় হলে ১০ উইকেটে ইনিংস শেষ।</li><li>কয়েনে ট্যাপ করে টস করুন, তারপর বাছুন কে টস জিতল আর সে ব্যাটিং নিল না বোলিং।</li><li>প্রতি বলে রানের বোতাম (0, 1, 2, 3, 4, 6) চাপুন। উইকেট পড়লে W।</li><li>ওয়াইড, নো বল বা বাই হলে আগে Wd, Nb বা Bye চাপুন, তারপর সেই বলে হওয়া রান। ভুল হলে Undo।</li></ul>
+<h2>পাড়ার ক্রিকেটের নিজস্ব নিয়ম</h2><p>প্রতিটি পাড়ার নিয়ম আলাদা, তাই সেটিং আপনার হাতে। কোথাও ওয়াইডে ১ রান আর বল আবার হয়, কোথাও ওয়াইডে রান নেই কিন্তু বল আবার হয়, আবার ছোটদের খেলায় কোথাও ওয়াইডে রানও নেই আর বলটাও গোনা হয়। ওপরের বিকল্প থেকে নিজের মাঠের নিয়ম বেছে নিন। "শেষ খেলোয়াড় একা ব্যাট করতে পারবে" বিকল্পটি সেই ম্যাচের জন্য যেখানে খেলোয়াড় কম আর শেষ ব্যাটার একাই দৌড়ে খেলে; তখন উইকেট গোনা হয় খেলোয়াড়ের সংখ্যার সমান। "এক ড্রপ এক হাত" বা "দেয়ালে সোজা লাগলে আউট" জাতীয় নিয়মে স্কোরার শুধু W চাপবেন।</p>
+<h2>রান রেট কীভাবে বের হয়?</h2><p>রান রেট = মোট রান ÷ খেলা ওভার। মনে রাখবেন, 4.2 ওভার মানে 4.2 নয়, বরং 4 ওভার আর 2 বল, অর্থাৎ 26 বল। তাই সঠিক হিসাব: রান রেট = রান × 6 ÷ বল। যেমন 26 বলে 40 রান হলে রান রেট 40 × 6 ÷ 26 = 9.23, 40 ÷ 4.2 = 9.52 নয়। এই টুল সবসময় বল ধরেই হিসাব করে। দ্বিতীয় ইনিংসে দরকারি রান রেট = বাকি রান × 6 ÷ বাকি বল।</p>
+<h2>ফলাফল কীভাবে লেখা হয়?</h2><p>তাড়া করা দল টার্গেট পেরিয়ে গেলে সে হাতে থাকা উইকেটের ব্যবধানে জেতে, যেমন "দল B 4 উইকেটে জিতেছে"। পিছিয়ে থাকলে আগে ব্যাট করা দল রানের ব্যবধানে জেতে, যেমন "দল A 12 রানে জিতেছে"। দুই দলের স্কোর সমান হলে ম্যাচ টাই, আর মীমাংসার জন্য একটা করে সুপার ওভার খেলা যায়। বৃষ্টিতে বড় ম্যাচে DLS নিয়ম লাগে, কিন্তু পাড়ার ক্রিকেটে সাধারণত ওভার কমিয়ে নতুন টার্গেট নিজেরাই ঠিক করে নেওয়া হয়।</p>
+<h2>টসের ঠিক নিয়ম</h2><p>এক অধিনায়ক কয়েন ছোড়েন আর অন্যজন কয়েন হাওয়ায় থাকতেই "হেড" বা "টেল" বলেন। যে জেতে, সে ব্যাটিং বা বোলিং বেছে নেয়। এখানে কয়েন ছোড়ে ফোনের র‍্যান্ডম নম্বর জেনারেটর, তাই দুই পক্ষের সুযোগ একেবারে সমান।</p>
+<h2>স্কুল আর ক্লাবের ম্যাচে</h2><p>স্কুলের হাউস ম্যাচ বা ক্লাবের ছোট টুর্নামেন্টে একজন স্কোরার ফোনে স্কোর রাখলে বাকিরা খেলায় মন দিতে পারে। প্রতিটি ম্যাচ শেষে "স্কোর শেয়ার করুন" চাপলে ফলাফল সোজা WhatsApp গ্রুপে চলে যায়। কয়েকটি দল থাকলে আগে আমাদের টুর্নামেন্ট ফিক্সচার মেকার দিয়ে কে কার সঙ্গে খেলবে ঠিক করে নিন, তারপর প্রতিটি ম্যাচ এখানে স্কোর করুন।</p>`,
+    faq: [
+      ['ওয়াইড বলে কত রান হয়?', 'আসল ক্রিকেটে ওয়াইডে ১ রান আর বল আবার করতে হয়; ব্যাটাররা দৌড়ে যে রান নেয় তাও ওয়াইডে যোগ হয়। পাড়ার ক্রিকেটে সেটিং বদলাতে পারেন।'],
+      ['ফ্রি হিট কী?', 'নো বলের পরের বলটি ফ্রি হিট। তাতে ব্যাটার শুধু রান আউটের মতো কয়েকটি উপায়ে আউট হতে পারে, ক্যাচ বা বোল্ড হয়ে নয়।'],
+      ['ভুল বোতাম চাপলে কী করব?', 'Undo চাপুন। শেষ বলটা সরে যায় আর স্কোর, ওভার, রান রেট আবার ঠিক হয়ে যায়।'],
+      ['ফোন বন্ধ হলে স্কোর মুছে যাবে?', 'না। প্রতি বলের পরে স্কোর ফোনের ব্রাউজারে সেভ হয়। পেজ আবার খুললে ম্যাচ সেখানেই পাবেন।'],
+      ['ইন্টারনেট লাগবে?', 'পেজ একবার খোলার পরে ইন্টারনেট না থাকলেও স্কোরবোর্ড চলে।'],
+      ['এটা কি প্রত্যেক ব্যাটারের আলাদা রান রাখে?', 'না, এটা দলের স্কোর রাখে, যাতে প্রতি বলে একটাই ট্যাপ লাগে। পাড়া আর স্কুলের ম্যাচে এটুকুই যথেষ্ট।'],
+    ],
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+const LANGS = ['hinglish', 'hi', 'en', 'bn'];
+const PREFIX = { hi: '', en: '/en', hinglish: '/hinglish', bn: '/bn' };
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }, del: (k) => { try { localStorage.removeItem(k); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('cs-lang')) ? store.get('cs-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const stripTags = (s) => s.replace(/<[^>]+>/g, ' ');
+const KEY = 'cs-match';
+
+const fresh = () => ({ stage: 'setup', set: { overs: 5, players: 11, wideRuns: 1, nbRuns: 1, wideReball: true, nbReball: true, freeHit: true, lastMan: false }, a: '', b: '', tossWin: '', choice: '', batFirst: 'A', inn: [[], []], cur: 0 });
+let M = fresh(), pending = '';
+const save = () => { if (!params.has('selftest')) store.set(KEY, JSON.stringify(M)); };
+const nameOf = (side) => (side === 'A' ? M.a || t('defA') : M.b || t('defB'));
+const other = (side) => (side === 'A' ? 'B' : 'A');
+const battingSide = (i) => (i === 0 ? M.batFirst : other(M.batFirst));
+
+// ---- set-up screen ----
+const readSetup = () => {
+  const num = (id, lo, hi, d) => { const v = parseInt($(id).value, 10); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+  M.a = $('teamA').value.trim(); M.b = $('teamB').value.trim();
+  M.set = { overs: num('overs', 1, 50, 5), players: num('players', 2, 11, 11), wideRuns: +$('wideRuns').value, nbRuns: +$('nbRuns').value, wideReball: $('wideReball').checked, nbReball: $('nbReball').checked, freeHit: $('freeHit').checked, lastMan: $('lastMan').checked };
+};
+const fillSetup = () => {
+  $('teamA').value = M.a; $('teamB').value = M.b; $('overs').value = M.set.overs; $('players').value = M.set.players;
+  $('wideRuns').value = String(M.set.wideRuns); $('nbRuns').value = String(M.set.nbRuns);
+  $('wideReball').checked = M.set.wideReball; $('nbReball').checked = M.set.nbReball; $('freeHit').checked = M.set.freeHit; $('lastMan').checked = M.set.lastMan;
+};
+const renderToss = () => {
+  $('twA').textContent = nameOf('A'); $('twB').textContent = nameOf('B');
+  document.querySelectorAll('#tossWin .btn').forEach((b) => b.classList.toggle('main', b.dataset.w === M.tossWin));
+  document.querySelectorAll('#tossChoice .btn').forEach((b) => b.classList.toggle('main', b.dataset.c === M.choice));
+  if (M.tossWin && M.choice) M.batFirst = M.choice === 'bat' ? M.tossWin : other(M.tossWin);
+  $('firstBat').textContent = t('firstBat')(nameOf(M.batFirst));
+};
+
+// ---- play screen ----
+const inningsOf = (i) => innings(M.inn[i], M.set, i === 1 ? innings(M.inn[0], M.set, 0).runs + 1 : 0);
+const renderPlay = () => {
+  const i = M.cur, s = inningsOf(i), tgt = i === 1 ? inningsOf(0).runs + 1 : 0;
+  $('batTeam').textContent = `${nameOf(battingSide(i))} · ${t(i === 0 ? 'inn1' : 'inn2')}`;
+  $('bigScore').textContent = `${s.runs}/${s.wkts}`;
+  $('ovLine').textContent = t('oversOf')(s.oversTxt, M.set.overs) + (tgt ? ` · ${t('target')(tgt)}` : '');
+  $('stats').innerHTML = [[s.rr.toFixed(2), t('rrL')], [s.extras, t('extrasL')], [s.fours, t('foursL')], [s.sixes, t('sixesL')]].map(([v, l]) => `<div><b>${v}</b><span>${escH(l)}</span></div>`).join('');
+  $('fh').classList.toggle('hidden', !s.fh);
+  const chasing = i === 1 && !s.done;
+  $('chase').classList.toggle('hidden', !chasing);
+  if (chasing) $('chase').textContent = t('chase')(s.need, s.ballsLeft, s.rrr.toFixed(2));
+  $('balls').innerHTML = s.cur.map((e) => `<span class="${e.k === 'w' ? 'bw' : e.k === 'r' && e.r === 4 ? 'b4' : e.k === 'r' && e.r === 6 ? 'b6' : e.k !== 'r' ? 'bx' : ''}">${escH(label(e))}</span>`).join('');
+  $('overList').innerHTML = s.overs.filter((o) => o.length).map((o, n) => `<li>${escH(t('overRow')(n + 1, o.map(label).join(' '), o.reduce((a, e) => a + ballRuns(e, M.set), 0)))}</li>`).join('');
+  // end of innings / match
+  let endMsg = '';
+  if (s.done && i === 0) endMsg = t('endInn1')(nameOf(battingSide(0)), s.runs, s.wkts, s.oversTxt, s.runs + 1);
+  if (s.done && i === 1) { const r = result(inningsOf(0), s, M.set); endMsg = r.win === 'tie' ? t('tie') : t('won')(nameOf(r.win === 'first' ? battingSide(0) : battingSide(1)), r.by, r.unit); }
+  $('endBox').classList.toggle('hidden', !s.done);
+  $('endMsg').textContent = endMsg;
+  $('nextInn').classList.toggle('hidden', !(s.done && i === 0));
+  document.querySelectorAll('#pad [data-r], #pad [data-k], #pad [data-x]').forEach((b) => { b.disabled = s.done; });
+  $('undo').disabled = !M.inn[0].length;
+  document.querySelectorAll('#pad [data-x]').forEach((b) => b.classList.toggle('on', b.dataset.x === pending));
+  $('pending').classList.toggle('hidden', !pending);
+  if (pending) $('pending').textContent = t(pending === 'wd' ? 'pendWd' : pending === 'nb' ? 'pendNb' : 'pendB');
+};
+const show = () => {
+  $('setupCard').classList.toggle('hidden', M.stage !== 'setup');
+  $('playCard').classList.toggle('hidden', M.stage === 'setup');
+  if (M.stage === 'setup') { fillSetup(); renderToss(); } else renderPlay();
+};
+const addBall = (e) => { if (inningsOf(M.cur).done) return; M.inn[M.cur].push(e); pending = ''; save(); renderPlay(); };
+const undo = () => {
+  pending = '';
+  if (M.cur === 1 && !M.inn[1].length) M.cur = 0; // step back into the first innings
+  M.inn[M.cur].pop();
+  save(); renderPlay();
+};
+const shareText = () => {
+  const a = inningsOf(0), lines = [`🏏 ${nameOf('A')} vs ${nameOf('B')}`, `${nameOf(battingSide(0))}: ${a.runs}/${a.wkts} (${a.oversTxt})`];
+  if (M.cur === 1) { const b = inningsOf(1); lines.push(`${nameOf(battingSide(1))}: ${b.runs}/${b.wkts} (${b.oversTxt})`); if (b.done) lines.push($('endMsg').textContent); }
+  lines.push('nextgrade.in/tools/cricket-scoreboard/');
+  return lines.join('\n');
+};
+
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'en-IN' : lang;
+  $('langSel').value = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('teamA').placeholder = t('defA'); $('teamB').placeholder = t('defB');
+  $('article').innerHTML = t('article');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  $('home').href = `https://nextgrade.in${PREFIX[lang]}/tools/`;
+  $('coin').textContent = '🪙';
+  show();
+};
+
+$('langSel').addEventListener('change', (e) => { lang = LANGS.includes(e.target.value) ? e.target.value : 'en'; store.set('cs-lang', lang); applyLang(); });
+['teamA', 'teamB'].forEach((id) => $(id).addEventListener('input', () => { readSetup(); renderToss(); save(); }));
+['overs', 'players', 'wideRuns', 'nbRuns', 'wideReball', 'nbReball', 'freeHit', 'lastMan'].forEach((id) => $(id).addEventListener('change', () => { readSetup(); save(); }));
+const toss = () => {
+  const c = $('coin'); c.classList.remove('spin'); void c.offsetWidth; c.classList.add('spin');
+  const u = new Uint32Array(1); crypto.getRandomValues(u);
+  const side = u[0] % 2 ? 'heads' : 'tails';
+  setTimeout(() => { c.textContent = side === 'heads' ? 'H' : 'T'; $('tossOut').textContent = t(side); }, 450);
+};
+$('coin').addEventListener('click', toss);
+$('coin').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toss(); } });
+$('tossWin').addEventListener('click', (e) => { const b = e.target.closest('[data-w]'); if (b) { M.tossWin = b.dataset.w; renderToss(); save(); } });
+$('tossChoice').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) { M.choice = b.dataset.c; renderToss(); save(); } });
+$('startBtn').addEventListener('click', () => { readSetup(); M.stage = 'play'; M.inn = [[], []]; M.cur = 0; pending = ''; save(); show(); window.scrollTo({ top: $('playCard').offsetTop - 8, behavior: 'smooth' }); });
+$('pad').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.id === 'undo') { if (pending) { pending = ''; renderPlay(); } else undo(); return; }
+  if (b.dataset.x) { pending = pending === b.dataset.x ? '' : b.dataset.x; renderPlay(); return; }
+  if (b.dataset.k === 'w') { addBall({ k: 'w', r: 0 }); return; }
+  const r = +b.dataset.r;
+  addBall(pending ? { k: pending, r } : { k: 'r', r });
+});
+$('nextInn').addEventListener('click', () => { M.cur = 1; pending = ''; save(); renderPlay(); });
+$('newBtn').addEventListener('click', () => { if (!confirm(t('sure'))) return; const keep = { set: M.set, a: M.a, b: M.b }; M = Object.assign(fresh(), keep); pending = ''; save(); show(); });
+$('shareBtn').addEventListener('click', () => {
+  const txt = shareText();
+  if (navigator.share) navigator.share({ text: txt }).catch(() => {}); else window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+});
+
+$('year').textContent = new Date().getFullYear();
+try { const s = JSON.parse(store.get(KEY) || 'null'); if (s && s.set && Array.isArray(s.inn) && !params.has('selftest')) M = Object.assign(fresh(), s); } catch (e) { /* bad saved data */ }
+applyLang();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ?selftest: checks the scoring maths and the page set-up
+if (params.has('selftest')) {
+  const out = document.createElement('pre'); out.id = 'selftest'; document.body.appendChild(out);
+  let pass = 0, fail = 0;
+  const ok = (name, cond, info) => { if (cond) pass++; else fail++; out.textContent += `${cond ? '✓' : '✗'} ${name}${cond ? '' : ` ${info || ''}`}\n`; };
+  const eq = (name, a, b) => ok(name, JSON.stringify(a) === JSON.stringify(b), `got ${JSON.stringify(a)} want ${JSON.stringify(b)}`);
+  const S = { overs: 2, players: 11, wideRuns: 1, nbRuns: 1, wideReball: true, nbReball: true, freeHit: true, lastMan: false };
+  const R = (r) => ({ k: 'r', r }), WD = (r = 0) => ({ k: 'wd', r }), NB = (r = 0) => ({ k: 'nb', r }), BY = (r) => ({ k: 'b', r }), W = { k: 'w', r: 0 };
+  let s = innings([R(1), R(4), WD(), NB(2), W, R(0), R(6)], S, 0);
+  eq('runs 1+4+1+3+0+0+6', s.runs, 15);
+  eq('wides and no-balls are not legal balls', [s.legal, s.oversTxt], [5, '0.5']);
+  eq('wickets', s.wkts, 1);
+  eq('extras = wide 1 + no-ball 1', s.extras, 2);
+  eq('fours and sixes', [s.fours, s.sixes], [1, 1]);
+  eq('wide with 2 run = 3', innings([WD(2)], S, 0).runs, 3);
+  eq('byes are extras and legal', (({ runs, extras, legal }) => [runs, extras, legal])(innings([BY(2)], S, 0)), [2, 2, 1]);
+  eq('wide counted as a ball when re-ball is off', innings([WD()], Object.assign({}, S, { wideReball: false }), 0).legal, 1);
+  eq('wide gives 0 runs when set to 0', innings([WD()], Object.assign({}, S, { wideRuns: 0 }), 0).runs, 0);
+  eq('over ends after 6 legal balls', innings([R(1), R(1), WD(), R(1), R(1), R(1), R(1)], S, 0).oversTxt, '1.0');
+  ok('run rate by balls: 40 off 26 balls = 9.23', innings([...Array(20).fill(R(2)), ...Array(6).fill(R(0))], Object.assign({}, S, { overs: 5 }), 0).rr.toFixed(2) === '9.23');
+  ok('free hit after no-ball', innings([NB()], S, 0).fh === true);
+  ok('free hit stays after a wide', innings([NB(), WD()], S, 0).fh === true);
+  ok('free hit gone after a legal ball', innings([NB(), R(1)], S, 0).fh === false);
+  ok('free hit off when the setting is off', innings([NB()], Object.assign({}, S, { freeHit: false }), 0).fh === false);
+  // undo = drop the last ball
+  const ev = [R(4), NB(1), W];
+  const before = innings(ev, S, 0); ev.pop(); const after = innings(ev, S, 0);
+  eq('undo wicket', [before.wkts, after.wkts, after.runs], [1, 0, 6]);
+  ev.pop(); eq('undo no-ball removes 2 runs and the free hit', [innings(ev, S, 0).runs, innings(ev, S, 0).fh], [4, false]);
+  // innings end
+  eq('ends on overs', innings(Array(12).fill(R(1)), S, 0).reason, 'overs');
+  eq('ends on all out (10 wkts of 11)', innings(Array(10).fill(W), Object.assign({}, S, { overs: 5 }), 0).reason, 'allout');
+  eq('last man bats: 5 players → 5 wickets', [innings(Array(4).fill(W), Object.assign({}, S, { players: 5, lastMan: true }), 0).done, innings(Array(5).fill(W), Object.assign({}, S, { players: 5, lastMan: true }), 0).done], [false, true]);
+  const ch = innings([R(6), R(6)], S, 12); eq('chase: 12 to win, done after 12', [ch.done, ch.reason], [true, 'chased']);
+  const ch2 = innings([R(4)], S, 20); eq('chase: need and required rate', [ch2.need, ch2.ballsLeft, ch2.rrr.toFixed(2)], [16, 11, '8.73']);
+  // results
+  const f = innings([R(6), R(4)], S, 0); // 10 runs
+  eq('second team wins by wickets', result(f, innings([R(6), W, R(6)], S, 11), S), { win: 'second', by: 9, unit: 'wkts' });
+  eq('first team wins by runs', result(f, innings([R(4), ...Array(11).fill(R(0))], S, 11), S), { win: 'first', by: 6, unit: 'runs' });
+  eq('tie', result(f, innings([R(6), R(4), ...Array(10).fill(R(0))], S, 11), S).win, 'tie');
+  eq('labels', [R(0), R(4), WD(), WD(2), NB(4), BY(1), W].map(label), ['•', '4', 'Wd', 'Wd+2', 'Nb+4', '1b', 'W']);
+  // page flow: set up, play, undo, switch innings
+  M = fresh(); M.set = Object.assign({}, S, { overs: 1 }); M.stage = 'play'; show();
+  const tap = (sel) => document.querySelector(`#pad ${sel}`).click();
+  tap('[data-r="4"]'); tap('[data-x="wd"]'); tap('[data-r="0"]'); tap('[data-k="w"]');
+  ok('page: 5/1 after 4, wide, W', $('bigScore').textContent === '5/1', $('bigScore').textContent);
+  $('undo').click(); ok('page: undo → 5/0', $('bigScore').textContent === '5/0');
+  ['1', '1', '1', '1', '1'].forEach((r) => tap(`[data-r="${r}"]`));
+  ok('page: innings over after 6 balls', !$('endBox').classList.contains('hidden') && document.querySelector('#pad [data-r="1"]').disabled);
+  $('nextInn').click(); ok('page: second innings shows target 11', $('ovLine').textContent.includes('11') && !$('chase').classList.contains('hidden'));
+  $('undo').click(); ok('page: undo in empty 2nd innings goes back', M.cur === 0 && M.inn[0].length === 6 && $('bigScore').textContent === '9/0');
+  M = fresh(); show();
+  ok('4 UI languages', LANGS.every((l) => T[l] && T[l].article && T[l].faq.length === 6 && typeof T[l].won === 'function' && Object.keys(T[l]).length === Object.keys(T.hi).length));
+  const wc = (l) => stripTags(T[l].article + T[l].faq.flat().join(' ')).split(/\s+/).filter(Boolean).length;
+  LANGS.forEach((l) => ok(`article + FAQ 600+ words (${l})`, wc(l) >= 600, String(wc(l))));
+  ok('title ≤ 70 chars', document.querySelector('title').textContent.length <= 70, String(document.querySelector('title').textContent.length));
+  const dsc = document.querySelector('meta[name=description]').content.length;
+  ok('description ≤ 170 chars', dsc <= 170, String(dsc));
+  ok('FAQ JSON-LD matches list', JSON.parse($('faqLd').textContent).mainEntity.length === document.querySelectorAll('#faqList details').length);
+  out.textContent += `\n${fail ? '❌' : '✅'} ${pass} passed, ${fail} failed`;
+  document.title = `${fail ? 'FAIL' : 'PASS'} ${pass}/${pass + fail}`;
+}
+</script>
+<nav class="ng-more-tools" data-ngc="hi" aria-label="और फ़्री टूल्स" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 और फ़्री टूल्स</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 ज़मीन नाप कन्वर्टर</a><a href="/tools/jaadui-slate/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ जादुई स्लेट</a><a href="/tools/qr-maker/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR कोड मेकर</a><a href="/tools/stylish-name/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/password-generator/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 पासवर्ड जनरेटर</a><a href="/tools/random-picker/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 रैंडम नाम चुनने वाला पहिया</a><a href="/tools/timer/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ ऑनलाइन टाइमर + स्टॉपवॉच</a><a href="/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">सारे टूल्स →</a></div></nav><nav class="ng-more-tools" data-ngc="en" hidden aria-label="More free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 More free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 Land Unit Converter</a><a href="/tools/jaadui-slate/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ Magic Slate</a><a href="/tools/qr-maker/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR Code Maker</a><a href="/tools/stylish-name/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/password-generator/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 Password Generator</a><a href="/tools/random-picker/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 Random Name Picker Wheel</a><a href="/tools/timer/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ Online Timer + Stopwatch</a><a href="/en/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">All tools →</a></div></nav><nav class="ng-more-tools" data-ngc="hinglish" hidden aria-label="Aur free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 Aur free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 Zameen Naap Converter</a><a href="/tools/jaadui-slate/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ Jaadui Slate</a><a href="/tools/qr-maker/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR Code Maker</a><a href="/tools/stylish-name/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/password-generator/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 Password Generator</a><a href="/tools/random-picker/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 Random Naam Chunne Wala Pahiya</a><a href="/tools/timer/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ Online Timer + Stopwatch</a><a href="/hinglish/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">Saare tools →</a></div></nav><nav class="ng-more-tools" data-ngc="bn" hidden aria-label="আরও ফ্রি টুলস" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 আরও ফ্রি টুলস</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 জমির মাপ কনভার্টার</a><a href="/tools/jaadui-slate/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ জাদু স্লেট</a><a href="/tools/qr-maker/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR কোড মেকার</a><a href="/tools/stylish-name/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ স্টাইলিশ নেম মেকার</a><a href="/tools/resume-maker/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 রেজিউমে মেকার</a><a href="/tools/password-generator/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 পাসওয়ার্ড জেনারেটর</a><a href="/tools/random-picker/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 র‍্যান্ডম নাম বাছার চাকা</a><a href="/tools/timer/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ অনলাইন টাইমার + স্টপওয়াচ</a><a href="/bn/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">সব টুলস →</a></div></nav>
+<div class="ngc ngc-bottom" data-ngc="hi"><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>त्योहारों की जानकारी, शुभकामनाएँ और छोटे काम के ऐप्स।</p></div>
+<nav aria-label="टूल्स"><h4>टूल्स</h4><a href="/tools/card-print/">कार्ड प्रिंट (आधार, PAN)</a><a href="/tools/image-compress/">फ़ोटो KB कम करें</a><a href="/tools/pdf-compress/">PDF छोटा करें</a><a href="/tools/passport-photo/">पासपोर्ट फ़ोटो</a><a href="/calculator/">कैलकुलेटर</a><a href="/mausam/">आज का मौसम</a><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a><a href="/creator-guide/">क्रिएटर गाइड</a><a href="/sarkari-guide/">सरकारी गाइड</a><a href="/tools/">सभी टूल्स →</a></nav><nav aria-label="पढ़ाई"><h4>पढ़ाई</h4><a href="/nibandh/">निबंध</a><a href="/tools/jaadui-slate/">जादुई स्लेट</a><a href="/speech/">भाषण</a><a href="/kahani/">कहानियाँ</a><a href="/kids/">बच्चों की पढ़ाई</a><a href="/nuskhe/">घरेलू नुस्खे</a><a href="/surya-namaskar/">सूर्य नमस्कार</a><a href="/pranayam/">प्राणायाम</a></nav><nav aria-label="त्योहार"><h4>त्योहार</h4><a href="/wishes/">शुभकामनाएँ</a><a href="/festivals/">सभी त्योहार</a><a href="/calendar/2027/">कैलेंडर 2027</a><a href="/wish-card/">बधाई कार्ड</a><a href="/aaj/">आज का दिन</a><a href="/ekadashi/">एकादशी कब है</a><a href="/purnima/">पूर्णिमा / अमावस्या</a></nav><nav aria-label="खेल और ऐप"><h4>खेल और ऐप</h4><a href="/games/">ऑनलाइन गेम्स</a><a href="https://desi-games.nextgrade.in/">देसी गेम्स ऐप</a><a href="https://nanhe-taare.nextgrade.in/">नन्हे तारे (बच्चों का ऐप)</a><a href="https://hisab.nextgrade.in/">हिसाब किताब ऐप</a><a href="https://wishes.nextgrade.in/?from=nextgrade">विश ड्रॉप ऐप</a><a href="/apps/">ऐप्स</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/about/">हमारे बारे में</a><a href="/contact/">संपर्क करें</a><a href="/editorial-policy/">हम कंटेंट कैसे बनाते हैं</a><a href="/privacy-policy/">प्राइवेसी पॉलिसी</a><a href="/terms/">इस्तेमाल की शर्तें</a><a href="/disclaimer/">डिस्क्लेमर</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="en" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Indian festivals, wishes and small useful apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Compress photo to KB</a><a href="/tools/pdf-compress/">Compress PDF</a><a href="/tools/passport-photo/">Passport photo</a><a href="/en/calculator/">Calculators</a><a href="/en/mausam/">Weather today</a><a href="/en/ghoomne-ki-jagah/">Places to visit</a><a href="/en/creator-guide/">Creator guide</a><a href="/en/sarkari-guide/">Government guides</a><a href="/en/tools/">All tools →</a></nav><nav aria-label="Learning"><h4>Learning</h4><a href="/en/nibandh/">Essays</a><a href="/tools/jaadui-slate/">Magic Slate</a><a href="/en/speech/">Speeches</a><a href="/en/kahani/">Stories</a><a href="/en/kids/">Kids learning</a><a href="/en/nuskhe/">Home remedies</a><a href="/en/surya-namaskar/">Surya Namaskar</a><a href="/en/pranayam/">Pranayama</a></nav><nav aria-label="Festivals"><h4>Festivals</h4><a href="/en/wishes/">Wishes</a><a href="/en/festivals/">All festivals</a><a href="/en/calendar/2027/">Calendar 2027</a><a href="/en/wish-card/">Wish card</a><a href="/en/aaj/">Today</a><a href="/en/ekadashi/">Ekadashi dates</a><a href="/en/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games and apps"><h4>Games and apps</h4><a href="/en/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="https://nanhe-taare.nextgrade.in/">Nanhe Taare (kids app)</a><a href="https://hisab.nextgrade.in/">Hisab Kitab app</a><a href="https://wishes.nextgrade.in/?from=nextgrade">Wish Drop app</a><a href="/en/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/en/about/">About NextGrade</a><a href="/en/contact/">Contact us</a><a href="/en/editorial-policy/">How we make content</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/en/terms/">Terms of Use</a><a href="/en/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="hinglish" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/hinglish/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Tyoharon ki jaankari, wishes aur chhote kaam ke apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Photo KB kam karo</a><a href="/tools/pdf-compress/">PDF chhota karo</a><a href="/tools/passport-photo/">Passport photo</a><a href="/hinglish/calculator/">Calculators</a><a href="/hinglish/mausam/">Aaj ka mausam</a><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a><a href="/hinglish/creator-guide/">Creator guide</a><a href="/hinglish/sarkari-guide/">Sarkari guide</a><a href="/hinglish/tools/">Sabhi tools →</a></nav><nav aria-label="Padhai"><h4>Padhai</h4><a href="/hinglish/nibandh/">Nibandh</a><a href="/tools/jaadui-slate/">Jaadui Slate</a><a href="/hinglish/speech/">Bhashan</a><a href="/hinglish/kahani/">Kahaniyan</a><a href="/hinglish/kids/">Bachchon ki padhai</a><a href="/hinglish/nuskhe/">Gharelu nuskhe</a><a href="/hinglish/surya-namaskar/">Surya Namaskar</a><a href="/hinglish/pranayam/">Pranayam</a></nav><nav aria-label="Tyohaar"><h4>Tyohaar</h4><a href="/hinglish/wishes/">Wishes</a><a href="/hinglish/festivals/">Sabhi tyohaar</a><a href="/hinglish/calendar/2027/">Calendar 2027</a><a href="/hinglish/wish-card/">Wish card</a><a href="/hinglish/aaj/">Aaj ka din</a><a href="/hinglish/ekadashi/">Ekadashi kab hai</a><a href="/hinglish/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games aur apps"><h4>Games aur apps</h4><a href="/hinglish/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="https://nanhe-taare.nextgrade.in/">Nanhe Taare (bachchon ka app)</a><a href="https://hisab.nextgrade.in/">Hisab Kitab app</a><a href="https://wishes.nextgrade.in/?from=nextgrade">Wish Drop app</a><a href="/hinglish/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/hinglish/about/">NextGrade ke baare mein</a><a href="/hinglish/contact/">Sampark karein</a><a href="/hinglish/editorial-policy/">Hum content kaise banate hain</a><a href="/hinglish/privacy-policy/">Privacy Policy (Hinglish mein)</a><a href="/hinglish/terms/">Terms of Use (Hinglish mein)</a><a href="/hinglish/disclaimer/">Disclaimer (Hinglish mein)</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="bn" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/bn/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>উৎসবের কথা, শুভেচ্ছা আর ছোট কাজের অ্যাপ।</p></div>
+<nav aria-label="টুলস"><h4>টুলস</h4><a href="/tools/card-print/">কার্ড প্রিন্ট (আধার, PAN)</a><a href="/tools/image-compress/">ছবি KB কম</a><a href="/tools/pdf-compress/">PDF ছোট করুন</a><a href="/tools/passport-photo/">পাসপোর্ট ছবি</a><a href="/bn/calculator/">ক্যালকুলেটর</a><a href="/bn/mausam/">আজকের আবহাওয়া</a><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a><a href="/bn/creator-guide/">ক্রিয়েটর গাইড</a><a href="/bn/sarkari-guide/">সরকারি গাইড</a><a href="/bn/tools/">সব টুলস →</a></nav><nav aria-label="পড়াশোনা"><h4>পড়াশোনা</h4><a href="/bn/nibandh/">রচনা</a><a href="/tools/jaadui-slate/">জাদু স্লেট</a><a href="/bn/speech/">বক্তৃতা</a><a href="/bn/kahani/">গল্প</a><a href="/bn/kids/">ছোটদের পড়া</a><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a><a href="/bn/pranayam/">প্রাণায়াম</a></nav><nav aria-label="উৎসব"><h4>উৎসব</h4><a href="/bn/wishes/">শুভেচ্ছা</a><a href="/bn/festivals/">সব উৎসব</a><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a><a href="/bn/wish-card/">শুভেচ্ছা কার্ড</a><a href="/bn/aaj/">আজকের দিন</a><a href="/bn/ekadashi/">একাদশী কবে</a><a href="/bn/purnima/">পূর্ণিমা / অমাবস্যা</a></nav><nav aria-label="গেম আর অ্যাপ"><h4>গেম আর অ্যাপ</h4><a href="/bn/games/">অনলাইন গেম</a><a href="https://desi-games.nextgrade.in/">দেশি গেমস অ্যাপ</a><a href="https://nanhe-taare.nextgrade.in/">নন্হে তারে (শিশুদের অ্যাপ)</a><a href="https://hisab.nextgrade.in/">হিসাব কিতাব অ্যাপ</a><a href="https://wishes.nextgrade.in/?from=nextgrade">উইশ ড্রপ অ্যাপ</a><a href="/bn/apps/">অ্যাপ</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/bn/about/">আমাদের কথা</a><a href="/bn/contact/">যোগাযোগ</a><a href="/bn/editorial-policy/">আমরা কীভাবে কনটেন্ট তৈরি করি</a><a href="/bn/privacy-policy/">প্রাইভেসি পলিসি</a><a href="/bn/terms/">ব্যবহারের শর্তাবলি</a><a href="/bn/disclaimer/">ডিসক্লেমার</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div>
+<script>(function(){var G={"hi":"hi","en":"en","hinglish":"hinglish","bn":"bn"};function cur(){var q=new URLSearchParams(location.search).get('lang'),h=(document.documentElement.lang||'hi').toLowerCase();if(h==='hi-latn'||q==='hinglish')return 'hinglish';if(h.indexOf('bn')===0)return 'bn';if(h.indexOf('en')===0)return 'en';if(h.indexOf('hi')===0)return 'hi';return G[q]?q:'hi';}
+function apply(){var L=cur();document.querySelectorAll('[data-ngc]').forEach(function(d){d.hidden=d.getAttribute('data-ngc')!==L;});}
+apply();document.addEventListener('DOMContentLoaded',apply);document.querySelectorAll('.ngc .theme-btn').forEach(function(b){b.addEventListener('click',function(){var r=document.documentElement,t=r.getAttribute('data-theme'),d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=d?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('ng-theme',n)}catch(e){}});});new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});var sec=location.pathname.split('/')[1];document.querySelectorAll('.ngc .nav-group').forEach(function(g){if(g.querySelector('a[href$="/'+sec+'/"]'))g.querySelector('summary').setAttribute('aria-current','page');});
+document.querySelectorAll('.ngc .lang-menu a[hreflang]').forEach(function(a){var code={hi:'hi',en:'en','hi-Latn':'hinglish',bn:'bn'}[a.getAttribute('hreflang')];if(!code)return;a.addEventListener('click',function(e){e.preventDefault();var u=new URL(location.href);u.searchParams.set('lang',G[code]||code);location.href=u.toString();});});
+document.querySelectorAll('.ngc .menu-btn').forEach(function(b){var box=b.closest('.ngc');b.addEventListener('click',function(e){e.stopPropagation();var o=!box.classList.contains('menu-open');box.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',String(o));b.textContent=o?'✕':'☰';});});
+document.addEventListener('click',function(e){document.querySelectorAll('.ngc details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});document.querySelectorAll('.ngc.menu-open').forEach(function(box){if(!e.target.closest('.nav')){box.classList.remove('menu-open');var b=box.querySelector('.menu-btn');if(b){b.textContent='☰';b.setAttribute('aria-expanded','false');}}});});})();</script>
+</body>
+</html>

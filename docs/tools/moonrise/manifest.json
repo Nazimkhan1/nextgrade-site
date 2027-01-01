@@ -1,0 +1,16 @@
+{
+  "name": "Moonrise Time — चाँद कब निकलेगा | NextGrade Tools",
+  "short_name": "Moonrise",
+  "description": "Moonrise and moonset time for any Indian city or your GPS location, any date. Phase, how much is lit, next full and new moon. Free, works offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef2f9",
+  "theme_color": "#1f3a68",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

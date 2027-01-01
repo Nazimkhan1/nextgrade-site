@@ -1,0 +1,699 @@
+<!doctype html>
+<html data-prerendered="hi" lang="hi">
+<head>
+<!-- Google Analytics: counts visitors and tool downloads only --><script>(function(){if(!/(^|\.)nextgrade\.in$/.test(location.hostname))return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-NJ43J91EBJ';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-NJ43J91EBJ');var c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{if(this.download){var m=/\.([a-z0-9]{2,5})$/i.exec(this.download);gtag('event','tool_download',{tool_path:location.pathname,file_type:m?m[1].toLowerCase():''});}}catch(e){}return c.apply(this,arguments);};})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tournament Fixture Maker — नॉकआउट, बाई और लीग | NextGrade</title>
+<meta name="description" content="टीमों के नाम डालें और नॉकआउट फ़िक्स्चर (बाई के साथ) या लीग (राउंड रॉबिन) शेड्यूल बनाएँ। बाई, राउंड और मैच का हिसाब, प्रिंट और WhatsApp। मुफ़्त।">
+<meta name="theme-color" content="#1f6f4a">
+<link rel="canonical" href="https://nextgrade.in/tools/tournament-fixture/">
+<meta property="og:title" content="Tournament Fixture Maker — नॉकआउट, बाई और लीग | NextGrade">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/css/6a45250a9a38.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tournament Fixture Maker","url":"https://nextgrade.in/tools/tournament-fixture/","applicationCategory":"SportsApplication","operatingSystem":"Any","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script type="application/ld+json" id="faqLd"></script>
+<style>
+:root { --bg: #eef7f1; --card: #fff; --ink: #14281d; --muted: #4f6b5b; --brand: #1f6f4a; --brand2: #2b8a5e; --line: #cfe6d8; --soft: #f5fbf7; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 16px 24px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input, textarea { font: inherit; }
+.langsel { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin: 14px 0; box-shadow: 0 6px 20px rgba(31, 111, 74, .08); }
+.lbl { font-weight: 700; font-size: 14px; margin: 10px 0 6px; display: block; }
+.lbl:first-child { margin-top: 0; }
+textarea, input[type=text] { width: 100%; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font-size: 16px; }
+textarea { min-height: 170px; resize: vertical; }
+textarea:focus, input[type=text]:focus { outline: none; border-color: var(--brand); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 7px 13px; cursor: pointer; color: var(--ink); }
+.chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 12px; padding: 9px 14px; cursor: pointer; font-weight: 600; }
+.btn.main { background: var(--brand); border-color: var(--brand); color: #fff; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 15px; margin-top: 8px; }
+.hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.note { border-radius: 12px; padding: 10px 12px; margin: 10px 0 0; font-size: 15px; }
+.note.err { background: #fff5f5; border: 1px solid #ffc9c9; color: #a61e1e; }
+.sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 4px 0 12px; }
+.sum div { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.sum b { display: block; font-size: 24px; color: var(--brand); font-family: "Baloo 2", sans-serif; line-height: 1.1; }
+.sum span { font-size: 13px; color: var(--muted); }
+.fxh { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 4px 0 2px; }
+.bracket { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 6px; }
+.rnd { min-width: 190px; flex: 1 0 190px; }
+.rnd h3 { font-size: 15px; margin: 0 0 6px; color: var(--brand); }
+.m { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 8px; background: var(--card); font-size: 14px; overflow: hidden; }
+.m .no { display: block; background: var(--soft); color: var(--muted); font-size: 12px; padding: 2px 8px; border-bottom: 1px solid var(--line); }
+.m .t { display: block; padding: 4px 8px; }
+.m .t + .t { border-top: 1px dashed var(--line); }
+.m.bye { border-style: dashed; opacity: .8; }
+.m .byet { color: var(--muted); font-style: italic; }
+table.lg { border-collapse: collapse; width: 100%; font-size: 15px; margin: 4px 0 12px; }
+table.lg th, table.lg td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; }
+table.lg th { background: var(--soft); }
+.info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 8px 0 6px; }
+.info table { border-collapse: collapse; margin: 6px 0; }
+.info td, .info th { border: 1px solid var(--line); padding: 4px 10px; text-align: left; }
+details.faq { border-top: 1px solid var(--line); padding: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin: 18px 0; }
+footer a { color: var(--muted); }
+.hidden { display: none !important; }
+#selftest { white-space: pre-wrap; background: #111; color: #9f9; padding: 10px; font-size: 12px; border-radius: 8px; }
+@media print {
+  body { background: var(--card); }
+  header, .sub, .privacy, #setup, .info, footer, .noprint, ins { display: none !important; }
+  .card { box-shadow: none; border: 0; padding: 0; }
+  .bracket { overflow: visible; flex-wrap: wrap; }
+  .m { break-inside: avoid; }
+}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script><style id="ngc-css">.ngc{font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.7;color:var(--text);-webkit-text-size-adjust:100%}.ngc *{box-sizing:border-box}.ngc a{color:var(--brand)}.ngc[hidden]{display:none!important}.ngc-top{position:sticky;top:0;z-index:1000}.ngc{width:100%;align-self:stretch;flex:0 0 auto;text-align:left}.ngc .site-head,.ngc .site-foot{display:block;margin:0;justify-content:initial;align-items:initial}.ngc .site-head{position:relative;background:var(--bg);padding:0}.ngc details{background:none;border:0;padding:0;margin:0;border-radius:0;box-shadow:none}.ngc summary{background:none;border:0;margin:0}.ngc ul,.ngc li{margin:0}.ngc h4{font-family:inherit;line-height:1.3}.ngc nav{background:none;border:0;padding:0}.ngc .site-foot{text-align:left}.ngc .theme-btn{display:none}
+.ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  --max: 1080px;
+}
+@media (prefers-color-scheme: dark){.ngc{
+    --bg: #17120e;
+    --surface: #211a14;
+    --text: #f4ebe1;
+    --muted: #b9a998;
+    --line: #3a2f25;
+    --brand: #ff8a4c;
+    --brand-ink: #1b120b;
+    --accent: #b197fc;
+    --soft: #2b2017;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }}
+:root[data-theme="light"] .ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  color-scheme: light;
+}
+:root[data-theme="dark"] .ngc{
+  --bg: #17120e;
+  --surface: #211a14;
+  --text: #f4ebe1;
+  --muted: #b9a998;
+  --line: #3a2f25;
+  --brand: #ff8a4c;
+  --brand-ink: #1b120b;
+  --accent: #b197fc;
+  --soft: #2b2017;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+.ngc .theme-btn{ display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+.ngc .theme-btn:hover{ border-color: var(--brand); }
+.ngc .theme-btn .t-sun{ display: none; }
+:root[data-theme="dark"] .ngc .theme-btn .t-sun{ display: inline; }
+:root[data-theme="dark"] .ngc .theme-btn .t-moon{ display: none; }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ngc .theme-btn .t-sun{ display: inline; }:root:not([data-theme="light"]) .ngc .theme-btn .t-moon{ display: none; }}
+.ngc .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+.ngc .site-head{ position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.ngc .site-head .wrap{ display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+.ngc .logo{ display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+.ngc .logo-mark{ width: 34px; height: 34px; display: block; filter: drop-shadow(0 3px 6px rgba(217, 72, 15, 0.3)); }
+.ngc .logo b{ color: #e8590c; font-weight: 800; }
+.ngc .nav{ display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
+.ngc .nav > a,.ngc .nav-group > summary{ color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.ngc .nav-group > summary{ list-style: none; display: flex; align-items: center; gap: 4px; user-select: none; }
+.ngc .nav-group > summary::-webkit-details-marker{ display: none; }
+.ngc .nav-group > summary::after{ content: '▾'; font-size: 11px; color: var(--muted); transition: transform .15s; }
+.ngc .nav-group[open] > summary::after{ transform: rotate(180deg); }
+.ngc .nav > a:hover,.ngc .nav > a[aria-current="page"],.ngc .nav-group > summary:hover,.ngc .nav-group > summary[aria-current="page"],.ngc .nav-group[open] > summary{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group{ position: relative; }
+.ngc .nav-group ul{ position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; list-style: none; margin: 0; padding: 6px; min-width: 210px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);; max-height: calc(100vh - 90px); overflow-y: auto; overscroll-behavior: contain; }
+.ngc .nav-group li a{ display: block; padding: 9px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.ngc .nav-group li a:hover,.ngc .nav-group li a:focus-visible{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group li a[aria-current="page"]{ color: var(--brand); }
+.ngc .nav-group li:first-child a{ border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; margin-bottom: 4px; }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: column; align-items: flex-start; padding-top: 8px; padding-bottom: 8px; gap: 4px; }.ngc .nav{ margin-left: -10px; }.ngc .nav > a,.ngc .nav-group > summary{ font-size: 14px; padding: 5px 8px; }.ngc .nav-group{ position: static; }.ngc .nav-group ul{ left: 16px; right: 16px; top: 100%; min-width: 0; }.ngc .nav-group li a{ white-space: normal; }}
+.ngc .site-foot{ border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0; font-size: 15px; color: var(--muted); }
+.ngc .site-foot .wrap{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.ngc .site-foot nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+.ngc .site-foot a{ color: var(--muted); }
+.ngc .head-right{ display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.ngc .lang-menu{ position: relative; }
+.ngc .lang-menu summary{ list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); white-space: nowrap; }
+.ngc .lang-menu summary::-webkit-details-marker{ display: none; }
+.ngc .lang-menu summary::after{ content: '▾'; font-size: 12px; color: var(--muted); }
+.ngc .lang-menu[open] summary{ border-color: var(--brand); }
+.ngc .lang-menu ul{ position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; list-style: none; margin: 0; padding: 6px; min-width: 160px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.ngc .lang-menu li a{ display: block; padding: 8px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; }
+.ngc .lang-menu li a:hover{ background: var(--soft); }
+.ngc .lang-menu li a[aria-current="true"]{ color: var(--brand); }
+@media (max-width: 640px){.ngc .site-head .wrap{ position: relative; }.ngc .head-right{ width: 100%; }.ngc .lang-menu{ position: absolute; top: 8px; right: 16px; }}
+.ngc .menu-btn{ display: none; }
+.ngc .site-foot{ background: var(--surface); }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: row; align-items: center; flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; min-height: 56px; }.ngc .head-right{ width: auto; gap: 6px; }.ngc .lang-menu{ position: relative; top: auto; right: auto; }.ngc .menu-btn{ display: grid; place-items: center; width: 42px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 20px; cursor: pointer; }.ngc .nav{ display: none; }.ngc.menu-open .nav{ display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 10px 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(0, 0, 0, .12); max-height: calc(100vh - 56px); overflow-y: auto; }.ngc.menu-open .nav > a,.ngc.menu-open .nav-group > summary{ font-size: 16px; padding: 12px 12px; }.ngc.menu-open .nav-group ul{ position: static; box-shadow: none; border: 0; padding: 0 0 6px 12px; background: transparent;; max-height: none; overflow: visible; }.ngc.menu-open .nav-group li:first-child a{ border-bottom: 0; margin-bottom: 0; }}
+.ngc main > .wrap > section:not([class]){ padding: 10px 0; }
+.ngc main > .wrap > section > h2:first-child{ margin-top: 22px; }
+.ngc .site-foot{ padding: 36px 0 24px; }
+.ngc .site-foot .wrap{ display: block; }
+.ngc .foot-cols{ display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 24px; }
+.ngc .foot-cols h4{ margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--text); }
+.ngc .foot-cols nav{ display: flex; flex-direction: column; gap: 8px; }
+.ngc .foot-cols nav a{ text-decoration: none; }
+.ngc .foot-cols nav a:hover{ color: var(--brand); }
+.ngc .foot-brand .logo{ text-decoration: none; }
+.ngc .foot-brand p{ margin: 10px 0 0; font-size: 14px; line-height: 1.6; max-width: 280px; }
+.ngc .foot-bottom{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
+.ngc .foot-bottom nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 900px){.ngc .foot-cols{ grid-template-columns: 1fr 1fr; }.ngc .foot-brand{ grid-column: 1 / -1; }}
+.ngc .foot-bottom a{ text-decoration: none; }
+.ngc .foot-bottom a:hover{ color: var(--brand); }
+@media (max-width: 440px){.ngc .head-right{ gap: 5px; }.ngc .lang-menu summary{ padding: 6px 9px; gap: 4px; }.ngc .theme-btn,.ngc .menu-btn{ width: 36px; height: 36px; }.ngc .lang-menu summary::after{ display: none; }}
+@media (max-width: 400px){.ngc .logo{ font-size: 18px; gap: 6px; }.ngc .logo-mark{ width: 30px; height: 30px; }}</style><style id="ngc-tool">header:not(.site-head):has(> a.brand):has(> select.langsel){display:none!important}footer:not(.site-foot){display:none!important}header:not(.site-head)>a.brand,header:not(.site-head) select.langsel{display:none!important}:where(h1,h2,h3):not(.ngc *){font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif!important;letter-spacing:-.01em}:where(h1):not(.ngc *){font-weight:800}.ng-busy{width:22px;height:22px;border:3px solid #eadfce;border-top-color:#e8590c;border-radius:50%;animation:ngbusy .8s linear infinite;flex:none;align-self:center;margin-right:4px}.ng-busy[hidden]{display:none!important}@keyframes ngbusy{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.ng-busy{animation-duration:2.4s}}</style><script>(function(){var n=0,t=0;function show(o){document.querySelectorAll('.ng-busy').forEach(function(b){b.hidden=!o;});}
+window.ngBusy=function(p){if(!p||typeof p.then!=='function')return p;n++;if(!t)t=setTimeout(function(){t=0;if(n)show(true);},150);var done=function(){n--;if(!n){if(t){clearTimeout(t);t=0;}show(false);}};p.then(done,done);return p;};})();</script><style id="ngc-colors">@media (prefers-color-scheme: light){:root:root:not([data-theme=dark]){--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#fffaf3!important}}@media (prefers-color-scheme: dark){:root:root:not([data-theme=light]){--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html:not([data-theme=light]),html:not([data-theme=light]) body{background:#17120e!important}}:root:root[data-theme=light]{--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html[data-theme=light],html[data-theme=light] body{background:#fffaf3!important}:root:root[data-theme=dark]{--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html[data-theme=dark],html[data-theme=dark] body{background:#17120e!important}:where(button,select,input,textarea):where(:not(.ngc *)){color:var(--ink,inherit)}</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c79c0e96af3466f826210eb91f124a0"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<div class="ngc ngc-top" data-ngc="hi"><header class="site-head"><div class="wrap">
+<a class="logo" href="/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="काम चल रहा है…" title="काम चल रहा है…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/">होम</a><details class="nav-group"><summary>कहानियाँ</summary><ul><li><a href="/kahani/">सभी कहानियाँ</a></li><li><a href="/kahani/panchatantra/">पंचतंत्र</a></li><li><a href="/kahani/akbar-birbal/">अकबर-बीरबल</a></li><li><a href="/kahani/tenali-raman/">तेनाली राम</a></li><li><a href="/kahani/jataka/">जातक कथाएँ</a></li><li><a href="/kahani/aesop/">ईसप की कहानियाँ</a></li><li><a href="/kahani/lok-katha/">लोक कथाएँ</a></li></ul></details><details class="nav-group"><summary>पढ़ाई</summary><ul><li><a href="/nibandh/">निबंध</a></li><li><a href="/speech/">भाषण</a></li><li><a href="/paheliyan/">पहेलियाँ</a></li><li><a href="/full-form/">फुल फॉर्म</a></li><li><a href="/naam/">बच्चों के नाम</a></li><li><a href="/vilom-shabd/">विलोम शब्द</a></li><li><a href="/paryayvachi-shabd/">पर्यायवाची शब्द</a></li><li><a href="/muhavare/">मुहावरे</a></li><li><a href="/application/">एप्लीकेशन फ़ॉर्मेट</a></li></ul></details><details class="nav-group"><summary>त्योहार</summary><ul><li><a href="/festivals/">सभी त्योहार</a></li><li><a href="/festivals/2027/">त्योहार 2027 कब है</a></li><li><a href="/kitne-din-baaki/">कितने दिन बाक़ी</a></li><li><a href="/calendar/2027/">कैलेंडर 2027</a></li><li><a href="/holidays/2027/">छुट्टियाँ 2027</a></li><li><a href="/bangla-tarikh/">आज की बांग्ला तारीख़</a></li><li><a href="/wishes/">शुभकामनाएँ</a></li><li><a href="/wish-card/">बधाई कार्ड</a></li><li><a href="/shaadi-card/">शादी कार्ड</a></li><li><a href="/naam-wali-image/">नाम वाली इमेज</a></li><li><a href="/islamic-calendar/">इस्लामी कैलेंडर</a></li></ul></details><details class="nav-group"><summary>गेम्स</summary><ul><li><a href="/games/">सभी गेम्स</a></li><li><a href="/khel/">देसी खेलों के नियम</a></li></ul></details><details class="nav-group"><summary>सीखो-खेलो</summary><ul><li><a href="/kids/">सभी विषय</a></li><li><a href="/kids/ginti/">गिनती 1 से 100</a></li><li><a href="/kids/pahade/">पहाड़े 2 से 20</a></li><li><a href="/kids/abc/">ABC — अंग्रेज़ी अक्षर</a></li><li><a href="/kids/hindi-varnamala/">क-ख-ग — हिंदी वर्णमाला</a></li><li><a href="/kids/barakhadi/">बारहखड़ी (क का कि की)</a></li><li><a href="/kids/matra/">मात्रा वाले शब्द</a></li><li><a href="/kids/bangla-bornomala/">बांग्ला वर्णमाला (অ-আ-ক-খ)</a></li><li><a href="/kids/urdu-haroof/">उर्दू हुरूफ़ (अलिफ़ बे पे)</a></li><li><a href="/tools/jaadui-slate/?lang=hi">जादुई स्लेट</a></li></ul></details><details class="nav-group"><summary>टूल्स</summary><ul><li><a href="/tools/">सभी टूल्स</a></li><li><a href="/tools/card-print/?lang=hi">कार्ड प्रिंट (आधार, PAN)</a></li><li><a href="/calculator/">कैलकुलेटर</a></li><li><a href="/mausam/">मौसम</a></li><li><a href="/sarkari-guide/">सरकारी गाइड</a></li><li><a href="/kaise-karein/">कैसे करें</a></li><li><a href="/number-in-words/">नंबर शब्दों में</a></li><li><a href="/desi-naap/">देसी नाप-तोल</a></li><li><a href="/ghar-banane-ka-kharcha/">घर बनाने का ख़र्च</a></li><li><a href="/solar-calculator/">सोलर कैलकुलेटर</a></li><li><a href="/inverter-calculator/">इन्वर्टर कैलकुलेटर</a></li><li><a href="/rto/">RTO कोड</a></li><li><a href="/time/">दुनिया का समय</a></li><li><a href="/sunrise-sunset/">सूर्योदय-सूर्यास्त तुलना</a></li><li><a href="/currency/">विदेशी मुद्रा → रुपया</a></li><li><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a></li><li><a href="/nuskhe/">घरेलू नुस्खे</a></li><li><a href="/surya-namaskar/">सूर्य नमस्कार</a></li><li><a href="/pranayam/">प्राणायाम</a></li><li><a href="/apps/">ऐप्स</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="भाषा">🌐 <span>हिंदी</span></summary><ul><li><a href="/tools/tournament-fixture/?lang=hi" hreflang="hi" lang="hi" aria-current="true">हिंदी ✓</a></li><li><a href="/tools/tournament-fixture/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/tournament-fixture/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/tournament-fixture/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="डार्क / लाइट मोड" title="डार्क / लाइट मोड"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="मेनू">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="en" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/en/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="Working…" title="Working…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/en/">Home</a><details class="nav-group"><summary>Stories</summary><ul><li><a href="/en/kahani/">All stories</a></li><li><a href="/en/kahani/panchatantra/">Panchatantra</a></li><li><a href="/en/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/en/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/en/kahani/jataka/">Jataka Tales</a></li><li><a href="/en/kahani/aesop/">Aesop's Fables</a></li><li><a href="/en/kahani/lok-katha/">Folk Tales</a></li></ul></details><details class="nav-group"><summary>Study</summary><ul><li><a href="/en/nibandh/">Essays</a></li><li><a href="/en/speech/">Speeches</a></li><li><a href="/en/paheliyan/">Riddles</a></li><li><a href="/en/full-form/">Full Forms</a></li><li><a href="/en/naam/">Baby Names</a></li><li><a href="/en/vilom-shabd/">Vilom Shabd</a></li><li><a href="/en/paryayvachi-shabd/">Paryayvachi Shabd</a></li><li><a href="/en/muhavare/">Muhavare</a></li><li><a href="/en/application/">Application formats</a></li></ul></details><details class="nav-group"><summary>Festivals</summary><ul><li><a href="/en/festivals/">All festivals</a></li><li><a href="/en/festivals/2027/">Festival dates 2027</a></li><li><a href="/en/kitne-din-baaki/">Days left</a></li><li><a href="/en/calendar/2027/">Calendar 2027</a></li><li><a href="/en/holidays/2027/">Holidays 2027</a></li><li><a href="/en/bangla-tarikh/">Bangla date today</a></li><li><a href="/en/wishes/">Wishes</a></li><li><a href="/en/wish-card/">Wish Card</a></li><li><a href="/en/shaadi-card/">Shaadi Card</a></li><li><a href="/en/naam-wali-image/">Name on image</a></li><li><a href="/en/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/en/games/">All games</a></li><li><a href="/en/khel/">Rules of desi games</a></li></ul></details><details class="nav-group"><summary>Learn &amp; Play</summary><ul><li><a href="/en/kids/">All topics</a></li><li><a href="/en/kids/ginti/">Numbers 1 to 100</a></li><li><a href="/en/kids/pahade/">Tables 2 to 20</a></li><li><a href="/en/kids/abc/">ABC — Alphabet</a></li><li><a href="/en/kids/hindi-varnamala/">Hindi Alphabet (Varnamala)</a></li><li><a href="/en/kids/barakhadi/">Hindi Barakhadi (Ka Kaa Ki Kee)</a></li><li><a href="/en/kids/matra/">Hindi Matra Words</a></li><li><a href="/en/kids/bangla-bornomala/">Bengali Alphabet (Bornomala)</a></li><li><a href="/en/kids/urdu-haroof/">Urdu Alphabet (Alif Be Pe)</a></li><li><a href="/tools/jaadui-slate/?lang=en">Magic Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/en/tools/">All tools</a></li><li><a href="/tools/card-print/?lang=en">Card print (Aadhaar, PAN)</a></li><li><a href="/en/calculator/">Calculators</a></li><li><a href="/en/mausam/">Weather</a></li><li><a href="/en/sarkari-guide/">Government guides</a></li><li><a href="/en/kaise-karein/">How-to guides</a></li><li><a href="/en/number-in-words/">Number in words</a></li><li><a href="/en/desi-naap/">Desi units</a></li><li><a href="/en/ghar-banane-ka-kharcha/">House construction cost</a></li><li><a href="/en/solar-calculator/">Solar calculator</a></li><li><a href="/en/inverter-calculator/">Inverter calculator</a></li><li><a href="/en/rto/">RTO codes</a></li><li><a href="/en/time/">World time</a></li><li><a href="/en/sunrise-sunset/">Sunrise-sunset compare</a></li><li><a href="/en/currency/">Currency to rupee</a></li><li><a href="/en/ghoomne-ki-jagah/">Places to visit</a></li><li><a href="/en/nuskhe/">Home remedies</a></li><li><a href="/en/surya-namaskar/">Surya Namaskar</a></li><li><a href="/en/pranayam/">Pranayam</a></li><li><a href="/en/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Language">🌐 <span>English</span></summary><ul><li><a href="/tools/tournament-fixture/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/tournament-fixture/?lang=en" hreflang="en" lang="en" aria-current="true">English ✓</a></li><li><a href="/tools/tournament-fixture/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/tournament-fixture/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="hinglish" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/hinglish/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="Kaam chal raha hai…" title="Kaam chal raha hai…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/hinglish/">Home</a><details class="nav-group"><summary>Kahaniyan</summary><ul><li><a href="/hinglish/kahani/">Sabhi kahaniyan</a></li><li><a href="/hinglish/kahani/panchatantra/">Panchatantra</a></li><li><a href="/hinglish/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/hinglish/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/hinglish/kahani/jataka/">Jataka Kathayein</a></li><li><a href="/hinglish/kahani/aesop/">Aesop ki Kahaniyan</a></li><li><a href="/hinglish/kahani/lok-katha/">Lok Kathayein</a></li></ul></details><details class="nav-group"><summary>Padhai</summary><ul><li><a href="/hinglish/nibandh/">Nibandh</a></li><li><a href="/hinglish/speech/">Bhashan</a></li><li><a href="/hinglish/paheliyan/">Paheliyan</a></li><li><a href="/hinglish/full-form/">Full Forms</a></li><li><a href="/hinglish/naam/">Baby Names</a></li></ul></details><details class="nav-group"><summary>Tyohaar</summary><ul><li><a href="/hinglish/festivals/">Sabhi tyohaar</a></li><li><a href="/hinglish/festivals/2027/">Tyohaar 2027 kab hai</a></li><li><a href="/hinglish/kitne-din-baaki/">Kitne din baaki</a></li><li><a href="/hinglish/calendar/2027/">Calendar 2027</a></li><li><a href="/hinglish/holidays/2027/">Chhuttiyan 2027</a></li><li><a href="/hinglish/bangla-tarikh/">Aaj ki Bangla tarikh</a></li><li><a href="/hinglish/wishes/">Wishes</a></li><li><a href="/hinglish/wish-card/">Wish Card</a></li><li><a href="/hinglish/shaadi-card/">Shaadi Card</a></li><li><a href="/hinglish/naam-wali-image/">Naam wali image</a></li><li><a href="/hinglish/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/hinglish/games/">Sabhi games</a></li><li><a href="/hinglish/khel/">Desi khelon ke niyam</a></li></ul></details><details class="nav-group"><summary>Seekho-Khelo</summary><ul><li><a href="/hinglish/kids/">Sabhi topics</a></li><li><a href="/hinglish/kids/ginti/">Ginti 1 se 100</a></li><li><a href="/hinglish/kids/pahade/">Pahade 2 se 20</a></li><li><a href="/hinglish/kids/abc/">ABC Alphabet</a></li><li><a href="/hinglish/kids/hindi-varnamala/">Ka Kha Ga — Hindi Varnamala</a></li><li><a href="/hinglish/kids/barakhadi/">Barakhadi — Ka Kaa Ki Kee</a></li><li><a href="/hinglish/kids/matra/">Matra wale Shabd</a></li><li><a href="/hinglish/kids/bangla-bornomala/">Bangla Bornomala</a></li><li><a href="/hinglish/kids/urdu-haroof/">Urdu Haroof — Alif Be Pe</a></li><li><a href="/tools/jaadui-slate/?lang=hinglish">Jaadui Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/hinglish/tools/">Sabhi tools</a></li><li><a href="/tools/card-print/?lang=hinglish">Card print (Aadhaar, PAN)</a></li><li><a href="/hinglish/calculator/">Calculators</a></li><li><a href="/hinglish/mausam/">Mausam</a></li><li><a href="/hinglish/sarkari-guide/">Sarkari guide</a></li><li><a href="/hinglish/kaise-karein/">Kaise karein</a></li><li><a href="/hinglish/number-in-words/">Number in words</a></li><li><a href="/hinglish/desi-naap/">Desi naap-tol</a></li><li><a href="/hinglish/ghar-banane-ka-kharcha/">Ghar banane ka kharcha</a></li><li><a href="/hinglish/solar-calculator/">Solar calculator</a></li><li><a href="/hinglish/inverter-calculator/">Inverter calculator</a></li><li><a href="/hinglish/rto/">RTO code</a></li><li><a href="/hinglish/time/">Duniya ka time</a></li><li><a href="/hinglish/sunrise-sunset/">Sunrise-sunset tulna</a></li><li><a href="/hinglish/currency/">Videshi currency → Rupaya</a></li><li><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a></li><li><a href="/hinglish/nuskhe/">Gharelu nuskhe</a></li><li><a href="/hinglish/surya-namaskar/">Surya Namaskar</a></li><li><a href="/hinglish/pranayam/">Pranayam</a></li><li><a href="/hinglish/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Bhasha">🌐 <span>Hinglish</span></summary><ul><li><a href="/tools/tournament-fixture/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/tournament-fixture/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/tournament-fixture/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn" aria-current="true">Hinglish ✓</a></li><li><a href="/tools/tournament-fixture/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="bn" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/bn/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="কাজ চলছে…" title="কাজ চলছে…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/bn/">হোম</a><details class="nav-group"><summary>গল্প</summary><ul><li><a href="/bn/kahani/">সব গল্প</a></li><li><a href="/bn/kahani/panchatantra/">পঞ্চতন্ত্র</a></li><li><a href="/bn/kahani/akbar-birbal/">আকবর-বীরবল</a></li><li><a href="/bn/kahani/tenali-raman/">তেনালি রামন</a></li><li><a href="/bn/kahani/jataka/">জাতকের গল্প</a></li><li><a href="/bn/kahani/aesop/">ঈশপের গল্প</a></li><li><a href="/bn/kahani/lok-katha/">লোককথা</a></li></ul></details><details class="nav-group"><summary>পড়াশোনা</summary><ul><li><a href="/bn/nibandh/">রচনা</a></li><li><a href="/bn/speech/">বক্তৃতা</a></li><li><a href="/bn/paheliyan/">ধাঁধা</a></li><li><a href="/bn/full-form/">ফুল ফর্ম</a></li><li><a href="/bn/naam/">শিশুর নাম</a></li></ul></details><details class="nav-group"><summary>উৎসব</summary><ul><li><a href="/bn/festivals/">সব উৎসব</a></li><li><a href="/bn/festivals/2027/">উৎসবের তারিখ 2027</a></li><li><a href="/bn/kitne-din-baaki/">আর কত দিন</a></li><li><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a></li><li><a href="/bn/holidays/2027/">ছুটি 2027</a></li><li><a href="/bn/bangla-tarikh/">আজকের বাংলা তারিখ</a></li><li><a href="/bn/wishes/">শুভেচ্ছা</a></li><li><a href="/bn/wish-card/">উইশ কার্ড</a></li><li><a href="/bn/shaadi-card/">বিয়ের কার্ড</a></li><li><a href="/bn/naam-wali-image/">নামের ছবি</a></li><li><a href="/bn/islamic-calendar/">ইসলামি ক্যালেন্ডার</a></li></ul></details><details class="nav-group"><summary>গেম</summary><ul><li><a href="/bn/games/">সব গেম</a></li><li><a href="/bn/khel/">দেশি খেলার নিয়ম</a></li></ul></details><details class="nav-group"><summary>শেখো-খেলো</summary><ul><li><a href="/bn/kids/">সব বিষয়</a></li><li><a href="/bn/kids/ginti/">সংখ্যা ১ থেকে ১০০ (গণনা)</a></li><li><a href="/bn/kids/pahade/">নামতা ২ থেকে ২০</a></li><li><a href="/bn/kids/abc/">ABC — ইংরেজি বর্ণ</a></li><li><a href="/bn/kids/hindi-varnamala/">হিন্দি বর্ণমালা (ক-খ-গ)</a></li><li><a href="/bn/kids/barakhadi/">হিন্দি বারাখড়ি (ক কা কি কী)</a></li><li><a href="/bn/kids/matra/">হিন্দি মাত্রার শব্দ</a></li><li><a href="/bn/kids/bangla-bornomala/">বাংলা বর্ণমালা — অ আ ক খ</a></li><li><a href="/bn/kids/urdu-haroof/">উর্দু বর্ণমালা (আলিফ বে পে)</a></li><li><a href="/tools/jaadui-slate/?lang=bn">জাদু স্লেট</a></li></ul></details><details class="nav-group"><summary>টুলস</summary><ul><li><a href="/bn/tools/">সব টুলস</a></li><li><a href="/tools/card-print/?lang=bn">কার্ড প্রিন্ট (আধার, PAN)</a></li><li><a href="/bn/calculator/">ক্যালকুলেটর</a></li><li><a href="/bn/mausam/">আবহাওয়া</a></li><li><a href="/bn/sarkari-guide/">সরকারি গাইড</a></li><li><a href="/bn/kaise-karein/">কীভাবে করবেন</a></li><li><a href="/bn/number-in-words/">সংখ্যা কথায়</a></li><li><a href="/bn/desi-naap/">দেশি মাপ-ওজন</a></li><li><a href="/bn/ghar-banane-ka-kharcha/">বাড়ি তৈরির খরচ</a></li><li><a href="/bn/solar-calculator/">সোলার ক্যালকুলেটর</a></li><li><a href="/bn/inverter-calculator/">ইনভার্টার ক্যালকুলেটর</a></li><li><a href="/bn/rto/">RTO কোড</a></li><li><a href="/bn/time/">বিশ্বের সময়</a></li><li><a href="/bn/sunrise-sunset/">সূর্যোদয়-সূর্যাস্ত তুলনা</a></li><li><a href="/bn/currency/">বিদেশি মুদ্রা → টাকা</a></li><li><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a></li><li><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a></li><li><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a></li><li><a href="/bn/pranayam/">প্রাণায়াম</a></li><li><a href="/bn/apps/">অ্যাপ</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="ভাষা">🌐 <span>বাংলা</span></summary><ul><li><a href="/tools/tournament-fixture/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/tournament-fixture/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/tournament-fixture/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/tournament-fixture/?lang=bn" hreflang="bn" lang="bn" aria-current="true">বাংলা ✓</a></li></ul></details><button class="theme-btn" type="button" aria-label="ডার্ক / লাইট মোড" title="ডার্ক / লাইট মোড"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="মেনু">☰</button></div>
+</div></header></div>
+<div class="wrap">
+  <header>
+    <a class="brand" id="home" href="https://nextgrade.in/tools/">🏆 NextGrade Tools<small data-t="brandSub">मुफ़्त · कुछ अपलोड नहीं होता</small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title">टूर्नामेंट फ़िक्स्चर मेकर — नॉकआउट, बाई और लीग</h1>
+  <p class="sub" data-t="sub">टीमों के नाम डालें, नॉकआउट (बाई के साथ) या लीग का पूरा शेड्यूल तुरंत तैयार। स्कूल स्पोर्ट्स डे, गली क्रिकेट, कबड्डी, कैरम या शतरंज — सबके लिए।</p>
+  <div class="privacy">🔒 <span data-t="privacy">सब कुछ आपके फ़ोन में बनता है। टीमों के नाम कहीं नहीं भेजे जाते।</span></div>
+
+  <div class="card" id="setup">
+    <label class="lbl" for="tName" data-t="nameL">टूर्नामेंट का नाम (चाहें तो)</label>
+    <input type="text" id="tName" maxlength="80" autocomplete="off">
+    <label class="lbl" for="teams" data-t="teamsL">टीमों के नाम — हर लाइन में एक (2 से 64 टीम)</label>
+    <textarea id="teams" spellcheck="false"></textarea>
+    <p class="hint" id="count"></p>
+    <p class="lbl" data-t="fmtL">कैसा टूर्नामेंट?</p>
+    <div class="row" id="fmt"><button type="button" class="chip on" data-f="ko" data-t="ko"></button><button type="button" class="chip" data-f="rr" data-t="rr"></button></div>
+    <div id="koOpts">
+      <p class="lbl" data-t="byeL">बाई कैसे दें?</p>
+      <div class="row" id="byeMode"><button type="button" class="chip on" data-b="book" data-t="book"></button><button type="button" class="chip" data-b="seed" data-t="seed"></button></div>
+      <p class="hint" id="byeHint">CBSE शारीरिक शिक्षा वाला तरीक़ा: पहली बाई नीचे के आधे की आख़िरी टीम को, दूसरी ऊपर के आधे की पहली टीम को, तीसरी नीचे के आधे की पहली टीम को, चौथी ऊपर के आधे की आख़िरी टीम को।</p>
+    </div>
+    <label class="check hidden" id="dblWrap"><input type="checkbox" id="dbl"> <span data-t="double"></span></label>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="shuffle" data-t="shuffle"></button><button type="button" class="btn" id="sample" data-t="sample"></button></div>
+  </div>
+
+  <div class="card" id="outCard">
+    <div id="out"><div class="note err">कम से कम 2 टीमों के नाम डालें।</div></div>
+    <div class="row noprint" style="margin-top:10px"><button type="button" class="btn main" id="printBtn" data-t="print"></button><button type="button" class="btn" id="copyBtn" data-t="copy"></button><button type="button" class="btn" id="waBtn">WhatsApp</button><span id="copied" class="hint"></span></div>
+  </div>
+
+  <section class="info" id="article"><h2>यह टूल क्या करता है?</h2><p>स्कूल का स्पोर्ट्स डे हो, मोहल्ले का क्रिकेट कप, कबड्डी या कैरम प्रतियोगिता — सबसे पहला काम होता है फ़िक्स्चर बनाना, यानी कौन किससे और किस राउंड में खेलेगा। टीमें 8 या 16 हों तो काम आसान है, पर 5, 6, 11 या 13 टीमें हों तो बाई का हिसाब लगाना पड़ता है। यह टूल वह हिसाब ख़ुद करता है: कितनी बाई, किस टीम को, कितने राउंड और कुल कितने मैच। फिर पूरा चार्ट प्रिंट कर के नोटिस बोर्ड पर लगाइए या WhatsApp ग्रुप में भेज दीजिए।</p>
+<h2>नॉकआउट में बाई क्यों और कितनी?</h2><p>नॉकआउट में हर मैच के बाद एक टीम बाहर हो जाती है, इसलिए हर राउंड में टीमों की संख्या आधी होती है। यह तभी ठीक चलता है जब टीमें 2, 4, 8, 16 या 32 हों, यानी 2 की घात। टीमें इससे कम हों तो कुछ टीमों को पहले राउंड में खेले बिना अगले राउंड में भेजा जाता है — इसे <b>बाई</b> कहते हैं। बाई निकालने का सूत्र: <b>बाई = अगली 2 की घात − टीमों की संख्या</b>। जैसे 11 टीमें हैं तो अगली 2 की घात 16 है, इसलिए 16 − 11 = 5 बाई। 6 टीमें हों तो 8 − 6 = 2 बाई, और 12 टीमें हों तो 16 − 12 = 4 बाई।</p>
+<table><tbody><tr><th>टीमें</th><th>बाई</th><th>राउंड</th><th>कुल मैच</th></tr><tr><td>5</td><td>3</td><td>3</td><td>4</td></tr><tr><td>6</td><td>2</td><td>3</td><td>5</td></tr><tr><td>11</td><td>5</td><td>4</td><td>10</td></tr><tr><td>12</td><td>4</td><td>4</td><td>11</td></tr><tr><td>20</td><td>12</td><td>5</td><td>19</td></tr></tbody></table>
+<h2>मैच और राउंड का सूत्र</h2><p>नॉकआउट में <b>कुल मैच = टीमें − 1</b>, क्योंकि चैंपियन के अलावा हर टीम को एक बार हारना है। राउंड उतने होते हैं जितनी बार 2 से गुणा करके टीमों तक पहुँचें: 8 टीमें = 3 राउंड, 16 टीमें = 4 राउंड। लीग यानी राउंड रॉबिन में हर टीम बाक़ी सब से एक बार खेलती है, इसलिए <b>कुल मैच = n × (n − 1) ÷ 2</b>। 6 टीमों की लीग में 15 मैच और 5 राउंड होते हैं; टीमें विषम हों (जैसे 5) तो हर राउंड में एक टीम आराम करती है और राउंड 5 होते हैं। घर-बाहर वाली दोहरी लीग में मैच दोगुने हो जाते हैं: n × (n − 1)।</p>
+<h2>PE किताब का तरीक़ा</h2><p>कक्षा 11 और 12 की शारीरिक शिक्षा में फ़िक्स्चर बनाना सिखाया जाता है। उसमें टीमों को दो आधों में बाँटते हैं: टीमें विषम हों तो ऊपर के आधे में (N + 1) ÷ 2 और नीचे के आधे में (N − 1) ÷ 2 टीमें। बाई भी विषम हों तो ऊपर के आधे में (बाई − 1) ÷ 2 और नीचे के आधे में (बाई + 1) ÷ 2 बाई। बाई देने का क्रम: पहली नीचे के आधे की आख़िरी टीम, दूसरी ऊपर के आधे की पहली टीम, तीसरी नीचे के आधे की पहली टीम, चौथी ऊपर के आधे की आख़िरी टीम, फिर इसी तरह अंदर की ओर। यह टूल इसी तरीक़े से चार्ट बनाता है, इसलिए कॉपी या प्रैक्टिकल फ़ाइल में जाँचने के लिए भी काम आता है। अपने स्कूल की किताब से एक बार ज़रूर मिलाएँ, क्योंकि कुछ किताबें थोड़ा अलग क्रम भी लिखती हैं।</p>
+<h2>सीडिंग वाला तरीक़ा</h2><p>बड़े टूर्नामेंट में पिछले साल की विजेता और मज़बूत टीमों को "सीड" किया जाता है, ताकि वे शुरू में ही आपस में न भिड़ें। "ऊपर की टीमों को" चुनें और सबसे मज़बूत टीम सबसे ऊपर लिखें: बाई पहले सीड को, फिर दूसरे को मिलेगी, और सीड 1 व सीड 2 अलग-अलग आधों में रहेंगे, यानी मिलें तो सीधे फ़ाइनल में।</p>
+<h2>कुछ काम की बातें</h2><ul><li>ड्रॉ सबके सामने निकालें: "ड्रॉ निकालें" बटन टीमों का क्रम बिना पक्षपात के बदल देता है।</li><li>मैच नंबर प्रिंट पर रहते हैं, इसलिए अंपायर और स्कोरर को बताना आसान है कि अगला मैच कौन-सा है।</li><li>लीग में अंक तालिका के लिए आम नियम: जीत 2 अंक, टाई 1, हार 0 — पर अपने नियम पहले ही लिख कर सबको बता दें।</li></ul></section>
+  <section class="info"><h2 data-t="faqH">अक्सर पूछे जाने वाले सवाल</h2><div id="faqList"><details class="faq"><summary>7 टीमों में कितनी बाई होंगी?</summary><p>8 − 7 = 1 बाई। पहले राउंड में 3 मैच होंगे, फिर सेमीफ़ाइनल और फ़ाइनल। कुल मैच 6।</p></details><details class="faq"><summary>नॉकआउट में कुल मैच कैसे निकालें?</summary><p>कुल मैच = टीमें − 1। 16 टीमों में 15 मैच, 10 टीमों में 9 मैच। बाई को मैच नहीं गिना जाता।</p></details><details class="faq"><summary>लीग में कुल मैच का सूत्र क्या है?</summary><p>n × (n − 1) ÷ 2। 8 टीमों की लीग में 8 × 7 ÷ 2 = 28 मैच होते हैं।</p></details><details class="faq"><summary>क्या एक टीम को दो बार बाई मिल सकती है?</summary><p>नहीं। बाई सिर्फ़ पहले राउंड में दी जाती है, ताकि दूसरे राउंड से टीमें 2 की घात में हो जाएँ।</p></details><details class="faq"><summary>क्या यह कबड्डी, खो-खो या शतरंज के लिए भी चलेगा?</summary><p>हाँ। फ़िक्स्चर का हिसाब हर खेल में एक जैसा है। टीम की जगह खिलाड़ियों के नाम भी डाल सकते हैं।</p></details><details class="faq"><summary>क्या टीमों के नाम सेव होते हैं?</summary><p>नाम सिर्फ़ आपके फ़ोन के ब्राउज़र में रहते हैं ताकि दोबारा खोलने पर मिल जाएँ। कुछ भी अपलोड नहीं होता।</p></details></div></section>
+  <footer>© <span id="year">2027</span> NextGrade Tools · <span data-t="footer">स्कूल और मोहल्ले के खेलों के लिए</span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/tools/cricket-scoreboard/">Cricket scoreboard</a> · <a href="https://nextgrade.in/tools/random-picker/">Random picker</a> · <a href="https://nextgrade.in/khel/">Khel</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a></footer>
+</div>
+
+<script>
+'use strict';
+// ---- pure fixture helpers ----
+const nextPow2 = (n) => { let p = 1; while (p < n) p *= 2; return p; };
+const roundsKO = (n) => (n < 2 ? 0 : Math.log2(nextPow2(n)));
+// standard seed order for a bracket of size p: 1 v p, then the halves mirror (8 → 1,8,4,5,2,7,3,6)
+const seedOrder = (p) => { let s = [1, 2]; while (s.length < p) { const m = s.length * 2 + 1; s = s.flatMap((x) => [x, m - x]); } return s.slice(0, p); };
+// Knock-out first round as "units": { a, b } is a match, { a, bye: true } is a team that goes straight to round 2.
+// mode 'seed': byes go to the top seeds (team 1, 2, ...). mode 'book': the PE text-book method
+// (upper half (N+1)/2 teams with (NB-1)/2 byes; lower half (N-1)/2 teams with (NB+1)/2 byes;
+//  bye order: last of lower, first of upper, first of lower, last of upper, then the next ones in).
+const koFirstRound = (teams, mode) => {
+  const n = teams.length, p = nextPow2(n), nb = p - n;
+  if (mode === 'seed') {
+    const order = seedOrder(p), units = [];
+    for (let i = 0; i < p; i += 2) {
+      const a = order[i], b = order[i + 1];
+      if (b > n) units.push({ a: teams[a - 1], bye: true, half: i < p / 2 ? 'U' : 'L' });
+      else if (a > n) units.push({ a: teams[b - 1], bye: true, half: i < p / 2 ? 'U' : 'L' });
+      else units.push({ a: teams[a - 1], b: teams[b - 1], half: i < p / 2 ? 'U' : 'L' });
+    }
+    return { units, byes: nb, upper: Math.ceil(n / 2), lower: Math.floor(n / 2), byeU: Math.floor(nb / 2), byeL: Math.ceil(nb / 2) };
+  }
+  if (p === 2) return { units: [{ a: teams[0], b: teams[1], half: 'U' }], byes: 0, upper: 1, lower: 1, byeU: 0, byeL: 0 };
+  const uN = Math.ceil(n / 2), lN = n - uN, bU = Math.floor(nb / 2), bL = nb - bU;
+  const upper = teams.slice(0, uN), lower = teams.slice(uN);
+  const uBye = new Array(uN).fill(false), lBye = new Array(lN).fill(false);
+  // the book order, repeating inward: last of lower, first of upper, first of lower, last of upper
+  let gU = 0, gL = 0, lo = { first: 0, last: lN - 1 }, up = { first: 0, last: uN - 1 };
+  for (let k = 0; k < nb; k++) {
+    const step = k % 4;
+    if (step === 0 && gL < bL) { lBye[lo.last--] = true; gL++; }
+    else if (step === 1 && gU < bU) { uBye[up.first++] = true; gU++; }
+    else if (step === 2 && gL < bL) { lBye[lo.first++] = true; gL++; }
+    else if (step === 3 && gU < bU) { uBye[up.last--] = true; gU++; }
+    else if (gL < bL) { // the half this step names is full: give it to the other half, same side
+      if (step === 1 || step === 2) lBye[lo.first++] = true; else lBye[lo.last--] = true; gL++;
+    } else { if (step === 0 || step === 3) uBye[up.last--] = true; else uBye[up.first++] = true; gU++; }
+  }
+  const unitsOf = (list, bye, half) => {
+    const out = []; let wait = null;
+    list.forEach((t, i) => {
+      if (bye[i]) out.push({ a: t, bye: true, half });
+      else if (wait === null) wait = t; else { out.push({ a: wait, b: t, half }); wait = null; }
+    });
+    return out;
+  };
+  return { units: [...unitsOf(upper, uBye, 'U'), ...unitsOf(lower, lBye, 'L')], byes: nb, upper: uN, lower: lN, byeU: bU, byeL: bL };
+};
+// full knock-out: every round as a list of matches; numbered matches only (byes are not matches)
+const knockout = (teams, mode) => {
+  const n = teams.length;
+  if (n < 2) return null;
+  const fr = koFirstRound(teams, mode);
+  const rounds = []; let no = 0;
+  const r1 = fr.units.map((u) => (u.bye ? { bye: true, a: u.a, half: u.half } : { no: ++no, a: u.a, b: u.b, half: u.half }));
+  rounds.push(r1);
+  // what goes forward from each unit: a team name (bye) or "winner of match k"
+  let carry = r1.map((m) => (m.bye ? { team: m.a } : { win: m.no }));
+  while (carry.length > 1) {
+    const r = [], next = [];
+    for (let i = 0; i < carry.length; i += 2) { const m = { no: ++no, a: carry[i], b: carry[i + 1] }; r.push(m); next.push({ win: m.no }); }
+    rounds.push(r); carry = next;
+  }
+  return { rounds, matches: no, byes: fr.byes, upper: fr.upper, lower: fr.lower, byeU: fr.byeU, byeL: fr.byeL, size: nextPow2(n) };
+};
+// league by the circle (cyclic) method: team 1 stays, the rest turn one place each round
+const roundRobin = (teams, double) => {
+  const n = teams.length;
+  if (n < 2) return null;
+  let list = teams.slice(); if (n % 2) list.push(null);
+  const m = list.length, rounds = [];
+  for (let r = 0; r < m - 1; r++) {
+    const games = [];
+    for (let i = 0; i < m / 2; i++) {
+      let a = list[i], b = list[m - 1 - i];
+      if (i === 0 && r % 2) [a, b] = [b, a];
+      if (a === null || b === null) games.push({ rest: a === null ? b : a }); else games.push({ a, b });
+    }
+    rounds.push(games);
+    list = [list[0], list[m - 1], ...list.slice(1, m - 1)];
+  }
+  if (double) rounds.push(...rounds.map((g) => g.map((x) => (x.rest ? { rest: x.rest } : { a: x.b, b: x.a }))));
+  let no = 0; rounds.forEach((g) => g.forEach((x) => { if (!x.rest) x.no = ++no; }));
+  return { rounds, matches: no, perTeam: (n - 1) * (double ? 2 : 1) };
+};
+const parseTeams = (txt) => txt.split(/\n|,/).map((s) => s.trim().replace(/\s+/g, ' ')).filter(Boolean).slice(0, 64);
+
+// ---- words ----
+const T = {
+  hi: {
+    brandSub: 'मुफ़्त · कुछ अपलोड नहीं होता',
+    title: 'टूर्नामेंट फ़िक्स्चर मेकर — नॉकआउट, बाई और लीग',
+    sub: 'टीमों के नाम डालें, नॉकआउट (बाई के साथ) या लीग का पूरा शेड्यूल तुरंत तैयार। स्कूल स्पोर्ट्स डे, गली क्रिकेट, कबड्डी, कैरम या शतरंज — सबके लिए।',
+    privacy: 'सब कुछ आपके फ़ोन में बनता है। टीमों के नाम कहीं नहीं भेजे जाते।',
+    nameL: 'टूर्नामेंट का नाम (चाहें तो)', teamsL: 'टीमों के नाम — हर लाइन में एक (2 से 64 टीम)',
+    teamsPh: 'जैसे:\nलाल हाउस\nनीला हाउस\nहरा हाउस\nपीला हाउस\nकक्षा 9-A\nकक्षा 10-B',
+    count: (n) => `${n} टीम`, fmtL: 'कैसा टूर्नामेंट?', ko: 'नॉकआउट', rr: 'लीग (राउंड रॉबिन)',
+    byeL: 'बाई कैसे दें?', book: 'PE किताब का तरीक़ा', seed: 'ऊपर की टीमों को (सीडिंग)',
+    bookHint: 'CBSE शारीरिक शिक्षा वाला तरीक़ा: पहली बाई नीचे के आधे की आख़िरी टीम को, दूसरी ऊपर के आधे की पहली टीम को, तीसरी नीचे के आधे की पहली टीम को, चौथी ऊपर के आधे की आख़िरी टीम को।',
+    seedHint: 'सबसे मज़बूत टीम सबसे ऊपर लिखें। बाई टीम 1, 2, 3… को मिलती है और बड़ी टीमें फ़ाइनल से पहले आपस में नहीं भिड़तीं।',
+    double: 'दो बार खेलें (घर और बाहर)', shuffle: '🎲 ड्रॉ निकालें (क्रम बदलें)', sample: 'नमूना टीमें भरें',
+    print: '🖨️ प्रिंट / PDF', copy: 'कॉपी करें', copied: 'कॉपी हो गया ✓',
+    needTwo: 'कम से कम 2 टीमों के नाम डालें।', dupe: (s) => `"${s}" दो बार लिखा है। हर टीम का नाम अलग रखें।`,
+    sTeams: 'टीमें', sByes: 'बाई', sRounds: 'राउंड', sMatches: 'कुल मैच', sPer: 'हर टीम के मैच', sHalves: (u, l, bu, bl) => `ऊपर का आधा: ${u} टीम, ${bu} बाई · नीचे का आधा: ${l} टीम, ${bl} बाई`,
+    koH: 'नॉकआउट फ़िक्स्चर', rrH: 'लीग शेड्यूल', round: (k) => `राउंड ${k}`, final: 'फ़ाइनल', semi: 'सेमीफ़ाइनल', quarter: 'क्वार्टर फ़ाइनल',
+    match: (k) => `मैच ${k}`, winner: (k) => `मैच ${k} की विजेता`, bye: 'बाई — सीधे अगले राउंड में', rest: 'आराम', vs: 'बनाम', upperH: 'ऊपर का आधा', lowerH: 'नीचे का आधा',
+    footer: 'स्कूल और मोहल्ले के खेलों के लिए', faqH: 'अक्सर पूछे जाने वाले सवाल',
+    article: `<h2>यह टूल क्या करता है?</h2><p>स्कूल का स्पोर्ट्स डे हो, मोहल्ले का क्रिकेट कप, कबड्डी या कैरम प्रतियोगिता — सबसे पहला काम होता है फ़िक्स्चर बनाना, यानी कौन किससे और किस राउंड में खेलेगा। टीमें 8 या 16 हों तो काम आसान है, पर 5, 6, 11 या 13 टीमें हों तो बाई का हिसाब लगाना पड़ता है। यह टूल वह हिसाब ख़ुद करता है: कितनी बाई, किस टीम को, कितने राउंड और कुल कितने मैच। फिर पूरा चार्ट प्रिंट कर के नोटिस बोर्ड पर लगाइए या WhatsApp ग्रुप में भेज दीजिए।</p>
+<h2>नॉकआउट में बाई क्यों और कितनी?</h2><p>नॉकआउट में हर मैच के बाद एक टीम बाहर हो जाती है, इसलिए हर राउंड में टीमों की संख्या आधी होती है। यह तभी ठीक चलता है जब टीमें 2, 4, 8, 16 या 32 हों, यानी 2 की घात। टीमें इससे कम हों तो कुछ टीमों को पहले राउंड में खेले बिना अगले राउंड में भेजा जाता है — इसे <b>बाई</b> कहते हैं। बाई निकालने का सूत्र: <b>बाई = अगली 2 की घात − टीमों की संख्या</b>। जैसे 11 टीमें हैं तो अगली 2 की घात 16 है, इसलिए 16 − 11 = 5 बाई। 6 टीमें हों तो 8 − 6 = 2 बाई, और 12 टीमें हों तो 16 − 12 = 4 बाई।</p>
+<table><tr><th>टीमें</th><th>बाई</th><th>राउंड</th><th>कुल मैच</th></tr><tr><td>5</td><td>3</td><td>3</td><td>4</td></tr><tr><td>6</td><td>2</td><td>3</td><td>5</td></tr><tr><td>11</td><td>5</td><td>4</td><td>10</td></tr><tr><td>12</td><td>4</td><td>4</td><td>11</td></tr><tr><td>20</td><td>12</td><td>5</td><td>19</td></tr></table>
+<h2>मैच और राउंड का सूत्र</h2><p>नॉकआउट में <b>कुल मैच = टीमें − 1</b>, क्योंकि चैंपियन के अलावा हर टीम को एक बार हारना है। राउंड उतने होते हैं जितनी बार 2 से गुणा करके टीमों तक पहुँचें: 8 टीमें = 3 राउंड, 16 टीमें = 4 राउंड। लीग यानी राउंड रॉबिन में हर टीम बाक़ी सब से एक बार खेलती है, इसलिए <b>कुल मैच = n × (n − 1) ÷ 2</b>। 6 टीमों की लीग में 15 मैच और 5 राउंड होते हैं; टीमें विषम हों (जैसे 5) तो हर राउंड में एक टीम आराम करती है और राउंड 5 होते हैं। घर-बाहर वाली दोहरी लीग में मैच दोगुने हो जाते हैं: n × (n − 1)।</p>
+<h2>PE किताब का तरीक़ा</h2><p>कक्षा 11 और 12 की शारीरिक शिक्षा में फ़िक्स्चर बनाना सिखाया जाता है। उसमें टीमों को दो आधों में बाँटते हैं: टीमें विषम हों तो ऊपर के आधे में (N + 1) ÷ 2 और नीचे के आधे में (N − 1) ÷ 2 टीमें। बाई भी विषम हों तो ऊपर के आधे में (बाई − 1) ÷ 2 और नीचे के आधे में (बाई + 1) ÷ 2 बाई। बाई देने का क्रम: पहली नीचे के आधे की आख़िरी टीम, दूसरी ऊपर के आधे की पहली टीम, तीसरी नीचे के आधे की पहली टीम, चौथी ऊपर के आधे की आख़िरी टीम, फिर इसी तरह अंदर की ओर। यह टूल इसी तरीक़े से चार्ट बनाता है, इसलिए कॉपी या प्रैक्टिकल फ़ाइल में जाँचने के लिए भी काम आता है। अपने स्कूल की किताब से एक बार ज़रूर मिलाएँ, क्योंकि कुछ किताबें थोड़ा अलग क्रम भी लिखती हैं।</p>
+<h2>सीडिंग वाला तरीक़ा</h2><p>बड़े टूर्नामेंट में पिछले साल की विजेता और मज़बूत टीमों को "सीड" किया जाता है, ताकि वे शुरू में ही आपस में न भिड़ें। "ऊपर की टीमों को" चुनें और सबसे मज़बूत टीम सबसे ऊपर लिखें: बाई पहले सीड को, फिर दूसरे को मिलेगी, और सीड 1 व सीड 2 अलग-अलग आधों में रहेंगे, यानी मिलें तो सीधे फ़ाइनल में।</p>
+<h2>कुछ काम की बातें</h2><ul><li>ड्रॉ सबके सामने निकालें: "ड्रॉ निकालें" बटन टीमों का क्रम बिना पक्षपात के बदल देता है।</li><li>मैच नंबर प्रिंट पर रहते हैं, इसलिए अंपायर और स्कोरर को बताना आसान है कि अगला मैच कौन-सा है।</li><li>लीग में अंक तालिका के लिए आम नियम: जीत 2 अंक, टाई 1, हार 0 — पर अपने नियम पहले ही लिख कर सबको बता दें।</li></ul>`,
+    faq: [
+      ['7 टीमों में कितनी बाई होंगी?', '8 − 7 = 1 बाई। पहले राउंड में 3 मैच होंगे, फिर सेमीफ़ाइनल और फ़ाइनल। कुल मैच 6।'],
+      ['नॉकआउट में कुल मैच कैसे निकालें?', 'कुल मैच = टीमें − 1। 16 टीमों में 15 मैच, 10 टीमों में 9 मैच। बाई को मैच नहीं गिना जाता।'],
+      ['लीग में कुल मैच का सूत्र क्या है?', 'n × (n − 1) ÷ 2। 8 टीमों की लीग में 8 × 7 ÷ 2 = 28 मैच होते हैं।'],
+      ['क्या एक टीम को दो बार बाई मिल सकती है?', 'नहीं। बाई सिर्फ़ पहले राउंड में दी जाती है, ताकि दूसरे राउंड से टीमें 2 की घात में हो जाएँ।'],
+      ['क्या यह कबड्डी, खो-खो या शतरंज के लिए भी चलेगा?', 'हाँ। फ़िक्स्चर का हिसाब हर खेल में एक जैसा है। टीम की जगह खिलाड़ियों के नाम भी डाल सकते हैं।'],
+      ['क्या टीमों के नाम सेव होते हैं?', 'नाम सिर्फ़ आपके फ़ोन के ब्राउज़र में रहते हैं ताकि दोबारा खोलने पर मिल जाएँ। कुछ भी अपलोड नहीं होता।'],
+    ],
+  },
+  en: {
+    brandSub: 'Free · nothing is uploaded',
+    title: 'Tournament Fixture Maker — Knockout, Byes and League',
+    sub: 'Type the team names and get a knockout draw with byes or a full league schedule at once. For school sports days, gully cricket, kabaddi, carrom or chess.',
+    privacy: 'Everything is made on your phone. Team names are not sent anywhere.',
+    nameL: 'Tournament name (optional)', teamsL: 'Team names — one per line (2 to 64 teams)',
+    teamsPh: 'For example:\nRed House\nBlue House\nGreen House\nYellow House\nClass 9-A\nClass 10-B',
+    count: (n) => `${n} teams`, fmtL: 'Type of tournament', ko: 'Knockout', rr: 'League (round robin)',
+    byeL: 'How to give byes', book: 'PE text-book method', seed: 'To the top teams (seeding)',
+    bookHint: 'The CBSE Physical Education method: 1st bye to the last team of the lower half, 2nd to the first team of the upper half, 3rd to the first team of the lower half, 4th to the last team of the upper half.',
+    seedHint: 'Write the strongest team first. Byes go to team 1, 2, 3… and the top teams cannot meet before the final.',
+    double: 'Play twice (home and away)', shuffle: '🎲 Make a draw (shuffle)', sample: 'Fill sample teams',
+    print: '🖨️ Print / PDF', copy: 'Copy', copied: 'Copied ✓',
+    needTwo: 'Type at least 2 team names.', dupe: (s) => `"${s}" is written twice. Give every team its own name.`,
+    sTeams: 'Teams', sByes: 'Byes', sRounds: 'Rounds', sMatches: 'Total matches', sPer: 'Matches per team', sHalves: (u, l, bu, bl) => `Upper half: ${u} teams, ${bu} byes · Lower half: ${l} teams, ${bl} byes`,
+    koH: 'Knockout fixture', rrH: 'League schedule', round: (k) => `Round ${k}`, final: 'Final', semi: 'Semi-finals', quarter: 'Quarter-finals',
+    match: (k) => `Match ${k}`, winner: (k) => `Winner of match ${k}`, bye: 'Bye — straight to next round', rest: 'Rest', vs: 'vs', upperH: 'Upper half', lowerH: 'Lower half',
+    footer: 'For school and neighbourhood games', faqH: 'Frequently asked questions',
+    article: `<h2>What this tool does</h2><p>Whether it is a school sports day, a colony cricket cup, a kabaddi meet or a carrom contest, the first job is the fixture: who plays whom, and in which round. With 8 or 16 teams that is easy. With 5, 6, 11 or 13 teams you have to work out byes. This tool does that sum for you: how many byes, which teams get them, how many rounds and how many matches in all. Then print the chart for the notice board or send it to the WhatsApp group.</p>
+<h2>Why byes, and how many?</h2><p>In a knockout, one team goes out after every match, so each round halves the number of teams. That only works out when the number of teams is 2, 4, 8, 16 or 32, a power of two. When there are fewer, some teams skip the first round and go straight into round two. That free pass is a <b>bye</b>. The rule: <b>byes = next power of two − number of teams</b>. With 11 teams the next power of two is 16, so 16 − 11 = 5 byes. With 6 teams it is 8 − 6 = 2 byes, and with 12 teams 16 − 12 = 4 byes.</p>
+<table><tr><th>Teams</th><th>Byes</th><th>Rounds</th><th>Matches</th></tr><tr><td>5</td><td>3</td><td>3</td><td>4</td></tr><tr><td>6</td><td>2</td><td>3</td><td>5</td></tr><tr><td>11</td><td>5</td><td>4</td><td>10</td></tr><tr><td>12</td><td>4</td><td>4</td><td>11</td></tr><tr><td>20</td><td>12</td><td>5</td><td>19</td></tr></table>
+<h2>The formulas for matches and rounds</h2><p>In a knockout, <b>total matches = teams − 1</b>, because every team except the champion must lose once. The number of rounds is how many times you double from 1 to reach the bracket size: 8 teams need 3 rounds, 16 teams need 4. In a league (round robin) every team meets every other team once, so <b>total matches = n × (n − 1) ÷ 2</b>. A league of 6 teams has 15 matches over 5 rounds. With an odd number of teams, such as 5, one team rests in each round and there are 5 rounds. A double league, home and away, has twice as many: n × (n − 1).</p>
+<h2>The PE text-book method</h2><p>Class 11 and 12 Physical Education teaches how to draw fixtures by hand. The teams are split into two halves. With an odd number of teams the upper half gets (N + 1) ÷ 2 teams and the lower half (N − 1) ÷ 2. With an odd number of byes, the upper half gets (byes − 1) ÷ 2 and the lower half (byes + 1) ÷ 2. The byes are handed out in this order: the last team of the lower half, the first team of the upper half, the first team of the lower half, the last team of the upper half, and so on inwards. This tool draws the chart that way, so students can also use it to check their practical file. Do compare it once with your own school book, because a few books print a slightly different order.</p>
+<h2>The seeding method</h2><p>Big tournaments "seed" last year's champion and the strongest teams so that they do not knock each other out early. Choose "to the top teams" and write the strongest team first. The first bye goes to seed 1, the next to seed 2, and seeds 1 and 2 sit in different halves, so they can only meet in the final.</p>
+<h2>Good practice</h2><ul><li>Make the draw in front of everyone: the shuffle button changes the order without favour.</li><li>Match numbers stay on the print-out, so umpires and scorers know which match is next.</li><li>A common league points rule is win 2, tie 1, loss 0, but write your own rules down and share them before the first match.</li></ul>`,
+    faq: [
+      ['How many byes are there with 7 teams?', '8 − 7 = 1 bye. The first round has 3 matches, then the semi-finals and the final: 6 matches in all.'],
+      ['How do I work out the total matches in a knockout?', 'Total matches = teams − 1. Sixteen teams play 15 matches and ten teams play 9. A bye is not counted as a match.'],
+      ['What is the formula for matches in a league?', 'n × (n − 1) ÷ 2. A league of 8 teams has 8 × 7 ÷ 2 = 28 matches.'],
+      ['Can a team get two byes?', 'No. Byes are only given in the first round, so that from round two the number of teams is a power of two.'],
+      ['Does it work for kabaddi, kho-kho or chess?', 'Yes. The fixture sum is the same in every sport. You can type player names instead of team names.'],
+      ['Are the team names saved?', 'Only in your own phone’s browser, so they are there next time. Nothing is uploaded.'],
+    ],
+  },
+  hinglish: {
+    brandSub: 'Free · kuch upload nahi hota',
+    title: 'Tournament Fixture Maker — Knockout, Bye aur League',
+    sub: 'Teams ke naam daalo aur knockout (bye ke saath) ya league ka poora schedule turant taiyaar. School sports day, gully cricket, kabaddi, carrom ya chess — sabke liye.',
+    privacy: 'Sab kuch aapke phone mein banta hai. Teams ke naam kahin nahi bheje jaate.',
+    nameL: 'Tournament ka naam (chahein to)', teamsL: 'Teams ke naam — har line mein ek (2 se 64 teams)',
+    teamsPh: 'Jaise:\nRed House\nBlue House\nGreen House\nYellow House\nClass 9-A\nClass 10-B',
+    count: (n) => `${n} teams`, fmtL: 'Kaisa tournament?', ko: 'Knockout', rr: 'League (round robin)',
+    byeL: 'Bye kaise dein?', book: 'PE book wala tareeka', seed: 'Upar ki teams ko (seeding)',
+    bookHint: 'CBSE Physical Education wala tareeka: pehli bye lower half ki aakhri team ko, doosri upper half ki pehli team ko, teesri lower half ki pehli team ko, chauthi upper half ki aakhri team ko.',
+    seedHint: 'Sabse mazboot team sabse upar likho. Bye team 1, 2, 3… ko milti hai aur badi teams final se pehle aapas mein nahi bhidti.',
+    double: 'Do baar khelo (home aur away)', shuffle: '🎲 Draw nikaalo (kram badlo)', sample: 'Sample teams bharo',
+    print: '🖨️ Print / PDF', copy: 'Copy karo', copied: 'Copy ho gaya ✓',
+    needTwo: 'Kam se kam 2 teams ke naam daalo.', dupe: (s) => `"${s}" do baar likha hai. Har team ka naam alag rakho.`,
+    sTeams: 'Teams', sByes: 'Bye', sRounds: 'Round', sMatches: 'Kul match', sPer: 'Har team ke match', sHalves: (u, l, bu, bl) => `Upper half: ${u} teams, ${bu} bye · Lower half: ${l} teams, ${bl} bye`,
+    koH: 'Knockout fixture', rrH: 'League schedule', round: (k) => `Round ${k}`, final: 'Final', semi: 'Semi-final', quarter: 'Quarter-final',
+    match: (k) => `Match ${k}`, winner: (k) => `Match ${k} ki winner`, bye: 'Bye — seedha agle round mein', rest: 'Aaram', vs: 'vs', upperH: 'Upper half', lowerH: 'Lower half',
+    footer: 'School aur mohalle ke khelon ke liye', faqH: 'Aksar poochhe jaane wale sawaal',
+    article: `<h2>Yeh tool kya karta hai?</h2><p>School ka sports day ho, mohalle ka cricket cup, kabaddi ya carrom competition — sabse pehla kaam hota hai fixture banana, yaani kaun kisse aur kis round mein khelega. Teams 8 ya 16 hon to kaam aasaan hai, par 5, 6, 11 ya 13 teams hon to bye ka hisaab lagana padta hai. Yeh tool woh hisaab khud karta hai: kitni bye, kis team ko, kitne round aur kul kitne match. Phir poora chart print karke notice board par lagaiye ya WhatsApp group mein bhej dijiye.</p>
+<h2>Knockout mein bye kyon aur kitni?</h2><p>Knockout mein har match ke baad ek team bahar ho jaati hai, isliye har round mein teams aadhi hoti hain. Yeh tabhi theek chalta hai jab teams 2, 4, 8, 16 ya 32 hon, yaani 2 ki ghaat (power of two). Teams isse kam hon to kuch teams ko pehle round mein khele bina agle round mein bheja jaata hai — ise <b>bye</b> kehte hain. Bye nikaalne ka formula: <b>bye = agli 2 ki ghaat − teams ki sankhya</b>. Jaise 11 teams hain to agli 2 ki ghaat 16 hai, isliye 16 − 11 = 5 bye. 6 teams hon to 8 − 6 = 2 bye, aur 12 teams hon to 16 − 12 = 4 bye.</p>
+<table><tr><th>Teams</th><th>Bye</th><th>Round</th><th>Kul match</th></tr><tr><td>5</td><td>3</td><td>3</td><td>4</td></tr><tr><td>6</td><td>2</td><td>3</td><td>5</td></tr><tr><td>11</td><td>5</td><td>4</td><td>10</td></tr><tr><td>12</td><td>4</td><td>4</td><td>11</td></tr><tr><td>20</td><td>12</td><td>5</td><td>19</td></tr></table>
+<h2>Match aur round ka formula</h2><p>Knockout mein <b>kul match = teams − 1</b>, kyunki champion ke alawa har team ko ek baar haarna hai. Round utne hote hain jitni baar 2 se guna karke teams tak pahunchein: 8 teams = 3 round, 16 teams = 4 round. League yaani round robin mein har team baaki sab se ek baar khelti hai, isliye <b>kul match = n × (n − 1) ÷ 2</b>. 6 teams ki league mein 15 match aur 5 round hote hain; teams odd hon (jaise 5) to har round mein ek team aaram karti hai aur round 5 hote hain. Home-away wali double league mein match double ho jaate hain: n × (n − 1).</p>
+<h2>PE book wala tareeka</h2><p>Class 11 aur 12 ki Physical Education mein fixture banana sikhaya jaata hai. Usmein teams ko do halves mein baant-te hain: teams odd hon to upper half mein (N + 1) ÷ 2 aur lower half mein (N − 1) ÷ 2 teams. Bye bhi odd hon to upper half mein (bye − 1) ÷ 2 aur lower half mein (bye + 1) ÷ 2 bye. Bye dene ka kram: pehli lower half ki aakhri team, doosri upper half ki pehli team, teesri lower half ki pehli team, chauthi upper half ki aakhri team, phir isi tarah andar ki taraf. Yeh tool isi tareeke se chart banata hai, isliye copy ya practical file check karne mein bhi kaam aata hai. Apne school ki book se ek baar zaroor milaa lein, kyunki kuch books thoda alag kram bhi likhti hain.</p>
+<h2>Seeding wala tareeka</h2><p>Bade tournament mein pichhle saal ki winner aur mazboot teams ko "seed" kiya jaata hai, taaki woh shuru mein hi aapas mein na bhidein. "Upar ki teams ko" chuno aur sabse mazboot team sabse upar likho: bye pehle seed ko, phir doosre ko milegi, aur seed 1 aur seed 2 alag-alag halves mein rahenge, yaani milein to seedha final mein.</p>
+<h2>Kuch kaam ki baatein</h2><ul><li>Draw sabke saamne nikaalo: "Draw nikaalo" button teams ka kram bina pakshpaat ke badal deta hai.</li><li>Match number print par rehte hain, isliye umpire aur scorer ko batana aasaan hai ki agla match kaunsa hai.</li><li>League ki points table ka aam niyam: jeet 2 point, tie 1, haar 0 — par apne niyam pehle hi likh kar sabko bata do.</li></ul>`,
+    faq: [
+      ['7 teams mein kitni bye hongi?', '8 − 7 = 1 bye. Pehle round mein 3 match honge, phir semi-final aur final. Kul match 6.'],
+      ['Knockout mein kul match kaise nikaalein?', 'Kul match = teams − 1. 16 teams mein 15 match, 10 teams mein 9 match. Bye ko match nahi gina jaata.'],
+      ['League mein kul match ka formula kya hai?', 'n × (n − 1) ÷ 2. 8 teams ki league mein 8 × 7 ÷ 2 = 28 match hote hain.'],
+      ['Kya ek team ko do baar bye mil sakti hai?', 'Nahi. Bye sirf pehle round mein di jaati hai, taaki doosre round se teams 2 ki ghaat mein ho jaayein.'],
+      ['Kya yeh kabaddi, kho-kho ya chess ke liye bhi chalega?', 'Haan. Fixture ka hisaab har khel mein ek jaisa hai. Team ki jagah players ke naam bhi daal sakte ho.'],
+      ['Kya teams ke naam save hote hain?', 'Naam sirf aapke phone ke browser mein rehte hain taaki dobara kholne par mil jaayein. Kuch bhi upload nahi hota.'],
+    ],
+  },
+  bn: {
+    brandSub: 'বিনামূল্যে · কিছুই আপলোড হয় না',
+    title: 'টুর্নামেন্ট ফিক্সচার মেকার — নকআউট, বাই আর লিগ',
+    sub: 'দলের নাম লিখুন, নকআউট (বাই সহ) বা লিগের পুরো সূচি সঙ্গে সঙ্গে তৈরি। স্কুলের স্পোর্টস ডে, পাড়ার ক্রিকেট, কাবাডি, ক্যারম বা দাবা — সবার জন্য।',
+    privacy: 'সবকিছু আপনার ফোনেই তৈরি হয়। দলের নাম কোথাও পাঠানো হয় না।',
+    nameL: 'টুর্নামেন্টের নাম (ইচ্ছে হলে)', teamsL: 'দলের নাম — প্রতি লাইনে একটি (২ থেকে ৬৪ দল)',
+    teamsPh: 'যেমন:\nলাল হাউস\nনীল হাউস\nসবুজ হাউস\nহলুদ হাউস\nক্লাস 9-A\nক্লাস 10-B',
+    count: (n) => `${n}টি দল`, fmtL: 'কেমন টুর্নামেন্ট?', ko: 'নকআউট', rr: 'লিগ (রাউন্ড রবিন)',
+    byeL: 'বাই কীভাবে দেবেন?', book: 'শারীরশিক্ষা বইয়ের নিয়ম', seed: 'ওপরের দলকে (সিডিং)',
+    bookHint: 'শারীরশিক্ষা বইয়ের নিয়ম: প্রথম বাই নিচের অর্ধেকের শেষ দলকে, দ্বিতীয় ওপরের অর্ধেকের প্রথম দলকে, তৃতীয় নিচের অর্ধেকের প্রথম দলকে, চতুর্থ ওপরের অর্ধেকের শেষ দলকে।',
+    seedHint: 'সবচেয়ে শক্তিশালী দলকে সবার ওপরে লিখুন। বাই পাবে দল 1, 2, 3… আর বড় দলগুলো ফাইনালের আগে মুখোমুখি হবে না।',
+    double: 'দুবার খেলা (হোম আর অ্যাওয়ে)', shuffle: '🎲 ড্র করুন (ক্রম বদলান)', sample: 'নমুনা দল বসান',
+    print: '🖨️ প্রিন্ট / PDF', copy: 'কপি করুন', copied: 'কপি হয়েছে ✓',
+    needTwo: 'অন্তত ২টি দলের নাম লিখুন।', dupe: (s) => `"${s}" দুবার লেখা হয়েছে। প্রতিটি দলের আলাদা নাম দিন।`,
+    sTeams: 'দল', sByes: 'বাই', sRounds: 'রাউন্ড', sMatches: 'মোট ম্যাচ', sPer: 'প্রতি দলের ম্যাচ', sHalves: (u, l, bu, bl) => `ওপরের অর্ধেক: ${u} দল, ${bu} বাই · নিচের অর্ধেক: ${l} দল, ${bl} বাই`,
+    koH: 'নকআউট ফিক্সচার', rrH: 'লিগের সূচি', round: (k) => `রাউন্ড ${k}`, final: 'ফাইনাল', semi: 'সেমিফাইনাল', quarter: 'কোয়ার্টার ফাইনাল',
+    match: (k) => `ম্যাচ ${k}`, winner: (k) => `ম্যাচ ${k}-এর বিজয়ী`, bye: 'বাই — সরাসরি পরের রাউন্ডে', rest: 'বিশ্রাম', vs: 'বনাম', upperH: 'ওপরের অর্ধেক', lowerH: 'নিচের অর্ধেক',
+    footer: 'স্কুল আর পাড়ার খেলার জন্য', faqH: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন',
+    article: `<h2>এই টুল কী করে?</h2><p>স্কুলের স্পোর্টস ডে হোক, পাড়ার ক্রিকেট কাপ, কাবাডি বা ক্যারম প্রতিযোগিতা — প্রথম কাজ হলো ফিক্সচার বানানো, অর্থাৎ কে কার সঙ্গে আর কোন রাউন্ডে খেলবে। দল ৮ বা ১৬টি হলে কাজ সহজ, কিন্তু ৫, ৬, ১১ বা ১৩টি দল হলে বাইয়ের হিসাব করতে হয়। এই টুল সেই হিসাব নিজেই করে: কতগুলো বাই, কোন দল পাবে, কত রাউন্ড আর মোট কত ম্যাচ। তারপর পুরো চার্ট প্রিন্ট করে নোটিস বোর্ডে লাগান বা WhatsApp গ্রুপে পাঠিয়ে দিন।</p>
+<h2>নকআউটে বাই কেন আর কতগুলো?</h2><p>নকআউটে প্রতিটি ম্যাচের পরে একটি দল বাদ পড়ে, তাই প্রতি রাউন্ডে দলের সংখ্যা অর্ধেক হয়। এটা তখনই ঠিকঠাক চলে যখন দল ২, ৪, ৮, ১৬ বা ৩২টি, অর্থাৎ ২-এর ঘাত। দল এর চেয়ে কম হলে কিছু দল প্রথম রাউন্ডে না খেলেই দ্বিতীয় রাউন্ডে চলে যায় — একেই <b>বাই</b> বলে। বাই বের করার সূত্র: <b>বাই = পরের ২-এর ঘাত − দলের সংখ্যা</b>। যেমন ১১টি দল থাকলে পরের ২-এর ঘাত ১৬, তাই ১৬ − ১১ = ৫টি বাই। ৬টি দলে ৮ − ৬ = ২টি বাই, আর ১২টি দলে ১৬ − ১২ = ৪টি বাই।</p>
+<table><tr><th>দল</th><th>বাই</th><th>রাউন্ড</th><th>মোট ম্যাচ</th></tr><tr><td>5</td><td>3</td><td>3</td><td>4</td></tr><tr><td>6</td><td>2</td><td>3</td><td>5</td></tr><tr><td>11</td><td>5</td><td>4</td><td>10</td></tr><tr><td>12</td><td>4</td><td>4</td><td>11</td></tr><tr><td>20</td><td>12</td><td>5</td><td>19</td></tr></table>
+<h2>ম্যাচ আর রাউন্ডের সূত্র</h2><p>নকআউটে <b>মোট ম্যাচ = দল − ১</b>, কারণ চ্যাম্পিয়ন ছাড়া প্রতিটি দলকে একবার হারতেই হবে। রাউন্ড হয় ততগুলো, যতবার ২ দিয়ে গুণ করে দলের সংখ্যায় পৌঁছানো যায়: ৮টি দলে ৩ রাউন্ড, ১৬টি দলে ৪ রাউন্ড। লিগ বা রাউন্ড রবিনে প্রতিটি দল বাকি সবার সঙ্গে একবার খেলে, তাই <b>মোট ম্যাচ = n × (n − ১) ÷ ২</b>। ৬ দলের লিগে ১৫টি ম্যাচ আর ৫টি রাউন্ড হয়; দল বিজোড় হলে (যেমন ৫) প্রতি রাউন্ডে একটি দল বিশ্রাম নেয় আর রাউন্ড হয় ৫টি। হোম-অ্যাওয়ে ডাবল লিগে ম্যাচ দ্বিগুণ: n × (n − ১)।</p>
+<h2>শারীরশিক্ষা বইয়ের নিয়ম</h2><p>একাদশ আর দ্বাদশ শ্রেণির শারীরশিক্ষায় হাতে ফিক্সচার বানানো শেখানো হয়। সেখানে দলগুলোকে দুই অর্ধেকে ভাগ করা হয়: দল বিজোড় হলে ওপরের অর্ধেকে (N + ১) ÷ ২ আর নিচের অর্ধেকে (N − ১) ÷ ২টি দল। বাইও বিজোড় হলে ওপরের অর্ধেকে (বাই − ১) ÷ ২ আর নিচের অর্ধেকে (বাই + ১) ÷ ২টি বাই। বাই দেওয়ার ক্রম: প্রথমটি নিচের অর্ধেকের শেষ দল, দ্বিতীয়টি ওপরের অর্ধেকের প্রথম দল, তৃতীয়টি নিচের অর্ধেকের প্রথম দল, চতুর্থটি ওপরের অর্ধেকের শেষ দল, তারপর এভাবেই ভেতরের দিকে। এই টুল সেই নিয়মেই চার্ট বানায়, তাই খাতা বা প্র্যাকটিক্যাল ফাইল মেলাতেও কাজে লাগে। নিজের স্কুলের বইয়ের সঙ্গে একবার মিলিয়ে নিন, কারণ কিছু বইয়ে ক্রম একটু আলাদা লেখা থাকে।</p>
+<h2>সিডিংয়ের নিয়ম</h2><p>বড় টুর্নামেন্টে গত বছরের চ্যাম্পিয়ন আর শক্তিশালী দলগুলোকে "সিড" করা হয়, যাতে তারা শুরুতেই একে অপরকে বাদ না দেয়। "ওপরের দলকে" বেছে নিন আর সবচেয়ে শক্তিশালী দলকে সবার ওপরে লিখুন: প্রথম বাই পাবে সিড ১, পরেরটি সিড ২, আর সিড ১ ও সিড ২ আলাদা অর্ধেকে থাকবে, অর্থাৎ দেখা হলে সরাসরি ফাইনালে।</p>
+<h2>কিছু কাজের কথা</h2><ul><li>সবার সামনে ড্র করুন: "ড্র করুন" বোতাম পক্ষপাত ছাড়াই দলের ক্রম বদলে দেয়।</li><li>প্রিন্টে ম্যাচ নম্বর থাকে, তাই আম্পায়ার আর স্কোরারকে পরের ম্যাচ বলে দেওয়া সহজ।</li><li>লিগের পয়েন্ট টেবিলের চলতি নিয়ম: জয় ২ পয়েন্ট, টাই ১, হার ০ — তবে নিজেদের নিয়ম আগেই লিখে সবাইকে জানিয়ে দিন।</li></ul>`,
+    faq: [
+      ['৭টি দলে কতগুলো বাই হবে?', '৮ − ৭ = ১টি বাই। প্রথম রাউন্ডে ৩টি ম্যাচ, তারপর সেমিফাইনাল আর ফাইনাল। মোট ম্যাচ ৬।'],
+      ['নকআউটে মোট ম্যাচ কীভাবে বের করব?', 'মোট ম্যাচ = দল − ১। ১৬টি দলে ১৫টি ম্যাচ, ১০টি দলে ৯টি ম্যাচ। বাইকে ম্যাচ ধরা হয় না।'],
+      ['লিগে মোট ম্যাচের সূত্র কী?', 'n × (n − ১) ÷ ২। ৮ দলের লিগে ৮ × ৭ ÷ ২ = ২৮টি ম্যাচ হয়।'],
+      ['একটি দল কি দুবার বাই পেতে পারে?', 'না। বাই শুধু প্রথম রাউন্ডে দেওয়া হয়, যাতে দ্বিতীয় রাউন্ড থেকে দলের সংখ্যা ২-এর ঘাত হয়ে যায়।'],
+      ['কাবাডি, খো-খো বা দাবার জন্যও চলবে?', 'হ্যাঁ। ফিক্সচারের হিসাব সব খেলায় একই। দলের বদলে খেলোয়াড়দের নামও লিখতে পারেন।'],
+      ['দলের নাম কি সেভ হয়?', 'নাম শুধু আপনার ফোনের ব্রাউজারে থাকে, যাতে আবার খুললে পাওয়া যায়। কিছুই আপলোড হয় না।'],
+    ],
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+const LANGS = ['hinglish', 'hi', 'en', 'bn'];
+const PREFIX = { hi: '', en: '/en', hinglish: '/hinglish', bn: '/bn' };
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('tf-lang')) ? store.get('tf-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const stripTags = (s) => s.replace(/<[^>]+>/g, ' ');
+let fmt = 'ko', byeMode = 'book', lastText = '';
+
+const roundName = (idx, total) => { const left = total - idx; return left === 1 ? t('final') : left === 2 ? t('semi') : left === 3 ? t('quarter') : t('round')(idx + 1); };
+const side = (x) => (typeof x === 'string' ? escH(x) : x.team ? escH(x.team) : `<span class="byet">${escH(t('winner')(x.win))}</span>`);
+const sideTxt = (x) => (typeof x === 'string' ? x : x.team ? x.team : t('winner')(x.win));
+
+const render = () => {
+  const teams = parseTeams($('teams').value);
+  $('count').textContent = teams.length ? t('count')(teams.length) : '';
+  const out = $('out');
+  lastText = '';
+  if (teams.length < 2) { out.innerHTML = `<div class="note err">${escH(t('needTwo'))}</div>`; return; }
+  const seen = new Set(); const dupe = teams.find((x) => { const k = x.toLowerCase(); if (seen.has(k)) return true; seen.add(k); return false; });
+  if (dupe) { out.innerHTML = `<div class="note err">${escH(t('dupe')(dupe))}</div>`; return; }
+  const name = $('tName').value.trim();
+  const head = name ? `<p class="fxh">🏆 ${escH(name)}</p>` : '';
+  const lines = []; if (name) lines.push(`🏆 ${name}`);
+  if (fmt === 'ko') {
+    const k = knockout(teams, byeMode);
+    const tot = k.rounds.length;
+    lines.push(`${t('koH')} — ${t('sTeams')} ${teams.length}, ${t('sByes')} ${k.byes}, ${t('sRounds')} ${tot}, ${t('sMatches')} ${k.matches}`);
+    let h = `${head}<p class="fxh">${escH(t('koH'))}</p><div class="sum"><div><b>${teams.length}</b><span>${escH(t('sTeams'))}</span></div><div><b>${k.byes}</b><span>${escH(t('sByes'))}</span></div><div><b>${tot}</b><span>${escH(t('sRounds'))}</span></div><div><b>${k.matches}</b><span>${escH(t('sMatches'))}</span></div></div>`;
+    if (k.byes) h += `<p class="hint">${escH(t('sHalves')(k.upper, k.lower, k.byeU, k.byeL))}</p>`;
+    h += '<div class="bracket">';
+    k.rounds.forEach((r, i) => {
+      const rn = roundName(i, tot);
+      lines.push('', `— ${rn} —`);
+      h += `<div class="rnd"><h3>${escH(rn)}</h3>`;
+      r.forEach((m, j) => {
+        if (i === 0 && k.byes && (j === 0 || r[j - 1].half !== m.half)) h += `<p class="hint" style="margin:2px 0 4px"><b>${escH(m.half === 'U' ? t('upperH') : t('lowerH'))}</b></p>`;
+        if (m.bye) { h += `<div class="m bye"><span class="t">${escH(m.a)}</span><span class="t byet">${escH(t('bye'))}</span></div>`; lines.push(`${m.a} — ${t('bye')}`); }
+        else { h += `<div class="m"><span class="no">${escH(t('match')(m.no))}</span><span class="t">${side(m.a)}</span><span class="t">${side(m.b)}</span></div>`; lines.push(`${t('match')(m.no)}: ${sideTxt(m.a)} ${t('vs')} ${sideTxt(m.b)}`); }
+      });
+      h += '</div>';
+    });
+    out.innerHTML = `${h}</div>`;
+  } else {
+    const dbl = $('dbl').checked, r = roundRobin(teams, dbl);
+    lines.push(`${t('rrH')} — ${t('sTeams')} ${teams.length}, ${t('sRounds')} ${r.rounds.length}, ${t('sMatches')} ${r.matches}`);
+    let h = `${head}<p class="fxh">${escH(t('rrH'))}</p><div class="sum"><div><b>${teams.length}</b><span>${escH(t('sTeams'))}</span></div><div><b>${r.rounds.length}</b><span>${escH(t('sRounds'))}</span></div><div><b>${r.matches}</b><span>${escH(t('sMatches'))}</span></div><div><b>${r.perTeam}</b><span>${escH(t('sPer'))}</span></div></div>`;
+    r.rounds.forEach((g, i) => {
+      lines.push('', `— ${t('round')(i + 1)} —`);
+      h += `<table class="lg"><tr><th colspan="2">${escH(t('round')(i + 1))}</th></tr>`;
+      g.forEach((x) => {
+        if (x.rest) { h += `<tr><td>—</td><td class="byet">${escH(x.rest)} · ${escH(t('rest'))}</td></tr>`; lines.push(`${x.rest} — ${t('rest')}`); }
+        else { h += `<tr><td>${escH(t('match')(x.no))}</td><td>${escH(x.a)} <b>${escH(t('vs'))}</b> ${escH(x.b)}</td></tr>`; lines.push(`${t('match')(x.no)}: ${x.a} ${t('vs')} ${x.b}`); }
+      });
+      h += '</table>';
+    });
+    out.innerHTML = h;
+  }
+  lines.push('', 'nextgrade.in/tools/tournament-fixture/');
+  lastText = lines.join('\n');
+};
+const save = () => store.set('tf-state', JSON.stringify({ n: $('tName').value, teams: $('teams').value, fmt, byeMode, dbl: $('dbl').checked }));
+const setFmt = (f) => { fmt = f; document.querySelectorAll('#fmt .chip').forEach((b) => b.classList.toggle('on', b.dataset.f === f)); $('koOpts').classList.toggle('hidden', f !== 'ko'); $('dblWrap').classList.toggle('hidden', f !== 'rr'); };
+const setBye = (b) => { byeMode = b; document.querySelectorAll('#byeMode .chip').forEach((x) => x.classList.toggle('on', x.dataset.b === b)); $('byeHint').textContent = t(b === 'book' ? 'bookHint' : 'seedHint'); };
+const update = () => { render(); save(); };
+
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'en-IN' : lang;
+  $('langSel').value = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('teams').placeholder = t('teamsPh');
+  $('article').innerHTML = t('article');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  $('home').href = `https://nextgrade.in${PREFIX[lang]}/tools/`;
+  setBye(byeMode);
+  render();
+};
+
+$('langSel').addEventListener('change', (e) => { lang = LANGS.includes(e.target.value) ? e.target.value : 'en'; store.set('tf-lang', lang); applyLang(); });
+['teams', 'tName'].forEach((id) => $(id).addEventListener('input', update));
+$('dbl').addEventListener('change', update);
+$('fmt').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { setFmt(b.dataset.f); update(); } });
+$('byeMode').addEventListener('click', (e) => { const b = e.target.closest('[data-b]'); if (b) { setBye(b.dataset.b); update(); } });
+$('shuffle').addEventListener('click', () => {
+  const a = parseTeams($('teams').value);
+  const rnd = (n) => { const u = new Uint32Array(1); crypto.getRandomValues(u); return u[0] % n; };
+  for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  $('teams').value = a.join('\n'); update();
+});
+$('sample').addEventListener('click', () => { $('teams').value = t('teamsPh').split('\n').slice(1).join('\n'); update(); });
+$('printBtn').addEventListener('click', () => window.print());
+$('copyBtn').addEventListener('click', () => {
+  if (!lastText) return;
+  const done = () => { $('copied').textContent = t('copied'); setTimeout(() => { $('copied').textContent = ''; }, 1500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lastText).then(done).catch(done); else done();
+});
+$('waBtn').addEventListener('click', () => { if (lastText) window.open(`https://wa.me/?text=${encodeURIComponent(lastText)}`, '_blank', 'noopener'); });
+
+$('year').textContent = new Date().getFullYear();
+try { const s = JSON.parse(store.get('tf-state') || 'null'); if (s && !params.has('selftest')) { $('tName').value = s.n || ''; $('teams').value = s.teams || ''; $('dbl').checked = !!s.dbl; if (s.fmt === 'rr') fmt = 'rr'; if (s.byeMode === 'seed') byeMode = 'seed'; } } catch (e) { /* bad saved data */ }
+setFmt(fmt);
+applyLang();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ?selftest: checks the fixture maths and the page set-up
+if (params.has('selftest')) {
+  const out = document.createElement('pre'); out.id = 'selftest'; document.body.appendChild(out);
+  let pass = 0, fail = 0;
+  const ok = (name, cond, info) => { if (cond) pass++; else fail++; out.textContent += `${cond ? '✓' : '✗'} ${name}${cond ? '' : ` ${info || ''}`}\n`; };
+  const eq = (name, a, b) => ok(name, JSON.stringify(a) === JSON.stringify(b), `got ${JSON.stringify(a)} want ${JSON.stringify(b)}`);
+  const teamsN = (n) => Array.from({ length: n }, (_, i) => `T${i + 1}`);
+  eq('next power of 2', [2, 5, 6, 8, 11, 12, 17].map(nextPow2), [2, 8, 8, 8, 16, 16, 32]);
+  eq('seed order 8', seedOrder(8), [1, 8, 4, 5, 2, 7, 3, 6]);
+  // byes: count, rounds, matches — both modes
+  for (const mode of ['book', 'seed']) {
+    for (const [n, byes, rounds] of [[2, 0, 1], [5, 3, 3], [6, 2, 3], [7, 1, 3], [8, 0, 3], [11, 5, 4], [12, 4, 4], [13, 3, 4], [20, 12, 5], [33, 31, 6]]) {
+      const k = knockout(teamsN(n), mode);
+      const byeUnits = k.rounds[0].filter((m) => m.bye).length;
+      ok(`${mode}: ${n} teams → ${byes} byes, ${rounds} rounds, ${n - 1} matches`, k.byes === byes && byeUnits === byes && k.rounds.length === rounds && k.matches === n - 1, JSON.stringify([k.byes, byeUnits, k.rounds.length, k.matches]));
+      // every team appears exactly once in round 1
+      const seen = k.rounds[0].flatMap((m) => (m.bye ? [m.a] : [m.a, m.b]));
+      if (n === 11 || n === 6) ok(`${mode}: ${n} teams each once in round 1`, seen.length === n && new Set(seen).size === n);
+      ok(`${mode}: ${n} teams round 2 is a power of two`, n < 3 || (k.rounds[1] && k.rounds[1].length * 2 === nextPow2(n) / 2));
+    }
+  }
+  // seeding: byes go to the top seeds
+  eq('seed: 6 teams, byes to T1 and T2', knockout(teamsN(6), 'seed').rounds[0].filter((m) => m.bye).map((m) => m.a).sort(), ['T1', 'T2']);
+  eq('seed: 5 teams, byes to T1–T3', knockout(teamsN(5), 'seed').rounds[0].filter((m) => m.bye).map((m) => m.a).sort(), ['T1', 'T2', 'T3']);
+  eq('seed: 12 teams, byes to T1–T4', knockout(teamsN(12), 'seed').rounds[0].filter((m) => m.bye).map((m) => m.a).sort(), ['T1', 'T2', 'T3', 'T4']);
+  // book method: 11 teams → upper 6 with 2 byes, lower 5 with 3 byes;
+  // byes: last of lower (T11), first of upper (T1), first of lower (T7), last of upper (T6), second-last of lower (T10)
+  const b11 = koFirstRound(teamsN(11), 'book');
+  eq('book: 11 teams halves', [b11.upper, b11.lower, b11.byeU, b11.byeL], [6, 5, 2, 3]);
+  eq('book: 11 teams bye teams', b11.units.filter((u) => u.bye).map((u) => u.a).sort(), ['T1', 'T10', 'T11', 'T6', 'T7']);
+  const b5 = koFirstRound(teamsN(5), 'book');
+  eq('book: 5 teams halves', [b5.upper, b5.lower, b5.byeU, b5.byeL], [3, 2, 1, 2]);
+  eq('book: 5 teams bye teams', b5.units.filter((u) => u.bye).map((u) => u.a).sort(), ['T1', 'T4', 'T5']);
+  eq('book: 6 teams bye teams', koFirstRound(teamsN(6), 'book').units.filter((u) => u.bye).map((u) => u.a).sort(), ['T1', 'T6']);
+  eq('book: 12 teams halves', (({ upper, lower, byeU, byeL }) => [upper, lower, byeU, byeL])(koFirstRound(teamsN(12), 'book')), [6, 6, 2, 2]);
+  // each half holds exactly half of the bracket
+  for (const n of [5, 6, 9, 11, 12, 13, 21]) { const f = koFirstRound(teamsN(n), 'book'); ok(`book: ${n} teams halves fill the bracket`, f.units.filter((u) => u.half === 'U').length === nextPow2(n) / 4 && f.units.filter((u) => u.half === 'L').length === nextPow2(n) / 4); }
+  // round robin: counts and every pair exactly once, no team twice in a round
+  for (const n of [2, 3, 4, 5, 6, 7, 10, 12]) {
+    const r = roundRobin(teamsN(n), false);
+    const pairs = new Set(); let clash = false;
+    r.rounds.forEach((g) => { const inR = new Set(); g.forEach((x) => { const who = x.rest ? [x.rest] : [x.a, x.b]; who.forEach((w) => { if (inR.has(w)) clash = true; inR.add(w); }); if (!x.rest) pairs.add([x.a, x.b].sort().join('|')); }); });
+    ok(`league ${n}: ${n * (n - 1) / 2} matches, ${n % 2 ? n : n - 1} rounds, all pairs once`, r.matches === n * (n - 1) / 2 && pairs.size === r.matches && r.rounds.length === (n % 2 ? n : n - 1) && !clash, JSON.stringify([r.matches, pairs.size, r.rounds.length, clash]));
+  }
+  const d6 = roundRobin(teamsN(6), true);
+  ok('double league 6: 30 matches, 10 rounds', d6.matches === 30 && d6.rounds.length === 10 && d6.perTeam === 10);
+  const r5 = roundRobin(teamsN(5), false);
+  ok('league 5: each team rests once', teamsN(5).every((x) => r5.rounds.filter((g) => g.some((y) => y.rest === x)).length === 1));
+  eq('parse teams (lines, commas, blanks)', parseTeams('A\n B \n\nC, D'), ['A', 'B', 'C', 'D']);
+  // page
+  $('teams').value = teamsN(6).join('\n'); setFmt('ko'); setBye('book'); render();
+  ok('page: knockout 6 shows 2 byes and Final', $('out').querySelectorAll('.m.bye').length === 2 && $('out').textContent.includes(t('final')));
+  ok('page: copy text has match lines', lastText.includes(t('match')(1)) && lastText.includes(t('vs')));
+  setFmt('rr'); render();
+  ok('page: league 6 shows 5 rounds', $('out').querySelectorAll('table.lg').length === 5);
+  $('teams').value = 'A\na'; render(); ok('page: duplicate name warned', !!$('out').querySelector('.err'));
+  $('teams').value = ''; setFmt('ko'); render();
+  ok('4 UI languages', LANGS.every((l) => T[l] && T[l].article && T[l].faq.length === 6 && typeof T[l].winner === 'function' && Object.keys(T[l]).length === Object.keys(T.hi).length));
+  const wc = (l) => stripTags(T[l].article + T[l].faq.flat().join(' ')).split(/\s+/).filter(Boolean).length;
+  LANGS.forEach((l) => ok(`article + FAQ 600+ words (${l})`, wc(l) >= 600, String(wc(l))));
+  ok('title ≤ 70 chars', document.querySelector('title').textContent.length <= 70, String(document.querySelector('title').textContent.length));
+  const dsc = document.querySelector('meta[name=description]').content.length;
+  ok('description ≤ 170 chars', dsc <= 170, String(dsc));
+  ok('FAQ JSON-LD matches list', JSON.parse($('faqLd').textContent).mainEntity.length === document.querySelectorAll('#faqList details').length);
+  out.textContent += `\n${fail ? '❌' : '✅'} ${pass} passed, ${fail} failed`;
+  document.title = `${fail ? 'FAIL' : 'PASS'} ${pass}/${pass + fail}`;
+}
+</script>
+<nav class="ng-more-tools" data-ngc="hi" aria-label="और फ़्री टूल्स" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 और फ़्री टूल्स</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 ज़मीन नाप कन्वर्टर</a><a href="/tools/jaadui-slate/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ जादुई स्लेट</a><a href="/tools/qr-maker/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR कोड मेकर</a><a href="/tools/stylish-name/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/password-generator/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 पासवर्ड जनरेटर</a><a href="/tools/random-picker/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 रैंडम नाम चुनने वाला पहिया</a><a href="/tools/timer/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ ऑनलाइन टाइमर + स्टॉपवॉच</a><a href="/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">सारे टूल्स →</a></div></nav><nav class="ng-more-tools" data-ngc="en" hidden aria-label="More free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 More free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 Land Unit Converter</a><a href="/tools/jaadui-slate/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ Magic Slate</a><a href="/tools/qr-maker/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR Code Maker</a><a href="/tools/stylish-name/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/password-generator/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 Password Generator</a><a href="/tools/random-picker/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 Random Name Picker Wheel</a><a href="/tools/timer/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ Online Timer + Stopwatch</a><a href="/en/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">All tools →</a></div></nav><nav class="ng-more-tools" data-ngc="hinglish" hidden aria-label="Aur free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 Aur free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 Zameen Naap Converter</a><a href="/tools/jaadui-slate/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ Jaadui Slate</a><a href="/tools/qr-maker/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR Code Maker</a><a href="/tools/stylish-name/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/password-generator/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 Password Generator</a><a href="/tools/random-picker/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 Random Naam Chunne Wala Pahiya</a><a href="/tools/timer/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ Online Timer + Stopwatch</a><a href="/hinglish/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">Saare tools →</a></div></nav><nav class="ng-more-tools" data-ngc="bn" hidden aria-label="আরও ফ্রি টুলস" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 আরও ফ্রি টুলস</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 জমির মাপ কনভার্টার</a><a href="/tools/jaadui-slate/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ জাদু স্লেট</a><a href="/tools/qr-maker/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR কোড মেকার</a><a href="/tools/stylish-name/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ স্টাইলিশ নেম মেকার</a><a href="/tools/resume-maker/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 রেজিউমে মেকার</a><a href="/tools/password-generator/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 পাসওয়ার্ড জেনারেটর</a><a href="/tools/random-picker/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 র‍্যান্ডম নাম বাছার চাকা</a><a href="/tools/timer/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ অনলাইন টাইমার + স্টপওয়াচ</a><a href="/bn/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">সব টুলস →</a></div></nav>
+<div class="ngc ngc-bottom" data-ngc="hi"><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>त्योहारों की जानकारी, शुभकामनाएँ और छोटे काम के ऐप्स।</p></div>
+<nav aria-label="टूल्स"><h4>टूल्स</h4><a href="/tools/card-print/">कार्ड प्रिंट (आधार, PAN)</a><a href="/tools/image-compress/">फ़ोटो KB कम करें</a><a href="/tools/pdf-compress/">PDF छोटा करें</a><a href="/tools/passport-photo/">पासपोर्ट फ़ोटो</a><a href="/calculator/">कैलकुलेटर</a><a href="/mausam/">आज का मौसम</a><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a><a href="/creator-guide/">क्रिएटर गाइड</a><a href="/sarkari-guide/">सरकारी गाइड</a><a href="/tools/">सभी टूल्स →</a></nav><nav aria-label="पढ़ाई"><h4>पढ़ाई</h4><a href="/nibandh/">निबंध</a><a href="/tools/jaadui-slate/">जादुई स्लेट</a><a href="/speech/">भाषण</a><a href="/kahani/">कहानियाँ</a><a href="/kids/">बच्चों की पढ़ाई</a><a href="/nuskhe/">घरेलू नुस्खे</a><a href="/surya-namaskar/">सूर्य नमस्कार</a><a href="/pranayam/">प्राणायाम</a></nav><nav aria-label="त्योहार"><h4>त्योहार</h4><a href="/wishes/">शुभकामनाएँ</a><a href="/festivals/">सभी त्योहार</a><a href="/calendar/2027/">कैलेंडर 2027</a><a href="/wish-card/">बधाई कार्ड</a><a href="/aaj/">आज का दिन</a><a href="/ekadashi/">एकादशी कब है</a><a href="/purnima/">पूर्णिमा / अमावस्या</a></nav><nav aria-label="खेल और ऐप"><h4>खेल और ऐप</h4><a href="/games/">ऑनलाइन गेम्स</a><a href="https://desi-games.nextgrade.in/">देसी गेम्स ऐप</a><a href="https://nanhe-taare.nextgrade.in/">नन्हे तारे (बच्चों का ऐप)</a><a href="https://hisab.nextgrade.in/">हिसाब किताब ऐप</a><a href="https://wishes.nextgrade.in/?from=nextgrade">विश ड्रॉप ऐप</a><a href="/apps/">ऐप्स</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/about/">हमारे बारे में</a><a href="/contact/">संपर्क करें</a><a href="/editorial-policy/">हम कंटेंट कैसे बनाते हैं</a><a href="/privacy-policy/">प्राइवेसी पॉलिसी</a><a href="/terms/">इस्तेमाल की शर्तें</a><a href="/disclaimer/">डिस्क्लेमर</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="en" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Indian festivals, wishes and small useful apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Compress photo to KB</a><a href="/tools/pdf-compress/">Compress PDF</a><a href="/tools/passport-photo/">Passport photo</a><a href="/en/calculator/">Calculators</a><a href="/en/mausam/">Weather today</a><a href="/en/ghoomne-ki-jagah/">Places to visit</a><a href="/en/creator-guide/">Creator guide</a><a href="/en/sarkari-guide/">Government guides</a><a href="/en/tools/">All tools →</a></nav><nav aria-label="Learning"><h4>Learning</h4><a href="/en/nibandh/">Essays</a><a href="/tools/jaadui-slate/">Magic Slate</a><a href="/en/speech/">Speeches</a><a href="/en/kahani/">Stories</a><a href="/en/kids/">Kids learning</a><a href="/en/nuskhe/">Home remedies</a><a href="/en/surya-namaskar/">Surya Namaskar</a><a href="/en/pranayam/">Pranayama</a></nav><nav aria-label="Festivals"><h4>Festivals</h4><a href="/en/wishes/">Wishes</a><a href="/en/festivals/">All festivals</a><a href="/en/calendar/2027/">Calendar 2027</a><a href="/en/wish-card/">Wish card</a><a href="/en/aaj/">Today</a><a href="/en/ekadashi/">Ekadashi dates</a><a href="/en/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games and apps"><h4>Games and apps</h4><a href="/en/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="https://nanhe-taare.nextgrade.in/">Nanhe Taare (kids app)</a><a href="https://hisab.nextgrade.in/">Hisab Kitab app</a><a href="https://wishes.nextgrade.in/?from=nextgrade">Wish Drop app</a><a href="/en/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/en/about/">About NextGrade</a><a href="/en/contact/">Contact us</a><a href="/en/editorial-policy/">How we make content</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/en/terms/">Terms of Use</a><a href="/en/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="hinglish" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/hinglish/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Tyoharon ki jaankari, wishes aur chhote kaam ke apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Photo KB kam karo</a><a href="/tools/pdf-compress/">PDF chhota karo</a><a href="/tools/passport-photo/">Passport photo</a><a href="/hinglish/calculator/">Calculators</a><a href="/hinglish/mausam/">Aaj ka mausam</a><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a><a href="/hinglish/creator-guide/">Creator guide</a><a href="/hinglish/sarkari-guide/">Sarkari guide</a><a href="/hinglish/tools/">Sabhi tools →</a></nav><nav aria-label="Padhai"><h4>Padhai</h4><a href="/hinglish/nibandh/">Nibandh</a><a href="/tools/jaadui-slate/">Jaadui Slate</a><a href="/hinglish/speech/">Bhashan</a><a href="/hinglish/kahani/">Kahaniyan</a><a href="/hinglish/kids/">Bachchon ki padhai</a><a href="/hinglish/nuskhe/">Gharelu nuskhe</a><a href="/hinglish/surya-namaskar/">Surya Namaskar</a><a href="/hinglish/pranayam/">Pranayam</a></nav><nav aria-label="Tyohaar"><h4>Tyohaar</h4><a href="/hinglish/wishes/">Wishes</a><a href="/hinglish/festivals/">Sabhi tyohaar</a><a href="/hinglish/calendar/2027/">Calendar 2027</a><a href="/hinglish/wish-card/">Wish card</a><a href="/hinglish/aaj/">Aaj ka din</a><a href="/hinglish/ekadashi/">Ekadashi kab hai</a><a href="/hinglish/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games aur apps"><h4>Games aur apps</h4><a href="/hinglish/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="https://nanhe-taare.nextgrade.in/">Nanhe Taare (bachchon ka app)</a><a href="https://hisab.nextgrade.in/">Hisab Kitab app</a><a href="https://wishes.nextgrade.in/?from=nextgrade">Wish Drop app</a><a href="/hinglish/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/hinglish/about/">NextGrade ke baare mein</a><a href="/hinglish/contact/">Sampark karein</a><a href="/hinglish/editorial-policy/">Hum content kaise banate hain</a><a href="/hinglish/privacy-policy/">Privacy Policy (Hinglish mein)</a><a href="/hinglish/terms/">Terms of Use (Hinglish mein)</a><a href="/hinglish/disclaimer/">Disclaimer (Hinglish mein)</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="bn" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/bn/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>উৎসবের কথা, শুভেচ্ছা আর ছোট কাজের অ্যাপ।</p></div>
+<nav aria-label="টুলস"><h4>টুলস</h4><a href="/tools/card-print/">কার্ড প্রিন্ট (আধার, PAN)</a><a href="/tools/image-compress/">ছবি KB কম</a><a href="/tools/pdf-compress/">PDF ছোট করুন</a><a href="/tools/passport-photo/">পাসপোর্ট ছবি</a><a href="/bn/calculator/">ক্যালকুলেটর</a><a href="/bn/mausam/">আজকের আবহাওয়া</a><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a><a href="/bn/creator-guide/">ক্রিয়েটর গাইড</a><a href="/bn/sarkari-guide/">সরকারি গাইড</a><a href="/bn/tools/">সব টুলস →</a></nav><nav aria-label="পড়াশোনা"><h4>পড়াশোনা</h4><a href="/bn/nibandh/">রচনা</a><a href="/tools/jaadui-slate/">জাদু স্লেট</a><a href="/bn/speech/">বক্তৃতা</a><a href="/bn/kahani/">গল্প</a><a href="/bn/kids/">ছোটদের পড়া</a><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a><a href="/bn/pranayam/">প্রাণায়াম</a></nav><nav aria-label="উৎসব"><h4>উৎসব</h4><a href="/bn/wishes/">শুভেচ্ছা</a><a href="/bn/festivals/">সব উৎসব</a><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a><a href="/bn/wish-card/">শুভেচ্ছা কার্ড</a><a href="/bn/aaj/">আজকের দিন</a><a href="/bn/ekadashi/">একাদশী কবে</a><a href="/bn/purnima/">পূর্ণিমা / অমাবস্যা</a></nav><nav aria-label="গেম আর অ্যাপ"><h4>গেম আর অ্যাপ</h4><a href="/bn/games/">অনলাইন গেম</a><a href="https://desi-games.nextgrade.in/">দেশি গেমস অ্যাপ</a><a href="https://nanhe-taare.nextgrade.in/">নন্হে তারে (শিশুদের অ্যাপ)</a><a href="https://hisab.nextgrade.in/">হিসাব কিতাব অ্যাপ</a><a href="https://wishes.nextgrade.in/?from=nextgrade">উইশ ড্রপ অ্যাপ</a><a href="/bn/apps/">অ্যাপ</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/bn/about/">আমাদের কথা</a><a href="/bn/contact/">যোগাযোগ</a><a href="/bn/editorial-policy/">আমরা কীভাবে কনটেন্ট তৈরি করি</a><a href="/bn/privacy-policy/">প্রাইভেসি পলিসি</a><a href="/bn/terms/">ব্যবহারের শর্তাবলি</a><a href="/bn/disclaimer/">ডিসক্লেমার</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div>
+<script>(function(){var G={"hi":"hi","en":"en","hinglish":"hinglish","bn":"bn"};function cur(){var q=new URLSearchParams(location.search).get('lang'),h=(document.documentElement.lang||'hi').toLowerCase();if(h==='hi-latn'||q==='hinglish')return 'hinglish';if(h.indexOf('bn')===0)return 'bn';if(h.indexOf('en')===0)return 'en';if(h.indexOf('hi')===0)return 'hi';return G[q]?q:'hi';}
+function apply(){var L=cur();document.querySelectorAll('[data-ngc]').forEach(function(d){d.hidden=d.getAttribute('data-ngc')!==L;});}
+apply();document.addEventListener('DOMContentLoaded',apply);document.querySelectorAll('.ngc .theme-btn').forEach(function(b){b.addEventListener('click',function(){var r=document.documentElement,t=r.getAttribute('data-theme'),d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=d?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('ng-theme',n)}catch(e){}});});new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});var sec=location.pathname.split('/')[1];document.querySelectorAll('.ngc .nav-group').forEach(function(g){if(g.querySelector('a[href$="/'+sec+'/"]'))g.querySelector('summary').setAttribute('aria-current','page');});
+document.querySelectorAll('.ngc .lang-menu a[hreflang]').forEach(function(a){var code={hi:'hi',en:'en','hi-Latn':'hinglish',bn:'bn'}[a.getAttribute('hreflang')];if(!code)return;a.addEventListener('click',function(e){e.preventDefault();var u=new URL(location.href);u.searchParams.set('lang',G[code]||code);location.href=u.toString();});});
+document.querySelectorAll('.ngc .menu-btn').forEach(function(b){var box=b.closest('.ngc');b.addEventListener('click',function(e){e.stopPropagation();var o=!box.classList.contains('menu-open');box.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',String(o));b.textContent=o?'✕':'☰';});});
+document.addEventListener('click',function(e){document.querySelectorAll('.ngc details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});document.querySelectorAll('.ngc.menu-open').forEach(function(box){if(!e.target.closest('.nav')){box.classList.remove('menu-open');var b=box.querySelector('.menu-btn');if(b){b.textContent='☰';b.setAttribute('aria-expanded','false');}}});});})();</script>
+</body>
+</html>
