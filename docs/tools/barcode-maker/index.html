@@ -1,0 +1,678 @@
+<!doctype html>
+<html data-prerendered="hi" lang="hi">
+<head>
+<!-- Google Analytics: counts visitors and tool downloads only --><script>(function(){if(!/(^|\.)nextgrade\.in$/.test(location.hostname))return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-NJ43J91EBJ';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-NJ43J91EBJ');var c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{if(this.download){var m=/\.([a-z0-9]{2,5})$/i.exec(this.download);gtag('event','tool_download',{tool_path:location.pathname,file_type:m?m[1].toLowerCase():''});}}catch(e){}return c.apply(this,arguments);};})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barcode Maker — फ़्री बारकोड बनाएँ, PNG/SVG और A4 लेबल | NextGrade</title>
+<meta name="description" content="फ़्री बारकोड मेकर: CODE128, EAN-13, UPC, ITF-14 बनाएँ, चेक डिजिट अपने-आप। PNG/SVG डाउनलोड और दुकान के लेबल A4 पर प्रिंट करें। कुछ अपलोड नहीं होता।">
+<meta name="theme-color" content="#343a40">
+<link rel="canonical" href="https://nextgrade.in/tools/barcode-maker/">
+<meta property="og:title" content="Barcode Maker — फ़्री बारकोड और दुकान के लेबल | NextGrade">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/css/6a45250a9a38.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Barcode Maker","url":"https://nextgrade.in/tools/barcode-maker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script type="application/ld+json" id="faqLd"></script>
+<script src="lib/JsBarcode.all.min.js"></script>
+<style>
+:root { --bg: #f1f3f5; --card: #fff; --ink: #1a1d21; --muted: #556070; --brand: #343a40; --line: #dee2e6; --soft: #f8f9fa; --ok: #2b8a3e; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px 24px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input, textarea { font: inherit; }
+.langsel { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin: 14px 0; box-shadow: 0 6px 20px rgba(52, 58, 64, .08); }
+.card h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 2px 0 6px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.field { display: block; margin: 10px 0 4px; font-weight: 700; }
+.inp { width: 100%; padding: 11px 12px; border: 1px solid #ced4da; border-radius: 12px; background: var(--card); color: var(--ink); font-size: 17px; }
+#val { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: .5px; }
+textarea.inp { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; min-height: 120px; }
+.hint { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
+.btn { border: 1px solid #ced4da; background: var(--card); color: var(--ink); border-radius: 12px; padding: 10px 14px; cursor: pointer; font-weight: 700; }
+.btn.go { background: var(--brand); color: #fff; border-color: var(--brand); }
+.preview { margin: 12px 0; border: 1px dashed #ced4da; border-radius: 14px; padding: 12px; text-align: center; background: var(--card); min-height: 120px; overflow-x: auto; }
+.preview svg { max-width: 100%; height: auto; }
+.lab { font-weight: 700; font-size: 16px; margin-bottom: 2px; word-break: break-word; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 8px; }
+.opts label { font-size: 14px; font-weight: 600; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.opts label.chk { flex-direction: row; align-items: center; gap: 8px; color: var(--ink); }
+.opts input[type=color] { width: 100%; height: 38px; border: 1px solid #ced4da; border-radius: 10px; padding: 2px; background: var(--card); }
+.note { border-radius: 12px; padding: 10px 12px; margin: 10px 0; font-size: 15px; }
+.note.err { background: #fff5f5; border: 1px solid #ffc9c9; color: #a61e1e; }
+.note.ok { background: #ebfbee; border: 1px solid #b2f2bb; color: #1b5e20; }
+.note.warn { background: var(--soft); border: 1px solid #ffe066; }
+.modes { display: flex; gap: 14px; flex-wrap: wrap; margin: 6px 0; }
+.modes label { display: flex; gap: 6px; align-items: center; font-weight: 600; }
+.sheet { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 3mm; margin-top: 12px; }
+.sheet .cell { border: 1px dashed #ced4da; border-radius: 6px; padding: 2mm; text-align: center; break-inside: avoid; page-break-inside: avoid; background: var(--card); overflow: hidden; }
+.sheet .cell svg { width: 100%; height: auto; display: block; }
+.sheet .cell .lab { font-size: 11px; margin: 0 0 1mm; line-height: 1.2; }
+.hidden { display: none !important; }
+.info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 8px 0 6px; }
+details.faq { border-top: 1px solid var(--line); padding: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin: 18px 0; }
+footer a { color: var(--muted); }
+#selftest { white-space: pre-wrap; background: #111; color: #9f9; padding: 10px; font-size: 12px; border-radius: 8px; }
+@page { size: A4; margin: 8mm; }
+@media print {
+  body { background: var(--card); }
+  body * { visibility: hidden; }
+  #sheet, #sheet * { visibility: visible; }
+  #sheet { position: absolute; left: 0; top: 0; width: 100%; margin: 0; }
+  #sheet .cell { border-color: #ddd; }
+}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script><style id="ngc-css">.ngc{font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.7;color:var(--text);-webkit-text-size-adjust:100%}.ngc *{box-sizing:border-box}.ngc a{color:var(--brand)}.ngc[hidden]{display:none!important}.ngc-top{position:sticky;top:0;z-index:1000}.ngc{width:100%;align-self:stretch;flex:0 0 auto;text-align:left}.ngc .site-head,.ngc .site-foot{display:block;margin:0;justify-content:initial;align-items:initial}.ngc .site-head{position:relative;background:var(--bg);padding:0}.ngc details{background:none;border:0;padding:0;margin:0;border-radius:0;box-shadow:none}.ngc summary{background:none;border:0;margin:0}.ngc ul,.ngc li{margin:0}.ngc h4{font-family:inherit;line-height:1.3}.ngc nav{background:none;border:0;padding:0}.ngc .site-foot{text-align:left}.ngc .theme-btn{display:none}
+.ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  --max: 1080px;
+}
+@media (prefers-color-scheme: dark){.ngc{
+    --bg: #17120e;
+    --surface: #211a14;
+    --text: #f4ebe1;
+    --muted: #b9a998;
+    --line: #3a2f25;
+    --brand: #ff8a4c;
+    --brand-ink: #1b120b;
+    --accent: #b197fc;
+    --soft: #2b2017;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }}
+:root[data-theme="light"] .ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  color-scheme: light;
+}
+:root[data-theme="dark"] .ngc{
+  --bg: #17120e;
+  --surface: #211a14;
+  --text: #f4ebe1;
+  --muted: #b9a998;
+  --line: #3a2f25;
+  --brand: #ff8a4c;
+  --brand-ink: #1b120b;
+  --accent: #b197fc;
+  --soft: #2b2017;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+.ngc .theme-btn{ display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+.ngc .theme-btn:hover{ border-color: var(--brand); }
+.ngc .theme-btn .t-sun{ display: none; }
+:root[data-theme="dark"] .ngc .theme-btn .t-sun{ display: inline; }
+:root[data-theme="dark"] .ngc .theme-btn .t-moon{ display: none; }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ngc .theme-btn .t-sun{ display: inline; }:root:not([data-theme="light"]) .ngc .theme-btn .t-moon{ display: none; }}
+.ngc .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+.ngc .site-head{ position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.ngc .site-head .wrap{ display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+.ngc .logo{ display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+.ngc .logo-mark{ width: 34px; height: 34px; display: block; filter: drop-shadow(0 3px 6px rgba(217, 72, 15, 0.3)); }
+.ngc .logo b{ color: #e8590c; font-weight: 800; }
+.ngc .nav{ display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
+.ngc .nav > a,.ngc .nav-group > summary{ color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.ngc .nav-group > summary{ list-style: none; display: flex; align-items: center; gap: 4px; user-select: none; }
+.ngc .nav-group > summary::-webkit-details-marker{ display: none; }
+.ngc .nav-group > summary::after{ content: '▾'; font-size: 11px; color: var(--muted); transition: transform .15s; }
+.ngc .nav-group[open] > summary::after{ transform: rotate(180deg); }
+.ngc .nav > a:hover,.ngc .nav > a[aria-current="page"],.ngc .nav-group > summary:hover,.ngc .nav-group > summary[aria-current="page"],.ngc .nav-group[open] > summary{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group{ position: relative; }
+.ngc .nav-group ul{ position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; list-style: none; margin: 0; padding: 6px; min-width: 210px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);; max-height: calc(100vh - 90px); overflow-y: auto; overscroll-behavior: contain; }
+.ngc .nav-group li a{ display: block; padding: 9px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.ngc .nav-group li a:hover,.ngc .nav-group li a:focus-visible{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group li a[aria-current="page"]{ color: var(--brand); }
+.ngc .nav-group li:first-child a{ border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; margin-bottom: 4px; }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: column; align-items: flex-start; padding-top: 8px; padding-bottom: 8px; gap: 4px; }.ngc .nav{ margin-left: -10px; }.ngc .nav > a,.ngc .nav-group > summary{ font-size: 14px; padding: 5px 8px; }.ngc .nav-group{ position: static; }.ngc .nav-group ul{ left: 16px; right: 16px; top: 100%; min-width: 0; }.ngc .nav-group li a{ white-space: normal; }}
+.ngc .site-foot{ border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0; font-size: 15px; color: var(--muted); }
+.ngc .site-foot .wrap{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.ngc .site-foot nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+.ngc .site-foot a{ color: var(--muted); }
+.ngc .head-right{ display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.ngc .lang-menu{ position: relative; }
+.ngc .lang-menu summary{ list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); white-space: nowrap; }
+.ngc .lang-menu summary::-webkit-details-marker{ display: none; }
+.ngc .lang-menu summary::after{ content: '▾'; font-size: 12px; color: var(--muted); }
+.ngc .lang-menu[open] summary{ border-color: var(--brand); }
+.ngc .lang-menu ul{ position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; list-style: none; margin: 0; padding: 6px; min-width: 160px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.ngc .lang-menu li a{ display: block; padding: 8px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; }
+.ngc .lang-menu li a:hover{ background: var(--soft); }
+.ngc .lang-menu li a[aria-current="true"]{ color: var(--brand); }
+@media (max-width: 640px){.ngc .site-head .wrap{ position: relative; }.ngc .head-right{ width: 100%; }.ngc .lang-menu{ position: absolute; top: 8px; right: 16px; }}
+.ngc .menu-btn{ display: none; }
+.ngc .site-foot{ background: var(--surface); }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: row; align-items: center; flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; min-height: 56px; }.ngc .head-right{ width: auto; gap: 6px; }.ngc .lang-menu{ position: relative; top: auto; right: auto; }.ngc .menu-btn{ display: grid; place-items: center; width: 42px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 20px; cursor: pointer; }.ngc .nav{ display: none; }.ngc.menu-open .nav{ display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 10px 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(0, 0, 0, .12); max-height: calc(100vh - 56px); overflow-y: auto; }.ngc.menu-open .nav > a,.ngc.menu-open .nav-group > summary{ font-size: 16px; padding: 12px 12px; }.ngc.menu-open .nav-group ul{ position: static; box-shadow: none; border: 0; padding: 0 0 6px 12px; background: transparent;; max-height: none; overflow: visible; }.ngc.menu-open .nav-group li:first-child a{ border-bottom: 0; margin-bottom: 0; }}
+.ngc main > .wrap > section:not([class]){ padding: 10px 0; }
+.ngc main > .wrap > section > h2:first-child{ margin-top: 22px; }
+.ngc .site-foot{ padding: 36px 0 24px; }
+.ngc .site-foot .wrap{ display: block; }
+.ngc .foot-cols{ display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 24px; }
+.ngc .foot-cols h4{ margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--text); }
+.ngc .foot-cols nav{ display: flex; flex-direction: column; gap: 8px; }
+.ngc .foot-cols nav a{ text-decoration: none; }
+.ngc .foot-cols nav a:hover{ color: var(--brand); }
+.ngc .foot-brand .logo{ text-decoration: none; }
+.ngc .foot-brand p{ margin: 10px 0 0; font-size: 14px; line-height: 1.6; max-width: 280px; }
+.ngc .foot-bottom{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
+.ngc .foot-bottom nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 900px){.ngc .foot-cols{ grid-template-columns: 1fr 1fr; }.ngc .foot-brand{ grid-column: 1 / -1; }}
+.ngc .foot-bottom a{ text-decoration: none; }
+.ngc .foot-bottom a:hover{ color: var(--brand); }
+@media (max-width: 440px){.ngc .head-right{ gap: 5px; }.ngc .lang-menu summary{ padding: 6px 9px; gap: 4px; }.ngc .theme-btn,.ngc .menu-btn{ width: 36px; height: 36px; }.ngc .lang-menu summary::after{ display: none; }}
+@media (max-width: 400px){.ngc .logo{ font-size: 18px; gap: 6px; }.ngc .logo-mark{ width: 30px; height: 30px; }}</style><style id="ngc-tool">header:not(.site-head):has(> a.brand):has(> select.langsel){display:none!important}footer:not(.site-foot){display:none!important}header:not(.site-head)>a.brand,header:not(.site-head) select.langsel{display:none!important}:where(h1,h2,h3):not(.ngc *){font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif!important;letter-spacing:-.01em}:where(h1):not(.ngc *){font-weight:800}.ng-busy{width:22px;height:22px;border:3px solid #eadfce;border-top-color:#e8590c;border-radius:50%;animation:ngbusy .8s linear infinite;flex:none;align-self:center;margin-right:4px}.ng-busy[hidden]{display:none!important}@keyframes ngbusy{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.ng-busy{animation-duration:2.4s}}</style><script>(function(){var n=0,t=0;function show(o){document.querySelectorAll('.ng-busy').forEach(function(b){b.hidden=!o;});}
+window.ngBusy=function(p){if(!p||typeof p.then!=='function')return p;n++;if(!t)t=setTimeout(function(){t=0;if(n)show(true);},150);var done=function(){n--;if(!n){if(t){clearTimeout(t);t=0;}show(false);}};p.then(done,done);return p;};})();</script><style id="ngc-colors">@media (prefers-color-scheme: light){:root:root:not([data-theme=dark]){--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#fffaf3!important}}@media (prefers-color-scheme: dark){:root:root:not([data-theme=light]){--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html:not([data-theme=light]),html:not([data-theme=light]) body{background:#17120e!important}}:root:root[data-theme=light]{--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html[data-theme=light],html[data-theme=light] body{background:#fffaf3!important}:root:root[data-theme=dark]{--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html[data-theme=dark],html[data-theme=dark] body{background:#17120e!important}:where(button,select,input,textarea):where(:not(.ngc *)){color:var(--ink,inherit)}</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c79c0e96af3466f826210eb91f124a0"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<div class="ngc ngc-top" data-ngc="hi"><header class="site-head"><div class="wrap">
+<a class="logo" href="/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="काम चल रहा है…" title="काम चल रहा है…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/">होम</a><details class="nav-group"><summary>कहानियाँ</summary><ul><li><a href="/kahani/">सभी कहानियाँ</a></li><li><a href="/kahani/panchatantra/">पंचतंत्र</a></li><li><a href="/kahani/akbar-birbal/">अकबर-बीरबल</a></li><li><a href="/kahani/tenali-raman/">तेनाली राम</a></li><li><a href="/kahani/jataka/">जातक कथाएँ</a></li><li><a href="/kahani/aesop/">ईसप की कहानियाँ</a></li><li><a href="/kahani/lok-katha/">लोक कथाएँ</a></li></ul></details><details class="nav-group"><summary>पढ़ाई</summary><ul><li><a href="/nibandh/">निबंध</a></li><li><a href="/speech/">भाषण</a></li><li><a href="/paheliyan/">पहेलियाँ</a></li><li><a href="/full-form/">फुल फॉर्म</a></li><li><a href="/naam/">बच्चों के नाम</a></li><li><a href="/vilom-shabd/">विलोम शब्द</a></li><li><a href="/paryayvachi-shabd/">पर्यायवाची शब्द</a></li><li><a href="/muhavare/">मुहावरे</a></li><li><a href="/application/">एप्लीकेशन फ़ॉर्मेट</a></li></ul></details><details class="nav-group"><summary>त्योहार</summary><ul><li><a href="/festivals/">सभी त्योहार</a></li><li><a href="/festivals/2027/">त्योहार 2027 कब है</a></li><li><a href="/kitne-din-baaki/">कितने दिन बाक़ी</a></li><li><a href="/calendar/2027/">कैलेंडर 2027</a></li><li><a href="/holidays/2027/">छुट्टियाँ 2027</a></li><li><a href="/bangla-tarikh/">आज की बांग्ला तारीख़</a></li><li><a href="/wishes/">शुभकामनाएँ</a></li><li><a href="/wish-card/">बधाई कार्ड</a></li><li><a href="/shaadi-card/">शादी कार्ड</a></li><li><a href="/naam-wali-image/">नाम वाली इमेज</a></li><li><a href="/islamic-calendar/">इस्लामी कैलेंडर</a></li></ul></details><details class="nav-group"><summary>गेम्स</summary><ul><li><a href="/games/">सभी गेम्स</a></li><li><a href="/khel/">देसी खेलों के नियम</a></li></ul></details><details class="nav-group"><summary>सीखो-खेलो</summary><ul><li><a href="/kids/">सभी विषय</a></li><li><a href="/kids/ginti/">गिनती 1 से 100</a></li><li><a href="/kids/pahade/">पहाड़े 2 से 20</a></li><li><a href="/kids/abc/">ABC — अंग्रेज़ी अक्षर</a></li><li><a href="/kids/hindi-varnamala/">क-ख-ग — हिंदी वर्णमाला</a></li><li><a href="/kids/barakhadi/">बारहखड़ी (क का कि की)</a></li><li><a href="/kids/matra/">मात्रा वाले शब्द</a></li><li><a href="/kids/bangla-bornomala/">बांग्ला वर्णमाला (অ-আ-ক-খ)</a></li><li><a href="/kids/urdu-haroof/">उर्दू हुरूफ़ (अलिफ़ बे पे)</a></li><li><a href="/tools/jaadui-slate/?lang=hi">जादुई स्लेट</a></li></ul></details><details class="nav-group"><summary>टूल्स</summary><ul><li><a href="/tools/">सभी टूल्स</a></li><li><a href="/tools/card-print/?lang=hi">कार्ड प्रिंट (आधार, PAN)</a></li><li><a href="/calculator/">कैलकुलेटर</a></li><li><a href="/mausam/">मौसम</a></li><li><a href="/sarkari-guide/">सरकारी गाइड</a></li><li><a href="/kaise-karein/">कैसे करें</a></li><li><a href="/number-in-words/">नंबर शब्दों में</a></li><li><a href="/desi-naap/">देसी नाप-तोल</a></li><li><a href="/ghar-banane-ka-kharcha/">घर बनाने का ख़र्च</a></li><li><a href="/solar-calculator/">सोलर कैलकुलेटर</a></li><li><a href="/inverter-calculator/">इन्वर्टर कैलकुलेटर</a></li><li><a href="/rto/">RTO कोड</a></li><li><a href="/time/">दुनिया का समय</a></li><li><a href="/sunrise-sunset/">सूर्योदय-सूर्यास्त तुलना</a></li><li><a href="/currency/">विदेशी मुद्रा → रुपया</a></li><li><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a></li><li><a href="/nuskhe/">घरेलू नुस्खे</a></li><li><a href="/surya-namaskar/">सूर्य नमस्कार</a></li><li><a href="/pranayam/">प्राणायाम</a></li><li><a href="/apps/">ऐप्स</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="भाषा">🌐 <span>हिंदी</span></summary><ul><li><a href="/tools/barcode-maker/?lang=hi" hreflang="hi" lang="hi" aria-current="true">हिंदी ✓</a></li><li><a href="/tools/barcode-maker/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/barcode-maker/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/barcode-maker/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="डार्क / लाइट मोड" title="डार्क / लाइट मोड"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="मेनू">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="en" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/en/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="Working…" title="Working…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/en/">Home</a><details class="nav-group"><summary>Stories</summary><ul><li><a href="/en/kahani/">All stories</a></li><li><a href="/en/kahani/panchatantra/">Panchatantra</a></li><li><a href="/en/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/en/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/en/kahani/jataka/">Jataka Tales</a></li><li><a href="/en/kahani/aesop/">Aesop's Fables</a></li><li><a href="/en/kahani/lok-katha/">Folk Tales</a></li></ul></details><details class="nav-group"><summary>Study</summary><ul><li><a href="/en/nibandh/">Essays</a></li><li><a href="/en/speech/">Speeches</a></li><li><a href="/en/paheliyan/">Riddles</a></li><li><a href="/en/full-form/">Full Forms</a></li><li><a href="/en/naam/">Baby Names</a></li><li><a href="/en/vilom-shabd/">Vilom Shabd</a></li><li><a href="/en/paryayvachi-shabd/">Paryayvachi Shabd</a></li><li><a href="/en/muhavare/">Muhavare</a></li><li><a href="/en/application/">Application formats</a></li></ul></details><details class="nav-group"><summary>Festivals</summary><ul><li><a href="/en/festivals/">All festivals</a></li><li><a href="/en/festivals/2027/">Festival dates 2027</a></li><li><a href="/en/kitne-din-baaki/">Days left</a></li><li><a href="/en/calendar/2027/">Calendar 2027</a></li><li><a href="/en/holidays/2027/">Holidays 2027</a></li><li><a href="/en/bangla-tarikh/">Bangla date today</a></li><li><a href="/en/wishes/">Wishes</a></li><li><a href="/en/wish-card/">Wish Card</a></li><li><a href="/en/shaadi-card/">Shaadi Card</a></li><li><a href="/en/naam-wali-image/">Name on image</a></li><li><a href="/en/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/en/games/">All games</a></li><li><a href="/en/khel/">Rules of desi games</a></li></ul></details><details class="nav-group"><summary>Learn &amp; Play</summary><ul><li><a href="/en/kids/">All topics</a></li><li><a href="/en/kids/ginti/">Numbers 1 to 100</a></li><li><a href="/en/kids/pahade/">Tables 2 to 20</a></li><li><a href="/en/kids/abc/">ABC — Alphabet</a></li><li><a href="/en/kids/hindi-varnamala/">Hindi Alphabet (Varnamala)</a></li><li><a href="/en/kids/barakhadi/">Hindi Barakhadi (Ka Kaa Ki Kee)</a></li><li><a href="/en/kids/matra/">Hindi Matra Words</a></li><li><a href="/en/kids/bangla-bornomala/">Bengali Alphabet (Bornomala)</a></li><li><a href="/en/kids/urdu-haroof/">Urdu Alphabet (Alif Be Pe)</a></li><li><a href="/tools/jaadui-slate/?lang=en">Magic Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/en/tools/">All tools</a></li><li><a href="/tools/card-print/?lang=en">Card print (Aadhaar, PAN)</a></li><li><a href="/en/calculator/">Calculators</a></li><li><a href="/en/mausam/">Weather</a></li><li><a href="/en/sarkari-guide/">Government guides</a></li><li><a href="/en/kaise-karein/">How-to guides</a></li><li><a href="/en/number-in-words/">Number in words</a></li><li><a href="/en/desi-naap/">Desi units</a></li><li><a href="/en/ghar-banane-ka-kharcha/">House construction cost</a></li><li><a href="/en/solar-calculator/">Solar calculator</a></li><li><a href="/en/inverter-calculator/">Inverter calculator</a></li><li><a href="/en/rto/">RTO codes</a></li><li><a href="/en/time/">World time</a></li><li><a href="/en/sunrise-sunset/">Sunrise-sunset compare</a></li><li><a href="/en/currency/">Currency to rupee</a></li><li><a href="/en/ghoomne-ki-jagah/">Places to visit</a></li><li><a href="/en/nuskhe/">Home remedies</a></li><li><a href="/en/surya-namaskar/">Surya Namaskar</a></li><li><a href="/en/pranayam/">Pranayam</a></li><li><a href="/en/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Language">🌐 <span>English</span></summary><ul><li><a href="/tools/barcode-maker/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/barcode-maker/?lang=en" hreflang="en" lang="en" aria-current="true">English ✓</a></li><li><a href="/tools/barcode-maker/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/barcode-maker/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="hinglish" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/hinglish/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="Kaam chal raha hai…" title="Kaam chal raha hai…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/hinglish/">Home</a><details class="nav-group"><summary>Kahaniyan</summary><ul><li><a href="/hinglish/kahani/">Sabhi kahaniyan</a></li><li><a href="/hinglish/kahani/panchatantra/">Panchatantra</a></li><li><a href="/hinglish/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/hinglish/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/hinglish/kahani/jataka/">Jataka Kathayein</a></li><li><a href="/hinglish/kahani/aesop/">Aesop ki Kahaniyan</a></li><li><a href="/hinglish/kahani/lok-katha/">Lok Kathayein</a></li></ul></details><details class="nav-group"><summary>Padhai</summary><ul><li><a href="/hinglish/nibandh/">Nibandh</a></li><li><a href="/hinglish/speech/">Bhashan</a></li><li><a href="/hinglish/paheliyan/">Paheliyan</a></li><li><a href="/hinglish/full-form/">Full Forms</a></li><li><a href="/hinglish/naam/">Baby Names</a></li></ul></details><details class="nav-group"><summary>Tyohaar</summary><ul><li><a href="/hinglish/festivals/">Sabhi tyohaar</a></li><li><a href="/hinglish/festivals/2027/">Tyohaar 2027 kab hai</a></li><li><a href="/hinglish/kitne-din-baaki/">Kitne din baaki</a></li><li><a href="/hinglish/calendar/2027/">Calendar 2027</a></li><li><a href="/hinglish/holidays/2027/">Chhuttiyan 2027</a></li><li><a href="/hinglish/bangla-tarikh/">Aaj ki Bangla tarikh</a></li><li><a href="/hinglish/wishes/">Wishes</a></li><li><a href="/hinglish/wish-card/">Wish Card</a></li><li><a href="/hinglish/shaadi-card/">Shaadi Card</a></li><li><a href="/hinglish/naam-wali-image/">Naam wali image</a></li><li><a href="/hinglish/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/hinglish/games/">Sabhi games</a></li><li><a href="/hinglish/khel/">Desi khelon ke niyam</a></li></ul></details><details class="nav-group"><summary>Seekho-Khelo</summary><ul><li><a href="/hinglish/kids/">Sabhi topics</a></li><li><a href="/hinglish/kids/ginti/">Ginti 1 se 100</a></li><li><a href="/hinglish/kids/pahade/">Pahade 2 se 20</a></li><li><a href="/hinglish/kids/abc/">ABC Alphabet</a></li><li><a href="/hinglish/kids/hindi-varnamala/">Ka Kha Ga — Hindi Varnamala</a></li><li><a href="/hinglish/kids/barakhadi/">Barakhadi — Ka Kaa Ki Kee</a></li><li><a href="/hinglish/kids/matra/">Matra wale Shabd</a></li><li><a href="/hinglish/kids/bangla-bornomala/">Bangla Bornomala</a></li><li><a href="/hinglish/kids/urdu-haroof/">Urdu Haroof — Alif Be Pe</a></li><li><a href="/tools/jaadui-slate/?lang=hinglish">Jaadui Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/hinglish/tools/">Sabhi tools</a></li><li><a href="/tools/card-print/?lang=hinglish">Card print (Aadhaar, PAN)</a></li><li><a href="/hinglish/calculator/">Calculators</a></li><li><a href="/hinglish/mausam/">Mausam</a></li><li><a href="/hinglish/sarkari-guide/">Sarkari guide</a></li><li><a href="/hinglish/kaise-karein/">Kaise karein</a></li><li><a href="/hinglish/number-in-words/">Number in words</a></li><li><a href="/hinglish/desi-naap/">Desi naap-tol</a></li><li><a href="/hinglish/ghar-banane-ka-kharcha/">Ghar banane ka kharcha</a></li><li><a href="/hinglish/solar-calculator/">Solar calculator</a></li><li><a href="/hinglish/inverter-calculator/">Inverter calculator</a></li><li><a href="/hinglish/rto/">RTO code</a></li><li><a href="/hinglish/time/">Duniya ka time</a></li><li><a href="/hinglish/sunrise-sunset/">Sunrise-sunset tulna</a></li><li><a href="/hinglish/currency/">Videshi currency → Rupaya</a></li><li><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a></li><li><a href="/hinglish/nuskhe/">Gharelu nuskhe</a></li><li><a href="/hinglish/surya-namaskar/">Surya Namaskar</a></li><li><a href="/hinglish/pranayam/">Pranayam</a></li><li><a href="/hinglish/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Bhasha">🌐 <span>Hinglish</span></summary><ul><li><a href="/tools/barcode-maker/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/barcode-maker/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/barcode-maker/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn" aria-current="true">Hinglish ✓</a></li><li><a href="/tools/barcode-maker/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="bn" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/bn/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="কাজ চলছে…" title="কাজ চলছে…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/bn/">হোম</a><details class="nav-group"><summary>গল্প</summary><ul><li><a href="/bn/kahani/">সব গল্প</a></li><li><a href="/bn/kahani/panchatantra/">পঞ্চতন্ত্র</a></li><li><a href="/bn/kahani/akbar-birbal/">আকবর-বীরবল</a></li><li><a href="/bn/kahani/tenali-raman/">তেনালি রামন</a></li><li><a href="/bn/kahani/jataka/">জাতকের গল্প</a></li><li><a href="/bn/kahani/aesop/">ঈশপের গল্প</a></li><li><a href="/bn/kahani/lok-katha/">লোককথা</a></li></ul></details><details class="nav-group"><summary>পড়াশোনা</summary><ul><li><a href="/bn/nibandh/">রচনা</a></li><li><a href="/bn/speech/">বক্তৃতা</a></li><li><a href="/bn/paheliyan/">ধাঁধা</a></li><li><a href="/bn/full-form/">ফুল ফর্ম</a></li><li><a href="/bn/naam/">শিশুর নাম</a></li></ul></details><details class="nav-group"><summary>উৎসব</summary><ul><li><a href="/bn/festivals/">সব উৎসব</a></li><li><a href="/bn/festivals/2027/">উৎসবের তারিখ 2027</a></li><li><a href="/bn/kitne-din-baaki/">আর কত দিন</a></li><li><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a></li><li><a href="/bn/holidays/2027/">ছুটি 2027</a></li><li><a href="/bn/bangla-tarikh/">আজকের বাংলা তারিখ</a></li><li><a href="/bn/wishes/">শুভেচ্ছা</a></li><li><a href="/bn/wish-card/">উইশ কার্ড</a></li><li><a href="/bn/shaadi-card/">বিয়ের কার্ড</a></li><li><a href="/bn/naam-wali-image/">নামের ছবি</a></li><li><a href="/bn/islamic-calendar/">ইসলামি ক্যালেন্ডার</a></li></ul></details><details class="nav-group"><summary>গেম</summary><ul><li><a href="/bn/games/">সব গেম</a></li><li><a href="/bn/khel/">দেশি খেলার নিয়ম</a></li></ul></details><details class="nav-group"><summary>শেখো-খেলো</summary><ul><li><a href="/bn/kids/">সব বিষয়</a></li><li><a href="/bn/kids/ginti/">সংখ্যা ১ থেকে ১০০ (গণনা)</a></li><li><a href="/bn/kids/pahade/">নামতা ২ থেকে ২০</a></li><li><a href="/bn/kids/abc/">ABC — ইংরেজি বর্ণ</a></li><li><a href="/bn/kids/hindi-varnamala/">হিন্দি বর্ণমালা (ক-খ-গ)</a></li><li><a href="/bn/kids/barakhadi/">হিন্দি বারাখড়ি (ক কা কি কী)</a></li><li><a href="/bn/kids/matra/">হিন্দি মাত্রার শব্দ</a></li><li><a href="/bn/kids/bangla-bornomala/">বাংলা বর্ণমালা — অ আ ক খ</a></li><li><a href="/bn/kids/urdu-haroof/">উর্দু বর্ণমালা (আলিফ বে পে)</a></li><li><a href="/tools/jaadui-slate/?lang=bn">জাদু স্লেট</a></li></ul></details><details class="nav-group"><summary>টুলস</summary><ul><li><a href="/bn/tools/">সব টুলস</a></li><li><a href="/tools/card-print/?lang=bn">কার্ড প্রিন্ট (আধার, PAN)</a></li><li><a href="/bn/calculator/">ক্যালকুলেটর</a></li><li><a href="/bn/mausam/">আবহাওয়া</a></li><li><a href="/bn/sarkari-guide/">সরকারি গাইড</a></li><li><a href="/bn/kaise-karein/">কীভাবে করবেন</a></li><li><a href="/bn/number-in-words/">সংখ্যা কথায়</a></li><li><a href="/bn/desi-naap/">দেশি মাপ-ওজন</a></li><li><a href="/bn/ghar-banane-ka-kharcha/">বাড়ি তৈরির খরচ</a></li><li><a href="/bn/solar-calculator/">সোলার ক্যালকুলেটর</a></li><li><a href="/bn/inverter-calculator/">ইনভার্টার ক্যালকুলেটর</a></li><li><a href="/bn/rto/">RTO কোড</a></li><li><a href="/bn/time/">বিশ্বের সময়</a></li><li><a href="/bn/sunrise-sunset/">সূর্যোদয়-সূর্যাস্ত তুলনা</a></li><li><a href="/bn/currency/">বিদেশি মুদ্রা → টাকা</a></li><li><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a></li><li><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a></li><li><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a></li><li><a href="/bn/pranayam/">প্রাণায়াম</a></li><li><a href="/bn/apps/">অ্যাপ</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="ভাষা">🌐 <span>বাংলা</span></summary><ul><li><a href="/tools/barcode-maker/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/barcode-maker/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/barcode-maker/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/barcode-maker/?lang=bn" hreflang="bn" lang="bn" aria-current="true">বাংলা ✓</a></li></ul></details><button class="theme-btn" type="button" aria-label="ডার্ক / লাইট মোড" title="ডার্ক / লাইট মোড"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="মেনু">☰</button></div>
+</div></header></div>
+<div class="wrap">
+  <header>
+    <a class="brand" id="home" href="https://nextgrade.in/tools/">🏷️ NextGrade Tools<small data-t="brandSub">फ़्री टूल्स · कुछ अपलोड नहीं होता</small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title">🏷️ बारकोड मेकर — फ़्री बारकोड और दुकान के लेबल</h1>
+  <p class="sub" data-t="sub">कोड लिखिए, फ़ॉर्मैट चुनिए — बारकोड तुरंत बन जाता है। PNG या SVG डाउनलोड कीजिए, या A4 शीट पर बहुत सारे लेबल एक साथ छापिए।</p>
+  <div class="privacy">🔒 <span data-t="privacy">बारकोड आपके ब्राउज़र में ही बनता है। आपका कोड या सूची कहीं अपलोड नहीं होती।</span></div>
+
+  <div class="card">
+    <label class="field" for="fmt" data-t="fmtL">बारकोड का फ़ॉर्मैट</label>
+    <select class="inp" id="fmt">
+      <option value="CODE128">CODE128</option><option value="EAN13">EAN-13</option><option value="EAN8">EAN-8</option><option value="UPC">UPC-A</option><option value="CODE39">CODE39</option><option value="ITF14">ITF-14</option>
+    </select>
+    <p class="hint" id="fmtHint">सबसे काम का: English अक्षर, अंक और - / . चलते हैं। दुकान का आइटम कोड, स्टॉक, लाइब्रेरी के लिए।</p>
+    <label class="field" for="val" data-t="valL">कोड / नंबर</label>
+    <input class="inp" id="val" autocomplete="off" spellcheck="false" value="NG-2027-001">
+    <label class="field" for="lab" data-t="labL">बारकोड के ऊपर लिखना (ज़रूरी नहीं) — जैसे "चावल 1 kg ₹60"</label>
+    <input class="inp" id="lab" autocomplete="off" maxlength="60">
+    <div class="note err hidden" id="err" role="alert"></div>
+    <div class="note ok hidden" id="chk"></div>
+    <div class="preview" id="preview"><div class="lab" id="labPrev"></div><svg id="bc" role="img" aria-label="barcode"></svg></div>
+    <div class="opts">
+      <label class="chk"><input type="checkbox" id="showText" checked> <span data-t="showText">नीचे नंबर दिखाएँ</span></label>
+      <label><span data-t="barW">पट्टी की चौड़ाई</span><input type="range" id="barW" min="1" max="4" step="1" value="2"></label>
+      <label><span data-t="barH">ऊँचाई</span><input type="range" id="barH" min="30" max="150" step="5" value="80"></label>
+      <label><span data-t="lineC">पट्टी का रंग</span><input type="color" id="lineC" value="#000000"></label>
+      <label><span data-t="bgC">पीछे का रंग</span><input type="color" id="bgC" value="#ffffff"></label>
+    </div>
+    <div class="note warn hidden" id="contrast" data-t="contrast"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn go" type="button" id="pngBtn" data-t="png"></button>
+      <button class="btn" type="button" id="svgBtn" data-t="svg"></button>
+    </div>
+  </div>
+
+  <div class="card" id="sheetCard">
+    <h2 data-t="sheetH">🖨️ लेबल शीट (A4) छापिए</h2>
+    <p class="hint" data-t="sheetP">एक ही बारकोड की कई कॉपी, या हर लाइन में अलग कोड — स्टिकर शीट या सादे काग़ज़ पर। प्रिंट में स्केल 100% रखिए।</p>
+    <div class="modes">
+      <label><input type="radio" name="mode" value="copies" checked> <span data-t="modeCopies">इसी कोड की कॉपी</span></label>
+      <label><input type="radio" name="mode" value="list"> <span data-t="modeList">कोड की सूची</span></label>
+    </div>
+    <div id="copiesBox"><label class="field" for="copies" data-t="copiesL">कितनी कॉपी (1–300)</label><input class="inp" id="copies" type="number" min="1" max="300" value="24" inputmode="numeric"></div>
+    <div id="listBox" class="hidden"><label class="field" for="list" data-t="listL"></label><textarea class="inp" id="list" spellcheck="false"></textarea></div>
+    <label class="field" for="cols" data-t="colsL">एक लाइन में कितने लेबल</label>
+    <select class="inp" id="cols"><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+    <div class="row" style="margin-top:12px">
+      <button class="btn go" type="button" id="makeSheet" data-t="makeSheet"></button>
+      <button class="btn" type="button" id="printBtn" data-t="print"></button>
+    </div>
+    <div class="note hidden" id="sheetMsg"></div>
+    <div class="sheet" id="sheet"></div>
+  </div>
+
+  <section class="info" id="article"><h2>बारकोड मेकर क्या करता है?</h2><p>बारकोड काली-सफ़ेद पट्टियों की एक लाइन होती है जिसमें कोई नंबर या कोड छिपा होता है। दुकान का स्कैनर या मोबाइल ऐप इन पट्टियों को पढ़कर तुरंत वही नंबर कंप्यूटर में डाल देता है — हाथ से टाइप करने की ज़रूरत नहीं, और ग़लती भी नहीं होती। इस टूल से आप अपने सामान, स्टॉक, फ़ाइलों या लाइब्रेरी की किताबों के लिए बारकोड बना सकते हैं, PNG या SVG में डाउनलोड कर सकते हैं, और A4 शीट पर एक साथ बहुत सारे लेबल छाप सकते हैं। सब कुछ आपके फ़ोन या कंप्यूटर के ब्राउज़र में होता है; आपका कोड कहीं अपलोड नहीं होता।</p>
+<h2>कौन-सा फ़ॉर्मैट चुनें?</h2><ul><li><b>CODE128</b> — सबसे काम का। English अक्षर, अंक और - / . जैसे निशान, सब चलते हैं। अपनी दुकान का आइटम कोड (SKU), गोदाम का स्टॉक नंबर, स्कूल की ID या लाइब्रेरी बुक नंबर के लिए यही लीजिए।</li><li><b>EAN-13</b> — 13 अंकों वाला, जो आप बिस्कुट, साबुन और लगभग हर पैकेट पर देखते हैं। यह रिटेल सामान के लिए बना है।</li><li><b>EAN-8</b> — 8 अंक, बहुत छोटे पैकेट के लिए जहाँ EAN-13 की जगह नहीं होती।</li><li><b>UPC-A</b> — 12 अंक, ज़्यादातर अमेरिका और कनाडा के सामान पर।</li><li><b>CODE39</b> — पुराने स्कैनर और कुछ फ़ैक्टरी या सरकारी सिस्टम में। सिर्फ़ कैपिटल A–Z, 0–9 और कुछ निशान।</li><li><b>ITF-14</b> — 14 अंक, गत्ते के डिब्बे (कार्टन) पर जिसमें कई पैकेट होते हैं।</li></ul><p>शक हो तो CODE128 चुनिए — लगभग हर स्कैनर इसे पढ़ लेता है और यह छोटा भी बनता है।</p>
+<h2>चेक डिजिट क्या होता है?</h2><p>EAN-13, EAN-8, UPC-A और ITF-14 का आख़िरी अंक "चेक डिजिट" होता है। यह बाक़ी अंकों से एक तय हिसाब से बनता है: दाएँ से हर अंक को बारी-बारी 3 और 1 से गुणा करके जोड़ते हैं, फिर अगले 10 के गुणज तक जितना बचता है, वही चेक डिजिट है। स्कैनर हर बार यही हिसाब लगाता है; एक भी अंक ग़लत पढ़ा गया तो हिसाब नहीं मिलेगा और स्कैनर बीप नहीं करेगा। इसलिए आप सिर्फ़ पहले 12 अंक (EAN-13 के लिए) लिखिए — टूल ख़ुद चेक डिजिट जोड़कर पूरा हिसाब दिखा देगा। पूरे 13 अंक लिखे और आख़िरी ग़लत हुआ, तो टूल बता देगा कि सही अंक क्या होना चाहिए।</p>
+<h2>ज़रूरी बात: GS1 नंबर</h2><p>आप यहाँ कोई भी EAN-13 नंबर बना सकते हैं, और वह अपनी दुकान, गोदाम या बिलिंग सॉफ़्टवेयर में बिल्कुल ठीक चलेगा। लेकिन अगर आप अपना प्रोडक्ट Amazon, Flipkart या किसी बड़ी सुपरमार्केट चेन में बेचना चाहते हैं, तो उन्हें <b>GS1 India</b> से लिया हुआ असली नंबर चाहिए, जो आपकी कंपनी के नाम पर रजिस्टर होता है। ख़ुद बनाया नंबर वहाँ नहीं चलेगा, और हो सकता है वह किसी दूसरी कंपनी का नंबर हो। अपनी दुकान के अंदर के काम के लिए 200 से 299 तक से शुरू होने वाले EAN-13 नंबर रखिए — GS1 ने यह रेंज दुकान के अंदर (इन-स्टोर) इस्तेमाल के लिए ही छोड़ी है, इसलिए किसी असली प्रोडक्ट से टकराव नहीं होगा। GS1 से नंबर मिल जाए तो वही नंबर यहाँ डालकर उसका बारकोड बना सकते हैं।</p>
+<h2>दुकान के लेबल कैसे छापें</h2><ol><li>फ़ॉर्मैट और कोड चुनिए, ऊपर सामान का नाम या दाम लिखिए (जैसे "चावल 1 kg ₹60")।</li><li>"लेबल शीट" में या तो इसी कोड की कई कॉपी चुनिए, या हर लाइन में एक कोड लिखिए। कोड के बाद | लगाकर उसका लेबल लिख सकते हैं।</li><li>एक लाइन में कितने लेबल चाहिए, चुनिए — A4 स्टिकर शीट के हिसाब से 3 या 4 आम हैं।</li><li>"प्रिंट / PDF" दबाइए। प्रिंटर सेटिंग में स्केल 100% (या "Actual size") रखिए, "Fit to page" नहीं, वरना पट्टियाँ पतली हो जाती हैं। फ़ोन पर "Save as PDF" चुनकर PDF भी बना सकते हैं।</li><li>पहले सादे काग़ज़ पर एक पेज छापकर स्कैनर से जाँचिए, फिर स्टिकर शीट लगाइए।</li></ol>
+<h2>लाइब्रेरी, स्कूल और ऑफ़िस के लिए</h2><p>लाइब्रेरी में हर किताब का एक्सेशन नंबर CODE128 बारकोड में छापकर चिपका दीजिए — इश्यू और वापसी एक स्कैन में हो जाती है। स्कूल ID कार्ड, ऑफ़िस की फ़ाइलें, औज़ार और मशीनों की सूची, या घर बदलते समय डिब्बों पर नंबर — सब के लिए यही तरीक़ा काम करता है।</p>
+<h2>बारकोड ठीक से स्कैन हो, इसके लिए</h2><ul><li>पट्टियाँ हमेशा गहरी (काली) और पीछे का रंग हल्का (सफ़ेद) रखिए। लाल या पीली पट्टियाँ बहुत-से स्कैनर नहीं पढ़ते।</li><li>बारकोड के दोनों तरफ़ थोड़ी ख़ाली जगह छोड़िए; लेबल का किनारा पट्टियों को न छू रहा हो।</li><li>बहुत छोटा मत छापिए — EAN-13 कम से कम 3 सेमी चौड़ा रखिए।</li><li>थर्मल लेबल प्रिंटर हो तो PNG डाउनलोड करके उसके सॉफ़्टवेयर में लगाइए।</li></ul></section>
+  <section class="info"><h2 data-t="faqH">अक्सर पूछे जाने वाले सवाल</h2><div id="faqList"><details class="faq"><summary>क्या यह बारकोड मेकर मुफ़्त है?</summary><p>हाँ, पूरी तरह मुफ़्त है — कोई साइन-अप नहीं, कोई वॉटरमार्क नहीं। PNG, SVG और A4 लेबल शीट, सब मुफ़्त।</p></details><details class="faq"><summary>क्या मैं अपने प्रोडक्ट के लिए यहाँ से EAN-13 बना सकता हूँ?</summary><p>अपनी दुकान, स्टॉक और बिलिंग के लिए हाँ। Amazon, Flipkart या बड़ी दुकानों में बेचने के लिए GS1 India से नंबर लेना पड़ेगा; वह नंबर यहाँ डालकर आप उसका बारकोड बना सकते हैं।</p></details><details class="faq"><summary>मोबाइल से बारकोड कैसे स्कैन करें?</summary><p>कई बिलिंग ऐप और Google Lens बारकोड पढ़ लेते हैं। दुकानों में USB या Bluetooth स्कैनर लगाते हैं, जो कीबोर्ड की तरह नंबर टाइप कर देता है।</p></details><details class="faq"><summary>क्या हिंदी में बारकोड बन सकता है?</summary><p>नहीं, बारकोड में सिर्फ़ English अक्षर और अंक आते हैं। हिंदी नाम "ऊपर लिखना" वाले ख़ाने में लिखिए — वह बारकोड के ऊपर छपेगा।</p></details><details class="faq"><summary>प्रिंट करने के बाद बारकोड स्कैन नहीं होता?</summary><p>प्रिंट स्केल 100% रखिए, प्रिंटर की स्याही देखिए, और बहुत छोटा मत छापिए। पट्टियाँ गहरे रंग की और पीछा सफ़ेद हो।</p></details><details class="faq"><summary>मेरा डेटा कहीं जाता है?</summary><p>नहीं। बारकोड आपके ब्राउज़र में बनता है; कोड या सूची कहीं नहीं भेजी जाती।</p></details></div></section>
+  <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer">फ़्री बारकोड मेकर</span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/tools/qr-maker/">QR code maker</a> · <a href="https://nextgrade.in/tools/qr-scanner/">QR scanner</a> · <a href="https://nextgrade.in/tools/gst-invoice/">GST invoice</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a><br><small>Barcodes are drawn with JsBarcode (MIT License).</small></footer>
+</div>
+
+<script>
+'use strict';
+// ---------- pure helpers
+// GS1 check digit (EAN-13, EAN-8, UPC-A, ITF-14): from the right, weights 3,1,3,1…; check = next multiple of 10 − sum
+const gs1Check = (body) => {
+  const d = String(body).split('').map(Number);
+  let sum = 0;
+  for (let i = d.length - 1, w = 3; i >= 0; i--, w = w === 3 ? 1 : 3) sum += d[i] * w;
+  const next = Math.ceil(sum / 10) * 10;
+  return { digit: (next - sum) % 10, sum, next };
+};
+const FORMATS = {
+  CODE128: { kind: 'text', max: 48, example: 'NG-2027-001' },
+  EAN13: { kind: 'gs1', len: 13, example: '200123400001' },
+  EAN8: { kind: 'gs1', len: 8, example: '2012345' },
+  UPC: { kind: 'gs1', len: 12, example: '03600029145' },
+  CODE39: { kind: 'c39', max: 30, example: 'ITEM-42' },
+  ITF14: { kind: 'gs1', len: 14, example: '1540014128876' },
+};
+const LABEL = { CODE128: 'CODE128', EAN13: 'EAN-13', EAN8: 'EAN-8', UPC: 'UPC-A', CODE39: 'CODE39', ITF14: 'ITF-14' };
+// check one code for a format. Returns { ok, value } or { ok:false, err, n?, got?, want? }, plus check info for GS1 codes
+const validate = (fmt, raw) => {
+  const f = FORMATS[fmt];
+  let v = String(raw == null ? '' : raw).trim();
+  if (!v) return { ok: false, err: 'empty' };
+  if (f.kind === 'gs1') {
+    v = v.replace(/[\s-]/g, '');
+    if (!/^\d+$/.test(v)) return { ok: false, err: 'digits' };
+    if (v.length !== f.len && v.length !== f.len - 1) return { ok: false, err: 'len', n: v.length, a: f.len - 1, b: f.len };
+    const body = v.slice(0, f.len - 1), c = gs1Check(body);
+    if (v.length === f.len) {
+      const got = Number(v[f.len - 1]);
+      if (got !== c.digit) return { ok: false, err: 'check', got, want: c.digit, sum: c.sum, next: c.next };
+      return { ok: true, value: v, check: { digit: c.digit, sum: c.sum, next: c.next, added: false } };
+    }
+    return { ok: true, value: body + c.digit, check: { digit: c.digit, sum: c.sum, next: c.next, added: true } };
+  }
+  if (f.kind === 'c39') {
+    v = v.toUpperCase();
+    if (!/^[0-9A-Z \-.$/+%]+$/.test(v)) return { ok: false, err: 'c39' };
+    if (v.length > f.max) return { ok: false, err: 'long', n: v.length, m: f.max };
+    return { ok: true, value: v };
+  }
+  if (!/^[\x20-\x7e]+$/.test(v)) return { ok: false, err: 'ascii' };
+  if (v.length > f.max) return { ok: false, err: 'long', n: v.length, m: f.max };
+  return { ok: true, value: v };
+};
+// list mode: one code per line, optional "| label" after it
+const parseLines = (txt) => String(txt || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((l) => {
+  const i = l.indexOf('|');
+  return i < 0 ? { code: l, label: '' } : { code: l.slice(0, i).trim(), label: l.slice(i + 1).trim() };
+});
+const lum = (hex) => {
+  const m = String(hex).replace('#', '').match(/^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+  if (!m) return 0;
+  const ch = m.slice(1).map((x) => { const c = parseInt(x, 16) / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+};
+// scanners need dark bars on a light background with good contrast
+const badContrast = (line, bg) => { const a = lum(line), b = lum(bg); return a >= b || (b + 0.05) / (a + 0.05) < 4 || b < 0.5; };
+const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o && o[k] != null ? o[k] : ''));
+
+const T = {
+  hinglish: {
+    brandSub: 'Free tools · kuch upload nahi hota', title: '🏷️ Barcode Maker — free barcode aur dukaan ke label',
+    sub: 'Code likhiye, format chuniye — barcode turant ban jaata hai. PNG ya SVG download kijiye, ya A4 sheet par bahut saare label ek saath chhaapiye.',
+    privacy: 'Barcode aapke browser mein hi banta hai. Aapka code ya list kahin upload nahi hoti.',
+    fmtL: 'Barcode ka format', valL: 'Code / number', labL: 'Barcode ke upar likhna (zaroori nahi) — jaise "Chawal 1 kg ₹60"',
+    hints: { CODE128: 'Sabse kaam ka: English akshar, ank aur - / . chalte hain. Dukaan ka item code, stock, library ke liye.', EAN13: '12 ank likhiye, 13va (check digit) tool khud jodega. Retail packet wala barcode.', EAN8: '7 ank likhiye, 8va tool jodega. Chhote packet ke liye.', UPC: '11 ank likhiye, 12va tool jodega. America/Canada ke saamaan par.', CODE39: 'Sirf A–Z, 0–9, space aur - . $ / + %. Purane scanner ke liye.', ITF14: '13 ank likhiye, 14va tool jodega. Carton/gatte ke dabbe ke liye.' },
+    showText: 'Neeche number dikhao', barW: 'Patti ki chaudai', barH: 'Unchai', lineC: 'Patti ka rang', bgC: 'Peeche ka rang',
+    contrast: '⚠️ Scanner ko gehri pattiyan halke peeche par chahiye. Kaali pattiyan aur safed peechha sabse achha hai — yeh rang shayad scan na ho.',
+    png: '⬇ PNG download', svg: '⬇ SVG download',
+    errs: { empty: 'Pehle code likhiye.', digits: 'Is format mein sirf ank (0–9) chalte hain.', len: 'Is format mein {a} ya {b} ank chahiye — aapne {n} likhe.', check: 'Aakhri ank (check digit) galat hai: {got} likha hai, sahi {want} hona chahiye. Aakhri ank hata dijiye, tool khud sahi jod dega.', ascii: 'CODE128 mein sirf English akshar, ank aur aam nishaan (jaise - / .) chalte hain. Hindi/Bangla naam upar wale label khaane mein likhiye.', c39: 'CODE39 mein sirf A–Z, 0–9, space aur - . $ / + % chalte hain.', long: 'Code bahut lamba hai ({n} akshar). {m} se kam rakhiye, warna barcode label par nahi aayega.' },
+    chkAdded: '✓ Aakhri ank {d} tool ne khud joda (check digit). Hisaab: daayein se har ank ko baari-baari ×3 aur ×1 karke joda = {s}; agla 10 ka guna {x} − {s} = {d}.',
+    chkOk: '✓ Check digit {d} sahi hai (jod {s}, agla 10 ka guna {x}).',
+    sheetH: '🖨️ Label sheet (A4) chhaapiye', sheetP: 'Ek hi barcode ki kai copy, ya har line mein alag code — sticker sheet ya saade kaagaz par. Print mein scale 100% rakhiye.',
+    modeCopies: 'Isi code ki copy', modeList: 'Codes ki list', copiesL: 'Kitni copy (1–300)', listL: 'Har line mein ek code. Label ke liye code ke baad | lagaiye.', listPh: '200123400001 | Chawal 1 kg ₹60\n200123400002 | Daal 500 g ₹70\nBOOK-0042 | Library',
+    colsL: 'Ek line mein kitne label', makeSheet: 'Sheet banao', print: '🖨️ Print / PDF',
+    sheetDone: '{n} label taiyaar. Ab "Print / PDF" dabaiye.', sheetBad: 'Yeh lines chhod di gayin (galat code): {l}', sheetNone: 'Koi sahi code nahi mila.', sheetMore: 'Ek baar mein 300 tak label.',
+    faqH: 'Aksar pooche jaane wale sawal', footer: 'free barcode maker',
+    article: `<h2>Barcode maker kya karta hai?</h2><p>Barcode kaali-safed pattiyon ki ek line hoti hai jismein koi number ya code chhupa hota hai. Dukaan ka scanner ya mobile app in pattiyon ko padhkar turant wahi number computer mein daal deta hai — haath se type karne ki zaroorat nahi, aur galti bhi nahi hoti. Is tool se aap apne saamaan, stock, files ya library ki kitabon ke liye barcode bana sakte hain, PNG ya SVG mein download kar sakte hain, aur A4 sheet par ek saath bahut saare label chhaap sakte hain. Sab kuch aapke phone ya computer ke browser mein hota hai; aapka code kahin upload nahi hota.</p>
+<h2>Kaunsa format chunein?</h2><ul><li><b>CODE128</b> — sabse kaam ka. English akshar, ank aur - / . jaise nishaan, sab chalte hain. Apni dukaan ka item code (SKU), godown ka stock number, school ki ID ya library book number ke liye yahi lijiye.</li><li><b>EAN-13</b> — 13 ank wala, jo aap biscuit, sabun aur lagbhag har packet par dekhte hain. Yeh retail saamaan ke liye bana hai.</li><li><b>EAN-8</b> — 8 ank, bahut chhote packet ke liye jahan EAN-13 ki jagah nahi hoti.</li><li><b>UPC-A</b> — 12 ank, zyaadatar America aur Canada ke saamaan par.</li><li><b>CODE39</b> — purane scanner aur kuch factory ya sarkari systems mein. Sirf capital A–Z, 0–9 aur kuch nishaan.</li><li><b>ITF-14</b> — 14 ank, gatte ke dabbe (carton) par jismein kai packet hote hain.</li></ul><p>Shak ho to CODE128 chuniye — lagbhag har scanner ise padh leta hai aur yeh chhota bhi banta hai.</p>
+<h2>Check digit kya hota hai?</h2><p>EAN-13, EAN-8, UPC-A aur ITF-14 ka aakhri ank "check digit" hota hai. Yeh baaki ankon se ek tay hisaab se banta hai: daayein se har ank ko baari-baari 3 aur 1 se guna karke jodte hain, phir agle 10 ke guna tak jitna bachta hai, wahi check digit hai. Scanner har baar yahi hisaab lagata hai; ek bhi ank galat padha gaya to hisaab nahi milega aur scanner beep nahi karega. Isliye aap sirf pehle 12 ank (EAN-13 ke liye) likhiye — tool khud check digit jodkar poora hisaab dikha dega. Poore 13 ank likhe aur aakhri galat hua, to tool bata dega ki sahi ank kya hona chahiye.</p>
+<h2>Zaroori baat: GS1 number</h2><p>Aap yahan koi bhi EAN-13 number bana sakte hain, aur woh apni dukaan, godown ya billing software mein bilkul theek chalega. Lekin agar aap apna product Amazon, Flipkart ya kisi badi supermarket chain mein bechna chahte hain, to unhe <b>GS1 India</b> se liya hua asli number chahiye, jo aapki company ke naam par register hota hai. Khud banaya number wahan nahi chalega, aur ho sakta hai woh kisi doosri company ka number ho. Apni dukaan ke andar ke kaam ke liye 200 se 299 tak se shuru hone wale EAN-13 number rakhiye — GS1 ne yeh range dukaan ke andar (in-store) ke istemal ke liye hi chhodi hai, isliye kisi asli product se takraav nahi hoga. GS1 se number mil jaaye to wahi number yahan daalkar uska barcode bana sakte hain.</p>
+<h2>Dukaan ke label kaise chhaapein</h2><ol><li>Format aur code chuniye, upar saamaan ka naam ya daam likhiye (jaise "Chawal 1 kg ₹60").</li><li>"Label sheet" mein ya to isi code ki kai copy chuniye, ya har line mein ek code likhiye. Code ke baad | lagakar uska label likh sakte hain.</li><li>Ek line mein kitne label chahiye, chuniye — A4 sticker sheet ke hisaab se 3 ya 4 aam hain.</li><li>"Print / PDF" dabaiye. Printer settings mein scale 100% (ya "Actual size") rakhiye, "Fit to page" nahi, warna pattiyan patli ho jaati hain. Phone par "Save as PDF" chunkar PDF bhi bana sakte hain.</li><li>Pehle saade kaagaz par ek page chhaapkar scanner se jaanchiye, phir sticker sheet lagaiye.</li></ol>
+<h2>Library, school aur office ke liye</h2><p>Library mein har kitaab ka accession number CODE128 barcode mein chhaapkar chipka dijiye — issue aur wapasi ek scan mein ho jaati hai. School ID card, office ki files, auzaar aur machines ki list, ya ghar badalte waqt dabbon par number — sab ke liye yahi tarika kaam karta hai.</p>
+<h2>Barcode theek se scan ho, iske liye</h2><ul><li>Pattiyan hamesha gehri (kaali) aur peeche ka rang halka (safed) rakhiye. Laal ya peeli pattiyan bahut se scanner nahi padhte.</li><li>Barcode ke dono taraf thodi khaali jagah chhodiye; label ka kinara pattiyon ko na chhoo raha ho.</li><li>Bahut chhota mat chhaapiye — EAN-13 kam se kam 3 cm chauda rakhiye.</li><li>Thermal label printer ho to PNG download karke uske software mein lagaiye.</li></ul>`,
+    faq: [
+      ['Kya yeh barcode maker free hai?', 'Haan, poori tarah free hai — koi sign-up nahi, koi watermark nahi. PNG, SVG aur A4 label sheet, sab free.'],
+      ['Kya main apne product ke liye yahan se EAN-13 bana sakta hoon?', 'Apni dukaan, stock aur billing ke liye haan. Amazon, Flipkart ya badi dukaanon mein bechne ke liye GS1 India se number lena padega; woh number yahan daalkar aap uska barcode bana sakte hain.'],
+      ['Mobile se barcode kaise scan karein?', 'Kai billing apps aur Google Lens barcode padh lete hain. Dukaanon mein USB ya Bluetooth scanner lagate hain, jo keyboard ki tarah number type kar deta hai.'],
+      ['Kya Hindi mein barcode ban sakta hai?', 'Nahi, barcode mein sirf English akshar aur ank aate hain. Hindi naam "upar likhna" wale khaane mein likhiye — woh barcode ke upar chhapega.'],
+      ['Print karne ke baad barcode scan nahi hota?', 'Print scale 100% rakhiye, printer ki syahi dekhiye, aur bahut chhota mat chhaapiye. Pattiyan gehre rang ki aur peechha safed ho.'],
+      ['Mera data kahin jaata hai?', 'Nahi. Barcode aapke browser mein banta hai; code ya list kahin nahi bheji jaati.'],
+    ],
+  },
+  hi: {
+    brandSub: 'फ़्री टूल्स · कुछ अपलोड नहीं होता', title: '🏷️ बारकोड मेकर — फ़्री बारकोड और दुकान के लेबल',
+    sub: 'कोड लिखिए, फ़ॉर्मैट चुनिए — बारकोड तुरंत बन जाता है। PNG या SVG डाउनलोड कीजिए, या A4 शीट पर बहुत सारे लेबल एक साथ छापिए।',
+    privacy: 'बारकोड आपके ब्राउज़र में ही बनता है। आपका कोड या सूची कहीं अपलोड नहीं होती।',
+    fmtL: 'बारकोड का फ़ॉर्मैट', valL: 'कोड / नंबर', labL: 'बारकोड के ऊपर लिखना (ज़रूरी नहीं) — जैसे "चावल 1 kg ₹60"',
+    hints: { CODE128: 'सबसे काम का: English अक्षर, अंक और - / . चलते हैं। दुकान का आइटम कोड, स्टॉक, लाइब्रेरी के लिए।', EAN13: '12 अंक लिखिए, 13वाँ (चेक डिजिट) टूल ख़ुद जोड़ेगा। रिटेल पैकेट वाला बारकोड।', EAN8: '7 अंक लिखिए, 8वाँ टूल जोड़ेगा। छोटे पैकेट के लिए।', UPC: '11 अंक लिखिए, 12वाँ टूल जोड़ेगा। अमेरिका/कनाडा के सामान पर।', CODE39: 'सिर्फ़ A–Z, 0–9, स्पेस और - . $ / + %। पुराने स्कैनर के लिए।', ITF14: '13 अंक लिखिए, 14वाँ टूल जोड़ेगा। कार्टन/गत्ते के डिब्बे के लिए।' },
+    showText: 'नीचे नंबर दिखाएँ', barW: 'पट्टी की चौड़ाई', barH: 'ऊँचाई', lineC: 'पट्टी का रंग', bgC: 'पीछे का रंग',
+    contrast: '⚠️ स्कैनर को गहरी पट्टियाँ हल्के पीछे पर चाहिए। काली पट्टियाँ और सफ़ेद पीछा सबसे अच्छा है — यह रंग शायद स्कैन न हो।',
+    png: '⬇ PNG डाउनलोड', svg: '⬇ SVG डाउनलोड',
+    errs: { empty: 'पहले कोड लिखिए।', digits: 'इस फ़ॉर्मैट में सिर्फ़ अंक (0–9) चलते हैं।', len: 'इस फ़ॉर्मैट में {a} या {b} अंक चाहिए — आपने {n} लिखे।', check: 'आख़िरी अंक (चेक डिजिट) ग़लत है: {got} लिखा है, सही {want} होना चाहिए। आख़िरी अंक हटा दीजिए, टूल ख़ुद सही जोड़ देगा।', ascii: 'CODE128 में सिर्फ़ English अक्षर, अंक और आम निशान (जैसे - / .) चलते हैं। हिंदी/बांग्ला नाम ऊपर वाले लेबल ख़ाने में लिखिए।', c39: 'CODE39 में सिर्फ़ A–Z, 0–9, स्पेस और - . $ / + % चलते हैं।', long: 'कोड बहुत लंबा है ({n} अक्षर)। {m} से कम रखिए, वरना बारकोड लेबल पर नहीं आएगा।' },
+    chkAdded: '✓ आख़िरी अंक {d} टूल ने ख़ुद जोड़ा (चेक डिजिट)। हिसाब: दाएँ से हर अंक को बारी-बारी ×3 और ×1 करके जोड़ा = {s}; अगला 10 का गुणज {x} − {s} = {d}।',
+    chkOk: '✓ चेक डिजिट {d} सही है (जोड़ {s}, अगला 10 का गुणज {x})।',
+    sheetH: '🖨️ लेबल शीट (A4) छापिए', sheetP: 'एक ही बारकोड की कई कॉपी, या हर लाइन में अलग कोड — स्टिकर शीट या सादे काग़ज़ पर। प्रिंट में स्केल 100% रखिए।',
+    modeCopies: 'इसी कोड की कॉपी', modeList: 'कोड की सूची', copiesL: 'कितनी कॉपी (1–300)', listL: 'हर लाइन में एक कोड। लेबल के लिए कोड के बाद | लगाइए।', listPh: '200123400001 | चावल 1 kg ₹60\n200123400002 | दाल 500 g ₹70\nBOOK-0042 | लाइब्रेरी',
+    colsL: 'एक लाइन में कितने लेबल', makeSheet: 'शीट बनाएँ', print: '🖨️ प्रिंट / PDF',
+    sheetDone: '{n} लेबल तैयार। अब "प्रिंट / PDF" दबाइए।', sheetBad: 'ये लाइनें छोड़ दी गईं (ग़लत कोड): {l}', sheetNone: 'कोई सही कोड नहीं मिला।', sheetMore: 'एक बार में 300 तक लेबल।',
+    faqH: 'अक्सर पूछे जाने वाले सवाल', footer: 'फ़्री बारकोड मेकर',
+    article: `<h2>बारकोड मेकर क्या करता है?</h2><p>बारकोड काली-सफ़ेद पट्टियों की एक लाइन होती है जिसमें कोई नंबर या कोड छिपा होता है। दुकान का स्कैनर या मोबाइल ऐप इन पट्टियों को पढ़कर तुरंत वही नंबर कंप्यूटर में डाल देता है — हाथ से टाइप करने की ज़रूरत नहीं, और ग़लती भी नहीं होती। इस टूल से आप अपने सामान, स्टॉक, फ़ाइलों या लाइब्रेरी की किताबों के लिए बारकोड बना सकते हैं, PNG या SVG में डाउनलोड कर सकते हैं, और A4 शीट पर एक साथ बहुत सारे लेबल छाप सकते हैं। सब कुछ आपके फ़ोन या कंप्यूटर के ब्राउज़र में होता है; आपका कोड कहीं अपलोड नहीं होता।</p>
+<h2>कौन-सा फ़ॉर्मैट चुनें?</h2><ul><li><b>CODE128</b> — सबसे काम का। English अक्षर, अंक और - / . जैसे निशान, सब चलते हैं। अपनी दुकान का आइटम कोड (SKU), गोदाम का स्टॉक नंबर, स्कूल की ID या लाइब्रेरी बुक नंबर के लिए यही लीजिए।</li><li><b>EAN-13</b> — 13 अंकों वाला, जो आप बिस्कुट, साबुन और लगभग हर पैकेट पर देखते हैं। यह रिटेल सामान के लिए बना है।</li><li><b>EAN-8</b> — 8 अंक, बहुत छोटे पैकेट के लिए जहाँ EAN-13 की जगह नहीं होती।</li><li><b>UPC-A</b> — 12 अंक, ज़्यादातर अमेरिका और कनाडा के सामान पर।</li><li><b>CODE39</b> — पुराने स्कैनर और कुछ फ़ैक्टरी या सरकारी सिस्टम में। सिर्फ़ कैपिटल A–Z, 0–9 और कुछ निशान।</li><li><b>ITF-14</b> — 14 अंक, गत्ते के डिब्बे (कार्टन) पर जिसमें कई पैकेट होते हैं।</li></ul><p>शक हो तो CODE128 चुनिए — लगभग हर स्कैनर इसे पढ़ लेता है और यह छोटा भी बनता है।</p>
+<h2>चेक डिजिट क्या होता है?</h2><p>EAN-13, EAN-8, UPC-A और ITF-14 का आख़िरी अंक "चेक डिजिट" होता है। यह बाक़ी अंकों से एक तय हिसाब से बनता है: दाएँ से हर अंक को बारी-बारी 3 और 1 से गुणा करके जोड़ते हैं, फिर अगले 10 के गुणज तक जितना बचता है, वही चेक डिजिट है। स्कैनर हर बार यही हिसाब लगाता है; एक भी अंक ग़लत पढ़ा गया तो हिसाब नहीं मिलेगा और स्कैनर बीप नहीं करेगा। इसलिए आप सिर्फ़ पहले 12 अंक (EAN-13 के लिए) लिखिए — टूल ख़ुद चेक डिजिट जोड़कर पूरा हिसाब दिखा देगा। पूरे 13 अंक लिखे और आख़िरी ग़लत हुआ, तो टूल बता देगा कि सही अंक क्या होना चाहिए।</p>
+<h2>ज़रूरी बात: GS1 नंबर</h2><p>आप यहाँ कोई भी EAN-13 नंबर बना सकते हैं, और वह अपनी दुकान, गोदाम या बिलिंग सॉफ़्टवेयर में बिल्कुल ठीक चलेगा। लेकिन अगर आप अपना प्रोडक्ट Amazon, Flipkart या किसी बड़ी सुपरमार्केट चेन में बेचना चाहते हैं, तो उन्हें <b>GS1 India</b> से लिया हुआ असली नंबर चाहिए, जो आपकी कंपनी के नाम पर रजिस्टर होता है। ख़ुद बनाया नंबर वहाँ नहीं चलेगा, और हो सकता है वह किसी दूसरी कंपनी का नंबर हो। अपनी दुकान के अंदर के काम के लिए 200 से 299 तक से शुरू होने वाले EAN-13 नंबर रखिए — GS1 ने यह रेंज दुकान के अंदर (इन-स्टोर) इस्तेमाल के लिए ही छोड़ी है, इसलिए किसी असली प्रोडक्ट से टकराव नहीं होगा। GS1 से नंबर मिल जाए तो वही नंबर यहाँ डालकर उसका बारकोड बना सकते हैं।</p>
+<h2>दुकान के लेबल कैसे छापें</h2><ol><li>फ़ॉर्मैट और कोड चुनिए, ऊपर सामान का नाम या दाम लिखिए (जैसे "चावल 1 kg ₹60")।</li><li>"लेबल शीट" में या तो इसी कोड की कई कॉपी चुनिए, या हर लाइन में एक कोड लिखिए। कोड के बाद | लगाकर उसका लेबल लिख सकते हैं।</li><li>एक लाइन में कितने लेबल चाहिए, चुनिए — A4 स्टिकर शीट के हिसाब से 3 या 4 आम हैं।</li><li>"प्रिंट / PDF" दबाइए। प्रिंटर सेटिंग में स्केल 100% (या "Actual size") रखिए, "Fit to page" नहीं, वरना पट्टियाँ पतली हो जाती हैं। फ़ोन पर "Save as PDF" चुनकर PDF भी बना सकते हैं।</li><li>पहले सादे काग़ज़ पर एक पेज छापकर स्कैनर से जाँचिए, फिर स्टिकर शीट लगाइए।</li></ol>
+<h2>लाइब्रेरी, स्कूल और ऑफ़िस के लिए</h2><p>लाइब्रेरी में हर किताब का एक्सेशन नंबर CODE128 बारकोड में छापकर चिपका दीजिए — इश्यू और वापसी एक स्कैन में हो जाती है। स्कूल ID कार्ड, ऑफ़िस की फ़ाइलें, औज़ार और मशीनों की सूची, या घर बदलते समय डिब्बों पर नंबर — सब के लिए यही तरीक़ा काम करता है।</p>
+<h2>बारकोड ठीक से स्कैन हो, इसके लिए</h2><ul><li>पट्टियाँ हमेशा गहरी (काली) और पीछे का रंग हल्का (सफ़ेद) रखिए। लाल या पीली पट्टियाँ बहुत-से स्कैनर नहीं पढ़ते।</li><li>बारकोड के दोनों तरफ़ थोड़ी ख़ाली जगह छोड़िए; लेबल का किनारा पट्टियों को न छू रहा हो।</li><li>बहुत छोटा मत छापिए — EAN-13 कम से कम 3 सेमी चौड़ा रखिए।</li><li>थर्मल लेबल प्रिंटर हो तो PNG डाउनलोड करके उसके सॉफ़्टवेयर में लगाइए।</li></ul>`,
+    faq: [
+      ['क्या यह बारकोड मेकर मुफ़्त है?', 'हाँ, पूरी तरह मुफ़्त है — कोई साइन-अप नहीं, कोई वॉटरमार्क नहीं। PNG, SVG और A4 लेबल शीट, सब मुफ़्त।'],
+      ['क्या मैं अपने प्रोडक्ट के लिए यहाँ से EAN-13 बना सकता हूँ?', 'अपनी दुकान, स्टॉक और बिलिंग के लिए हाँ। Amazon, Flipkart या बड़ी दुकानों में बेचने के लिए GS1 India से नंबर लेना पड़ेगा; वह नंबर यहाँ डालकर आप उसका बारकोड बना सकते हैं।'],
+      ['मोबाइल से बारकोड कैसे स्कैन करें?', 'कई बिलिंग ऐप और Google Lens बारकोड पढ़ लेते हैं। दुकानों में USB या Bluetooth स्कैनर लगाते हैं, जो कीबोर्ड की तरह नंबर टाइप कर देता है।'],
+      ['क्या हिंदी में बारकोड बन सकता है?', 'नहीं, बारकोड में सिर्फ़ English अक्षर और अंक आते हैं। हिंदी नाम "ऊपर लिखना" वाले ख़ाने में लिखिए — वह बारकोड के ऊपर छपेगा।'],
+      ['प्रिंट करने के बाद बारकोड स्कैन नहीं होता?', 'प्रिंट स्केल 100% रखिए, प्रिंटर की स्याही देखिए, और बहुत छोटा मत छापिए। पट्टियाँ गहरे रंग की और पीछा सफ़ेद हो।'],
+      ['मेरा डेटा कहीं जाता है?', 'नहीं। बारकोड आपके ब्राउज़र में बनता है; कोड या सूची कहीं नहीं भेजी जाती।'],
+    ],
+  },
+  en: {
+    brandSub: 'Free tools · nothing is uploaded', title: '🏷️ Barcode Maker — free barcodes and shop labels',
+    sub: 'Type a code, pick a format — the barcode appears at once. Download PNG or SVG, or print many labels together on an A4 sheet.',
+    privacy: 'The barcode is drawn inside your browser. Your code or list is never uploaded.',
+    fmtL: 'Barcode format', valL: 'Code / number', labL: 'Text above the barcode (optional) — e.g. "Rice 1 kg ₹60"',
+    hints: { CODE128: 'The most useful one: English letters, digits and - / . all work. For shop item codes, stock and libraries.', EAN13: 'Type 12 digits; the tool adds the 13th (check digit). The barcode on retail packets.', EAN8: 'Type 7 digits; the tool adds the 8th. For small packets.', UPC: 'Type 11 digits; the tool adds the 12th. Used on goods from the USA and Canada.', CODE39: 'Only A–Z, 0–9, space and - . $ / + %. For older scanners.', ITF14: 'Type 13 digits; the tool adds the 14th. For cartons and outer boxes.' },
+    showText: 'Show number below', barW: 'Bar width', barH: 'Height', lineC: 'Bar colour', bgC: 'Background colour',
+    contrast: '⚠️ Scanners need dark bars on a light background. Black bars on white work best — these colours may not scan.',
+    png: '⬇ Download PNG', svg: '⬇ Download SVG',
+    errs: { empty: 'Type a code first.', digits: 'This format takes digits (0–9) only.', len: 'This format needs {a} or {b} digits — you typed {n}.', check: 'The last digit (check digit) is wrong: you typed {got}, it should be {want}. Remove the last digit and the tool will add the right one.', ascii: 'CODE128 takes English letters, digits and common signs (like - / .) only. Put Hindi or Bangla names in the text-above box.', c39: 'CODE39 takes only A–Z, 0–9, space and - . $ / + %.', long: 'The code is too long ({n} characters). Keep it under {m}, or the barcode will not fit on a label.' },
+    chkAdded: '✓ The tool added the last digit {d} (check digit). How: from the right, each digit times 3 and 1 in turn, added up = {s}; next multiple of 10 {x} − {s} = {d}.',
+    chkOk: '✓ Check digit {d} is correct (sum {s}, next multiple of 10 {x}).',
+    sheetH: '🖨️ Print a label sheet (A4)', sheetP: 'Many copies of one barcode, or a different code on each line — on sticker sheets or plain paper. Print at 100% scale.',
+    modeCopies: 'Copies of this code', modeList: 'List of codes', copiesL: 'How many copies (1–300)', listL: 'One code per line. For a label, add | after the code.', listPh: '200123400001 | Rice 1 kg ₹60\n200123400002 | Dal 500 g ₹70\nBOOK-0042 | Library',
+    colsL: 'Labels per row', makeSheet: 'Make sheet', print: '🖨️ Print / PDF',
+    sheetDone: '{n} labels ready. Now tap "Print / PDF".', sheetBad: 'These lines were skipped (invalid code): {l}', sheetNone: 'No valid code found.', sheetMore: 'Up to 300 labels at a time.',
+    faqH: 'Frequently asked questions', footer: 'free barcode maker',
+    article: `<h2>What does a barcode maker do?</h2><p>A barcode is a row of black and white bars that holds a number or code. A shop scanner or a mobile app reads the bars and puts that number into the computer at once — no typing by hand, and no typing mistakes. With this tool you can make barcodes for your goods, stock, files or library books, download them as PNG or SVG, and print many labels together on an A4 sheet. Everything happens in the browser on your phone or computer; your code is never uploaded.</p>
+<h2>Which format should I choose?</h2><ul><li><b>CODE128</b> — the most useful. English letters, digits and signs like - / . all work. Use it for your shop’s item codes (SKU), warehouse stock numbers, school IDs or library book numbers.</li><li><b>EAN-13</b> — the 13-digit code you see on biscuits, soap and almost every packet. It is made for retail goods.</li><li><b>EAN-8</b> — 8 digits, for very small packets where an EAN-13 does not fit.</li><li><b>UPC-A</b> — 12 digits, mostly on goods from the USA and Canada.</li><li><b>CODE39</b> — used by older scanners and some factory or government systems. Capital A–Z, 0–9 and a few signs only.</li><li><b>ITF-14</b> — 14 digits, printed on cartons that hold several packets.</li></ul><p>If you are not sure, choose CODE128 — almost every scanner reads it, and it comes out compact.</p>
+<h2>What is a check digit?</h2><p>The last digit of EAN-13, EAN-8, UPC-A and ITF-14 is the “check digit”. It is worked out from the other digits with a fixed rule: from the right, multiply each digit by 3 and 1 in turn and add them up; whatever is needed to reach the next multiple of 10 is the check digit. The scanner does this sum every time; if even one digit is misread, the sum will not match and the scanner will not beep. So just type the first 12 digits (for EAN-13) — the tool adds the check digit and shows the whole sum. If you type all 13 and the last one is wrong, the tool tells you what it should be.</p>
+<h2>Important: GS1 numbers</h2><p>You can make any EAN-13 number here, and it will work perfectly in your own shop, warehouse or billing software. But if you want to sell your product on Amazon, Flipkart or in a large supermarket chain, they need a real number from <b>GS1 India</b>, registered to your company. A number you make up will not be accepted there, and it may even belong to another company. For use inside your own shop, choose EAN-13 numbers starting with 200 to 299 — GS1 keeps this range for in-store use, so they will not clash with any real product. Once you have a number from GS1, you can type it here to make its barcode.</p>
+<h2>How to print shop labels</h2><ol><li>Pick a format and code, and add the item name or price above it (e.g. “Rice 1 kg ₹60”).</li><li>In “Label sheet”, choose copies of this code, or type one code per line. Add | after a code to give it its own label.</li><li>Choose how many labels per row — 3 or 4 suit most A4 sticker sheets.</li><li>Tap “Print / PDF”. In printer settings keep the scale at 100% (or “Actual size”), not “Fit to page”, or the bars get too thin. On a phone, choose “Save as PDF” to get a PDF.</li><li>Print one page on plain paper first and test it with your scanner, then load the sticker sheet.</li></ol>
+<h2>For libraries, schools and offices</h2><p>Print each book’s accession number as a CODE128 barcode and stick it on — issue and return take one scan. School ID cards, office files, lists of tools and machines, or numbers on boxes when moving house all work the same way.</p>
+<h2>To make sure the barcode scans</h2><ul><li>Always keep the bars dark (black) and the background light (white). Many scanners cannot read red or yellow bars.</li><li>Leave some blank space on both sides of the barcode; the label edge should not touch the bars.</li><li>Do not print it too small — keep an EAN-13 at least 3 cm wide.</li><li>If you have a thermal label printer, download the PNG and load it into the printer’s software.</li></ul>`,
+    faq: [
+      ['Is this barcode maker free?', 'Yes, completely free — no sign-up and no watermark. PNG, SVG and the A4 label sheet are all free.'],
+      ['Can I make an EAN-13 for my product here?', 'For your own shop, stock and billing, yes. To sell on Amazon, Flipkart or in big stores you need a number from GS1 India; you can type that number here to make its barcode.'],
+      ['How do I scan a barcode with a phone?', 'Many billing apps and Google Lens can read barcodes. Shops use a USB or Bluetooth scanner, which types the number like a keyboard.'],
+      ['Can a barcode be in Hindi?', 'No, barcodes hold only English letters and digits. Write the Hindi name in the “text above” box — it prints above the barcode.'],
+      ['The barcode does not scan after printing?', 'Print at 100% scale, check the printer ink, and do not print it too small. Bars should be dark and the background white.'],
+      ['Is my data sent anywhere?', 'No. The barcode is made in your browser; your code or list is not sent anywhere.'],
+    ],
+  },
+  bn: {
+    brandSub: 'ফ্রি টুলস · কিছুই আপলোড হয় না', title: '🏷️ বারকোড মেকার — ফ্রি বারকোড আর দোকানের লেবেল',
+    sub: 'কোড লিখুন, ফরম্যাট বাছুন — বারকোড সঙ্গে সঙ্গে তৈরি। PNG বা SVG ডাউনলোড করুন, বা A4 শিটে একসঙ্গে অনেক লেবেল ছাপুন।',
+    privacy: 'বারকোড আপনার ব্রাউজারেই তৈরি হয়। আপনার কোড বা তালিকা কোথাও আপলোড হয় না।',
+    fmtL: 'বারকোডের ফরম্যাট', valL: 'কোড / নম্বর', labL: 'বারকোডের উপরে লেখা (ঐচ্ছিক) — যেমন "চাল 1 kg ₹60"',
+    hints: { CODE128: 'সবচেয়ে কাজের: English অক্ষর, সংখ্যা আর - / . চলে। দোকানের আইটেম কোড, স্টক, লাইব্রেরির জন্য।', EAN13: '12টি সংখ্যা লিখুন, 13তমটি (চেক ডিজিট) টুল নিজেই যোগ করবে। খুচরো প্যাকেটের বারকোড।', EAN8: '7টি সংখ্যা লিখুন, 8মটি টুল যোগ করবে। ছোট প্যাকেটের জন্য।', UPC: '11টি সংখ্যা লিখুন, 12তমটি টুল যোগ করবে। আমেরিকা/কানাডার জিনিসে।', CODE39: 'শুধু A–Z, 0–9, স্পেস আর - . $ / + %। পুরোনো স্ক্যানারের জন্য।', ITF14: '13টি সংখ্যা লিখুন, 14তমটি টুল যোগ করবে। কার্টন/বাক্সের জন্য।' },
+    showText: 'নিচে নম্বর দেখান', barW: 'দাগের চওড়া', barH: 'উচ্চতা', lineC: 'দাগের রং', bgC: 'পেছনের রং',
+    contrast: '⚠️ স্ক্যানারের দরকার হালকা পেছনে গাঢ় দাগ। সাদার উপর কালো দাগ সবচেয়ে ভালো — এই রঙে হয়তো স্ক্যান হবে না।',
+    png: '⬇ PNG ডাউনলোড', svg: '⬇ SVG ডাউনলোড',
+    errs: { empty: 'আগে কোড লিখুন।', digits: 'এই ফরম্যাটে শুধু সংখ্যা (0–9) চলে।', len: 'এই ফরম্যাটে {a} বা {b}টি সংখ্যা লাগে — আপনি {n}টি লিখেছেন।', check: 'শেষ সংখ্যা (চেক ডিজিট) ভুল: {got} লেখা আছে, ঠিক হবে {want}। শেষ সংখ্যাটা মুছে দিন, টুল নিজেই ঠিকটা যোগ করবে।', ascii: 'CODE128-এ শুধু English অক্ষর, সংখ্যা আর সাধারণ চিহ্ন (যেমন - / .) চলে। বাংলা/হিন্দি নাম উপরের লেবেলের ঘরে লিখুন।', c39: 'CODE39-এ শুধু A–Z, 0–9, স্পেস আর - . $ / + % চলে।', long: 'কোড খুব লম্বা ({n} অক্ষর)। {m}-এর কম রাখুন, নইলে বারকোড লেবেলে ধরবে না।' },
+    chkAdded: '✓ শেষ সংখ্যা {d} টুল নিজেই যোগ করেছে (চেক ডিজিট)। হিসাব: ডান দিক থেকে প্রতিটি সংখ্যাকে পালা করে ×3 আর ×1 করে যোগফল = {s}; পরের 10-এর গুণিতক {x} − {s} = {d}।',
+    chkOk: '✓ চেক ডিজিট {d} ঠিক আছে (যোগফল {s}, পরের 10-এর গুণিতক {x})।',
+    sheetH: '🖨️ লেবেল শিট (A4) ছাপুন', sheetP: 'একই বারকোডের অনেক কপি, বা প্রতি লাইনে আলাদা কোড — স্টিকার শিট বা সাদা কাগজে। প্রিন্টে স্কেল 100% রাখুন।',
+    modeCopies: 'এই কোডের কপি', modeList: 'কোডের তালিকা', copiesL: 'কতগুলো কপি (1–300)', listL: 'প্রতি লাইনে একটি কোড। লেবেলের জন্য কোডের পরে | দিন।', listPh: '200123400001 | চাল 1 kg ₹60\n200123400002 | ডাল 500 g ₹70\nBOOK-0042 | লাইব্রেরি',
+    colsL: 'এক লাইনে কটা লেবেল', makeSheet: 'শিট বানান', print: '🖨️ প্রিন্ট / PDF',
+    sheetDone: '{n}টি লেবেল তৈরি। এবার "প্রিন্ট / PDF" টিপুন।', sheetBad: 'এই লাইনগুলো বাদ দেওয়া হয়েছে (ভুল কোড): {l}', sheetNone: 'কোনো ঠিক কোড পাওয়া যায়নি।', sheetMore: 'একবারে 300টি পর্যন্ত লেবেল।',
+    faqH: 'প্রায়ই জিজ্ঞেস করা প্রশ্ন', footer: 'ফ্রি বারকোড মেকার',
+    article: `<h2>বারকোড মেকার কী করে?</h2><p>বারকোড হলো সাদা-কালো দাগের একটা সারি, যার ভেতরে একটা নম্বর বা কোড লুকিয়ে থাকে। দোকানের স্ক্যানার বা মোবাইল অ্যাপ এই দাগগুলো পড়ে সঙ্গে সঙ্গে সেই নম্বর কম্পিউটারে তুলে দেয় — হাতে টাইপ করতে হয় না, ভুলও হয় না। এই টুল দিয়ে আপনি নিজের জিনিসপত্র, স্টক, ফাইল বা লাইব্রেরির বইয়ের জন্য বারকোড বানাতে পারেন, PNG বা SVG-তে ডাউনলোড করতে পারেন, আর A4 শিটে একসঙ্গে অনেক লেবেল ছাপতে পারেন। সব কাজ আপনার ফোন বা কম্পিউটারের ব্রাউজারেই হয়; আপনার কোড কোথাও আপলোড হয় না।</p>
+<h2>কোন ফরম্যাট বাছবেন?</h2><ul><li><b>CODE128</b> — সবচেয়ে কাজের। English অক্ষর, সংখ্যা আর - / . এর মতো চিহ্ন, সবই চলে। নিজের দোকানের আইটেম কোড (SKU), গুদামের স্টক নম্বর, স্কুলের ID বা লাইব্রেরির বইয়ের নম্বরের জন্য এটাই নিন।</li><li><b>EAN-13</b> — 13 সংখ্যার কোড, যা বিস্কুট, সাবান আর প্রায় সব প্যাকেটে দেখেন। এটা খুচরো জিনিসের জন্য তৈরি।</li><li><b>EAN-8</b> — 8 সংখ্যা, খুব ছোট প্যাকেটের জন্য যেখানে EAN-13 ধরে না।</li><li><b>UPC-A</b> — 12 সংখ্যা, বেশিরভাগ আমেরিকা আর কানাডার জিনিসে।</li><li><b>CODE39</b> — পুরোনো স্ক্যানার আর কিছু কারখানা বা সরকারি সিস্টেমে চলে। শুধু বড় হাতের A–Z, 0–9 আর কয়েকটা চিহ্ন।</li><li><b>ITF-14</b> — 14 সংখ্যা, কার্টন বা বড় বাক্সে যার ভেতরে অনেক প্যাকেট থাকে।</li></ul><p>সন্দেহ হলে CODE128 বাছুন — প্রায় সব স্ক্যানার এটা পড়তে পারে, আর এটা ছোটও হয়।</p>
+<h2>চেক ডিজিট কী?</h2><p>EAN-13, EAN-8, UPC-A আর ITF-14-এর শেষ সংখ্যাটা হলো "চেক ডিজিট"। এটা বাকি সংখ্যাগুলো থেকে একটা নির্দিষ্ট নিয়মে তৈরি হয়: ডান দিক থেকে প্রতিটি সংখ্যাকে পালা করে 3 আর 1 দিয়ে গুণ করে যোগ করা হয়, তারপর পরের 10-এর গুণিতকে পৌঁছাতে যতটা বাকি থাকে, সেটাই চেক ডিজিট। স্ক্যানার প্রতিবার এই হিসাবটা করে; একটা সংখ্যাও ভুল পড়লে হিসাব মিলবে না আর স্ক্যানার বিপ করবে না। তাই শুধু প্রথম 12টি সংখ্যা (EAN-13-এর জন্য) লিখুন — টুল নিজেই চেক ডিজিট যোগ করে পুরো হিসাব দেখিয়ে দেবে। পুরো 13টি লিখলে আর শেষটা ভুল হলে, টুল বলে দেবে ঠিক সংখ্যাটা কী হওয়া উচিত।</p>
+<h2>জরুরি কথা: GS1 নম্বর</h2><p>এখানে আপনি যেকোনো EAN-13 নম্বর বানাতে পারেন, আর সেটা নিজের দোকান, গুদাম বা বিলিং সফটওয়্যারে একদম ঠিকঠাক চলবে। কিন্তু যদি নিজের পণ্য Amazon, Flipkart বা কোনো বড় সুপারমার্কেট চেনে বিক্রি করতে চান, তাহলে তাদের দরকার <b>GS1 India</b> থেকে নেওয়া আসল নম্বর, যা আপনার কোম্পানির নামে রেজিস্টার হয়। নিজের বানানো নম্বর সেখানে চলবে না, আর সেটা অন্য কোনো কোম্পানির নম্বরও হতে পারে। নিজের দোকানের ভেতরের কাজের জন্য 200 থেকে 299 দিয়ে শুরু হওয়া EAN-13 নম্বর রাখুন — GS1 এই রেঞ্জটা দোকানের ভেতরের (ইন-স্টোর) ব্যবহারের জন্যই রেখেছে, তাই কোনো আসল পণ্যের সঙ্গে মিলে যাবে না। GS1 থেকে নম্বর পেলে সেই নম্বর এখানে লিখে তার বারকোড বানাতে পারেন।</p>
+<h2>দোকানের লেবেল কীভাবে ছাপবেন</h2><ol><li>ফরম্যাট আর কোড বাছুন, উপরে জিনিসের নাম বা দাম লিখুন (যেমন "চাল 1 kg ₹60")।</li><li>"লেবেল শিট"-এ হয় এই কোডের অনেক কপি বাছুন, নয়তো প্রতি লাইনে একটা করে কোড লিখুন। কোডের পরে | দিয়ে তার লেবেল লিখতে পারেন।</li><li>এক লাইনে কটা লেবেল চান বাছুন — A4 স্টিকার শিটের জন্য 3 বা 4 সাধারণ।</li><li>"প্রিন্ট / PDF" টিপুন। প্রিন্টার সেটিংসে স্কেল 100% (বা "Actual size") রাখুন, "Fit to page" নয়, নইলে দাগ সরু হয়ে যায়। ফোনে "Save as PDF" বেছে PDF-ও বানাতে পারেন।</li><li>আগে সাদা কাগজে এক পাতা ছেপে স্ক্যানারে পরীক্ষা করুন, তারপর স্টিকার শিট লাগান।</li></ol>
+<h2>লাইব্রেরি, স্কুল আর অফিসের জন্য</h2><p>লাইব্রেরিতে প্রতিটি বইয়ের অ্যাক্সেশন নম্বর CODE128 বারকোডে ছেপে লাগিয়ে দিন — বই দেওয়া আর ফেরত নেওয়া এক স্ক্যানেই হয়ে যায়। স্কুলের ID কার্ড, অফিসের ফাইল, যন্ত্রপাতি আর মেশিনের তালিকা, বা বাড়ি বদলানোর সময় বাক্সের নম্বর — সব কিছুর জন্য এই একই উপায় কাজ করে।</p>
+<h2>বারকোড যাতে ঠিকমতো স্ক্যান হয়</h2><ul><li>দাগ সবসময় গাঢ় (কালো) আর পেছনের রং হালকা (সাদা) রাখুন। লাল বা হলুদ দাগ অনেক স্ক্যানার পড়তে পারে না।</li><li>বারকোডের দুই পাশে একটু ফাঁকা জায়গা রাখুন; লেবেলের কিনারা যেন দাগ ছুঁয়ে না থাকে।</li><li>খুব ছোট করে ছাপবেন না — EAN-13 অন্তত 3 সেমি চওড়া রাখুন।</li><li>থার্মাল লেবেল প্রিন্টার থাকলে PNG ডাউনলোড করে তার সফটওয়্যারে লাগান।</li></ul>`,
+    faq: [
+      ['এই বারকোড মেকার কি বিনামূল্যে?', 'হ্যাঁ, পুরোপুরি বিনামূল্যে — কোনো সাইন-আপ নেই, কোনো ওয়াটারমার্ক নেই। PNG, SVG আর A4 লেবেল শিট, সবই ফ্রি।'],
+      ['নিজের পণ্যের জন্য কি এখান থেকে EAN-13 বানাতে পারি?', 'নিজের দোকান, স্টক আর বিলিংয়ের জন্য হ্যাঁ। Amazon, Flipkart বা বড় দোকানে বিক্রির জন্য GS1 India থেকে নম্বর নিতে হবে; সেই নম্বর এখানে লিখে তার বারকোড বানাতে পারেন।'],
+      ['মোবাইল দিয়ে বারকোড কীভাবে স্ক্যান করব?', 'অনেক বিলিং অ্যাপ আর Google Lens বারকোড পড়তে পারে। দোকানে USB বা Bluetooth স্ক্যানার লাগানো হয়, যা কিবোর্ডের মতো নম্বর টাইপ করে দেয়।'],
+      ['বাংলায় কি বারকোড হয়?', 'না, বারকোডে শুধু English অক্ষর আর সংখ্যা থাকে। বাংলা নাম "উপরে লেখা" ঘরে লিখুন — সেটা বারকোডের উপরে ছাপা হবে।'],
+      ['প্রিন্টের পরে বারকোড স্ক্যান হচ্ছে না?', 'প্রিন্ট স্কেল 100% রাখুন, প্রিন্টারের কালি দেখুন, আর খুব ছোট করে ছাপবেন না। দাগ গাঢ় আর পেছন সাদা হওয়া চাই।'],
+      ['আমার তথ্য কি কোথাও যায়?', 'না। বারকোড আপনার ব্রাউজারেই তৈরি হয়; কোড বা তালিকা কোথাও পাঠানো হয় না।'],
+    ],
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+const LANGS = ['hinglish', 'hi', 'en', 'bn'];
+const PREFIX = { hi: '', en: '/en', hinglish: '/hinglish', bn: '/bn' };
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('bcm-lang')) ? store.get('bcm-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const stripTags = (s) => s.replace(/<[^>]+>/g, ' ');
+
+// ---------- drawing
+const opts = () => ({ showText: $('showText').checked, w: +$('barW').value, h: +$('barH').value, line: $('lineC').value, bg: $('bgC').value });
+// draw one barcode into an <svg>; makes it scalable (viewBox) so it fits any box
+const draw = (svg, fmt, value, o, small) => {
+  window.JsBarcode(svg, value, { format: fmt, width: o.w, height: small ? Math.round(o.h * 0.7) : o.h, displayValue: o.showText, lineColor: o.line, background: o.bg, margin: 10, fontSize: small ? 16 : 18, font: 'monospace', textMargin: 2 });
+  const w = parseFloat(svg.getAttribute('width')), h = parseFloat(svg.getAttribute('height'));
+  if (w && h) { svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.dataset.w = w; svg.dataset.h = h; if (small) { svg.removeAttribute('width'); svg.removeAttribute('height'); } }
+  return svg;
+};
+
+let current = null; // { fmt, value }
+const errText = (r) => fill(t('errs')[r.err], r);
+const render = () => {
+  const fmt = $('fmt').value, r = validate(fmt, $('val').value), o = opts();
+  $('fmtHint').textContent = t('hints')[fmt];
+  $('labPrev').textContent = $('lab').value.trim();
+  $('contrast').classList.toggle('hidden', !badContrast(o.line, o.bg));
+  if (!r.ok) {
+    current = null;
+    $('err').textContent = errText(r); $('err').classList.remove('hidden'); $('chk').classList.add('hidden');
+    $('bc').innerHTML = ''; $('bc').removeAttribute('width'); $('bc').removeAttribute('height');
+    $('pngBtn').disabled = $('svgBtn').disabled = true;
+    return r;
+  }
+  $('err').classList.add('hidden');
+  if (r.check) { $('chk').textContent = fill(t(r.check.added ? 'chkAdded' : 'chkOk'), { d: r.check.digit, s: r.check.sum, x: r.check.next }); $('chk').classList.remove('hidden'); } else $('chk').classList.add('hidden');
+  try { draw($('bc'), fmt, r.value, o, false); current = { fmt, value: r.value }; $('pngBtn').disabled = $('svgBtn').disabled = false; }
+  catch (e) { current = null; $('err').textContent = t('errs').empty; $('err').classList.remove('hidden'); }
+  return r;
+};
+
+// ---------- downloads
+const fileName = (ext) => `barcode-${(current ? current.value : 'code').replace(/[^A-Za-z0-9-]+/g, '_').slice(0, 40)}.${ext}`;
+const saveBlob = (blob, name) => { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); };
+// the label text goes into the downloaded file too
+const fullSvg = () => {
+  const bc = $('bc'), w = +bc.dataset.w, h = +bc.dataset.h, label = $('lab').value.trim(), top = label ? 30 : 0, o = opts();
+  const inner = new XMLSerializer().serializeToString(bc).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h + top}" viewBox="0 0 ${w} ${h + top}"><rect width="100%" height="100%" fill="${escH(o.bg)}"/>${label ? `<text x="${w / 2}" y="22" text-anchor="middle" font-family="Inter, 'Noto Sans Devanagari', 'Noto Sans Bengali', sans-serif" font-size="18" font-weight="700" fill="${escH(o.line)}">${escH(label)}</text>` : ''}<g transform="translate(0 ${top})">${inner}</g></svg>`;
+};
+$('svgBtn').addEventListener('click', () => { if (current) saveBlob(new Blob([fullSvg()], { type: 'image/svg+xml' }), fileName('svg')); });
+$('pngBtn').addEventListener('click', () => {
+  if (!current) return;
+  const s = fullSvg(), m = s.match(/width="([\d.]+)" height="([\d.]+)"/), k = 4;
+  const img = new Image(), u = URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' }));
+  img.onload = () => { const c = document.createElement('canvas'); c.width = Math.round(m[1] * k); c.height = Math.round(m[2] * k); const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob((b) => b && saveBlob(b, fileName('png')), 'image/png'); };
+  img.src = u;
+});
+
+// ---------- label sheet
+const mode = () => document.querySelector('input[name=mode]:checked').value;
+const makeSheet = () => {
+  const fmt = $('fmt').value, o = opts(), sheet = $('sheet'), msg = $('sheetMsg');
+  sheet.innerHTML = ''; sheet.style.setProperty('--cols', $('cols').value);
+  let items = [], bad = [], more = false;
+  if (mode() === 'copies') {
+    const r = validate(fmt, $('val').value); let n = Math.floor(+$('copies').value || 0);
+    if (n > 300) { n = 300; more = true; }
+    if (r.ok) for (let i = 0; i < Math.max(1, n); i++) items.push({ value: r.value, label: $('lab').value.trim() });
+  } else {
+    parseLines($('list').value).forEach((l, i) => { const r = validate(fmt, l.code); if (r.ok) items.push({ value: r.value, label: l.label }); else bad.push(`${i + 1} (${l.code.slice(0, 20)})`); });
+    if (items.length > 300) { items = items.slice(0, 300); more = true; }
+  }
+  const frag = document.createDocumentFragment();
+  items.forEach((it) => {
+    const cell = document.createElement('div'); cell.className = 'cell';
+    if (it.label) { const d = document.createElement('div'); d.className = 'lab'; d.textContent = it.label; cell.appendChild(d); }
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    try { draw(svg, fmt, it.value, o, true); cell.appendChild(svg); frag.appendChild(cell); } catch (e) { bad.push(it.value); }
+  });
+  sheet.appendChild(frag);
+  const parts = [];
+  if (items.length) parts.push(fill(t('sheetDone'), { n: sheet.children.length })); else parts.push(t('sheetNone'));
+  if (bad.length) parts.push(fill(t('sheetBad'), { l: bad.slice(0, 15).join(', ') + (bad.length > 15 ? '…' : '') }));
+  if (more) parts.push(t('sheetMore'));
+  msg.textContent = parts.join(' ');
+  msg.className = `note ${items.length && !bad.length ? 'ok' : 'warn'}`;
+  return { count: sheet.children.length, bad };
+};
+document.querySelectorAll('input[name=mode]').forEach((r) => r.addEventListener('change', () => { const l = mode() === 'list'; $('listBox').classList.toggle('hidden', !l); $('copiesBox').classList.toggle('hidden', l); }));
+$('makeSheet').addEventListener('click', () => { makeSheet(); $('sheet').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+$('printBtn').addEventListener('click', () => { if (!$('sheet').children.length) makeSheet(); if ($('sheet').children.length) window.print(); });
+
+// ---------- inputs
+$('fmt').addEventListener('change', () => { const fmt = $('fmt').value; if (!validate(fmt, $('val').value).ok) $('val').value = FORMATS[fmt].example; render(); if ($('sheet').children.length) makeSheet(); });
+['val', 'lab'].forEach((id) => $(id).addEventListener('input', render));
+['showText', 'barW', 'barH', 'lineC', 'bgC'].forEach((id) => $(id).addEventListener('input', render));
+
+// ---------- language
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'en-IN' : lang;
+  $('langSel').value = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('list').placeholder = t('listPh');
+  $('article').innerHTML = t('article');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  $('home').href = `https://nextgrade.in${PREFIX[lang]}/tools/`;
+  render();
+  if ($('sheet').children.length) makeSheet();
+};
+$('langSel').addEventListener('change', (e) => { lang = LANGS.includes(e.target.value) ? e.target.value : 'en'; store.set('bcm-lang', lang); applyLang(); });
+$('year').textContent = new Date().getFullYear();
+applyLang();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ?selftest: checks the pure helpers, drawing and the page set-up
+if (params.has('selftest')) {
+  const out = document.createElement('pre'); out.id = 'selftest'; document.body.appendChild(out);
+  let pass = 0, fail = 0;
+  const ok = (name, cond, info) => { if (cond) pass++; else fail++; out.textContent += `${cond ? '✓' : '✗'} ${name}${cond ? '' : ` ${info || ''}`}\n`; };
+  const eq = (name, a, b) => ok(name, JSON.stringify(a) === JSON.stringify(b), `got ${JSON.stringify(a)} want ${JSON.stringify(b)}`);
+  eq('EAN-13 check digit 590123412345 → 7', gs1Check('590123412345').digit, 7);
+  eq('EAN-13 12 digits gets check added', validate('EAN13', '590123412345').value, '5901234123457');
+  eq('EAN-13 full valid', validate('EAN13', '5901234123457').ok, true);
+  const bad = validate('EAN13', '5901234123450');
+  eq('EAN-13 wrong check found', [bad.err, bad.got, bad.want], ['check', 0, 7]);
+  eq('EAN-8 check 9638507 → 4', validate('EAN8', '9638507').value, '96385074');
+  eq('UPC-A check 03600029145 → 2', validate('UPC', '03600029145').value, '036000291452');
+  eq('ITF-14 check 1540014128876 → 3', validate('ITF14', '1540014128876').value, '15400141288763');
+  eq('EAN-13 letters rejected', validate('EAN13', '59012341234A').err, 'digits');
+  eq('EAN-13 wrong length', [validate('EAN13', '12345').err, validate('EAN13', '12345').n], ['len', 5]);
+  eq('empty rejected', validate('CODE128', '   ').err, 'empty');
+  eq('CODE128 Hindi rejected', validate('CODE128', 'राम-1').err, 'ascii');
+  eq('CODE128 too long', validate('CODE128', 'A'.repeat(60)).err, 'long');
+  eq('CODE39 made uppercase', validate('CODE39', 'item-42').value, 'ITEM-42');
+  eq('CODE39 @ rejected', validate('CODE39', 'A@B').err, 'c39');
+  eq('spaces in EAN ignored', validate('EAN13', '5901 2341 2345').value, '5901234123457');
+  eq('list parse', parseLines('A1 | Chawal\n\n  B2  '), [{ code: 'A1', label: 'Chawal' }, { code: 'B2', label: '' }]);
+  eq('contrast black/white ok', badContrast('#000000', '#ffffff'), false);
+  eq('contrast yellow bars warned', badContrast('#ffd43b', '#ffffff'), true);
+  eq('contrast white on black warned', badContrast('#ffffff', '#000000'), true);
+  const s128 = draw(document.createElementNS('http://www.w3.org/2000/svg', 'svg'), 'CODE128', 'NG-2027', { showText: true, w: 2, h: 80, line: '#000000', bg: '#ffffff' }, false);
+  ok('CODE128 renders bars', s128.querySelectorAll('rect').length > 20 && +s128.dataset.w > 100, String(s128.querySelectorAll('rect').length));
+  const s13 = draw(document.createElementNS('http://www.w3.org/2000/svg', 'svg'), 'EAN13', '5901234123457', { showText: true, w: 2, h: 80, line: '#000000', bg: '#ffffff' }, false);
+  ok('EAN-13 renders bars', s13.querySelectorAll('rect').length > 20);
+  let threw = false; try { window.JsBarcode(document.createElementNS('http://www.w3.org/2000/svg', 'svg'), '5901234123450', { format: 'EAN13' }); } catch (e) { threw = true; }
+  ok('library also refuses a bad EAN-13', threw);
+  ok('every format draws its example', Object.keys(FORMATS).every((f) => { try { const r = validate(f, FORMATS[f].example); draw(document.createElementNS('http://www.w3.org/2000/svg', 'svg'), f, r.value, { showText: true, w: 2, h: 60, line: '#000', bg: '#fff' }, true); return r.ok; } catch (e) { return false; } }));
+  $('fmt').value = 'CODE128'; $('val').value = 'NG-1'; $('lab').value = '<b>x</b>'; render();
+  $('copies').value = '5'; const sh = makeSheet();
+  eq('sheet copies', sh.count, 5);
+  ok('label escaped', !$('sheet').querySelector('b') && $('sheet').textContent.includes('<b>x</b>'));
+  ok('svg download has label text', fullSvg().includes('&lt;b&gt;x&lt;/b&gt;'));
+  document.querySelector('input[name=mode][value=list]').checked = true; $('list').value = 'AB-1 | one\nराम\nCD-2'; const sl = makeSheet();
+  eq('sheet list skips bad lines', [sl.count, sl.bad.length], [2, 1]);
+  document.querySelector('input[name=mode][value=copies]').checked = true; $('sheet').innerHTML = ''; $('lab').value = ''; $('val').value = 'NG-2027-001'; $('sheetMsg').className = 'note hidden'; render();
+  $('val').value = ''; render(); ok('error shown for empty input', !$('err').classList.contains('hidden') && $('pngBtn').disabled);
+  $('val').value = 'NG-2027-001'; render();
+  ok('4 UI languages', LANGS.every((l) => T[l] && T[l].article && T[l].faq.length === 6 && Object.keys(T[l].hints).length === 6 && Object.keys(T[l].errs).length === 7));
+  const wc = (l) => stripTags(T[l].article + T[l].faq.flat().join(' ')).split(/\s+/).filter(Boolean).length;
+  LANGS.forEach((l) => ok(`article + FAQ 600+ words (${l})`, wc(l) >= 600, String(wc(l))));
+  out.textContent += `\n${fail ? '❌' : '✅'} ${pass} passed, ${fail} failed`;
+  document.title = `${fail ? 'FAIL' : 'PASS'} ${pass}/${pass + fail}`;
+}
+</script>
+<nav class="ng-more-tools" data-ngc="hi" aria-label="और फ़्री टूल्स" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 और फ़्री टूल्स</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 ज़मीन नाप कन्वर्टर</a><a href="/tools/jaadui-slate/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ जादुई स्लेट</a><a href="/tools/qr-maker/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR कोड मेकर</a><a href="/tools/stylish-name/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/password-generator/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 पासवर्ड जनरेटर</a><a href="/tools/random-picker/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 रैंडम नाम चुनने वाला पहिया</a><a href="/tools/timer/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ ऑनलाइन टाइमर + स्टॉपवॉच</a><a href="/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">सारे टूल्स →</a></div></nav><nav class="ng-more-tools" data-ngc="en" hidden aria-label="More free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 More free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 Land Unit Converter</a><a href="/tools/jaadui-slate/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ Magic Slate</a><a href="/tools/qr-maker/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR Code Maker</a><a href="/tools/stylish-name/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/password-generator/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 Password Generator</a><a href="/tools/random-picker/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 Random Name Picker Wheel</a><a href="/tools/timer/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ Online Timer + Stopwatch</a><a href="/en/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">All tools →</a></div></nav><nav class="ng-more-tools" data-ngc="hinglish" hidden aria-label="Aur free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 Aur free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 Zameen Naap Converter</a><a href="/tools/jaadui-slate/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ Jaadui Slate</a><a href="/tools/qr-maker/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR Code Maker</a><a href="/tools/stylish-name/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ Stylish Name Maker</a><a href="/tools/resume-maker/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Resume Maker</a><a href="/tools/password-generator/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 Password Generator</a><a href="/tools/random-picker/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 Random Naam Chunne Wala Pahiya</a><a href="/tools/timer/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ Online Timer + Stopwatch</a><a href="/hinglish/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">Saare tools →</a></div></nav><nav class="ng-more-tools" data-ngc="bn" hidden aria-label="আরও ফ্রি টুলস" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 আরও ফ্রি টুলস</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/land-converter/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🌾 জমির মাপ কনভার্টার</a><a href="/tools/jaadui-slate/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✍️ জাদু স্লেট</a><a href="/tools/qr-maker/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔳 QR কোড মেকার</a><a href="/tools/stylish-name/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">✨ স্টাইলিশ নেম মেকার</a><a href="/tools/resume-maker/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 রেজিউমে মেকার</a><a href="/tools/password-generator/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🔐 পাসওয়ার্ড জেনারেটর</a><a href="/tools/random-picker/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🎡 র‍্যান্ডম নাম বাছার চাকা</a><a href="/tools/timer/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">⏱️ অনলাইন টাইমার + স্টপওয়াচ</a><a href="/bn/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">সব টুলস →</a></div></nav>
+<div class="ngc ngc-bottom" data-ngc="hi"><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>त्योहारों की जानकारी, शुभकामनाएँ और छोटे काम के ऐप्स।</p></div>
+<nav aria-label="टूल्स"><h4>टूल्स</h4><a href="/tools/card-print/">कार्ड प्रिंट (आधार, PAN)</a><a href="/tools/image-compress/">फ़ोटो KB कम करें</a><a href="/tools/pdf-compress/">PDF छोटा करें</a><a href="/tools/passport-photo/">पासपोर्ट फ़ोटो</a><a href="/calculator/">कैलकुलेटर</a><a href="/mausam/">आज का मौसम</a><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a><a href="/creator-guide/">क्रिएटर गाइड</a><a href="/sarkari-guide/">सरकारी गाइड</a><a href="/tools/">सभी टूल्स →</a></nav><nav aria-label="पढ़ाई"><h4>पढ़ाई</h4><a href="/nibandh/">निबंध</a><a href="/tools/jaadui-slate/">जादुई स्लेट</a><a href="/speech/">भाषण</a><a href="/kahani/">कहानियाँ</a><a href="/kids/">बच्चों की पढ़ाई</a><a href="/nuskhe/">घरेलू नुस्खे</a><a href="/surya-namaskar/">सूर्य नमस्कार</a><a href="/pranayam/">प्राणायाम</a></nav><nav aria-label="त्योहार"><h4>त्योहार</h4><a href="/wishes/">शुभकामनाएँ</a><a href="/festivals/">सभी त्योहार</a><a href="/calendar/2027/">कैलेंडर 2027</a><a href="/wish-card/">बधाई कार्ड</a><a href="/aaj/">आज का दिन</a><a href="/ekadashi/">एकादशी कब है</a><a href="/purnima/">पूर्णिमा / अमावस्या</a></nav><nav aria-label="खेल और ऐप"><h4>खेल और ऐप</h4><a href="/games/">ऑनलाइन गेम्स</a><a href="https://desi-games.nextgrade.in/">देसी गेम्स ऐप</a><a href="https://nanhe-taare.nextgrade.in/">नन्हे तारे (बच्चों का ऐप)</a><a href="https://hisab.nextgrade.in/">हिसाब किताब ऐप</a><a href="https://wishes.nextgrade.in/?from=nextgrade">विश ड्रॉप ऐप</a><a href="/apps/">ऐप्स</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/about/">हमारे बारे में</a><a href="/contact/">संपर्क करें</a><a href="/editorial-policy/">हम कंटेंट कैसे बनाते हैं</a><a href="/privacy-policy/">प्राइवेसी पॉलिसी</a><a href="/terms/">इस्तेमाल की शर्तें</a><a href="/disclaimer/">डिस्क्लेमर</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="en" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Indian festivals, wishes and small useful apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Compress photo to KB</a><a href="/tools/pdf-compress/">Compress PDF</a><a href="/tools/passport-photo/">Passport photo</a><a href="/en/calculator/">Calculators</a><a href="/en/mausam/">Weather today</a><a href="/en/ghoomne-ki-jagah/">Places to visit</a><a href="/en/creator-guide/">Creator guide</a><a href="/en/sarkari-guide/">Government guides</a><a href="/en/tools/">All tools →</a></nav><nav aria-label="Learning"><h4>Learning</h4><a href="/en/nibandh/">Essays</a><a href="/tools/jaadui-slate/">Magic Slate</a><a href="/en/speech/">Speeches</a><a href="/en/kahani/">Stories</a><a href="/en/kids/">Kids learning</a><a href="/en/nuskhe/">Home remedies</a><a href="/en/surya-namaskar/">Surya Namaskar</a><a href="/en/pranayam/">Pranayama</a></nav><nav aria-label="Festivals"><h4>Festivals</h4><a href="/en/wishes/">Wishes</a><a href="/en/festivals/">All festivals</a><a href="/en/calendar/2027/">Calendar 2027</a><a href="/en/wish-card/">Wish card</a><a href="/en/aaj/">Today</a><a href="/en/ekadashi/">Ekadashi dates</a><a href="/en/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games and apps"><h4>Games and apps</h4><a href="/en/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="https://nanhe-taare.nextgrade.in/">Nanhe Taare (kids app)</a><a href="https://hisab.nextgrade.in/">Hisab Kitab app</a><a href="https://wishes.nextgrade.in/?from=nextgrade">Wish Drop app</a><a href="/en/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/en/about/">About NextGrade</a><a href="/en/contact/">Contact us</a><a href="/en/editorial-policy/">How we make content</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/en/terms/">Terms of Use</a><a href="/en/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="hinglish" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/hinglish/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Tyoharon ki jaankari, wishes aur chhote kaam ke apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Photo KB kam karo</a><a href="/tools/pdf-compress/">PDF chhota karo</a><a href="/tools/passport-photo/">Passport photo</a><a href="/hinglish/calculator/">Calculators</a><a href="/hinglish/mausam/">Aaj ka mausam</a><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a><a href="/hinglish/creator-guide/">Creator guide</a><a href="/hinglish/sarkari-guide/">Sarkari guide</a><a href="/hinglish/tools/">Sabhi tools →</a></nav><nav aria-label="Padhai"><h4>Padhai</h4><a href="/hinglish/nibandh/">Nibandh</a><a href="/tools/jaadui-slate/">Jaadui Slate</a><a href="/hinglish/speech/">Bhashan</a><a href="/hinglish/kahani/">Kahaniyan</a><a href="/hinglish/kids/">Bachchon ki padhai</a><a href="/hinglish/nuskhe/">Gharelu nuskhe</a><a href="/hinglish/surya-namaskar/">Surya Namaskar</a><a href="/hinglish/pranayam/">Pranayam</a></nav><nav aria-label="Tyohaar"><h4>Tyohaar</h4><a href="/hinglish/wishes/">Wishes</a><a href="/hinglish/festivals/">Sabhi tyohaar</a><a href="/hinglish/calendar/2027/">Calendar 2027</a><a href="/hinglish/wish-card/">Wish card</a><a href="/hinglish/aaj/">Aaj ka din</a><a href="/hinglish/ekadashi/">Ekadashi kab hai</a><a href="/hinglish/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games aur apps"><h4>Games aur apps</h4><a href="/hinglish/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="https://nanhe-taare.nextgrade.in/">Nanhe Taare (bachchon ka app)</a><a href="https://hisab.nextgrade.in/">Hisab Kitab app</a><a href="https://wishes.nextgrade.in/?from=nextgrade">Wish Drop app</a><a href="/hinglish/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/hinglish/about/">NextGrade ke baare mein</a><a href="/hinglish/contact/">Sampark karein</a><a href="/hinglish/editorial-policy/">Hum content kaise banate hain</a><a href="/hinglish/privacy-policy/">Privacy Policy (Hinglish mein)</a><a href="/hinglish/terms/">Terms of Use (Hinglish mein)</a><a href="/hinglish/disclaimer/">Disclaimer (Hinglish mein)</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="bn" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/bn/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>উৎসবের কথা, শুভেচ্ছা আর ছোট কাজের অ্যাপ।</p></div>
+<nav aria-label="টুলস"><h4>টুলস</h4><a href="/tools/card-print/">কার্ড প্রিন্ট (আধার, PAN)</a><a href="/tools/image-compress/">ছবি KB কম</a><a href="/tools/pdf-compress/">PDF ছোট করুন</a><a href="/tools/passport-photo/">পাসপোর্ট ছবি</a><a href="/bn/calculator/">ক্যালকুলেটর</a><a href="/bn/mausam/">আজকের আবহাওয়া</a><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a><a href="/bn/creator-guide/">ক্রিয়েটর গাইড</a><a href="/bn/sarkari-guide/">সরকারি গাইড</a><a href="/bn/tools/">সব টুলস →</a></nav><nav aria-label="পড়াশোনা"><h4>পড়াশোনা</h4><a href="/bn/nibandh/">রচনা</a><a href="/tools/jaadui-slate/">জাদু স্লেট</a><a href="/bn/speech/">বক্তৃতা</a><a href="/bn/kahani/">গল্প</a><a href="/bn/kids/">ছোটদের পড়া</a><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a><a href="/bn/pranayam/">প্রাণায়াম</a></nav><nav aria-label="উৎসব"><h4>উৎসব</h4><a href="/bn/wishes/">শুভেচ্ছা</a><a href="/bn/festivals/">সব উৎসব</a><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a><a href="/bn/wish-card/">শুভেচ্ছা কার্ড</a><a href="/bn/aaj/">আজকের দিন</a><a href="/bn/ekadashi/">একাদশী কবে</a><a href="/bn/purnima/">পূর্ণিমা / অমাবস্যা</a></nav><nav aria-label="গেম আর অ্যাপ"><h4>গেম আর অ্যাপ</h4><a href="/bn/games/">অনলাইন গেম</a><a href="https://desi-games.nextgrade.in/">দেশি গেমস অ্যাপ</a><a href="https://nanhe-taare.nextgrade.in/">নন্হে তারে (শিশুদের অ্যাপ)</a><a href="https://hisab.nextgrade.in/">হিসাব কিতাব অ্যাপ</a><a href="https://wishes.nextgrade.in/?from=nextgrade">উইশ ড্রপ অ্যাপ</a><a href="/bn/apps/">অ্যাপ</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/bn/about/">আমাদের কথা</a><a href="/bn/contact/">যোগাযোগ</a><a href="/bn/editorial-policy/">আমরা কীভাবে কনটেন্ট তৈরি করি</a><a href="/bn/privacy-policy/">প্রাইভেসি পলিসি</a><a href="/bn/terms/">ব্যবহারের শর্তাবলি</a><a href="/bn/disclaimer/">ডিসক্লেমার</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div>
+<script>(function(){var G={"hi":"hi","en":"en","hinglish":"hinglish","bn":"bn"};function cur(){var q=new URLSearchParams(location.search).get('lang'),h=(document.documentElement.lang||'hi').toLowerCase();if(h==='hi-latn'||q==='hinglish')return 'hinglish';if(h.indexOf('bn')===0)return 'bn';if(h.indexOf('en')===0)return 'en';if(h.indexOf('hi')===0)return 'hi';return G[q]?q:'hi';}
+function apply(){var L=cur();document.querySelectorAll('[data-ngc]').forEach(function(d){d.hidden=d.getAttribute('data-ngc')!==L;});}
+apply();document.addEventListener('DOMContentLoaded',apply);document.querySelectorAll('.ngc .theme-btn').forEach(function(b){b.addEventListener('click',function(){var r=document.documentElement,t=r.getAttribute('data-theme'),d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=d?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('ng-theme',n)}catch(e){}});});new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});var sec=location.pathname.split('/')[1];document.querySelectorAll('.ngc .nav-group').forEach(function(g){if(g.querySelector('a[href$="/'+sec+'/"]'))g.querySelector('summary').setAttribute('aria-current','page');});
+document.querySelectorAll('.ngc .lang-menu a[hreflang]').forEach(function(a){var code={hi:'hi',en:'en','hi-Latn':'hinglish',bn:'bn'}[a.getAttribute('hreflang')];if(!code)return;a.addEventListener('click',function(e){e.preventDefault();var u=new URL(location.href);u.searchParams.set('lang',G[code]||code);location.href=u.toString();});});
+document.querySelectorAll('.ngc .menu-btn').forEach(function(b){var box=b.closest('.ngc');b.addEventListener('click',function(e){e.stopPropagation();var o=!box.classList.contains('menu-open');box.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',String(o));b.textContent=o?'✕':'☰';});});
+document.addEventListener('click',function(e){document.querySelectorAll('.ngc details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});document.querySelectorAll('.ngc.menu-open').forEach(function(box){if(!e.target.closest('.nav')){box.classList.remove('menu-open');var b=box.querySelector('.menu-btn');if(b){b.textContent='☰';b.setAttribute('aria-expanded','false');}}});});})();</script>
+</body>
+</html>

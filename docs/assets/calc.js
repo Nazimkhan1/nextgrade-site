@@ -366,6 +366,50 @@
       if (r > 0) html += row(S('double', 'Years to double (rule of 72)'), fmt(72 / r, 1));
       show(html);
     },
+    ssy: function () {
+      var d = num('d'), r = num('r'), y = Math.round(num('y'));
+      if (isNaN(d) || isNaN(r) || d <= 0) return err(S('fill', 'Please fill the yearly deposit, rate and year.'));
+      if (d < 250 || d > 150000) return err(S('range', 'Sukanya accounts allow only ₹250 to ₹1,50,000 a year.'));
+      var q = r / 100, v15 = q === 0 ? d * 15 : d * ((Math.pow(1 + q, 15) - 1) / q) * (1 + q), m = v15 * Math.pow(1 + q, 6); // 15 yearly deposits at the start of the year, then 6 years of interest only
+      var html = row(S('maturity', 'Maturity amount'), '₹ ' + fmt(m, 0), true) + row(S('invested', 'You deposit in total'), '₹ ' + fmt(d * 15, 0)) + row(S('interest', 'Interest earned'), '₹ ' + fmt(m - d * 15, 0));
+      if (!isNaN(y) && y > 2014 && y < 2100) html += row(S('lastDep', 'Year of the last deposit'), String(y + 14)) + row(S('matYear', 'Year the account matures'), String(y + 21));
+      show(html);
+    },
+    nps: function () {
+      var m = num('m'), a = Math.round(num('a')), r = num('r'), ar = num('ar'), govt = val('sec') === 'govt';
+      if (isNaN(m) || isNaN(a) || isNaN(r) || m <= 0) return err(S('fill', 'Please fill the monthly contribution, age and return.'));
+      if (a < 18 || a > 59) return err(S('age', 'Age should be between 18 and 59.'));
+      if (isNaN(ar) || ar < 0) ar = 6;
+      var n = (60 - a) * 12, i = r / 1200, c = i === 0 ? m * n : m * ((Math.pow(1 + i, n) - 1) / i) * (1 + i); // start-of-month contributions
+      var lumpPct = govt ? 0.6 : 0.8, lump = c * lumpPct, ann = c - lump;
+      show(row(S('corpus', 'Total fund at 60'), '₹ ' + fmt(c, 0), true) + row(S('invested', 'You put in'), '₹ ' + fmt(m * n, 0)) + row(S('gain', 'Estimated growth'), '₹ ' + fmt(c - m * n, 0)) +
+        row(S('lump', 'Lump sum') + ' (' + Math.round(lumpPct * 100) + '%)', '₹ ' + fmt(lump, 0)) + row(S('annuity', 'Goes to annuity') + ' (' + Math.round((1 - lumpPct) * 100) + '%)', '₹ ' + fmt(ann, 0)) +
+        row(S('pension', 'Monthly pension'), '<b>₹ ' + fmt(ann * ar / 1200, 0) + '</b>', true) + '<p class="calc-note">' + S('note', 'Returns are not guaranteed.') + '</p>');
+    },
+    duedate: function () {
+      var l = val('lmp'), c = Math.round(num('c'));
+      if (!l) return err(S('need', 'Please choose the first day of your last period.'));
+      if (isNaN(c)) c = 28;
+      if (c < 21 || c > 45) return err(S('cycle', 'Enter a cycle between 21 and 45 days.'));
+      var p = l.split('-'), L = Date.UTC(+p[0], +p[1] - 1, +p[2]), t = new Date(), T = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()), D = 86400000;
+      if (isNaN(L)) return err(S('need', 'Please choose a valid date.'));
+      if (L > T) return err(S('future', 'This date is after today.'));
+      var g = Math.round((T - L) / D) - (c - 28); // gestational age in days, adjusted for cycle length
+      if (g > 44 * 7) return err(S('old', 'This date is more than 44 weeks ago.'));
+      var lang = (document.documentElement.lang || 'en').slice(0, 2), loc = lang === 'hi' ? 'hi-IN' : lang === 'bn' ? 'bn-IN' : 'en-IN';
+      var F = function (ms) { return new Date(ms).toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); };
+      var off = (c - 28) * D, due = L + 280 * D + off, at = function (w, d) { return L + (w * 7 + (d || 0)) * D + off; };
+      var html = row(S('due', 'Estimated due date'), '<b>' + F(due) + '</b>', true);
+      if (g >= 0) {
+        var tri = g < 98 ? S('t1', 'First trimester') : g < 196 ? S('t2', 'Second trimester') : S('t3', 'Third trimester');
+        html += row(S('now', 'Pregnancy today'), Math.floor(g / 7) + ' ' + S('weeks', 'weeks') + ' ' + (g % 7) + ' ' + S('days', 'days')) + row(S('tri', 'Trimester'), tri);
+        if (due >= T) html += row(S('left', 'Days to the due date'), fmt(Math.round((due - T) / D), 0));
+      }
+      html += row(S('conc', 'Likely conception date'), F(at(2))) + row(S('nt', 'NT scan'), F(at(11)) + ' ' + S('to', 'to') + ' ' + F(at(13, 6))) +
+        row(S('anom', 'Anomaly scan'), F(at(18)) + ' ' + S('to', 'to') + ' ' + F(at(22))) + row(S('term', 'Full term from'), F(at(37))) +
+        '<p class="calc-note">' + S('note', 'This is only an estimate.') + '</p>';
+      show(html);
+    },
     rd: function () {
       var m = num('m'), r = num('r'), months = num('n');
       if (isNaN(m) || isNaN(r) || isNaN(months) || m <= 0 || months <= 0) return err(S('fill', 'Please fill the monthly deposit, rate and months.'));

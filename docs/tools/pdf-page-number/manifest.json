@@ -1,0 +1,16 @@
+{
+  "name": "PDF Page Number — NextGrade Tools",
+  "short_name": "PDF Page No.",
+  "description": "Add page numbers to any PDF: bottom or top, Page 1 of 10, skip the cover. Free, nothing is uploaded.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e3fafc",
+  "theme_color": "#0b7285",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

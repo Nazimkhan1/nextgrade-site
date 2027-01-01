@@ -1,0 +1,713 @@
+<!doctype html>
+<html data-prerendered="hi" lang="hi">
+<head>
+<!-- Google Analytics: counts visitors and tool downloads only --><script>(function(){if(!/(^|\.)nextgrade\.in$/.test(location.hostname))return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-NJ43J91EBJ';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-NJ43J91EBJ');var c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{if(this.download){var m=/\.([a-z0-9]{2,5})$/i.exec(this.download);gtag('event','tool_download',{tool_path:location.pathname,file_type:m?m[1].toLowerCase():''});}}catch(e){}return c.apply(this,arguments);};})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Watermark लगाएँ — PDF और फ़ोटो पर, Aadhaar कॉपी सुरक्षित | NextGrade</title>
+<meta name="description" content="PDF या फ़ोटो पर अपना watermark लगाएँ — “Only for KYC” या दुकान का नाम, हिंदी-English में, तिरछा, पूरे पेज पर या कोने में। Free, कुछ अपलोड नहीं होता।">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="canonical" href="https://nextgrade.in/tools/watermark/">
+<meta property="og:title" content="Watermark लगाएँ — PDF और फ़ोटो पर | NextGrade">
+<meta property="og:image" content="https://nextgrade.in/og-image.jpg">
+<meta name="google-adsense-account" content="ca-pub-4135041725422483">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4135041725422483" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/css/6a45250a9a38.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Watermark Maker — PDF and Photo","url":"https://nextgrade.in/tools/watermark/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["hi","en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"NextGrade","url":"https://nextgrade.in/"}}</script>
+<script type="application/ld+json" id="faqLd"></script>
+<style>
+:root { --bg: #edf2ff; --card: #fff; --ink: #14213d; --muted: #4f5b7a; --brand: #3b5bdb; --line: #d0dcff; --soft: #f5f7ff; --ok: #2b8a3e; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px 24px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 8px; }
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 21px; color: var(--ink); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
+select, button, input { font: inherit; }
+.langsel { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+h1 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; margin: 6px 0 4px; }
+.sub { color: var(--muted); margin: 0 0 10px; }
+.privacy { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin: 14px 0; box-shadow: 0 6px 20px rgba(59, 91, 219, .08); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.big { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1 1 180px; padding: 15px; font-size: 18px; font-weight: 800; border: 0; border-radius: 16px; background: var(--brand); color: #fff; cursor: pointer; }
+.big:disabled { opacity: .5; cursor: default; }
+.btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 12px; padding: 8px 12px; cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block; }
+.chip { border: 1px solid var(--line); background: var(--soft); border-radius: 999px; padding: 5px 11px; cursor: pointer; font-size: 14px; }
+.drop { margin-top: 12px; border: 2px dashed var(--line); border-radius: 16px; padding: 18px; text-align: center; color: var(--muted); }
+.drop.over { border-color: var(--brand); background: var(--soft); }
+@media (pointer: coarse) { .drop { display: none; } }
+label.f { display: block; font-weight: 700; margin: 12px 0 4px; }
+input[type=text] { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 17px; }
+input[type=range] { width: 100%; accent-color: var(--brand); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
+@media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg button { flex: 1 1 90px; border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 9px 8px; cursor: pointer; font-weight: 600; }
+.seg button[aria-pressed=true] { background: var(--brand); color: #fff; border-color: var(--brand); }
+.sw { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line); cursor: pointer; }
+.sw[aria-pressed=true] { box-shadow: 0 0 0 3px var(--brand); }
+.pv { margin-top: 12px; text-align: center; background: repeating-conic-gradient(#f1f3f5 0 25%, #fff 0 50%) 0 0 / 20px 20px; border: 1px solid var(--line); border-radius: 14px; padding: 8px; }
+.pv canvas { max-width: 100%; height: auto; box-shadow: 0 2px 10px rgba(0, 0, 0, .15); background: var(--card); }
+.meta { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+.note { border-radius: 12px; padding: 10px 12px; margin: 10px 0; font-size: 15px; }
+.note.err { background: #fff5f5; border: 1px solid #ffc9c9; color: #a61e1e; }
+.note.tip { background: var(--soft); border: 1px solid #ffe066; }
+.note.okay { background: var(--soft); border: 1px solid #b2f2bb; }
+.hidden { display: none !important; }
+.info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif; font-size: 22px; margin: 8px 0 6px; }
+details.faq { border-top: 1px solid var(--line); padding: 8px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin: 18px 0; }
+footer a { color: var(--muted); }
+#selftest { white-space: pre-wrap; background: #111; color: #9f9; padding: 10px; font-size: 12px; border-radius: 8px; }
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('ng-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script><style id="ngc-css">.ngc{font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.7;color:var(--text);-webkit-text-size-adjust:100%}.ngc *{box-sizing:border-box}.ngc a{color:var(--brand)}.ngc[hidden]{display:none!important}.ngc-top{position:sticky;top:0;z-index:1000}.ngc{width:100%;align-self:stretch;flex:0 0 auto;text-align:left}.ngc .site-head,.ngc .site-foot{display:block;margin:0;justify-content:initial;align-items:initial}.ngc .site-head{position:relative;background:var(--bg);padding:0}.ngc details{background:none;border:0;padding:0;margin:0;border-radius:0;box-shadow:none}.ngc summary{background:none;border:0;margin:0}.ngc ul,.ngc li{margin:0}.ngc h4{font-family:inherit;line-height:1.3}.ngc nav{background:none;border:0;padding:0}.ngc .site-foot{text-align:left}.ngc .theme-btn{display:none}
+.ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  --max: 1080px;
+}
+@media (prefers-color-scheme: dark){.ngc{
+    --bg: #17120e;
+    --surface: #211a14;
+    --text: #f4ebe1;
+    --muted: #b9a998;
+    --line: #3a2f25;
+    --brand: #ff8a4c;
+    --brand-ink: #1b120b;
+    --accent: #b197fc;
+    --soft: #2b2017;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }}
+:root[data-theme="light"] .ngc{
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --line: #eadfce;
+  --brand: #d9480f;
+  --brand-ink: #ffffff;
+  --accent: #7048e8;
+  --soft: #fff0e3;
+  --shadow: 0 6px 24px rgba(80, 40, 0, 0.08);
+  color-scheme: light;
+}
+:root[data-theme="dark"] .ngc{
+  --bg: #17120e;
+  --surface: #211a14;
+  --text: #f4ebe1;
+  --muted: #b9a998;
+  --line: #3a2f25;
+  --brand: #ff8a4c;
+  --brand-ink: #1b120b;
+  --accent: #b197fc;
+  --soft: #2b2017;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+.ngc .theme-btn{ display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+.ngc .theme-btn:hover{ border-color: var(--brand); }
+.ngc .theme-btn .t-sun{ display: none; }
+:root[data-theme="dark"] .ngc .theme-btn .t-sun{ display: inline; }
+:root[data-theme="dark"] .ngc .theme-btn .t-moon{ display: none; }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ngc .theme-btn .t-sun{ display: inline; }:root:not([data-theme="light"]) .ngc .theme-btn .t-moon{ display: none; }}
+.ngc .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+.ngc .site-head{ position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.ngc .site-head .wrap{ display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+.ngc .logo{ display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+.ngc .logo-mark{ width: 34px; height: 34px; display: block; filter: drop-shadow(0 3px 6px rgba(217, 72, 15, 0.3)); }
+.ngc .logo b{ color: #e8590c; font-weight: 800; }
+.ngc .nav{ display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
+.ngc .nav > a,.ngc .nav-group > summary{ color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.ngc .nav-group > summary{ list-style: none; display: flex; align-items: center; gap: 4px; user-select: none; }
+.ngc .nav-group > summary::-webkit-details-marker{ display: none; }
+.ngc .nav-group > summary::after{ content: '▾'; font-size: 11px; color: var(--muted); transition: transform .15s; }
+.ngc .nav-group[open] > summary::after{ transform: rotate(180deg); }
+.ngc .nav > a:hover,.ngc .nav > a[aria-current="page"],.ngc .nav-group > summary:hover,.ngc .nav-group > summary[aria-current="page"],.ngc .nav-group[open] > summary{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group{ position: relative; }
+.ngc .nav-group ul{ position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; list-style: none; margin: 0; padding: 6px; min-width: 210px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);; max-height: calc(100vh - 90px); overflow-y: auto; overscroll-behavior: contain; }
+.ngc .nav-group li a{ display: block; padding: 9px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.ngc .nav-group li a:hover,.ngc .nav-group li a:focus-visible{ background: var(--soft); color: var(--brand); }
+.ngc .nav-group li a[aria-current="page"]{ color: var(--brand); }
+.ngc .nav-group li:first-child a{ border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; margin-bottom: 4px; }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: column; align-items: flex-start; padding-top: 8px; padding-bottom: 8px; gap: 4px; }.ngc .nav{ margin-left: -10px; }.ngc .nav > a,.ngc .nav-group > summary{ font-size: 14px; padding: 5px 8px; }.ngc .nav-group{ position: static; }.ngc .nav-group ul{ left: 16px; right: 16px; top: 100%; min-width: 0; }.ngc .nav-group li a{ white-space: normal; }}
+.ngc .site-foot{ border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0; font-size: 15px; color: var(--muted); }
+.ngc .site-foot .wrap{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.ngc .site-foot nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+.ngc .site-foot a{ color: var(--muted); }
+.ngc .head-right{ display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.ngc .lang-menu{ position: relative; }
+.ngc .lang-menu summary{ list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); white-space: nowrap; }
+.ngc .lang-menu summary::-webkit-details-marker{ display: none; }
+.ngc .lang-menu summary::after{ content: '▾'; font-size: 12px; color: var(--muted); }
+.ngc .lang-menu[open] summary{ border-color: var(--brand); }
+.ngc .lang-menu ul{ position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; list-style: none; margin: 0; padding: 6px; min-width: 160px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.ngc .lang-menu li a{ display: block; padding: 8px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; }
+.ngc .lang-menu li a:hover{ background: var(--soft); }
+.ngc .lang-menu li a[aria-current="true"]{ color: var(--brand); }
+@media (max-width: 640px){.ngc .site-head .wrap{ position: relative; }.ngc .head-right{ width: 100%; }.ngc .lang-menu{ position: absolute; top: 8px; right: 16px; }}
+.ngc .menu-btn{ display: none; }
+.ngc .site-foot{ background: var(--surface); }
+@media (max-width: 640px){.ngc .site-head .wrap{ flex-direction: row; align-items: center; flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; min-height: 56px; }.ngc .head-right{ width: auto; gap: 6px; }.ngc .lang-menu{ position: relative; top: auto; right: auto; }.ngc .menu-btn{ display: grid; place-items: center; width: 42px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 20px; cursor: pointer; }.ngc .nav{ display: none; }.ngc.menu-open .nav{ display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 10px 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(0, 0, 0, .12); max-height: calc(100vh - 56px); overflow-y: auto; }.ngc.menu-open .nav > a,.ngc.menu-open .nav-group > summary{ font-size: 16px; padding: 12px 12px; }.ngc.menu-open .nav-group ul{ position: static; box-shadow: none; border: 0; padding: 0 0 6px 12px; background: transparent;; max-height: none; overflow: visible; }.ngc.menu-open .nav-group li:first-child a{ border-bottom: 0; margin-bottom: 0; }}
+.ngc main > .wrap > section:not([class]){ padding: 10px 0; }
+.ngc main > .wrap > section > h2:first-child{ margin-top: 22px; }
+.ngc .site-foot{ padding: 36px 0 24px; }
+.ngc .site-foot .wrap{ display: block; }
+.ngc .foot-cols{ display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 24px; }
+.ngc .foot-cols h4{ margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--text); }
+.ngc .foot-cols nav{ display: flex; flex-direction: column; gap: 8px; }
+.ngc .foot-cols nav a{ text-decoration: none; }
+.ngc .foot-cols nav a:hover{ color: var(--brand); }
+.ngc .foot-brand .logo{ text-decoration: none; }
+.ngc .foot-brand p{ margin: 10px 0 0; font-size: 14px; line-height: 1.6; max-width: 280px; }
+.ngc .foot-bottom{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
+.ngc .foot-bottom nav{ display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 900px){.ngc .foot-cols{ grid-template-columns: 1fr 1fr; }.ngc .foot-brand{ grid-column: 1 / -1; }}
+.ngc .foot-bottom a{ text-decoration: none; }
+.ngc .foot-bottom a:hover{ color: var(--brand); }
+@media (max-width: 440px){.ngc .head-right{ gap: 5px; }.ngc .lang-menu summary{ padding: 6px 9px; gap: 4px; }.ngc .theme-btn,.ngc .menu-btn{ width: 36px; height: 36px; }.ngc .lang-menu summary::after{ display: none; }}
+@media (max-width: 400px){.ngc .logo{ font-size: 18px; gap: 6px; }.ngc .logo-mark{ width: 30px; height: 30px; }}</style><style id="ngc-tool">header:not(.site-head):has(> a.brand):has(> select.langsel){display:none!important}footer:not(.site-foot){display:none!important}header:not(.site-head)>a.brand,header:not(.site-head) select.langsel{display:none!important}:where(h1,h2,h3):not(.ngc *){font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif!important;letter-spacing:-.01em}:where(h1):not(.ngc *){font-weight:800}.ng-busy{width:22px;height:22px;border:3px solid #eadfce;border-top-color:#e8590c;border-radius:50%;animation:ngbusy .8s linear infinite;flex:none;align-self:center;margin-right:4px}.ng-busy[hidden]{display:none!important}@keyframes ngbusy{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.ng-busy{animation-duration:2.4s}}</style><script>(function(){var n=0,t=0;function show(o){document.querySelectorAll('.ng-busy').forEach(function(b){b.hidden=!o;});}
+window.ngBusy=function(p){if(!p||typeof p.then!=='function')return p;n++;if(!t)t=setTimeout(function(){t=0;if(n)show(true);},150);var done=function(){n--;if(!n){if(t){clearTimeout(t);t=0;}show(false);}};p.then(done,done);return p;};})();</script><style id="ngc-colors">@media (prefers-color-scheme: light){:root:root:not([data-theme=dark]){--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#fffaf3!important}}@media (prefers-color-scheme: dark){:root:root:not([data-theme=light]){--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html:not([data-theme=light]),html:not([data-theme=light]) body{background:#17120e!important}}:root:root[data-theme=light]{--bg:#fffaf3!important;--bg2:#fff0e3!important;--green:#fffaf3!important;--green2:#fff0e3!important;--card:#ffffff!important;--ink:#2b2118!important;--muted:#6f6257!important;--line:#eadfce!important;--soft:#fff0e3!important;--brand:#d9480f!important;--brand2:#f76707!important;--gold:#d9480f!important}html[data-theme=light],html[data-theme=light] body{background:#fffaf3!important}:root:root[data-theme=dark]{--bg:#17120e!important;--bg2:#211a14!important;--card:#211a14!important;--ink:#f4ebe1!important;--muted:#b9a998!important;--line:#3a2f25!important;--soft:#2b2017!important;--brand:#e8590c!important;--brand2:#ff8a4c!important;--gold:#ff8a4c!important}html[data-theme=dark],html[data-theme=dark] body{background:#17120e!important}:where(button,select,input,textarea):where(:not(.ngc *)){color:var(--ink,inherit)}</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c79c0e96af3466f826210eb91f124a0"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<div class="ngc ngc-top" data-ngc="hi"><header class="site-head"><div class="wrap">
+<a class="logo" href="/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="काम चल रहा है…" title="काम चल रहा है…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/">होम</a><details class="nav-group"><summary>कहानियाँ</summary><ul><li><a href="/kahani/">सभी कहानियाँ</a></li><li><a href="/kahani/panchatantra/">पंचतंत्र</a></li><li><a href="/kahani/akbar-birbal/">अकबर-बीरबल</a></li><li><a href="/kahani/tenali-raman/">तेनाली राम</a></li><li><a href="/kahani/jataka/">जातक कथाएँ</a></li><li><a href="/kahani/aesop/">ईसप की कहानियाँ</a></li><li><a href="/kahani/lok-katha/">लोक कथाएँ</a></li></ul></details><details class="nav-group"><summary>पढ़ाई</summary><ul><li><a href="/nibandh/">निबंध</a></li><li><a href="/speech/">भाषण</a></li><li><a href="/paheliyan/">पहेलियाँ</a></li><li><a href="/full-form/">फुल फॉर्म</a></li><li><a href="/naam/">बच्चों के नाम</a></li><li><a href="/vilom-shabd/">विलोम शब्द</a></li><li><a href="/paryayvachi-shabd/">पर्यायवाची शब्द</a></li><li><a href="/muhavare/">मुहावरे</a></li><li><a href="/application/">एप्लीकेशन फ़ॉर्मेट</a></li></ul></details><details class="nav-group"><summary>त्योहार</summary><ul><li><a href="/festivals/">सभी त्योहार</a></li><li><a href="/festivals/2027/">त्योहार 2027 कब है</a></li><li><a href="/kitne-din-baaki/">कितने दिन बाक़ी</a></li><li><a href="/calendar/2027/">कैलेंडर 2027</a></li><li><a href="/holidays/2027/">छुट्टियाँ 2027</a></li><li><a href="/bangla-tarikh/">आज की बांग्ला तारीख़</a></li><li><a href="/wishes/">शुभकामनाएँ</a></li><li><a href="/wish-card/">बधाई कार्ड</a></li><li><a href="/shaadi-card/">शादी कार्ड</a></li><li><a href="/naam-wali-image/">नाम वाली इमेज</a></li><li><a href="/islamic-calendar/">इस्लामी कैलेंडर</a></li></ul></details><details class="nav-group"><summary>गेम्स</summary><ul><li><a href="/games/">सभी गेम्स</a></li><li><a href="/khel/">देसी खेलों के नियम</a></li></ul></details><details class="nav-group"><summary>सीखो-खेलो</summary><ul><li><a href="/kids/">सभी विषय</a></li><li><a href="/kids/ginti/">गिनती 1 से 100</a></li><li><a href="/kids/pahade/">पहाड़े 2 से 20</a></li><li><a href="/kids/abc/">ABC — अंग्रेज़ी अक्षर</a></li><li><a href="/kids/hindi-varnamala/">क-ख-ग — हिंदी वर्णमाला</a></li><li><a href="/kids/barakhadi/">बारहखड़ी (क का कि की)</a></li><li><a href="/kids/matra/">मात्रा वाले शब्द</a></li><li><a href="/kids/bangla-bornomala/">बांग्ला वर्णमाला (অ-আ-ক-খ)</a></li><li><a href="/kids/urdu-haroof/">उर्दू हुरूफ़ (अलिफ़ बे पे)</a></li><li><a href="/tools/jaadui-slate/?lang=hi">जादुई स्लेट</a></li></ul></details><details class="nav-group"><summary>टूल्स</summary><ul><li><a href="/tools/">सभी टूल्स</a></li><li><a href="/tools/card-print/?lang=hi">कार्ड प्रिंट (आधार, PAN)</a></li><li><a href="/calculator/">कैलकुलेटर</a></li><li><a href="/mausam/">मौसम</a></li><li><a href="/sarkari-guide/">सरकारी गाइड</a></li><li><a href="/kaise-karein/">कैसे करें</a></li><li><a href="/number-in-words/">नंबर शब्दों में</a></li><li><a href="/desi-naap/">देसी नाप-तोल</a></li><li><a href="/ghar-banane-ka-kharcha/">घर बनाने का ख़र्च</a></li><li><a href="/solar-calculator/">सोलर कैलकुलेटर</a></li><li><a href="/inverter-calculator/">इन्वर्टर कैलकुलेटर</a></li><li><a href="/rto/">RTO कोड</a></li><li><a href="/time/">दुनिया का समय</a></li><li><a href="/sunrise-sunset/">सूर्योदय-सूर्यास्त तुलना</a></li><li><a href="/currency/">विदेशी मुद्रा → रुपया</a></li><li><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a></li><li><a href="/nuskhe/">घरेलू नुस्खे</a></li><li><a href="/surya-namaskar/">सूर्य नमस्कार</a></li><li><a href="/pranayam/">प्राणायाम</a></li><li><a href="/apps/">ऐप्स</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="भाषा">🌐 <span>हिंदी</span></summary><ul><li><a href="/tools/watermark/?lang=hi" hreflang="hi" lang="hi" aria-current="true">हिंदी ✓</a></li><li><a href="/tools/watermark/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/watermark/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/watermark/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="डार्क / लाइट मोड" title="डार्क / लाइट मोड"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="मेनू">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="en" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/en/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="Working…" title="Working…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/en/">Home</a><details class="nav-group"><summary>Stories</summary><ul><li><a href="/en/kahani/">All stories</a></li><li><a href="/en/kahani/panchatantra/">Panchatantra</a></li><li><a href="/en/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/en/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/en/kahani/jataka/">Jataka Tales</a></li><li><a href="/en/kahani/aesop/">Aesop's Fables</a></li><li><a href="/en/kahani/lok-katha/">Folk Tales</a></li></ul></details><details class="nav-group"><summary>Study</summary><ul><li><a href="/en/nibandh/">Essays</a></li><li><a href="/en/speech/">Speeches</a></li><li><a href="/en/paheliyan/">Riddles</a></li><li><a href="/en/full-form/">Full Forms</a></li><li><a href="/en/naam/">Baby Names</a></li><li><a href="/en/vilom-shabd/">Vilom Shabd</a></li><li><a href="/en/paryayvachi-shabd/">Paryayvachi Shabd</a></li><li><a href="/en/muhavare/">Muhavare</a></li><li><a href="/en/application/">Application formats</a></li></ul></details><details class="nav-group"><summary>Festivals</summary><ul><li><a href="/en/festivals/">All festivals</a></li><li><a href="/en/festivals/2027/">Festival dates 2027</a></li><li><a href="/en/kitne-din-baaki/">Days left</a></li><li><a href="/en/calendar/2027/">Calendar 2027</a></li><li><a href="/en/holidays/2027/">Holidays 2027</a></li><li><a href="/en/bangla-tarikh/">Bangla date today</a></li><li><a href="/en/wishes/">Wishes</a></li><li><a href="/en/wish-card/">Wish Card</a></li><li><a href="/en/shaadi-card/">Shaadi Card</a></li><li><a href="/en/naam-wali-image/">Name on image</a></li><li><a href="/en/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/en/games/">All games</a></li><li><a href="/en/khel/">Rules of desi games</a></li></ul></details><details class="nav-group"><summary>Learn &amp; Play</summary><ul><li><a href="/en/kids/">All topics</a></li><li><a href="/en/kids/ginti/">Numbers 1 to 100</a></li><li><a href="/en/kids/pahade/">Tables 2 to 20</a></li><li><a href="/en/kids/abc/">ABC — Alphabet</a></li><li><a href="/en/kids/hindi-varnamala/">Hindi Alphabet (Varnamala)</a></li><li><a href="/en/kids/barakhadi/">Hindi Barakhadi (Ka Kaa Ki Kee)</a></li><li><a href="/en/kids/matra/">Hindi Matra Words</a></li><li><a href="/en/kids/bangla-bornomala/">Bengali Alphabet (Bornomala)</a></li><li><a href="/en/kids/urdu-haroof/">Urdu Alphabet (Alif Be Pe)</a></li><li><a href="/tools/jaadui-slate/?lang=en">Magic Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/en/tools/">All tools</a></li><li><a href="/tools/card-print/?lang=en">Card print (Aadhaar, PAN)</a></li><li><a href="/en/calculator/">Calculators</a></li><li><a href="/en/mausam/">Weather</a></li><li><a href="/en/sarkari-guide/">Government guides</a></li><li><a href="/en/kaise-karein/">How-to guides</a></li><li><a href="/en/number-in-words/">Number in words</a></li><li><a href="/en/desi-naap/">Desi units</a></li><li><a href="/en/ghar-banane-ka-kharcha/">House construction cost</a></li><li><a href="/en/solar-calculator/">Solar calculator</a></li><li><a href="/en/inverter-calculator/">Inverter calculator</a></li><li><a href="/en/rto/">RTO codes</a></li><li><a href="/en/time/">World time</a></li><li><a href="/en/sunrise-sunset/">Sunrise-sunset compare</a></li><li><a href="/en/currency/">Currency to rupee</a></li><li><a href="/en/ghoomne-ki-jagah/">Places to visit</a></li><li><a href="/en/nuskhe/">Home remedies</a></li><li><a href="/en/surya-namaskar/">Surya Namaskar</a></li><li><a href="/en/pranayam/">Pranayam</a></li><li><a href="/en/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Language">🌐 <span>English</span></summary><ul><li><a href="/tools/watermark/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/watermark/?lang=en" hreflang="en" lang="en" aria-current="true">English ✓</a></li><li><a href="/tools/watermark/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/watermark/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="hinglish" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/hinglish/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="Kaam chal raha hai…" title="Kaam chal raha hai…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/hinglish/">Home</a><details class="nav-group"><summary>Kahaniyan</summary><ul><li><a href="/hinglish/kahani/">Sabhi kahaniyan</a></li><li><a href="/hinglish/kahani/panchatantra/">Panchatantra</a></li><li><a href="/hinglish/kahani/akbar-birbal/">Akbar-Birbal</a></li><li><a href="/hinglish/kahani/tenali-raman/">Tenali Raman</a></li><li><a href="/hinglish/kahani/jataka/">Jataka Kathayein</a></li><li><a href="/hinglish/kahani/aesop/">Aesop ki Kahaniyan</a></li><li><a href="/hinglish/kahani/lok-katha/">Lok Kathayein</a></li></ul></details><details class="nav-group"><summary>Padhai</summary><ul><li><a href="/hinglish/nibandh/">Nibandh</a></li><li><a href="/hinglish/speech/">Bhashan</a></li><li><a href="/hinglish/paheliyan/">Paheliyan</a></li><li><a href="/hinglish/full-form/">Full Forms</a></li><li><a href="/hinglish/naam/">Baby Names</a></li></ul></details><details class="nav-group"><summary>Tyohaar</summary><ul><li><a href="/hinglish/festivals/">Sabhi tyohaar</a></li><li><a href="/hinglish/festivals/2027/">Tyohaar 2027 kab hai</a></li><li><a href="/hinglish/kitne-din-baaki/">Kitne din baaki</a></li><li><a href="/hinglish/calendar/2027/">Calendar 2027</a></li><li><a href="/hinglish/holidays/2027/">Chhuttiyan 2027</a></li><li><a href="/hinglish/bangla-tarikh/">Aaj ki Bangla tarikh</a></li><li><a href="/hinglish/wishes/">Wishes</a></li><li><a href="/hinglish/wish-card/">Wish Card</a></li><li><a href="/hinglish/shaadi-card/">Shaadi Card</a></li><li><a href="/hinglish/naam-wali-image/">Naam wali image</a></li><li><a href="/hinglish/islamic-calendar/">Islamic calendar</a></li></ul></details><details class="nav-group"><summary>Games</summary><ul><li><a href="/hinglish/games/">Sabhi games</a></li><li><a href="/hinglish/khel/">Desi khelon ke niyam</a></li></ul></details><details class="nav-group"><summary>Seekho-Khelo</summary><ul><li><a href="/hinglish/kids/">Sabhi topics</a></li><li><a href="/hinglish/kids/ginti/">Ginti 1 se 100</a></li><li><a href="/hinglish/kids/pahade/">Pahade 2 se 20</a></li><li><a href="/hinglish/kids/abc/">ABC Alphabet</a></li><li><a href="/hinglish/kids/hindi-varnamala/">Ka Kha Ga — Hindi Varnamala</a></li><li><a href="/hinglish/kids/barakhadi/">Barakhadi — Ka Kaa Ki Kee</a></li><li><a href="/hinglish/kids/matra/">Matra wale Shabd</a></li><li><a href="/hinglish/kids/bangla-bornomala/">Bangla Bornomala</a></li><li><a href="/hinglish/kids/urdu-haroof/">Urdu Haroof — Alif Be Pe</a></li><li><a href="/tools/jaadui-slate/?lang=hinglish">Jaadui Slate</a></li></ul></details><details class="nav-group"><summary>Tools</summary><ul><li><a href="/hinglish/tools/">Sabhi tools</a></li><li><a href="/tools/card-print/?lang=hinglish">Card print (Aadhaar, PAN)</a></li><li><a href="/hinglish/calculator/">Calculators</a></li><li><a href="/hinglish/mausam/">Mausam</a></li><li><a href="/hinglish/sarkari-guide/">Sarkari guide</a></li><li><a href="/hinglish/kaise-karein/">Kaise karein</a></li><li><a href="/hinglish/number-in-words/">Number in words</a></li><li><a href="/hinglish/desi-naap/">Desi naap-tol</a></li><li><a href="/hinglish/ghar-banane-ka-kharcha/">Ghar banane ka kharcha</a></li><li><a href="/hinglish/solar-calculator/">Solar calculator</a></li><li><a href="/hinglish/inverter-calculator/">Inverter calculator</a></li><li><a href="/hinglish/rto/">RTO code</a></li><li><a href="/hinglish/time/">Duniya ka time</a></li><li><a href="/hinglish/sunrise-sunset/">Sunrise-sunset tulna</a></li><li><a href="/hinglish/currency/">Videshi currency → Rupaya</a></li><li><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a></li><li><a href="/hinglish/nuskhe/">Gharelu nuskhe</a></li><li><a href="/hinglish/surya-namaskar/">Surya Namaskar</a></li><li><a href="/hinglish/pranayam/">Pranayam</a></li><li><a href="/hinglish/apps/">Apps</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="Bhasha">🌐 <span>Hinglish</span></summary><ul><li><a href="/tools/watermark/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/watermark/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/watermark/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn" aria-current="true">Hinglish ✓</a></li><li><a href="/tools/watermark/?lang=bn" hreflang="bn" lang="bn">বাংলা</a></li></ul></details><button class="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">☰</button></div>
+</div></header></div><div class="ngc ngc-top" data-ngc="bn" hidden><header class="site-head"><div class="wrap">
+<a class="logo" href="/bn/" aria-label="NextGrade"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Next<b>Grade</b></span></a>
+<div class="head-right"><span class="ng-busy" role="status" aria-label="কাজ চলছে…" title="কাজ চলছে…" hidden></span><nav class="nav" id="main-nav" aria-label="Main"><a href="/bn/">হোম</a><details class="nav-group"><summary>গল্প</summary><ul><li><a href="/bn/kahani/">সব গল্প</a></li><li><a href="/bn/kahani/panchatantra/">পঞ্চতন্ত্র</a></li><li><a href="/bn/kahani/akbar-birbal/">আকবর-বীরবল</a></li><li><a href="/bn/kahani/tenali-raman/">তেনালি রামন</a></li><li><a href="/bn/kahani/jataka/">জাতকের গল্প</a></li><li><a href="/bn/kahani/aesop/">ঈশপের গল্প</a></li><li><a href="/bn/kahani/lok-katha/">লোককথা</a></li></ul></details><details class="nav-group"><summary>পড়াশোনা</summary><ul><li><a href="/bn/nibandh/">রচনা</a></li><li><a href="/bn/speech/">বক্তৃতা</a></li><li><a href="/bn/paheliyan/">ধাঁধা</a></li><li><a href="/bn/full-form/">ফুল ফর্ম</a></li><li><a href="/bn/naam/">শিশুর নাম</a></li></ul></details><details class="nav-group"><summary>উৎসব</summary><ul><li><a href="/bn/festivals/">সব উৎসব</a></li><li><a href="/bn/festivals/2027/">উৎসবের তারিখ 2027</a></li><li><a href="/bn/kitne-din-baaki/">আর কত দিন</a></li><li><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a></li><li><a href="/bn/holidays/2027/">ছুটি 2027</a></li><li><a href="/bn/bangla-tarikh/">আজকের বাংলা তারিখ</a></li><li><a href="/bn/wishes/">শুভেচ্ছা</a></li><li><a href="/bn/wish-card/">উইশ কার্ড</a></li><li><a href="/bn/shaadi-card/">বিয়ের কার্ড</a></li><li><a href="/bn/naam-wali-image/">নামের ছবি</a></li><li><a href="/bn/islamic-calendar/">ইসলামি ক্যালেন্ডার</a></li></ul></details><details class="nav-group"><summary>গেম</summary><ul><li><a href="/bn/games/">সব গেম</a></li><li><a href="/bn/khel/">দেশি খেলার নিয়ম</a></li></ul></details><details class="nav-group"><summary>শেখো-খেলো</summary><ul><li><a href="/bn/kids/">সব বিষয়</a></li><li><a href="/bn/kids/ginti/">সংখ্যা ১ থেকে ১০০ (গণনা)</a></li><li><a href="/bn/kids/pahade/">নামতা ২ থেকে ২০</a></li><li><a href="/bn/kids/abc/">ABC — ইংরেজি বর্ণ</a></li><li><a href="/bn/kids/hindi-varnamala/">হিন্দি বর্ণমালা (ক-খ-গ)</a></li><li><a href="/bn/kids/barakhadi/">হিন্দি বারাখড়ি (ক কা কি কী)</a></li><li><a href="/bn/kids/matra/">হিন্দি মাত্রার শব্দ</a></li><li><a href="/bn/kids/bangla-bornomala/">বাংলা বর্ণমালা — অ আ ক খ</a></li><li><a href="/bn/kids/urdu-haroof/">উর্দু বর্ণমালা (আলিফ বে পে)</a></li><li><a href="/tools/jaadui-slate/?lang=bn">জাদু স্লেট</a></li></ul></details><details class="nav-group"><summary>টুলস</summary><ul><li><a href="/bn/tools/">সব টুলস</a></li><li><a href="/tools/card-print/?lang=bn">কার্ড প্রিন্ট (আধার, PAN)</a></li><li><a href="/bn/calculator/">ক্যালকুলেটর</a></li><li><a href="/bn/mausam/">আবহাওয়া</a></li><li><a href="/bn/sarkari-guide/">সরকারি গাইড</a></li><li><a href="/bn/kaise-karein/">কীভাবে করবেন</a></li><li><a href="/bn/number-in-words/">সংখ্যা কথায়</a></li><li><a href="/bn/desi-naap/">দেশি মাপ-ওজন</a></li><li><a href="/bn/ghar-banane-ka-kharcha/">বাড়ি তৈরির খরচ</a></li><li><a href="/bn/solar-calculator/">সোলার ক্যালকুলেটর</a></li><li><a href="/bn/inverter-calculator/">ইনভার্টার ক্যালকুলেটর</a></li><li><a href="/bn/rto/">RTO কোড</a></li><li><a href="/bn/time/">বিশ্বের সময়</a></li><li><a href="/bn/sunrise-sunset/">সূর্যোদয়-সূর্যাস্ত তুলনা</a></li><li><a href="/bn/currency/">বিদেশি মুদ্রা → টাকা</a></li><li><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a></li><li><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a></li><li><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a></li><li><a href="/bn/pranayam/">প্রাণায়াম</a></li><li><a href="/bn/apps/">অ্যাপ</a></li></ul></details></nav><details class="lang-menu"><summary aria-label="ভাষা">🌐 <span>বাংলা</span></summary><ul><li><a href="/tools/watermark/?lang=hi" hreflang="hi" lang="hi">हिंदी</a></li><li><a href="/tools/watermark/?lang=en" hreflang="en" lang="en">English</a></li><li><a href="/tools/watermark/?lang=hinglish" hreflang="hi-Latn" lang="hi-Latn">Hinglish</a></li><li><a href="/tools/watermark/?lang=bn" hreflang="bn" lang="bn" aria-current="true">বাংলা ✓</a></li></ul></details><button class="theme-btn" type="button" aria-label="ডার্ক / লাইট মোড" title="ডার্ক / লাইট মোড"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button><button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="মেনু">☰</button></div>
+</div></header></div>
+<div class="wrap">
+  <header>
+    <a class="brand" id="home" href="https://nextgrade.in/tools/">💧 NextGrade Tools<small data-t="brandSub">फ़्री टूल्स · कुछ अपलोड नहीं होता</small></a>
+    <select class="langsel" id="langSel" aria-label="Language">
+      <option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option><option value="bn">বাংলা</option>
+    </select>
+  </header>
+  <h1 data-t="title">💧 वॉटरमार्क लगाएँ — PDF और फ़ोटो पर</h1>
+  <p class="sub" data-t="sub">PDF या फ़ोटो चुनिए, अपना टेक्स्ट लिखिए — “Only for KYC”, “COPY” या दुकान का नाम — और तिरछा, पूरे पेज पर या कोने में वॉटरमार्क लगाकर डाउनलोड कीजिए। हिंदी, English और বাংলা तीनों चलते हैं।</p>
+  <div class="privacy">🔒 <span data-t="privacy">फ़ाइल आपके फ़ोन के अंदर ही बदलती है। PDF या फ़ोटो कहीं अपलोड नहीं होती।</span></div>
+
+  <div class="card">
+    <div class="row">
+      <button class="big" id="pickBtn" type="button">📂 <span data-t="pick">PDF या फ़ोटो चुनिए</span></button>
+      <input type="file" id="file" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp" class="hidden">
+    </div>
+    <div class="drop" id="drop" data-t="drop">या PDF / फ़ोटो यहाँ छोड़िए (कंप्यूटर पर)।</div>
+    <p class="meta hidden" id="fileMeta"></p>
+    <div class="note err hidden" id="err"></div>
+
+    <label class="f" for="wmText" data-t="textL">वॉटरमार्क का टेक्स्ट</label>
+    <input type="text" id="wmText" maxlength="80" autocomplete="off">
+    <div class="row" id="chips" style="margin-top:6px"><button type="button" class="chip" data-i="0">Only for ___ KYC</button><button type="button" class="chip" data-i="1">केवल ___ के लिए</button><button type="button" class="chip" data-i="2">COPY</button><button type="button" class="chip" data-i="3">SAMPLE</button><button type="button" class="chip" data-i="4">प्रतिलिपि</button></div>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="dateOn"> <span data-t="dateL">आज की तारीख़ भी लिखें</span></label>
+
+    <label class="f" data-t="styleL">कैसे लगाना है</label>
+    <div class="seg" id="styleSeg"><button type="button" data-s="diag"></button><button type="button" data-s="tile"></button><button type="button" data-s="corner"></button></div>
+
+    <div class="grid2">
+      <div><label class="f" for="op"><span data-t="opacityL">हल्का / गाढ़ा</span> <span id="opV">30%</span></label><input type="range" id="op" min="10" max="90" value="30"></div>
+      <div><label class="f" for="sz"><span data-t="sizeL">आकार</span> <span id="szV">9</span></label><input type="range" id="sz" min="3" max="20" value="9"></div>
+      <div id="angBox"><label class="f" for="ang"><span data-t="angleL">तिरछापन</span> <span id="angV">35°</span></label><input type="range" id="ang" min="-90" max="90" value="35"></div>
+      <div><label class="f" data-t="colorL">रंग</label><div class="row" id="colors"></div></div>
+    </div>
+
+    <div class="note tip" id="kycTip">💡 आधार, PAN या वोटर ID की कॉपी किसी को देने से पहले लिखिए: “केवल (काम का नाम) के लिए” और तारीख़ — ताकि वही कॉपी किसी और काम में न लग सके। टेक्स्ट हल्का (25–35%) रखिए ताकि नंबर पढ़ा जा सके।</div>
+    <div class="pv hidden" id="pvBox"><canvas id="pv" width="10" height="10"></canvas><p class="meta" data-t="previewL"></p></div>
+    <div class="row" style="margin-top:12px"><button class="big" id="goBtn" type="button" disabled>⬇️ <span data-t="download">वॉटरमार्क लगाकर डाउनलोड</span></button></div>
+    <div class="note okay hidden" id="done"></div>
+  </div>
+
+  <section class="info" id="article"><h2>वॉटरमार्क क्या होता है और कब लगाएँ?</h2><p>वॉटरमार्क वह हल्का-सा लिखा हुआ टेक्स्ट होता है जो किसी दस्तावेज़ या फ़ोटो के ऊपर दिखता है, पर असली चीज़ को छिपाता नहीं। नोट पर बने गांधी जी के हल्के चेहरे जैसा। इसका काम है बताना कि यह कॉपी किसकी है, किस काम के लिए दी गई है, या यह असली नहीं बल्कि सिर्फ़ नमूना (SAMPLE) है। इस टूल से आप PDF के हर पेज पर या किसी भी फ़ोटो पर अपना टेक्स्ट वॉटरमार्क की तरह लगा सकते हैं — हिंदी, English या बांग्ला में, बिना कोई ऐप इंस्टॉल किए।</p>
+<h2>आधार और PAN की कॉपी पर “केवल ___ के लिए” क्यों लिखें</h2><p>सिम कार्ड, बैंक खाता, नौकरी, किराये का मकान, गैस कनेक्शन, स्कूल एडमिशन — हर जगह आधार, PAN या वोटर ID की कॉपी माँगी जाती है। आपकी दी हुई कॉपी का ग़लत इस्तेमाल हो सकता है: कोई उसी कॉपी से दूसरे नाम पर सिम निकलवा सकता है, लोन की अर्ज़ी लगा सकता है या किसी और फ़ॉर्म में जोड़ सकता है। बचाव का एक सीधा तरीक़ा है कि कॉपी पर ही लिख दें कि यह किस काम के लिए और कब दी गई है। जैसे: <b>“Only for Airtel SIM — 01-01-2027”</b> या <b>“केवल HDFC खाता खोलने के लिए”</b>। ऐसी लिखी कॉपी को किसी दूसरे काम में दिखाना मुश्किल हो जाता है, और झगड़े की हालत में सबूत भी रहता है कि आपने कॉपी किस काम के लिए दी थी।</p><p>ध्यान रखिए कि वॉटरमार्क इतना गाढ़ा न हो कि नाम, फ़ोटो या नंबर पढ़ना मुश्किल हो जाए — वरना दफ़्तर वाले कॉपी लौटा देंगे। 25 से 35 प्रतिशत हल्कापन और “बीच में तिरछा” स्टाइल अक्सर ठीक रहता है। आधार के लिए UIDAI “मास्क्ड आधार” भी देता है जिसमें सिर्फ़ आख़िरी 4 अंक दिखते हैं; जहाँ पूरा नंबर ज़रूरी न हो वहाँ वही दीजिए, और उस पर भी वॉटरमार्क लगा दीजिए।</p>
+<h2>कैसे लगाएँ — 4 क़दम</h2><ul><li><b>फ़ाइल चुनिए:</b> “PDF या फ़ोटो चुनिए” दबाइए। PDF, JPG, PNG और WebP चलते हैं।</li><li><b>टेक्स्ट लिखिए:</b> ख़ुद लिखिए या नीचे के बटन से शुरू कीजिए। ___ की जगह काम का नाम भरिए। चाहें तो “आज की तारीख़ भी लिखें” चालू कीजिए।</li><li><b>स्टाइल चुनिए:</b> बीच में तिरछा, पूरे पेज पर बार-बार, या कोने में छोटा। हल्कापन, आकार, रंग और तिरछापन स्लाइडर से बदलिए — प्रीव्यू तुरंत बदलता है।</li><li><b>डाउनलोड:</b> “वॉटरमार्क लगाकर डाउनलोड” दबाइए। PDF के सारे पेज पर वॉटरमार्क लग जाता है; फ़ोटो उसी आकार में आती है।</li></ul>
+<h2>तीन स्टाइल — कौन-सा कब</h2><p><b>बीच में तिरछा</b> सबसे आम है: एक बड़ा टेक्स्ट पेज के बीच से तिरछा गुज़रता है। दस्तावेज़ों की कॉपी के लिए यही ठीक है। <b>पूरे पेज पर</b> स्टाइल में टेक्स्ट छोटे रूप में बार-बार लगता है — इसे क्रॉप करके या मिटाकर हटाना सबसे मुश्किल है, इसलिए ज़रूरी काग़ज़ और अपनी फ़ोटोग्राफ़ी के लिए अच्छा है। <b>कोने में</b> स्टाइल सिर्फ़ नीचे दाएँ कोने में छोटा नाम लिखता है — दुकान के मेन्यू कार्ड, नोट्स या अपनी खींची फ़ोटो पर नाम देने के लिए, जहाँ पूरी फ़ोटो साफ़ दिखनी चाहिए।</p>
+<h2>दुकान, शिक्षक और फ़ोटोग्राफ़र के लिए</h2><p>शिक्षक अपने नोट्स की PDF पर अपना या कोचिंग का नाम डाल सकते हैं, ताकि आगे फ़ॉरवर्ड होने पर भी पता रहे कि नोट्स किसके हैं। दुकान वाले प्राइस लिस्ट या कैटलॉग पर दुकान का नाम और नंबर लिख सकते हैं। फ़ोटोग्राफ़र या कारीगर अपने काम की फ़ोटो पर नाम डालकर Instagram या WhatsApp पर डाल सकते हैं। किराये का एग्रीमेंट या कोटेशन “DRAFT” लिखकर भेजिए, ताकि कोई उसे अंतिम न समझे।</p>
+<h2>PDF में हिंदी और बांग्ला वॉटरमार्क</h2><p>बहुत-से टूल PDF पर सिर्फ़ English वॉटरमार्क लगाते हैं, क्योंकि PDF के अंदर हिंदी अक्षर जोड़ना मुश्किल होता है। यह टूल आपके टेक्स्ट को पहले एक साफ़, पारदर्शी तस्वीर में बदलता है और फिर उसे हर पेज पर लगाता है — इसलिए हिंदी, बांग्ला, English सब सही दिखते हैं। फ़ायदा यह भी है कि वॉटरमार्क को कॉपी-पेस्ट करके या टेक्स्ट की तरह चुनकर हटाया नहीं जा सकता। असली PDF का टेक्स्ट वैसे ही चुनने लायक़ रहता है।</p>
+<h2>क्या ध्यान रखें</h2><ul><li>वॉटरमार्क रोकता है, पर 100% सुरक्षा नहीं देता — जानकार आदमी फ़ोटो एडिट करके उसे मिटा सकता है। “पूरे पेज पर” स्टाइल हटाना सबसे मुश्किल है।</li><li>पासवर्ड वाली PDF पहले अनलॉक कीजिए, फिर वॉटरमार्क लगाइए।</li><li>असली फ़ाइल आपके फ़ोन में वैसी ही रहती है; नई फ़ाइल नाम के आगे “-watermark” के साथ बनती है।</li><li>सफ़ेद रंग सिर्फ़ गाढ़े (डार्क) बैकग्राउंड वाली फ़ोटो पर चुनिए।</li></ul></section>
+  <section class="info"><h2 data-t="faqH">अक्सर पूछे जाने वाले सवाल</h2><div id="faqList"><details class="faq"><summary>क्या यह वॉटरमार्क टूल मुफ़्त है, ऐप चाहिए?</summary><p>हाँ, पूरी तरह मुफ़्त है और कोई ऐप इंस्टॉल नहीं करनी। ब्राउज़र में ही चलता है — Android, iPhone और कंप्यूटर सब पर। कोई लॉगिन या साइन-अप नहीं।</p></details><details class="faq"><summary>क्या मेरी PDF या आधार की फ़ोटो कहीं अपलोड होती है?</summary><p>नहीं। वॉटरमार्क आपके फ़ोन के अंदर ही लगता है। इसलिए आधार, PAN जैसे काग़ज़ पर भी बिना डर के इस्तेमाल कर सकते हैं।</p></details><details class="faq"><summary>आधार कॉपी पर क्या लिखना चाहिए?</summary><p>काम का नाम और तारीख़, जैसे “Only for Jio SIM — 05-01-2027” या “केवल बैंक KYC के लिए”। हल्कापन 25–35% रखिए ताकि नंबर और फ़ोटो साफ़ पढ़े जा सकें।</p></details><details class="faq"><summary>क्या PDF के सारे पेजों पर वॉटरमार्क लगेगा?</summary><p>हाँ, हर पेज पर एक जैसा लगता है — चाहे पेज सीधा हो या पड़ा (लैंडस्केप)। प्रीव्यू में पहला पेज दिखता है।</p></details><details class="faq"><summary>क्या वॉटरमार्क बाद में हटाया जा सकता है?</summary><p>इस टूल में लगाया वॉटरमार्क तस्वीर की तरह जुड़ता है, इसलिए कॉपी-पेस्ट से नहीं हटता। पर कोई फ़ोटो-एडिटिंग से मिटा सकता है; इसलिए ज़रूरी काग़ज़ के लिए “पूरे पेज पर” स्टाइल चुनिए।</p></details></div></section>
+  <footer>© <span id="year">2026</span> NextGrade Tools · <span data-t="footer">फ़्री वॉटरमार्क मेकर</span><br><a href="https://nextgrade.in/tools/">More free tools</a> · <a href="https://nextgrade.in/tools/aadhaar-print/">Aadhaar print</a> · <a href="https://nextgrade.in/tools/pdf-compress/">PDF compress</a> · <a href="https://nextgrade.in/tools/pdf-merge/">PDF merge</a> · <a href="https://nextgrade.in/privacy-policy/">Privacy</a><br><small>PDF work uses pdf-lib (MIT) and pdf.js (Apache License 2.0).</small></footer>
+</div>
+
+<script>
+'use strict';
+// ---------- pure helpers (checked by ?selftest)
+const RAD = Math.PI / 180;
+const autoAngle = (w, h) => Math.round(Math.atan2(h, w) / RAD);
+// where the stamp centres go, in y-up "as you see it" units (PDF points or photo pixels)
+const layout = (w, h, sw, sh, style, ang) => {
+  const s = Math.min(w, h);
+  if (style === 'corner') { const m = s * 0.03; return [{ cx: w - m - sw / 2, cy: m + sh / 2, a: 0 }]; }
+  if (style === 'tile') {
+    const stepX = sw * 1.35 + s * 0.05, stepY = sh * 2.6 + s * 0.04, out = [];
+    let r = 0;
+    for (let y = -stepY / 2; y < h + stepY; y += stepY, r++) for (let x = r % 2 ? stepX / 2 : 0; x < w + stepX; x += stepX) out.push({ cx: x, cy: y, a: ang });
+    return out;
+  }
+  return [{ cx: w / 2, cy: h / 2, a: ang }];
+};
+// longest straight run through the page at this angle (so a diagonal stamp never runs off the page)
+const maxRun = (w, h, ang) => { const c = Math.abs(Math.cos(ang * RAD)), s = Math.abs(Math.sin(ang * RAD)); return Math.min(c > 1e-3 ? w / c : Infinity, s > 1e-3 ? h / s : Infinity); };
+// PDF pages can carry /Rotate: turn "as you see it" coordinates into the page's own coordinates
+const toUser = (rot, W, H, vx, vy, a) => {
+  if (rot === 90) return { x: W - vy, y: vx, a: a + 90 };
+  if (rot === 180) return { x: W - vx, y: H - vy, a: a + 180 };
+  if (rot === 270) return { x: vy, y: H - vx, a: a + 270 };
+  return { x: vx, y: vy, a };
+};
+// pdf-lib turns an image around its bottom-left corner: find that corner so the centre lands on (cx, cy)
+const cornerFor = (cx, cy, sw, sh, a) => { const c = Math.cos(a * RAD), s = Math.sin(a * RAD); return { x: cx - (sw / 2 * c - sh / 2 * s), y: cy - (sw / 2 * s + sh / 2 * c) }; };
+const fmtDate = (d) => `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`;
+const outName = (name, ext) => `${(String(name || '').replace(/\.[^.]+$/, '').replace(/[^\w\u0900-\u097F\u0980-\u09FF-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'file')}-watermark.${ext}`;
+const STYLE_K = { diag: 1, tile: 0.55, corner: 0.4 };
+const COLORS = ['#868e96', '#c92a2a', '#1864ab', '#000000', '#ffffff'];
+
+const T = {
+  hinglish: {
+    brandSub: 'Free tools · kuch upload nahi hota', title: '💧 Watermark lagao — PDF aur photo par',
+    sub: 'PDF ya photo chuniye, apna text likhiye — “Only for KYC”, “COPY” ya dukaan ka naam — aur tircha, poore page par ya kone mein watermark lagakar download kijiye. Hindi, English aur Bangla teeno chalte hain.',
+    privacy: 'File aapke phone ke andar hi badalti hai. PDF ya photo kahin upload nahi hoti.',
+    pick: 'PDF ya photo chuniye', drop: 'Ya PDF / photo yahan chhodiye (computer par).', footer: 'free watermark maker',
+    textL: 'Watermark ka text', dateL: 'Aaj ki tareekh bhi likho', dateW: 'Date', styleL: 'Kaisa lagana hai',
+    styles: { diag: '↗ Beech mein tircha', tile: '▦ Poore page par', corner: '↘ Kone mein' },
+    opacityL: 'Halka / gaadha', sizeL: 'Size', angleL: 'Tirchapan', colorL: 'Rang', previewL: 'Preview — PDF ka pehla page dikh raha hai; watermark har page par lagega.',
+    download: 'Watermark lagakar download', working: 'Bana rahe hain…', doneMsg: (n) => `✅ Ho gaya — ${n}. File aapke Downloads mein hai.`, pages: (n) => `${n} page`,
+    chips: ['Only for ___ KYC', 'Sirf ___ ke liye', 'COPY', 'SAMPLE', 'CONFIDENTIAL'], def: 'Only for ___ purpose',
+    kyc: '💡 Aadhaar, PAN ya voter ID ki copy kisi ko dene se pehle likhiye: “Only for (kaam ka naam)” aur tareekh — taaki wahi copy kisi aur kaam mein na lag sake. Text halka (25–35%) rakhiye taaki number padha ja sake.',
+    errType: 'Yeh file nahi chalegi. PDF, JPG, PNG ya WebP chuniye.', errPdf: 'PDF khul nahi paayi. File kharab ho sakti hai — dobara download karke try kijiye.', errEnc: 'Is PDF par password laga hai. Pehle password hata kar (unlock karke) dobara chuniye.', errText: 'Pehle watermark ka text likhiye.', errBig: 'Photo bahut badi hai — pehle use chhota kijiye (Image resize tool se).',
+    article: `<h2>Watermark kya hota hai aur kab lagayein?</h2><p>Watermark woh halka sa likha hua text hota hai jo kisi document ya photo ke upar dikhta hai, par asli cheez ko chhupaata nahi. Note par bane Gandhi ji ke halke chehre jaisa. Iska kaam hai batana ki yeh copy kiski hai, kis kaam ke liye di gayi hai, ya yeh asli nahi balki sirf namoona (SAMPLE) hai. Is tool se aap PDF ke har page par ya kisi bhi photo par apna text watermark ki tarah laga sakte hain — Hindi, English ya Bangla mein, bina koi app install kiye.</p>
+<h2>Aadhaar aur PAN ki copy par “Only for ___” kyun likhein</h2><p>SIM card, bank khata, naukri, kiraye ka makaan, gas connection, school admission — har jagah Aadhaar, PAN ya voter ID ki copy maangi jaati hai. Aapki di hui copy ka galat istemaal ho sakta hai: koi usi copy se doosre naam par SIM nikalwa sakta hai, loan ki arzi laga sakta hai ya kisi aur form mein jod sakta hai. Bachaav ka ek seedha tareeka hai ki copy par hi likh dein ki yeh kis kaam ke liye di gayi hai aur kab. Jaise: <b>“Only for Airtel SIM — 01-01-2027”</b> ya <b>“Sirf HDFC khata kholne ke liye”</b>. Aise likhi copy ko kisi doosre kaam mein dikhana mushkil ho jaata hai, aur jhagde ki haalat mein saboot bhi rehta hai ki aapne copy kis kaam ke liye di thi.</p><p>Dhyaan rakhiye ki watermark itna gaadha na ho ki naam, photo ya number padhna mushkil ho jaaye — warna office wale copy lautaa denge. 25 se 35 pratishat halkapan aur “Beech mein tircha” style aksar theek rehta hai. Aadhaar ke liye UIDAI “masked Aadhaar” bhi deta hai jismein sirf aakhri 4 ank dikhte hain; jahan poora number zaroori na ho wahan wahi dijiye, aur us par bhi watermark laga dijiye.</p>
+<h2>Kaise lagayein — 4 kadam</h2><ul><li><b>File chuniye:</b> “PDF ya photo chuniye” dabaiye. PDF, JPG, PNG aur WebP chalte hain.</li><li><b>Text likhiye:</b> khud likhiye ya neeche ke button se shuru kijiye. ___ ki jagah kaam ka naam bhariye. Chahein to “Aaj ki tareekh bhi likho” chalu kijiye.</li><li><b>Style chuniye:</b> beech mein tircha, poore page par baar-baar, ya kone mein chhota. Halkapan, size, rang aur tirchapan slider se badaliye — preview turant badalta hai.</li><li><b>Download:</b> “Watermark lagakar download” dabaiye. PDF ke saare page par watermark lag jaata hai; photo usi size mein aati hai.</li></ul>
+<h2>Teen style — kaun sa kab</h2><p><b>Beech mein tircha</b> sabse aam hai: ek bada text page ke beech se tircha guzarta hai. Documents ki copy ke liye yahi theek hai. <b>Poore page par</b> style mein text chhote roop mein baar-baar lagta hai — ise crop karke ya mita kar hatana sabse mushkil hai, isliye zaroori kaagaz aur apni photography ke liye accha hai. <b>Kone mein</b> style sirf neeche daayein kone mein chhota naam likhta hai — dukaan ki menu card, notes ya apni kheenchi photo par naam dene ke liye, jahan poori photo saaf dikhni chahiye.</p>
+<h2>Dukaan, teacher aur photographer ke liye</h2><p>Teacher apne notes ki PDF par apna ya coaching ka naam daal sakte hain, taaki aage forward hone par bhi pata rahe ki notes kiske hain. Dukaan wale price list ya catalogue par dukaan ka naam aur number likh sakte hain. Photographer ya kaarigar apne kaam ki photo par naam daalkar Instagram ya WhatsApp par daal sakte hain. Kiraye ka agreement ya quotation “DRAFT” likhkar bhejiye, taaki koi use final na samjhe.</p>
+<h2>PDF mein Hindi aur Bangla watermark</h2><p>Bahut se tools PDF par sirf English watermark lagate hain, kyunki PDF ke andar Hindi akshar jodna mushkil hota hai. Yeh tool aapke text ko pehle ek saaf, transparent picture mein badalta hai aur phir use har page par lagata hai — isliye Hindi, Bangla, English sab sahi dikhte hain. Fayda yeh bhi hai ki watermark ko copy-paste karke ya text ki tarah chun kar hataya nahi ja sakta. Asli PDF ka text waise hi chunne layak rehta hai.</p>
+<h2>Kya dhyaan rakhein</h2><ul><li>Watermark rokta hai, par 100% suraksha nahi deta — jaankar aadmi photo edit karke use mita sakta hai. “Poore page par” style hatana sabse mushkil hai.</li><li>Password wali PDF pehle unlock kijiye, phir watermark lagaiye.</li><li>Asli file aapke phone mein waise hi rehti hai; nayi file naam ke aage “-watermark” ke saath banti hai.</li><li>Safed rang sirf gaadhe (dark) background wali photo par chuniye.</li></ul>`,
+    faq: [
+      ['Kya yeh watermark tool free hai, app chahiye?', 'Haan, poori tarah free hai aur koi app install nahi karni. Browser mein hi chalta hai — Android, iPhone aur computer sab par. Koi login ya sign-up nahi.'],
+      ['Kya meri PDF ya Aadhaar ki photo kahin upload hoti hai?', 'Nahi. Watermark aapke phone ke andar hi lagta hai. Isliye Aadhaar, PAN jaise kaagaz par bhi bina darr ke use kar sakte hain.'],
+      ['Aadhaar copy par kya likhna chahiye?', 'Kaam ka naam aur tareekh, jaise “Only for Jio SIM — 05-01-2027” ya “Sirf bank KYC ke liye”. Halkapan 25–35% rakhiye taaki number aur photo saaf padhe ja sakein.'],
+      ['Kya PDF ke saare pages par watermark lagega?', 'Haan, har page par ek jaisa lagta hai — chahe page seedha ho ya pade (landscape). Preview mein pehla page dikhta hai.'],
+      ['Kya watermark baad mein hataya ja sakta hai?', 'Is tool mein lagaya watermark picture ki tarah jodta hai, isliye copy-paste se nahi hatta. Par koi photo-editing se mita sakta hai; isliye zaroori kaagaz ke liye “Poore page par” style chuniye.'],
+    ],
+  },
+  hi: {
+    brandSub: 'फ़्री टूल्स · कुछ अपलोड नहीं होता', title: '💧 वॉटरमार्क लगाएँ — PDF और फ़ोटो पर',
+    sub: 'PDF या फ़ोटो चुनिए, अपना टेक्स्ट लिखिए — “Only for KYC”, “COPY” या दुकान का नाम — और तिरछा, पूरे पेज पर या कोने में वॉटरमार्क लगाकर डाउनलोड कीजिए। हिंदी, English और বাংলা तीनों चलते हैं।',
+    privacy: 'फ़ाइल आपके फ़ोन के अंदर ही बदलती है। PDF या फ़ोटो कहीं अपलोड नहीं होती।',
+    pick: 'PDF या फ़ोटो चुनिए', drop: 'या PDF / फ़ोटो यहाँ छोड़िए (कंप्यूटर पर)।', footer: 'फ़्री वॉटरमार्क मेकर',
+    textL: 'वॉटरमार्क का टेक्स्ट', dateL: 'आज की तारीख़ भी लिखें', dateW: 'दिनांक', styleL: 'कैसे लगाना है',
+    styles: { diag: '↗ बीच में तिरछा', tile: '▦ पूरे पेज पर', corner: '↘ कोने में' },
+    opacityL: 'हल्का / गाढ़ा', sizeL: 'आकार', angleL: 'तिरछापन', colorL: 'रंग', previewL: 'प्रीव्यू — PDF का पहला पेज दिख रहा है; वॉटरमार्क हर पेज पर लगेगा।',
+    download: 'वॉटरमार्क लगाकर डाउनलोड', working: 'बना रहे हैं…', doneMsg: (n) => `✅ हो गया — ${n}। फ़ाइल आपके Downloads में है।`, pages: (n) => `${n} पेज`,
+    chips: ['Only for ___ KYC', 'केवल ___ के लिए', 'COPY', 'SAMPLE', 'प्रतिलिपि'], def: 'केवल ___ के लिए',
+    kyc: '💡 आधार, PAN या वोटर ID की कॉपी किसी को देने से पहले लिखिए: “केवल (काम का नाम) के लिए” और तारीख़ — ताकि वही कॉपी किसी और काम में न लग सके। टेक्स्ट हल्का (25–35%) रखिए ताकि नंबर पढ़ा जा सके।',
+    errType: 'यह फ़ाइल नहीं चलेगी। PDF, JPG, PNG या WebP चुनिए।', errPdf: 'PDF खुल नहीं पाई। फ़ाइल ख़राब हो सकती है — दोबारा डाउनलोड करके कोशिश कीजिए।', errEnc: 'इस PDF पर पासवर्ड लगा है। पहले पासवर्ड हटाकर (अनलॉक करके) दोबारा चुनिए।', errText: 'पहले वॉटरमार्क का टेक्स्ट लिखिए।', errBig: 'फ़ोटो बहुत बड़ी है — पहले उसे छोटा कीजिए (Image resize टूल से)।',
+    article: `<h2>वॉटरमार्क क्या होता है और कब लगाएँ?</h2><p>वॉटरमार्क वह हल्का-सा लिखा हुआ टेक्स्ट होता है जो किसी दस्तावेज़ या फ़ोटो के ऊपर दिखता है, पर असली चीज़ को छिपाता नहीं। नोट पर बने गांधी जी के हल्के चेहरे जैसा। इसका काम है बताना कि यह कॉपी किसकी है, किस काम के लिए दी गई है, या यह असली नहीं बल्कि सिर्फ़ नमूना (SAMPLE) है। इस टूल से आप PDF के हर पेज पर या किसी भी फ़ोटो पर अपना टेक्स्ट वॉटरमार्क की तरह लगा सकते हैं — हिंदी, English या बांग्ला में, बिना कोई ऐप इंस्टॉल किए।</p>
+<h2>आधार और PAN की कॉपी पर “केवल ___ के लिए” क्यों लिखें</h2><p>सिम कार्ड, बैंक खाता, नौकरी, किराये का मकान, गैस कनेक्शन, स्कूल एडमिशन — हर जगह आधार, PAN या वोटर ID की कॉपी माँगी जाती है। आपकी दी हुई कॉपी का ग़लत इस्तेमाल हो सकता है: कोई उसी कॉपी से दूसरे नाम पर सिम निकलवा सकता है, लोन की अर्ज़ी लगा सकता है या किसी और फ़ॉर्म में जोड़ सकता है। बचाव का एक सीधा तरीक़ा है कि कॉपी पर ही लिख दें कि यह किस काम के लिए और कब दी गई है। जैसे: <b>“Only for Airtel SIM — 01-01-2027”</b> या <b>“केवल HDFC खाता खोलने के लिए”</b>। ऐसी लिखी कॉपी को किसी दूसरे काम में दिखाना मुश्किल हो जाता है, और झगड़े की हालत में सबूत भी रहता है कि आपने कॉपी किस काम के लिए दी थी।</p><p>ध्यान रखिए कि वॉटरमार्क इतना गाढ़ा न हो कि नाम, फ़ोटो या नंबर पढ़ना मुश्किल हो जाए — वरना दफ़्तर वाले कॉपी लौटा देंगे। 25 से 35 प्रतिशत हल्कापन और “बीच में तिरछा” स्टाइल अक्सर ठीक रहता है। आधार के लिए UIDAI “मास्क्ड आधार” भी देता है जिसमें सिर्फ़ आख़िरी 4 अंक दिखते हैं; जहाँ पूरा नंबर ज़रूरी न हो वहाँ वही दीजिए, और उस पर भी वॉटरमार्क लगा दीजिए।</p>
+<h2>कैसे लगाएँ — 4 क़दम</h2><ul><li><b>फ़ाइल चुनिए:</b> “PDF या फ़ोटो चुनिए” दबाइए। PDF, JPG, PNG और WebP चलते हैं।</li><li><b>टेक्स्ट लिखिए:</b> ख़ुद लिखिए या नीचे के बटन से शुरू कीजिए। ___ की जगह काम का नाम भरिए। चाहें तो “आज की तारीख़ भी लिखें” चालू कीजिए।</li><li><b>स्टाइल चुनिए:</b> बीच में तिरछा, पूरे पेज पर बार-बार, या कोने में छोटा। हल्कापन, आकार, रंग और तिरछापन स्लाइडर से बदलिए — प्रीव्यू तुरंत बदलता है।</li><li><b>डाउनलोड:</b> “वॉटरमार्क लगाकर डाउनलोड” दबाइए। PDF के सारे पेज पर वॉटरमार्क लग जाता है; फ़ोटो उसी आकार में आती है।</li></ul>
+<h2>तीन स्टाइल — कौन-सा कब</h2><p><b>बीच में तिरछा</b> सबसे आम है: एक बड़ा टेक्स्ट पेज के बीच से तिरछा गुज़रता है। दस्तावेज़ों की कॉपी के लिए यही ठीक है। <b>पूरे पेज पर</b> स्टाइल में टेक्स्ट छोटे रूप में बार-बार लगता है — इसे क्रॉप करके या मिटाकर हटाना सबसे मुश्किल है, इसलिए ज़रूरी काग़ज़ और अपनी फ़ोटोग्राफ़ी के लिए अच्छा है। <b>कोने में</b> स्टाइल सिर्फ़ नीचे दाएँ कोने में छोटा नाम लिखता है — दुकान के मेन्यू कार्ड, नोट्स या अपनी खींची फ़ोटो पर नाम देने के लिए, जहाँ पूरी फ़ोटो साफ़ दिखनी चाहिए।</p>
+<h2>दुकान, शिक्षक और फ़ोटोग्राफ़र के लिए</h2><p>शिक्षक अपने नोट्स की PDF पर अपना या कोचिंग का नाम डाल सकते हैं, ताकि आगे फ़ॉरवर्ड होने पर भी पता रहे कि नोट्स किसके हैं। दुकान वाले प्राइस लिस्ट या कैटलॉग पर दुकान का नाम और नंबर लिख सकते हैं। फ़ोटोग्राफ़र या कारीगर अपने काम की फ़ोटो पर नाम डालकर Instagram या WhatsApp पर डाल सकते हैं। किराये का एग्रीमेंट या कोटेशन “DRAFT” लिखकर भेजिए, ताकि कोई उसे अंतिम न समझे।</p>
+<h2>PDF में हिंदी और बांग्ला वॉटरमार्क</h2><p>बहुत-से टूल PDF पर सिर्फ़ English वॉटरमार्क लगाते हैं, क्योंकि PDF के अंदर हिंदी अक्षर जोड़ना मुश्किल होता है। यह टूल आपके टेक्स्ट को पहले एक साफ़, पारदर्शी तस्वीर में बदलता है और फिर उसे हर पेज पर लगाता है — इसलिए हिंदी, बांग्ला, English सब सही दिखते हैं। फ़ायदा यह भी है कि वॉटरमार्क को कॉपी-पेस्ट करके या टेक्स्ट की तरह चुनकर हटाया नहीं जा सकता। असली PDF का टेक्स्ट वैसे ही चुनने लायक़ रहता है।</p>
+<h2>क्या ध्यान रखें</h2><ul><li>वॉटरमार्क रोकता है, पर 100% सुरक्षा नहीं देता — जानकार आदमी फ़ोटो एडिट करके उसे मिटा सकता है। “पूरे पेज पर” स्टाइल हटाना सबसे मुश्किल है।</li><li>पासवर्ड वाली PDF पहले अनलॉक कीजिए, फिर वॉटरमार्क लगाइए।</li><li>असली फ़ाइल आपके फ़ोन में वैसी ही रहती है; नई फ़ाइल नाम के आगे “-watermark” के साथ बनती है।</li><li>सफ़ेद रंग सिर्फ़ गाढ़े (डार्क) बैकग्राउंड वाली फ़ोटो पर चुनिए।</li></ul>`,
+    faq: [
+      ['क्या यह वॉटरमार्क टूल मुफ़्त है, ऐप चाहिए?', 'हाँ, पूरी तरह मुफ़्त है और कोई ऐप इंस्टॉल नहीं करनी। ब्राउज़र में ही चलता है — Android, iPhone और कंप्यूटर सब पर। कोई लॉगिन या साइन-अप नहीं।'],
+      ['क्या मेरी PDF या आधार की फ़ोटो कहीं अपलोड होती है?', 'नहीं। वॉटरमार्क आपके फ़ोन के अंदर ही लगता है। इसलिए आधार, PAN जैसे काग़ज़ पर भी बिना डर के इस्तेमाल कर सकते हैं।'],
+      ['आधार कॉपी पर क्या लिखना चाहिए?', 'काम का नाम और तारीख़, जैसे “Only for Jio SIM — 05-01-2027” या “केवल बैंक KYC के लिए”। हल्कापन 25–35% रखिए ताकि नंबर और फ़ोटो साफ़ पढ़े जा सकें।'],
+      ['क्या PDF के सारे पेजों पर वॉटरमार्क लगेगा?', 'हाँ, हर पेज पर एक जैसा लगता है — चाहे पेज सीधा हो या पड़ा (लैंडस्केप)। प्रीव्यू में पहला पेज दिखता है।'],
+      ['क्या वॉटरमार्क बाद में हटाया जा सकता है?', 'इस टूल में लगाया वॉटरमार्क तस्वीर की तरह जुड़ता है, इसलिए कॉपी-पेस्ट से नहीं हटता। पर कोई फ़ोटो-एडिटिंग से मिटा सकता है; इसलिए ज़रूरी काग़ज़ के लिए “पूरे पेज पर” स्टाइल चुनिए।'],
+    ],
+  },
+  en: {
+    brandSub: 'Free tools · nothing is uploaded', title: '💧 Add a Watermark — to PDF and photos',
+    sub: 'Pick a PDF or photo, type your text — “Only for KYC”, “COPY” or your shop name — and download it with a diagonal, full-page or corner watermark. Works in Hindi, English and Bangla.',
+    privacy: 'The file is changed inside your phone. Your PDF or photo is never uploaded.',
+    pick: 'Choose a PDF or photo', drop: 'Or drop a PDF / photo here (on a computer).', footer: 'free watermark maker',
+    textL: 'Watermark text', dateL: 'Add today’s date too', dateW: 'Date', styleL: 'Style',
+    styles: { diag: '↗ Diagonal centre', tile: '▦ Whole page', corner: '↘ Corner' },
+    opacityL: 'Light / dark', sizeL: 'Size', angleL: 'Angle', colorL: 'Colour', previewL: 'Preview — showing page 1 of the PDF; the watermark goes on every page.',
+    download: 'Add watermark and download', working: 'Working…', doneMsg: (n) => `✅ Done — ${n}. The file is in your Downloads.`, pages: (n) => `${n} page${n === 1 ? '' : 's'}`,
+    chips: ['Only for ___ KYC', 'Only for ___ purpose', 'COPY', 'SAMPLE', 'CONFIDENTIAL'], def: 'Only for ___ purpose',
+    kyc: '💡 Before you give anyone a copy of your Aadhaar, PAN or voter ID, write “Only for (purpose)” and the date on it — so that copy cannot be reused for something else. Keep it light (25–35%) so the number stays readable.',
+    errType: 'This file will not work. Choose a PDF, JPG, PNG or WebP.', errPdf: 'The PDF could not be opened. It may be damaged — download it again and retry.', errEnc: 'This PDF has a password. Remove the password (unlock it) first, then choose it again.', errText: 'Type the watermark text first.', errBig: 'This photo is too large — make it smaller first (with the Image resize tool).',
+    article: `<h2>What is a watermark and when should you add one?</h2><p>A watermark is light text printed over a document or photo that you can still see through — like the faint portrait on a banknote. It tells people whose copy this is, what it was given for, or that it is only a SAMPLE and not the real thing. With this tool you can put your own text on every page of a PDF or on any photo, in Hindi, English or Bangla, without installing an app.</p>
+<h2>Why write “Only for ___” on Aadhaar and PAN copies</h2><p>A SIM card, a bank account, a job, a rented flat, a gas connection, a school admission — everyone asks for a copy of your Aadhaar, PAN or voter ID. The copies you hand out can be misused: someone can use the same copy to get a SIM in another name, apply for a loan or attach it to some other form. A simple defence is to write on the copy itself what it was given for and when. For example: <b>“Only for Airtel SIM — 01-01-2027”</b> or <b>“Only for opening an HDFC account”</b>. A copy marked like this is hard to pass off for anything else, and if there is ever a dispute you have proof of what you gave it for.</p><p>Do not make the watermark so dark that the name, photo or number become hard to read — offices will send such copies back. A lightness of 25 to 35 percent with the “Diagonal centre” style usually works well. For Aadhaar, UIDAI also offers a “masked Aadhaar” that shows only the last 4 digits; give that wherever the full number is not needed, and watermark it too.</p>
+<h2>How to add a watermark — 4 steps</h2><ul><li><b>Choose the file:</b> tap “Choose a PDF or photo”. PDF, JPG, PNG and WebP work.</li><li><b>Type the text:</b> write your own or start from one of the buttons. Replace ___ with the purpose. Turn on “Add today’s date too” if you like.</li><li><b>Pick a style:</b> diagonal across the centre, repeated over the whole page, or small in the corner. Change lightness, size, colour and angle with the sliders — the preview updates at once.</li><li><b>Download:</b> tap “Add watermark and download”. Every page of a PDF gets the watermark; a photo keeps its original size.</li></ul>
+<h2>Three styles — which one when</h2><p><b>Diagonal centre</b> is the most common: one large line of text runs across the middle of the page. It suits copies of documents. <b>Whole page</b> repeats the text in a smaller size all over — it is the hardest to crop or erase, so it is good for important papers and for your own photography. <b>Corner</b> writes a small name in the bottom-right corner only — for a shop’s menu card, notes or your own photos, where the whole picture should stay clear.</p>
+<h2>For shops, teachers and photographers</h2><p>Teachers can put their own or their coaching centre’s name on PDF notes, so everyone knows whose notes they are even after they are forwarded. Shops can add their name and number to a price list or catalogue. Photographers and craftspeople can sign photos of their work before posting on Instagram or WhatsApp. Send a rent agreement or a quotation marked “DRAFT” so nobody mistakes it for the final version.</p>
+<h2>Hindi and Bangla watermarks in a PDF</h2><p>Many tools can only put English watermarks on a PDF, because adding Hindi letters inside a PDF is tricky. This tool first turns your text into a clean, transparent picture and then places it on every page — so Hindi, Bangla and English all look right. A bonus is that the watermark cannot be removed by selecting it as text or by copy-paste. The original text of your PDF stays selectable as before.</p>
+<h2>Things to keep in mind</h2><ul><li>A watermark discourages misuse but is not perfect protection — a skilled person can edit it out of a photo. The “Whole page” style is the hardest to remove.</li><li>Unlock a password-protected PDF first, then add the watermark.</li><li>Your original file stays as it is; the new file is saved with “-watermark” after its name.</li><li>Pick white only for photos with a dark background.</li></ul>`,
+    faq: [
+      ['Is this watermark tool free? Do I need an app?', 'Yes, it is completely free and there is nothing to install. It runs in the browser on Android, iPhone and computers. No login or sign-up.'],
+      ['Is my PDF or Aadhaar photo uploaded anywhere?', 'No. The watermark is added inside your phone. That is why it is safe to use even on papers like Aadhaar and PAN.'],
+      ['What should I write on an Aadhaar copy?', 'The purpose and the date, for example “Only for Jio SIM — 05-01-2027” or “Only for bank KYC”. Keep the lightness at 25–35% so the number and photo stay readable.'],
+      ['Will the watermark go on every page of the PDF?', 'Yes, it goes on every page in the same way — whether the page is upright or sideways (landscape). The preview shows page 1.'],
+      ['Can the watermark be removed later?', 'The watermark from this tool is added as a picture, so copy-paste will not remove it. Someone could still erase it with photo editing; for important papers choose the “Whole page” style.'],
+    ],
+  },
+  bn: {
+    brandSub: 'ফ্রি টুলস · কিছুই আপলোড হয় না', title: '💧 ওয়াটারমার্ক দিন — PDF আর ছবিতে',
+    sub: 'PDF বা ছবি বাছুন, নিজের লেখা দিন — “Only for KYC”, “COPY” বা দোকানের নাম — আর কোনাকুনি, পুরো পাতায় বা কোণে ওয়াটারমার্ক দিয়ে ডাউনলোড করুন। হিন্দি, English আর বাংলা তিনটেই চলে।',
+    privacy: 'ফাইল আপনার ফোনের ভেতরেই বদলায়। PDF বা ছবি কোথাও আপলোড হয় না।',
+    pick: 'PDF বা ছবি বাছুন', drop: 'বা PDF / ছবি এখানে ছাড়ুন (কম্পিউটারে)।', footer: 'ফ্রি ওয়াটারমার্ক মেকার',
+    textL: 'ওয়াটারমার্কের লেখা', dateL: 'আজকের তারিখও লিখুন', dateW: 'তারিখ', styleL: 'কীভাবে দেবেন',
+    styles: { diag: '↗ মাঝে কোনাকুনি', tile: '▦ পুরো পাতায়', corner: '↘ কোণে' },
+    opacityL: 'হালকা / গাঢ়', sizeL: 'মাপ', angleL: 'কোণ', colorL: 'রং', previewL: 'প্রিভিউ — PDF-এর প্রথম পাতা দেখানো হচ্ছে; ওয়াটারমার্ক প্রতিটি পাতায় বসবে।',
+    download: 'ওয়াটারমার্ক দিয়ে ডাউনলোড', working: 'তৈরি হচ্ছে…', doneMsg: (n) => `✅ হয়ে গেছে — ${n}। ফাইল আপনার Downloads-এ আছে।`, pages: (n) => `${n} পাতা`,
+    chips: ['Only for ___ KYC', 'শুধু ___ -এর জন্য', 'COPY', 'SAMPLE', 'প্রতিলিপি'], def: 'শুধু ___ -এর জন্য',
+    kyc: '💡 আধার, PAN বা ভোটার কার্ডের কপি কাউকে দেওয়ার আগে লিখুন: “শুধু (কাজের নাম)-এর জন্য” আর তারিখ — যাতে সেই কপি অন্য কাজে ব্যবহার না হয়। লেখা হালকা (25–35%) রাখুন যাতে নম্বর পড়া যায়।',
+    errType: 'এই ফাইল চলবে না। PDF, JPG, PNG বা WebP বাছুন।', errPdf: 'PDF খোলা গেল না। ফাইল খারাপ হতে পারে — আবার ডাউনলোড করে চেষ্টা করুন।', errEnc: 'এই PDF-এ পাসওয়ার্ড আছে। আগে পাসওয়ার্ড সরিয়ে (আনলক করে) আবার বাছুন।', errText: 'আগে ওয়াটারমার্কের লেখা দিন।', errBig: 'ছবিটা খুব বড় — আগে ছোট করুন (Image resize টুল দিয়ে)।',
+    article: `<h2>ওয়াটারমার্ক কী আর কখন দেবেন?</h2><p>ওয়াটারমার্ক হল হালকা একটা লেখা যা কোনো নথি বা ছবির ওপরে দেখা যায়, কিন্তু আসল জিনিসটা ঢেকে দেয় না — টাকার নোটের হালকা মুখের ছবির মতো। এর কাজ হল বোঝানো যে কপিটা কার, কোন কাজের জন্য দেওয়া হয়েছে, অথবা এটা আসল নয়, শুধু নমুনা (SAMPLE)। এই টুল দিয়ে আপনি PDF-এর প্রতিটি পাতায় বা যেকোনো ছবিতে নিজের লেখা ওয়াটারমার্ক হিসেবে বসাতে পারেন — বাংলা, হিন্দি বা English-এ, কোনো অ্যাপ ইনস্টল না করেই।</p>
+<h2>আধার আর PAN কপিতে “শুধু ___ -এর জন্য” কেন লিখবেন</h2><p>সিম কার্ড, ব্যাংক অ্যাকাউন্ট, চাকরি, ভাড়াবাড়ি, গ্যাস কানেকশন, স্কুলে ভর্তি — সব জায়গায় আধার, PAN বা ভোটার কার্ডের কপি চাওয়া হয়। আপনার দেওয়া কপির অপব্যবহার হতে পারে: কেউ সেই কপি দিয়ে অন্যের নামে সিম তুলতে পারে, লোনের আবেদন করতে পারে বা অন্য কোনো ফর্মে জুড়ে দিতে পারে। বাঁচার একটা সহজ উপায় হল কপির ওপরেই লিখে দেওয়া যে এটা কোন কাজের জন্য আর কবে দেওয়া হয়েছে। যেমন: <b>“Only for Airtel SIM — 01-01-2027”</b> বা <b>“শুধু SBI অ্যাকাউন্ট খোলার জন্য”</b>। এভাবে লেখা কপি অন্য কাজে দেখানো কঠিন, আর কোনো ঝামেলা হলে প্রমাণও থাকে যে আপনি কপিটা কোন কাজে দিয়েছিলেন।</p><p>খেয়াল রাখবেন ওয়াটারমার্ক যেন এত গাঢ় না হয় যে নাম, ছবি বা নম্বর পড়া কঠিন হয়ে যায় — তাহলে অফিস কপি ফেরত দেবে। 25 থেকে 35 শতাংশ হালকা আর “মাঝে কোনাকুনি” স্টাইল সাধারণত ঠিক থাকে। আধারের জন্য UIDAI “মাস্কড আধার”-ও দেয়, যাতে শুধু শেষ 4টি সংখ্যা দেখা যায়; যেখানে পুরো নম্বর দরকার নেই সেখানে সেটাই দিন, আর তাতেও ওয়াটারমার্ক দিন।</p>
+<h2>কীভাবে দেবেন — 4টি ধাপ</h2><ul><li><b>ফাইল বাছুন:</b> “PDF বা ছবি বাছুন” টিপুন। PDF, JPG, PNG আর WebP চলে।</li><li><b>লেখা দিন:</b> নিজে লিখুন বা নিচের বোতাম থেকে শুরু করুন। ___ -এর জায়গায় কাজের নাম লিখুন। চাইলে “আজকের তারিখও লিখুন” চালু করুন।</li><li><b>স্টাইল বাছুন:</b> মাঝে কোনাকুনি, পুরো পাতায় বারবার, বা কোণে ছোট করে। হালকা-গাঢ়, মাপ, রং আর কোণ স্লাইডারে বদলান — প্রিভিউ সঙ্গে সঙ্গে বদলায়।</li><li><b>ডাউনলোড:</b> “ওয়াটারমার্ক দিয়ে ডাউনলোড” টিপুন। PDF-এর সব পাতায় ওয়াটারমার্ক বসে; ছবি একই মাপে আসে।</li></ul>
+<h2>তিনটি স্টাইল — কোনটা কখন</h2><p><b>মাঝে কোনাকুনি</b> সবচেয়ে চেনা: একটা বড় লেখা পাতার মাঝখান দিয়ে কোনাকুনি যায়। নথির কপির জন্য এটাই ভালো। <b>পুরো পাতায়</b> স্টাইলে লেখা ছোট আকারে বারবার বসে — কেটে বা মুছে সরানো সবচেয়ে কঠিন, তাই জরুরি কাগজ আর নিজের তোলা ছবির জন্য ভালো। <b>কোণে</b> স্টাইল শুধু নিচে ডান কোণে ছোট নাম লেখে — দোকানের মেনু কার্ড, নোট বা নিজের ছবির জন্য, যেখানে পুরো ছবি পরিষ্কার দেখা দরকার।</p>
+<h2>দোকান, শিক্ষক আর ফটোগ্রাফারের জন্য</h2><p>শিক্ষকেরা নিজেদের নোটের PDF-এ নিজের বা কোচিংয়ের নাম দিতে পারেন, যাতে ফরোয়ার্ড হলেও বোঝা যায় নোট কার। দোকানদার দামের তালিকা বা ক্যাটালগে দোকানের নাম আর নম্বর দিতে পারেন। ফটোগ্রাফার বা কারিগর নিজের কাজের ছবিতে নাম দিয়ে Instagram বা WhatsApp-এ দিতে পারেন। ভাড়ার চুক্তি বা কোটেশন “DRAFT” লিখে পাঠান, যাতে কেউ সেটাকে চূড়ান্ত না ভাবে।</p>
+<h2>PDF-এ বাংলা আর হিন্দি ওয়াটারমার্ক</h2><p>অনেক টুল PDF-এ শুধু English ওয়াটারমার্ক দিতে পারে, কারণ PDF-এর ভেতরে বাংলা বা হিন্দি অক্ষর বসানো কঠিন। এই টুল আপনার লেখাকে আগে একটা পরিষ্কার, স্বচ্ছ ছবিতে বদলায়, তারপর সেটা প্রতিটি পাতায় বসায় — তাই বাংলা, হিন্দি, English সবই ঠিকঠাক দেখায়। আরেকটা সুবিধা: ওয়াটারমার্ক লেখা হিসেবে বেছে বা কপি-পেস্ট করে সরানো যায় না। আসল PDF-এর লেখা আগের মতোই বাছা যায়।</p>
+<h2>কী খেয়াল রাখবেন</h2><ul><li>ওয়াটারমার্ক অপব্যবহার কমায়, কিন্তু 100% সুরক্ষা দেয় না — দক্ষ কেউ ছবি এডিট করে মুছে দিতে পারে। “পুরো পাতায়” স্টাইল সরানো সবচেয়ে কঠিন।</li><li>পাসওয়ার্ড দেওয়া PDF আগে আনলক করুন, তারপর ওয়াটারমার্ক দিন।</li><li>আসল ফাইল আপনার ফোনে যেমন ছিল তেমনই থাকে; নতুন ফাইলের নামের পরে “-watermark” যোগ হয়।</li><li>সাদা রং শুধু গাঢ় পটভূমির ছবিতে বাছুন।</li></ul>`,
+    faq: [
+      ['এই ওয়াটারমার্ক টুল কি বিনামূল্যে, অ্যাপ লাগে?', 'হ্যাঁ, পুরোপুরি বিনামূল্যে, কিছু ইনস্টল করতে হয় না। ব্রাউজারেই চলে — Android, iPhone আর কম্পিউটারে। কোনো লগইন বা সাইন-আপ নেই।'],
+      ['আমার PDF বা আধারের ছবি কি কোথাও আপলোড হয়?', 'না। ওয়াটারমার্ক আপনার ফোনের ভেতরেই বসে। তাই আধার, PAN-এর মতো কাগজেও নিশ্চিন্তে ব্যবহার করতে পারেন।'],
+      ['আধার কপিতে কী লিখব?', 'কাজের নাম আর তারিখ, যেমন “Only for Jio SIM — 05-01-2027” বা “শুধু ব্যাংক KYC-র জন্য”। হালকা ভাব 25–35% রাখুন যাতে নম্বর আর ছবি পরিষ্কার পড়া যায়।'],
+      ['PDF-এর সব পাতায় কি ওয়াটারমার্ক বসবে?', 'হ্যাঁ, প্রতিটি পাতায় একইভাবে বসে — পাতা সোজা হোক বা আড়াআড়ি (ল্যান্ডস্কেপ)। প্রিভিউতে প্রথম পাতা দেখায়।'],
+      ['পরে কি ওয়াটারমার্ক সরানো যায়?', 'এই টুলের ওয়াটারমার্ক ছবির মতো বসে, তাই কপি-পেস্টে সরে না। তবে কেউ ফটো-এডিটিং করে মুছতে পারে; জরুরি কাগজের জন্য “পুরো পাতায়” স্টাইল বাছুন।'],
+    ],
+  },
+};
+['hinglish', 'hi', 'en', 'bn'].forEach((l) => { T[l].faqH = { hinglish: 'Aksar pooche jaane wale sawal', hi: 'अक्सर पूछे जाने वाले सवाल', en: 'Frequently asked questions', bn: 'প্রায়ই জিজ্ঞাসিত প্রশ্ন' }[l]; });
+
+const $ = (id) => document.getElementById(id);
+const LANGS = ['hinglish', 'hi', 'en', 'bn'];
+const PREFIX = { hi: '', en: '/en', hinglish: '/hinglish', bn: '/bn' };
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const params = new URLSearchParams(location.search);
+const deviceLang = () => { const l = (navigator.language || '').toLowerCase(); if (l.startsWith('bn')) return 'bn'; if (l.startsWith('hi')) return 'hi'; return l.endsWith('-in') ? 'hinglish' : 'en'; };
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : LANGS.includes(store.get('wm-lang')) ? store.get('wm-lang') : deviceLang();
+const t = (k) => T[lang][k];
+const stripTags = (s) => s.replace(/<[^>]+>/g, ' ');
+
+// ---------- libraries (only when a PDF is chosen)
+const loadJs = (src) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+let libP = null;
+const libs = () => libP || (libP = Promise.all([loadJs('lib/pdf-lib.min.js'), loadJs('lib/pdf.min.js')]).then(() => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js'; }));
+
+// ---------- the stamp: text drawn once on a transparent canvas, then placed (and turned) as many times as needed
+const FONT = (px) => `700 ${px}px "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif`;
+const ensureFonts = (txt) => (document.fonts && document.fonts.load ? Promise.all([document.fonts.load(FONT(40), txt), document.fonts.load('700 40px "Noto Sans Devanagari"', txt), document.fonts.load('700 40px "Noto Sans Bengali"', txt)]).catch(() => {}) : Promise.resolve());
+const makeStamp = (lines, px, color) => {
+  const c = document.createElement('canvas'), x = c.getContext('2d');
+  const sizes = lines.map((_, i) => (i ? px * 0.55 : px));
+  const widths = lines.map((l, i) => { x.font = FONT(sizes[i]); return x.measureText(l).width; });
+  const pad = px * 0.25, lh = sizes.map((s) => s * 1.3);
+  c.width = Math.max(2, Math.ceil(Math.max(...widths) + pad * 2));
+  c.height = Math.max(2, Math.ceil(lh.reduce((a, b) => a + b, 0) + pad * 2));
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = color;
+  let y = pad;
+  lines.forEach((l, i) => {
+    x.font = FONT(sizes[i]);
+    if (color.toLowerCase() === '#ffffff') { x.strokeStyle = 'rgba(0,0,0,.55)'; x.lineWidth = Math.max(1, sizes[i] * 0.07); x.strokeText(l, c.width / 2, y + lh[i] / 2); }
+    x.fillText(l, c.width / 2, y + lh[i] / 2); y += lh[i];
+  });
+  return c;
+};
+// k = canvas pixels per unit (1 for photos, >1 for sharp PDF stamps or a scaled preview)
+const planStamps = (w, h, o, k) => {
+  const px = Math.min(w, h) * (o.size / 100) * STYLE_K[o.style];
+  let st = makeStamp(o.lines, px * k, o.color), sw = st.width / k, sh = st.height / k;
+  const ang = o.style === 'corner' ? 0 : o.angle;
+  if (o.style === 'diag') { const max = maxRun(w, h, ang) * 0.9; if (sw > max) { const f = max / sw; st = makeStamp(o.lines, px * f * k, o.color); sw = st.width / k; sh = st.height / k; } }
+  if (o.style === 'corner' && sw > w * 0.9) { const f = (w * 0.9) / sw; st = makeStamp(o.lines, px * f * k, o.color); sw = st.width / k; sh = st.height / k; }
+  return { st, sw, sh, places: layout(w, h, sw, sh, o.style, ang) };
+};
+const paint = (ctx, w, h, o, k) => {
+  const p = planStamps(w, h, o, k);
+  ctx.save(); ctx.globalAlpha = o.opacity;
+  p.places.forEach((q) => { ctx.save(); ctx.translate(q.cx * k, (h - q.cy) * k); ctx.rotate(-q.a * RAD); ctx.drawImage(p.st, (-p.sw * k) / 2, (-p.sh * k) / 2, p.sw * k, p.sh * k); ctx.restore(); });
+  ctx.restore();
+  return p.places.length;
+};
+
+// ---------- photo
+const MAX_PX = 50e6;
+const photoOut = async (img, o, type) => {
+  const w = img.naturalWidth, h = img.naturalHeight;
+  if (w * h > MAX_PX) throw new Error('big');
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  if (type !== 'image/png') { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); }
+  x.drawImage(img, 0, 0, w, h);
+  await ensureFonts(o.lines.join(' '));
+  paint(x, w, h, o, 1);
+  return new Promise((res) => c.toBlob(res, type === 'image/png' ? 'image/png' : 'image/jpeg', 0.92));
+};
+
+// ---------- PDF: the stamp is embedded once as a PNG and placed on every page
+const pdfOut = async (bytes, o) => {
+  await libs();
+  const { PDFDocument, degrees } = window.PDFLib;
+  const doc = await PDFDocument.load(bytes);
+  await ensureFonts(o.lines.join(' '));
+  const cache = new Map();
+  for (const page of doc.getPages()) {
+    const rot = ((page.getRotation().angle % 360) + 360) % 360;
+    const box = page.getCropBox(), W = box.width, H = box.height;
+    const vw = rot % 180 ? H : W, vh = rot % 180 ? W : H;
+    const res = Math.max(1, Math.min(4, 3000 / Math.max(vw, vh) * 1.2));
+    const p = planStamps(vw, vh, o, res);
+    const key = `${p.st.width}x${p.st.height}`;
+    if (!cache.has(key)) cache.set(key, await doc.embedPng(await new Promise((r) => p.st.toBlob((b) => b.arrayBuffer().then(r), 'image/png'))));
+    const img = cache.get(key);
+    p.places.forEach((q) => {
+      const u = toUser(rot, W, H, q.cx, q.cy, q.a), c = cornerFor(u.x, u.y, p.sw, p.sh, u.a);
+      page.drawImage(img, { x: box.x + c.x, y: box.y + c.y, width: p.sw, height: p.sh, rotate: degrees(u.a), opacity: o.opacity });
+    });
+  }
+  return new Blob([await doc.save()], { type: 'application/pdf' });
+};
+
+// ---------- state + UI
+const S = { style: 'diag', color: COLORS[0], angleTouched: false, file: null, kind: '', img: null, pdfBytes: null, pdfPage: null, pages: 0 };
+const opts = () => {
+  const txt = $('wmText').value.trim();
+  const lines = [txt];
+  if ($('dateOn').checked) lines.push(`${t('dateW')}: ${fmtDate(new Date())}`);
+  return { lines, style: S.style, size: +$('sz').value, opacity: +$('op').value / 100, angle: +$('ang').value, color: S.color };
+};
+const showErr = (m) => { $('err').textContent = m; $('err').classList.toggle('hidden', !m); };
+const baseSize = () => { if (S.kind === 'img' && S.img) return [S.img.naturalWidth, S.img.naturalHeight]; if (S.kind === 'pdf' && S.pdfPage) return [S.pdfPage.w, S.pdfPage.h]; return [595, 842]; };
+const syncLabels = () => {
+  $('opV').textContent = `${$('op').value}%`; $('szV').textContent = $('sz').value; $('angV').textContent = `${$('ang').value}°`;
+  $('angBox').style.opacity = S.style === 'corner' ? 0.4 : 1; $('ang').disabled = S.style === 'corner';
+  document.querySelectorAll('#styleSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.s === S.style)));
+  document.querySelectorAll('#colors button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === S.color)));
+};
+let pvQueued = false;
+const preview = () => { if (pvQueued) return; pvQueued = true; requestAnimationFrame(async () => { pvQueued = false; await drawPreview(); }); };
+const drawPreview = async () => {
+  syncLabels();
+  $('goBtn').disabled = !S.kind || !$('wmText').value.trim();
+  if (!S.kind) return;
+  const o = opts(); if (!o.lines[0]) o.lines[0] = ' ';
+  await ensureFonts(o.lines.join(' '));
+  const [w, h] = baseSize(), cv = $('pv'), maxW = Math.min(820, (cv.parentElement.clientWidth || 600) - 16) * (window.devicePixelRatio > 1 ? 2 : 1);
+  const k = Math.min(1, maxW / w) * (S.kind === 'pdf' ? S.pdfPage.k : 1);
+  const ctx = cv.getContext('2d');
+  if (S.kind === 'img') { cv.width = Math.round(w * k); cv.height = Math.round(h * k); ctx.drawImage(S.img, 0, 0, cv.width, cv.height); paint(ctx, w, h, o, k); }
+  else { cv.width = S.pdfPage.canvas.width; cv.height = S.pdfPage.canvas.height; ctx.drawImage(S.pdfPage.canvas, 0, 0); paint(ctx, w, h, o, cv.width / w); }
+  $('pvBox').classList.remove('hidden');
+};
+const setMeta = () => { if (!S.file) return; $('fileMeta').textContent = `📄 ${S.file.name} · ${S.file.size >= 1048576 ? `${(S.file.size / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(S.file.size / 1024))} KB`}${S.kind === 'pdf' ? ` · ${t('pages')(S.pages)}` : S.img ? ` · ${S.img.naturalWidth}×${S.img.naturalHeight}` : ''}`; $('fileMeta').classList.remove('hidden'); };
+const readFile = async (file) => {
+  if (!file) return;
+  showErr(''); $('done').classList.add('hidden');
+  const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+  const isImg = /^image\/(jpeg|png|webp)$/.test(file.type);
+  if (!isPdf && !isImg) { showErr(t('errType')); return; }
+  S.file = file; S.kind = ''; S.img = null; S.pdfPage = null; S.pdfBytes = null;
+  if (isImg) {
+    const url = URL.createObjectURL(file), img = new Image();
+    await new Promise((res) => { img.onload = res; img.onerror = res; img.src = url; });
+    if (!img.naturalWidth) { showErr(t('errType')); return; }
+    S.img = img; S.kind = 'img';
+    if (!S.angleTouched) $('ang').value = autoAngle(img.naturalWidth, img.naturalHeight);
+  } else {
+    try {
+      await libs();
+      S.pdfBytes = new Uint8Array(await file.arrayBuffer());
+      const pdf = await window.pdfjsLib.getDocument({ data: S.pdfBytes.slice() }).promise;
+      S.pages = pdf.numPages;
+      const page = await pdf.getPage(1), v1 = page.getViewport({ scale: 1 });
+      const k = Math.min(2, 1400 / Math.max(v1.width, v1.height)), vp = page.getViewport({ scale: k });
+      const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      await page.render({ canvasContext: x, viewport: vp }).promise;
+      S.pdfPage = { w: v1.width, h: v1.height, k, canvas: c }; S.kind = 'pdf';
+      if (!S.angleTouched) $('ang').value = autoAngle(v1.width, v1.height);
+    } catch (e) { showErr(e && e.name === 'PasswordException' ? t('errEnc') : t('errPdf')); S.file = null; return; }
+  }
+  setMeta(); preview();
+};
+const save = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+$('goBtn').addEventListener('click', async () => {
+  if (!S.kind) return;
+  if (!$('wmText').value.trim()) { showErr(t('errText')); return; }
+  showErr(''); const b = $('goBtn'), old = b.innerHTML; b.disabled = true; b.textContent = t('working');
+  try {
+    if (S.kind === 'img') {
+      const png = S.file.type === 'image/png', blob = await photoOut(S.img, opts(), png ? 'image/png' : 'image/jpeg');
+      const name = outName(S.file.name, png ? 'png' : 'jpg'); save(blob, name); $('done').textContent = t('doneMsg')(name);
+    } else {
+      const blob = await pdfOut(S.pdfBytes, opts()), name = outName(S.file.name, 'pdf'); save(blob, name); $('done').textContent = t('doneMsg')(name);
+    }
+    $('done').classList.remove('hidden');
+  } catch (e) { showErr(e && e.message === 'big' ? t('errBig') : /encrypt/i.test(String(e && e.message)) ? t('errEnc') : t('errPdf')); }
+  b.innerHTML = old; b.disabled = false;
+});
+
+$('pickBtn').addEventListener('click', () => $('file').click());
+$('file').addEventListener('change', (e) => { readFile(e.target.files[0]); e.target.value = ''; });
+const drop = $('drop');
+['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', (e) => readFile(e.dataTransfer.files[0]));
+['wmText', 'op', 'sz', 'dateOn'].forEach((id) => $(id).addEventListener('input', preview));
+$('dateOn').addEventListener('change', preview);
+$('ang').addEventListener('input', () => { S.angleTouched = true; preview(); });
+$('styleSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; S.style = b.dataset.s; preview(); });
+$('colors').innerHTML = COLORS.map((c) => `<button type="button" class="sw" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('');
+$('colors').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b) return; S.color = b.dataset.c; preview(); });
+$('chips').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-i]'); if (!b) return;
+  const v = t('chips')[+b.dataset.i], inp = $('wmText'); inp.value = v; inp.focus();
+  const i = v.indexOf('___'); if (i >= 0) inp.setSelectionRange(i, i + 3);
+  preview();
+});
+
+// ---------- language
+const applyLang = () => {
+  document.documentElement.lang = lang === 'hinglish' ? 'en-IN' : lang;
+  $('langSel').value = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  document.querySelectorAll('#styleSeg button').forEach((b) => { b.textContent = t('styles')[b.dataset.s]; });
+  $('chips').innerHTML = t('chips').map((c, i) => `<button type="button" class="chip" data-i="${i}">${c.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</button>`).join('');
+  const all = LANGS.map((l) => T[l].def);
+  if (!$('wmText').value || all.includes($('wmText').value)) $('wmText').value = t('def');
+  $('kycTip').textContent = t('kyc');
+  $('article').innerHTML = t('article');
+  $('faqList').innerHTML = t('faq').map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faqLd').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  $('home').href = `https://nextgrade.in${PREFIX[lang]}/tools/`;
+  setMeta(); preview();
+};
+$('langSel').addEventListener('change', (e) => { lang = LANGS.includes(e.target.value) ? e.target.value : 'en'; store.set('wm-lang', lang); applyLang(); });
+$('year').textContent = new Date().getFullYear();
+applyLang(); syncLabels();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ?selftest: pure helpers, a real photo and a real PDF (Hindi text, a sideways page)
+if (params.has('selftest')) (async () => {
+  const out = document.createElement('pre'); out.id = 'selftest'; document.body.appendChild(out);
+  let pass = 0, fail = 0;
+  const ok = (name, cond, info) => { if (cond) pass++; else fail++; out.textContent += `${cond ? '✓' : '✗'} ${name}${cond ? '' : ` ${info || ''}`}\n`; };
+  const near = (a, b, e = 0.01) => Math.abs(a - b) < e;
+  try {
+    ok('auto angle A4 portrait', autoAngle(595, 842) === 55, autoAngle(595, 842));
+    const d = layout(600, 400, 100, 20, 'diag', 30)[0];
+    ok('diag at centre', d.cx === 300 && d.cy === 200 && d.a === 30);
+    const c = layout(600, 400, 100, 20, 'corner', 30)[0];
+    ok('corner inside, bottom-right, flat', c.cx + 50 <= 600 && c.cy - 10 >= 0 && c.cx > 450 && c.cy < 60 && c.a === 0, JSON.stringify(c));
+    const tl = layout(600, 400, 100, 20, 'tile', 30);
+    ok('tile covers page', tl.length >= 12 && tl.some((q) => q.cx <= 0) && tl.some((q) => q.cx >= 600) && tl.some((q) => q.cy >= 400), tl.length);
+    ok('maxRun flat = width', near(maxRun(600, 400, 0), 600));
+    const r90 = toUser(90, 600, 300, 300, 600, 0);
+    ok('rotate 90 maps top-left of view', near(r90.x, 0) && near(r90.y, 300) && r90.a === 90, JSON.stringify(r90));
+    const r270 = toUser(270, 600, 300, 0, 0, 10);
+    ok('rotate 270 maps origin', near(r270.x, 0) && near(r270.y, 300) && r270.a === 280, JSON.stringify(r270));
+    const cf = cornerFor(100, 100, 40, 20, 90);
+    ok('corner for 90° turn', near(cf.x, 110) && near(cf.y, 80), JSON.stringify(cf));
+    ok('date format', fmtDate(new Date(2027, 0, 5)) === '05-01-2027');
+    ok('file name', outName('My Aadhaar (1).PDF', 'pdf') === 'My-Aadhaar-1-watermark.pdf' && outName('आधार.jpg', 'jpg') === 'आधार-watermark.jpg' && outName('', 'png') === 'file-watermark.png', outName('My Aadhaar (1).PDF', 'pdf'));
+    ok('4 UI languages', LANGS.every((l) => T[l] && T[l].article && T[l].faq.length === 5 && T[l].chips.length === 5 && Object.keys(T[l].styles).length === 3));
+    const wc = (l) => stripTags(T[l].article + T[l].faq.flat().join(' ')).split(/\s+/).filter(Boolean).length;
+    LANGS.forEach((l) => ok(`article + FAQ 600+ words (${l})`, wc(l) >= 600, String(wc(l))));
+
+    const hiText = 'केवल बैंक KYC के लिए';
+    await ensureFonts(hiText);
+    const st = makeStamp([hiText, 'दिनांक: 01-01-2027'], 40, '#c92a2a');
+    const sd = st.getContext('2d').getImageData(0, 0, st.width, st.height).data;
+    let inked = 0; for (let i = 3; i < sd.length; i += 4) if (sd[i] > 100) inked++;
+    ok('Hindi stamp has ink', st.width > 150 && inked > 500, `${st.width} ${inked}`);
+
+    // photo: white 400x300 → watermark → JPG with red ink near the centre
+    const pc = document.createElement('canvas'); pc.width = 400; pc.height = 300; const px = pc.getContext('2d'); px.fillStyle = '#fff'; px.fillRect(0, 0, 400, 300);
+    const img = new Image(); await new Promise((r) => { img.onload = r; img.src = pc.toDataURL('image/png'); });
+    const o = { lines: [hiText, 'दिनांक: 01-01-2027'], style: 'diag', size: 12, opacity: 0.6, angle: autoAngle(400, 300), color: '#c92a2a' };
+    const jb = await photoOut(img, o, 'image/jpeg');
+    ok('photo out is JPG', jb && jb.type === 'image/jpeg' && jb.size > 1000, jb && jb.type);
+    const back = await createImageBitmap(jb), bc = document.createElement('canvas'); bc.width = 400; bc.height = 300; const bx = bc.getContext('2d'); bx.drawImage(back, 0, 0);
+    const bd = bx.getImageData(100, 75, 200, 150).data; let red = 0; for (let i = 0; i < bd.length; i += 4) if (bd[i] - bd[i + 1] > 40) red++;
+    ok('photo has red watermark in the middle', red > 200, String(red));
+
+    // PDF: two pages (one sideways), Hindi text, corner style on page 2 must land bottom-right as seen
+    await libs();
+    const { PDFDocument, degrees } = window.PDFLib;
+    const src = await PDFDocument.create(); src.addPage([595, 842]); const p2 = src.addPage([600, 300]); p2.setRotation(degrees(90));
+    const srcBytes = await src.save();
+    const pb = await pdfOut(srcBytes, { ...o, style: 'tile', size: 10, opacity: 0.5, angle: 35 });
+    const pbytes = new Uint8Array(await pb.arrayBuffer());
+    const chk = await PDFDocument.load(pbytes);
+    ok('PDF keeps 2 pages', chk.getPageCount() === 2);
+    const pdf = await window.pdfjsLib.getDocument({ data: pbytes }).promise;
+    const inkOf = async (n, rx, ry, rw, rh) => { const pg = await pdf.getPage(n), vp = pg.getViewport({ scale: 1 }), cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height; const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); await pg.render({ canvasContext: x, viewport: vp }).promise; const dd = x.getImageData(rx * cv.width, ry * cv.height, rw * cv.width, rh * cv.height).data; let n2 = 0; for (let i = 0; i < dd.length; i += 4) if (dd[i] < 245 || dd[i + 1] < 245) n2++; return [n2, vp.width, vp.height]; };
+    const [i1] = await inkOf(1, 0, 0, 1, 1);
+    ok('PDF page 1 tiled ink', i1 > 5000, String(i1));
+    const pb2 = await pdfOut(srcBytes, { ...o, style: 'corner', size: 10, opacity: 0.9 });
+    const pdf2 = await window.pdfjsLib.getDocument({ data: new Uint8Array(await pb2.arrayBuffer()) }).promise;
+    const pg2 = await pdf2.getPage(2), vp2 = pg2.getViewport({ scale: 1 });
+    ok('sideways page seen as 300x600', near(vp2.width, 300, 1) && near(vp2.height, 600, 1), `${vp2.width}x${vp2.height}`);
+    const cv2 = document.createElement('canvas'); cv2.width = vp2.width; cv2.height = vp2.height; const x2 = cv2.getContext('2d'); x2.fillStyle = '#fff'; x2.fillRect(0, 0, cv2.width, cv2.height);
+    await pg2.render({ canvasContext: x2, viewport: vp2 }).promise;
+    const cnt = (rx, ry, rw, rh) => { const dd = x2.getImageData(rx, ry, rw, rh).data; let n3 = 0; for (let i = 0; i < dd.length; i += 4) if (dd[i] - dd[i + 1] > 40) n3++; return n3; };
+    const br = cnt(150, 500, 150, 100), tlc = cnt(0, 0, 150, 100);
+    ok('sideways page: corner stamp at bottom-right as seen', br > 200 && tlc === 0, `br=${br} tl=${tlc}`);
+    ok('PDF text drawn as picture (no font added)', !/Helvetica/.test(new TextDecoder('latin1').decode(pbytes)));
+  } catch (e) { ok('no exception', false, e && (e.stack || e.message)); }
+  out.textContent += `\n${fail ? '❌' : '✅'} ${pass} passed, ${fail} failed`;
+  document.title = `${fail ? 'FAIL' : 'PASS'} ${pass}/${pass + fail}`;
+})();
+</script>
+<nav class="ng-more-tools" data-ngc="hi" aria-label="और फ़्री टूल्स" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 और फ़्री टूल्स</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/doc-scanner/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 डॉक्यूमेंट स्कैनर → PDF</a><a href="/tools/pdf-compress/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📉 PDF कंप्रेसर</a><a href="/tools/jpg-to-pdf/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗂️ JPG / फ़ोटो से PDF</a><a href="/tools/pdf-to-jpg/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖼️ PDF से JPG</a><a href="/tools/pdf-merge/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📎 PDF जोड़ो / अलग करो</a><a href="/tools/card-print/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖨️ कार्ड प्रिंट स्टूडियो</a><a href="/tools/pan-card-print/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">💳 PAN कार्ड प्रिंट</a><a href="/tools/voter-id-print/?lang=hi" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗳️ वोटर ID प्रिंट</a><a href="/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">सारे टूल्स →</a></div></nav><nav class="ng-more-tools" data-ngc="en" hidden aria-label="More free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 More free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/doc-scanner/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Document Scanner → PDF</a><a href="/tools/pdf-compress/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📉 PDF Compressor</a><a href="/tools/jpg-to-pdf/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗂️ JPG / Photo to PDF</a><a href="/tools/pdf-to-jpg/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖼️ PDF to JPG</a><a href="/tools/pdf-merge/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📎 PDF Merge &amp; Split</a><a href="/tools/card-print/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖨️ Card Print Studio</a><a href="/tools/pan-card-print/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">💳 PAN Card Print</a><a href="/tools/voter-id-print/?lang=en" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗳️ Voter ID Print</a><a href="/en/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">All tools →</a></div></nav><nav class="ng-more-tools" data-ngc="hinglish" hidden aria-label="Aur free tools" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 Aur free tools</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/doc-scanner/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 Document Scanner → PDF</a><a href="/tools/pdf-compress/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📉 PDF Compressor</a><a href="/tools/jpg-to-pdf/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗂️ JPG / Photo se PDF</a><a href="/tools/pdf-to-jpg/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖼️ PDF se JPG</a><a href="/tools/pdf-merge/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📎 PDF Jodo / Alag Karo</a><a href="/tools/card-print/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖨️ Card Print Studio</a><a href="/tools/pan-card-print/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">💳 PAN Card Print</a><a href="/tools/voter-id-print/?lang=hinglish" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗳️ Voter ID Print</a><a href="/hinglish/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">Saare tools →</a></div></nav><nav class="ng-more-tools" data-ngc="bn" hidden aria-label="আরও ফ্রি টুলস" style="max-width:1000px;margin:28px auto 18px;padding:14px 16px;border-top:1px solid rgba(128,128,128,.25);font:15px/1.5 Inter,system-ui,sans-serif"><h2 style="font-size:1.05rem;margin:0 0 10px">🧰 আরও ফ্রি টুলস</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/doc-scanner/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📄 ডকুমেন্ট স্ক্যানার → PDF</a><a href="/tools/pdf-compress/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📉 PDF কম্প্রেসর</a><a href="/tools/jpg-to-pdf/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗂️ JPG / ছবি থেকে PDF</a><a href="/tools/pdf-to-jpg/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖼️ PDF থেকে JPG</a><a href="/tools/pdf-merge/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">📎 PDF জোড়া / আলাদা করা</a><a href="/tools/card-print/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🖨️ কার্ড প্রিন্ট স্টুডিও</a><a href="/tools/pan-card-print/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">💳 PAN কার্ড প্রিন্ট</a><a href="/tools/voter-id-print/?lang=bn" style="padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit">🗳️ ভোটার কার্ড প্রিন্ট</a><a href="/bn/tools/" style="padding:7px 12px;border-radius:999px;background:#e8590c;color:#fff;text-decoration:none">সব টুলস →</a></div></nav>
+<div class="ngc ngc-bottom" data-ngc="hi"><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>त्योहारों की जानकारी, शुभकामनाएँ और छोटे काम के ऐप्स।</p></div>
+<nav aria-label="टूल्स"><h4>टूल्स</h4><a href="/tools/card-print/">कार्ड प्रिंट (आधार, PAN)</a><a href="/tools/image-compress/">फ़ोटो KB कम करें</a><a href="/tools/pdf-compress/">PDF छोटा करें</a><a href="/tools/passport-photo/">पासपोर्ट फ़ोटो</a><a href="/calculator/">कैलकुलेटर</a><a href="/mausam/">आज का मौसम</a><a href="/ghoomne-ki-jagah/">घूमने की जगहें</a><a href="/creator-guide/">क्रिएटर गाइड</a><a href="/sarkari-guide/">सरकारी गाइड</a><a href="/tools/">सभी टूल्स →</a></nav><nav aria-label="पढ़ाई"><h4>पढ़ाई</h4><a href="/nibandh/">निबंध</a><a href="/tools/jaadui-slate/">जादुई स्लेट</a><a href="/speech/">भाषण</a><a href="/kahani/">कहानियाँ</a><a href="/kids/">बच्चों की पढ़ाई</a><a href="/nuskhe/">घरेलू नुस्खे</a><a href="/surya-namaskar/">सूर्य नमस्कार</a><a href="/pranayam/">प्राणायाम</a></nav><nav aria-label="त्योहार"><h4>त्योहार</h4><a href="/wishes/">शुभकामनाएँ</a><a href="/festivals/">सभी त्योहार</a><a href="/calendar/2027/">कैलेंडर 2027</a><a href="/wish-card/">बधाई कार्ड</a><a href="/aaj/">आज का दिन</a><a href="/ekadashi/">एकादशी कब है</a><a href="/purnima/">पूर्णिमा / अमावस्या</a></nav><nav aria-label="खेल और ऐप"><h4>खेल और ऐप</h4><a href="/games/">ऑनलाइन गेम्स</a><a href="https://desi-games.nextgrade.in/">देसी गेम्स ऐप</a><a href="https://nanhe-taare.nextgrade.in/">नन्हे तारे (बच्चों का ऐप)</a><a href="https://hisab.nextgrade.in/">हिसाब किताब ऐप</a><a href="https://wishes.nextgrade.in/?from=nextgrade">विश ड्रॉप ऐप</a><a href="/apps/">ऐप्स</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/about/">हमारे बारे में</a><a href="/contact/">संपर्क करें</a><a href="/editorial-policy/">हम कंटेंट कैसे बनाते हैं</a><a href="/privacy-policy/">प्राइवेसी पॉलिसी</a><a href="/terms/">इस्तेमाल की शर्तें</a><a href="/disclaimer/">डिस्क्लेमर</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="en" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Indian festivals, wishes and small useful apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Compress photo to KB</a><a href="/tools/pdf-compress/">Compress PDF</a><a href="/tools/passport-photo/">Passport photo</a><a href="/en/calculator/">Calculators</a><a href="/en/mausam/">Weather today</a><a href="/en/ghoomne-ki-jagah/">Places to visit</a><a href="/en/creator-guide/">Creator guide</a><a href="/en/sarkari-guide/">Government guides</a><a href="/en/tools/">All tools →</a></nav><nav aria-label="Learning"><h4>Learning</h4><a href="/en/nibandh/">Essays</a><a href="/tools/jaadui-slate/">Magic Slate</a><a href="/en/speech/">Speeches</a><a href="/en/kahani/">Stories</a><a href="/en/kids/">Kids learning</a><a href="/en/nuskhe/">Home remedies</a><a href="/en/surya-namaskar/">Surya Namaskar</a><a href="/en/pranayam/">Pranayama</a></nav><nav aria-label="Festivals"><h4>Festivals</h4><a href="/en/wishes/">Wishes</a><a href="/en/festivals/">All festivals</a><a href="/en/calendar/2027/">Calendar 2027</a><a href="/en/wish-card/">Wish card</a><a href="/en/aaj/">Today</a><a href="/en/ekadashi/">Ekadashi dates</a><a href="/en/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games and apps"><h4>Games and apps</h4><a href="/en/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="https://nanhe-taare.nextgrade.in/">Nanhe Taare (kids app)</a><a href="https://hisab.nextgrade.in/">Hisab Kitab app</a><a href="https://wishes.nextgrade.in/?from=nextgrade">Wish Drop app</a><a href="/en/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/en/about/">About NextGrade</a><a href="/en/contact/">Contact us</a><a href="/en/editorial-policy/">How we make content</a><a href="/en/privacy-policy/">Privacy Policy</a><a href="/en/terms/">Terms of Use</a><a href="/en/disclaimer/">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="hinglish" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/hinglish/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>Tyoharon ki jaankari, wishes aur chhote kaam ke apps.</p></div>
+<nav aria-label="Tools"><h4>Tools</h4><a href="/tools/card-print/">Card print (Aadhaar, PAN)</a><a href="/tools/image-compress/">Photo KB kam karo</a><a href="/tools/pdf-compress/">PDF chhota karo</a><a href="/tools/passport-photo/">Passport photo</a><a href="/hinglish/calculator/">Calculators</a><a href="/hinglish/mausam/">Aaj ka mausam</a><a href="/hinglish/ghoomne-ki-jagah/">Ghoomne ki jagah</a><a href="/hinglish/creator-guide/">Creator guide</a><a href="/hinglish/sarkari-guide/">Sarkari guide</a><a href="/hinglish/tools/">Sabhi tools →</a></nav><nav aria-label="Padhai"><h4>Padhai</h4><a href="/hinglish/nibandh/">Nibandh</a><a href="/tools/jaadui-slate/">Jaadui Slate</a><a href="/hinglish/speech/">Bhashan</a><a href="/hinglish/kahani/">Kahaniyan</a><a href="/hinglish/kids/">Bachchon ki padhai</a><a href="/hinglish/nuskhe/">Gharelu nuskhe</a><a href="/hinglish/surya-namaskar/">Surya Namaskar</a><a href="/hinglish/pranayam/">Pranayam</a></nav><nav aria-label="Tyohaar"><h4>Tyohaar</h4><a href="/hinglish/wishes/">Wishes</a><a href="/hinglish/festivals/">Sabhi tyohaar</a><a href="/hinglish/calendar/2027/">Calendar 2027</a><a href="/hinglish/wish-card/">Wish card</a><a href="/hinglish/aaj/">Aaj ka din</a><a href="/hinglish/ekadashi/">Ekadashi kab hai</a><a href="/hinglish/purnima/">Purnima / Amavasya</a></nav><nav aria-label="Games aur apps"><h4>Games aur apps</h4><a href="/hinglish/games/">Online games</a><a href="https://desi-games.nextgrade.in/">Desi Games app</a><a href="https://nanhe-taare.nextgrade.in/">Nanhe Taare (bachchon ka app)</a><a href="https://hisab.nextgrade.in/">Hisab Kitab app</a><a href="https://wishes.nextgrade.in/?from=nextgrade">Wish Drop app</a><a href="/hinglish/apps/">Apps</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/hinglish/about/">NextGrade ke baare mein</a><a href="/hinglish/contact/">Sampark karein</a><a href="/hinglish/editorial-policy/">Hum content kaise banate hain</a><a href="/hinglish/privacy-policy/">Privacy Policy (Hinglish mein)</a><a href="/hinglish/terms/">Terms of Use (Hinglish mein)</a><a href="/hinglish/disclaimer/">Disclaimer (Hinglish mein)</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div><div class="ngc ngc-bottom" data-ngc="bn" hidden><footer class="site-foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="logo" href="/bn/"><img class="logo-mark" src="/favicon.svg" alt="" width="30" height="30"><span>Next<b>Grade</b></span></a><p>উৎসবের কথা, শুভেচ্ছা আর ছোট কাজের অ্যাপ।</p></div>
+<nav aria-label="টুলস"><h4>টুলস</h4><a href="/tools/card-print/">কার্ড প্রিন্ট (আধার, PAN)</a><a href="/tools/image-compress/">ছবি KB কম</a><a href="/tools/pdf-compress/">PDF ছোট করুন</a><a href="/tools/passport-photo/">পাসপোর্ট ছবি</a><a href="/bn/calculator/">ক্যালকুলেটর</a><a href="/bn/mausam/">আজকের আবহাওয়া</a><a href="/bn/ghoomne-ki-jagah/">বেড়ানোর জায়গা</a><a href="/bn/creator-guide/">ক্রিয়েটর গাইড</a><a href="/bn/sarkari-guide/">সরকারি গাইড</a><a href="/bn/tools/">সব টুলস →</a></nav><nav aria-label="পড়াশোনা"><h4>পড়াশোনা</h4><a href="/bn/nibandh/">রচনা</a><a href="/tools/jaadui-slate/">জাদু স্লেট</a><a href="/bn/speech/">বক্তৃতা</a><a href="/bn/kahani/">গল্প</a><a href="/bn/kids/">ছোটদের পড়া</a><a href="/bn/nuskhe/">ঘরোয়া টোটকা</a><a href="/bn/surya-namaskar/">সূর্য নমস্কার</a><a href="/bn/pranayam/">প্রাণায়াম</a></nav><nav aria-label="উৎসব"><h4>উৎসব</h4><a href="/bn/wishes/">শুভেচ্ছা</a><a href="/bn/festivals/">সব উৎসব</a><a href="/bn/calendar/2027/">ক্যালেন্ডার ২০২৭</a><a href="/bn/wish-card/">শুভেচ্ছা কার্ড</a><a href="/bn/aaj/">আজকের দিন</a><a href="/bn/ekadashi/">একাদশী কবে</a><a href="/bn/purnima/">পূর্ণিমা / অমাবস্যা</a></nav><nav aria-label="গেম আর অ্যাপ"><h4>গেম আর অ্যাপ</h4><a href="/bn/games/">অনলাইন গেম</a><a href="https://desi-games.nextgrade.in/">দেশি গেমস অ্যাপ</a><a href="https://nanhe-taare.nextgrade.in/">নন্হে তারে (শিশুদের অ্যাপ)</a><a href="https://hisab.nextgrade.in/">হিসাব কিতাব অ্যাপ</a><a href="https://wishes.nextgrade.in/?from=nextgrade">উইশ ড্রপ অ্যাপ</a><a href="/bn/apps/">অ্যাপ</a></nav>
+</div>
+<div class="foot-bottom"><span>© 2027 NextGrade · nextgrade.in</span><nav aria-label="Footer"><a href="/bn/about/">আমাদের কথা</a><a href="/bn/contact/">যোগাযোগ</a><a href="/bn/editorial-policy/">আমরা কীভাবে কনটেন্ট তৈরি করি</a><a href="/bn/privacy-policy/">প্রাইভেসি পলিসি</a><a href="/bn/terms/">ব্যবহারের শর্তাবলি</a><a href="/bn/disclaimer/">ডিসক্লেমার</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+</div></footer></div>
+<script>(function(){var G={"hi":"hi","en":"en","hinglish":"hinglish","bn":"bn"};function cur(){var q=new URLSearchParams(location.search).get('lang'),h=(document.documentElement.lang||'hi').toLowerCase();if(h==='hi-latn'||q==='hinglish')return 'hinglish';if(h.indexOf('bn')===0)return 'bn';if(h.indexOf('en')===0)return 'en';if(h.indexOf('hi')===0)return 'hi';return G[q]?q:'hi';}
+function apply(){var L=cur();document.querySelectorAll('[data-ngc]').forEach(function(d){d.hidden=d.getAttribute('data-ngc')!==L;});}
+apply();document.addEventListener('DOMContentLoaded',apply);document.querySelectorAll('.ngc .theme-btn').forEach(function(b){b.addEventListener('click',function(){var r=document.documentElement,t=r.getAttribute('data-theme'),d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=d?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('ng-theme',n)}catch(e){}});});new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});var sec=location.pathname.split('/')[1];document.querySelectorAll('.ngc .nav-group').forEach(function(g){if(g.querySelector('a[href$="/'+sec+'/"]'))g.querySelector('summary').setAttribute('aria-current','page');});
+document.querySelectorAll('.ngc .lang-menu a[hreflang]').forEach(function(a){var code={hi:'hi',en:'en','hi-Latn':'hinglish',bn:'bn'}[a.getAttribute('hreflang')];if(!code)return;a.addEventListener('click',function(e){e.preventDefault();var u=new URL(location.href);u.searchParams.set('lang',G[code]||code);location.href=u.toString();});});
+document.querySelectorAll('.ngc .menu-btn').forEach(function(b){var box=b.closest('.ngc');b.addEventListener('click',function(e){e.stopPropagation();var o=!box.classList.contains('menu-open');box.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',String(o));b.textContent=o?'✕':'☰';});});
+document.addEventListener('click',function(e){document.querySelectorAll('.ngc details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});document.querySelectorAll('.ngc.menu-open').forEach(function(box){if(!e.target.closest('.nav')){box.classList.remove('menu-open');var b=box.querySelector('.menu-btn');if(b){b.textContent='☰';b.setAttribute('aria-expanded','false');}}});});})();</script>
+</body>
+</html>
