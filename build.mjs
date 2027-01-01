@@ -79,7 +79,8 @@ import { OG_BY_PATH } from './src/og-cards.mjs';
 import { icon } from './src/icons.mjs';
 import { buildTravel, TT } from './src/travel.mjs';
 import { buildNuskhe, NUSKHE_UI } from './src/nuskhe-build.mjs';
-import { buildSehat, SEHAT_UI, SEHAT_LANGS } from './src/sehat-build.mjs'; // 1 Jan 2027: /sehat/ health guides (diet, routine, exercise)
+import { buildSehat, SEHAT_UI, SEHAT_LANGS } from './src/sehat-build.mjs';
+import { buildPaisa, PAISA_UI, PAISA_LANGS } from './src/paisa-build.mjs'; // 1 Jan 2027: /paisa/ money guides // 1 Jan 2027: /sehat/ health guides (diet, routine, exercise)
 import { buildRegionalWishes, RLANGS } from './src/regional-wishes-build.mjs';
 import { buildSurya } from './src/surya.mjs';
 import { buildCreatorGuide } from './src/creator-guide.mjs';
@@ -422,7 +423,7 @@ const menuFor = (L) => {
     [M.fest, [['/festivals/', M.festivals], [`/festivals/${LIST_YEAR}/`, M.dates(LIST_YEAR)], ['/kitne-din-baaki/', CD_NAV[L.code]], [`/calendar/${CAL_YEAR}/`, CT[L.code].nav], ...(HOLIDAYS_LIVE ? [[`/holidays/${HOL_Y}/`, HOLIDAYS_NAV[L.code](HOL_Y)]] : []), ['/bangla-tarikh/', BT_NAV[L.code]], ['/wishes/', M.wishes], ['/wish-card/', M.card], ...(SHAADI_LIVE ? [['/shaadi-card/', M.shaadiCard]] : []), ...(NAAM_LIVE ? [['/naam-wali-image/', M.naamImg]] : []), ['/islamic-calendar/', M.islamic]]],
     [M.games, [['/games/', M.allGames], ...(KHEL.length ? [['/khel/', M.khel]] : [])]],
     [M.kids, [['/kids/', M.kidsAll], ...KIDS_SETS.slice(0, 8).map((s) => [`/kids/${s.slug}/`, s.name[L.code] || s.name.en]), ['/tools/jaadui-slate/', { hi: 'जादुई स्लेट', en: 'Magic Slate', hinglish: 'Jaadui Slate', bn: 'জাদু স্লেট' }[L.code], true]]],
-    [M.tools, [...(tools.length ? [['/tools/', M.allTools], ['/tools/card-print/', { hi: 'कार्ड प्रिंट (आधार, PAN)', en: 'Card print (Aadhaar, PAN)', hinglish: 'Card print (Aadhaar, PAN)', bn: 'কার্ড প্রিন্ট (আধার, PAN)' }[L.code], true]] : []), ...(CALCS.length ? [['/calculator/', M.calc]] : []), ['/mausam/', WT[L.code].nav], ['/sarkari-guide/', SARKARI_NAV[L.code]], ['/kaise-karein/', KAISE_NAV[L.code]], ['/number-in-words/', NW_NAV[L.code]], ['/desi-naap/', DN_NAV[L.code]], ['/ghar-banane-ka-kharcha/', CC_NAV[L.code]], ['/solar-calculator/', SOLAR_NAV[L.code]], ['/inverter-calculator/', INV_NAV[L.code]], ['/rto/', RTO_NAV[L.code]], ['/time/', WORLD_NAV[L.code][0]], ['/sunrise-sunset/', SC_NAV[L.code]], ['/currency/', WORLD_NAV[L.code][1]], ['/ghoomne-ki-jagah/', TT[L.code].nav], ['/nuskhe/', NUSKHE_UI[L.code].menu], ...(SEHAT_LANGS.includes(L.code) ? [['/sehat/', SEHAT_UI[L.code].menu]] : []), ['/surya-namaskar/', { hi: 'सूर्य नमस्कार', en: 'Surya Namaskar', hinglish: 'Surya Namaskar', bn: 'সূর্য নমস্কার' }[L.code]], ['/pranayam/', PRANAYAM_NAV[L.code]], ['/apps/', M.apps]]],
+    [M.tools, [...(tools.length ? [['/tools/', M.allTools], ['/tools/card-print/', { hi: 'कार्ड प्रिंट (आधार, PAN)', en: 'Card print (Aadhaar, PAN)', hinglish: 'Card print (Aadhaar, PAN)', bn: 'কার্ড প্রিন্ট (আধার, PAN)' }[L.code], true]] : []), ...(CALCS.length ? [['/calculator/', M.calc]] : []), ['/mausam/', WT[L.code].nav], ['/sarkari-guide/', SARKARI_NAV[L.code]], ['/kaise-karein/', KAISE_NAV[L.code]], ['/number-in-words/', NW_NAV[L.code]], ['/desi-naap/', DN_NAV[L.code]], ['/ghar-banane-ka-kharcha/', CC_NAV[L.code]], ['/solar-calculator/', SOLAR_NAV[L.code]], ['/inverter-calculator/', INV_NAV[L.code]], ['/rto/', RTO_NAV[L.code]], ['/time/', WORLD_NAV[L.code][0]], ['/sunrise-sunset/', SC_NAV[L.code]], ['/currency/', WORLD_NAV[L.code][1]], ['/ghoomne-ki-jagah/', TT[L.code].nav], ['/nuskhe/', NUSKHE_UI[L.code].menu], ...(SEHAT_LANGS.includes(L.code) ? [['/sehat/', SEHAT_UI[L.code].menu]] : []), ...(PAISA_LANGS.includes(L.code) ? [['/paisa/', PAISA_UI[L.code].menu]] : []), ['/surya-namaskar/', { hi: 'सूर्य नमस्कार', en: 'Surya Namaskar', hinglish: 'Surya Namaskar', bn: 'সূর্য নমস্কার' }[L.code]], ['/pranayam/', PRANAYAM_NAV[L.code]], ['/apps/', M.apps]]],
   ];
   return groups.filter(([, items]) => items.length);
 };
@@ -449,7 +450,7 @@ const megaFor = (L) => {
     [[...(old[M.stories] || [])]],
     [[...pick(['/tools/', '/tools/card-print/', '/calculator/', '/number-in-words/', '/desi-naap/', '/ghar-banane-ka-kharcha/', '/solar-calculator/', '/inverter-calculator/', '/time/', '/sunrise-sunset/', '/currency/', '/apps/'])]],
     [[...pick(['/sehat/', '/nuskhe/', '/surya-namaskar/', '/pranayam/'])]],
-    [[...pick(['/rto/', '/sarkari-guide/', '/kaise-karein/']), ...(HUB_LINKS.money[L.code] ? hl('money') : [])]],
+    [[...pick(['/paisa/', '/rto/', '/sarkari-guide/', '/kaise-karein/']), ...(HUB_LINKS.money[L.code] ? hl('money') : [])]],
     [[...(old[M.games] || [])]],
     [[...(old[M.kids] || [])]],
     [[['/mausam/', X.mausam], ...pick(['/ghoomne-ki-jagah/'])]],
@@ -1032,6 +1033,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
   buildTravel(L, { page, write, P, esc, T, breadcrumbLd });
   buildNuskhe(L, { page, write, P, esc, T, breadcrumbLd, articleLd });
   buildSehat(L, { page, write, P, esc, T, breadcrumbLd, articleLd, LANGS });
+  buildPaisa(L, { page, write, P, esc, T, breadcrumbLd, articleLd, LANGS });
   buildSurya(L, { page, write, P, esc, T, breadcrumbLd, articleLd });
   buildCreatorGuide(L, { page, write, P, esc, T, breadcrumbLd });
   buildTithi(L, { page, write, P, esc, T, breadcrumbLd });
@@ -2480,6 +2482,8 @@ Object.assign(CONTENT_FIX, { '/calculator/school-admission-age/': '2027-01-01', 
 Object.assign(CONTENT_FIX, { '/wishes/birthday/': '2027-01-01', '/wishes/birthday/love/': '2027-01-01', '/wishes/birthday/chacha-chachi/': '2027-01-01', '/wishes/birthday/mama-mami/': '2027-01-01', '/wishes/birthday/bua-mausi/': '2027-01-01' });
 // 1 Jan 2027: 6 new stories (collection hubs list them)
 Object.assign(CONTENT_FIX, { '/kahani/': '2027-01-01', '/kahani/panchatantra/': '2027-01-01', '/kahani/aesop/': '2027-01-01', '/kahani/akbar-birbal/': '2027-01-01', '/kahani/tenali-raman/': '2027-01-01', '/kahani/jataka/': '2027-01-01', '/kahani/lok-katha/': '2027-01-01', '/kahani/bandar-aur-khoonta/': '2027-01-01', '/kahani/chuhon-ki-sabha/': '2027-01-01', '/kahani/birbal-chor-ki-chhadi/': '2027-01-01', '/kahani/tenali-rasgulle-ki-jad/': '2027-01-01', '/kahani/sone-ke-pankh-wala-hans/': '2027-01-01', '/kahani/budhiya-aur-kaddu/': '2027-01-01' });
+// 1 Jan 2027: /paisa/ money guides
+Object.assign(CONTENT_FIX, { '/paisa/': '2027-01-01', '/paisa/cibil-score/': '2027-01-01', '/paisa/ppf-vs-fd/': '2027-01-01', '/paisa/fd-vs-rd/': '2027-01-01', '/paisa/emi-kaise-calculate-hota-hai/': '2027-01-01', '/paisa/fd-par-tds/': '2027-01-01' });
 // 1 Jan 2027: Pongal page: 4 days, recipe, Jallikattu, FAQs
 Object.assign(CONTENT_FIX, { '/festivals/pongal/': '2027-01-01' });
 // 1 Jan 2027: 10 essays, 4 speeches, 6 application letters (hubs list them)
@@ -2575,7 +2579,7 @@ LANGS.forEach((L) => {
 const allUrls = [...urls, ...gameUrls, ...CELEBRATE.map((c) => `/celebrate/${c.slug}/`), ...tools.flatMap((tl) => [`/tools/${tl.slug}/`, ...(tl.pages || []).filter((pg) => { const f = `src/static/tools/${tl.slug}/${pg}/index.html`; return !(existsSync(f) && readFileSync(f, 'utf8').includes('content="noindex')); }).map((pg) => `/tools/${tl.slug}/${pg}/`)])];
 // Sitemap index (sitemap.xml) + one sitemap per section, so Search Console shows indexing per section (plan Q, 26 Nov)
 {
-  const GROUPS = [['mausam', ['mausam']], ['travel', ['ghoomne-ki-jagah']], ['kids', ['kids']], ['stories', ['kahani']], ['study', ['board-exam', 'nibandh', 'speech', 'paheliyan', 'full-form', 'naam', 'naam-se-rashi', 'vilom-shabd', 'paryayvachi-shabd', 'muhavare', 'lokoktiyan', 'anekarthi-shabd', 'anek-shabdon-ke-liye-ek-shabd', 'application', 'manch-sanchalan', '26-january-quiz', '26-january-slogan']], ['festivals', ['festivals', 'wishes', 'wish-card', 'calendar', 'bangla-tarikh', 'celebrate', 'naam-wali-image', 'islamic-calendar', 'shaadi-card', 'aaj', 'purnima', 'amavasya', 'ekadashi', 'ramzan', 'namaz-time', 'kitne-din-baaki']], ['games', ['games', 'khel', 'apps']], ['guides', ['dua', 'rashtragan', 'tiranga-niyam', 'navratri', 'sarkari-guide', 'creator-guide', 'pranayam', 'surya-namaskar', 'nuskhe', 'sehat']], ['rto', ['rto']], ['world', ['time', 'currency', 'sunrise-sunset']], ['tools', ['tools', 'calculator', 'income-tax', 'loan-emi', 'sip', 'number-in-words', 'desi-naap', 'ghar-banane-ka-kharcha', 'solar-calculator', 'inverter-calculator']]];
+  const GROUPS = [['mausam', ['mausam']], ['travel', ['ghoomne-ki-jagah']], ['kids', ['kids']], ['stories', ['kahani']], ['study', ['board-exam', 'nibandh', 'speech', 'paheliyan', 'full-form', 'naam', 'naam-se-rashi', 'vilom-shabd', 'paryayvachi-shabd', 'muhavare', 'lokoktiyan', 'anekarthi-shabd', 'anek-shabdon-ke-liye-ek-shabd', 'application', 'manch-sanchalan', '26-january-quiz', '26-january-slogan']], ['festivals', ['festivals', 'wishes', 'wish-card', 'calendar', 'bangla-tarikh', 'celebrate', 'naam-wali-image', 'islamic-calendar', 'shaadi-card', 'aaj', 'purnima', 'amavasya', 'ekadashi', 'ramzan', 'namaz-time', 'kitne-din-baaki']], ['games', ['games', 'khel', 'apps']], ['guides', ['dua', 'rashtragan', 'tiranga-niyam', 'navratri', 'sarkari-guide', 'creator-guide', 'pranayam', 'surya-namaskar', 'nuskhe', 'sehat', 'paisa']], ['rto', ['rto']], ['world', ['time', 'currency', 'sunrise-sunset']], ['tools', ['tools', 'calculator', 'income-tax', 'loan-emi', 'sip', 'number-in-words', 'desi-naap', 'ghar-banane-ka-kharcha', 'solar-calculator', 'inverter-calculator']]];
   const groupOf = (u) => { const seg = u.replace(/^\/(en|hinglish|bn)(?=\/)/, '').split('/')[1] || ''; const g = GROUPS.find(([, segs]) => segs.includes(seg)); return g ? g[0] : 'pages'; };
   const by = {};
   allUrls.forEach((u) => (by[groupOf(u)] ||= []).push(u));
