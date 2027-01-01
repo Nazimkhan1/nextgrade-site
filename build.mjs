@@ -80,8 +80,8 @@ import { icon } from './src/icons.mjs';
 import { buildTravel, TT } from './src/travel.mjs';
 import { buildNuskhe, NUSKHE_UI } from './src/nuskhe-build.mjs';
 import { buildSehat, SEHAT_UI, SEHAT_LANGS } from './src/sehat-build.mjs';
-import { buildPaisa, PAISA_UI, PAISA_LANGS } from './src/paisa-build.mjs';
-import { buildJeevani, JEEVANI_UI, JEEVANI_LANGS } from './src/jeevani-build.mjs'; // 1 Jan 2027: /jeevan-parichay/ poet and writer life sketches for board exams // 1 Jan 2027: /paisa/ money guides // 1 Jan 2027: /sehat/ health guides (diet, routine, exercise)
+import { buildPaisa, PAISA_UI, PAISA_LANGS } from './src/paisa-build.mjs'; // 1 Jan 2027: /paisa/ money guides
+import { buildJeevani, JEEVANI_UI, JEEVANI_LANGS } from './src/jeevani-build.mjs'; // 1 Jan 2027: /jeevan-parichay/ poet and writer life sketches for board exams
 import { buildRegionalWishes, RLANGS } from './src/regional-wishes-build.mjs';
 import { buildSurya } from './src/surya.mjs';
 import { buildCreatorGuide } from './src/creator-guide.mjs';
@@ -2487,6 +2487,8 @@ Object.assign(CONTENT_FIX, { '/kahani/': '2027-01-01', '/kahani/panchatantra/': 
 // 1 Jan 2027: /paisa/ money guides
 Object.assign(CONTENT_FIX, { '/paisa/': '2027-01-01', '/paisa/cibil-score/': '2027-01-01', '/paisa/ppf-vs-fd/': '2027-01-01', '/paisa/fd-vs-rd/': '2027-01-01', '/paisa/emi-kaise-calculate-hota-hai/': '2027-01-01', '/paisa/fd-par-tds/': '2027-01-01' });
 Object.assign(CONTENT_FIX, { '/jeevan-parichay/': '2027-01-01', '/jeevan-parichay/kabir-das/': '2027-01-01', '/jeevan-parichay/tulsidas/': '2027-01-01', '/jeevan-parichay/surdas/': '2027-01-01', '/jeevan-parichay/munshi-premchand/': '2027-01-01', '/jeevan-parichay/mahadevi-verma/': '2027-01-01' });
+// 1 Jan 2027: 6 sarkari yojana guides; 5 more jeevan parichay pages
+Object.assign(CONTENT_FIX, { '/sarkari-guide/': '2027-01-01', '/sarkari-guide/pm-awas-yojana/': '2027-01-01', '/sarkari-guide/atal-pension-yojana/': '2027-01-01', '/sarkari-guide/e-shram-card/': '2027-01-01', '/sarkari-guide/pmjjby-pmsby-bima/': '2027-01-01', '/sarkari-guide/pm-ujjwala-yojana/': '2027-01-01', '/sarkari-guide/apaar-id/': '2027-01-01', '/jeevan-parichay/jaishankar-prasad/': '2027-01-01', '/jeevan-parichay/suryakant-tripathi-nirala/': '2027-01-01', '/jeevan-parichay/sumitranandan-pant/': '2027-01-01', '/jeevan-parichay/maithili-sharan-gupt/': '2027-01-01', '/jeevan-parichay/harivansh-rai-bachchan/': '2027-01-01' });
 // 1 Jan 2027: Pongal page: 4 days, recipe, Jallikattu, FAQs
 Object.assign(CONTENT_FIX, { '/festivals/pongal/': '2027-01-01' });
 // 1 Jan 2027: 10 essays, 4 speeches, 6 application letters (hubs list them)

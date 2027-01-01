@@ -8,6 +8,7 @@ import { G3 } from './sarkari-more2.mjs';
 import { G4 } from './sarkari-more3.mjs';
 import { G5 } from './sarkari-more4.mjs'; // 15 Dec 2026: RTE admission (AdSense A7)
 import { G6 } from './sarkari-more5.mjs'; // 31 Dec 2026: Census 2027 Phase II
+import { G7 } from './sarkari-more6.mjs'; // 1 Jan 2027: sarkari yojana guides (PMAY, APY, e-Shram, PMJJBY/PMSBY, Ujjwala, APAAR)
 import { SG_EXTRA } from './sarkari-extra.mjs';
 export const CHECKED = '2026-11-26';
 // [slug, emoji, official links per step, { lang: { title, desc, h1, quick: [[label, value]], docs[], steps: [[h, body, fields[]]], status, reject[], faq[[q,a]] } }]
@@ -103,6 +104,10 @@ export const SARKARI_NAV = Object.fromEntries(Object.entries(UI).map(([k, v]) =>
 const LOC = { hi: 'hi-IN', bn: 'bn-IN', en: 'en-IN', hinglish: 'en-IN' };
 
 export function buildSarkari(L, { page, write, P, esc, T, breadcrumbLd, LANGS }) {
+  // Hub in two parts (1 Jan 2027): government schemes first, then everyday government work
+  const YOJANA = ['pm-kisan-status-ekyc', 'ayushman-card', 'abha-card', 'pm-awas-yojana', 'atal-pension-yojana', 'e-shram-card', 'pmjjby-pmsby-bima', 'pm-ujjwala-yojana', 'apaar-id'];
+  const YOJANA_H = { hi: 'सरकारी योजनाएँ', en: 'Government schemes', hinglish: 'Sarkari yojanayein', bn: 'সরকারি প্রকল্প' };
+  const KAAM_H = { hi: 'रोज़ के सरकारी काम', en: 'Everyday government work', hinglish: 'Roz ke sarkari kaam', bn: 'রোজকার সরকারি কাজ' };
   const code = L.code, U = UI[code], hub = '/sarkari-guide/';
   // Guides written only in some languages (13 Dec 2026 batch: hi + en) appear only in those languages.
   const GL = G.filter((g) => g[4][code]);
@@ -116,7 +121,7 @@ export function buildSarkari(L, { page, write, P, esc, T, breadcrumbLd, LANGS })
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › ${esc(U.nav)}</p>
 <h1>${esc(U.hubH1)}</h1>
 <p class="lead">${esc(U.hubLead)}</p>
-<div class="grid">${GL.map(([s, e, , , X]) => `<a class="card" href="${P(L, `${hub}${s}/`)}"><span class="emoji" aria-hidden="true">${e}</span><h3>${esc(X[code].h1.replace(/^\S+\s/, ''))}</h3><p>${esc(X[code].quick.map(([a, b]) => `${a}: ${b}`).slice(0, 2).join(' · '))}</p></a>`).join('')}</div>
+${[[YOJANA_H, GL.filter((g) => YOJANA.includes(g[0]))], [KAAM_H, GL.filter((g) => !YOJANA.includes(g[0]))]].filter(([, list]) => list.length).map(([h, list]) => `<h2>${esc(h[code])}</h2><div class="grid">${list.map(([s, e, , , X]) => `<a class="card" href="${P(L, `${hub}${s}/`)}"><span class="emoji" aria-hidden="true">${e}</span><h3>${esc(X[code].h1.replace(/^\S+\s/, ''))}</h3><p>${esc(X[code].quick.map(([a, b]) => `${a}: ${b}`).slice(0, 2).join(' · '))}</p></a>`).join('')}</div>`).join('')}
 <p class="sg-gov">${esc(U.notGov)}</p>
 </div>`,
   }));
@@ -153,5 +158,5 @@ ${ex ? ex.sections.map((e) => `<h2>${esc(e.h)}</h2>${(e.p || []).map((t) => `<p>
     }));
   }
 }
-G.push(...G2, ...G3, ...G4, ...G5, ...G6);
+G.push(...G2, ...G3, ...G4, ...G5, ...G6, ...G7);
 GUIDES_LIST.push(...G);
