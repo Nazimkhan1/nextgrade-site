@@ -6,6 +6,7 @@
  * Scheduled per page with 'speech:<slug>' in src/releases.mjs.
  */
 import { moreSpeeches } from './speeches-more.mjs';
+import { moreSpeeches2 } from './speeches-more2.mjs';
 
 const speeches = [
   {
@@ -117,7 +118,7 @@ const speeches = [
   },
 ];
 
-speeches.push(...moreSpeeches);
+speeches.push(...moreSpeeches, ...moreSpeeches2);
 
 const SPEECH_UI = {
   hi: { hub: 'स्कूल के लिए भाषण और निबंध', hubTitle: 'स्कूल के लिए भाषण — 26 जनवरी, क्रिसमस और ख़ास दिन | NextGrade', hubLead: 'राष्ट्रीय पर्वों और ख़ास दिनों पर स्कूल के बच्चों के लिए आसान भाषण, निबंध और 10 लाइनें — हमारे अपने शब्दों में।', listen: '🔊 सुनाओ', stop: '⏹️ रोको', print: '🖨️ प्रिंट करें', noVoice: 'इस फ़ोन/ब्राउज़र में पढ़कर सुनाने की आवाज़ नहीं मिली।', festLink: 'त्योहार की पूरी जानकारी' },

@@ -5,6 +5,8 @@
  * FAQ are our own. Nothing typed leaves the browser.
  * Letter templates use {key} placeholders; {today} and {days} are filled by the page script.
  */
+import { APPS_MORE, MORE_F, MORE_SAMPLE, MORE_DATE_KEYS } from './application-more.mjs';
+
 const F = {
   name: { hi: 'आपका नाम', en: 'Your name' }, father: { hi: 'पिता/अभिभावक का नाम', en: 'Father’s / guardian’s name' },
   cls: { hi: 'कक्षा', en: 'Class' }, roll: { hi: 'रोल नंबर', en: 'Roll number' }, school: { hi: 'स्कूल का नाम', en: 'School name' },
@@ -259,6 +261,12 @@ Yours sincerely,
       letter: `To\nThe Station House Officer,\n{thana} Police Station.\n\nDate: {today}\n\nSubject: Report of a lost mobile phone\n\nSir/Madam,\nI, {name}, ⟦g:son|daughter⟧ of Mr. {father}, resident of {address}, lost my mobile phone at {lostplace} on {lostdate}. Its details are:\nModel: {model}\nIMEI number: {imei}\n\nI could not find it despite searching. Kindly register my complaint and give me a copy so that I can block the SIM and the phone. I will not be responsible for any misuse of the phone.\n\nThank you.\n\nYours faithfully,\n{name}\nMobile (contact): {mobile}` },
   },
 ];
+// 1 Jan 2027: 6 more letters (src/application-more.mjs) with their extra form fields and sample values
+A.push(...APPS_MORE);
+Object.assign(F, MORE_F);
+DATE_KEYS.push(...MORE_DATE_KEYS);
+Object.assign(SAMPLE.hi, MORE_SAMPLE.hi);
+Object.assign(SAMPLE.en, MORE_SAMPLE.en);
 
 const UI = {
   hi: { hub: 'एप्लीकेशन फ़ॉर्मेट', hubT: 'एप्लीकेशन / प्रार्थना पत्र फ़ॉर्मेट — फ़ॉर्म भरें, तैयार पत्र पाएँ (हिंदी + English) | NextGrade', hubD: 'छुट्टी, TC, फ़ीस माफ़ी, बैंक (मोबाइल नंबर बदलना, ATM ब्लॉक, खाता बंद), मोबाइल खोने की एप्लीकेशन — नाम और तारीख़ भरिए, हिंदी या अंग्रेज़ी में तैयार पत्र कॉपी/प्रिंट कीजिए।', hubH1: '✍️ एप्लीकेशन / प्रार्थना पत्र — भरिए और तैयार', hubLead: 'स्कूल, दफ़्तर, बैंक और थाने के सबसे ज़्यादा काम आने वाले आवेदन पत्र। अपनी जानकारी भरिए — पत्र हिंदी या अंग्रेज़ी में अपने-आप बन जाएगा।',
