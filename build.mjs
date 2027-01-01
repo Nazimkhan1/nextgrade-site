@@ -491,7 +491,8 @@ const thinTemplate = (L, path) => {
   if (L.code === 'bn' && /^\/wishes\/(good-night|good-morning)\/love\/$/.test(path)) return true; // 30 Dec 2026: Bangla love wishes wait for a speaker's check
   if (THIN_ALL.test(path) && path !== '/currency/compare/') { // compare = a tool, not a template copy
     const rc = /^\/rto\/([a-z]{2}-\d+)\/$/.exec(path);
-    if (rc && RTO_OFFICE[rc[1].toUpperCase()] && (L.code === 'hi' || L.code === 'en')) return false; // checked office details (src/rto-office-info.mjs): own facts, keep
+    if (rc && RTO_OFFICE[rc[1].toUpperCase()]?.checked === 'Dec 2026' && (L.code === 'hi' || L.code === 'en')) return false; // checked office details (src/rto-office-info.mjs): own facts, keep
+    // 1 Jan 2027: the Jan 2027 office blocks strengthen pages already kept for clicks; they do not bring back noindexed ones
     return !KEEP_CLICKS.has(P(L, path));
   }
   const m = /^\/([^/]+)\/[^/]+\/$/.exec(path);
@@ -2544,7 +2545,7 @@ const lastmodBase = (url) => {
   if (['/speech/', '/wish-card/', '/nuskhe/'].includes(path) || /^\/naam\/(boy|girl)\//.test(path)) return '2026-11-26';
   { const kd = path.match(/^\/kids\/([^/]+)\/$/); if (kd && KIDS_EXTRA[kd[1]]) return '2026-11-26'; }
   if (/^\/rto\/(up|mp|rj|mh|kl|hr|br|tn|cg|tg|gj|ka)\/$/.test(path) || path === '/sarkari-guide/rte-admission/' || path === '/speech/republic-day/' || path === '/board-exam/study-timetable/') return '2026-12-15'; // AdSense A5 state guides, A7 RTE guide
-  { const rc = path.match(/^\/rto\/([a-z]{2}-\d+)\/$/); if (rc && RTO_OFFICE[rc[1].toUpperCase()]) return '2026-12-25'; } // checked office details block (src/rto-office-info.mjs)
+  { const rc = path.match(/^\/rto\/([a-z]{2}-\d+)\/$/); if (rc && RTO_OFFICE[rc[1].toUpperCase()]) return RTO_OFFICE[rc[1].toUpperCase()].checked === 'Dec 2026' ? '2026-12-25' : '2027-01-01'; } // checked office details block (src/rto-office-info.mjs)
   if (/^\/rto\/(up|rj|mp|br|uk|jh|cg|dl|hr|hp)-[^/]+\/$/.test(path)) return '2026-12-14'; // Hindi titles/answers in Devanagari (यूपी 16 कहां का है), src/rto-hi-names.mjs
   if (['/valentines-day/', '/valentine-gift-ideas/', '/valentine-week/'].includes(path) || /^\/wishes\/(rose-day|propose-day|chocolate-day|teddy-day|promise-day|hug-day|happy-valentines-day)\/$/.test(path)) return '2026-12-25'; // 25 Dec: two Valentine info pages + the pages that now link to them
   if (/^\/wishes\/(shab-e-meraj|happy-guru-gobind-singh-jayanti|happy-vasant-panchami|happy-maha-shivratri|ramzan-mubarak|rose-day|propose-day|chocolate-day|teddy-day|promise-day|hug-day|happy-valentines-day|birthday\/(boss|saas-sasur|baby))\/$/.test(path) || path === '/valentine-week/' || path === '/islamic-calendar/') return '2026-12-14'; // 15 new pages (my-plans/traffic/PLAN-15-PAGES-2026-12-14.md) + pages that now link to them

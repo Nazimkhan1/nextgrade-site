@@ -345,3 +345,16 @@ export const RTO_OFFICE = {
     sources: [{ url: 'https://deshgujarat.com/2026/05/30/gujarat-govt-allots-gj40-rto-code-to-vav-tharad-district/', en: 'DeshGujarat, 30 May 2026 — GJ-40 for Vav-Tharad', hi: 'DeshGujarat, 30 मई 2026 — वाव-थराद के लिए GJ-40', seen: 'Dec 2026' }],
   },
 };
+
+// 1 Jan 2027: checked office/district facts for the other thin RTO code pages that Google still indexes
+// (one file per region; same shape). MP: only the entries with more than a phone + email (the rest would stay template-like).
+import { RTO_OFFICE_UP } from './rto-office-info-up.mjs';
+import { RTO_OFFICE_MP } from './rto-office-info-mp.mjs';
+import { RTO_OFFICE_RJGJ } from './rto-office-info-rjgj.mjs';
+import { RTO_OFFICE_WE } from './rto-office-info-we.mjs';
+import { RTO_OFFICE_SOUTH } from './rto-office-info-south.mjs';
+import { RTO_OFFICE_NORTH } from './rto-office-info-north.mjs';
+const MP_KEEP = ['MP-07', 'MP-45', 'CG-09', 'CG-10', 'CG-15'];
+for (const add of [RTO_OFFICE_UP, Object.fromEntries(MP_KEEP.map((k) => [k, RTO_OFFICE_MP[k]])), RTO_OFFICE_RJGJ, RTO_OFFICE_WE, RTO_OFFICE_SOUTH, RTO_OFFICE_NORTH]) {
+  for (const [k, v] of Object.entries(add)) if (!RTO_OFFICE[k]) RTO_OFFICE[k] = v;
+}
