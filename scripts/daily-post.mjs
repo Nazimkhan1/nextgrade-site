@@ -1,5 +1,5 @@
 /**
- * Daily social post (user, 24 Nov 2026: "aap auto post karo").
+ * Daily social post (user, 24 Nov 2026: "aap auto post karo"). Since 2 Jan 2027 it posts on Sundays only (user: "week me ek baar").
  * Picks one thing for today and posts it to the NextGrade Facebook Page:
  *   1. a festival today or tomorrow (India time) → wish + link (animated name wish if there is one)
  *   2. otherwise a page released today (src/releases.mjs) → "naya" post
@@ -85,4 +85,7 @@ async function postFacebook(p) {
 const p = pick();
 console.log(`[${today}] ${p.kind}\n---\n${p.text}\n---`);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Today's post (${today}, ${p.kind}) — copy for WhatsApp\n\n\`\`\`\n${p.text}\n\`\`\`\n`);
-if (!dry) await postFacebook(p);
+// User, 2 Jan 2027: "facebook me auto post week me ek baar ho" — post only on Sundays (India date); other days only print
+const sunday = new Date(`${today}T00:00:00Z`).getUTCDay() === 0;
+if (!dry && !sunday) console.log('Not Sunday (IST): no Facebook post today (weekly since 2 Jan 2027).');
+if (!dry && sunday) await postFacebook(p);
