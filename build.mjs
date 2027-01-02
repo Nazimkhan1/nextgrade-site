@@ -2515,10 +2515,25 @@ Object.assign(CONTENT_FIX, {
 const CONTENT_FIX_PREFIX = [[/^\/rto\//, '2026-12-03'], [/^\/wishes\/(marathi|gujarati|tamil|telugu|kannada|malayalam|punjabi|odia)\//, '2026-12-03'], [/^\/full-form\/letter\//, '2026-12-03']];
 // 2 Jan 2027: pages that are new in one language only (the other languages of the same path did not change)
 const URL_FIX = Object.fromEntries(['roza-ki-dua', 'khana-khane-ki-dua', 'sone-ki-dua', 'safar-ki-dua', 'padhai-ki-dua', 'walidain-ke-liye-dua', 'ayatul-kursi', 'qurani-duain'].map((s) => [`/hinglish/dua/${s}/`, '2027-01-02']));
+// 2 Jan 2027: a festival page moves to next year's date the day after the festival: that is a real change of its main answer
+const ROLL = new Map();
+const rollDate = (slug) => {
+  if (ROLL.has(slug)) return ROLL.get(slug);
+  let out = '';
+  try {
+    const t = todayIST(), add = (d, n) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+    const cur = nextFestivalDate(slug, 'hi', slug, t)?.ymd;
+    if (cur) for (let k = 1; k <= 400; k++) { const y = nextFestivalDate(slug, 'hi', slug, add(t, -k))?.ymd; if (y && y !== cur) { out = add(y, 1); break; } }
+  } catch { out = ''; }
+  ROLL.set(slug, out); return out;
+};
+// 2 Jan 2027: list pages that now carry Shab-e-Barat 2027
+Object.assign(CONTENT_FIX, { '/festivals/': '2027-01-02', '/festivals/2027/': '2027-01-02', '/calendar/2027/january/': '2027-01-02', '/kitne-din-baaki/': '2027-01-02' });
 const lastmodFor = (url) => {
   const path = url.replace(/^\/(en|hinglish|bn)(?=\/)/, '');
   const pre = (CONTENT_FIX_PREFIX.find(([r]) => r.test(path)) || [])[1];
-  return [lastmodBase(url), dateFixFor(path), CONTENT_FIX[path], pre, URL_FIX[url]].filter(Boolean).sort().pop();
+  const fr = /^\/festivals\/([a-z0-9-]+)\/$/.exec(path); const roll = fr && !/^\d{4}$/.test(fr[1]) ? rollDate(fr[1]) : '';
+  return [lastmodBase(url), dateFixFor(path), CONTENT_FIX[path], pre, URL_FIX[url], roll].filter(Boolean).sort().pop();
 };
 const lastmodBase = (url) => {
   const path = url.replace(/^\/(en|hinglish|bn)(?=\/)/, '');
