@@ -29,9 +29,9 @@ const METHODS = {
 };
 const mDesc = (code, k) => {
   const [f, i, im, hl] = METHODS[k].m, n = METHODS[k].name[code];
-  const isha = im ? { en: `Isha ${im} min after Maghrib (${im + 30} in Ramzan)`, hi: `इशा मग़रिब के ${im} मिनट बाद (रमज़ान में ${im + 30})`, bn: `এশা মাগরিবের ${im} মিনিট পরে (রমজানে ${im + 30})` }[code] : { en: `Isha ${i}°`, hi: `इशा ${i}°`, bn: `এশা ${i}°` }[code];
-  const hlT = hl ? { en: '; in summer, when the sky never gets fully dark, Fajr and Isha use the "angle-based" share of the night', hi: '; गर्मियों में जब आसमान पूरा अँधेरा नहीं होता, तब फ़ज्र और इशा रात के हिस्से ("एंगल-बेस्ड" नियम) से', bn: '; গ্রীষ্মে আকাশ পুরো অন্ধকার না হলে ফজর আর এশা রাতের অংশ ("অ্যাঙ্গেল-বেসড" নিয়ম) দিয়ে' }[code] : '';
-  return `${n}: ${{ en: 'Fajr', hi: 'फ़ज्र', bn: 'ফজর' }[code]} ${f}°, ${isha}${hlT}`;
+  const isha = im ? { hinglish: `Isha Maghrib ke ${im} minute baad (Ramzan mein ${im + 30})`, en: `Isha ${im} min after Maghrib (${im + 30} in Ramzan)`, hi: `इशा मग़रिब के ${im} मिनट बाद (रमज़ान में ${im + 30})`, bn: `এশা মাগরিবের ${im} মিনিট পরে (রমজানে ${im + 30})` }[code] : { en: `Isha ${i}°`, hinglish: `Isha ${i}°`, hi: `इशा ${i}°`, bn: `এশা ${i}°` }[code];
+  const hlT = hl ? { hinglish: '; garmiyon mein jab aasmaan poora andhera nahi hota, tab Fajr aur Isha raat ke hisse ("angle-based" niyam) se', en: '; in summer, when the sky never gets fully dark, Fajr and Isha use the "angle-based" share of the night', hi: '; गर्मियों में जब आसमान पूरा अँधेरा नहीं होता, तब फ़ज्र और इशा रात के हिस्से ("एंगल-बेस्ड" नियम) से', bn: '; গ্রীষ্মে আকাশ পুরো অন্ধকার না হলে ফজর আর এশা রাতের অংশ ("অ্যাঙ্গেল-বেসড" নিয়ম) দিয়ে' }[code] : '';
+  return `${n}: ${{ en: 'Fajr', hinglish: 'Fajr', hi: 'फ़ज्र', bn: 'ফজর' }[code]} ${f}°, ${isha}${hlT}`;
 };
 
 const CN = {
@@ -62,6 +62,18 @@ const MOON = {
   NP: { en: 'In Nepal local Islamic bodies announce Ramzan and Eid after the moon is sighted; the date is often the same as in India.', hi: 'नेपाल में चाँद दिखने के बाद स्थानीय इस्लामी संस्थाएँ रमज़ान और ईद का एलान करती हैं; तारीख़ अक्सर भारत जैसी ही होती है।', bn: 'নেপালে চাঁদ দেখার পর স্থানীয় ইসলামি সংস্থা রমজান আর ঈদ ঘোষণা করে; তারিখ প্রায়ই ভারতের মতো।' },
   BD: { en: 'In Bangladesh the National Moon Sighting Committee announces Ramzan and Eid; it is often one day after Saudi Arabia.', hi: 'बांग्लादेश में जातीय चाँद देखने वाली कमेटी रमज़ान और ईद का एलान करती है; अक्सर सऊदी अरब से एक दिन बाद।', bn: 'বাংলাদেশে জাতীয় চাঁদ দেখা কমিটি রমজান আর ঈদ ঘোষণা করে; প্রায়ই সৌদি আরবের এক দিন পরে।' },
 };
+// Hinglish (2 Jan 2027): country and method names stay as in English; the moon notes are our own Hinglish
+for (const k of Object.keys(METHODS)) METHODS[k].name.hinglish = METHODS[k].name.en;
+for (const k of Object.keys(CN)) CN[k].hinglish = CN[k].en;
+Object.assign(MOON.SA, { hinglish: 'Saudi Arab mein Ramzan aur Eid ki shuruaat chaand dikhne ke baad Supreme Court elaan karta hai; sarkaari calendar Umm al-Qura hai.' });
+Object.assign(MOON.GULF, { hinglish: 'Ramzan aur Eid ka elaan desh ki chaand committee karti hai. Aksar Saudi Arab wale din hi hota hai, lekin ek din ka farq bhi ho sakta hai.' });
+Object.assign(MOON.GB, { hinglish: 'UK ki masjidein ek hi niyam nahi maantin: kai Saudi Arab ke elaan ke saath chalti hain, kai local ya regional chaand dikhne ka intezaar karti hain. Isliye ek hi shehar ki do masjidon mein ek din ka farq ho sakta hai. Apni masjid ke hisaab se chalein.' });
+Object.assign(MOON.NA, { hinglish: 'North America mein Fiqh Council of North America aur ISNA astronomical hisaab se tareekhein pehle hi tay kar deti hain; bahut masjidein inhe maanti hain, kuch local chaand dikhne ka intezaar karti hain.' });
+Object.assign(MOON.AU, { hinglish: 'Australia mein Australian National Imams Council tareekhon ka elaan karti hai; kuch groups local chaand dikhne ko maante hain.' });
+Object.assign(MOON.SG, { hinglish: 'Singapore mein MUIS (Islamic Religious Council of Singapore) Ramzan aur Eid ka elaan karti hai.' });
+Object.assign(MOON.MY, { hinglish: 'Malaysia mein chaand dekhne (rukyah) ke baad Keeper of the Rulers’ Seal Ramzan aur Eid ka elaan karte hain.' });
+Object.assign(MOON.NP, { hinglish: 'Nepal mein chaand dikhne ke baad local Islamic sansthaayein Ramzan aur Eid ka elaan karti hain; tareekh aksar India jaisi hi hoti hai.' });
+Object.assign(MOON.BD, { hinglish: 'Bangladesh mein National Moon Sighting Committee Ramzan aur Eid ka elaan karti hai; aksar Saudi Arab se ek din baad.' });
 const moonOf = (cc) => MOON[cc] || ({ AE: 1, QA: 1, KW: 1, OM: 1, BH: 1 }[cc] ? MOON.GULF : cc === 'US' || cc === 'CA' ? MOON.NA : null);
 
 // slug, en, hi, bn, country, lat, lon, tz, /time/ page
@@ -98,8 +110,8 @@ export const WORLD = [
   ['kuala-lumpur', 'Kuala Lumpur', 'कुआलालंपुर', 'কুয়ালালামপুর', 'MY', 3.139, 101.6869, 'Asia/Kuala_Lumpur', 'malaysia'],
   ['kathmandu', 'Kathmandu', 'काठमांडू', 'কাঠমান্ডু', 'NP', 27.7172, 85.324, 'Asia/Kathmandu', 'nepal'],
   ['dhaka', 'Dhaka', 'ढाका', 'ঢাকা', 'BD', 23.8103, 90.4125, 'Asia/Dhaka', 'bangladesh'],
-].map(([slug, en, hi, bn, cc, lat, lon, tz, time]) => ({ slug, name: { en, hi, bn }, cc, lat, lon, tz, time, method: CN[cc].m }));
-export const WORLD_LANGS = ['hi', 'en', 'bn'];
+].map(([slug, en, hi, bn, cc, lat, lon, tz, time]) => ({ slug, name: { en, hi, bn, hinglish: en }, cc, lat, lon, tz, time, method: CN[cc].m }));
+export const WORLD_LANGS = ['hi', 'en', 'hinglish', 'bn']; // hinglish: 2 Jan 2027
 
 // one function for the build (node) and the page (browser): minutes after 00:00 UTC of ymd
 const CALC = `function nzW(lat,lon,ymd,M,ram){var R=Math.PI/180,d=new Date(ymd+'T12:00:00Z'),doy=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5),g=2*Math.PI/365*(doy-1);
@@ -123,18 +135,18 @@ const addD = (ymd, n) => new Date(Date.parse(`${ymd}T00:00:00Z`) + n * 864e5).to
 const qibla = (lat, lon) => { const k = [21.4225 * RAD, 39.8262 * RAD], p = lat * RAD, dl = k[1] - lon * RAD; return (Math.atan2(Math.sin(dl), Math.cos(p) * Math.tan(k[0]) - Math.sin(p) * Math.cos(dl)) / RAD + 360) % 360; };
 const kmTo = (a, b) => { const p1 = a.lat * RAD, p2 = b.lat * RAD, dp = p2 - p1, dl = (b.lon - a.lon) * RAD, x = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2; return 6371 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)); };
 const MAKKAH = { lat: 21.4225, lon: 39.8262 };
-const LOC = { hi: 'hi-IN', en: 'en-GB', bn: 'bn-IN' };
+const LOC = { hi: 'hi-IN', en: 'en-GB', bn: 'bn-IN', hinglish: 'en-GB' };
 const dLabel = (code, ymd) => new Intl.DateTimeFormat(LOC[code], { day: 'numeric', month: 'short', weekday: 'short', timeZone: 'UTC' }).format(new Date(`${ymd}T00:00:00Z`));
 const dLong = (code, ymd) => new Intl.DateTimeFormat(LOC[code], { day: 'numeric', month: 'long', weekday: 'long', timeZone: 'UTC' }).format(new Date(`${ymd}T00:00:00Z`));
 const Dg = (code, s) => (code === 'bn' ? String(s).replace(/\d/g, (x) => '০১২৩৪৫৬৭৮৯'[x]) : String(s));
-const dur = (code, m) => { const h = Math.floor(m / 60), mm = m % 60; return code === 'hi' ? `${h} घंटे ${mm} मिनट` : code === 'bn' ? `${Dg('bn', h)} ঘণ্টা ${Dg('bn', mm)} মিনিট` : `${h} h ${mm} min`; };
+const dur = (code, m) => { const h = Math.floor(m / 60), mm = m % 60; return code === 'hi' ? `${h} घंटे ${mm} मिनट` : code === 'bn' ? `${Dg('bn', h)} ঘণ্টা ${Dg('bn', mm)} মিনিট` : code === 'hinglish' ? `${h} ghante ${mm} minute` : `${h} h ${mm} min`; };
 // offset from India in minutes on a date (positive = ahead of India)
 const offMin = (tz, ymd) => { const d = new Date(`${ymd}T12:00:00Z`), p = (z) => { const o = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: z, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(d).map((x) => [x.type, x.value])); return Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute); }; return Math.round((p(tz) - p('Asia/Kolkata')) / 60000); };
 const offText = (code, m) => {
-  if (m === 0) return { en: 'the same time as India', hi: 'भारत जैसा ही समय', bn: 'ভারতের একই সময়' }[code];
+  if (m === 0) return { hinglish: 'India jaisa hi time', en: 'the same time as India', hi: 'भारत जैसा ही समय', bn: 'ভারতের একই সময়' }[code];
   const a = Math.abs(m), h = Math.floor(a / 60), mm = a % 60;
-  const t = code === 'hi' ? `${h ? `${h} घंटे` : ''}${h && mm ? ' ' : ''}${mm ? `${mm} मिनट` : ''}` : code === 'bn' ? `${h ? `${Dg('bn', h)} ঘণ্টা` : ''}${h && mm ? ' ' : ''}${mm ? `${Dg('bn', mm)} মিনিট` : ''}` : `${h ? `${h} h` : ''}${h && mm ? ' ' : ''}${mm ? `${mm} min` : ''}`;
-  return { en: `${t} ${m > 0 ? 'ahead of' : 'behind'} India`, hi: `भारत से ${t} ${m > 0 ? 'आगे' : 'पीछे'}`, bn: `ভারতের চেয়ে ${t} ${m > 0 ? 'এগিয়ে' : 'পিছিয়ে'}` }[code];
+  const t = code === 'hi' ? `${h ? `${h} घंटे` : ''}${h && mm ? ' ' : ''}${mm ? `${mm} मिनट` : ''}` : code === 'bn' ? `${h ? `${Dg('bn', h)} ঘণ্টা` : ''}${h && mm ? ' ' : ''}${mm ? `${Dg('bn', mm)} মিনিট` : ''}` : code === 'hinglish' ? `${h ? `${h} ghante` : ''}${h && mm ? ' ' : ''}${mm ? `${mm} minute` : ''}` : `${h ? `${h} h` : ''}${h && mm ? ' ' : ''}${mm ? `${mm} min` : ''}`;
+  return { hinglish: `India se ${t} ${m > 0 ? 'aage' : 'peeche'}`, en: `${t} ${m > 0 ? 'ahead of' : 'behind'} India`, hi: `भारत से ${t} ${m > 0 ? 'आगे' : 'पीछे'}`, bn: `ভারতের চেয়ে ${t} ${m > 0 ? 'এগিয়ে' : 'পিছিয়ে'}` }[code];
 };
 
 const TX = {
@@ -222,6 +234,34 @@ const TX = {
     rFaq: (n, d, s, i) => [[`${n}-এ রমজান ২০২৭ কবে শুরু?`, `প্রথম রোজা প্রায় ${d} হওয়ার কথা; চাঁদ দেখার ওপর এক দিন তফাত হতে পারে।`], [`${n}-এ প্রথম রোজায় সেহরি আর ইফতার কখন?`, `সেহরি ${s} পর্যন্ত, ইফতার ${i} (স্থানীয় সময়)।`]],
     eidD: { '2027-02-08': '৯ বা ১০ মার্চ ২০২৭', '2027-02-09': '১০ বা ১১ মার্চ ২০২৭' },
   },
+  hinglish: {
+    names: ['Fajr', 'Sooraj ugna', 'Zohar', 'Asr (Shafi)', 'Asr (Hanafi)', 'Maghrib', 'Isha'],
+    worldH: '🌍 Duniya ke shehar — Gulf, UK, America, Canada, Australia', worldL: 'Videsh mein rehte hain? In shehron ka time wahin ke tareeqe aur wahin ke time zone (summer time samet) se nikala gaya hai.',
+    nT: (n, cn) => `${n} Namaz Time Aaj (${cn}) — Fajr se Isha | NextGrade`,
+    nD: (n, f, m, cn) => `${n}, ${cn} namaz time aaj: Fajr ${f}, Maghrib ${m} (local). Zohar, Asr, Isha, 30 din ki table, Qibla aur India se time ka farq.`,
+    nH1: (n) => `${n} mein namaz ka time`, today: 'Aaj', next30: 'Agle 30 din', date: 'Tareekh', local: (tz) => `Saare time local (${tz}) hain.`,
+    methodH: 'Ye time kis tareeqe se', method: (d) => `${d}. Asr ke dono time diye gaye hain: Shafi (aur Maliki, Hanbali) aur Hanafi. Hisaab se nikale gaye time (±1–2 minute) — jamaat ka time apni masjid se dekhein.`,
+    indiaH: 'India se time ka farq', india: (n, o, m, i) => `Aaj ${n} ka time ${o} hai. Jab yahan Maghrib (${m}) hoti hai, tab India mein ${i} baje hote hain — ghar phone karne ka time sochte waqt kaam aata hai.`,
+    qH: (n) => `${n} se Qibla ki disha`, q: (n, b, k) => `${n} se Qibla (Kaaba, Makkah) lagbhag ${b}° par hai — north se ghadi ki sui ki disha mein ${b}°. Makkah yahan se lagbhag ${k} km door hai. Phone ka compass lohe aur magnet se door rakhein.`,
+    qHere: 'Aap Makkah mein hi hain — Qibla Masjid al-Haram ki taraf hai.',
+    jH: 'Jumme ki namaz', j: (z) => `Jumma Zohar ke waqt hota hai — aaj Zohar ${z} se. Khutba aur jamaat ka time har masjid mein alag hota hai; videsh mein kai masjidein do jamaat bhi karti hain.`,
+    moonH: (cn) => `${cn} mein Ramzan aur Eid ki tareekh kaise tay hoti hai`,
+    rz: (n) => `🌙 ${n} Ramzan 2027 sehri-iftar time table →`, nz: (n) => `🕌 ${n} mein aaj ka namaz time →`, near: 'Doosre shehar', india200: 'India ke 200 shehar →', timeL: (n) => `🕐 ${n} mein abhi kitne baje hain →`, fxL: (c) => `💱 ${c} se rupee →`,
+    faqH: 'Aksar poochhe jaane wale sawaal',
+    nFaq: (n, cn, f, m, mt) => [[`${n} mein aaj Fajr kab hai?`, `Aaj ${n} mein Fajr ${f} (local time) se shuru hai aur Maghrib ${m} par hai.`], [`${n} ka time kis tareeqe se nikala gaya hai?`, `${mt}. ${cn} ki zyaadatar time tables yahi ya isse milta-julta tareeqa apnaati hain; apni masjid ka calendar hi aakhri maanein.`]],
+    rT: (n, cn) => `${n} Sehri Iftar Time Table 2027 — Ramzan (${cn}) | NextGrade`,
+    rD: (n, cn, d, s, i) => `${n}, ${cn} Ramzan 2027: pehle roze (${d}) par sehri ${s} tak, iftar ${i} (local time). Poore 30 din, India ke time ke saath.`,
+    rH1: (n) => `${n} Sehri aur Iftar Time Table — Ramzan 2027`,
+    ans: (n, d, s, i, se, ie) => `${n} mein Ramzan 2027 ka pehla roza lagbhag ${d} ko hone ki ummeed hai. Us din sehri ka aakhri waqt ${s} aur iftar ${i} (local time) hai. Aakhri roze tak sehri ${se} aur iftar ${ie} ho jaayega.`,
+    cols: ['Roza', 'Tareekh', 'Sehri khatam', 'Iftar', 'Iftar (India time)'],
+    rNote: (mt) => `Sehri = subah sadiq (Fajr), iftar = sooraj doobna. Tareeqa: ${mt}. Ehtiyaat ke liye sehri 3–5 minute pehle khatam karein. Ramzan ki shuruaat chaand par ek din aage-peeche ho sakti hai — apni masjid ke elaan ko maanein.`,
+    longH: (n) => `${n} mein roza kitne ghante ka`, long: (a, b) => `Pehle roze par lagbhag ${a} aur aakhri roze par lagbhag ${b}.`,
+    dstH: 'Summer time (DST) ka dhyaan', dst: (d) => `Is Ramzan ke beech ${d} ko ghadiyan ek ghanta aage/peeche hongi. Upar ki table mein ye pehle se joda gaya hai, isliye us din sehri-iftar ka time achanak ek ghanta badla hua dikhega.`,
+    callH: 'India mein ghar walon ke saath', call: (n, o) => `${n} ka time ${o} hai. Table ka aakhri column batata hai ki aapke iftar ke waqt India mein kitne baje honge — ghar walon ko video call karne ke liye.`,
+    eidH: 'Eid ul-Fitr 2027', eid: (d) => `29 ya 30 rozon ke baad chaand dikhne par Eid hogi — yahan lagbhag ${d}. Elaan ka intezaar karein.`,
+    rFaq: (n, d, s, i) => [[`${n} mein Ramzan 2027 kab shuru hoga?`, `Pehla roza lagbhag ${d} ko hone ki ummeed hai; chaand dikhne par ek din ka farq ho sakta hai.`], [`${n} mein pehle roze par sehri aur iftar kab hai?`, `Sehri ${s} tak aur iftar ${i} (local time).`]],
+    eidD: { '2027-02-08': '9 ya 10 March 2027', '2027-02-09': '10 ya 11 March 2027' },
+  },
 };
 const KEYS = ['fajr', 'sunrise', 'zuhr', 'asrS', 'asrH', 'maghrib', 'isha'];
 const ORDER = ['AE', 'SA', 'QA', 'KW', 'OM', 'BH', 'GB', 'US', 'CA', 'AU', 'SG', 'MY', 'NP', 'BD'];
@@ -257,9 +297,9 @@ document.querySelectorAll('#nz-now div').forEach(function(d){var k=d.getAttribut
 var row=document.querySelector('tr[data-d="'+y+'"]');if(row)row.className='today';var h=document.getElementById('nz-day');if(h)h.textContent=new Intl.DateTimeFormat(${JSON.stringify(LOC[code])},{day:'numeric',month:'short',weekday:'short',timeZone:'UTC'}).format(new Date(y+'T00:00:00Z'));})();</script>`;
       write(L, path, page(L, {
         path, title: X.nT(n, cn), description: X.nD(n, hmT(today, t0.fajr, c.tz), hmT(today, t0.maghrib, c.tz), cn), langs,
-        jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [{ hi: 'नमाज़ का समय', en: 'Namaz time', bn: 'নামাজের সময়' }[code], '/namaz-time/'], [n, path]]), faqLd(faq)],
-        body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/namaz-time/#world')}">${esc({ hi: 'नमाज़ का समय', en: 'Namaz time', bn: 'নামাজের সময়' }[code])}</a> › ${esc(n)}</p>
-<h1>🕌 ${esc(X.nH1(n))}</h1><h2>${esc(X.today)} — <span id="nz-day">${esc(dLabel(code, today))}</span></h2>${now}${live}<p class="note">${esc(X.local(c.tz))}</p>${km < 20 ? '' : `<p><a class="tag" href="#qibla">🧭 ${esc({ hi: 'क़िबला कंपास — दिशा देखें', en: 'Qibla compass — find the direction', bn: 'কিবলা কম্পাস — দিক দেখুন' }[code])}</a></p>`}
+        jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [{ hi: 'नमाज़ का समय', en: 'Namaz time', bn: 'নামাজের সময়', hinglish: 'Namaz time' }[code], '/namaz-time/'], [n, path]]), faqLd(faq)],
+        body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/namaz-time/#world')}">${esc({ hi: 'नमाज़ का समय', en: 'Namaz time', bn: 'নামাজের সময়', hinglish: 'Namaz time' }[code])}</a> › ${esc(n)}</p>
+<h1>🕌 ${esc(X.nH1(n))}</h1><h2>${esc(X.today)} — <span id="nz-day">${esc(dLabel(code, today))}</span></h2>${now}${live}<p class="note">${esc(X.local(c.tz))}</p>${km < 20 ? '' : `<p><a class="tag" href="#qibla">🧭 ${esc({ hi: 'क़िबला कंपास — दिशा देखें', en: 'Qibla compass — find the direction', bn: 'কিবলা কম্পাস — দিক দেখুন', hinglish: 'Qibla compass — disha dekhein' }[code])}</a></p>`}
 <div class="ad" aria-hidden="true"></div>
 <h2>${esc(X.methodH)}</h2><p>${esc(X.method(mt))}</p>
 <h2>${esc(X.indiaH)}</h2><p>${esc(X.india(n, offText(code, o), hmT(today, t0.maghrib, c.tz), hmT(today, t0.maghrib, 'Asia/Kolkata')))}</p>
@@ -269,7 +309,7 @@ var row=document.querySelector('tr[data-d="'+y+'"]');if(row)row.className='today
 ${moon ? `<h2>${esc(X.moonH(cn))}</h2><p>${esc(moon[code])}</p>` : ''}
 ${faqHtml(faq)}
 <p><a class="btn btn-primary" href="${P(L, `/ramzan/${c.slug}/`)}">${esc(X.rz(n))}</a></p>
-<h2>${esc(X.near)}</h2><p class="chips">${near.map((x) => `<a class="tag" href="${P(L, `/namaz-time/${x.slug}/`)}">${esc(x.name[code])}</a>`).join(' ')} <a class="tag" href="${P(L, '/namaz-time/')}">${esc(X.india200)}</a></p><p class="chips">${extra} <a class="tag" href="${P(L, '/dua/')}">🤲 ${esc({ hi: 'दुआएँ अर्थ सहित', en: 'Duas with meaning', bn: 'দোয়া অর্থসহ' }[code])}</a></p></div>`,
+<h2>${esc(X.near)}</h2><p class="chips">${near.map((x) => `<a class="tag" href="${P(L, `/namaz-time/${x.slug}/`)}">${esc(x.name[code])}</a>`).join(' ')} <a class="tag" href="${P(L, '/namaz-time/')}">${esc(X.india200)}</a></p><p class="chips">${extra} <a class="tag" href="${P(L, '/dua/')}">🤲 ${esc({ hi: 'दुआएँ अर्थ सहित', en: 'Duas with meaning', bn: 'দোয়া অর্থসহ', hinglish: 'Duaein matlab ke saath' }[code])}</a></p></div>`,
       }));
     }
 
@@ -284,8 +324,8 @@ ${faqHtml(faq)}
       const todayJs = `<script>(function(){var y=new Intl.DateTimeFormat('en-CA',{timeZone:${JSON.stringify(c.tz)},year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),r=document.querySelector('tr[data-d="'+y+'"]');if(r)r.className='today';})();</script>`;
       write(L, path, page(L, {
         path, title: X.rT(n, cn), description: X.rD(n, cn, dLabel(code, start), hmT(f.d, f.s, c.tz), hmT(f.d, f.i, c.tz)), langs,
-        jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [{ hi: 'रमज़ान 2027', en: 'Ramzan 2027', bn: 'রমজান ২০২৭' }[code], '/ramzan/'], [n, path]]), faqLd(faq)],
-        body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/ramzan/#world')}">${esc({ hi: 'रमज़ान 2027', en: 'Ramzan 2027', bn: 'রমজান ২০২৭' }[code])}</a> › ${esc(n)}</p>
+        jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [{ hi: 'रमज़ान 2027', en: 'Ramzan 2027', bn: 'রমজান ২০২৭', hinglish: 'Ramzan 2027' }[code], '/ramzan/'], [n, path]]), faqLd(faq)],
+        body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/ramzan/#world')}">${esc({ hi: 'रमज़ान 2027', en: 'Ramzan 2027', bn: 'রমজান ২০২৭', hinglish: 'Ramzan 2027' }[code])}</a> › ${esc(n)}</p>
 <h1>🌙 ${esc(X.rH1(n))}</h1>
 <p class="tx-ans">${esc(X.ans(n, ds, hmT(f.d, f.s, c.tz), hmT(f.d, f.i, c.tz), hmT(l.d, l.s, c.tz), hmT(l.d, l.i, c.tz)))}</p>
 <div class="table-wrap"><table class="rz-t"><tr>${X.cols.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${rows}</table></div>${todayJs}
@@ -295,10 +335,10 @@ ${dstDay ? `<h2>${esc(X.dstH)}</h2><p>${esc(X.dst(dLong(code, dstDay.d)))}</p>` 
 <h2>${esc(X.longH(n))}</h2><p>${esc(X.long(dur(code, f.i - f.s), dur(code, l.i - l.s)))}</p>
 <h2>${esc(X.callH)}</h2><p>${esc(X.call(n, offText(code, offMin(c.tz, start))))}</p>
 ${moon ? `<h2>${esc(X.moonH(cn))}</h2><p>${esc(moon[code])}</p>` : ''}
-<h2>${esc(X.eidH)}</h2><p>${esc(X.eid(X.eidD[start]))} <a href="${P(L, '/islamic-calendar/')}">${esc({ hi: 'आज की इस्लामी तारीख़ →', en: 'Today’s Islamic date →', bn: 'আজকের ইসলামি তারিখ →' }[code])}</a></p>
+<h2>${esc(X.eidH)}</h2><p>${esc(X.eid(X.eidD[start]))} <a href="${P(L, '/islamic-calendar/')}">${esc({ hi: 'आज की इस्लामी तारीख़ →', en: 'Today’s Islamic date →', bn: 'আজকের ইসলামি তারিখ →', hinglish: 'Aaj ki Islamic tareekh →' }[code])}</a></p>
 ${faqHtml(faq)}
 <p><a class="btn btn-primary" href="${P(L, `/namaz-time/${c.slug}/`)}">${esc(X.nz(n))}</a></p>
-<h2>${esc(X.near)}</h2><p class="chips">${near.map((x) => `<a class="tag" href="${P(L, `/ramzan/${x.slug}/`)}">${esc(x.name[code])}</a>`).join(' ')} <a class="tag" href="${P(L, '/ramzan/')}">${esc(X.india200)}</a> <a class="tag" href="${P(L, '/dua/roza-ki-dua/')}">🤲 ${esc({ hi: 'सेहरी-इफ़्तार की दुआ', en: 'Sehri & iftar dua', bn: 'সেহরি-ইফতারের দোয়া' }[code])}</a></p><p class="chips">${extra}</p></div>`,
+<h2>${esc(X.near)}</h2><p class="chips">${near.map((x) => `<a class="tag" href="${P(L, `/ramzan/${x.slug}/`)}">${esc(x.name[code])}</a>`).join(' ')} <a class="tag" href="${P(L, '/ramzan/')}">${esc(X.india200)}</a> <a class="tag" href="${P(L, '/dua/roza-ki-dua/')}">🤲 ${esc({ hi: 'सेहरी-इफ़्तार की दुआ', en: 'Sehri & iftar dua', bn: 'সেহরি-ইফতারের দোয়া', hinglish: 'Sehri aur iftar ki dua' }[code])}</a></p><p class="chips">${extra}</p></div>`,
       }));
     }
   }

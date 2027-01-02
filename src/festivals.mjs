@@ -458,6 +458,51 @@ const festivals = [
     ],
   },
   {
+    slug: 'shab-e-barat',
+    emoji: '🌙',
+    nameHi: 'शब-ए-बारात',
+    nameEn: 'Shab-e-Barat',
+    month: 1,
+    whenHi: 'शाबान महीने की 14 और 15 तारीख़ के बीच की रात — चाँद के हिसाब से (अंग्रेज़ी तारीख़ हर साल लगभग 10-11 दिन पहले आती है)',
+    whenEn: 'The night between 14 and 15 Shaban, by the moon (moves about 10-11 days earlier each year)',
+    whereHi: 'दुनिया भर के मुस्लिम समुदाय में; भारत, पाकिस्तान, बांग्लादेश और नेपाल में ख़ास तौर पर',
+    colors: ['#364fc7', '#087f5b'],
+    introHi:
+      'शब-ए-बारात इस्लामी कैलेंडर के आठवें महीने शाबान की 14 और 15 तारीख़ के बीच की रात है। दक्षिण एशिया में बहुत से मुसलमान इस रात जागकर नमाज़, क़ुरआन और दुआ में वक़्त बिताते हैं और अपने गुज़र चुके अज़ीज़ों के लिए मग़फ़िरत की दुआ करते हैं।',
+    sections: [
+      {
+        h: 'नाम का मतलब',
+        p: [
+          '"शब" फ़ारसी में रात को कहते हैं और "बारात" का मतलब छुटकारा या बरी होना माना जाता है — यानी माफ़ी की रात। अरबी में इसे "लैलतुन निस्फ़ मिन शाबान" यानी शाबान के बीच की रात कहते हैं; तुर्की में "बरात कंदीली" और बांग्लादेश में "शबे बरात"।',
+        ],
+      },
+      {
+        h: 'रमज़ान की आहट',
+        p: [
+          'शब-ए-बारात रमज़ान से लगभग दो हफ़्ते पहले आती है। बहुत से घरों में इसी के बाद रमज़ान की तैयारी शुरू होती है: सहरी-इफ़्तार का सामान, मस्जिद में तरावीह का इंतज़ाम और छूटे हुए रोज़ों की क़ज़ा।',
+        ],
+      },
+    ],
+    enSummary: [
+      'Shab-e-Barat is the night between the 14th and 15th of Shaban, the eighth month of the Islamic calendar, about two weeks before Ramadan. In South Asia many Muslims spend it in prayer, Quran recitation and dua, and pray for relatives who have passed away. Scholars differ on how special the night is, and the date depends on the moon.',
+    ],
+    wishesHi: [
+      'अल्लाह इस मुबारक रात में आपकी हर नेक दुआ क़ुबूल करे और आपके गुनाह माफ़ फ़रमाए।',
+      'दुआ है कि यह रात आपके घर में सुकून, सेहत और बरकत लेकर आए। अपनी दुआओं में हमें भी याद रखें।',
+      'अल्लाह हमारे गुज़र चुके अज़ीज़ों की मग़फ़िरत करे और हम सबको रमज़ान तक सलामती से पहुँचाए।',
+      'इस रात की इबादत आपके दिल को रोशन करे। दुआओं में याद रखिएगा।',
+    ],
+    wishesEn: [
+      'May Allah accept your prayers on this blessed night and forgive us all.',
+      'Wishing you a peaceful night of prayer. Please remember us in your duas.',
+      'May Allah grant mercy to our loved ones who have passed away, and bring us all safely to Ramadan.',
+    ],
+    faq: [
+      { q: 'शब-ए-बारात किस महीने में आती है?', a: 'इस्लामी कैलेंडर के आठवें महीने शाबान में, 14 और 15 तारीख़ के बीच की रात। यह रमज़ान से लगभग दो हफ़्ते पहले आती है।' },
+      { q: 'क्या शब-ए-बारात पर पटाखे चलाना ठीक है?', a: 'नहीं। आतिशबाज़ी और फ़िज़ूलख़र्ची को लगभग सभी उलमा ग़लत बताते हैं; इससे दूसरों को तकलीफ़ और हादसे का ख़तरा भी होता है।' },
+    ],
+  },
+  {
     slug: 'eid-ul-fitr',
     emoji: '🌙',
     nameHi: 'ईद-उल-फ़ित्र',

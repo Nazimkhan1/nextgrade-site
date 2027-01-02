@@ -133,6 +133,20 @@ const festivals = {
       { q: 'How do I get Holi colour off my skin?', a: 'Before playing, put coconut or mustard oil on your face and hair. Afterwards wash with mild soap or besan and curd — don\'t scrub hard.' },
     ],
   },
+  'shab-e-barat': {
+    name: 'Shab-e-Barat',
+    when: 'The night between 14 and 15 Shaban, by the moon (the calendar date moves about 10-11 days earlier each year)',
+    where: 'Muslim communities worldwide; most widely observed in India, Pakistan, Bangladesh and Nepal',
+    intro: 'Shab-e-Barat is the night between the 14th and 15th of Shaban, the eighth month of the Islamic calendar. In South Asia many Muslims stay awake this night in prayer, Quran recitation and dua, and pray for forgiveness for relatives who have passed away.',
+    sections: [
+      { h: 'What the name means', p: ['"Shab" is Persian for night, and "Barat" is usually understood as release or being freed — a night of forgiveness. In Arabic it is called Laylat al-Nisf min Shaban, the night of the middle of Shaban; in Turkey it is Berat Kandili and in Bangladesh Shab-e-Barat or Shobe Borat.'] },
+      { h: 'Getting ready for Ramadan', p: ['Shab-e-Barat comes about two weeks before Ramadan. In many homes Ramadan preparations start after it: food for Sehri and Iftar, Taraweeh arrangements at the masjid, and making up missed fasts from last year.'] },
+    ],
+    faq: [
+      { q: 'In which month is Shab-e-Barat?', a: 'In Shaban, the eighth month of the Islamic calendar: the night between the 14th and the 15th. It comes about two weeks before Ramadan.' },
+      { q: 'Is it right to burst crackers on Shab-e-Barat?', a: 'No. Almost all scholars speak against fireworks and waste on this night; crackers also disturb others and cause accidents.' },
+    ],
+  },
   'eid-ul-fitr': {
     name: 'Eid ul-Fitr',
     when: '1 Shawwal — after Ramadan, when the new moon is sighted (the calendar date moves about 10-11 days earlier each year)',

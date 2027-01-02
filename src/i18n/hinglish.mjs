@@ -190,6 +190,26 @@ const festivals = {
       { q: 'Skin se Holi ka rang kaise chhudaayein?', a: 'Khelne se pehle chehre aur baalon pe nariyal ya sarson ka tel laga lo. Baad mein halke saabun aur besan-dahi se dho, zor se mat ragdo.' },
     ],
   },
+  'shab-e-barat': {
+    name: 'Shab-e-Barat',
+    when: 'Shaban mahine ki 14 aur 15 tareekh ke beech ki raat — chaand ke hisaab se (English tareekh har saal lagbhag 10-11 din pehle aati hai)',
+    where: 'Duniya bhar ke Muslim samudaay mein; India, Pakistan, Bangladesh aur Nepal mein khaas taur par',
+    intro: 'Shab-e-Barat Islami calendar ke aathve mahine Shaban ki 14 aur 15 tareekh ke beech ki raat hai. South Asia mein bahut se Musalmaan is raat jaag kar namaz, Quran aur dua mein waqt bitaate hain aur apne guzar chuke azeezon ke liye maghfirat ki dua karte hain.',
+    sections: [
+      { h: 'Naam ka matlab', p: ['"Shab" Farsi mein raat ko kehte hain aur "Barat" ka matlab chhutkaara ya bari hona maana jaata hai — yaani maafi ki raat. Arabic mein ise "Laylatun Nisf min Shaban" yaani Shaban ke beech ki raat kehte hain; Turkey mein "Berat Kandili" aur Bangladesh mein "Shobe Borat".'] },
+      { h: 'Ramzan ki aahat', p: ['Shab-e-Barat Ramzan se lagbhag do hafte pehle aati hai. Bahut se gharon mein iske baad Ramzan ki taiyaari shuru hoti hai: sehri-iftar ka saamaan, masjid mein taraweeh ka intezaam aur chhoote hue rozon ki qaza.'] },
+    ],
+    wishes: [
+      'Allah is mubarak raat mein aapki har nek dua qubool kare aur aapke gunaah maaf farmaye.',
+      'Dua hai ki yeh raat aapke ghar mein sukoon, sehat aur barkat le kar aaye. Apni duaon mein humein bhi yaad rakhein.',
+      'Allah hamare guzar chuke azeezon ki maghfirat kare aur hum sabko Ramzan tak salaamati se pahunchaye.',
+      'Is raat ki ibaadat aapke dil ko roshan kare. Duaon mein yaad rakhiyega.',
+    ],
+    faq: [
+      { q: 'Shab-e-Barat kis mahine mein aati hai?', a: 'Islami calendar ke aathve mahine Shaban mein, 14 aur 15 tareekh ke beech ki raat. Yeh Ramzan se lagbhag do hafte pehle aati hai.' },
+      { q: 'Kya Shab-e-Barat par patakhe chalana theek hai?', a: 'Nahin. Aatishbaazi aur fuzool-kharchi ko lagbhag sabhi ulama galat batate hain; isse doosron ko takleef aur haadse ka khatra bhi hota hai.' },
+    ],
+  },
   'eid-ul-fitr': {
     name: 'Eid ul-Fitr',
     when: 'Shawwal mahine ki pehli tareekh — Ramzan ke baad chaand dikhne pe (English tareekh har saal lagbhag 10-11 din pehle aati hai)',

@@ -81,7 +81,8 @@ import { buildTravel, TT } from './src/travel.mjs';
 import { buildNuskhe, NUSKHE_UI } from './src/nuskhe-build.mjs';
 import { buildSehat, SEHAT_UI, SEHAT_LANGS } from './src/sehat-build.mjs';
 import { buildPaisa, PAISA_UI, PAISA_LANGS } from './src/paisa-build.mjs'; // 1 Jan 2027: /paisa/ money guides
-import { buildJeevani, JEEVANI_UI, JEEVANI_LANGS } from './src/jeevani-build.mjs'; // 1 Jan 2027: /jeevan-parichay/ poet and writer life sketches for board exams
+import { buildJeevani, JEEVANI_UI, JEEVANI_LANGS } from './src/jeevani-build.mjs';
+import { buildNamazWaqt } from './src/namaz-waqt.mjs'; // 2 Jan 2027: /namaz-time/waqt/ guide (when each namaz starts and ends, methods worldwide) // 1 Jan 2027: /jeevan-parichay/ poet and writer life sketches for board exams
 import { buildRegionalWishes, RLANGS } from './src/regional-wishes-build.mjs';
 import { buildSurya } from './src/surya.mjs';
 import { buildCreatorGuide } from './src/creator-guide.mjs';
@@ -404,7 +405,7 @@ const P = (L, path) => `${L.prefix}${path}`;
 const PL = (L, langs, path) => P(langs.includes(L.code) ? L : LANGS.find((l) => l.code === (langs.includes('en') ? 'en' : langs[0])), path);
 // Hub links for sections no menu or hub linked to (audit 2 Dec 2026: ~1,000 namaz-time / ramzan / dua / loan-emi / sip pages were reachable only from the sitemap).
 const HUB_LINKS = {
-  islamic: { hi: [['🕌 नमाज़ का समय (200 शहर)', '/namaz-time/'], ['🌙 रमज़ान 2027 सेहरी-इफ़्तार टाइम', '/ramzan/'], ['🤲 दुआएँ अर्थ सहित', '/dua/']], en: [['🕌 Namaz time today (200 cities)', '/namaz-time/'], ['🌙 Ramzan 2027 Sehri & Iftar time', '/ramzan/'], ['🤲 Duas with meaning', '/dua/']], hinglish: [['🕌 Namaz time today (200 cities)', '/namaz-time/'], ['🌙 Ramzan 2027 Sehri & Iftar time', '/ramzan/'], ['🤲 Duas with meaning', '/dua/']], bn: [['🕌 আজকের নামাজের সময় (২০০ শহর)', '/namaz-time/'], ['🌙 রমজান ২০২৭ সেহরি ও ইফতার', '/ramzan/'], ['🤲 দোয়া অর্থসহ', '/dua/']] },
+  islamic: { hi: [['🕌 नमाज़ का समय (200 शहर)', '/namaz-time/'], ['🌙 रमज़ान 2027 सेहरी-इफ़्तार टाइम', '/ramzan/'], ['🤲 दुआएँ अर्थ सहित', '/dua/']], en: [['🕌 Namaz time today (200 cities)', '/namaz-time/'], ['🌙 Ramzan 2027 Sehri & Iftar time', '/ramzan/'], ['🤲 Duas with meaning', '/dua/']], hinglish: [['🕌 Aaj ka namaz time (200 shehar)', '/namaz-time/'], ['🌙 Ramzan 2027 sehri-iftar time', '/ramzan/'], ['🤲 Duaein matlab ke saath', '/dua/']], bn: [['🕌 আজকের নামাজের সময় (২০০ শহর)', '/namaz-time/'], ['🌙 রমজান ২০২৭ সেহরি ও ইফতার', '/ramzan/'], ['🤲 দোয়া অর্থসহ', '/dua/']] },
   money: { hi: [['🏠 लोन EMI टेबल (होम/पर्सनल लोन)', '/loan-emi/'], ['📈 SIP टेबल (हर महीने की रकम)', '/sip/'], ['🧾 सैलरी पर इनकम टैक्स', '/income-tax/']], en: [['🏠 Loan EMI tables (home / personal loan)', '/loan-emi/'], ['📈 SIP growth tables (per monthly amount)', '/sip/'], ['🧾 Income tax on every salary', '/income-tax/']] },
 };
 const hubLinks = (L, key, langs) => `<p class="chips no-print">${(HUB_LINKS[key][L.code] || HUB_LINKS[key].en).map(([t, h]) => `<a class="tag" href="${PL(L, langs, h)}">${esc(t)}</a>`).join(' ')}</p>`;
@@ -446,7 +447,7 @@ const megaFor = (L) => {
   const pick = (hrefs) => tools.filter(([h]) => hrefs.includes(h));
   const groups = [
     [[['/wishes/birthday/', X.bday, false, BDAY_RELS.slice(0, 10).map((r) => [`/wishes/birthday/${r.slug}/`, r.name[L.code]])], ['/wishes/anniversary/', X.anniv], ['/wishes/', X.allWishes], ...take(M.fest, ['/wish-card/', '/shaadi-card/', '/naam-wali-image/'])]],
-    [[...take(M.fest, ['/festivals/', `/festivals/${LIST_YEAR}/`, `/calendar/${CAL_YEAR}/`, `/holidays/${HOL_Y}/`, '/kitne-din-baaki/', '/bangla-tarikh/']), ...take(M.fest, ['/islamic-calendar/']).map(([h, t]) => [h, t, false, L.code === 'hinglish' ? [] : hl('islamic')])]],
+    [[...take(M.fest, ['/festivals/', `/festivals/${LIST_YEAR}/`, `/calendar/${CAL_YEAR}/`, `/holidays/${HOL_Y}/`, '/kitne-din-baaki/', '/bangla-tarikh/']), ...take(M.fest, ['/islamic-calendar/']).map(([h, t]) => [h, t, false, hl('islamic')])]],
     [[...(old[M.study] || [])]],
     [[...(old[M.stories] || [])]],
     [[...pick(['/tools/', '/tools/card-print/', '/calculator/', '/number-in-words/', '/desi-naap/', '/ghar-banane-ka-kharcha/', '/solar-calculator/', '/inverter-calculator/', '/time/', '/sunrise-sunset/', '/currency/', '/apps/'])]],
@@ -496,6 +497,7 @@ const thinTemplate = (L, path) => {
     return !KEEP_CLICKS.has(P(L, path));
   }
   const m = /^\/([^/]+)\/[^/]+\/$/.exec(path);
+  if (/^\/namaz-time\/waqt\/$/.test(path)) return false; // 2 Jan 2027: the namaz waqt guide is an article, not a city page
   if (!m || !(THIN_SECS.includes(m[1]) || (THIN_LANG_SECS[m[1]] || []).includes(L.code))) return false;
   return !KEEP_INDEX.has(P(L, path));
 };
@@ -1052,6 +1054,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
   buildMoneyPages(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildRamzan(L, { page, write, P, esc, T, breadcrumbLd, LANGS, worldHub: WORLD_NAMAZ_LIVE ? worldHubHtml(L, 'ramzan', P, esc) : '' });
   buildNamaz(L, { page, write, P, esc, T, breadcrumbLd, LANGS, worldHub: WORLD_NAMAZ_LIVE ? worldHubHtml(L, 'namaz', P, esc) : '' });
+  buildNamazWaqt(L, { page, write, P, esc, T, breadcrumbLd, articleLd, LANGS });
   if (WORLD_NAMAZ_LIVE) buildWorldNamaz(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildBoardExam(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
   buildUpBoard(L, { page, write, P, esc, T, breadcrumbLd, LANGS });
@@ -1427,7 +1430,7 @@ ${faqBlock(faq)}
 <p class="note">${esc(I.upcomingNote)}</p>
 <h2>${esc(I.linksH)}</h2>
 <div class="btns"><a class="btn btn-primary" href="/celebrate/jumma-mubarak/?lang=${L.code}">🕌 ${esc(I.jumma)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/rajab-mubarak/')}">🌙 ${esc(I.rajab)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/shaban-mubarak/')}">🌙 ${esc(I.shaban)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/shab-e-barat/')}">🕯️ ${esc(I.barat)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/shab-e-meraj/')}">✨ ${esc(I.meraj)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/ramzan-mubarak/')}">🌙 ${esc(I.ramzan)}</a><a class="btn btn-ghost" href="${P(L, '/festivals/eid-ul-fitr/')}">${esc(I.eid)}</a></div>
-${hubLinks(L, 'islamic', ['hi', 'en', 'bn'])}
+${hubLinks(L, 'islamic', ['hi', 'en', 'hinglish', 'bn'])}
 </article>`,
     }),
   );
@@ -2490,6 +2493,8 @@ Object.assign(CONTENT_FIX, { '/paisa/': '2027-01-01', '/paisa/cibil-score/': '20
 Object.assign(CONTENT_FIX, { '/jeevan-parichay/': '2027-01-01', '/jeevan-parichay/kabir-das/': '2027-01-01', '/jeevan-parichay/tulsidas/': '2027-01-01', '/jeevan-parichay/surdas/': '2027-01-01', '/jeevan-parichay/munshi-premchand/': '2027-01-01', '/jeevan-parichay/mahadevi-verma/': '2027-01-01' });
 // 1 Jan 2027: 6 sarkari yojana guides; 5 more jeevan parichay pages
 Object.assign(CONTENT_FIX, { '/sarkari-guide/': '2027-01-01', '/sarkari-guide/pm-awas-yojana/': '2027-01-01', '/sarkari-guide/atal-pension-yojana/': '2027-01-01', '/sarkari-guide/e-shram-card/': '2027-01-01', '/sarkari-guide/pmjjby-pmsby-bima/': '2027-01-01', '/sarkari-guide/pm-ujjwala-yojana/': '2027-01-01', '/sarkari-guide/apaar-id/': '2027-01-01', '/jeevan-parichay/jaishankar-prasad/': '2027-01-01', '/jeevan-parichay/suryakant-tripathi-nirala/': '2027-01-01', '/jeevan-parichay/sumitranandan-pant/': '2027-01-01', '/jeevan-parichay/maithili-sharan-gupt/': '2027-01-01', '/jeevan-parichay/harivansh-rai-bachchan/': '2027-01-01' });
+// 2 Jan 2027: Ramzan world dates, Shab-e-Barat page, Hinglish Islamic pages
+Object.assign(CONTENT_FIX, { '/festivals/shab-e-barat/': '2027-01-02', '/ramzan/': '2027-01-02', '/namaz-time/': '2027-01-02', '/dua/': '2027-01-02', '/namaz-time/waqt/': '2027-01-02', '/dua/shab-e-qadr-ki-dua/': '2027-01-02', '/dua/ramzan-ke-ashre-ki-dua/': '2027-01-02', '/dua/taraweeh-ki-dua/': '2027-01-02' });
 // 1 Jan 2027: Pongal page: 4 days, recipe, Jallikattu, FAQs
 Object.assign(CONTENT_FIX, { '/festivals/pongal/': '2027-01-01' });
 // 1 Jan 2027: 10 essays, 4 speeches, 6 application letters (hubs list them)
