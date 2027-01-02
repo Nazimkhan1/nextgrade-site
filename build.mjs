@@ -2529,6 +2529,8 @@ const rollDate = (slug) => {
 };
 // 2 Jan 2027: list pages that now carry Shab-e-Barat 2027
 Object.assign(CONTENT_FIX, { '/festivals/': '2027-01-02', '/festivals/2027/': '2027-01-02', '/calendar/2027/january/': '2027-01-02', '/kitne-din-baaki/': '2027-01-02' });
+// 2 Jan 2027: form-helper (PAN preset, Mera preset, batch ZIP, photo+signature joiner), image-convert (EXIF/GPS check + remove), resume-maker (3 ATS templates, text PDF)
+Object.assign(CONTENT_FIX, { '/tools/form-helper/': '2027-01-02', '/tools/image-convert/': '2027-01-02', '/tools/resume-maker/': '2027-01-02' });
 const lastmodFor = (url) => {
   const path = url.replace(/^\/(en|hinglish|bn)(?=\/)/, '');
   const pre = (CONTENT_FIX_PREFIX.find(([r]) => r.test(path)) || [])[1];

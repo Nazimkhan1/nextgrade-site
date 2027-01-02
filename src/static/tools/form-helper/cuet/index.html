@@ -68,6 +68,16 @@ section.info h2 { font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif; fo
 details { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
 details summary { font-weight: 700; cursor: pointer; }
 footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top: 1px solid var(--line); margin-top: 24px; }
+.card2 { margin-top: 14px; padding: 0; }
+.card2 > summary { padding: 14px; font-size: 16px; }
+.card2 > .in { padding: 0 14px 14px; }
+details.mini { padding: 8px 10px; margin-top: 10px; }
+.app { border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin: 8px 0; background: #faf9ff; }
+.app .row { margin-top: 6px; }
+.fbtn { position: relative; overflow: hidden; }
+.fbtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.fn { font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.fn.ok { color: var(--ok); font-weight: 600; }
 .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #1d1638; color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 600; z-index: 20; }
 </style>
 </head>
@@ -81,7 +91,7 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
   </header>
   <h1 data-t="title"></h1>
   <p class="sub" data-t="sub"></p>
-  <div class="privacy">🔒 <span data-t="privacy"></span></div>
+  <div class="privacy">🔒 <span data-t="privacy"></span> <span data-t="privExif"></span></div>
 
   <div class="card">
     <label class="sl" for="exam" data-t="examLabel" style="margin-top:0"></label>
@@ -148,6 +158,24 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
           <label><span class="hint" data-t="kbMax"></span><input class="inp" id="kmax" type="number" min="1" max="5000"></label>
         </div>
         <p class="hint" data-t="editNote"></p>
+        <details class="mini" id="myBox">
+          <summary data-t="myH"></summary>
+          <p class="hint" data-t="myHint"></p>
+          <p class="hint" style="font-weight:700" data-t="convH"></p>
+          <div class="grid2">
+            <label><span class="hint" data-t="cmW"></span><input class="inp" id="cvW" type="number" step="0.1" min="0.1"></label>
+            <label><span class="hint" data-t="cmH"></span><input class="inp" id="cvH" type="number" step="0.1" min="0.1"></label>
+            <label><span class="hint" data-t="unitL"></span><select class="inp" id="cvU"><option value="cm">cm</option><option value="mm">mm</option></select></label>
+            <label><span class="hint" data-t="dpiL"></span><input class="inp" id="cvD" type="number" value="200" min="72" max="1200"></label>
+          </div>
+          <div class="row" style="margin-top:8px"><button class="btn" id="cvBtn" type="button" data-t="convBtn"></button></div>
+          <label class="sl" for="myName" data-t="myNameL"></label>
+          <input class="inp" id="myName" maxlength="30" autocomplete="off">
+          <div class="row" style="margin-top:8px">
+            <button class="btn btn-main" id="mySave" type="button" data-t="mySave"></button>
+            <button class="btn hidden" id="myDel" type="button" data-t="myDel"></button>
+          </div>
+        </details>
         <div class="row" style="margin-top:10px">
           <button class="btn btn-ok" id="dlBtn" type="button" data-t="dl"></button>
           <button class="btn" id="shareBtn" type="button" data-t="share"></button>
@@ -156,6 +184,45 @@ footer { color: var(--muted); font-size: 13px; padding: 20px 0 36px; border-top:
       </div>
     </div>
   </div>
+
+  <details class="card card2" id="batchBox">
+    <summary data-t="batchSum"></summary>
+    <div class="in">
+      <p class="hint" data-t="batchIntro"></p>
+      <p class="hint" id="bExam"></p>
+      <div id="bList"></div>
+      <div class="row">
+        <button class="btn" id="bAdd" type="button" data-t="bAdd"></button>
+        <button class="btn btn-ok" id="bGo" type="button" data-t="bGo"></button>
+      </div>
+      <p class="result hidden" id="bRes"></p>
+    </div>
+  </details>
+
+  <details class="card card2" id="joinBox">
+    <summary data-t="joinSum"></summary>
+    <div class="in">
+      <p class="hint" data-t="joinIntro"></p>
+      <div class="row">
+        <label class="btn fbtn"><span data-t="jPhoto"></span><input type="file" id="jP" accept="image/*"></label>
+        <span class="fn" id="jPn"></span>
+      </div>
+      <div class="row">
+        <label class="btn fbtn"><span data-t="jSign"></span><input type="file" id="jS" accept="image/*"></label>
+        <span class="fn" id="jSn"></span>
+      </div>
+      <label class="sl" for="jLay" data-t="jLay"></label>
+      <select class="inp" id="jLay"><option value="top" data-t="layTop"></option><option value="side" data-t="laySide"></option></select>
+      <div class="grid2" style="margin-top:6px">
+        <label><span class="hint" data-t="wPx"></span><input class="inp" id="jW" type="number" min="50" max="3000" value="300"></label>
+        <label><span class="hint" data-t="hPx"></span><input class="inp" id="jH" type="number" min="50" max="3000" value="500"></label>
+        <label><span class="hint" data-t="kbMin"></span><input class="inp" id="jMin" type="number" min="0" max="5000" value="20"></label>
+        <label><span class="hint" data-t="kbMax"></span><input class="inp" id="jMax" type="number" min="1" max="5000" value="100"></label>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn btn-ok" id="jGo" type="button" data-t="jGo"></button></div>
+      <div class="out hidden" id="jOut"><img id="jImg" alt=""><div><div class="result" id="jRes"></div><p class="hint" data-t="exifNote"></p></div></div>
+    </div>
+  </details>
 
   <section class="info hidden" id="examInfo"></section>
   <section class="info"><h2 data-t="howH"></h2><ol id="howList"></ol></section>
@@ -183,9 +250,17 @@ const EXAMS = [
   { id: 'jee', page: 'jee-main', name: 'JEE Main (NTA)', photo: [413, 531, 10, 200, ''], sign: [500, 200, 10, 100, ''] },
   { id: 'cuet', page: 'cuet', name: 'CUET UG (NTA)', photo: [413, 531, 10, 200, ''], sign: [500, 200, 10, 50, ''] },
   { id: 'ctet', page: 'ctet', name: 'CTET (CBSE)', photo: [413, 531, 10, 100, '3.5 × 4.5 cm'], sign: [413, 177, 3, 30, '3.5 × 1.5 cm'] },
+  // PAN (1 Jan 2027): Protean (NSDL) online PAN form scan rules — photo 3.5 × 2.5 cm (height × width), signature 2 × 4.5 cm, both 200 DPI, JPEG,
+  // max 20 KB / 10 KB (tin.tin.proteantech.in/pan/form49Adsc.html). Pixels = cm ÷ 2.54 × 200. UTIITSL publishes no figures: the user types them.
+  { id: 'pan', page: 'pan', name: 'PAN card — Protean (NSDL) online', photo: [197, 276, 1, 20, '2.5 × 3.5 cm, 200 DPI'], sign: [354, 157, 1, 10, '4.5 × 2.0 cm, 200 DPI'] },
   { id: 'custom', name: '', photo: [413, 531, 20, 50, ''], sign: [600, 200, 10, 20, ''], thumb: [300, 300, 20, 50, ''], decl: [800, 400, 50, 100, ''] },
 ];
 const KINDS = ['photo', 'sign', 'thumb', 'decl'];
+// "Mera preset": sizes the user saved on this device (localStorage only), shown in the exam list with a star
+const MY_KEY = 'fh-my';
+const myLoad = () => { try { const a = JSON.parse(localStorage.getItem(MY_KEY) || '[]'); return Array.isArray(a) ? a.filter((x) => x && x.name) : []; } catch (e) { return []; } };
+const mySync = () => { for (let i = EXAMS.length - 1; i >= 0; i -= 1) if (EXAMS[i].my) EXAMS.splice(i, 1); myLoad().forEach((x) => EXAMS.push({ ...x, id: `my:${x.name}`, my: true, name: `⭐ ${x.name}` })); };
+mySync();
 
 const T = {
   hinglish: {
@@ -290,6 +365,106 @@ const T = {
   },
 };
 
+const T2 = {
+  hinglish: {
+    privExif: 'Banayi gayi file mein location aur camera ki jaankari (EXIF/GPS) nahi rehti.',
+    exifNote: '📍 Location aur camera ki jaankari (EXIF/GPS) file se hata di gayi.',
+    myH: '⭐ Mera preset · cm/mm se px', myHint: 'Aapka form list mein nahi hai? Upar size aur KB bharo, naam do aur save karo. Agli baar exam list mein ⭐ ke saath milega. Photo aur signature ka size alag-alag tab par bharkar ek hi naam se save karo. Yeh sirf isi phone/browser mein rehta hai.',
+    convH: 'Form cm ya mm mein size maange to yahan se px banao:', cmW: 'Chaudai', cmH: 'Lambai', unitL: 'Ikai', dpiL: 'DPI (aksar 200 ya 300)', convBtn: '↪️ Upar px bharo',
+    myNameL: 'Preset ka naam (jaise: Bihar Police)', mySave: '⭐ Preset save karo', myDel: '🗑️ Yeh preset hatao',
+    mySaved: (n) => `✅ "${n}" save ho gaya — exam list mein ⭐ ke saath`, myDeleted: '🗑️ Preset hata diya', myNeedName: 'Pehle preset ka naam likho', badConv: 'Chaudai, lambai aur DPI sahi bharo.',
+    batchSum: '👥 Kai logon ke photo-signature ek saath (cyber cafe mode)',
+    batchIntro: 'Upar chuna exam (ya aapka ⭐ preset) sab par lagega. Har vyakti ka naam, photo aur signature chuno, phir sab ek ZIP mein download karo. Files ka naam hoga naam_photo.jpg aur naam_sign.jpg.',
+    bExam: (n) => `Is waqt: ${n}`, bName: 'Naam', bPhoto: '📷 Photo', bSign: '✍️ Signature', bAdd: '➕ Aur vyakti jodo', bDel: '✕ Hatao', bGo: '📦 Sab banao aur ZIP download karo',
+    bNone: 'Kam se kam ek vyakti ki photo ya signature chuno.', bDone: (n) => `✅ ZIP ban gayi — ${n} files. Location/camera ki jaankari hata di gayi.`, bNoPhoto: 'Is exam mein photo form mein live li jaati hai, isliye ZIP mein sirf signature bane.', bFail: (n) => `⚠️ ${n}: yeh photo nahi khul payi`, bWork: '⏳ Ban raha hai…', fileNone: 'Koi file nahi chuni',
+    joinSum: '🧩 Photo aur signature ek hi JPG mein (joiner)',
+    joinIntro: 'Kuch State PSC, university aur naukri ke form photo aur signature ki ek hi file maangte hain. Dono chuno, tareeka aur size bharo — ek JPG ban jaayegi. Signature apne aap saaf hota hai.',
+    jPhoto: '📷 Photo chuno', jSign: '✍️ Signature chuno', jLay: 'Kaise jodna hai', layTop: 'Photo upar, signature neeche', laySide: 'Photo baayein, signature daayein', jGo: '⬇️ Jodkar JPG download', jNeed: 'Photo aur signature dono chuno.',
+    moreHow: ['Bahut saare logon ka kaam hai? Neeche <b>cyber cafe mode</b> kholo — sabke naam, photo, signature daalo aur ek ZIP lo.', 'Form photo aur signature ek hi file mein maange to <b>joiner</b> kholo.'],
+    moreTips: ['PAN ke Protean (NSDL) online form mein photo rangeen, 200 DPI, 20 KB tak; signature 10 KB tak. UTIITSL apne site par size nahi likhta — upload screen par jo likha ho, wahi "Apna size" mein bharo.'],
+    moreFaq: [
+      ['PAN card ke liye photo aur signature ka size kya hai?', 'Protean (NSDL) ke online PAN form ke scan niyam: photo 3.5 cm × 2.5 cm (lambai × chaudai), 200 DPI, rangeen, JPEG, zyada se zyada 20 KB; signature 2 cm × 4.5 cm, 200 DPI, JPEG, zyada se zyada 10 KB. 200 DPI par yeh lagbhag 197 × 276 px aur 354 × 157 px bante hain — list mein "PAN card — Protean (NSDL) online" chuno. Protean ke ek help page par 50 KB tak bhi likha hai, isliye form ki upload screen jo kahe wahi maano. UTIITSL ne apne site par px/KB saaf nahi likhe; wahan upload screen dekh kar "Apna size" bharo.'],
+      ['Cyber cafe mein kai logon ke photo-signature ek saath kaise banayein?', 'Upar exam chuno, phir "cyber cafe mode" kholo. Har vyakti ke liye naam likho aur photo-signature chuno; "➕ Aur vyakti jodo" se jitne chaho log jodo. "Sab banao" dabate hi har file form ke px aur KB mein banti hai aur sab ek ZIP mein aa jaati hai — naam_photo.jpg, naam_sign.jpg. Sab kuch isi computer par hota hai, kisi ki photo kahin upload nahi hoti.'],
+      ['Photo aur signature ek hi JPG mein kaise jodein?', '"Joiner" kholo, photo aur signature chuno, "photo upar, signature neeche" ya "photo baayein, signature daayein" chuno aur form ka px aur KB bharo. Photo apne hisse mein poori bhar jaati hai aur signature saaf hokar neeche ya bagal mein aa jaata hai.'],
+      ['Kya photo se location aur camera ki jaankari hat jaati hai?', 'Haan. Phone ki photo mein aksar GPS location, tareekh aur camera ka model chhupa rehta hai (EXIF). Yeh tool har photo ko naye sire se JPG banata hai, isliye yeh jaankari nayi file mein nahi jaati — single photo, ZIP aur joiner, teeno mein.'],
+      ['Mera preset kahan save hota hai?', 'Sirf isi phone ya browser ke andar (localStorage). Kisi server par nahi jaata. Browser ka data saaf karoge to preset bhi hat jaayenge; doosre phone par dobara banana hoga.'],
+    ],
+  },
+  hi: {
+    privExif: 'बनाई गई फ़ाइल में लोकेशन और कैमरे की जानकारी (EXIF/GPS) नहीं रहती।',
+    exifNote: '📍 लोकेशन और कैमरे की जानकारी (EXIF/GPS) फ़ाइल से हटा दी गई।',
+    myH: '⭐ मेरा प्रीसेट · cm/mm से px', myHint: 'आपका फ़ॉर्म सूची में नहीं है? ऊपर साइज़ और KB भरें, नाम दें और सेव करें। अगली बार परीक्षा की सूची में ⭐ के साथ मिलेगा। फ़ोटो और सिग्नेचर का साइज़ अलग-अलग टैब पर भरकर एक ही नाम से सेव करें। यह सिर्फ़ इसी फ़ोन/ब्राउज़र में रहता है।',
+    convH: 'फ़ॉर्म cm या mm में साइज़ माँगे तो यहाँ से px बनाएँ:', cmW: 'चौड़ाई', cmH: 'ऊँचाई', unitL: 'इकाई', dpiL: 'DPI (अक्सर 200 या 300)', convBtn: '↪️ ऊपर px भरें',
+    myNameL: 'प्रीसेट का नाम (जैसे: बिहार पुलिस)', mySave: '⭐ प्रीसेट सेव करें', myDel: '🗑️ यह प्रीसेट हटाएँ',
+    mySaved: (n) => `✅ "${n}" सेव हो गया — परीक्षा सूची में ⭐ के साथ`, myDeleted: '🗑️ प्रीसेट हटा दिया', myNeedName: 'पहले प्रीसेट का नाम लिखें', badConv: 'चौड़ाई, ऊँचाई और DPI सही भरें।',
+    batchSum: '👥 कई लोगों के फ़ोटो-सिग्नेचर एक साथ (साइबर कैफ़े मोड)',
+    batchIntro: 'ऊपर चुनी परीक्षा (या आपका ⭐ प्रीसेट) सब पर लगेगी। हर व्यक्ति का नाम, फ़ोटो और सिग्नेचर चुनें, फिर सब एक ZIP में डाउनलोड करें। फ़ाइलों के नाम होंगे नाम_photo.jpg और नाम_sign.jpg।',
+    bExam: (n) => `अभी: ${n}`, bName: 'नाम', bPhoto: '📷 फ़ोटो', bSign: '✍️ सिग्नेचर', bAdd: '➕ और व्यक्ति जोड़ें', bDel: '✕ हटाएँ', bGo: '📦 सब बनाएँ और ZIP डाउनलोड करें',
+    bNone: 'कम से कम एक व्यक्ति की फ़ोटो या सिग्नेचर चुनें।', bDone: (n) => `✅ ZIP बन गई — ${n} फ़ाइलें। लोकेशन/कैमरे की जानकारी हटा दी गई।`, bNoPhoto: 'इस परीक्षा में फ़ोटो फ़ॉर्म में लाइव ली जाती है, इसलिए ZIP में सिर्फ़ सिग्नेचर बने।', bFail: (n) => `⚠️ ${n}: यह फ़ोटो नहीं खुल पाई`, bWork: '⏳ बन रहा है…', fileNone: 'कोई फ़ाइल नहीं चुनी',
+    joinSum: '🧩 फ़ोटो और सिग्नेचर एक ही JPG में (जॉइनर)',
+    joinIntro: 'कुछ राज्य PSC, विश्वविद्यालय और नौकरी के फ़ॉर्म फ़ोटो और सिग्नेचर की एक ही फ़ाइल माँगते हैं। दोनों चुनें, तरीक़ा और साइज़ भरें — एक JPG बन जाएगी। सिग्नेचर अपने आप साफ़ हो जाता है।',
+    jPhoto: '📷 फ़ोटो चुनें', jSign: '✍️ सिग्नेचर चुनें', jLay: 'कैसे जोड़ना है', layTop: 'फ़ोटो ऊपर, सिग्नेचर नीचे', laySide: 'फ़ोटो बाईं ओर, सिग्नेचर दाईं ओर', jGo: '⬇️ जोड़कर JPG डाउनलोड', jNeed: 'फ़ोटो और सिग्नेचर दोनों चुनें।',
+    moreHow: ['बहुत सारे लोगों का काम है? नीचे <b>साइबर कैफ़े मोड</b> खोलें — सबके नाम, फ़ोटो, सिग्नेचर डालें और एक ZIP लें।', 'फ़ॉर्म फ़ोटो और सिग्नेचर एक ही फ़ाइल में माँगे तो <b>जॉइनर</b> खोलें।'],
+    moreTips: ['PAN के Protean (NSDL) ऑनलाइन फ़ॉर्म में फ़ोटो रंगीन, 200 DPI, 20 KB तक; सिग्नेचर 10 KB तक। UTIITSL अपनी साइट पर साइज़ नहीं लिखता — अपलोड स्क्रीन पर जो लिखा हो, वही "अपना साइज़" में भरें।'],
+    moreFaq: [
+      ['PAN कार्ड के लिए फ़ोटो और सिग्नेचर का साइज़ क्या है?', 'Protean (NSDL) के ऑनलाइन PAN फ़ॉर्म के स्कैन नियम: फ़ोटो 3.5 cm × 2.5 cm (ऊँचाई × चौड़ाई), 200 DPI, रंगीन, JPEG, ज़्यादा से ज़्यादा 20 KB; सिग्नेचर 2 cm × 4.5 cm, 200 DPI, JPEG, ज़्यादा से ज़्यादा 10 KB। 200 DPI पर यह लगभग 197 × 276 px और 354 × 157 px बनते हैं — सूची में "PAN card — Protean (NSDL) online" चुनें। Protean के एक मदद वाले पेज पर 50 KB तक भी लिखा है, इसलिए फ़ॉर्म की अपलोड स्क्रीन जो कहे वही मानें। UTIITSL ने अपनी साइट पर px/KB साफ़ नहीं लिखे; वहाँ अपलोड स्क्रीन देखकर "अपना साइज़" भरें।'],
+      ['साइबर कैफ़े में कई लोगों के फ़ोटो-सिग्नेचर एक साथ कैसे बनाएँ?', 'ऊपर परीक्षा चुनें, फिर "साइबर कैफ़े मोड" खोलें। हर व्यक्ति का नाम लिखें और फ़ोटो-सिग्नेचर चुनें; "➕ और व्यक्ति जोड़ें" से जितने चाहें लोग जोड़ें। "सब बनाएँ" दबाते ही हर फ़ाइल फ़ॉर्म के px और KB में बनती है और सब एक ZIP में आ जाती है — नाम_photo.jpg, नाम_sign.jpg। सब कुछ इसी कंप्यूटर पर होता है, किसी की फ़ोटो कहीं अपलोड नहीं होती।'],
+      ['फ़ोटो और सिग्नेचर एक ही JPG में कैसे जोड़ें?', '"जॉइनर" खोलें, फ़ोटो और सिग्नेचर चुनें, "फ़ोटो ऊपर, सिग्नेचर नीचे" या "फ़ोटो बाईं ओर, सिग्नेचर दाईं ओर" चुनें और फ़ॉर्म का px और KB भरें। फ़ोटो अपने हिस्से में पूरी भर जाती है और सिग्नेचर साफ़ होकर नीचे या बगल में आ जाता है।'],
+      ['क्या फ़ोटो से लोकेशन और कैमरे की जानकारी हट जाती है?', 'हाँ। फ़ोन की फ़ोटो में अक्सर GPS लोकेशन, तारीख़ और कैमरे का मॉडल छिपा रहता है (EXIF)। यह टूल हर फ़ोटो को नए सिरे से JPG बनाता है, इसलिए यह जानकारी नई फ़ाइल में नहीं जाती — एक फ़ोटो, ZIP और जॉइनर, तीनों में।'],
+      ['मेरा प्रीसेट कहाँ सेव होता है?', 'सिर्फ़ इसी फ़ोन या ब्राउज़र के अंदर (localStorage)। किसी सर्वर पर नहीं जाता। ब्राउज़र का डेटा साफ़ करेंगे तो प्रीसेट भी हट जाएँगे; दूसरे फ़ोन पर दोबारा बनाना होगा।'],
+    ],
+  },
+  en: {
+    privExif: 'The files it makes carry no location or camera details (EXIF/GPS).',
+    exifNote: '📍 Location and camera details (EXIF/GPS) removed from the file.',
+    myH: '⭐ My preset · cm/mm to px', myHint: 'Your form is not in the list? Fill in the size and KB above, give it a name and save it. Next time it is in the exam list with a star. Fill the photo and signature sizes on their own tabs and save both under the same name. It stays only in this phone/browser.',
+    convH: 'If the form gives the size in cm or mm, turn it into px here:', cmW: 'Width', cmH: 'Height', unitL: 'Unit', dpiL: 'DPI (usually 200 or 300)', convBtn: '↪️ Fill px above',
+    myNameL: 'Preset name (e.g. Bihar Police)', mySave: '⭐ Save preset', myDel: '🗑️ Delete this preset',
+    mySaved: (n) => `✅ "${n}" saved — in the exam list with a star`, myDeleted: '🗑️ Preset deleted', myNeedName: 'Type a name for the preset first', badConv: 'Fill in width, height and DPI correctly.',
+    batchSum: '👥 Many people’s photo and signature at once (cyber cafe mode)',
+    batchIntro: 'The exam chosen above (or your ⭐ preset) is used for everyone. Pick each person’s name, photo and signature, then download everything as one ZIP. Files are named name_photo.jpg and name_sign.jpg.',
+    bExam: (n) => `Now: ${n}`, bName: 'Name', bPhoto: '📷 Photo', bSign: '✍️ Signature', bAdd: '➕ Add a person', bDel: '✕ Remove', bGo: '📦 Make all and download ZIP',
+    bNone: 'Pick a photo or signature for at least one person.', bDone: (n) => `✅ ZIP ready — ${n} files. Location/camera details removed.`, bNoPhoto: 'This exam takes the photo live in the form, so the ZIP has signatures only.', bFail: (n) => `⚠️ ${n}: this picture could not be opened`, bWork: '⏳ Working…', fileNone: 'No file chosen',
+    joinSum: '🧩 Photo and signature in one JPG (joiner)',
+    joinIntro: 'Some State PSC, university and job forms ask for the photo and signature in a single file. Pick both, choose the layout and size — you get one JPG. The signature is cleaned up automatically.',
+    jPhoto: '📷 Pick photo', jSign: '✍️ Pick signature', jLay: 'Layout', layTop: 'Photo on top, signature below', laySide: 'Photo left, signature right', jGo: '⬇️ Join and download JPG', jNeed: 'Pick both a photo and a signature.',
+    moreHow: ['Work for many people? Open <b>cyber cafe mode</b> below — add everyone’s name, photo and signature and get one ZIP.', 'If the form wants photo and signature in one file, open the <b>joiner</b>.'],
+    moreTips: ['PAN, Protean (NSDL) online form: photo in colour, 200 DPI, up to 20 KB; signature up to 10 KB. UTIITSL does not publish sizes on its site — type in whatever its upload screen says under "Custom size".'],
+    moreFaq: [
+      ['What size should the photo and signature be for a PAN card?', 'The scan rules of Protean’s (NSDL) online PAN form: photo 3.5 cm × 2.5 cm (height × width), 200 DPI, colour, JPEG, at most 20 KB; signature 2 cm × 4.5 cm, 200 DPI, JPEG, at most 10 KB. At 200 DPI that is about 197 × 276 px and 354 × 157 px — pick "PAN card — Protean (NSDL) online" in the list. One Protean help page says up to 50 KB, so go by what the form’s upload screen says. UTIITSL does not state px or KB on its site; check its upload screen and use "Custom size".'],
+      ['How do I make photos and signatures for many people at once in a cyber cafe?', 'Choose the exam above, then open "cyber cafe mode". Type each person’s name and pick their photo and signature; add as many people as you need with "➕ Add a person". "Make all" turns every file into the form’s px and KB and puts them in one ZIP — name_photo.jpg, name_sign.jpg. Everything happens on this computer; nobody’s photo is uploaded anywhere.'],
+      ['How do I join the photo and signature into one JPG?', 'Open the "joiner", pick the photo and the signature, choose "photo on top, signature below" or "photo left, signature right", and fill in the form’s px and KB. The photo fills its part and the cleaned-up signature goes below or beside it.'],
+      ['Are location and camera details removed from the photo?', 'Yes. Phone photos often hide the GPS location, the date and the camera model (EXIF). This tool redraws every picture into a new JPG, so none of that goes into the new file — single photos, the ZIP and the joiner alike.'],
+      ['Where is "my preset" saved?', 'Only inside this phone or browser (localStorage). It never goes to a server. Clearing the browser’s data removes the presets too; on another phone you make them again.'],
+    ],
+  },
+  bn: {
+    privExif: 'তৈরি করা ফাইলে লোকেশন আর ক্যামেরার তথ্য (EXIF/GPS) থাকে না।',
+    exifNote: '📍 লোকেশন আর ক্যামেরার তথ্য (EXIF/GPS) ফাইল থেকে মুছে দেওয়া হয়েছে।',
+    myH: '⭐ আমার প্রিসেট · cm/mm থেকে px', myHint: 'আপনার ফর্ম তালিকায় নেই? ওপরে সাইজ আর KB ভরুন, নাম দিয়ে সেভ করুন। পরের বার পরীক্ষার তালিকায় ⭐ সহ পাবেন। ছবি আর সইয়ের সাইজ আলাদা ট্যাবে ভরে একই নামে সেভ করুন। এটা শুধু এই ফোন/ব্রাউজারেই থাকে।',
+    convH: 'ফর্ম cm বা mm-এ সাইজ চাইলে এখান থেকে px বানান:', cmW: 'চওড়া', cmH: 'উঁচু', unitL: 'একক', dpiL: 'DPI (সাধারণত 200 বা 300)', convBtn: '↪️ ওপরে px ভরুন',
+    myNameL: 'প্রিসেটের নাম (যেমন: WBCS)', mySave: '⭐ প্রিসেট সেভ করুন', myDel: '🗑️ এই প্রিসেট মুছুন',
+    mySaved: (n) => `✅ "${n}" সেভ হয়েছে — পরীক্ষার তালিকায় ⭐ সহ`, myDeleted: '🗑️ প্রিসেট মুছে দেওয়া হয়েছে', myNeedName: 'আগে প্রিসেটের নাম লিখুন', badConv: 'চওড়া, উঁচু আর DPI ঠিকমতো ভরুন।',
+    batchSum: '👥 অনেকের ছবি-সই একসঙ্গে (সাইবার ক্যাফে মোড)',
+    batchIntro: 'ওপরে বাছা পরীক্ষা (বা আপনার ⭐ প্রিসেট) সবার ওপর লাগবে। প্রত্যেকের নাম, ছবি আর সই বাছুন, তারপর সব একটা ZIP-এ ডাউনলোড করুন। ফাইলের নাম হবে নাম_photo.jpg আর নাম_sign.jpg।',
+    bExam: (n) => `এখন: ${n}`, bName: 'নাম', bPhoto: '📷 ছবি', bSign: '✍️ সই', bAdd: '➕ আরও একজন যোগ করুন', bDel: '✕ সরান', bGo: '📦 সব বানিয়ে ZIP ডাউনলোড',
+    bNone: 'অন্তত একজনের ছবি বা সই বাছুন।', bDone: (n) => `✅ ZIP তৈরি — ${n}টি ফাইল। লোকেশন/ক্যামেরার তথ্য মুছে দেওয়া হয়েছে।`, bNoPhoto: 'এই পরীক্ষায় ছবি ফর্মেই লাইভ তোলা হয়, তাই ZIP-এ শুধু সই আছে।', bFail: (n) => `⚠️ ${n}: এই ছবিটা খোলা গেল না`, bWork: '⏳ তৈরি হচ্ছে…', fileNone: 'কোনো ফাইল বাছা হয়নি',
+    joinSum: '🧩 ছবি আর সই একটাই JPG-এ (জয়নার)',
+    joinIntro: 'কিছু রাজ্য PSC, বিশ্ববিদ্যালয় আর চাকরির ফর্ম ছবি আর সই একটাই ফাইলে চায়। দুটোই বাছুন, সাজানোর ধরন আর সাইজ দিন — একটা JPG তৈরি হবে। সই নিজে থেকেই পরিষ্কার হয়।',
+    jPhoto: '📷 ছবি বাছুন', jSign: '✍️ সই বাছুন', jLay: 'কীভাবে জুড়বেন', layTop: 'ছবি ওপরে, সই নিচে', laySide: 'ছবি বাঁয়ে, সই ডানে', jGo: '⬇️ জুড়ে JPG ডাউনলোড', jNeed: 'ছবি আর সই দুটোই বাছুন।',
+    moreHow: ['অনেকের কাজ? নিচে <b>সাইবার ক্যাফে মোড</b> খুলুন — সবার নাম, ছবি, সই দিয়ে একটা ZIP নিন।', 'ফর্ম ছবি আর সই একটাই ফাইলে চাইলে <b>জয়নার</b> খুলুন।'],
+    moreTips: ['PAN-এর Protean (NSDL) অনলাইন ফর্মে ছবি রঙিন, 200 DPI, 20 KB পর্যন্ত; সই 10 KB পর্যন্ত। UTIITSL নিজের সাইটে সাইজ লেখে না — আপলোড স্ক্রিনে যা লেখা থাকে, সেটাই "নিজের সাইজ"-এ ভরুন।'],
+    moreFaq: [
+      ['PAN কার্ডের জন্য ছবি আর সইয়ের সাইজ কত?', 'Protean (NSDL)-এর অনলাইন PAN ফর্মের স্ক্যান নিয়ম: ছবি 3.5 cm × 2.5 cm (উঁচু × চওড়া), 200 DPI, রঙিন, JPEG, সর্বোচ্চ 20 KB; সই 2 cm × 4.5 cm, 200 DPI, JPEG, সর্বোচ্চ 10 KB। 200 DPI-তে এটা প্রায় 197 × 276 px আর 354 × 157 px — তালিকায় "PAN card — Protean (NSDL) online" বাছুন। Protean-এর একটি সাহায্য পাতায় 50 KB পর্যন্তও লেখা আছে, তাই ফর্মের আপলোড স্ক্রিন যা বলে সেটাই মানুন। UTIITSL নিজের সাইটে px/KB স্পষ্ট লেখেনি; সেখানে আপলোড স্ক্রিন দেখে "নিজের সাইজ" ভরুন।'],
+      ['সাইবার ক্যাফেতে অনেকের ছবি-সই একসঙ্গে কীভাবে বানাবেন?', 'ওপরে পরীক্ষা বাছুন, তারপর "সাইবার ক্যাফে মোড" খুলুন। প্রত্যেকের নাম লিখে ছবি আর সই বাছুন; "➕ আরও একজন যোগ করুন" দিয়ে যত খুশি লোক যোগ করুন। "সব বানান" চাপলেই প্রতিটা ফাইল ফর্মের px আর KB-তে তৈরি হয়ে একটা ZIP-এ চলে আসে — নাম_photo.jpg, নাম_sign.jpg। সব এই কম্পিউটারেই হয়, কারও ছবি কোথাও আপলোড হয় না।'],
+      ['ছবি আর সই একটাই JPG-এ কীভাবে জুড়বেন?', '"জয়নার" খুলুন, ছবি আর সই বাছুন, "ছবি ওপরে, সই নিচে" বা "ছবি বাঁয়ে, সই ডানে" বাছুন আর ফর্মের px ও KB দিন। ছবি নিজের অংশ পুরো ভরে দেয় আর পরিষ্কার করা সই নিচে বা পাশে বসে।'],
+      ['ছবি থেকে লোকেশন আর ক্যামেরার তথ্য কি মুছে যায়?', 'হ্যাঁ। ফোনের ছবিতে প্রায়ই GPS লোকেশন, তারিখ আর ক্যামেরার মডেল লুকিয়ে থাকে (EXIF)। এই টুল প্রতিটা ছবি নতুন করে JPG বানায়, তাই এসব তথ্য নতুন ফাইলে যায় না — একটা ছবি, ZIP আর জয়নার, তিনটেতেই।'],
+      ['আমার প্রিসেট কোথায় সেভ হয়?', 'শুধু এই ফোন বা ব্রাউজারের ভেতরে (localStorage)। কোনো সার্ভারে যায় না। ব্রাউজারের ডেটা মুছলে প্রিসেটও মুছে যাবে; অন্য ফোনে আবার বানাতে হবে।'],
+    ],
+  },
+};
+for (const l in T2) { const x = T2[l], y = T[l]; y.how = [...y.how, ...x.moreHow]; y.tips = [...y.tips, ...x.moreTips]; y.faq = [...y.faq, ...x.moreFaq]; Object.assign(y, x); }
+
 // ---------- helpers
 const $ = (id) => document.getElementById(id);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
@@ -332,7 +507,7 @@ const applyLang = () => {
   const cell = (p) => (p ? `${p[0]}×${p[1]} px<br>${p[2]}–${p[3]} KB` : '—');
   const info = PAGE && PAGE.T[lang] && PAGE.T[lang].info;
   $('examInfo').classList.toggle('hidden', !info); if (info) $('examInfo').innerHTML = info;
-  $('sizeTable').innerHTML = `<tr><th>${t('thExam')}</th><th>${t('thPhoto')}</th><th>${t('thSign')}</th><th>${t('thOther')}</th></tr>` + EXAMS.filter((e) => e.id !== 'custom').map((e) => `<tr><td>${e.page ? `<a href="${BASE}${e.page}/?lang=${lang}">${e.name}</a>` : e.name}</td><td>${e.photo ? cell(e.photo) : t('liveCell')}</td><td>${cell(e.sign)}</td><td>${e.thumb ? `${t('kThumb')}: ${cell(e.thumb)}<br>` : ''}${e.decl ? `${t('kDecl')}: ${cell(e.decl)}` : ''}</td></tr>`).join('');
+  $('sizeTable').innerHTML = `<tr><th>${t('thExam')}</th><th>${t('thPhoto')}</th><th>${t('thSign')}</th><th>${t('thOther')}</th></tr>` + EXAMS.filter((e) => e.id !== 'custom' && !e.my).map((e) => `<tr><td>${e.page ? `<a href="${BASE}${e.page}/?lang=${lang}">${e.name}</a>` : e.name}</td><td>${e.photo ? cell(e.photo) : t('liveCell')}</td><td>${cell(e.sign)}</td><td>${e.thumb ? `${t('kThumb')}: ${cell(e.thumb)}<br>` : ''}${e.decl ? `${t('kDecl')}: ${cell(e.decl)}` : ''}</td></tr>`).join('');
   refreshKind();
 };
 
@@ -544,7 +719,7 @@ const showOut = (r) => {
   lastOut = URL.createObjectURL(r.b); $('outImg').src = lastOut;
   $('result').textContent = r.b.size <= sp.max * 1024 ? t('made')(r.w, r.h, kb, sp.min, sp.max) : t('tooBig')(kb, sp.max);
   $('result').classList.toggle('bad', r.b.size > sp.max * 1024);
-  $('resultHint').textContent = r.padded ? t('padded') : '';
+  $('resultHint').textContent = (r.padded ? t('padded') + ' ' : '') + t('exifNote');
   $('outBox').classList.remove('hidden');
 };
 const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast(t('saved')); };
@@ -594,10 +769,161 @@ const up = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = 0; };
 view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
 view.addEventListener('wheel', (e) => { e.preventDefault(); zoom = clamp(zoom * (e.deltaY < 0 ? 1.06 : 0.94), 0.5, 4); $('zoom').value = String(zoom); draw(); }, { passive: false });
 
+// ---------- my presets, cm/mm -> px (1 Jan 2027)
+const busyW = typeof ngW === 'function' ? ngW : (f) => f;
+const myShow = () => { $('myDel').classList.toggle('hidden', !(exam() && exam().my)); $('myName').placeholder = t('myNameL'); if ($('bExam')) $('bExam').textContent = t('bExam')(exam().id === 'custom' ? t('custom') : exam().name); };
+$('cvBtn').addEventListener('click', () => {
+  const w = Number($('cvW').value), h = Number($('cvH').value), d = Number($('cvD').value), k = $('cvU').value === 'mm' ? 25.4 : 2.54;
+  if (!(w > 0 && h > 0 && d >= 72)) { toast(t('badConv')); return; }
+  $('ow').value = Math.round((w / k) * d); $('oh').value = Math.round((h / k) * d); draw();
+});
+$('mySave').addEventListener('click', () => {
+  const name = ($('myName').value || '').trim().replace(/\s+/g, ' ').slice(0, 30);
+  if (!name) { toast(t('myNeedName')); $('myName').focus(); return; }
+  const sp = spec(); if (sp.w < 50 || sp.h < 50 || sp.w > 3000 || sp.h > 3000) { toast(t('badSize')); return; }
+  const e = exam(), list = myLoad().filter((x) => x.name !== name), old = myLoad().find((x) => x.name === name) || {};
+  const item = { name }; KINDS.forEach((k) => { const v = old[k] || e[k]; if (v) item[k] = v.slice(0, 4).concat(['']); });
+  item[kind] = [sp.w, sp.h, sp.min, sp.max, ''];
+  list.push(item);
+  try { localStorage.setItem(MY_KEY, JSON.stringify(list)); } catch (err) { /* private mode */ }
+  mySync(); examId = `my:${name}`; if (!PAGE) store.set('fh-exam', examId); applyLang(); myShow(); toast(t('mySaved')(name));
+});
+$('myDel').addEventListener('click', () => {
+  const e = exam(); if (!e || !e.my) return;
+  const name = e.id.slice(3);
+  try { localStorage.setItem(MY_KEY, JSON.stringify(myLoad().filter((x) => x.name !== name))); } catch (err) { /* private mode */ }
+  mySync(); examId = 'custom'; if (!PAGE) store.set('fh-exam', examId); applyLang(); setPreset(); rebuild(true); myShow(); toast(t('myDeleted'));
+});
+$('exam').addEventListener('change', () => myShow());
+$('langSel').addEventListener('change', () => { myShow(); bRows(); jNames(); });
+
+// ---------- shared: load a file into a canvas, fit it into a box, JPEG inside a KB range
+const loadCanvas = async (file) => {
+  let bmp;
+  try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) {
+    bmp = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = URL.createObjectURL(file); });
+  }
+  const w = bmp.width || bmp.naturalWidth, h = bmp.height || bmp.naturalHeight, k = Math.min(1, MAX_SIDE / Math.max(w, h));
+  const c = mk(w * k, h * k), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(bmp, 0, 0, c.width, c.height); return c;
+};
+// photo: fill the box (centre crop); ink: whole signature inside the box
+const fitInto = (ctx, pic, bx, by, bw, bh, ink) => {
+  ctx.save(); ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.clip(); ctx.fillStyle = '#ffffff'; ctx.fillRect(bx, by, bw, bh); ctx.imageSmoothingQuality = 'high';
+  const s = ink ? Math.min(bw / pic.width, bh / pic.height) * 0.94 : Math.max(bw / pic.width, bh / pic.height);
+  const dw = pic.width * s, dh = pic.height * s, dx = bx + (bw - dw) / 2, dy = by + (bh - dh) / 2;
+  if (ink && s < 0.4) {
+    const tmp = mk(bw, bh), tx = tmp.getContext('2d'); tx.fillStyle = '#fff'; tx.fillRect(0, 0, bw, bh); tx.imageSmoothingQuality = 'high';
+    tx.drawImage(pic, dx - bx, dy - by, dw, dh); tx.globalCompositeOperation = 'darken'; tx.globalAlpha = 0.8; tx.drawImage(tmp, 0.7, 0); tx.drawImage(tmp, 0, 0.7);
+    ctx.drawImage(tmp, bx, by);
+  } else ctx.drawImage(pic, dx, dy, dw, dh);
+  ctx.restore();
+};
+const encodeKB = async (c, minKB, maxKB) => {
+  const maxB = maxKB * 1024 - 512, minB = minKB * 1024 + 512;
+  let lo = 0.05, hi = 0.97, best = null;
+  let b = await toBlob(c, hi);
+  if (b.size <= maxB) best = b; else {
+    for (let i = 0; i < 9; i += 1) { const q = (lo + hi) / 2; b = await toBlob(c, q); if (b.size <= maxB) { best = b; lo = q; } else hi = q; }
+    if (!best) best = await toBlob(c, 0.05);
+  }
+  if (best.size < minB && best.size <= maxB) best = await padJpeg(best, Math.min(minB, maxB));
+  return best;
+};
+const inkOf = (c) => ($('cleanOn').checked ? inkClean(c) : c);
+const okSpec = (p) => p && p[0] >= 50 && p[1] >= 50 && p[0] <= 3000 && p[1] <= 3000;
+
+// ---------- ZIP (stored; same writer as the image-compress tool)
+const CRC = (() => { const tb = new Uint32Array(256); for (let n = 0; n < 256; n += 1) { let c = n; for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; tb[n] = c >>> 0; } return tb; })();
+const crc32 = (u) => { let c = 0xffffffff; for (let i = 0; i < u.length; i += 1) c = CRC[(c ^ u[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+const makeZip = async (files) => {
+  const enc = new TextEncoder(); const parts = []; const central = []; let off = 0;
+  const d = new Date(); const dosT = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1); const dosD = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  for (const f of files) {
+    const data = new Uint8Array(await f.blob.arrayBuffer()); const nm = enc.encode(f.name); const crc = crc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true); lh.setUint16(10, dosT, true); lh.setUint16(12, dosD, true);
+    lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, nm.length, true); lh.setUint16(28, 0, true);
+    parts.push(lh.buffer, nm, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true); ch.setUint16(12, dosT, true); ch.setUint16(14, dosD, true);
+    ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, nm.length, true); ch.setUint32(42, off, true);
+    central.push(ch.buffer, nm);
+    off += 30 + nm.length + data.length;
+  }
+  const size = central.reduce((n, p) => n + p.byteLength, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, size, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...central, end.buffer], { type: 'application/zip' });
+};
+
+// ---------- batch / cyber cafe mode
+const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const safeName = (v, i) => (String(v || '').trim().replace(/[^\p{L}\p{N}]+/gu, '_').replace(/^_+|_+$/g, '').slice(0, 40)) || `applicant${i + 1}`;
+const bAddRow = () => {
+  const d = document.createElement('div'); d.className = 'app';
+  d.innerHTML = `<input class="inp bn" maxlength="40" autocomplete="off"><div class="row"><label class="btn fbtn"><span class="bpL"></span><input type="file" class="bp" accept="image/*"></label><span class="fn bpN"></span></div><div class="row"><label class="btn fbtn"><span class="bsL"></span><input type="file" class="bs" accept="image/*"></label><span class="fn bsN"></span></div><div class="row"><button class="btn bdel" type="button"></button></div>`;
+  d.querySelector('.bdel').addEventListener('click', () => { d.remove(); if (!$('bList').children.length) bAddRow(); bRows(); });
+  ['bp', 'bs'].forEach((c) => d.querySelector(`.${c}`).addEventListener('change', () => bRows()));
+  $('bList').appendChild(d); bRows();
+};
+const bRows = () => {
+  [...$('bList').children].forEach((d) => {
+    d.querySelector('.bn').placeholder = t('bName'); d.querySelector('.bpL').textContent = t('bPhoto'); d.querySelector('.bsL').textContent = t('bSign'); d.querySelector('.bdel').textContent = t('bDel');
+    [['bp', 'bpN'], ['bs', 'bsN']].forEach(([i, n]) => { const f = d.querySelector(`.${i}`).files[0], el = d.querySelector(`.${n}`); el.textContent = f ? `✅ ${f.name}` : t('fileNone'); el.classList.toggle('ok', !!f); });
+  });
+};
+$('bAdd').addEventListener('click', bAddRow);
+$('bGo').addEventListener('click', busyW(async () => {
+  const e = exam(), rows = [...$('bList').children], files = [], notes = [], used = new Map();
+  if (!rows.some((d) => d.querySelector('.bp').files[0] || d.querySelector('.bs').files[0])) { toast(t('bNone')); return; }
+  $('bRes').classList.remove('hidden', 'bad'); $('bRes').textContent = t('bWork');
+  let noPhoto = false;
+  for (let i = 0; i < rows.length; i += 1) {
+    const d = rows[i], pf = d.querySelector('.bp').files[0], sf = d.querySelector('.bs').files[0];
+    if (!pf && !sf) continue;
+    let base = safeName(d.querySelector('.bn').value, i); const n = (used.get(base) || 0) + 1; used.set(base, n); if (n > 1) base = `${base}_${n}`;
+    for (const [f, k] of [[pf, 'photo'], [sf, 'sign']]) {
+      if (!f) continue;
+      const p = e[k]; if (!okSpec(p)) { if (k === 'photo') noPhoto = true; continue; }
+      try {
+        const pic = await loadCanvas(f), c = mk(p[0], p[1]), x = c.getContext('2d');
+        fitInto(x, k === 'sign' ? inkOf(pic) : pic, 0, 0, p[0], p[1], k === 'sign');
+        files.push({ name: `${base}_${k}.jpg`, blob: await encodeKB(c, p[2], p[3]) });
+      } catch (err) { notes.push(t('bFail')(base)); }
+    }
+  }
+  if (noPhoto) notes.push(t('bNoPhoto'));
+  if (!files.length) { $('bRes').textContent = notes.join(' ') || t('bNone'); $('bRes').classList.add('bad'); return; }
+  download(await makeZip(files), `${safeName(e.id === 'custom' ? 'form' : e.id.replace(/^my:/, ''), 0)}-photos.zip`);
+  $('bRes').textContent = [t('bDone')(files.length), ...notes].join(' ');
+}));
+
+// ---------- joiner: photo + signature in one JPG
+const jNames = () => { [['jP', 'jPn'], ['jS', 'jSn']].forEach(([i, n]) => { const f = $(i).files[0]; $(n).textContent = f ? `✅ ${f.name}` : t('fileNone'); $(n).classList.toggle('ok', !!f); }); };
+['jP', 'jS'].forEach((i) => $(i).addEventListener('change', jNames));
+$('jLay').addEventListener('change', () => { const side = $('jLay').value === 'side'; $('jW').value = side ? 600 : 300; $('jH').value = side ? 260 : 500; });
+let jLast = null;
+$('jGo').addEventListener('click', busyW(async () => {
+  const pf = $('jP').files[0], sf = $('jS').files[0];
+  if (!pf || !sf) { toast(t('jNeed')); return; }
+  const w = Number($('jW').value) || 0, h = Number($('jH').value) || 0, mn = Math.max(0, Number($('jMin').value) || 0), mx = Math.max(1, Number($('jMax').value) || 1);
+  if (w < 50 || h < 50 || w > 3000 || h > 3000) { toast(t('badSize')); return; }
+  let photo, sign;
+  try { photo = await loadCanvas(pf); sign = inkOf(await loadCanvas(sf)); } catch (err) { toast(t('failed')); return; }
+  const c = mk(w, h), x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h);
+  if ($('jLay').value === 'side') { const pw = Math.round(w * 0.42); fitInto(x, photo, 0, 0, pw, h, false); fitInto(x, sign, pw, 0, w - pw, h, true); }
+  else { const ph = Math.round(h * 0.77); fitInto(x, photo, 0, 0, w, ph, false); fitInto(x, sign, 0, ph, w, h - ph, true); }
+  const b = await encodeKB(c, mn, mx), kb = Math.round(b.size / 1024);
+  if (jLast) URL.revokeObjectURL(jLast); jLast = URL.createObjectURL(b); $('jImg').src = jLast;
+  $('jRes').textContent = b.size <= mx * 1024 ? t('made')(w, h, kb, mn, mx) : t('tooBig')(kb, mx); $('jRes').classList.toggle('bad', b.size > mx * 1024);
+  $('jOut').classList.remove('hidden');
+  download(b, `photo-signature-${w}x${h}.jpg`);
+}));
+
 // ---------- start
 $('year').textContent = new Date().getFullYear();
 $('stDate').value = today();
-applyLang(); setPreset();
+applyLang(); setPreset(); bAddRow(); jNames(); myShow();
 
 // test hook (used by local headless tests only)
 window.__fh = {

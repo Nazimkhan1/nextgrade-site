@@ -129,7 +129,7 @@ const tools = [
     en: ['Sticker Maker', 'Turn a photo into a sticker: background removed, white outline, top/bottom text — 512×512 WebP. Text stickers too.'],
     hinglish: ['Sticker Maker', 'Photo se sticker: background hatao, safed border, upar-neeche text — 512×512 WebP. Text wale stickers bhi.'],
     bn: ['স্টিকার মেকার', 'ছবি থেকে স্টিকার: ব্যাকগ্রাউন্ড সরাও, সাদা বর্ডার, ওপরে-নিচে লেখা — 512×512 WebP। লেখার স্টিকারও।'] },
-  { slug: 'form-helper', emoji: '📝', pages: ['ssc', 'rrb', 'up-police', 'upsc', 'bank', 'neet', 'jee-main', 'cuet', 'ctet'],
+  { slug: 'form-helper', emoji: '📝', pages: ['ssc', 'rrb', 'up-police', 'upsc', 'bank', 'neet', 'jee-main', 'cuet', 'ctet', 'pan'],
     hi: ['फ़ॉर्म के लिए फ़ोटो और सिग्नेचर रीसाइज़र', 'SSC, रेलवे (RRB), यूपी पुलिस, UPSC, IBPS / SBI, NEET, JEE, CUET, CTET फ़ॉर्म के लिए फ़ोटो, सिग्नेचर, अँगूठा और डिक्लेरेशन — सही px और KB में। काग़ज़ वाला सिग्नेचर साफ़ भी।'],
     en: ['Exam Form Photo & Signature Resizer', 'Photo, signature, thumb and declaration at the exact px and KB that SSC, Railway (RRB), UP Police, UPSC, IBPS / SBI, NEET, JEE, CUET and CTET forms ask for. Cleans up a signature on paper.'],
     hinglish: ['Form Photo & Signature Resizer', 'SSC, Railway (RRB), UP Police, UPSC, IBPS / SBI, NEET, JEE, CUET, CTET form ke liye photo, signature, angootha aur declaration — sahi px aur KB mein. Kaagaz wala signature saaf bhi.'],
