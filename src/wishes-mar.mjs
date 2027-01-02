@@ -525,10 +525,10 @@ export const WISH_LINKS_MAR = {
     bn: ['হোলির জন্য আরও', [['/festivals/holi/', '🎨 হোলি ২০২৭ কবে'], ['/festivals/maha-shivratri/', '🔱 মহাশিবরাত্রি'], ['/festivals/ram-navami/', '🏹 রাম নবমী']]],
   },
   'eid-mubarak': {
-    hi: ['ईद और रमज़ान के लिए और', [['/festivals/eid-ul-fitr/', '🌙 ईद-उल-फ़ित्र 2027 कब है'], ['/wishes/ramzan-mubarak/', '🌙 रमज़ान मुबारक'], ['/ramzan/', '🕌 सहरी-इफ़्तार टाइम टेबल'], ['/calculator/zakat/', '🌙 ज़कात कैलकुलेटर']]],
-    en: ['More for Eid and Ramadan', [['/festivals/eid-ul-fitr/', '🌙 Eid ul-Fitr 2027 date'], ['/wishes/ramzan-mubarak/', '🌙 Ramadan Mubarak'], ['/ramzan/', '🕌 Sehri and Iftar time table'], ['/calculator/zakat/', '🌙 Zakat calculator']]],
-    hinglish: ['Eid aur Ramzan ke liye aur', [['/festivals/eid-ul-fitr/', '🌙 Eid ul-Fitr 2027 kab hai'], ['/wishes/ramzan-mubarak/', '🌙 Ramzan Mubarak'], ['/ramzan/', '🕌 Sehri-Iftar time table'], ['/calculator/zakat/', '🌙 Zakat calculator']]],
-    bn: ['ঈদ আর রমজানের জন্য আরও', [['/festivals/eid-ul-fitr/', '🌙 ঈদ-উল-ফিতর ২০২৭ কবে'], ['/wishes/ramzan-mubarak/', '🌙 রমজান মোবারক'], ['/ramzan/', '🕌 সেহরি-ইফতারের সময়সূচি'], ['/calculator/zakat/', '🌙 জাকাত ক্যালকুলেটর']]],
+    hi: ['ईद और रमज़ान के लिए और', [['/festivals/eid-ul-fitr/', '🌙 ईद-उल-फ़ित्र 2027 कब है'], ['/wishes/ramzan-mubarak/', '🌙 रमज़ान मुबारक'], ['/wishes/chand-raat-mubarak/', '🌙 चाँद रात मुबारक'], ['/wishes/alvida-jumma/', '🕌 अलविदा जुम्मा मुबारक'], ['/ramzan/', '🕌 सहरी-इफ़्तार टाइम टेबल'], ['/calculator/zakat/', '🌙 ज़कात कैलकुलेटर']]],
+    en: ['More for Eid and Ramadan', [['/festivals/eid-ul-fitr/', '🌙 Eid ul-Fitr 2027 date'], ['/wishes/ramzan-mubarak/', '🌙 Ramadan Mubarak'], ['/wishes/chand-raat-mubarak/', '🌙 Chand Raat Mubarak'], ['/wishes/alvida-jumma/', '🕌 Alvida Jumma Mubarak'], ['/ramzan/', '🕌 Sehri and Iftar time table'], ['/calculator/zakat/', '🌙 Zakat calculator']]],
+    hinglish: ['Eid aur Ramzan ke liye aur', [['/festivals/eid-ul-fitr/', '🌙 Eid ul-Fitr 2027 kab hai'], ['/wishes/ramzan-mubarak/', '🌙 Ramzan Mubarak'], ['/wishes/chand-raat-mubarak/', '🌙 Chand Raat Mubarak'], ['/wishes/alvida-jumma/', '🕌 Alvida Jumma Mubarak'], ['/ramzan/', '🕌 Sehri-Iftar time table'], ['/calculator/zakat/', '🌙 Zakat calculator']]],
+    bn: ['ঈদ আর রমজানের জন্য আরও', [['/festivals/eid-ul-fitr/', '🌙 ঈদ-উল-ফিতর ২০২৭ কবে'], ['/wishes/ramzan-mubarak/', '🌙 রমজান মোবারক'], ['/wishes/chand-raat-mubarak/', '🌙 চাঁদ রাত মোবারক'], ['/wishes/alvida-jumma/', '🕌 জুমাতুল বিদা মোবারক'], ['/ramzan/', '🕌 সেহরি-ইফতারের সময়সূচি'], ['/calculator/zakat/', '🌙 জাকাত ক্যালকুলেটর']]],
   },
   'happy-womens-day': {
     hi: ['और शुभकामनाएँ', [['/wishes/', '✨ सभी शुभकामनाएँ'], ['/speech/', '🎤 भाषण'], ['/wishes/exam/', '📝 परीक्षा के लिए शुभकामनाएँ']]],

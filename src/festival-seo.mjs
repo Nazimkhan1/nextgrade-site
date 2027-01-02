@@ -16,6 +16,7 @@
  */
 import { fmt, weekday } from './festival-dates.mjs';
 import { FEST_SEO_FEB } from './festival-seo-feb.mjs'; // 31 Dec 2026: Vasant Panchami, Maha Shivratri, Holi
+import { FEST_SEO_EID } from './festival-seo-eid.mjs'; // 2 Jan 2027: Eid ul-Fitr (date by country, how Eid namaz is prayed, fitrah)
 import { FEST_SEO_SHAB } from './festival-seo-shab.mjs'; // 2 Jan 2027: Shab-e-Barat (date by country, practice, scholars differ)
 
 const isLeap = (y) => y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
@@ -1348,4 +1349,5 @@ FEST_SEO.pongal = {
 
 Object.assign(FEST_SEO, FEST_SEO_FEB);
 Object.assign(FEST_SEO, FEST_SEO_SHAB);
+Object.assign(FEST_SEO, FEST_SEO_EID);
 export { FEST_SEO, festSeo };

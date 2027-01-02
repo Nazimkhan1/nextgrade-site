@@ -325,10 +325,10 @@ ${faqHtml(faq)}
       write(L, path, page(L, {
         path, title: X.rT(n, cn), description: X.rD(n, cn, dLabel(code, start), hmT(f.d, f.s, c.tz), hmT(f.d, f.i, c.tz)), langs,
         jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [{ hi: 'रमज़ान 2027', en: 'Ramzan 2027', bn: 'রমজান ২০২৭', hinglish: 'Ramzan 2027' }[code], '/ramzan/'], [n, path]]), faqLd(faq)],
-        body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/ramzan/#world')}">${esc({ hi: 'रमज़ान 2027', en: 'Ramzan 2027', bn: 'রমজান ২০২৭', hinglish: 'Ramzan 2027' }[code])}</a> › ${esc(n)}</p>
+        body: `${css}<style>.rz-pnote{display:none}@media print{.rz-city>*:not(h1):not(.tx-ans):not(.table-wrap):not(.rz-pnote){display:none!important}.rz-pnote{display:block;font-size:12px}.rz-t td,.rz-t th{padding:3px 6px!important;font-size:12px}}</style><div class="wrap narrow article rz-city"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, '/ramzan/#world')}">${esc({ hi: 'रमज़ान 2027', en: 'Ramzan 2027', bn: 'রমজান ২০২৭', hinglish: 'Ramzan 2027' }[code])}</a> › ${esc(n)}</p>
 <h1>🌙 ${esc(X.rH1(n))}</h1>
 <p class="tx-ans">${esc(X.ans(n, ds, hmT(f.d, f.s, c.tz), hmT(f.d, f.i, c.tz), hmT(l.d, l.s, c.tz), hmT(l.d, l.i, c.tz)))}</p>
-<div class="table-wrap"><table class="rz-t"><tr>${X.cols.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${rows}</table></div>${todayJs}
+<div class="table-wrap"><table class="rz-t"><tr>${X.cols.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${rows}</table></div><p class="no-print"><button type="button" class="btn btn-primary" onclick="window.print()">${esc({ hi: '🖨️ प्रिंट करें / PDF सेव करें', en: '🖨️ Print / save as PDF', hinglish: '🖨️ Print karein / PDF save karein', bn: '🖨️ প্রিন্ট / PDF সেভ করুন' }[code])}</button></p><p class="rz-pnote">${esc({ hi: 'समय सूरज के हिसाब से निकाले गए हैं — अपनी मस्जिद के ऐलान से मिला लें। nextgrade.in', en: 'Times are worked out from the sun — check with your local masjid. nextgrade.in', hinglish: 'Time sooraj ke hisaab se nikaale gaye hain — apni masjid ke elaan se mila lein. nextgrade.in', bn: 'সময় সূর্যের হিসাবে বের করা — নিজের মসজিদের ঘোষণার সঙ্গে মিলিয়ে নিন। nextgrade.in' }[code])}</p>${todayJs}
 <p class="note">${esc(X.local(c.tz))} ${esc(X.rNote(mt))}</p>
 <div class="ad" aria-hidden="true"></div>
 ${dstDay ? `<h2>${esc(X.dstH)}</h2><p>${esc(X.dst(dLong(code, dstDay.d)))}</p>` : ''}

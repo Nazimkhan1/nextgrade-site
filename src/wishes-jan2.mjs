@@ -6,6 +6,7 @@
  * so PAIRS of the festival pages stay separate.
  * Islamic dates are moon-based estimates ("~", "check with your mosque"), as on shaban-mubarak / shab-e-barat.
  */
+import { WISHES_RZ2, WISHES_RZ2_I18N, PAIRS_RZ2, TITLES_RZ2, DESC_RZ2, WISH_LINKS_RZ2 } from './wishes-ramzan2.mjs';
 const H = (hi, en, hinglish, bn) => ({ hi, en, hinglish, bn });
 
 // ---- Hindi entries for src/wishes.mjs (same shape as the other wishes)
@@ -919,3 +920,15 @@ export const WISH_LINKS_JAN2 = {
     bn: ['রমজানের জন্য আরও', [['/ramzan/', '🕌 রমজান ২০২৭ সেহরি-ইফতারের সময়সূচি'], ['/dua/roza-ki-dua/', '🤲 রোজা রাখা আর খোলার দোয়া'], ['/islamic-calendar/', '📅 ইসলামি ক্যালেন্ডার ২০২৭'], ['/festivals/eid-ul-fitr/', '🌙 ঈদুল ফিতর ২০২৭'], ['/wishes/shaban-mubarak/', '🌙 শাবান মোবারক'], ['/wishes/shab-e-barat/', '🕯️ শবে বরাত মোবারক'], ['/wishes/shab-e-meraj/', '🌙 শবে মেরাজ মোবারক']]],
   },
 };
+
+// 2 Jan 2027: Ramzan ka chand, Alvida Jumma, Chand Raat (src/wishes-ramzan2.mjs) ride on this file's exports, so no other wiring
+WISHES_JAN2.push(...WISHES_RZ2);
+for (const code of ['en', 'hinglish', 'bn']) Object.assign(WISHES_JAN2_I18N[code], WISHES_RZ2_I18N[code]);
+Object.assign(PAIRS_JAN2, PAIRS_RZ2);
+Object.assign(TITLES_JAN2, TITLES_RZ2);
+Object.assign(DESC_JAN2, DESC_RZ2);
+Object.assign(WISH_LINKS_JAN2, WISH_LINKS_RZ2);
+{
+  const add = { hi: [['/wishes/ramzan-ka-chand-mubarak/', '🌙 रमज़ान का चाँद मुबारक'], ['/wishes/alvida-jumma/', '🕌 अलविदा जुम्मा मुबारक'], ['/wishes/chand-raat-mubarak/', '🌙 चाँद रात मुबारक']], en: [['/wishes/ramzan-ka-chand-mubarak/', '🌙 Ramadan Chand Mubarak'], ['/wishes/alvida-jumma/', '🕌 Alvida Jumma Mubarak'], ['/wishes/chand-raat-mubarak/', '🌙 Chand Raat Mubarak']], hinglish: [['/wishes/ramzan-ka-chand-mubarak/', '🌙 Ramzan ka Chand Mubarak'], ['/wishes/alvida-jumma/', '🕌 Alvida Jumma Mubarak'], ['/wishes/chand-raat-mubarak/', '🌙 Chand Raat Mubarak']], bn: [['/wishes/ramzan-ka-chand-mubarak/', '🌙 রমজানের চাঁদ মোবারক'], ['/wishes/alvida-jumma/', '🕌 জুমাতুল বিদা মোবারক'], ['/wishes/chand-raat-mubarak/', '🌙 চাঁদ রাত মোবারক']] };
+  for (const code of Object.keys(add)) WISH_LINKS_JAN2['ramzan-mubarak'][code][1].splice(1, 0, ...add[code]);
+}

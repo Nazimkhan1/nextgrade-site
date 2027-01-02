@@ -82,6 +82,7 @@ import { buildNuskhe, NUSKHE_UI } from './src/nuskhe-build.mjs';
 import { buildSehat, SEHAT_UI, SEHAT_LANGS } from './src/sehat-build.mjs';
 import { buildPaisa, PAISA_UI, PAISA_LANGS } from './src/paisa-build.mjs'; // 1 Jan 2027: /paisa/ money guides
 import { buildJeevani, JEEVANI_UI, JEEVANI_LANGS } from './src/jeevani-build.mjs';
+import { ICAL_MORE } from './src/islamic-cal-more.mjs'; // 2 Jan 2027: /islamic-calendar/ 1448 dates, why dates differ, FAQ
 import { buildNamazWaqt } from './src/namaz-waqt.mjs'; // 2 Jan 2027: /namaz-time/waqt/ guide (when each namaz starts and ends, methods worldwide) // 1 Jan 2027: /jeevan-parichay/ poet and writer life sketches for board exams
 import { buildRegionalWishes, RLANGS } from './src/regional-wishes-build.mjs';
 import { buildSurya } from './src/surya.mjs';
@@ -758,7 +759,7 @@ const celebrateCards = (L) => CELEBRATE.map((c) => `<a class="card" href="${cele
 </a>`).join('');
 // /wishes/ hub + home: the wishes whose day is coming soon go first, with "X din baaki" on the card (user 15 Dec 2026).
 // Dates: festival dates from src/festival-dates.mjs; fixed or moon-based ones below (moon dates are approximate).
-const WISH_DAY_EXTRA = { 'womens-day': ['2027-03-08', '2028-03-08'], 'rose-day': ['2027-02-07'], 'propose-day': ['2027-02-08'], 'chocolate-day': ['2027-02-09'], 'teddy-day': ['2027-02-10'], 'promise-day': ['2027-02-11'], 'hug-day': ['2027-02-12'], 'happy-valentines-day': ['2027-02-14'], 'shab-e-meraj': ['2027-01-05'], 'shaban-mubarak': ['2027-01-09'], 'shab-e-barat': ['2027-01-23'], 'ramzan-mubarak': ['2027-02-08'], 'rajab-mubarak': ['2027-11-29'] };
+const WISH_DAY_EXTRA = { 'ramzan-ka-chand-mubarak': ['2027-02-08'], 'alvida-jumma': ['2027-03-05'], 'chand-raat-mubarak': ['2027-03-09'], 'womens-day': ['2027-03-08', '2028-03-08'], 'rose-day': ['2027-02-07'], 'propose-day': ['2027-02-08'], 'chocolate-day': ['2027-02-09'], 'teddy-day': ['2027-02-10'], 'promise-day': ['2027-02-11'], 'hug-day': ['2027-02-12'], 'happy-valentines-day': ['2027-02-14'], 'shab-e-meraj': ['2027-01-05'], 'shaban-mubarak': ['2027-01-09'], 'shab-e-barat': ['2027-01-23'], 'ramzan-mubarak': ['2027-02-08'], 'rajab-mubarak': ['2027-11-29'] };
 const wishDays = (key) => [...(WISH_DAY_EXTRA[key] || []), ...((DATES[key] || []).map((e) => e.d))].sort();
 const DL_TXT = { hi: ['आज है', 'कल है', 'दिन बाकी'], en: ['Today', 'Tomorrow', 'days left'], hinglish: ['Aaj hai', 'Kal hai', 'din baaki'], bn: ['আজ', 'কাল', 'দিন বাকি'] };
 const dlNum = (code, n) => (code === 'bn' ? String(n).replace(/\d/g, (c) => '০১২৩৪৫৬৭৮৯'[c]) : String(n));
@@ -1393,6 +1394,8 @@ ${faqBlock(faq)}
 
   // Islamic calendar: today's Hijri date (worked out in the browser) + the 12 months, facts and upcoming dates
   const I = islamic.text[L.code];
+  const IM = ICAL_MORE[L.code];
+  const imSec = (s) => `<h2>${esc(s.h)}</h2>${s.p.map((t) => `<p>${esc(t)}</p>`).join('')}${s.table ? `<div class="table-wrap"><table class="months"><thead><tr>${s.table.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}${s.list ? `<ul>${s.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`;
   const monthData = islamic.months.map((m) => ({ name: m[L.code], meaning: m.meaning[L.code] }));
   write(
     L,
@@ -1404,7 +1407,7 @@ ${faqBlock(faq)}
       // moon-sighting usually starts a month a day later; the page body still says dates are approximate.
       title: ((parts) => { const g = (t) => +(parts.find((x) => x.type === t) || {}).value; const m = islamic.months[g('month') - 1], y = g('year'), nm = (k) => m[k].replace(/\s*\(.*\)$/, ''); return m && y ? { hi: `आज कौन-सा इस्लामी महीना है? ${nm('hi')} ${y} हिजरी | NextGrade`, en: `Islamic Month Today: ${m.en} ${y} AH | NextGrade`, hinglish: `Aaj Kaun sa Islami Mahina Hai: ${nm('hinglish')} ${y} Hijri | NextGrade`, bn: `আজ কোন ইসলামি মাস: ${m.bn} ${y} হিজরি | NextGrade` }[L.code] : I.title; })((() => { try { return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'Asia/Kolkata' }).formatToParts(new Date(Date.now() - 864e5)); } catch (e) { return []; } })()),
       description: I.desc,
-      jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [I.h1.replace('🌙 ', ''), '/islamic-calendar/']]), articleLd(L, I.h1.replace('🌙 ', ''), '/islamic-calendar/')],
+      jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [I.h1.replace('🌙 ', ''), '/islamic-calendar/']]), articleLd(L, I.h1.replace('🌙 ', ''), '/islamic-calendar/'), faqLd(IM.faq.map(([q, a]) => ({ q, a })))],
       scripts: ['/assets/islamic.js'],
       body: `<article class="wrap article">
 <p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › ${esc(I.h1.replace('🌙 ', ''))}</p>
@@ -1416,18 +1419,18 @@ ${faqBlock(faq)}
 <span class="hijri-greg" id="gregDate"></span>
 <p class="hijri-meaning"><b>${esc(I.thisMonth)}:</b> <span id="hijriMeaning"></span></p>
 </div>
-<p class="note">${esc(I.approx)}</p>
+<p class="note">${esc(I.approx)}</p>${imSec(IM.top)}
 <div class="ad" aria-hidden="true"></div>
 <h2>${esc(I.monthsH)}</h2>
 <div class="table-wrap"><table class="months">
 <thead><tr>${I.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead>
 <tbody>${islamic.months.map((m) => `<tr><td>${m.n}</td><td><b>${esc(m[L.code])}</b></td><td lang="ar" dir="rtl">${m.ar}</td><td>${esc(m.meaning[L.code])}</td><td>${esc(m.days[L.code])}</td></tr>`).join('')}</tbody>
 </table></div>
-<h2>${esc(I.factsH)}</h2>
+${IM.sections.map(imSec).join('')}<h2>${esc(I.factsH)}</h2>
 <ol class="facts-list">${islamic.facts[L.code].map((f) => `<li>${esc(f)}</li>`).join('')}</ol>
 <h2>${esc(I.upcomingH)}</h2>
 <div class="table-wrap"><table class="months"><tbody>${islamic.upcoming.map((u) => `<tr><td>${esc(u[L.code])}</td><td><b>${esc(u.date[L.code])}</b></td></tr>`).join('')}</tbody></table></div>
-<p class="note">${esc(I.upcomingNote)}</p>
+<p class="note">${esc(I.upcomingNote)}</p><h2>${esc({ hi: 'अक्सर पूछे जाने वाले सवाल', en: 'Frequently asked questions', hinglish: 'Aksar poochhe jaane wale sawaal', bn: 'সাধারণ প্রশ্ন' }[L.code])}</h2>${IM.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
 <h2>${esc(I.linksH)}</h2>
 <div class="btns"><a class="btn btn-primary" href="/celebrate/jumma-mubarak/?lang=${L.code}">🕌 ${esc(I.jumma)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/rajab-mubarak/')}">🌙 ${esc(I.rajab)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/shaban-mubarak/')}">🌙 ${esc(I.shaban)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/shab-e-barat/')}">🕯️ ${esc(I.barat)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/shab-e-meraj/')}">✨ ${esc(I.meraj)}</a><a class="btn btn-ghost" href="${P(L, '/wishes/ramzan-mubarak/')}">🌙 ${esc(I.ramzan)}</a><a class="btn btn-ghost" href="${P(L, '/festivals/eid-ul-fitr/')}">${esc(I.eid)}</a></div>
 ${hubLinks(L, 'islamic', ['hi', 'en', 'hinglish', 'bn'])}
@@ -2494,7 +2497,7 @@ Object.assign(CONTENT_FIX, { '/jeevan-parichay/': '2027-01-01', '/jeevan-paricha
 // 1 Jan 2027: 6 sarkari yojana guides; 5 more jeevan parichay pages
 Object.assign(CONTENT_FIX, { '/sarkari-guide/': '2027-01-01', '/sarkari-guide/pm-awas-yojana/': '2027-01-01', '/sarkari-guide/atal-pension-yojana/': '2027-01-01', '/sarkari-guide/e-shram-card/': '2027-01-01', '/sarkari-guide/pmjjby-pmsby-bima/': '2027-01-01', '/sarkari-guide/pm-ujjwala-yojana/': '2027-01-01', '/sarkari-guide/apaar-id/': '2027-01-01', '/jeevan-parichay/jaishankar-prasad/': '2027-01-01', '/jeevan-parichay/suryakant-tripathi-nirala/': '2027-01-01', '/jeevan-parichay/sumitranandan-pant/': '2027-01-01', '/jeevan-parichay/maithili-sharan-gupt/': '2027-01-01', '/jeevan-parichay/harivansh-rai-bachchan/': '2027-01-01' });
 // 2 Jan 2027: Ramzan world dates, Shab-e-Barat page, Hinglish Islamic pages
-Object.assign(CONTENT_FIX, { '/festivals/shab-e-barat/': '2027-01-02', '/ramzan/': '2027-01-02', '/namaz-time/': '2027-01-02', '/dua/': '2027-01-02', '/namaz-time/waqt/': '2027-01-02', '/dua/shab-e-qadr-ki-dua/': '2027-01-02', '/dua/ramzan-ke-ashre-ki-dua/': '2027-01-02', '/dua/taraweeh-ki-dua/': '2027-01-02' });
+Object.assign(CONTENT_FIX, { '/festivals/shab-e-barat/': '2027-01-02', '/ramzan/': '2027-01-02', '/namaz-time/': '2027-01-02', '/dua/': '2027-01-02', '/namaz-time/waqt/': '2027-01-02', '/islamic-calendar/': '2027-01-02', '/festivals/eid-ul-fitr/': '2027-01-02', '/wishes/ramzan-ka-chand-mubarak/': '2027-01-02', '/wishes/alvida-jumma/': '2027-01-02', '/wishes/chand-raat-mubarak/': '2027-01-02', '/wishes/ramzan-mubarak/': '2027-01-02', '/wishes/eid-mubarak/': '2027-01-02', '/dua/shab-e-qadr-ki-dua/': '2027-01-02', '/dua/ramzan-ke-ashre-ki-dua/': '2027-01-02', '/dua/taraweeh-ki-dua/': '2027-01-02' });
 // 1 Jan 2027: Pongal page: 4 days, recipe, Jallikattu, FAQs
 Object.assign(CONTENT_FIX, { '/festivals/pongal/': '2027-01-01' });
 // 1 Jan 2027: 10 essays, 4 speeches, 6 application letters (hubs list them)

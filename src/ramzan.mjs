@@ -191,10 +191,10 @@ ${hubText()}${(RZ_MORE[code] || []).map((s) => `<h2>${esc(s.h)}</h2>${s.p.map((t
     write(L, path, page(L, {
       path, title: X.t(n), description: X.d(n, hm(f.sehri), hm(f.iftar)), langs: altFor(c),
       jsonLd: [breadcrumbLd(L, [[T.nav.home, '/'], [X.nav, hub], [n, path]])],
-      body: `${css}<div class="wrap narrow article"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, hub)}">${esc(X.nav)}</a> › ${esc(n)}</p>
+      body: `${css}<style>.rz-pnote{display:none}@media print{.rz-city>*:not(h1):not(.tx-ans):not(.table-wrap):not(.rz-pnote){display:none!important}.rz-pnote{display:block;font-size:12px}.rz-t td,.rz-t th{padding:3px 6px!important;font-size:12px}}</style><div class="wrap narrow article rz-city"><p class="crumbs"><a href="${P(L, '/')}">${esc(T.nav.home)}</a> › <a href="${P(L, hub)}">${esc(X.nav)}</a> › ${esc(n)}</p>
 <h1>🌙 ${esc(X.h1(n))}</h1>
 <p class="tx-ans">${esc(X.ans(n, hm(f.sehri), hm(f.iftar), hm(l.sehri), hm(l.iftar)))}</p><p id="rz-lab" class="lead"></p>
-<div class="table-wrap"><table class="rz-t"><tr>${X.cols.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${rows}</table></div>${today}
+<div class="table-wrap"><table class="rz-t"><tr>${X.cols.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${rows}</table></div><p class="no-print"><button type="button" class="btn btn-primary" onclick="window.print()">${esc({ hi: '🖨️ प्रिंट करें / PDF सेव करें', en: '🖨️ Print / save as PDF', hinglish: '🖨️ Print karein / PDF save karein', bn: '🖨️ প্রিন্ট / PDF সেভ করুন' }[code])}</button></p><p class="rz-pnote">${esc({ hi: 'समय सूरज के हिसाब से निकाले गए हैं — अपनी मस्जिद के ऐलान से मिला लें। nextgrade.in', en: 'Times are worked out from the sun — check with your local masjid. nextgrade.in', hinglish: 'Time sooraj ke hisaab se nikaale gaye hain — apni masjid ke elaan se mila lein. nextgrade.in', bn: 'সময় সূর্যের হিসাবে বের করা — নিজের মসজিদের ঘোষণার সঙ্গে মিলিয়ে নিন। nextgrade.in' }[code])}</p>${today}
 <p class="note">${esc(X.noteT)}</p>
 <div class="ad" aria-hidden="true"></div>
 <h2>${esc(X.longH(n))}</h2><p>${esc(X.long(n, dur(code, f.iftar - f.sehri), dur(code, l.iftar - l.sehri)))}</p>
