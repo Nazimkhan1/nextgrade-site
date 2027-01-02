@@ -2513,10 +2513,12 @@ Object.assign(CONTENT_FIX, {
   '/privacy-policy/': '2026-12-11', '/terms/': '2026-12-11', '/disclaimer/': '2026-12-11',
 });
 const CONTENT_FIX_PREFIX = [[/^\/rto\//, '2026-12-03'], [/^\/wishes\/(marathi|gujarati|tamil|telugu|kannada|malayalam|punjabi|odia)\//, '2026-12-03'], [/^\/full-form\/letter\//, '2026-12-03']];
+// 2 Jan 2027: pages that are new in one language only (the other languages of the same path did not change)
+const URL_FIX = Object.fromEntries(['roza-ki-dua', 'khana-khane-ki-dua', 'sone-ki-dua', 'safar-ki-dua', 'padhai-ki-dua', 'walidain-ke-liye-dua', 'ayatul-kursi', 'qurani-duain'].map((s) => [`/hinglish/dua/${s}/`, '2027-01-02']));
 const lastmodFor = (url) => {
   const path = url.replace(/^\/(en|hinglish|bn)(?=\/)/, '');
   const pre = (CONTENT_FIX_PREFIX.find(([r]) => r.test(path)) || [])[1];
-  return [lastmodBase(url), dateFixFor(path), CONTENT_FIX[path], pre].filter(Boolean).sort().pop();
+  return [lastmodBase(url), dateFixFor(path), CONTENT_FIX[path], pre, URL_FIX[url]].filter(Boolean).sort().pop();
 };
 const lastmodBase = (url) => {
   const path = url.replace(/^\/(en|hinglish|bn)(?=\/)/, '');
